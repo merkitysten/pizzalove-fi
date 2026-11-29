@@ -14,8 +14,10 @@ Taustalla: `../Hankehakemukset/pizzalove_fi_TOIMEKSIANTO.md`.
 | `julkinen/pizzaparty/` | **vain ohjaus** vanhasta osoitteesta `/play/`:hin (Marko 20.10.2026). Viisi sivua, ei peliä. Älä kopioi tänne mitään. |
 | `rakenna.py` | tekee sivut. Videot, kauppalinkit ja PDF:t on lueteltu tiedoston alussa. |
 | `korttisaannot.py` | korttipelin säännöt A4-PDF:nä kielikohtaisesti (`julkinen/pdf/`) |
-| `tyokalut/joulukalenteri.py` | joulukalenterin 24 luukkua ja 28 pulmaa → `julkinen/joulu/pulmat.json` |
-| `julkinen/joulu/` | joulukalenterisivu (pelilauta taustana, luukut sen päällä) |
+| `tyokalut/joulukalenteri.py` | joulukalenterin 24 luukkua: tarkistaa `sisalto/joulukalenteri-fi.json`:n, muuntaa kuvat webp:ksi → `julkinen/joulu/luukut.js` |
+| `tyokalut/joulukoe.py` | vartija: data + sivun oma `?koe=1` päättömässä Chromessa. `--mutaatiot` |
+| `julkinen/joulu/` | joulukalenterisivu (pelilauta taustana, luukut sen päällä). **Suomeksi, ei kielivalikossa:** otsikot on poltettu kuviin |
+| `tyokalut/joulupulmat.py` | **parkissa.** Kortti- ja lautapelin 28 pulmaa, jotka olivat `/joulu/`:ssa 3.–29.11.2026. Raaka-aine minipeliluukuille 11, 16, 19, 20 ja 24 |
 | `docs/` | valmis sivusto, jonka GitHub Pages julkaisee. **Älä muokkaa käsin.** |
 | `julkinen/play/` | peli. **Lähde on `../pizzaparty/`** — älä muokkaa täällä, ks. alla. |
 

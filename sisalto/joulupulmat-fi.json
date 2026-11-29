@@ -1,5 +1,4 @@
-/* Generoitu: tyokalut/joulukalenteri.py. Ala muokkaa. */
-window.PULMAT = {
+{
  "taytteet": {
   "1": {
    "nimi": "Oliivi",
@@ -912,4 +911,4 @@ window.PULMAT = {
    ]
   }
  ]
-};
+}
