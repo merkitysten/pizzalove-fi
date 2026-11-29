@@ -190,6 +190,19 @@ MUTAATIOT = [
      '  if (KOE) return;\n  try { localStorage.setItem(',
      '  try { localStorage.setItem('),
 
+    # Tiivistys pyyhki paneelin, ja hahmon vastaus lapsen omaan valintaan
+    # katosi sen mukana — luukun 2 pedagoginen ydin (mitattu 29.11.2026).
+    ('hahmon repliikki katoaa tiivistykseen',
+     'kalenteri.js',
+     "  var repliikki = kaari.querySelector('.palaute--iloinen');",
+     "  var repliikki = kaari.querySelector('.ei-mitaan');"),
+
+    # Lapsen oma toivepizza ja kympit katosivat kuittaukseen.
+    ('lapsen tuotos katoaa kuittaukseen',
+     'tehtavat.js',
+     "  var pohja = pizzaPohja('sailyta');",
+     "  var pohja = pizzaPohja();"),
+
     # Kuva sanoi eri luvun kuin lasku: «1 + 9 = 10» piirtyi kuutena palana,
     # koska jokaisesta taytteesta piirrettiin kolme (mitattu 29.11.2026).
     ('kymppipizzan palat eivat vastaa laskua',

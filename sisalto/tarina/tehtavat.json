@@ -187,14 +187,15 @@
             "vihje": "Jotain kimaltaa kalasäiliön alla."
           }
         ],
-        "kuittaus": "Lyhty syttyi."
+        "kuittaus": "Lyhty syttyi.",
+        "kuittausApu": "Poksi löysi loput kivet."
       }
     ],
     "2": [
       {
         "laji": "toivepizza",
         "ohje": "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta.",
-        "kuittaus": "Toivepizzasi on muistissa."
+        "kuittaus": "Basso kirjoitti toiveesi muistiin."
       },
       {
         "laji": "ennuste",
@@ -252,7 +253,8 @@
         "paattaa": [
           "ei"
         ],
-        "kuittaus": "Poksi jäi miettimään."
+        "kuittaus": "Poksi jäi miettimään.",
+        "kuittausApu": "Poksi jäi miettimään."
       }
     ],
     "4": [
@@ -264,7 +266,8 @@
           8,
           16
         ],
-        "kuittaus": "Kolme pizzaa koossa."
+        "kuittaus": "Kolme pizzaa koossa.",
+        "kuittausApu": "Poksi kokosi pizzat."
       }
     ],
     "5": [
@@ -274,7 +277,8 @@
         "tavoite": 10,
         "poksinTapa": "– Minä tein sen näin.",
         "oliivikysymys": "– Entä oliivi? Löytyykö sille pari?",
-        "kuittaus": "Kympit tehty."
+        "kuittaus": "Kympit tehty.",
+        "kuittausApu": "Poksi näytti, miten kymppejä tehdään."
       }
     ],
     "6": [
@@ -297,13 +301,14 @@
           7,
           8
         ],
-        "kuittaus": "Imurit pysähtyivät."
+        "kuittaus": "Apina kuuli vastauksen.",
+        "kuittausApu": "Apina kertoi vastauksen itse."
       }
     ],
     "7": [
       {
         "laji": "paivat",
-        "ohje": "Valitse ja etsi sitten paperin toinen puolikas.",
+        "ohje": "Valitse, montako päivää puuttuu, ja etsi sitten paperin toinen puolikas.",
         "nakyvat": [
           "maanantai",
           "tiistai",
@@ -332,7 +337,8 @@
           "y": 0.785,
           "teksti": "Lautasen alta pilkistävä paperinkulma"
         },
-        "kuittaus": "Paperin palat yhdistetty."
+        "kuittaus": "Paperin palat yhdistetty.",
+        "kuittausApu": "Poksi löysi paperin toisen puolikkaan."
       }
     ],
     "8": [

@@ -165,7 +165,11 @@ function etsintaKuva(luukku, alt) {
   function aseta(uusi) {
     var keskiX = (kehys.scrollLeft + kehys.clientWidth / 2) / (kehys.clientWidth * suurennus);
     var keskiY = (kehys.scrollTop + kehys.clientHeight / 2) / sisus.offsetHeight;
-    suurennus = Math.max(1, Math.min(3.5, uusi));
+    /* ⚠️ ALARAJA ALLE YHDEN. Yksi tarkoitti «kuvan leveys = kehyksen
+       leveys», jolloin pystysuunta jäi silti rajatuksi eikä koko kuvaa
+       nähnyt kertaakaan. 0,7 riittää siihen, että kuva mahtuu puhelimen
+       kehykseen kokonaan. */
+    suurennus = Math.max(0.7, Math.min(3.5, uusi));
     sisus.style.width = (suurennus * 100) + '%';
     setTimeout(function () {
       kehys.scrollLeft = keskiX * kehys.clientWidth * suurennus - kehys.clientWidth / 2;
@@ -305,6 +309,20 @@ TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
       loydetyt.push(k.arvo);
       n.classList.add('loytopiste--loydetty');
       n.disabled = true;
+      /* ⚠️ KIVI KATOAA MYÖS KUVASTA. Merkki katosi, mutta kivi on maalattu
+         kuvaan, joten se jäi kimaltamaan säkin viereen senkin jälkeen kun se
+         oli jo lyhdyssä. Peitto on sama kuva ILMAN kiviä (`door_01_jalkeen`)
+         pyöreäksi rajattuna juuri tästä kohdasta — kohdistus on silloin
+         tarkka ilman laskentaa, koska peite on samankokoinen ja -paikkainen
+         kuin kuva itse. */
+      if (luukku.kuvaJalkeen) {
+        var peite = e('img', 'peite');
+        peite.src = 'kuvat/' + luukku.kuvaJalkeen;
+        peite.alt = '';
+        peite.style.clipPath = 'circle(4.2% at ' + (k.x * 100) + '% '
+          + (k.y * 100) + '%)';
+        haku.sisus.appendChild(peite);
+      }
       var kivi = kivet[k.arvo];
       var pallo = e('span', 'kivi kivi--taynna');
       pallo.style.background = tayte.vari;
@@ -346,7 +364,8 @@ TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
 /* ---------------------------------------------- 2a · toivepizza (ja 24 varapolku) */
 TEHTAVAT.toivepizza = function (paikka, o, luukku, valmis, apu) {
   var valitut = (apu.toive() || []).slice();
-  var pohja = pizzaPohja();
+  // ⚠️ `sailyta`: lapsen oma pizza jaa nakyviin, kun paneeli tiivistyy.
+  var pohja = pizzaPohja('sailyta');
 
   function piirraPohja() {
     levitaPohjalle(pohja, apu.taytteet, valitut, 11, 'tiheys');
@@ -411,7 +430,7 @@ TEHTAVAT.ennuste = function (paikka, o, luukku, valmis, apu) {
     ohje.remove();
     apu.naytaJalkeen(function () {
       kerro(palaute, o.vastaukset[String(valittu)] || o.vastaukset.muu, true);
-      setTimeout(valmis, 1100);
+      setTimeout(function () { valmis('Ennustit ' + valittu + '.'); }, 1100);
     });
   });
   haku.sisus.appendChild(piste);
@@ -449,7 +468,9 @@ TEHTAVAT.valinta = function (paikka, o, luukku, valmis, apu) {
   var jatka = e('button', 'nappi', 'Jatka tarinaa');
   jatka.type = 'button';
   jatka.style.display = 'none';
-  jatka.addEventListener('click', valmis);
+  var valittu = null;
+  function teko() { return valittu ? 'Vastasit: ' + valittu + '.' : null; }
+  jatka.addEventListener('click', function () { valmis(teko()); });
 
   o.valinnat.forEach(function (v) {
     var n = e('button', 'valinta', v.teksti);
@@ -461,7 +482,8 @@ TEHTAVAT.valinta = function (paikka, o, luukku, valmis, apu) {
       n.classList.add('valinta--valittu');
       var paattaa = (o.paattaa || []).indexOf(v.tunnus) >= 0;
       kerro(palaute, o.vastaukset[v.tunnus] || o.vastaukset.muu, paattaa);
-      if (paattaa) { setTimeout(valmis, 900); }
+      valittu = v.teksti;
+      if (paattaa) { setTimeout(function () { valmis(teko()); }, 900); }
       else { jatka.style.display = ''; }   // lapsi saa myös jatkaa luvullaan
     });
     valinnat.appendChild(n);
@@ -529,7 +551,9 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
       var nappi = e('button', 'pala');
       nappi.type = 'button';
       nappi.style.transform = 'rotate(' + pala.kierto + 'deg)';
-      nappi.appendChild(palanKuva(pala.maara, 46));
+      // ⚠️ PALA OLI PUOLET POHJAN KOOSTA, ja pohjalle asetettuna se kasvoi —
+      //    lapsi ihmetteli, miksi. 46 -> 62 kaventaa eron (pohja on 98).
+      nappi.appendChild(palanKuva(pala.maara, 62));
       nappi.setAttribute('data-maara', pala.maara);
       if (valittuPala === j) nappi.classList.add('pala--valittu');
       nappi.setAttribute('aria-label', 'Pizzan pala');
@@ -648,7 +672,7 @@ TEHTAVAT.kymppi = function (paikka, o, luukku, valmis, apu) {
   paikka.appendChild(pohja);
   var summa = e('p', 'summa');
   paikka.appendChild(summa);
-  var kympit = e('div', 'kympit');
+  var kympit = e('div', 'kympit sailyta');
   paikka.appendChild(kympit);
 
   var rivi = e('div', 'vuoro__apu');
@@ -787,9 +811,15 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
         x.classList.remove('valinta--valittu');
       });
       n.classList.add('valinta--valittu');
+      /* ⚠️ KANSI AUKI VASTAUKSEN JÄLKEEN. Kansi suljettiin, jottei vastausta
+         voi lukea kuvasta — mutta se jäi kiinni myös vastauksen jälkeen, eikä
+         lapsi nähnyt koskaan, mitä säiliöön jäi. Tarina jatkui suoraan
+         sanoilla «KOLME?!». Nyt kansi aukeaa ensin, ja vasta sitten jatketaan. */
+      valinnat.style.display = 'none';
+      sailio.classList.remove('sailio--kiinni');
       // Ei arviota: tarinan oma vastaus tulee seuraavassa osassa.
       kerro(palaute, 'Katsotaan, mitä apina sanoo.', true);
-      setTimeout(valmis, 800);
+      setTimeout(function () { valmis('Vastasit ' + luku + '.'); }, 2000);
     });
     valinnat.appendChild(n);
   });
@@ -802,7 +832,7 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
 TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(paikka);
   // ⚠️ EI «Viikossa niitä on 7» EIKÄ ?-ruutuja: molemmat kertovat vastauksen.
-  kerro(palaute, 'Tässä on paperin toinen puolikas.');
+  kerro(palaute, 'Tässä on Basson taskusta löytynyt puolikas.');
 
   var paperi = e('div', 'paperi paperi--puolikas');
   o.nakyvat.forEach(function (p) { paperi.appendChild(e('span', 'paperi__rivi', p)); });

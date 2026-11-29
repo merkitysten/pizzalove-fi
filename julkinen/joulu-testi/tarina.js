@@ -332,6 +332,7 @@ window.TARINA = {
       }
      ],
      "kuittaus": "Lyhty syttyi.",
+     "kuittausApu": "Poksi löysi loput kivet.",
      "tehtava": "kivet",
      "laji": "vuoro"
     },
@@ -355,7 +356,7 @@ window.TARINA = {
     },
     {
      "ohje": "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta.",
-     "kuittaus": "Toivepizzasi on muistissa.",
+     "kuittaus": "Basso kirjoitti toiveesi muistiin.",
      "tehtava": "toivepizza",
      "laji": "vuoro"
     },
@@ -436,6 +437,7 @@ window.TARINA = {
       "ei"
      ],
      "kuittaus": "Poksi jäi miettimään.",
+     "kuittausApu": "Poksi jäi miettimään.",
      "tehtava": "valinta",
      "laji": "vuoro"
     },
@@ -465,6 +467,7 @@ window.TARINA = {
       16
      ],
      "kuittaus": "Kolme pizzaa koossa.",
+     "kuittausApu": "Poksi kokosi pizzat.",
      "tehtava": "palat",
      "laji": "vuoro"
     },
@@ -492,6 +495,7 @@ window.TARINA = {
      "poksinTapa": "– Minä tein sen näin.",
      "oliivikysymys": "– Entä oliivi? Löytyykö sille pari?",
      "kuittaus": "Kympit tehty.",
+     "kuittausApu": "Poksi näytti, miten kymppejä tehdään.",
      "tehtava": "kymppi",
      "laji": "vuoro"
     },
@@ -531,7 +535,8 @@ window.TARINA = {
       7,
       8
      ],
-     "kuittaus": "Imurit pysähtyivät.",
+     "kuittaus": "Apina kuuli vastauksen.",
+     "kuittausApu": "Apina kertoi vastauksen itse.",
      "tehtava": "imurit",
      "laji": "vuoro"
     },
@@ -554,7 +559,7 @@ window.TARINA = {
      "html": "<p>Kansi saapui Basson luokse vakavan näköisenä.</p><p>– Meillä on uusi epäilty.</p><p>– Kuka?</p><p>– Sinä.</p><p>– MINÄ?!</p><p>Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen reseptin katoamista.</p><p>Lisäksi Basson suupielestä oli löytynyt paperinpala.</p><p>– Sinähän syöt kaikkea mikä liittyy pizzaan, Loota huomautti.</p><p>Basso näytti loukkaantuneelta.</p><p>– En syö! Minä maistan!</p><p>Poksi pyysi Bassoa näyttämään taskunsa.</p><p>Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai, keskiviikko.</p><p>– Tässä pitäisi olla seitsemän päivää. Kuinka monta päivää puuttuu?</p>"
     },
     {
-     "ohje": "Valitse ja etsi sitten paperin toinen puolikas.",
+     "ohje": "Valitse, montako päivää puuttuu, ja etsi sitten paperin toinen puolikas.",
      "nakyvat": [
       "maanantai",
       "tiistai",
@@ -584,6 +589,7 @@ window.TARINA = {
       "teksti": "Lautasen alta pilkistävä paperinkulma"
      },
      "kuittaus": "Paperin palat yhdistetty.",
+     "kuittausApu": "Poksi löysi paperin toisen puolikkaan.",
      "tehtava": "paivat",
      "laji": "vuoro"
     },
