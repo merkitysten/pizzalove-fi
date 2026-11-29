@@ -14,11 +14,18 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Pizzatehtaan kadonnut sydän</title>
 <meta name="description" content="24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.">
-<link rel="stylesheet" href="kalenteri.css?v=20261129e">
+<link rel="stylesheet" href="kalenteri.css?v=20261129f">
 </head>
 <body>
 
-<header class="ylaosa">
+<!-- ⚠️ KAKSI KERROSTA: kuva on lapsen, palkki on aikuisen. Kaikki muu on
+     valikon takana, eikä luukkujen sisällä ole linkkejä. Esittelylause ja
+     alalaidan linkit poistettiin 29.11.2026 tällä periaatteella. -->
+<header class="palkki">
+  <a class="palkki__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
+    <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
+  </a>
+  <h1 class="palkki__nimi">Pizzatehtaan kadonnut&nbsp;sydän</h1>
   <div class="lyhty" id="lyhty" aria-hidden="true">
     <div class="lyhty__hehku"></div>
     <svg class="lyhty__kuva" viewBox="0 0 40 56" fill="none" aria-hidden="true">
@@ -29,18 +36,22 @@
       <rect x="6" y="44" width="28" height="6" rx="2" fill="currentColor"/>
     </svg>
   </div>
-  <div class="ylaosa__teksti">
-    <h1>Pizzatehtaan kadonnut&nbsp;sydän</h1>
-    <p class="ingressi">24 luukun jouluseikkailu siitä, mitä tapahtuu, kun
-       kaikkein arvokkaimman aarteensa antaa toiselle.</p>
-    <p class="tila" id="tila"></p>
-  </div>
+  <button class="palkki__valikko" id="valikkoNappi" aria-label="Vanhemmille">
+    <span aria-hidden="true">☰</span>
+  </button>
 </header>
+
+<!-- Näkyy vain kehittäjätilassa (?kaikki=1 tai ?paiva=N). -->
+<p class="tila" id="tila"></p>
 
 <main class="tehdas" id="tehdas">
   <div class="tehdas__kehys" id="kehys">
     <img class="tehdas__kuva" id="tausta" alt="Pizzatehdas" width="1024" height="1536">
     <!-- luukut lisätään tähän kalenteri.js:ssä -->
+    <!-- Signeeraus: pieni ja kuvan päällä, ei saa peittää luukkua. -->
+    <a class="signeeraus" href="https://merkitysten.fi" aria-label="Merkitysten">
+      <img src="kuvat/merkitysten-logo-valkoinen.svg" alt="" width="314" height="110">
+    </a>
   </div>
 </main>
 
@@ -59,16 +70,54 @@
   <div id="arkkiSisus" class="arkki__sisus" tabindex="-1"></div>
 </dialog>
 
-<footer class="alaosa">
-  <a href="../fi/">pizzalove.fi</a>
-  <a href="../fi/korttipeli.html">Korttipelin säännöt</a>
-  <a href="../fi/lautapeli.html">Lautapelin säännöt</a>
-</footer>
+<!-- ⚠️ VALIKKO ON AIKUISEN PAIKKA. Lapsen näkymässä ei ole linkkejä eikä
+     mainoksia; kaikki kauppa ja kerronta on tämän napin takana. -->
+<dialog id="valikko" class="valikko" aria-labelledby="valikkoOtsikko">
+  <form method="dialog" class="valikko__sulku"><button aria-label="Sulje valikko">✕</button></form>
+  <div class="valikko__sisus">
+    <a class="valikko__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
+      <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
+    </a>
+    <p class="valikko__alanimi">Pizza Love on Merkitysten tuote.</p>
+
+    <h2 id="valikkoOtsikko">Mikä tämä kalenteri on?</h2>
+    <p>Pizzatehtaan kadonnut sydän on 24 luukun jouluseikkailu, jossa lapsi
+      auttaa Bassoa ja Poksia ratkomaan tehtaan arvoituksia. Kalenteri perustuu
+      Merkitysten pedagogiikkaan: lapsi ajattelee itse, eikä mitään vastausta
+      arvioida vääräksi.</p>
+    <p><a class="valikko__linkki" href="https://merkitysten.fi">Lue lisää</a></p>
+
+    <ul class="valikko__linkit">
+      <li><a href="https://pizzalove.fi">Tutustu Pizza Love -peleihin</a></li>
+      <li><a href="https://merkitysten.fi/shop/">Osta Pizza Love</a></li>
+    </ul>
+
+    <h3>Tietosuoja</h3>
+    <p>Kalenteri muistaa edistymisen ja toivepizzan vain tällä laitteella eikä
+      lähetä mitään minnekään.</p>
+
+    <h3>Aloita alusta</h3>
+    <p class="valikko__pieni">Tyhjentää avatut luukut ja toivepizzan tältä
+      laitteelta. Kätevä, kun sisarus aloittaa samalla puhelimella.</p>
+    <button type="button" class="nappi nappi--kevyt" id="alustaNappi">Aloita alusta</button>
+    <p class="valikko__vahvistus" id="alustaVahvistus" hidden>
+      <span>Varmasti? Tätä ei voi perua.</span>
+      <button type="button" class="nappi" id="alustaKylla">Kyllä, tyhjennä</button>
+      <button type="button" class="nappi nappi--kevyt" id="alustaEi">Peruuta</button>
+    </p>
+
+    <p class="valikko__signeeraus">
+      <a href="https://merkitysten.fi" aria-label="Merkitysten">
+        <img src="kuvat/merkitysten-logo.svg" alt="" width="314" height="110">
+      </a>
+    </p>
+  </div>
+</dialog>
 
 <!-- tarina.js on GENEROITU: tyokalut/tarina.py lukee
      sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
-<script src="tarina.js?v=20261129e"></script>
-<script src="tehtavat.js?v=20261129e"></script>
-<script src="kalenteri.js?v=20261129e"></script>
+<script src="tarina.js?v=20261129f"></script>
+<script src="tehtavat.js?v=20261129f"></script>
+<script src="kalenteri.js?v=20261129f"></script>
 </body>
 </html>

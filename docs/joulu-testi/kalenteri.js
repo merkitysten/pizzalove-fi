@@ -138,6 +138,55 @@ var tilarivi = document.getElementById('tila');
 var arkki  = document.getElementById('arkki');
 var sisus  = document.getElementById('arkkiSisus');
 var lyhty  = document.getElementById('lyhty');
+var valikko = document.getElementById('valikko');
+
+/* ---------------------------------------------------------- valikko
+   ⚠️ AIKUISEN PAIKKA. Lapsen näkymässä ei ole linkkejä eikä mainoksia —
+   kauppa, tietosuoja ja alusta aloittaminen ovat kaikki täällä. Valikko ei
+   kysy mitään lapselta eikä muuta mitään ennen vahvistusta. */
+function kytkeValikko() {
+  var nappi = document.getElementById('valikkoNappi');
+  if (!nappi || !valikko) return;
+  nappi.addEventListener('click', function () {
+    if (valikko.showModal) valikko.showModal();
+    else valikko.setAttribute('open', '');
+  });
+
+  var alusta = document.getElementById('alustaNappi');
+  var vahvistus = document.getElementById('alustaVahvistus');
+  var kylla = document.getElementById('alustaKylla');
+  var ei = document.getElementById('alustaEi');
+  if (!alusta || !vahvistus) return;
+  alusta.addEventListener('click', function () {
+    vahvistus.hidden = false;
+    alusta.hidden = true;
+    if (kylla) kylla.focus();
+  });
+  if (ei) ei.addEventListener('click', function () {
+    vahvistus.hidden = true;
+    alusta.hidden = false;
+    alusta.focus();
+  });
+  if (kylla) kylla.addEventListener('click', function () {
+    tyhjennaKaikki();
+    if (valikko.close) valikko.close();
+    location.reload();
+  });
+}
+
+/* ⚠️ POISTAA VAIN TÄMÄN KALENTERIN AVAIMET. Sama etuliite kuin `talleta`lla,
+   joten mikään muu sivuston tallenne ei ole vaarassa. */
+function tyhjennaKaikki() {
+  if (KOE) return;
+  try {
+    var poistettavat = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(AVAIN) === 0) poistettavat.push(k);
+    }
+    poistettavat.forEach(function (k) { localStorage.removeItem(k); });
+  } catch (e) {}
+}
 
 function paikka(paiva) {
   return T.paikat.filter(function (p) { return p.paiva === paiva; })[0];
@@ -250,15 +299,17 @@ function paivitaLyhty() {
   }
 }
 
+/* ⚠️ TILARIVI ON NYT KEHITTÄJÄN, EI LAPSEN. Lapsen näkymässä on kuva ja yksi
+   nappi; «7 luukkua odottaa sinua» oli tekstiä kuvan edessä. Rivi näkyy vain,
+   kun kehittäjätilan parametri on käytössä. */
 function piirraTilarivi() {
   var n = nyt();
   if (kaikkiAuki()) { tilarivi.textContent = 'Kehittäjätila: kaikki luukut auki.'; return; }
-  if (n.getMonth() !== 11) { tilarivi.textContent = 'Ensimmäinen luukku aukeaa 1. joulukuuta.'; return; }
-  var auki = T.paikat.filter(function (p) { return avautunut(p.paiva); }).length;
-  var kokematta = auki - tila.koetut.filter(function (p) { return avautunut(p); }).length;
-  tilarivi.textContent = kokematta > 0
-    ? (kokematta === 1 ? 'Yksi luukku odottaa sinua.' : kokematta + ' luukkua odottaa sinua.')
-    : 'Olet käynyt kaikissa auki olevissa luukuissa.';
+  if (par.get('paiva')) {
+    tilarivi.textContent = 'Kehittäjätila: ' + n.getDate() + '. joulukuuta.';
+    return;
+  }
+  tilarivi.textContent = '';
 }
 
 /* ---------------------------------------------------------- arkki */
@@ -527,6 +578,26 @@ function paata() {
     tila.koetut.push(paiva);
     talleta('-koetut', tila.koetut);
   }
+  /* ⚠️ AINOA PAIKKA, JOSSA KALENTERI PUHUU KAUPASTA. Luukkujen sisällä ei
+     ole linkkejä eikä mainoksia; jouluaaton loppukortti on se poikkeus, ja
+     se tulee vasta kun koko tarina on luettu. EI 1.12. ehtoa — kortti seuraa
+     tarinan loppua, ei kalenteria.
+     📝 Teksti on luonnos: Marko sopii lopullisen sanamuodon. */
+  if (paiva === 24) {
+    var kortti = document.createElement('div');
+    kortti.className = 'loppukortti';
+    kortti.innerHTML =
+      '<h3>Tehtaan tarina jatkuu pöydällä</h3>'
+      + '<p>Basso ja Poksi pelaavat mielellään uudelleen — nyt sinun kanssasi.</p>'
+      + '<p class="loppukortti__linkit">'
+      + '<a href="https://pizzalove.fi">Tutustu Pizza Love -peleihin</a>'
+      + '<a href="https://merkitysten.fi/shop/">Kauppaan</a></p>'
+      + '<p class="loppukortti__nimi">'
+      + '<a href="https://merkitysten.fi" aria-label="Merkitysten">'
+      + '<img src="kuvat/merkitysten-logo.svg" alt="" width="314" height="110"></a></p>';
+    virta().appendChild(kortti);
+  }
+
   var loppu = document.createElement('div');
   loppu.className = 'vuoro__apu vuoro__apu--loppu';
   var n = document.createElement('button');
@@ -772,6 +843,8 @@ function koeAjo() {
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     vaite(repliikkiMitattu, 'hahmon vastauksen säilymistä ei mitattu kertaakaan');
     vaite(tuotosMitattu, 'lapsen tuotoksen säilymistä ei mitattu kertaakaan');
+    vaite(linkkiMitattu, 'luukkujen linkittömyyttä ei mitattu kertaakaan');
+    vaite(korttiMitattu, 'jouluaaton loppukorttia ei mitattu kertaakaan');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')
@@ -800,6 +873,24 @@ function koeAjo() {
         + 'napautuksin (jäljellä: ' + (jaljella || 'ei nappeja') + '; palaute: '
         + ((sisus.querySelector('.palaute') || {}).textContent || '—').slice(0, 60) + ')');
       vaite(koettu(paiva), 'luukku ' + paiva + ': luukku ei merkitty koetuksi');
+      /* ⚠️ LUUKUN SISÄLLÄ EI OLE LINKKEJÄ EIKÄ MAINOKSIA (Marko 29.11.2026).
+         Ainoa poikkeus on jouluaaton loppukortti, joka tulee vasta koko
+         tarinan jälkeen. */
+      var linkit = Array.prototype.slice.call(sisus.querySelectorAll('a'))
+        .filter(function (a) { return !a.closest('.loppukortti'); });
+      linkkiMitattu = true;
+      vaite(linkit.length === 0, 'luukku ' + paiva + ': arkissa on ' + linkit.length
+            + ' linkkiä («' + ((linkit[0] || {}).textContent || '').slice(0, 30) + '»)');
+      if (paiva === 24) {
+        korttiMitattu = true;
+        var kortti = sisus.querySelector('.loppukortti');
+        vaite(!!kortti, 'luukku 24: jouluaaton loppukorttia ei tullut');
+        vaite(!!kortti && kortti.querySelectorAll('a').length >= 2,
+              'luukku 24: loppukortista puuttuvat linkit');
+      } else {
+        vaite(!sisus.querySelector('.loppukortti'),
+              'luukku ' + paiva + ': loppukortti tuli ennen jouluaattoa');
+      }
       /* ⚠️ HAHMON VASTAUS EI SAA KADOTA. Tiivistys pyyhki paneelin, ja Poksin
          repliikki lapsen omaan valintaan hävisi sen mukana (luukut 2, 3, 5, 6). */
       if (viimeRepliikki) {
@@ -857,6 +948,7 @@ function koeAjo() {
      kuutena palana — lapsi, joka laskee palat, sai kuusi. Mitataan KESKEN
      kävelyn: valmiit kymppipizzat ovat näkyvissä vain silloin. */
   var viimeRepliikki = null, repliikkiMitattu = false, tuotosMitattu = false;
+  var linkkiMitattu = false, korttiMitattu = false;
   var kymppiMitattu = false;
   function kymppikuva(paiva) {
     Array.prototype.slice.call(sisus.querySelectorAll('.valmispizza'))
@@ -985,6 +1077,7 @@ function koeAjo() {
 /* ---------------------------------------------------------- käynnistys */
 var vihjenappi = document.getElementById('vihjenappi');
 if (vihjenappi) vihjenappi.addEventListener('click', naytaVihje);
+kytkeValikko();
 piirraLauta();
 if (par.get('koe') === '1') {
   // Kuvien lataus ei saa estää itsetestiä.

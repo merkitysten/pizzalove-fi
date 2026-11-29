@@ -190,6 +190,13 @@ MUTAATIOT = [
      '  if (KOE) return;\n  try { localStorage.setItem(',
      '  try { localStorage.setItem('),
 
+    # Jouluaaton loppukortti on ainoa paikka, jossa kalenteri puhuu kaupasta,
+    # ja se tulee vasta koko tarinan jalkeen (Marko 29.11.2026).
+    ('loppukortti tulee ennen jouluaattoa',
+     'kalenteri.js',
+     '  if (paiva === 24) {\n    var kortti = document.createElement',
+     '  if (paiva >= 1) {\n    var kortti = document.createElement'),
+
     # Tiivistys pyyhki paneelin, ja hahmon vastaus lapsen omaan valintaan
     # katosi sen mukana — luukun 2 pedagoginen ydin (mitattu 29.11.2026).
     ('hahmon repliikki katoaa tiivistykseen',
