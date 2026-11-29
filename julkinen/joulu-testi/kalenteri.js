@@ -19,6 +19,14 @@ var T = window.TARINA;
 var AVAIN = 'pl-joulu-2026-v2';
 var par = new URLSearchParams(location.search);
 
+/* ⚠️ ITSETESTI EI SAA KOSKEA LAPSEN KALENTERIIN. Ajo avaa luukut ja
+   kirjoittaa toiveen; aiemmin se palautti tilan vasta lopuksi, mutta
+   palautus on tapahtuma eika saanto — sivun sulkeminen kesken ajon
+   (ajo kestaa ~30 s) jatti kalenterin auki. Mitattu livena 29.11.2026:
+   selaimeen jai `avatut: [1..24]`. Nyt `?koe=1` ei kirjoita lainkaan,
+   eika lue mitaan — jolloin koe myos alkaa aina samasta tilasta. */
+var KOE = par.get('koe') === '1';
+
 var tila = {
   avatut:   lue('-avatut', []),
   koetut:   lue('-koetut', []),
@@ -31,13 +39,29 @@ var tila = {
 /* localStorage voi heittää yksityisessä selauksessa. Sivun on toimittava
    silloinkin: muisti katoaa, tarina ei. */
 function lue(nimi, oletus) {
+  if (KOE) return oletus;
   try {
     var s = localStorage.getItem(AVAIN + nimi);
     return s === null ? oletus : JSON.parse(s);
   } catch (e) { return oletus; }
 }
 function talleta(nimi, arvo) {
+  if (KOE) return;
   try { localStorage.setItem(AVAIN + nimi, JSON.stringify(arvo)); } catch (e) {}
+}
+
+/* Kuva lapsen omasta kalenterista. Itsetesti vertaa tata alusta loppuun:
+   jos kuva muuttui, koe kirjoitti jonnekin minne se ei saa. Yksityisessa
+   selauksessa luku heittaa — silloin mitaan ei voi kirjoittaakaan. */
+function varastoKuva() {
+  try {
+    var o = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k.indexOf(AVAIN) === 0) o.push(k + '=' + localStorage.getItem(k));
+    }
+    return o.sort().join('|');
+  } catch (e) { return 'EI MITATTAVISSA'; }
 }
 
 /* ---------------------------------------------------------- aika */
@@ -607,6 +631,7 @@ function koeAjo() {
   // 5 · jokainen luukku piirtyy, ja jokaisessa vuorossa on avustettu
   //     eteneminen. Tama avaa luukut oikeasti — se on ainoa tapa nahda,
   //     etta tehtava ylipaataan piirtyy.
+  var varastoAlussa = varastoKuva();
   var pKoetut = tila.koetut.slice(), pAvatut = tila.avatut.slice(), pToive = tila.toive;
   var haku = par.get;
   par.get = function (k) { return k === 'kaikki' ? '1' : haku.call(par, k); };
@@ -678,6 +703,8 @@ function koeAjo() {
   function lopeta() {
     tila.koetut = pKoetut; tila.avatut = pAvatut; tila.toive = pToive;
     talleta('-koetut', pKoetut); talleta('-avatut', pAvatut); talleta('-toivepizza', pToive);
+    vaite(varastoKuva() === varastoAlussa,
+          'itsetesti kirjoitti lapsen kalenteriin (luukut jaisivat auki)');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')

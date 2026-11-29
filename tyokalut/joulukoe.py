@@ -182,6 +182,14 @@ MUTAATIOT = [
     # Tyoryhman ohjausmerkinnat (osan otsikko, tunnetila) eivat kuulu
     # lapselle. Nain luukun 7 loppuun oli paassyt «# OSA II – PIENI IHME»
     # ja tunnetilaluettelo (mitattu 29.11.2026).
+    # Itsetesti avaa luukut ja kirjoittaa toiveen. Ilman tata porttia se
+    # kirjoitti lapsen omaan kalenteriin — mitattu livena 29.11.2026:
+    # selaimeen jai `avatut: [1..24]`, eli koko tarina auki kerralla.
+    ('itsetesti kirjoittaa lapsen kalenteriin',
+     'kalenteri.js',
+     '  if (KOE) return;\n  try { localStorage.setItem(',
+     '  try { localStorage.setItem('),
+
     ('osan tunnetila vuotaa lapsen naytolle',
      'tarina.js',
      'Sen kainalossa näytti olevan paperikäärö.',

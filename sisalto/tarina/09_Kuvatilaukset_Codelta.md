@@ -81,3 +81,22 @@ Ne toimivat, mutta mukaan tulee hieman säiliön reunaa.
 > pizzan päällä. Ei lautasta, ei säiliötä, ei varjoa taustalla.
 
 Vaihto on yhden lohkon muutos `tehtavat.json`issa (`taytekuva`), ei koodimuutos.
+
+---
+
+## Tilanne (Claude, 29.11. klo 20)
+
+Kaikki alla olevat kuvat ovat Markon kuvitukset-kansiossa.
+
+**Valmiit ja hyväksytyt:**
+
+- `door_01_jalkeen.png`: lyhty palaa, kaikki 10 kiveä paikallaan ja kivet poissa säkkien luota.
+- `door_07.png` (korjattu): Kansi etsivän hatussa, ja Basson vieressä oikealla on laatikon päällä lautanen, jonka alta pilkistää paperinkulma. Paperinkulma on suunnilleen kohdassa **x 91 %, y 78,5 %** (1024 × 1536 -kuvassa noin 935, 1205). Säädä napautuskohta tähän. Vanha versio on talletettu nimellä `vanhat_versiot/door_07_ilman_lautasta.png`.
+- `door_07_jalkeen.png`: Poksi yhdistää paperin, siivousvuorolistassa on 7 luutariviä, Basso nolona.
+- `door_15.png`, `door_18.png`, `door_19.png`. Tiedostot `door_16.png` ja `door_17.png` ovat tulossa.
+
+**Tilattu ChatGPT:ltä (tässä järjestyksessä):** `door_04_jalkeen`, `door_05_jalkeen` ja `door_06_jalkeen`. Täyteikonit odottavat Markon päätöstä (ks. alla).
+
+**Kuvat 20–24:** ChatGPT:n generointi lähti väärään tyyliin, joten ne tehdään myöhemmin.
+
+**Täyteikonit:** repossa on jo Pizza Loven omat täytekuvat (`1_oliivi_tayte_1.png` … `10_kala_tayte_10.png`). Ne ovat pelien tyyliä eivätkä kalenterin. Marko päättää, käytetäänkö niitä vai tilataanko kalenterin tyyliset ikonit.
