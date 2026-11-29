@@ -14,70 +14,150 @@
       "nimi": "oliivi",
       "osittain": "oliivia",
       "vari": "#141414",
-      "merkki": "⚫"
+      "merkki": "⚫",
+      "rajaus": {
+        "x": 10,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "musta",
+      "varinimi_gen": "mustan"
     },
     {
       "arvo": 2,
       "nimi": "tomaatti",
       "osittain": "tomaattia",
       "vari": "#e03127",
-      "merkki": "🍅"
+      "merkki": "🍅",
+      "rajaus": {
+        "x": 120,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "punainen",
+      "varinimi_gen": "punaisen"
     },
     {
       "arvo": 3,
       "nimi": "ananas",
       "osittain": "ananasta",
       "vari": "#f2c21b",
-      "merkki": "🍍"
+      "merkki": "🍍",
+      "rajaus": {
+        "x": 225,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "keltainen",
+      "varinimi_gen": "keltaisen"
     },
     {
       "arvo": 4,
       "nimi": "sinihomejuusto",
       "osittain": "sinihomejuustoa",
       "vari": "#4a7bd4",
-      "merkki": "🧀"
+      "merkki": "🧀",
+      "rajaus": {
+        "x": 328,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "sininen",
+      "varinimi_gen": "sinisen"
     },
     {
       "arvo": 5,
       "nimi": "katkarapu",
       "osittain": "katkarapuja",
       "vari": "#f1832f",
-      "merkki": "🦐"
+      "merkki": "🦐",
+      "rajaus": {
+        "x": 432,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "oranssi",
+      "varinimi_gen": "oranssin"
     },
     {
       "arvo": 6,
       "nimi": "munakoiso",
       "osittain": "munakoisoa",
       "vari": "#7d3fa4",
-      "merkki": "🍆"
+      "merkki": "🍆",
+      "rajaus": {
+        "x": 535,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "violetti",
+      "varinimi_gen": "violetin"
     },
     {
       "arvo": 7,
       "nimi": "rucola",
       "osittain": "rucolaa",
       "vari": "#3da84f",
-      "merkki": "🌿"
+      "merkki": "🌿",
+      "rajaus": {
+        "x": 638,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "vihreä",
+      "varinimi_gen": "vihreän"
     },
     {
       "arvo": 8,
       "nimi": "herkkusieni",
       "osittain": "herkkusieniä",
       "vari": "#8d6440",
-      "merkki": "🍄"
+      "merkki": "🍄",
+      "rajaus": {
+        "x": 740,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "ruskea",
+      "varinimi_gen": "ruskean"
     },
     {
       "arvo": 9,
       "nimi": "kinkku",
       "osittain": "kinkkua",
       "vari": "#f29ac0",
-      "merkki": "🥩"
+      "merkki": "🥩",
+      "rajaus": {
+        "x": 843,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "pinkki",
+      "varinimi_gen": "pinkin"
     },
     {
       "arvo": 10,
       "nimi": "kala",
       "osittain": "kalaa",
       "vari": "#2ab6bd",
-      "merkki": "🐟"
+      "merkki": "🐟",
+      "rajaus": {
+        "x": 924,
+        "y": 1258,
+        "w": 100,
+        "h": 100
+      },
+      "varinimi": "turkoosi",
+      "varinimi_gen": "turkoosin"
     }
   ],
   "vaiheet": [
@@ -127,7 +207,7 @@
     "1": [
       {
         "laji": "kivet",
-        "ohje": "Etsi kolme puuttuvaa valokiveä ja napauta ne lyhtyyn.",
+        "ohje": "Etsi valokivet kuvasta ja napauta ne lyhtyyn.",
         "paikalla": [
           1,
           2,
@@ -156,22 +236,19 @@
             "y": 0.938,
             "vihje": "Jotain kimaltaa kalasäiliön alla."
           }
-        ]
+        ],
+        "kuittaus": "Lyhty syttyi."
       }
     ],
     "2": [
       {
         "laji": "toivepizza",
-        "ohje": "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta."
+        "ohje": "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta.",
+        "kuittaus": "Toivepizzasi on muistissa."
       },
       {
         "laji": "ennuste",
-        "ohje": "Montako jälkeä seuraavassa ryhmässä on?",
-        "ryhmat": [
-          1,
-          2,
-          4
-        ],
+        "ohje": "Valitse ennusteesi ja nosta sitten pahvinpala.",
         "valinnat": [
           5,
           6,
@@ -181,20 +258,21 @@
         ],
         "paljastus": 8,
         "napautus": {
-          "x": 0.655,
-          "y": 0.47,
-          "teksti": "Työnnä kaappia"
+          "x": 0.671,
+          "y": 0.895,
+          "teksti": "Nosta pahvinpala"
         },
         "vastaukset": {
           "7": "– Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.",
           "muu": "– Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla."
-        }
+        },
+        "kuittaus": "Pahvinpala on nostettu."
       }
     ],
     "3": [
       {
         "laji": "valinta",
-        "ohje": "Kuinka monta kummitusta Pahvin sisällä asuu?",
+        "ohje": "Valitse vastaus.",
         "valinnat": [
           {
             "tunnus": "3",
@@ -223,7 +301,8 @@
         },
         "paattaa": [
           "ei"
-        ]
+        ],
+        "kuittaus": "Poksi jäi miettimään."
       }
     ],
     "4": [
@@ -234,22 +313,24 @@
           4,
           8,
           16
-        ]
+        ],
+        "kuittaus": "Kolme pizzaa koossa."
       }
     ],
     "5": [
       {
         "laji": "kymppi",
-        "ohje": "Muodosta täytteistä arvo kymmenen niin monella tavalla kuin keksit.",
+        "ohje": "Muodosta täytteistä arvo kymmenen.",
         "tavoite": 10,
         "poksinTapa": "– Minä tein sen näin.",
-        "oliivikysymys": "– Entä oliivi? Löytyykö sille pari?"
+        "oliivikysymys": "– Entä oliivi? Löytyykö sille pari?",
+        "kuittaus": "Kympit tehty."
       }
     ],
     "6": [
       {
         "laji": "imurit",
-        "ohje": "Montako tomaattia ensimmäiselle apinalle jäi?",
+        "ohje": "Katso, mitä imurit tekevät.",
         "alku": 8,
         "imut": [
           3,
@@ -265,13 +346,14 @@
           6,
           7,
           8
-        ]
+        ],
+        "kuittaus": "Imurit pysähtyivät."
       }
     ],
     "7": [
       {
         "laji": "paivat",
-        "ohje": "Montako päivää puuttuu? Etsi sitten paperin toinen puolikas.",
+        "ohje": "Valitse ja etsi sitten paperin toinen puolikas.",
         "nakyvat": [
           "maanantai",
           "tiistai",
@@ -299,91 +381,109 @@
           "x": 0.624,
           "y": 0.672,
           "teksti": "Basson taskusta pilkistävä paperi"
-        }
+        },
+        "kuittaus": "Paperin palat yhdistetty."
       }
     ],
     "8": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "9": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "10": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "11": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "12": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "13": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "14": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "15": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "16": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "17": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "18": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "19": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "20": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "21": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "22": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ],
     "23": [],
     "24": [
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       },
       {
-        "laji": "kertomus"
+        "laji": "kertomus",
+        "kuittaus": "Tarina jatkuu."
       }
     ]
   },
@@ -532,5 +632,15 @@
       "y": 0.947,
       "mika": "alaputkisto"
     }
-  ]
+  ],
+  "taytekuva": {
+    "_lue": [
+      "Taytteiden kuvat rajataan vaihekuvasta 1 (altaiden rivi).",
+      "Lahde on sama kuvitus kuin taustalla, joten tyyli tasmaa.",
+      "ChatGPT voi myohemmin tehda lapinakyvat ikonit; silloin",
+      "vaihdetaan vain tama lohko eika muuta."
+    ],
+    "lahde": "01_ahneuden_varjo",
+    "leveys": 180
+  }
 }

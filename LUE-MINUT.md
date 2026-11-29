@@ -16,7 +16,8 @@ Taustalla: `../Hankehakemukset/pizzalove_fi_TOIMEKSIANTO.md`.
 | `korttisaannot.py` | korttipelin säännöt A4-PDF:nä kielikohtaisesti (`julkinen/pdf/`) |
 | `tyokalut/tarina.py` | **joulukalenterin muunnin.** Lukee `sisalto/tarina/kasikirjoitus.md`:n (tarinan ainoa lähde, Markon muokattava) + `tehtavat.json`:n, muuntaa kuvat webp:ksi → `julkinen/joulu-testi/tarina.js`. **Tarinatekstiä ei kirjoiteta koodiin** |
 | `sisalto/tarina/` | käsikirjoitus v2 ja sen ohjeet. **Muokkaa käsikirjoitusta täällä** ja aja `tarina.py` — sivu päivittyy |
-| `sisalto/tarina/tehtavat.json` | mitä lapsi tekee `[[LAPSEN VUORO]]` -kohdassa: tehtävän laji, luukkujen paikat kuvassa, täytteiden arvot ja värit |
+| `sisalto/tarina/tehtavat.json` | mitä lapsi tekee `[[LAPSEN VUORO]]` -kohdassa: tehtävän laji, luukkujen paikat kuvassa, täytteiden arvot, värit ja kuvarajaukset |
+| `sisalto/tarina/09_Kuvatilaukset_Codelta.md` | valmiit kehotteet ChatGPT:lle puuttuvista kuvista. **Jälkeen-kuva alkaa toimia ilman koodimuutosta** heti kun `door_XX_jalkeen.png` on kuvakansiossa ja `tarina.py` ajettu |
 | `tyokalut/joulukoe.py` | vartija: data + sivun oma `?koe=1` päättömässä Chromessa, **mukana läpikävely jossa kaikki 24 luukkua napautetaan loppuun**. `--mutaatiot` |
 | `julkinen/joulu-testi/` | **uusi tarinakalenteri, Markon hyväksyttävänä.** Pizzatehtaan kadonnut sydän. `?kaikki=1` avaa kaiken, `?paiva=N` teeskentelee joulukuun päivää. **Suomeksi, ei kielivalikossa** |
 | `julkinen/joulu/` | **livenä oleva pulmakalenteri (3.11.2026).** Ei kosketa ennen kuin uusi hyväksytään |

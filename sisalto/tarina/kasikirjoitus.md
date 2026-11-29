@@ -90,13 +90,13 @@ Lattialta löytyi vain repaleinen pahvinpala ja muutama jauhossa näkyvä jälki
 
 Basso tutki jälkiä tarkasti.
 
-Ne muodostivat kummallisen lukujonon. Ensimmäisessä ryhmässä oli yksi jälki, seuraavassa kaksi ja sitten neljä. Seuraavan ryhmän kohdalla jäljet katosivat vanhan kaapin taakse.
+Ne muodostivat kummallisen lukujonon. Ensimmäisessä ryhmässä oli yksi jälki, seuraavassa kaksi ja sitten neljä. Seuraavan ryhmän päällä lojui repaleinen pahvinpala.
 
-– Montako jälkeä kaapin takana on? Basso mietti.
+– Montako jälkeä pahvinpalan alla on? Basso mietti.
 
-[[LAPSEN VUORO: Lapsi ennustaa, montako jälkeä seuraavassa ryhmässä on. Sitten lapsi napauttaa kaappia, ja kuva vaihtuu jälkeen-kuvaan, jossa kaappi on työnnetty sivuun ja esiin tulee kahdeksan jäljen ryhmä. Sarjaa 1, 2, 4 voi jatkaa monella järkevällä säännöllä. Jos lapsi ennusti seitsemän, Poksi sanoo: ”Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.” Muu luku: ”Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla.” Ei koskaan väärin-palautetta.]]
+[[LAPSEN VUORO: Lapsi ennustaa, montako jälkeä seuraavassa ryhmässä on. Sitten lapsi napauttaa pahvinpalaa, ja avautuu lähikuva, jossa pahvinpala on nostettu ja sen alta paljastuu kahdeksan jäljen ryhmä. Sarjaa 1, 2, 4 voi jatkaa monella järkevällä säännöllä. Jos lapsi ennusti seitsemän, Poksi sanoo: ”Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.” Muu luku: ”Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla.” Ei koskaan väärin-palautetta.]]
 
-Kaapin takana oli kahdeksan jälkeä. Ne johtivat kohti tehtaan vanhimpia portaita.
+Pahvinpalan alla oli kahdeksan jälkeä. Niistä jäljet jatkuivat kohti tehtaan vanhimpia portaita.
 
 Kansi kalpeni.
 
@@ -709,6 +709,10 @@ Pahvi kertoi nähneensä, kuinka tehtaan väki oli alkanut riidellä reseptistä
 Pahvi oli vienyt reseptin turvaan.
 
 – Yritin kertoa muille, mitä oli tapahtumassa. Kukaan ei kuunnellut. Lopulta he alkoivat pelätä minua.
+
+– Entä ne jäljet? Basso kysyi. – Miksi niitä tuli aina kaksi kertaa enemmän?
+
+– Halusin, että minut löytää joku, joka ajattelee eikä vain usko huhuja, Pahvi sanoi.
 
 Pahvi levitti käärön pöydälle.
 

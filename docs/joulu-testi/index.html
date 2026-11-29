@@ -14,7 +14,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Pizzatehtaan kadonnut sydän</title>
 <meta name="description" content="24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.">
-<link rel="stylesheet" href="kalenteri.css?v=20261129a">
+<link rel="stylesheet" href="kalenteri.css?v=20261129b">
 </head>
 <body>
 
@@ -44,9 +44,14 @@
   </div>
 </main>
 
+<p class="vihjerivi">
+  <button class="vihjenappi" id="vihjenappi">Missä tämän päivän luukku on?</button>
+</p>
+
 <nav class="lista" id="lista" aria-label="Luukut luettelona">
-  <!-- sama 24 luukkua tekstilistana: kuvasta etsiminen on leikkiä,
-       mutta se ei saa olla ainoa tie sisään. -->
+  <!-- ⚠️ EI NÄKYVISSÄ: numerolista veisi etsimisen, joka on osa leikkiä.
+       Lista on silti olemassa ruudunlukijalle ja näppäimistölle, ja
+       focus tuo sen näkyviin. -->
 </nav>
 
 <dialog id="arkki" class="arkki" aria-labelledby="arkkiOtsikko">
@@ -62,8 +67,8 @@
 
 <!-- tarina.js on GENEROITU: tyokalut/tarina.py lukee
      sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
-<script src="tarina.js?v=20261129a"></script>
-<script src="tehtavat.js?v=20261129a"></script>
-<script src="kalenteri.js?v=20261129a"></script>
+<script src="tarina.js?v=20261129b"></script>
+<script src="tehtavat.js?v=20261129b"></script>
+<script src="kalenteri.js?v=20261129b"></script>
 </body>
 </html>

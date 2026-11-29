@@ -56,6 +56,12 @@ LAATU = 80
 PAIVA = re.compile(r'^##\s+(\d+)\.\s*joulukuuta\s*[–—-]\s*(.+?)\s*$', re.M)
 OSA = re.compile(r'^#\s+(OSA\s+.+?)\s*$', re.M)
 MERKINTA = re.compile(r'\[\[(LAPSEN VUORO|VARAPOLKU)\s*:?(.*?)\]\]', re.S)
+# ⚠️ OSAN OTSIKKO JA TUNNETILA EIVAT KUULU LAPSELLE. Ne ovat
+# kasikirjoituksen keskella, siis paivan tekstin seassa: «# OSA II – PIENI
+# IHME» ja «*Tunnetila: epaily, seikkailunhalu...*» ovat tyoryhman
+# ohjausmerkintoja. Ilman tata luukun 7 loppuun tuli naytolle osan otsikko
+# ja tunnetilaluettelo (mitattu 29.11.2026).
+OHJAUSRIVI = re.compile(r'^(#\s+OSA\s+.*|\*Tunnetila:.*\*)\s*$', re.M)
 
 
 # ------------------------------------------------------------------ teksti
@@ -100,7 +106,7 @@ def jasenna(lahde):
     osumat = list(PAIVA.finditer(lahde))
     for n, m in enumerate(osumat):
         loppu = osumat[n + 1].start() if n + 1 < len(osumat) else len(lahde)
-        runko = lahde[m.end():loppu]
+        runko = OHJAUSRIVI.sub('', lahde[m.end():loppu])
         osat, vuoroja, varapolku = [], 0, None
         kohta = 0
         for merkinta in MERKINTA.finditer(runko):
@@ -171,7 +177,10 @@ def tarkista(paivat, tehtavat):
     for p in paivat:
         for o in p['osat']:
             if o['laji'] == 'tarina' and ('LAPSEN VUORO' in o['html']
-                                          or 'VARAPOLKU' in o['html']):
+                                          or 'VARAPOLKU' in o['html']
+                                          or 'Tunnetila:' in o['html']
+                                          or 'OSA I' in o['html']
+                                          or 'OSA V' in o['html']):
                 v.append('luukku %d: ohjemerkinta vuotaa nakyvaan tekstiin'
                          % p['paiva'])
 
@@ -190,6 +199,9 @@ def tarkista(paivat, tehtavat):
     taytteet = tehtavat.get('taytteet', [])
     if [t['arvo'] for t in taytteet] != list(range(1, 11)):
         v.append('taytteiden arvot eivat ole 1-10 jarjestyksessa')
+    for t in taytteet:
+        if not t.get('rajaus'):
+            v.append('tayte %s: rajaus puuttuu, kuvaa ei voi tehda' % t.get('nimi'))
 
     paikat = tehtavat.get('luukkupaikat', [])
     if sorted(x['paiva'] for x in paikat) != list(range(1, 25)):
@@ -233,6 +245,41 @@ def muunna(sisaan, ulos, leveys, pakota):
            '-resize', str(leveys), '0', sisaan, '-o', ulos]
     subprocess.run(aja, check=True)
     return True
+
+
+def taytekuvat(tehtavat, lahde, pakota):
+    """Kymmenen taytetta rajattuna samasta kuvituksesta kuin tausta.
+
+    ⚠️ Rajaus EIKA oma ikoni, koska tyylin on tasmattava taustaan: piirretty
+    tomaatti ja viivapiirros samalla pizzalla nayttaisivat kahdelta eri
+    pelilta. Kun ChatGPT tekee lapinakyvat ikonit, vaihdetaan vain
+    `taytekuva`-lohko `tehtavat.json`issa."""
+    asetus = tehtavat.get('taytekuva')
+    if not asetus or not lahde:
+        return {}, []
+    sisaan = os.path.join(lahde, asetus['lahde'] + '.png')
+    if not os.path.isfile(sisaan):
+        return {}, ['taytekuvien lahde puuttuu: ' + sisaan]
+    kuvat, virheet = {}, []
+    for t in tehtavat['taytteet']:
+        r = t.get('rajaus')
+        if not r:
+            continue
+        nimi = 'tayte-%02d.webp' % t['arvo']
+        ulos = os.path.join(KUVAKOHDE, nimi)
+        if os.path.isfile(ulos) and not pakota \
+                and os.path.getmtime(ulos) >= os.path.getmtime(sisaan):
+            kuvat[t['arvo']] = nimi
+            continue
+        aja = ['cwebp', '-quiet', '-q', '90',
+               '-crop', str(r['x']), str(r['y']), str(r['w']), str(r['h']),
+               '-resize', str(asetus['leveys']), '0', sisaan, '-o', ulos]
+        try:
+            subprocess.run(aja, check=True)
+            kuvat[t['arvo']] = nimi
+        except (OSError, subprocess.CalledProcessError) as e:
+            virheet.append('tayte %d: cwebp epaonnistui: %s' % (t['arvo'], e))
+    return kuvat, virheet
 
 
 def kuvat_kuntoon(paivat, tehtavat, lahde, pakota):
@@ -281,7 +328,7 @@ def kuvat_kuntoon(paivat, tehtavat, lahde, pakota):
 
 # ------------------------------------------------------------------ kirjoitus
 
-def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat):
+def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
     luukut = []
     for p in sorted(paivat, key=lambda x: x['paiva']):
         tehtava_lista = list(tehtavat['luukut'][str(p['paiva'])])
@@ -318,7 +365,8 @@ def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat):
         'versio': 2,
         'paikkamerkit': {k: v for k, v in tehtavat['paikkamerkit'].items()
                          if not k.startswith('_')},
-        'taytteet': tehtavat['taytteet'],
+        'taytteet': [dict(t, kuva=tkuvat.get(t['arvo']),
+                          rajaus=None) for t in tehtavat['taytteet']],
         'vaiheet': vaiheet,
         'paikat': tehtavat['luukkupaikat'],
         'luukut': luukut,
@@ -361,16 +409,20 @@ def main():
             print('     ' + p)
     vaihekuvat, paivakuvat, jalkeenkuvat, kuvavirheet, tehty, ohi = \
         kuvat_kuntoon(paivat, tehtavat, lahdekansio, pakota)
+    tkuvat, tvirheet = taytekuvat(tehtavat, lahdekansio, pakota)
+    kuvavirheet += tvirheet
     for x in kuvavirheet:
         print('🔴 ' + x)
     puuttuu = [p['paiva'] for p in paivat if p['paiva'] not in paivakuvat]
-    print('Kuvat: %d vaihetta, %d paivakuvaa (+%d jalkeen-kuvaa) · %d muunnettu, %d ennallaan'
-          % (len(vaihekuvat), len(paivakuvat), len(jalkeenkuvat), tehty, ohi))
+    print('Kuvat: %d vaihetta, %d paivakuvaa (+%d jalkeen-kuvaa), %d taytetta '
+          '· %d muunnettu, %d ennallaan'
+          % (len(vaihekuvat), len(paivakuvat), len(jalkeenkuvat), len(tkuvat),
+             tehty, ohi))
     if puuttuu:
         print('       ilman omaa kuvaa: %s (naytetaan rajaus vaihekuvasta)'
               % ', '.join(str(x) for x in puuttuu))
 
-    koko = kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat)
+    koko = kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat)
     print('Kirjoitettu: %s (%.1f kt)' % (os.path.relpath(KOHDE, JUURI), koko / 1024.0))
     return 1 if kuvavirheet else 0
 

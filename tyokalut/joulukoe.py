@@ -171,13 +171,21 @@ MUTAATIOT = [
 
     ('kalenteri sanoo lapselle «vaarin»',
      'tehtavat.js',
-     "      kerro(palaute, 'Tämä pala ei ole tämän pizzan kokoinen. Kokeile toista pizzaa.');",
+     "      kerro(palaute, 'Pala liukui takaisin.');",
      "      kerro(palaute, 'Väärin!');"),
 
-    ('luukku 1 ei paase loppuun: lyhty vaatii nelja kivea',
+    ('luukku 1 ei paase loppuun: lyhty vaatii yhden kiven liikaa',
      'tehtavat.js',
-     '      if (loydetyt.length === 3) {',
-     '      if (loydetyt.length === 4) {'),
+     '        if (loydetyt.length === o.piilossa.length) {',
+     '        if (loydetyt.length === o.piilossa.length + 1) {'),
+
+    # Tyoryhman ohjausmerkinnat (osan otsikko, tunnetila) eivat kuulu
+    # lapselle. Nain luukun 7 loppuun oli paassyt «# OSA II – PIENI IHME»
+    # ja tunnetilaluettelo (mitattu 29.11.2026).
+    ('osan tunnetila vuotaa lapsen naytolle',
+     'tarina.js',
+     'Sen kainalossa näytti olevan paperikäärö.',
+     'Sen kainalossa näytti olevan paperikäärö.</p><p><em>Tunnetila: koe</em>'),
 ]
 
 

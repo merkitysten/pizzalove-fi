@@ -23,7 +23,8 @@ var tila = {
   avatut:   lue('-avatut', []),
   koetut:   lue('-koetut', []),
   toive:    lue('-toivepizza', null),
-  lauseke:  lue('-lauseke', null)
+  lauseke:  lue('-lauseke', null),
+  kympit:   lue('-kympit', [])
 };
 
 /* ---------------------------------------------------------- varasto */
@@ -138,11 +139,15 @@ function piirraLauta() {
   T.paikat.forEach(function (p) {
     var nappi = document.createElement('button');
     nappi.className = 'luukku';
-    nappi.textContent = p.paiva;
+    var nro = document.createElement('span');
+    nro.className = 'luukku__nro';
+    nro.textContent = p.paiva;
+    nappi.appendChild(nro);
     nappi.style.left = (p.x * 100) + '%';
     nappi.style.top  = (p.y * 100) + '%';
     var auki = avautunut(p.paiva);
     nappi.setAttribute('aria-label', luukunNimi(p.paiva, auki));
+    nappi.setAttribute('data-paiva', p.paiva);
     if (!auki) {
       nappi.classList.add('luukku--lukossa');
       nappi.disabled = true;
@@ -157,6 +162,25 @@ function piirraLauta() {
   piirraLista();
   paivitaLyhty();
   piirraTilarivi();
+}
+
+/* «Missä tämän päivän luukku on?» — luukut ovat tarkoituksella pieniä,
+   joten etsimisestä on päästävä myös eteenpäin. */
+function naytaVihje() {
+  var tanaan = nyt().getMonth() === 11 ? nyt().getDate() : 0;
+  var kohde = null;
+  T.paikat.forEach(function (p) {
+    if (!avautunut(p.paiva)) return;
+    if (p.paiva === tanaan || (kohde === null && !koettu(p.paiva))) kohde = p.paiva;
+  });
+  if (kohde === null) { kohde = 1; }
+  var nappi = kehys.querySelector('.luukku[data-paiva="' + kohde + '"]');
+  if (!nappi) return;
+  nappi.classList.remove('luukku--vihje');
+  void nappi.offsetWidth;            // pakota animaatio alkamaan alusta
+  nappi.classList.add('luukku--vihje');
+  nappi.scrollIntoView({ block: 'nearest' });
+  setTimeout(function () { nappi.classList.remove('luukku--vihje'); }, 3600);
 }
 
 function luukunNimi(paiva, auki) {
@@ -187,10 +211,19 @@ function piirraLista() {
   });
 }
 
-/* 24 porrasta, ei numeroa eikä pisteitä. */
+/* 24 porrasta, ei numeroa eikä pisteitä.
+   ⚠️ ENSIMMÄINEN LUUKKU SYTYTTÄÄ LYHDYN, eikä himmeästi: tasajaolla
+   luukku 1 antoi arvon 0,04 eikä eroa nähnyt. Siksi sytytys on 0,4 ja
+   loput 23 luukkua jakavat jäljellä olevan 0,6. */
 function paivitaLyhty() {
-  var osuus = tila.koetut.length / 24;
-  lyhty.style.setProperty('--valo', String(Math.min(1, osuus)));
+  var n = tila.koetut.length;
+  var valo = n === 0 ? 0 : Math.min(1, 0.4 + 0.6 * (n - 1) / 23);
+  var ennen = parseFloat(lyhty.style.getPropertyValue('--valo') || '0');
+  lyhty.style.setProperty('--valo', String(valo));
+  if (valo > ennen + 0.001) {
+    lyhty.classList.add('lyhty--valahtaa');
+    setTimeout(function () { lyhty.classList.remove('lyhty--valahtaa'); }, 900);
+  }
 }
 
 function piirraTilarivi() {
@@ -300,12 +333,19 @@ function jatka() {
   paata();
 }
 
+/* Tarina ja lapsen vuoro menevät SAMAAN säiliöön siinä järjestyksessä
+   kuin ne tapahtuvat. ⚠️ Jos vuoro lisätään #arkkiSisus-tasolle ja tarina
+   sen sisällä olevaan .sisus-lohkoon, kaikki paneelit valuvat tarinan
+   perään — ja juuri sitä lukujärjestystä tässä korjattiin. */
+function virta() {
+  return sisus.querySelector('.sisus') || sisus;
+}
+
 function lisaaTarina(html) {
   var d = document.createElement('div');
   d.className = 'tarina tarina--uusi';
   d.innerHTML = korvaaPaikkamerkit(html);
-  var s = sisus.querySelector('.sisus');
-  (s || sisus).appendChild(d);
+  virta().appendChild(d);
   vierita(d);
 }
 
@@ -328,27 +368,81 @@ function lisaaVuoro(o) {
   var nappi = document.createElement('button');
   nappi.className = 'nappi nappi--kevyt';
   nappi.textContent = 'Näytä, miten tarina jatkuu';
-  nappi.addEventListener('click', function () { vuoroValmis(kaari); });
+  nappi.addEventListener('click', function () {
+    vuoroValmis(kaari, o.kuittaus);
+  });
   apu.appendChild(nappi);
   kaari.appendChild(apu);
 
-  sisus.appendChild(kaari);
+  virta().appendChild(kaari);
   vierita(kaari);
 
   var tee = window.TEHTAVAT[o.tehtava || o.laji] || window.TEHTAVAT.kertomus;
-  tee(paikkaTeholle, o, nyky.luukku, function () { vuoroValmis(kaari); }, apuvalineet());
+  tee(paikkaTeholle, o, nyky.luukku, function () {
+    vuoroValmis(kaari, o.kuittaus);
+  }, apuvalineet());
 }
 
-function vuoroValmis(kaari) {
+function vuoroValmis(kaari, kuittaus) {
   // ⚠️ Tehtävä voi kutsua tämän viiveellä. Jos lapsi ehtii sulkea arkin
   // sillä välin, `nyky` on jo null — ja ilman tätä riviä sivu kaatuisi
   // juuri siinä kohdassa, jossa lapsi teki kaiken oikein.
   if (!nyky) return;
-  // Lukitaan vain tämän vuoron omat kontrollit, ei koko arkkia.
-  Array.prototype.slice.call(kaari.querySelectorAll('button, input'))
-    .forEach(function (e) { e.disabled = true; });
+  if (kaari.classList.contains('vuoro--tehty')) return;
+
+  // ⚠️ PANEELI TIIVISTYY. Kaikki napit katoavat — «En löydä», «Näytä,
+  // miten tarina jatkuu» ja valintanapit — ja tilalle jää yksi rivi siitä
+  // mitä tapahtui. Muuten lapsi jää katsomaan paneelia eikä huomaa, että
+  // tarina jatkui.
+  kaari.innerHTML = '';
+  kaari.classList.add('vuoro--tehty');
+  var merkki = document.createElement('span');
+  merkki.className = 'vuoro__merkki';
+  merkki.textContent = '✓';
+  merkki.setAttribute('aria-hidden', 'true');
+  var teksti = document.createElement('span');
+  teksti.className = 'vuoro__kuittaus';
+  teksti.textContent = kuittaus || 'Tarina jatkuu.';
+  kaari.appendChild(merkki);
+  kaari.appendChild(teksti);
+
   nyky.kohta++;
-  jatka();
+  // ⚠️ JÄLKEEN-KUVA VAIN LUUKUN VIIMEISEN VUORON JÄLKEEN. Luukussa 2 on
+  // kaksi vuoroa, ja kuva kuuluu jälkimmäiseen (pahvinpala nostetaan).
+  // Automaattinen näyttö ensimmäisen jälkeen paljastaisi jäljet ennen
+  // kuin lapsi on ehtinyt ennustaa.
+  var vuoroaJaljella = nyky.luukku.osat.slice(nyky.kohta)
+    .some(function (x) { return x.laji === 'vuoro'; });
+  if (vuoroaJaljella) { jatka(); return; }
+  naytaJalkeen(jatka);
+}
+
+/* ⚠️ RATKAISUN JÄLKEINEN KUVAMUUTOS. Jos luukulla on `door_XX_jalkeen`,
+   se näytetään lapsen teon jälkeen ennen jatkotekstiä. Tämä on yleinen
+   mekanismi: uusi jälkeen-kuva alkaa toimia ilman koodimuutosta heti kun
+   tiedosto on `kuvitukset/`-kansiossa. */
+function naytaJalkeen(sitten) {
+  if (!nyky || nyky.jalkeenNaytetty || !nyky.luukku.kuvaJalkeen) {
+    sitten();
+    return;
+  }
+  nyky.jalkeenNaytetty = true;
+  var kuva = document.getElementById('paivakuva');
+  if (!kuva) { sitten(); return; }
+  var rauhallinen = window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var uusi = new Image();
+  uusi.onload = uusi.onerror = function () {
+    kuva.src = 'kuvat/' + nyky.luukku.kuvaJalkeen;
+    kuva.classList.remove('paivakuva--koko');
+    if (!rauhallinen) {
+      kuva.classList.add('paivakuva--vaihtuu');
+      setTimeout(function () { kuva.classList.remove('paivakuva--vaihtuu'); }, 1150);
+    }
+    vierita(kuva);
+    setTimeout(sitten, rauhallinen ? 250 : 1150);
+  };
+  uusi.src = 'kuvat/' + nyky.luukku.kuvaJalkeen;
 }
 
 function paata() {
@@ -358,14 +452,13 @@ function paata() {
     talleta('-koetut', tila.koetut);
   }
   var loppu = document.createElement('div');
-  loppu.className = 'vuoro__apu';
-  loppu.style.margin = '20px 22px 0';
+  loppu.className = 'vuoro__apu vuoro__apu--loppu';
   var n = document.createElement('button');
   n.className = 'nappi';
   n.textContent = 'Sulje luukku';
   n.addEventListener('click', function () { arkki.close(); });
   loppu.appendChild(n);
-  sisus.appendChild(loppu);
+  virta().appendChild(loppu);
   vierita(loppu);
   piirraLauta();
 }
@@ -388,8 +481,21 @@ function apuvalineet() {
     tallennaLauseke: function (s) {
       tila.lauseke = s; talleta('-lauseke', s);
     },
+    // Luukku 5: lapsen tekemät kympit säilyvät, kun luukku avataan
+    // uudelleen — muuten oma työ katoaisi näkyvistä.
+    lueKympit: function () { return (tila.kympit || []).slice(); },
+    tallennaKympit: function (lista) {
+      tila.kympit = lista.slice(); talleta('-kympit', tila.kympit);
+    },
     luettelo: luettelo,
-    isoAlku: isoAlku
+    isoAlku: isoAlku,
+    // Tehtävä voi näyttää jälkeen-kuvan itse, jos se kuuluu keskelle
+    // vuoroa (luukku 2: pahvinpala nostetaan ennen Poksin repliikkiä).
+    naytaJalkeen: naytaJalkeen,
+    rauhallinen: function () {
+      return !!(window.matchMedia
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
   };
 }
 
@@ -428,8 +534,14 @@ function koeAjo() {
         vaite(!!window.TEHTAVAT[o.tehtava || o.laji],
               'luukku ' + l.paiva + ': tehtävää ' + o.tehtava + ' ei ole');
       } else {
+        // ⚠️ Työryhmän ohjausmerkinnät eivät kuulu lapselle: merkintä,
+        //    osan otsikko eikä osan tunnetila.
         vaite(o.html.indexOf('LAPSEN VUORO') < 0 && o.html.indexOf('VARAPOLKU') < 0,
               'luukku ' + l.paiva + ': ohjemerkintä vuotaa näkyviin');
+        vaite(o.html.indexOf('Tunnetila:') < 0,
+              'luukku ' + l.paiva + ': osan tunnetila vuotaa näkyviin');
+        vaite(!/OSA\s+[IVX]+\s/.test(o.html),
+              'luukku ' + l.paiva + ': osan otsikko vuotaa näkyviin');
       }
     });
   });
@@ -503,7 +615,8 @@ function koeAjo() {
     vaite(sisus.querySelectorAll('.tarina').length > 0,
           'luukku ' + l.paiva + ': tarina ei piirry');
     if (l.osat.some(function (o) { return o.laji === 'vuoro'; })) {
-      var v = sisus.querySelector('.vuoro');
+      var kaikki = sisus.querySelectorAll('.vuoro');
+      var v = kaikki[kaikki.length - 1];
       vaite(!!v, 'luukku ' + l.paiva + ': lapsen vuoro ei piirry');
       if (v) {
         var napit = Array.prototype.slice.call(v.querySelectorAll('button'));
@@ -532,6 +645,7 @@ function koeAjo() {
   //    askeleella — ja koe näyttäisi vihreältä mittaamatta mitään.
   tila.koetut = [];
   tila.toive = null;
+  tila.kympit = [];
   kavele(1, function () { varapolkuKoe(lopeta); });
 
   /* ⚠️ LUUKKU 24 ILMAN TALLENNETTUA TOIVETTA. Basso kysyy toiveen vasta
@@ -591,6 +705,19 @@ function koeAjo() {
       vaite(koettu(paiva), 'luukku ' + paiva + ': luukku ei merkitty koetuksi');
       vaite((sisus.innerText || '').toLowerCase().indexOf('väärin') < 0,
             'luukku ' + paiva + ': arkissa lukee «väärin»');
+      // ⚠️ LUKUJÄRJESTYS: tarinan jatko on tehdyn vuoron ALAPUOLELLA.
+      //    Jos se ilmestyy paneelin yläpuolelle, lapsi ei huomaa sitä.
+      var tehty = sisus.querySelector('.vuoro--tehty');
+      if (tehty) {
+        var jalkeen = false, osui = false;
+        Array.prototype.slice.call(virta().children).forEach(function (x) {
+          if (x === tehty) { osui = true; return; }
+          if (osui && x.classList.contains('tarina')) jalkeen = true;
+        });
+        vaite(jalkeen, 'luukku ' + paiva + ': tarinan jatko ei tule vuoron alle');
+        vaite(tehty.querySelectorAll('button').length === 0,
+              'luukku ' + paiva + ': tehdyssä vuorossa on vielä nappeja');
+      }
       if (arkki.open) arkki.close();
       kavele(paiva + 1, lopuksi);
     });
@@ -615,35 +742,38 @@ function koeAjo() {
     var taytteet = uudet('.tayte');
     var valinnat = uudet('.valinta');
     var palat = uudet('.pala');
-    var kymppeja = sisus.querySelectorAll('.kymppi').length;
+    var kymppeja = sisus.querySelectorAll('.valmispizza').length;
     var valittuja = sisus.querySelectorAll('.tayte--valittu').length;
 
     if (pisteet.length) { pisteet[0].click(); tehty = true; }
     else if (nappi('Työnnä kaappia')) { nappi('Työnnä kaappia').click(); tehty = true; }
     else if (palat.length) {
-      var maara = parseInt(palat[0].getAttribute('aria-label').replace(/\D+/g, ''), 10);
-      palat[0].click();
-      var sopii = function (x) {
-        return x.getAttribute('aria-label').indexOf('leikattu ' + maara + ' palaan') >= 0;
-      };
-      if (askel === 0) {
-        // ⚠️ TAHALLAAN VÄÄRÄ SIIRTO. Tämä on ainoa kohta, jossa maailma
-        //    kieltäytyy — ja siksi ainoa paikka, jossa «väärin» voisi
-        //    livahtaa tekstiin. Ilman tätä väitettä sanan voi kirjoittaa
-        //    palautteeseen eikä mikään huomaa.
-        var vaara = uudet('.pizza').filter(function (x) { return !sopii(x); })[0];
-        if (vaara) {
-          vaara.click();
-          var p = sisus.querySelector('.palaute');
-          vaite(p && p.textContent.length > 3,
-                'luukku 4: väärä siirto ei sano mitään');
-          vaite(p && p.textContent.toLowerCase().indexOf('väärin') < 0,
-                'luukku 4: väärästä siirrosta sanotaan «väärin»: ' + (p || {}).textContent);
-          tehty = true;
-        }
+      var maara = parseInt(palat[0].getAttribute('data-maara'), 10);
+      // ⚠️ TAHALLAAN VÄÄRÄ SIIRTO, kun jokin pohja on jo aloitettu. Se on
+      //    ainoa kohta, jossa maailma kieltäytyy — ja siksi ainoa paikka,
+      //    jossa «väärin» voisi livahtaa tekstiin.
+      var aloitettu = uudet('.pizza').filter(function (x) {
+        var k = x.getAttribute('data-kulma');
+        return k && parseInt(k, 10) !== maara;
+      })[0];
+      if (!nyky.vaaraTehty && aloitettu) {
+        nyky.vaaraTehty = true;
+        palat[0].click();
+        aloitettu.click();
+        var pal = sisus.querySelector('.palaute');
+        vaite(pal && pal.textContent.length > 3,
+              'luukku 4: väärä siirto ei sano mitään');
+        vaite(pal && pal.textContent.toLowerCase().indexOf('väärin') < 0,
+              'luukku 4: väärästä siirrosta sanotaan «väärin»: ' + (pal || {}).textContent);
+        palat[0].click();        // vapauta valinta
+        tehty = true;
       }
       if (!tehty) {
-        var kohde = uudet('.pizza').filter(sopii)[0];
+        palat[0].click();
+        var kohde = uudet('.pizza').filter(function (x) {
+          var k = x.getAttribute('data-kulma');
+          return k === '' || parseInt(k, 10) === maara;
+        })[0];
         if (kohde) { kohde.click(); tehty = true; }
       }
     }
@@ -686,6 +816,8 @@ function koeAjo() {
 }
 
 /* ---------------------------------------------------------- käynnistys */
+var vihjenappi = document.getElementById('vihjenappi');
+if (vihjenappi) vihjenappi.addEventListener('click', naytaVihje);
 piirraLauta();
 if (par.get('koe') === '1') {
   // Kuvien lataus ei saa estää itsetestiä.
