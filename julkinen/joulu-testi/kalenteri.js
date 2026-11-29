@@ -705,6 +705,11 @@ function koeAjo() {
     talleta('-koetut', pKoetut); talleta('-avatut', pAvatut); talleta('-toivepizza', pToive);
     vaite(varastoKuva() === varastoAlussa,
           'itsetesti kirjoitti lapsen kalenteriin (luukut jaisivat auki)');
+    // ⚠️ MITTAAMATON VIHJE NÄYTTÄÄ LÄPIMENOLTA. Jos kehys ei ehtinyt saada
+    //    kokoaan kertaakaan, vihjeväite ei ajautunut — ja hiljaisuus luettaisiin
+    //    vihreäksi.
+    vaite(vihjeMitattu, 'vihjeen näkyvyyttä ei mitattu kertaakaan');
+    vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')
@@ -759,11 +764,57 @@ function koeAjo() {
       .filter(function (x) { return !x.disabled && x.offsetParent !== null; });
   }
 
+  /* ⚠️ «En löydä — näytä mistä etsiä» ON LUPAUS NÄYTTÄMISESTÄ. Kuva on
+     kaksi kertaa kehyksen levyinen, joten merkitty kohta voi olla ruudun
+     ulkopuolella — silloin nappi ei lapsen silmissä tee mitään. Mitattu
+     29.11.2026 luukussa 7: paperinkulma on 91 % / 78,5 %. */
+  /* ⚠️ KUVAN ON SANOTTAVA SAMA KUIN LASKUN. Täytteitä piirrettiin 29.11.2026
+     asti kolme per täyte riippumatta arvosta, joten «1 + 9 = 10» näkyi
+     kuutena palana — lapsi, joka laskee palat, sai kuusi. Mitataan KESKEN
+     kävelyn: valmiit kymppipizzat ovat näkyvissä vain silloin. */
+  var kymppiMitattu = false;
+  function kymppikuva(paiva) {
+    Array.prototype.slice.call(sisus.querySelectorAll('.valmispizza'))
+      .forEach(function (k) {
+        var lasku = (k.querySelector('.valmispizza__lasku') || {}).textContent || '';
+        var summa = lasku.split('=')[0].split('+').reduce(function (a, b) {
+          return a + (parseInt(b, 10) || 0);
+        }, 0);
+        if (!summa) return;
+        var palat = k.querySelectorAll('.pohja__tayte').length;
+        kymppiMitattu = true;
+        vaite(palat === summa, 'luukku ' + paiva + ': kymppipizzassa ' + palat
+              + ' palaa, mutta lasku sanoo «' + lasku + '»');
+      });
+  }
+
+  var vihjeMitattu = false;
+  function vihjeNakyy(paiva) {
+    var apu = nappi('En löydä');
+    var kehys = sisus.querySelector('.etsinta');
+    // ⚠️ EI MITATA ENNEN KUIN KEHYKSELLÄ ON KOKO. Kuvan latautuessa korkeus
+    //    on 2 px, ja silloin jokainen kohta olisi «ulkopuolella» — väite
+    //    mittaisi latausjärjestystä eikä vihjettä. Seuraava askel yrittää
+    //    uudelleen, ja `vihjeMitattu` paljastaa, jos mittaus ei osu kertaakaan.
+    if (!apu || !kehys || kehys.clientHeight < 20) return;
+    apu.click();
+    var piste = uudet('.loytopiste--vihje')[0];
+    if (!piste) return;
+    var p = piste.getBoundingClientRect(), k = kehys.getBoundingClientRect();
+    vihjeMitattu = true;
+    vaite(p.left >= k.left - 1 && p.right <= k.right + 1 &&
+          p.top >= k.top - 1 && p.bottom <= k.bottom + 1,
+          'luukku ' + paiva + ': vihje merkitsi kohdan kehyksen ulkopuolelta '
+          + '(kohta ' + Math.round(p.left - k.left) + ',' + Math.round(p.top - k.top)
+          + ' kehyksessä ' + Math.round(k.width) + '×' + Math.round(k.height) + ')');
+  }
+
   /* Yksi askel = yksi napautus. Jatkaa kunnes luukku on koettu tai
      askeleita on liikaa (silloin jokin tehtävä ei etene — ja se näkyy
      ylempänä «ei päässyt loppuun» -väitteenä). */
   function toimi(paiva, askel, valmis) {
     if (koettu(paiva) || askel > 60) { setTimeout(valmis, 120); return; }
+    kymppikuva(paiva);
     var tehty = false;
     var pisteet = uudet('.loytopiste');
     var taytteet = uudet('.tayte');
@@ -772,7 +823,7 @@ function koeAjo() {
     var kymppeja = sisus.querySelectorAll('.valmispizza').length;
     var valittuja = sisus.querySelectorAll('.tayte--valittu').length;
 
-    if (pisteet.length) { pisteet[0].click(); tehty = true; }
+    if (pisteet.length) { vihjeNakyy(paiva); pisteet[0].click(); tehty = true; }
     else if (nappi('Työnnä kaappia')) { nappi('Työnnä kaappia').click(); tehty = true; }
     else if (palat.length) {
       var maara = parseInt(palat[0].getAttribute('data-maara'), 10);

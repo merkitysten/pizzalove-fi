@@ -80,29 +80,73 @@ function pizzaPohja(luokka) {
   p.setAttribute('role', 'img');
   return p;
 }
-function levitaPohjalle(pohja, taytteet, arvot, siemen) {
+/* Täytteet pizzapohjalle.
+
+   ⚠️ PALOJEN MÄÄRÄ ON VÄITE, EI KORISTE. Tässä piirrettiin 29.11.2026 asti
+   aina KOLME palaa per täyte, olipa täytteen arvo 1 tai 10. Kymppitehtävässä
+   kuva sanoi silloin väärin: rivillä luki «1 + 9 = 10» ja pizzassa oli kuusi
+   palaa. Lapsi, joka laskee palat, sai kuusi.
+
+   Siksi määrä riippuu siitä, tarkoittaako luku jotain:
+     `luku`    palojen määrä = täytteen arvo. Kymppi täyttyy itsestään,
+               ja summan voi laskea kuvasta.
+     `tiheys`  toivepizzassa luvulla ei ole merkitystä, joten täytetään
+               tasaisella tiheydellä — silloin määrä ei väitä mitään.
+
+   ⚠️ SIJOITTELU KULTAISELLA KULMALLA, ei satunnaisella: satunnainen kulma
+   kasaa palat ryppäiksi ja jättää aukkoja. Säde skaalautuu neliöjuurella,
+   jolloin palat jakautuvat tasaisesti PINTA-ALALLE eikä keskelle. */
+function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
   pohja.innerHTML = '';
   if (!arvot.length) {
     pohja.appendChild(e('span', 'pohja__tyhja', 'Tyhjä pohja'));
     pohja.setAttribute('aria-label', 'Tyhjä pizzapohja');
     return;
   }
-  var n = 0;
+  var luku = tapa !== 'tiheys';
+  // Tiheystilassa katto, jottei kymmenen täytettä tuota kahdeksaakymmentä palaa.
+  var perTayte = luku ? 0 : Math.max(3, Math.min(8, Math.round(28 / arvot.length)));
+
+  var palat = [];
   arvot.forEach(function (arvo) {
     var t = taytteet.filter(function (x) { return x.arvo === arvo; })[0];
     if (!t) return;
-    for (var i = 0; i < 3; i++) {
-      var kulma = arpa(siemen + n * 7 + i * 13) * Math.PI * 2;
-      var sade = 6 + arpa(siemen + n * 31 + i * 3) * 32;    // % keskeltä
-      var pala = tayteKuva(t, 0);
-      pala.classList.add('pohja__tayte');
-      pala.style.left = (50 + Math.cos(kulma) * sade) + '%';
-      pala.style.top = (50 + Math.sin(kulma) * sade) + '%';
-      pohja.appendChild(pala);
-      n++;
-    }
+    var maara = luku ? t.arvo : perTayte;
+    for (var i = 0; i < maara; i++) palat.push(t);
   });
-  pohja.setAttribute('aria-label', 'Pizzassa on ' + arvot.length + ' täytettä');
+  if (!palat.length) return;
+
+  /* Sekoitus toistettavasti: muuten saman täytteen palat tulisivat peräkkäin
+     spiraalille ja pizza näyttäisi lohkotulta. */
+  for (var j = palat.length - 1; j > 0; j--) {
+    var k = Math.floor(arpa(siemen + j * 17) * (j + 1));
+    var apu = palat[j]; palat[j] = palat[k]; palat[k] = apu;
+  }
+
+  /* Koko pienenee määrän kasvaessa. Säde on mitattu pohjan omasta
+     liukuväristä: vaalea taikina-alue ulottuu 44 %:iin leveydestä, joten
+     palan reunan on jäätävä sen sisään — muuten täyte makaa kuorella. */
+  var koko = Math.max(7, Math.min(16, 46 / Math.sqrt(palat.length)));
+  var maxSade = Math.max(10, 38 - koko / 3);
+  var kulta = Math.PI * (3 - Math.sqrt(5));
+
+  palat.forEach(function (t, i) {
+    var osuus = (i + 0.5) / palat.length;
+    var sade = maxSade * Math.sqrt(osuus);
+    var kulma = i * kulta + arpa(siemen + i * 7) * 0.5;
+    var pala = tayteKuva(t, 0);
+    pala.classList.add('pohja__tayte');
+    pala.style.width = koko + '%';
+    pala.style.height = koko + '%';
+    pala.style.left = (50 + Math.cos(kulma) * sade) + '%';
+    pala.style.top = (50 + Math.sin(kulma) * sade) + '%';
+    pala.style.transform = 'translate(-50%,-50%) rotate('
+      + Math.round(arpa(siemen + i * 13) * 60 - 30) + 'deg)';
+    pohja.appendChild(pala);
+  });
+
+  pohja.setAttribute('aria-label', 'Pizzassa on ' + arvot.length + ' täytettä ('
+    + palat.length + ' palaa)');
 }
 
 /* Vieritettävä etsintäkuva. ⚠️ Tietokoneella myös hiirellä raahaamalla:
@@ -154,6 +198,29 @@ function etsintaKuva(luukku, alt) {
   if (kuva.complete) setTimeout(keskita, 30);
   else kuva.addEventListener('load', keskita);
 
+  /* ⚠️ VIHJE EI SAA JÄÄDÄ KEHYKSEN ULKOPUOLELLE. Kuva on kaksi kertaa
+     kehyksen levyinen, ja luukun 7 paperinkulma on kohdassa 91 % / 78,5 %:
+     ilman tätä «En löydä — näytä mistä etsiä» merkitsi kohdan, joka oli
+     ruudun ulkopuolella, eli nappi ei lapsen silmissä tehnyt mitään.
+     Mitattu 29.11.2026 selaimessa. Erotus luetaan sijainneista eikä
+     prosenteista, jotta se pitää myös lähennettynä. */
+  function naytaKohta(piste, yritys) {
+    if (!piste) return;
+    // ⚠️ KEHYKSELLÄ EI OLE KORKEUTTA ENNEN KUIN KUVA ON LATAUTUNUT (mitattu:
+    //    `300x2`). Hitaalla yhteydellä lapsi ehtii painaa nappia ennen sitä,
+    //    ja silloin vierityksellä ei ole mihin vierittää. Yritetään uudelleen.
+    if (kehys.clientHeight < 20) {
+      if ((yritys || 0) < 10) {
+        setTimeout(function () { naytaKohta(piste, (yritys || 0) + 1); }, 60);
+      }
+      return;
+    }
+    var p = piste.getBoundingClientRect();
+    var k = kehys.getBoundingClientRect();
+    kehys.scrollLeft += (p.left + p.width / 2) - (k.left + k.width / 2);
+    kehys.scrollTop += (p.top + p.height / 2) - (k.top + k.height / 2);
+  }
+
   var saatimet = e('div', 'etsinta__saatimet');
   [['−', 'Loitonna', -0.5], ['+', 'Lähennä', 0.5]].forEach(function (x) {
     var n = e('button', 'zoomnappi', x[0]);
@@ -162,7 +229,8 @@ function etsintaKuva(luukku, alt) {
     n.addEventListener('click', function () { aseta(suurennus + x[2]); });
     saatimet.appendChild(n);
   });
-  return { kehys: kehys, sisus: sisus, saatimet: saatimet, kuva: kuva };
+  return { kehys: kehys, sisus: sisus, saatimet: saatimet, kuva: kuva,
+           naytaKohta: naytaKohta };
 }
 
 /* Löydetty esine lentää kuvasta kohteeseensa. Pelkkä tekstipalaute ei
@@ -264,8 +332,9 @@ TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
   var apunappi = e('button', 'nappi nappi--kevyt', 'En löydä — näytä mistä etsiä');
   apunappi.type = 'button';
   apunappi.addEventListener('click', function () {
-    Array.prototype.slice.call(haku.sisus.querySelectorAll('.loytopiste'))
-      .forEach(function (x) { x.classList.add('loytopiste--vihje'); });
+    var merkityt = Array.prototype.slice.call(haku.sisus.querySelectorAll('.loytopiste'));
+    merkityt.forEach(function (x) { x.classList.add('loytopiste--vihje'); });
+    haku.naytaKohta(merkityt.filter(function (x) { return !x.disabled; })[0]);
     var jaljella = o.piilossa.filter(function (k) { return loydetyt.indexOf(k.arvo) < 0; });
     kerro(palaute, jaljella.map(function (k) { return k.vihje; }).join(' '));
   });
@@ -280,7 +349,7 @@ TEHTAVAT.toivepizza = function (paikka, o, luukku, valmis, apu) {
   var pohja = pizzaPohja();
 
   function piirraPohja() {
-    levitaPohjalle(pohja, apu.taytteet, valitut, 11);
+    levitaPohjalle(pohja, apu.taytteet, valitut, 11, 'tiheys');
   }
 
   var taytteet = e('div', 'taytteet');
@@ -360,6 +429,7 @@ TEHTAVAT.ennuste = function (paikka, o, luukku, valmis, apu) {
       valittu = luku;
       piste.disabled = false;
       piste.classList.add('loytopiste--vihje');
+      haku.naytaKohta(piste);
       // ⚠️ Ei arviota luvusta: se selviää nostamalla pahvinpala.
       kerro(palaute, 'Nosta nyt pahvinpala kuvasta ja katso.');
     });
@@ -799,6 +869,7 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     haku.kehys.style.display = '';
     haku.saatimet.style.display = '';
     ohje.style.display = '';
+    haku.naytaKohta(piste);
   });
   rivi.appendChild(apunappi);
   paikka.appendChild(rivi);

@@ -213,8 +213,11 @@ h1{font-size:clamp(20px,4.6vw,32px);line-height:1.12;letter-spacing:-.01em}
 .tayte:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
 .tayte__pallo{width:17px;height:17px;border-radius:50%;flex:0 0 auto;
   border:1.5px solid rgba(0,0,0,.25)}
-.tayte__kuva{width:26px;height:26px;flex:0 0 auto;object-fit:cover;
-  border-radius:50%;border:1.5px solid rgba(0,0,0,.18)}
+/* ⚠️ EI PYÖREÄÄ RAJAUSTA EIKÄ REUNAVIIVAA. Täytteet olivat 29.11.2026 asti
+   rajauksia vaihekuvasta, ja ympyrä peitti säiliön reunan. Nyt ne ovat omia
+   läpinäkyviä ikoneita, joilla on jo oma ääriviiva: ympyrä leikkaisi niistä
+   kulmat ja reunaviiva piirtäisi renkaan tyhjän ympärille. */
+.tayte__kuva{width:26px;height:26px;flex:0 0 auto;object-fit:contain}
 .tayte__arvo{font-size:12px;color:#8a8178;font-weight:800}
 .tayte--valittu{border-color:var(--oranssi);background:#fff2e4}
 /* Valinta ei saa näkyä vain värinä. */
@@ -228,9 +231,11 @@ h1{font-size:clamp(20px,4.6vw,32px);line-height:1.12;letter-spacing:-.01em}
   border:5px solid #c67f31;box-shadow:0 4px 12px rgba(0,0,0,.13)}
 .pohja--pieni{width:min(190px,62%)}
 .pohja--mini{width:74px;border-width:3px;margin:0}
+/* ⚠️ `drop-shadow` EIKÄ `box-shadow`: varjo seuraa ikonin läpinäkyvyyttä.
+   `box-shadow` piirtää elementin laatikon, eli neliön varjon pyöreän
+   oliivin taakse. */
 .pohja__tayte{position:absolute;width:15%;height:15%;transform:translate(-50%,-50%);
-  object-fit:cover;border-radius:50%;border:1px solid rgba(0,0,0,.2);
-  box-shadow:0 1px 2px rgba(0,0,0,.18)}
+  object-fit:contain;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))}
 .pohja--mini .pohja__tayte{width:20%;height:20%}
 .pohja__tyhja{position:absolute;inset:0;display:flex;align-items:center;
   justify-content:center;font-size:13px;color:#8a6a37;font-weight:700}

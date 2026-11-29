@@ -190,6 +190,21 @@ MUTAATIOT = [
      '  if (KOE) return;\n  try { localStorage.setItem(',
      '  try { localStorage.setItem('),
 
+    # Kuva sanoi eri luvun kuin lasku: «1 + 9 = 10» piirtyi kuutena palana,
+    # koska jokaisesta taytteesta piirrettiin kolme (mitattu 29.11.2026).
+    ('kymppipizzan palat eivat vastaa laskua',
+     'tehtavat.js',
+     '    var maara = luku ? t.arvo : perTayte;',
+     '    var maara = 3;'),
+
+    # «En loyda — nayta mista etsia» merkitsi kohdan, joka oli kehyksen
+    # ulkopuolella: nappi ei lapsen silmissa tehnyt mitaan (mitattu 29.11.2026
+    # luukussa 7, jossa paperinkulma on 91 % / 78,5 %).
+    ('vihje ei vierita kohtaa nakyviin',
+     'tehtavat.js',
+     '    kehys.scrollLeft += (p.left + p.width / 2) - (k.left + k.width / 2);',
+     '    kehys.scrollLeft += 0;'),
+
     ('osan tunnetila vuotaa lapsen naytolle',
      'tarina.js',
      'Sen kainalossa näytti olevan paperikäärö.',

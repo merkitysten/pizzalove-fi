@@ -106,3 +106,33 @@ Kaikki alla olevat kuvat ovat Markon kuvitukset-kansiossa.
 **Kuvat 20–24:** ChatGPT:n generointi lähti väärään tyyliin, joten ne tehdään myöhemmin.
 
 **Täyteikonit:** repossa on jo Pizza Loven omat täytekuvat (`1_oliivi_tayte_1.png` … `10_kala_tayte_10.png`). Ne ovat pelien tyyliä eivätkä kalenterin. Marko päättää, käytetäänkö niitä vai tilataanko kalenterin tyyliset ikonit.
+
+---
+
+## 6 · Pizzapohja (Markon tilaus 29.11.2026 klo 21.5x)
+
+Marko: *«Nämä täytteiden laittamiset pizzan päälle on jotenkin vähän kökön näköistä.»*
+
+**Koodipuoli on jo korjattu** (ks. `PAATOSLOKI.md` 29.11., ilta 4): palojen määrä
+vastaa nyt täytteen arvoa lukutehtävissä ja täyttää pizzan toivepizzassa, ja palat
+asettuvat tasaisesti kultaisella kulmalla. Jäljelle jää **pohja itse**: se on
+CSS-liukuväri eikä kuva, ja siksi se näyttää levyltä.
+
+Nämä kaksi kuvaa ovat se, mikä nostaa eniten. Kun ne ovat `kuvitukset/`-kansiossa,
+kytken ne — yksi lohko, ei uutta mekaniikkaa.
+
+### 6a · `pizzapohja.png`
+
+> Pizza suoraan ylhäältä katsottuna, **ilman täytteitä**: tomaattikastike ja
+> sulanut juusto, ympärillä paistunut kuorireunus. Käsin piirretyn sarjakuvan
+> ilme, vahvat ääriviivat, sama tyyli kuin pizzatehtaan kuvituksessa.
+> **Läpinäkyvä tausta**, neliö 1024 × 1024, pizza täyttää kuvan reunoihin asti.
+> Ei lautasta, ei varjoa taustalla, ei tekstiä.
+
+### 6b · `pizzapohja_tyhja.png`
+
+> Sama pizza paistamattomana: vaalea taikinapohja ilman kastiketta ja juustoa,
+> kohonnut kuorireunus. Muuten täsmälleen samat ohjeet ja sama koko kuin edellä —
+> saman kokoinen ja samassa kohdassa kuvaa, jotta ne voi vaihtaa keskenään.
+
+Tämä on «Tyhjä pohja» -tila, josta lapsi aloittaa.

@@ -200,8 +200,8 @@ def tarkista(paivat, tehtavat):
     if [t['arvo'] for t in taytteet] != list(range(1, 11)):
         v.append('taytteiden arvot eivat ole 1-10 jarjestyksessa')
     for t in taytteet:
-        if not t.get('rajaus'):
-            v.append('tayte %s: rajaus puuttuu, kuvaa ei voi tehda' % t.get('nimi'))
+        if not t.get('tiedosto'):
+            v.append('tayte %s: `tiedosto` puuttuu, kuvaa ei voi tehda' % t.get('nimi'))
 
     paikat = tehtavat.get('luukkupaikat', [])
     if sorted(x['paiva'] for x in paikat) != list(range(1, 25)):
@@ -248,22 +248,31 @@ def muunna(sisaan, ulos, leveys, pakota):
 
 
 def taytekuvat(tehtavat, lahde, pakota):
-    """Kymmenen taytetta rajattuna samasta kuvituksesta kuin tausta.
+    """Kymmenen taytetta omina lapinakyvina ikoneina.
 
-    ⚠️ Rajaus EIKA oma ikoni, koska tyylin on tasmattava taustaan: piirretty
-    tomaatti ja viivapiirros samalla pizzalla nayttaisivat kahdelta eri
-    pelilta. Kun ChatGPT tekee lapinakyvat ikonit, vaihdetaan vain
-    `taytekuva`-lohko `tehtavat.json`issa."""
+    ⚠️ TASSA OLI 29.11.2026 ASTI RAJAUS VAIHEKUVASTA 1, ja perustelu oli
+    tyylin tasmaaminen taustaan. Marko paatti samana paivana kalenterin
+    tyylisiksi ikoneiksi, joten rajaus poistettiin — se toi mukaan saation
+    reunan, eika kahta tapaa pideta rinnalla.
+
+    ⚠️ `-exact` on pakollinen: ilman sita cwebp siivoaa lapinakyvien
+    pikselien varit, ja ikonin reunaan jaa harmaa haivy."""
     asetus = tehtavat.get('taytekuva')
     if not asetus or not lahde:
         return {}, []
-    sisaan = os.path.join(lahde, asetus['lahde'] + '.png')
-    if not os.path.isfile(sisaan):
-        return {}, ['taytekuvien lahde puuttuu: ' + sisaan]
+    kansio = os.path.join(lahde, asetus.get('kansio', ''))
+    if not os.path.isdir(kansio):
+        return {}, ['taytekuvien kansio puuttuu: ' + kansio]
     kuvat, virheet = {}, []
     for t in tehtavat['taytteet']:
-        r = t.get('rajaus')
-        if not r:
+        tiedosto = t.get('tiedosto')
+        if not tiedosto:
+            virheet.append('tayte %d (%s): `tiedosto` puuttuu tehtavat.json:ista'
+                           % (t['arvo'], t.get('nimi', '?')))
+            continue
+        sisaan = os.path.join(kansio, tiedosto + '.png')
+        if not os.path.isfile(sisaan):
+            virheet.append('tayte %d: kuva puuttuu: %s' % (t['arvo'], sisaan))
             continue
         nimi = 'tayte-%02d.webp' % t['arvo']
         ulos = os.path.join(KUVAKOHDE, nimi)
@@ -271,8 +280,7 @@ def taytekuvat(tehtavat, lahde, pakota):
                 and os.path.getmtime(ulos) >= os.path.getmtime(sisaan):
             kuvat[t['arvo']] = nimi
             continue
-        aja = ['cwebp', '-quiet', '-q', '90',
-               '-crop', str(r['x']), str(r['y']), str(r['w']), str(r['h']),
+        aja = ['cwebp', '-quiet', '-q', '90', '-exact',
                '-resize', str(asetus['leveys']), '0', sisaan, '-o', ulos]
         try:
             subprocess.run(aja, check=True)
@@ -365,8 +373,9 @@ def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
         'versio': 2,
         'paikkamerkit': {k: v for k, v in tehtavat['paikkamerkit'].items()
                          if not k.startswith('_')},
-        'taytteet': [dict(t, kuva=tkuvat.get(t['arvo']),
-                          rajaus=None) for t in tehtavat['taytteet']],
+        # `tiedosto` on lahteen nimi eika selaimen asia: se jaa pois.
+        'taytteet': [{k: v for k, v in dict(t, kuva=tkuvat.get(t['arvo'])).items()
+                      if k != 'tiedosto'} for t in tehtavat['taytteet']],
         'vaiheet': vaiheet,
         'paikat': tehtavat['luukkupaikat'],
         'luukut': luukut,

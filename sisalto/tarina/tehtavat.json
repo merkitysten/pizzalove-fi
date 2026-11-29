@@ -15,12 +15,7 @@
       "osittain": "oliivia",
       "vari": "#141414",
       "merkki": "⚫",
-      "rajaus": {
-        "x": 10,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_01_oliivi",
       "varinimi": "musta",
       "varinimi_gen": "mustan"
     },
@@ -30,12 +25,7 @@
       "osittain": "tomaattia",
       "vari": "#e03127",
       "merkki": "🍅",
-      "rajaus": {
-        "x": 120,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_02_tomaatti",
       "varinimi": "punainen",
       "varinimi_gen": "punaisen"
     },
@@ -45,12 +35,7 @@
       "osittain": "ananasta",
       "vari": "#f2c21b",
       "merkki": "🍍",
-      "rajaus": {
-        "x": 225,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_03_ananas",
       "varinimi": "keltainen",
       "varinimi_gen": "keltaisen"
     },
@@ -60,12 +45,7 @@
       "osittain": "sinihomejuustoa",
       "vari": "#4a7bd4",
       "merkki": "🧀",
-      "rajaus": {
-        "x": 328,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_04_sinihomejuusto",
       "varinimi": "sininen",
       "varinimi_gen": "sinisen"
     },
@@ -75,12 +55,7 @@
       "osittain": "katkarapuja",
       "vari": "#f1832f",
       "merkki": "🦐",
-      "rajaus": {
-        "x": 432,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_05_katkarapu",
       "varinimi": "oranssi",
       "varinimi_gen": "oranssin"
     },
@@ -90,12 +65,7 @@
       "osittain": "munakoisoa",
       "vari": "#7d3fa4",
       "merkki": "🍆",
-      "rajaus": {
-        "x": 535,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_06_munakoiso",
       "varinimi": "violetti",
       "varinimi_gen": "violetin"
     },
@@ -105,12 +75,7 @@
       "osittain": "rucolaa",
       "vari": "#3da84f",
       "merkki": "🌿",
-      "rajaus": {
-        "x": 638,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_07_rucola",
       "varinimi": "vihreä",
       "varinimi_gen": "vihreän"
     },
@@ -120,12 +85,7 @@
       "osittain": "herkkusieniä",
       "vari": "#8d6440",
       "merkki": "🍄",
-      "rajaus": {
-        "x": 740,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_08_herkkusieni",
       "varinimi": "ruskea",
       "varinimi_gen": "ruskean"
     },
@@ -135,12 +95,7 @@
       "osittain": "kinkkua",
       "vari": "#f29ac0",
       "merkki": "🥩",
-      "rajaus": {
-        "x": 843,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_09_kinkku",
       "varinimi": "pinkki",
       "varinimi_gen": "pinkin"
     },
@@ -150,12 +105,7 @@
       "osittain": "kalaa",
       "vari": "#2ab6bd",
       "merkki": "🐟",
-      "rajaus": {
-        "x": 924,
-        "y": 1258,
-        "w": 100,
-        "h": 100
-      },
+      "tiedosto": "tayte_10_kala",
       "varinimi": "turkoosi",
       "varinimi_gen": "turkoosin"
     }
@@ -378,9 +328,9 @@
           7
         ],
         "puolikas": {
-          "x": 0.624,
-          "y": 0.672,
-          "teksti": "Basson taskusta pilkistävä paperi"
+          "x": 0.91,
+          "y": 0.785,
+          "teksti": "Lautasen alta pilkistävä paperinkulma"
         },
         "kuittaus": "Paperin palat yhdistetty."
       }
@@ -635,12 +585,13 @@
   ],
   "taytekuva": {
     "_lue": [
-      "Taytteiden kuvat rajataan vaihekuvasta 1 (altaiden rivi).",
-      "Lahde on sama kuvitus kuin taustalla, joten tyyli tasmaa.",
-      "ChatGPT voi myohemmin tehda lapinakyvat ikonit; silloin",
-      "vaihdetaan vain tama lohko eika muuta."
+      "Taytteet ovat omia lapinakyvia ikoneita kansiossa kuvitukset/taytteet/.",
+      "Marko paatti 29.11.2026: nama, ei pelien taytekuvia eika rajausta.",
+      "⚠️ Rajauksesta luovuttiin: kuvan oma reuna tuli mukaan.",
+      "Jokaisen taytteen `tiedosto` on taalla kansion alla — ei johdettu",
+      "nimesta, jotta puuttuva tiedosto nakyy virheena eika hiljaisuutena."
     ],
-    "lahde": "01_ahneuden_varjo",
+    "kansio": "taytteet",
     "leveys": 180
   }
 }

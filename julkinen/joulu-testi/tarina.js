@@ -14,7 +14,6 @@ window.TARINA = {
    "osittain": "oliivia",
    "vari": "#141414",
    "merkki": "⚫",
-   "rajaus": null,
    "varinimi": "musta",
    "varinimi_gen": "mustan",
    "kuva": "tayte-01.webp"
@@ -25,7 +24,6 @@ window.TARINA = {
    "osittain": "tomaattia",
    "vari": "#e03127",
    "merkki": "🍅",
-   "rajaus": null,
    "varinimi": "punainen",
    "varinimi_gen": "punaisen",
    "kuva": "tayte-02.webp"
@@ -36,7 +34,6 @@ window.TARINA = {
    "osittain": "ananasta",
    "vari": "#f2c21b",
    "merkki": "🍍",
-   "rajaus": null,
    "varinimi": "keltainen",
    "varinimi_gen": "keltaisen",
    "kuva": "tayte-03.webp"
@@ -47,7 +44,6 @@ window.TARINA = {
    "osittain": "sinihomejuustoa",
    "vari": "#4a7bd4",
    "merkki": "🧀",
-   "rajaus": null,
    "varinimi": "sininen",
    "varinimi_gen": "sinisen",
    "kuva": "tayte-04.webp"
@@ -58,7 +54,6 @@ window.TARINA = {
    "osittain": "katkarapuja",
    "vari": "#f1832f",
    "merkki": "🦐",
-   "rajaus": null,
    "varinimi": "oranssi",
    "varinimi_gen": "oranssin",
    "kuva": "tayte-05.webp"
@@ -69,7 +64,6 @@ window.TARINA = {
    "osittain": "munakoisoa",
    "vari": "#7d3fa4",
    "merkki": "🍆",
-   "rajaus": null,
    "varinimi": "violetti",
    "varinimi_gen": "violetin",
    "kuva": "tayte-06.webp"
@@ -80,7 +74,6 @@ window.TARINA = {
    "osittain": "rucolaa",
    "vari": "#3da84f",
    "merkki": "🌿",
-   "rajaus": null,
    "varinimi": "vihreä",
    "varinimi_gen": "vihreän",
    "kuva": "tayte-07.webp"
@@ -91,7 +84,6 @@ window.TARINA = {
    "osittain": "herkkusieniä",
    "vari": "#8d6440",
    "merkki": "🍄",
-   "rajaus": null,
    "varinimi": "ruskea",
    "varinimi_gen": "ruskean",
    "kuva": "tayte-08.webp"
@@ -102,7 +94,6 @@ window.TARINA = {
    "osittain": "kinkkua",
    "vari": "#f29ac0",
    "merkki": "🥩",
-   "rajaus": null,
    "varinimi": "pinkki",
    "varinimi_gen": "pinkin",
    "kuva": "tayte-09.webp"
@@ -113,7 +104,6 @@ window.TARINA = {
    "osittain": "kalaa",
    "vari": "#2ab6bd",
    "merkki": "🐟",
-   "rajaus": null,
    "varinimi": "turkoosi",
    "varinimi_gen": "turkoosin",
    "kuva": "tayte-10.webp"
@@ -460,7 +450,7 @@ window.TARINA = {
    "otsikko": "Pizzamiljonääri",
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-04.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-04-jalkeen.webp",
    "varapolku": false,
    "osat": [
     {
@@ -489,7 +479,7 @@ window.TARINA = {
    "otsikko": "Täytteiden kuningas",
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-05.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-05-jalkeen.webp",
    "varapolku": false,
    "osat": [
     {
@@ -516,7 +506,7 @@ window.TARINA = {
    "otsikko": "Minun, minun, MINUN!",
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-06.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-06-jalkeen.webp",
    "varapolku": false,
    "osat": [
     {
@@ -556,7 +546,7 @@ window.TARINA = {
    "otsikko": "Epäilty numero kaksi",
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-07.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-07-jalkeen.webp",
    "varapolku": false,
    "osat": [
     {
@@ -589,9 +579,9 @@ window.TARINA = {
       7
      ],
      "puolikas": {
-      "x": 0.624,
-      "y": 0.672,
-      "teksti": "Basson taskusta pilkistävä paperi"
+      "x": 0.91,
+      "y": 0.785,
+      "teksti": "Lautasen alta pilkistävä paperinkulma"
      },
      "kuittaus": "Paperin palat yhdistetty.",
      "tehtava": "paivat",
@@ -768,7 +758,7 @@ window.TARINA = {
    "paiva": 15,
    "otsikko": "Ensimmäinen sopimus",
    "osa": "OSA III – PAHVIN SALAISUUS",
-   "kuva": null,
+   "kuva": "luukku-15.webp",
    "kuvaJalkeen": null,
    "varapolku": false,
    "osat": [
@@ -791,7 +781,7 @@ window.TARINA = {
    "paiva": 16,
    "otsikko": "Varastettu resepti",
    "osa": "OSA III – PAHVIN SALAISUUS",
-   "kuva": null,
+   "kuva": "luukku-16.webp",
    "kuvaJalkeen": null,
    "varapolku": false,
    "osat": [
@@ -814,7 +804,7 @@ window.TARINA = {
    "paiva": 17,
    "otsikko": "Joulupizzan oikea resepti",
    "osa": "OSA III – PAHVIN SALAISUUS",
-   "kuva": null,
+   "kuva": "luukku-17.webp",
    "kuvaJalkeen": null,
    "varapolku": false,
    "osat": [
@@ -837,7 +827,7 @@ window.TARINA = {
    "paiva": 18,
    "otsikko": "Lukkojen kapina",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
-   "kuva": null,
+   "kuva": "luukku-18.webp",
    "kuvaJalkeen": null,
    "varapolku": false,
    "osat": [
@@ -860,7 +850,7 @@ window.TARINA = {
    "paiva": 19,
    "otsikko": "Pahvin toive",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
-   "kuva": null,
+   "kuva": "luukku-19.webp",
    "kuvaJalkeen": null,
    "varapolku": false,
    "osat": [
