@@ -599,5 +599,17 @@
     ],
     "kansio": "taytteet",
     "leveys": 180
+  },
+  "pohjakuva": {
+    "_lue": [
+      "Pizzapohja kahdessa tilassa, Markon tilaamat kuvat 30.11.2026.",
+      "Molemmat ovat 1024x1024 RGBA ja samassa ympyrassa (mitattu: keskipiste",
+      "eroaa 0,2 px, bbox 1-2 px), joten ne voi vaihtaa keskenaan.",
+      "Kuvat ovat CSS:n taustakuvia (.pohja), eivat tarina.js:n dataa —",
+      "siksi tassa on vain muunnoksen asetus."
+    ],
+    "tyhja": "pizzapohja_tyhja",
+    "paistettu": "pizzapohja",
+    "leveys": 640
   }
 }

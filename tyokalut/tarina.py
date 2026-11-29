@@ -203,6 +203,18 @@ def tarkista(paivat, tehtavat):
         if not t.get('tiedosto'):
             v.append('tayte %s: `tiedosto` puuttuu, kuvaa ei voi tehda' % t.get('nimi'))
 
+    # Pizzapohja on CSS:n taustakuva, joten selain ei kerro puuttuvasta
+    # asetuksesta mitaan — se vain nayttaa tyhjan laatikon.
+    pohja = tehtavat.get('pohjakuva')
+    if not pohja:
+        v.append('pohjakuva puuttuu tehtavat.json:ista')
+    else:
+        for tila in ('tyhja', 'paistettu'):
+            if not pohja.get(tila):
+                v.append('pohjakuva: `%s` puuttuu' % tila)
+        if not pohja.get('leveys'):
+            v.append('pohjakuva: `leveys` puuttuu')
+
     paikat = tehtavat.get('luukkupaikat', [])
     if sorted(x['paiva'] for x in paikat) != list(range(1, 25)):
         v.append('luukkupaikkoja ei ole tasan 24 (1-24)')
@@ -287,6 +299,46 @@ def taytekuvat(tehtavat, lahde, pakota):
             kuvat[t['arvo']] = nimi
         except (OSError, subprocess.CalledProcessError) as e:
             virheet.append('tayte %d: cwebp epaonnistui: %s' % (t['arvo'], e))
+    return kuvat, virheet
+
+
+def pohjakuvat(tehtavat, lahde, pakota):
+    """Pizzapohja kahdessa tilassa: tyhja taikina ja paistettu pohja.
+
+    Nama ovat CSS:n taustakuvia (`.pohja`, `.pohja--paistettu`) eivatka
+    tarina.js:n dataa, joten nimet ovat kiinteat — mutta muunnos tehdaan
+    taalla, jotta PUUTTUVA LAHDEKUVA ON VIRHE EIKA HILJAISUUTTA. Ilman
+    tata pohja naytti selaimessa tyhjalta laatikolta eika mikaan kertonut
+    miksi.
+
+    ⚠️ `-exact` kuten taytteissa: lapinakyvien pikselien varit sailyvat.
+    Ilman sita pizzan reunaan jaa harmaa haivy."""
+    asetus = tehtavat.get('pohjakuva')
+    if not asetus or not lahde:
+        return {}, []
+    kuvat, virheet = {}, []
+    for tila, kohde in (('tyhja', 'pizzapohja-tyhja.webp'),
+                        ('paistettu', 'pizzapohja.webp')):
+        tiedosto = asetus.get(tila)
+        if not tiedosto:
+            virheet.append('pohjakuva: `%s` puuttuu tehtavat.json:ista' % tila)
+            continue
+        sisaan = os.path.join(lahde, tiedosto + '.png')
+        if not os.path.isfile(sisaan):
+            virheet.append('pohjakuva %s: kuva puuttuu: %s' % (tila, sisaan))
+            continue
+        ulos = os.path.join(KUVAKOHDE, kohde)
+        if os.path.isfile(ulos) and not pakota \
+                and os.path.getmtime(ulos) >= os.path.getmtime(sisaan):
+            kuvat[tila] = kohde
+            continue
+        aja = ['cwebp', '-quiet', '-q', '90', '-exact',
+               '-resize', str(asetus['leveys']), '0', sisaan, '-o', ulos]
+        try:
+            subprocess.run(aja, check=True)
+            kuvat[tila] = kohde
+        except (OSError, subprocess.CalledProcessError) as e:
+            virheet.append('pohjakuva %s: cwebp epaonnistui: %s' % (tila, e))
     return kuvat, virheet
 
 
@@ -420,13 +472,15 @@ def main():
         kuvat_kuntoon(paivat, tehtavat, lahdekansio, pakota)
     tkuvat, tvirheet = taytekuvat(tehtavat, lahdekansio, pakota)
     kuvavirheet += tvirheet
+    pkuvat, pvirheet = pohjakuvat(tehtavat, lahdekansio, pakota)
+    kuvavirheet += pvirheet
     for x in kuvavirheet:
         print('🔴 ' + x)
     puuttuu = [p['paiva'] for p in paivat if p['paiva'] not in paivakuvat]
-    print('Kuvat: %d vaihetta, %d paivakuvaa (+%d jalkeen-kuvaa), %d taytetta '
-          '· %d muunnettu, %d ennallaan'
+    print('Kuvat: %d vaihetta, %d paivakuvaa (+%d jalkeen-kuvaa), %d taytetta, '
+          '%d pizzapohjaa · %d muunnettu, %d ennallaan'
           % (len(vaihekuvat), len(paivakuvat), len(jalkeenkuvat), len(tkuvat),
-             tehty, ohi))
+             len(pkuvat), tehty, ohi))
     if puuttuu:
         print('       ilman omaa kuvaa: %s (naytetaan rajaus vaihekuvasta)'
               % ', '.join(str(x) for x in puuttuu))

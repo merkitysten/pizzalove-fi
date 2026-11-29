@@ -192,6 +192,19 @@ MUTAATIOT = [
 
     # Jouluaaton loppukortti on ainoa paikka, jossa kalenteri puhuu kaupasta,
     # ja se tulee vasta koko tarinan jalkeen (Marko 29.11.2026).
+    # Pohja on oikea kuva 30.11.2026 alkaen, ja juusto loppuu aiemmin kuin
+    # vanha liukuvari: vanha kaava jatti suurimmat palat kuorelle.
+    ('taytteet makaavat pohjan kuorella',
+     'tehtavat.js',
+     'var maxSade = Math.max(10, 35 - koko / 2);',
+     'var maxSade = Math.max(10, 48 - koko / 2);'),
+
+    # Tyhja taikina ei saa nayttaa paistetulta eika paistettu tyhjalta.
+    ('pohjakuva ei vaihdu taytteiden mukana',
+     'tehtavat.js',
+     "pohja.classList.toggle('pohja--paistettu', arvot.length > 0);",
+     "pohja.classList.remove('pohja--paistettu');"),
+
     ('loppukortti tulee ennen jouluaattoa',
      'kalenteri.js',
      '  if (paiva === 24) {\n    var kortti = document.createElement',

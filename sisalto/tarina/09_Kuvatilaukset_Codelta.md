@@ -136,3 +136,11 @@ kytken ne — yksi lohko, ei uutta mekaniikkaa.
 > saman kokoinen ja samassa kohdassa kuvaa, jotta ne voi vaihtaa keskenään.
 
 Tämä on «Tyhjä pohja» -tila, josta lapsi aloittaa.
+
+**Valmis 30.11. klo 0.10 (Claude):** `kuvitukset/pizzapohja.png` ja `kuvitukset/pizzapohja_tyhja.png`. Molemmat ovat 1024 × 1024 RGBA, läpinäkyvä tausta, ja pizza täyttää kuvan noin 6 px:n marginaalilla. Kuvat on kohdistettu samaan ympyrään ±2 px:n tarkkuudella, joten ne voi vaihtaa keskenään.
+
+**Kytketty käyttöön 30.11. (Code):** `.pohja` on nyt CSS:n taustakuva, ja
+`.pohja--paistettu` vaihtuu vasta kun pohjalla on täytteitä. Täytteiden säde
+laskettiin uudelleen pohjakuvasta mitattuna (juusto loppuu 72 %:iin säteestä),
+koska vanha kaava oli mitattu liukuväristä ja olisi jättänyt suurimmat palat
+kuorelle. Vartijat: sivun itsetestin `pohjakuvaOikein` ja kaksi mutaatiota.

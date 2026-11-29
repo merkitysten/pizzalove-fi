@@ -98,6 +98,10 @@ function pizzaPohja(luokka) {
    jolloin palat jakautuvat tasaisesti PINTA-ALALLE eikä keskelle. */
 function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
   pohja.innerHTML = '';
+  /* ⚠️ Pohjan kuva kertoo tilan: tyhjä taikina vs. paistettu pohja. Luokka
+     on asetettava MOLEMPIIN suuntiin, koska sama pohjaelementti täytetään
+     ja tyhjennetään uudelleen (toivepizzan valintoja voi perua). */
+  pohja.classList.toggle('pohja--paistettu', arvot.length > 0);
   if (!arvot.length) {
     pohja.appendChild(e('span', 'pohja__tyhja', 'Tyhjä pohja'));
     pohja.setAttribute('aria-label', 'Tyhjä pizzapohja');
@@ -123,11 +127,19 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
     var apu = palat[j]; palat[j] = palat[k]; palat[k] = apu;
   }
 
-  /* Koko pienenee määrän kasvaessa. Säde on mitattu pohjan omasta
-     liukuväristä: vaalea taikina-alue ulottuu 44 %:iin leveydestä, joten
-     palan reunan on jäätävä sen sisään — muuten täyte makaa kuorella. */
+  /* Koko pienenee määrän kasvaessa.
+
+     ⚠️ SÄDE ON MITATTU POHJAKUVASTA, EI ARVATTU. Tässä luki 30.11.2026 asti
+     `38 - koko/3`, ja se oli mitattu vanhasta liukuväristä. Markon tilaamassa
+     pohjakuvassa juusto loppuu aiemmin: mitattu renkaittain, kirkas juusto
+     (251,214,108) ulottuu 72 %:iin säteestä, ja sen jälkeen tulee punainen
+     reunus ja kuori. Vanha kaava olisi jättänyt suurimmat palat kuorelle.
+
+     TÄYTTEEN REUNAN on jäätävä juustolle, ei vain sen keskipisteen — siksi
+     puolikas koko vähennetään. Pohjan säde on 50 yksikköä (leveys 100 %),
+     joten 70 % siitä on 35. */
   var koko = Math.max(7, Math.min(16, 46 / Math.sqrt(palat.length)));
-  var maxSade = Math.max(10, 38 - koko / 3);
+  var maxSade = Math.max(10, 35 - koko / 2);
   var kulta = Math.PI * (3 - Math.sqrt(5));
 
   palat.forEach(function (t, i) {

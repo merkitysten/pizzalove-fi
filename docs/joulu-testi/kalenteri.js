@@ -841,6 +841,7 @@ function koeAjo() {
     //    vihreäksi.
     vaite(vihjeMitattu, 'vihjeen näkyvyyttä ei mitattu kertaakaan');
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
+    vaite(pohjaMitattu, 'pizzapohjan kuvaa ja täytteiden paikkaa ei mitattu kertaakaan');
     vaite(repliikkiMitattu, 'hahmon vastauksen säilymistä ei mitattu kertaakaan');
     vaite(tuotosMitattu, 'lapsen tuotoksen säilymistä ei mitattu kertaakaan');
     vaite(linkkiMitattu, 'luukkujen linkittömyyttä ei mitattu kertaakaan');
@@ -965,6 +966,43 @@ function koeAjo() {
       });
   }
 
+  /* ⚠️ TÄYTE EI SAA MAATA KUORELLA, JA POHJAN TILAN ON VASTATTAVA SISÄLTÖÄ.
+     Pohja on 30.11.2026 alkaen oikea kuva eikä liukuväri, ja kuvan juusto
+     loppuu 72 %:iin säteestä (mitattu renkaittain lähdekuvasta). Vanha
+     sijoittelu oli mitattu liukuväristä ja olisi jättänyt suurimmat palat
+     kuorelle — se ei kaadu, ei näy konsolissa eikä rikkoudu äänekkäästi,
+     joten se mitataan ruudulta.
+
+     Kaksi väitettä samassa: palan reuna juustolla, ja oikea pohjakuva
+     (tyhjä taikina vs. paistettu). Jälkimmäinen myös paljastaa rikkoutuneen
+     polun — CSS:n taustakuva ei kerro puuttumisestaan mitään. */
+  var pohjaMitattu = false;
+  function pohjakuvaOikein(paiva) {
+    Array.prototype.slice.call(sisus.querySelectorAll('.pohja'))
+      .forEach(function (pohja) {
+        var r = pohja.getBoundingClientRect();
+        // Kuvan latautuessa koko on olematon: silloin mitattaisiin latausta.
+        if (r.width < 20) return;
+        var palat = pohja.querySelectorAll('.pohja__tayte');
+        var tausta = getComputedStyle(pohja).backgroundImage || '';
+        var odotus = palat.length ? 'pizzapohja.webp' : 'pizzapohja-tyhja.webp';
+        pohjaMitattu = true;
+        vaite(tausta.indexOf(odotus) >= 0,
+              'luukku ' + paiva + ': pohjassa on ' + palat.length
+              + ' palaa, mutta taustakuva ei ole «' + odotus + '» (' + tausta + ')');
+        var sade = r.width / 2, kx = r.left + sade, ky = r.top + r.height / 2;
+        Array.prototype.slice.call(palat).forEach(function (pala) {
+          var q = pala.getBoundingClientRect();
+          var dx = q.left + q.width / 2 - kx, dy = q.top + q.height / 2 - ky;
+          var etaisyys = Math.sqrt(dx * dx + dy * dy) + Math.max(q.width, q.height) / 2;
+          vaite(etaisyys <= sade * 0.72 + 1,
+                'luukku ' + paiva + ': täyte makaa kuorella ('
+                + Math.round(100 * etaisyys / sade) + ' % säteestä, juusto '
+                + 'loppuu 72 %:iin)');
+        });
+      });
+  }
+
   var vihjeMitattu = false;
   function vihjeNakyy(paiva) {
     var apu = nappi('En löydä');
@@ -992,6 +1030,7 @@ function koeAjo() {
   function toimi(paiva, askel, valmis) {
     if (koettu(paiva) || askel > 60) { setTimeout(valmis, 120); return; }
     kymppikuva(paiva);
+    pohjakuvaOikein(paiva);
     var iloinen = sisus.querySelector('.vuoro:not(.vuoro--tehty) .palaute--iloinen');
     if (iloinen && iloinen.textContent.trim().length > 3) {
       viimeRepliikki = iloinen.textContent.trim();

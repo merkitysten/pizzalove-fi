@@ -264,13 +264,25 @@ body{
 .tayte--valittu::after{content:'●';font-size:11px;color:var(--oranssi)}
 
 /* ⚠️ POHJA ON AINA YMPYRÄ. Täytteet ovat absoluuttisesti, koska virtauksessa
-   ne venyttivät pohjan soikeaksi sitä mukaa kuin niitä lisättiin. */
+   ne venyttivät pohjan soikeaksi sitä mukaa kuin niitä lisättiin.
+
+   ⚠️ TAUSTANA ON OIKEA KUVA, EI LIUKUVÄRI (Markon tilaus 30.11.2026).
+   Tässä oli `radial-gradient` + `border`, ja se oli piirretty pizza: kehä
+   oli tasainen, eikä pohjassa ollut kastiketta eikä juustoa. Kuva tulee
+   CSS:stä eikä `<img>`-elementtinä, koska `levitaPohjalle` tyhjentää
+   `innerHTML`in joka kerta — lapsielementtinä pohja katoaisi täytteiden
+   mukana.
+
+   Kaksi tilaa: oletus on TYHJÄ TAIKINA, ja `--paistettu` tulee vasta kun
+   pohjalla on täytteitä. Näin täyttämätön pohja ei lupaa paistettua
+   pizzaa. Molemmat kuvat ovat samassa ympyrässä (mitattu 30.11.: keskipiste
+   eroaa 0,2 px), joten vaihto ei siirrä mitään. */
 .pohja{position:relative;margin:14px auto 0;width:min(240px,74%);aspect-ratio:1;
-  border-radius:50%;
-  background:radial-gradient(circle,#f6cf85 62%,#e2a85a 63%,#d08f3f 100%);
-  border:5px solid #c67f31;box-shadow:0 4px 12px rgba(0,0,0,.13)}
+  border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.13);
+  background:url(kuvat/pizzapohja-tyhja.webp) center/contain no-repeat}
+.pohja--paistettu{background-image:url(kuvat/pizzapohja.webp)}
 .pohja--pieni{width:min(190px,62%)}
-.pohja--mini{width:74px;border-width:3px;margin:0}
+.pohja--mini{width:74px;margin:0;box-shadow:0 2px 6px rgba(0,0,0,.13)}
 /* ⚠️ `drop-shadow` EIKÄ `box-shadow`: varjo seuraa ikonin läpinäkyvyyttä.
    `box-shadow` piirtää elementin laatikon, eli neliön varjon pyöreän
    oliivin taakse. */
