@@ -9,22 +9,19 @@
      «Linkita kalenteri sivustolle, mutta piiloon siten, etta sen loytaa vain
      oikealla osoitteella.»
      ⚠️ `noindex` pitaa sivun pois Googlesta. Se EI tee osoitteesta salaista:
-     /joulu/ on arvattavissa, ja jaettu linkki leviaa eteenpain.
-
-     ⚠️ SUOMENKIELINEN SIVU EIKA KIELIVALIKOSSA. Luukkujen kuviin on poltettu
-     otsikko suomeksi, joten sivua ei voi kaantaa konekaannoksella kuten muu
-     sivusto. Jos kuvat joskus tehdaan tekstittomina, tama este poistuu. -->
+     /joulu/ on arvattavissa, ja jaettu linkki leviaa eteenpain. -->
 <meta name="robots" content="noindex, nofollow">
 <title>Pizza Love® -joulukalenteri</title>
-<meta name="description" content="24 luukkua, 24 tarinaa ja pieni lasku kussakin. Basso etsii kadonnutta joulupizzan reseptiä.">
-<link rel="stylesheet" href="kalenteri.css?v=20261129a">
+<meta name="description" content="24 luukkua, 28 matikkapulmaa Pizza Love -kortti- ja lautapelistä. Avaa luukku pizzatehtaan seinästä.">
+<link rel="stylesheet" href="../play/apinavaaka/apinavaaka.css?v=20261020b">
+<link rel="stylesheet" href="kalenteri.css?v=20261103k">
 </head>
 <body>
 <header class="ylaosa">
   <h1>Pizza&nbsp;Love<span class="r">®</span> -joulukalenteri</h1>
-  <p class="ingressi">Pizzatehtaalta on kadonnut joulupizzan resepti.
-     Basso, Poksi, Loota ja Kansi etsivät sitä 24 päivän ajan — ja jokaisen
-     luukun takana on pieni lasku, joka vie tarinaa eteenpäin.</p>
+  <p class="ingressi">Pizzatehtaassa on 24 luukkua. Jokaisen takana on pulma
+     kortti- tai lautapelistä — ja neljän takana kaksi. Pulmat helpottuvat
+     joulua kohti… eivät tietenkään: ne vaikeutuvat.</p>
   <p class="tila" id="tila"></p>
 </header>
 
@@ -38,7 +35,7 @@
 
 <dialog id="arkki" class="arkki">
   <form method="dialog" class="arkki__sulku"><button aria-label="Sulje">✕</button></form>
-  <div id="arkkiSisus" class="arkki__sisus"></div>
+  <div id="arkkiSisus"></div>
 </dialog>
 
 <footer class="alaosa">
@@ -48,9 +45,18 @@
   <a href="../play/">Pelaa selaimessa</a>
 </footer>
 
-<!-- luukut.js on GENEROITU: tyokalut/joulukalenteri.py lukee
-     sisalto/joulukalenteri-fi.json:n. Ala muokkaa sita kasin. -->
-<script src="luukut.js?v=20261129a"></script>
-<script src="kalenteri.js?v=20261129a"></script>
+<!-- ⚠️ PELIN OMAT MODUULIT, EI KOPIOITA. kortit.js antaa oikeat kortit ja
+     niiden kuvat, kierros.js rakentaa lausekkeen ja TARKISTAA vastauksen
+     (sama funktio jolla yhteispelin isäntä tarkistaa pelaajat), laskin.js
+     laskee murtoluvuilla. ratkoja.js on kierros.js:n ilmoittama riippuvuus. -->
+<script src="../play/kortit.js?v=20260912b"></script>
+<script src="../play/laskin.js?v=20260909c"></script>
+<script src="../play/ratkoja.js?v=20261009a"></script>
+<script src="../play/kierros.js?v=20261019a"></script>
+<!-- Lautapulma on peli itse: apinavaaka upotetaan sellaisenaan (Marko 3.11.2026). -->
+<script src="../play/apinavaaka/noppa3d.js?v=20261015b"></script>
+<script src="../play/apinavaaka/apinavaaka.js?v=20261116a"></script>
+<script src="pulmat.js?v=e944fae677"></script>
+<script src="kalenteri.js?v=20261103k"></script>
 </body>
 </html>

@@ -1,0 +1,536 @@
+{
+  "_lue": [
+    "Tehtavien MEKANIIKKA. Tarinan tekstia ei ole taalla eika saa olla:",
+    "teksti tulee kasikirjoitus.md:sta, ja tama tiedosto kertoo vain,",
+    "mita lapsi tekee [[LAPSEN VUORO]] -kohdassa.",
+    "Avain = paivan numero. Lista = saman paivan vuorot JARJESTYKSESSA.",
+    "Listan pituuden on vastattava kasikirjoituksen merkintojen maaraa",
+    "kyseisena paivana; tyokalu tarkistaa sen joka ajolla.",
+    "laji 'kertomus' = ei viela omaa toimintaa, vain avustettu eteneminen."
+  ],
+  "taytteet": [
+    {
+      "arvo": 1,
+      "nimi": "oliivi",
+      "osittain": "oliivia",
+      "vari": "#141414",
+      "merkki": "⚫"
+    },
+    {
+      "arvo": 2,
+      "nimi": "tomaatti",
+      "osittain": "tomaattia",
+      "vari": "#e03127",
+      "merkki": "🍅"
+    },
+    {
+      "arvo": 3,
+      "nimi": "ananas",
+      "osittain": "ananasta",
+      "vari": "#f2c21b",
+      "merkki": "🍍"
+    },
+    {
+      "arvo": 4,
+      "nimi": "sinihomejuusto",
+      "osittain": "sinihomejuustoa",
+      "vari": "#4a7bd4",
+      "merkki": "🧀"
+    },
+    {
+      "arvo": 5,
+      "nimi": "katkarapu",
+      "osittain": "katkarapuja",
+      "vari": "#f1832f",
+      "merkki": "🦐"
+    },
+    {
+      "arvo": 6,
+      "nimi": "munakoiso",
+      "osittain": "munakoisoa",
+      "vari": "#7d3fa4",
+      "merkki": "🍆"
+    },
+    {
+      "arvo": 7,
+      "nimi": "rucola",
+      "osittain": "rucolaa",
+      "vari": "#3da84f",
+      "merkki": "🌿"
+    },
+    {
+      "arvo": 8,
+      "nimi": "herkkusieni",
+      "osittain": "herkkusieniä",
+      "vari": "#8d6440",
+      "merkki": "🍄"
+    },
+    {
+      "arvo": 9,
+      "nimi": "kinkku",
+      "osittain": "kinkkua",
+      "vari": "#f29ac0",
+      "merkki": "🥩"
+    },
+    {
+      "arvo": 10,
+      "nimi": "kala",
+      "osittain": "kalaa",
+      "vari": "#2ab6bd",
+      "merkki": "🐟"
+    }
+  ],
+  "vaiheet": [
+    {
+      "nro": 1,
+      "tiedosto": "01_ahneuden_varjo",
+      "alkaen": 1,
+      "nimi": "Ahneuden varjo"
+    },
+    {
+      "nro": 2,
+      "tiedosto": "02_ensimmainen_kipina",
+      "alkaen": 9,
+      "nimi": "Ensimmäinen kipinä"
+    },
+    {
+      "nro": 3,
+      "tiedosto": "03_pahvin_sydan",
+      "alkaen": 18,
+      "nimi": "Pahvin sydän"
+    },
+    {
+      "nro": 4,
+      "tiedosto": "04_sydan_heraa",
+      "alkaen": 21,
+      "nimi": "Sydän herää"
+    },
+    {
+      "nro": 5,
+      "tiedosto": "05_joulun_ihme",
+      "alkaen": 25,
+      "nimi": "Joulun ihme"
+    }
+  ],
+  "paikkamerkit": {
+    "_lue": [
+      "Kasikirjoituksessa on kaksi paikkamerkkia, jotka selain korvaa.",
+      "⚠️ Jos korvaus ei osu, lapsi nakee sulkeissa olevan tunnuksen.",
+      "Siksi jokaiselle on oltava arvo myos silloin, kun lapsi ei ole",
+      "viela tehnyt sita tehtavaa, josta arvo syntyisi."
+    ],
+    "TOIVEPIZZA_tyhja_iso": "Pelkkä pohja! Sekin on rohkea valinta",
+    "TOIVEPIZZA_tyhja_pieni": "pelkkä rapea pohja",
+    "LAPSEN_LAUSEKE_oletus": "VIISI PLUS KAKSI PLUS KOLME"
+  },
+  "luukut": {
+    "1": [
+      {
+        "laji": "kivet",
+        "ohje": "Etsi kolme puuttuvaa valokiveä ja napauta ne lyhtyyn.",
+        "paikalla": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "piilossa": [
+          {
+            "arvo": 8,
+            "x": 0.845,
+            "y": 0.557,
+            "vihje": "Jotain kimaltaa herkkusienisäkin vierellä."
+          },
+          {
+            "arvo": 9,
+            "x": 0.947,
+            "y": 0.652,
+            "vihje": "Jotain kimaltaa kinkun luona."
+          },
+          {
+            "arvo": 10,
+            "x": 0.93,
+            "y": 0.938,
+            "vihje": "Jotain kimaltaa kalasäiliön alla."
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "laji": "toivepizza",
+        "ohje": "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta."
+      },
+      {
+        "laji": "ennuste",
+        "ohje": "Montako jälkeä seuraavassa ryhmässä on?",
+        "ryhmat": [
+          1,
+          2,
+          4
+        ],
+        "valinnat": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "paljastus": 8,
+        "napautus": {
+          "x": 0.655,
+          "y": 0.47,
+          "teksti": "Työnnä kaappia"
+        },
+        "vastaukset": {
+          "7": "– Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.",
+          "muu": "– Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla."
+        }
+      }
+    ],
+    "3": [
+      {
+        "laji": "valinta",
+        "ohje": "Kuinka monta kummitusta Pahvin sisällä asuu?",
+        "valinnat": [
+          {
+            "tunnus": "3",
+            "teksti": "Kolme"
+          },
+          {
+            "tunnus": "4",
+            "teksti": "Neljä"
+          },
+          {
+            "tunnus": "7",
+            "teksti": "Seitsemän"
+          },
+          {
+            "tunnus": "14",
+            "teksti": "Neljätoista"
+          },
+          {
+            "tunnus": "ei",
+            "teksti": "Ei voi tietää"
+          }
+        ],
+        "vastaukset": {
+          "ei": "– Niin minäkin ajattelin, Poksi sanoi.",
+          "muu": "– Mistä sen tietäisi? Poksi kysyi."
+        },
+        "paattaa": [
+          "ei"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "laji": "palat",
+        "ohje": "Kokoa palat takaisin pizzoiksi.",
+        "pizzat": [
+          4,
+          8,
+          16
+        ]
+      }
+    ],
+    "5": [
+      {
+        "laji": "kymppi",
+        "ohje": "Muodosta täytteistä arvo kymmenen niin monella tavalla kuin keksit.",
+        "tavoite": 10,
+        "poksinTapa": "– Minä tein sen näin.",
+        "oliivikysymys": "– Entä oliivi? Löytyykö sille pari?"
+      }
+    ],
+    "6": [
+      {
+        "laji": "imurit",
+        "ohje": "Montako tomaattia ensimmäiselle apinalle jäi?",
+        "alku": 8,
+        "imut": [
+          3,
+          2
+        ],
+        "valinnat": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "7": [
+      {
+        "laji": "paivat",
+        "ohje": "Montako päivää puuttuu? Etsi sitten paperin toinen puolikas.",
+        "nakyvat": [
+          "maanantai",
+          "tiistai",
+          "keskiviikko"
+        ],
+        "kaikki": [
+          "maanantai",
+          "tiistai",
+          "keskiviikko",
+          "torstai",
+          "perjantai",
+          "lauantai",
+          "sunnuntai"
+        ],
+        "valinnat": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "puolikas": {
+          "x": 0.624,
+          "y": 0.672,
+          "teksti": "Basson taskusta pilkistävä paperi"
+        }
+      }
+    ],
+    "8": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "9": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "10": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "11": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "12": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "13": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "14": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "15": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "16": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "17": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "18": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "19": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "20": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "21": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "22": [
+      {
+        "laji": "kertomus"
+      }
+    ],
+    "23": [],
+    "24": [
+      {
+        "laji": "kertomus"
+      },
+      {
+        "laji": "kertomus"
+      }
+    ]
+  },
+  "luukkupaikat": [
+    {
+      "paiva": 1,
+      "x": 0.588,
+      "y": 0.554,
+      "mika": "Basson lyhty"
+    },
+    {
+      "paiva": 2,
+      "x": 0.072,
+      "y": 0.254,
+      "mika": "lukittu täytesäkki"
+    },
+    {
+      "paiva": 3,
+      "x": 0.862,
+      "y": 0.105,
+      "mika": "Pahvin ikkuna"
+    },
+    {
+      "paiva": 4,
+      "x": 0.395,
+      "y": 0.268,
+      "mika": "kokkiapinan kattila"
+    },
+    {
+      "paiva": 5,
+      "x": 0.905,
+      "y": 0.33,
+      "mika": "pizzalaatikkopino"
+    },
+    {
+      "paiva": 6,
+      "x": 0.526,
+      "y": 0.125,
+      "mika": "täyteputki"
+    },
+    {
+      "paiva": 7,
+      "x": 0.336,
+      "y": 0.421,
+      "mika": "mittari"
+    },
+    {
+      "paiva": 8,
+      "x": 0.79,
+      "y": 0.42,
+      "mika": "uuni"
+    },
+    {
+      "paiva": 9,
+      "x": 0.961,
+      "y": 0.189,
+      "mika": "seinälamppu"
+    },
+    {
+      "paiva": 10,
+      "x": 0.151,
+      "y": 0.105,
+      "mika": "rusetti"
+    },
+    {
+      "paiva": 11,
+      "x": 0.717,
+      "y": 0.299,
+      "mika": "sydänluukku"
+    },
+    {
+      "paiva": 12,
+      "x": 0.5,
+      "y": 0.35,
+      "mika": "kaiteen köynnös"
+    },
+    {
+      "paiva": 13,
+      "x": 0.454,
+      "y": 0.627,
+      "mika": "Basson paita"
+    },
+    {
+      "paiva": 14,
+      "x": 0.9,
+      "y": 0.52,
+      "mika": "rusetti oikealla"
+    },
+    {
+      "paiva": 15,
+      "x": 0.283,
+      "y": 0.096,
+      "mika": "kaari-ikkuna"
+    },
+    {
+      "paiva": 16,
+      "x": 0.175,
+      "y": 0.38,
+      "mika": "tomaatit hyllyllä"
+    },
+    {
+      "paiva": 17,
+      "x": 0.71,
+      "y": 0.653,
+      "mika": "Poksin sydän"
+    },
+    {
+      "paiva": 18,
+      "x": 0.075,
+      "y": 0.52,
+      "mika": "pizzaa syövä apina"
+    },
+    {
+      "paiva": 19,
+      "x": 0.15,
+      "y": 0.69,
+      "mika": "nukkuva apina"
+    },
+    {
+      "paiva": 20,
+      "x": 0.355,
+      "y": 0.741,
+      "mika": "Basson saapas"
+    },
+    {
+      "paiva": 21,
+      "x": 0.845,
+      "y": 0.7,
+      "mika": "laatikkopino alhaalla"
+    },
+    {
+      "paiva": 22,
+      "x": 0.559,
+      "y": 0.855,
+      "mika": "munakoisoallas"
+    },
+    {
+      "paiva": 23,
+      "x": 0.941,
+      "y": 0.855,
+      "mika": "kala-allas"
+    },
+    {
+      "paiva": 24,
+      "x": 0.079,
+      "y": 0.947,
+      "mika": "alaputkisto"
+    }
+  ]
+}

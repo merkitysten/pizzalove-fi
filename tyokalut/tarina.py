@@ -1,0 +1,379 @@
+# -*- coding: utf-8 -*-
+"""Kasikirjoitus -> joulukalenterin data. Yhtaan tarinarivia ei kirjoiteta koodiin.
+
+LAHTEET
+    sisalto/tarina/kasikirjoitus.md   tarinan AINOA lahde (Marko 29.11.2026)
+    sisalto/tarina/tehtavat.json      mita lapsi tekee [[LAPSEN VUORO]] -kohdassa
+    kuvitukset/                       vaihekuvat ja paivakuvat, Markon kansiosta
+
+KOHDE
+    julkinen/joulu-testi/tarina.js    selaimen muoto
+    julkinen/joulu-testi/kuvat/       webp-muunnokset
+
+⚠️ MERKINNAN SISALTO ON OHJE MINULLE, EI NAYTETTAVAA TEKSTIA. `[[LAPSEN
+VUORO: ...]]` kertoo mita lapsi tekee; selaimeen menee tehtavan tunnus
+`tehtavat.json`ista. Jos merkinnan teksti vuotaisi sivulle, lapsi lukisi
+vastauksen ennen kuin ehtii ajatella — ja se on koko rakenteen vastakohta.
+
+⚠️ VUOROJEN MAARAN ON TASMATTAVA. Kasikirjoituksessa on 26 merkintaa 24
+paivalle (luukuissa 2 ja 24 kaksi, luukussa 23 ei yhtaan). Jos Marko lisaa
+tai poistaa merkinnan, `tehtavat.json`in lista on paivitettava samalla —
+muuten vuoro jaisi ilman tehtavaa tai tehtava ilman paikkaa. Siksi se on
+virhe eika varoitus.
+
+⚠️ PUUTTUVA KUVA EI OLE VIRHE. Paivakuvat tulevat sita mukaa kuin ne
+valmistuvat; ilman kuvaa luukku nayttaa rajauksen vaihekuvasta. Mutta
+«kuvaa ei ole» ja «muunnos epaonnistui» pidetaan erillaan.
+
+Ajo:
+    python3 tyokalut/tarina.py                 tarkista + rakenna
+    python3 tyokalut/tarina.py --vain-tarkista ei kirjoita mitaan
+    python3 tyokalut/tarina.py --pakota        muunna kuvat uudelleen
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+TANNE = os.path.dirname(os.path.abspath(__file__))
+JUURI = os.path.dirname(TANNE)
+KASIKIRJOITUS = os.path.join(JUURI, 'sisalto', 'tarina', 'kasikirjoitus.md')
+TEHTAVAT = os.path.join(JUURI, 'sisalto', 'tarina', 'tehtavat.json')
+SIVU = os.path.join(JUURI, 'julkinen', 'joulu-testi')
+KUVAKOHDE = os.path.join(SIVU, 'kuvat')
+KOHDE = os.path.join(SIVU, 'tarina.js')
+
+KUVALAHTEET = [
+    os.path.expanduser('~/Merkitysten kansio/Kuvat/PIZZALOVE/joulukalenteri-tarina'),
+    os.path.expanduser('~/Downloads/Pizza_Love_Pizzatehtaan_kadonnut_sydan_Claude/kuvitukset'),
+]
+
+VAIHELEVEYS = 1100     # tausta taytetaan ruudulle, joten se tarvitsee enemman
+PAIVALEVEYS = 900      # paivakuva nakyy arkissa, enintaan noin 640 px
+LAATU = 80
+
+PAIVA = re.compile(r'^##\s+(\d+)\.\s*joulukuuta\s*[–—-]\s*(.+?)\s*$', re.M)
+OSA = re.compile(r'^#\s+(OSA\s+.+?)\s*$', re.M)
+MERKINTA = re.compile(r'\[\[(LAPSEN VUORO|VARAPOLKU)\s*:?(.*?)\]\]', re.S)
+
+
+# ------------------------------------------------------------------ teksti
+
+def rivi(s):
+    """Markdown-korostukset HTML:ksi. Escape ENSIN, muuten teksti voi
+    muodostaa tagin. `{TOIVEPIZZA}` ja `{LAPSEN_LAUSEKE}` sailyvat."""
+    s = s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'\*(.+?)\*', r'<em>\1</em>', s)
+    return s
+
+
+def teksti_htmlksi(teksti):
+    palat = []
+    for kappale in re.split(r'\n\s*\n', teksti.strip()):
+        kappale = kappale.strip()
+        if not kappale:
+            continue
+        if kappale.startswith('### '):
+            palat.append('<h3>' + rivi(kappale[4:].strip()) + '</h3>')
+        else:
+            palat.append('<p>' + rivi(kappale).replace('\n', '<br>') + '</p>')
+    return ''.join(palat)
+
+
+# ------------------------------------------------------------------ jasennys
+
+def jasenna(lahde):
+    """Kasikirjoitus -> lista paivia. Jokaisella osat-lista, jossa
+    vuorottelevat tarinapalat ja vuorot."""
+    osat_rajat = [(m.start(), m.group(1)) for m in OSA.finditer(lahde)]
+
+    def osa_kohdassa(i):
+        nimi = ''
+        for alku, n in osat_rajat:
+            if alku < i:
+                nimi = n
+        return nimi
+
+    paivat = []
+    osumat = list(PAIVA.finditer(lahde))
+    for n, m in enumerate(osumat):
+        loppu = osumat[n + 1].start() if n + 1 < len(osumat) else len(lahde)
+        runko = lahde[m.end():loppu]
+        osat, vuoroja, varapolku = [], 0, None
+        kohta = 0
+        for merkinta in MERKINTA.finditer(runko):
+            edella = runko[kohta:merkinta.start()]
+            if merkinta.group(1) == 'VARAPOLKU':
+                # Ohje minulle: ei oma vuoronsa, vaan luukun 24 varareitti.
+                varapolku = merkinta.group(2).strip()
+                if edella.strip():
+                    osat.append({'laji': 'tarina', 'html': teksti_htmlksi(edella)})
+                kohta = merkinta.end()
+                continue
+            if edella.strip():
+                osat.append({'laji': 'tarina', 'html': teksti_htmlksi(edella)})
+            osat.append({'laji': 'vuoro'})
+            vuoroja += 1
+            kohta = merkinta.end()
+        loput = runko[kohta:]
+        if loput.strip():
+            osat.append({'laji': 'tarina', 'html': teksti_htmlksi(loput)})
+        # VARAPOLKU jakaa luukun 24 lopun kahtia. Ne nakyvat yhta aikaa,
+        # joten perakkaiset tarinapalat yhdistetaan takaisin yhdeksi.
+        yhdistetty = []
+        for o in osat:
+            if (o['laji'] == 'tarina' and yhdistetty
+                    and yhdistetty[-1]['laji'] == 'tarina'):
+                yhdistetty[-1]['html'] += o['html']
+            else:
+                yhdistetty.append(o)
+        osat = yhdistetty
+        paivat.append({
+            'paiva': int(m.group(1)),
+            'otsikko': m.group(2),
+            'osa': osa_kohdassa(m.start()),
+            'osat': osat,
+            'vuoroja': vuoroja,
+            'varapolku': bool(varapolku),
+        })
+    return paivat
+
+
+# ------------------------------------------------------------------ tarkistus
+
+def tarkista(paivat, tehtavat):
+    v = []
+    numerot = [p['paiva'] for p in paivat]
+    if sorted(numerot) != list(range(1, 25)):
+        v.append('paivat eivat ole 1-24 tasan kerran: %r' % (numerot,))
+
+    luukut = tehtavat.get('luukut', {})
+    for p in paivat:
+        avain = str(p['paiva'])
+        lista = luukut.get(avain)
+        if lista is None:
+            v.append('luukku %s: tehtavat.json ei tunne paivaa' % avain)
+            continue
+        if len(lista) != p['vuoroja']:
+            v.append('luukku %s: kasikirjoituksessa %d vuoroa, tehtavia %d'
+                     % (avain, p['vuoroja'], len(lista)))
+        for t in lista:
+            if not t.get('laji'):
+                v.append('luukku %s: tehtavalta puuttuu laji' % avain)
+        if not p['otsikko']:
+            v.append('luukku %s: otsikko puuttuu' % avain)
+        if not any(o['laji'] == 'tarina' for o in p['osat']):
+            v.append('luukku %s: ei yhtaan tarinaosaa' % avain)
+
+    # ⚠️ Merkinnan teksti ei saa vuotaa nayttoon. Tama on sen vartija.
+    for p in paivat:
+        for o in p['osat']:
+            if o['laji'] == 'tarina' and ('LAPSEN VUORO' in o['html']
+                                          or 'VARAPOLKU' in o['html']):
+                v.append('luukku %d: ohjemerkinta vuotaa nakyvaan tekstiin'
+                         % p['paiva'])
+
+    # ⚠️ Tuntematon paikkamerkki ei kaada mitaan: se NAKYY lapselle
+    # sellaisenaan. Siksi tunnettujen joukko on suljettu ja uusi on virhe.
+    tunnetut = {'TOIVEPIZZA', 'LAPSEN_LAUSEKE'}
+    for p in paivat:
+        for o in p['osat']:
+            if o['laji'] != 'tarina':
+                continue
+            for merkki in set(re.findall(r'\{([A-Z_]+)\}', o['html'])):
+                if merkki not in tunnetut:
+                    v.append('luukku %d: tuntematon paikkamerkki {%s} — selain '
+                             'ei osaa korvata sita' % (p['paiva'], merkki))
+
+    taytteet = tehtavat.get('taytteet', [])
+    if [t['arvo'] for t in taytteet] != list(range(1, 11)):
+        v.append('taytteiden arvot eivat ole 1-10 jarjestyksessa')
+
+    paikat = tehtavat.get('luukkupaikat', [])
+    if sorted(x['paiva'] for x in paikat) != list(range(1, 25)):
+        v.append('luukkupaikkoja ei ole tasan 24 (1-24)')
+    for x in paikat:
+        if not (0.035 <= x['x'] <= 0.965 and 0.035 <= x['y'] <= 0.965):
+            v.append('luukku %s: paikka liian lahella reunaa (%.3f, %.3f)'
+                     % (x['paiva'], x['x'], x['y']))
+    # ⚠️ Kaksi luukkua paallekkain nayttaa yhdelta: toinen on lapselle
+    # loytymaton. Kuva on 2:3, joten pystysuunnan ero painotetaan 0,667:lla.
+    for i, a in enumerate(paikat):
+        for b in paikat[i + 1:]:
+            d = ((a['x'] - b['x']) ** 2 + ((a['y'] - b['y']) * 0.667) ** 2) ** 0.5
+            if d < 0.105:
+                v.append('luukut %s ja %s ovat paallekkain (etaisyys %.3f)'
+                         % (a['paiva'], b['paiva'], d))
+
+    vaiheet = tehtavat.get('vaiheet', [])
+    if [x['nro'] for x in vaiheet] != [1, 2, 3, 4, 5]:
+        v.append('vaiheita ei ole viitta')
+    if [x['alkaen'] for x in vaiheet] != sorted(x['alkaen'] for x in vaiheet):
+        v.append('vaiheiden alkamispaivat eivat ole kasvavia')
+    return v
+
+
+# ------------------------------------------------------------------ kuvat
+
+def kuvahakemisto():
+    for p in KUVALAHTEET:
+        if os.path.isdir(p):
+            return p
+    return None
+
+
+def muunna(sisaan, ulos, leveys, pakota):
+    """Palauttaa True jos muunnettiin, False jos oli jo ajan tasalla."""
+    if os.path.isfile(ulos) and not pakota:
+        if os.path.getmtime(ulos) >= os.path.getmtime(sisaan):
+            return False
+    aja = ['cwebp', '-quiet', '-q', str(LAATU),
+           '-resize', str(leveys), '0', sisaan, '-o', ulos]
+    subprocess.run(aja, check=True)
+    return True
+
+
+def kuvat_kuntoon(paivat, tehtavat, lahde, pakota):
+    os.makedirs(KUVAKOHDE, exist_ok=True)
+    virheet, tehty, ohi = [], 0, 0
+    vaihekuvat, paivakuvat, jalkeenkuvat = {}, {}, {}
+
+    for vaihe in tehtavat['vaiheet']:
+        nimi = 'vaihe-%d.webp' % vaihe['nro']
+        sisaan = os.path.join(lahde, vaihe['tiedosto'] + '.png') if lahde else None
+        ulos = os.path.join(KUVAKOHDE, nimi)
+        if sisaan and os.path.isfile(sisaan):
+            try:
+                if muunna(sisaan, ulos, VAIHELEVEYS, pakota):
+                    tehty += 1
+                else:
+                    ohi += 1
+                vaihekuvat[vaihe['nro']] = nimi
+            except (OSError, subprocess.CalledProcessError) as e:
+                virheet.append('vaihe %d: cwebp epaonnistui: %s' % (vaihe['nro'], e))
+        elif os.path.isfile(ulos):
+            vaihekuvat[vaihe['nro']] = nimi
+            ohi += 1
+
+    for p in paivat:
+        for tunnus, kohde, tallenne in (
+                ('door_%02d' % p['paiva'], 'luukku-%02d.webp' % p['paiva'], paivakuvat),
+                ('door_%02d_jalkeen' % p['paiva'],
+                 'luukku-%02d-jalkeen.webp' % p['paiva'], jalkeenkuvat)):
+            sisaan = os.path.join(lahde, tunnus + '.png') if lahde else None
+            ulos = os.path.join(KUVAKOHDE, kohde)
+            if sisaan and os.path.isfile(sisaan):
+                try:
+                    if muunna(sisaan, ulos, PAIVALEVEYS, pakota):
+                        tehty += 1
+                    else:
+                        ohi += 1
+                    tallenne[p['paiva']] = kohde
+                except (OSError, subprocess.CalledProcessError) as e:
+                    virheet.append('%s: cwebp epaonnistui: %s' % (tunnus, e))
+            elif os.path.isfile(ulos):
+                tallenne[p['paiva']] = kohde
+                ohi += 1
+    return vaihekuvat, paivakuvat, jalkeenkuvat, virheet, tehty, ohi
+
+
+# ------------------------------------------------------------------ kirjoitus
+
+def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat):
+    luukut = []
+    for p in sorted(paivat, key=lambda x: x['paiva']):
+        tehtava_lista = list(tehtavat['luukut'][str(p['paiva'])])
+        osat, i = [], 0
+        for o in p['osat']:
+            if o['laji'] == 'tarina':
+                osat.append({'laji': 'tarina', 'html': o['html']})
+            else:
+                # ⚠️ `laji` on selaimessa 'vuoro'; tehtavan nimi siirtyy
+                # omaan kenttaansa. Jos se kirjoitetaan `laji`n paalle,
+                # selain ei loyda yhtaan tehtavaa — ja se nakyy vasta
+                # ajossa, koska data on muuten taysin kelvollista.
+                t = dict(tehtava_lista[i])
+                t['tehtava'] = t.pop('laji')
+                t['laji'] = 'vuoro'
+                osat.append(t)
+                i += 1
+        luukut.append({
+            'paiva': p['paiva'],
+            'otsikko': p['otsikko'],
+            'osa': p['osa'],
+            'kuva': paivakuvat.get(p['paiva']),
+            'kuvaJalkeen': jalkeenkuvat.get(p['paiva']),
+            'varapolku': p['varapolku'],
+            'osat': osat,
+        })
+
+    vaiheet = []
+    for v in tehtavat['vaiheet']:
+        vaiheet.append({'nro': v['nro'], 'nimi': v['nimi'], 'alkaen': v['alkaen'],
+                        'kuva': vaihekuvat.get(v['nro'])})
+
+    data = {
+        'versio': 2,
+        'paikkamerkit': {k: v for k, v in tehtavat['paikkamerkit'].items()
+                         if not k.startswith('_')},
+        'taytteet': tehtavat['taytteet'],
+        'vaiheet': vaiheet,
+        'paikat': tehtavat['luukkupaikat'],
+        'luukut': luukut,
+    }
+    teksti = ('/* Generoitu: tyokalut/tarina.py. Ala muokkaa kasin.\n'
+              '   Lahde: sisalto/tarina/kasikirjoitus.md + tehtavat.json */\n'
+              'window.TARINA = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
+    os.makedirs(SIVU, exist_ok=True)
+    with open(KOHDE, 'w', encoding='utf-8') as f:
+        f.write(teksti)
+    return len(teksti)
+
+
+def main():
+    pakota = '--pakota' in sys.argv
+    vain = '--vain-tarkista' in sys.argv
+
+    with open(KASIKIRJOITUS, encoding='utf-8') as f:
+        lahde = f.read()
+    with open(TEHTAVAT, encoding='utf-8') as f:
+        tehtavat = json.load(f)
+
+    paivat = jasenna(lahde)
+    virheet = tarkista(paivat, tehtavat)
+    for x in virheet:
+        print('🔴 ' + x)
+    vuoroja = sum(p['vuoroja'] for p in paivat)
+    print('Tarkistus: %s (%d luukkua, %d lapsen vuoroa)'
+          % ('🔴 %d virhetta' % len(virheet) if virheet else 'OK',
+             len(paivat), vuoroja))
+    if virheet:
+        return 1
+    if vain:
+        return 0
+
+    lahdekansio = kuvahakemisto()
+    if lahdekansio is None:
+        print('⚠️  Kuvakansiota ei loytynyt. Etsitty:')
+        for p in KUVALAHTEET:
+            print('     ' + p)
+    vaihekuvat, paivakuvat, jalkeenkuvat, kuvavirheet, tehty, ohi = \
+        kuvat_kuntoon(paivat, tehtavat, lahdekansio, pakota)
+    for x in kuvavirheet:
+        print('🔴 ' + x)
+    puuttuu = [p['paiva'] for p in paivat if p['paiva'] not in paivakuvat]
+    print('Kuvat: %d vaihetta, %d paivakuvaa (+%d jalkeen-kuvaa) · %d muunnettu, %d ennallaan'
+          % (len(vaihekuvat), len(paivakuvat), len(jalkeenkuvat), tehty, ohi))
+    if puuttuu:
+        print('       ilman omaa kuvaa: %s (naytetaan rajaus vaihekuvasta)'
+              % ', '.join(str(x) for x in puuttuu))
+
+    koko = kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat)
+    print('Kirjoitettu: %s (%.1f kt)' % (os.path.relpath(KOHDE, JUURI), koko / 1024.0))
+    return 1 if kuvavirheet else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

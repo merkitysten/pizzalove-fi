@@ -14,10 +14,14 @@ Taustalla: `../Hankehakemukset/pizzalove_fi_TOIMEKSIANTO.md`.
 | `julkinen/pizzaparty/` | **vain ohjaus** vanhasta osoitteesta `/play/`:hin (Marko 20.10.2026). Viisi sivua, ei peliä. Älä kopioi tänne mitään. |
 | `rakenna.py` | tekee sivut. Videot, kauppalinkit ja PDF:t on lueteltu tiedoston alussa. |
 | `korttisaannot.py` | korttipelin säännöt A4-PDF:nä kielikohtaisesti (`julkinen/pdf/`) |
-| `tyokalut/joulukalenteri.py` | joulukalenterin 24 luukkua: tarkistaa `sisalto/joulukalenteri-fi.json`:n, muuntaa kuvat webp:ksi → `julkinen/joulu/luukut.js` |
-| `tyokalut/joulukoe.py` | vartija: data + sivun oma `?koe=1` päättömässä Chromessa. `--mutaatiot` |
-| `julkinen/joulu/` | joulukalenterisivu (pelilauta taustana, luukut sen päällä). **Suomeksi, ei kielivalikossa:** otsikot on poltettu kuviin |
-| `tyokalut/joulupulmat.py` | **parkissa.** Kortti- ja lautapelin 28 pulmaa, jotka olivat `/joulu/`:ssa 3.–29.11.2026. Raaka-aine minipeliluukuille 11, 16, 19, 20 ja 24 |
+| `tyokalut/tarina.py` | **joulukalenterin muunnin.** Lukee `sisalto/tarina/kasikirjoitus.md`:n (tarinan ainoa lähde, Markon muokattava) + `tehtavat.json`:n, muuntaa kuvat webp:ksi → `julkinen/joulu-testi/tarina.js`. **Tarinatekstiä ei kirjoiteta koodiin** |
+| `sisalto/tarina/` | käsikirjoitus v2 ja sen ohjeet. **Muokkaa käsikirjoitusta täällä** ja aja `tarina.py` — sivu päivittyy |
+| `sisalto/tarina/tehtavat.json` | mitä lapsi tekee `[[LAPSEN VUORO]]` -kohdassa: tehtävän laji, luukkujen paikat kuvassa, täytteiden arvot ja värit |
+| `tyokalut/joulukoe.py` | vartija: data + sivun oma `?koe=1` päättömässä Chromessa, **mukana läpikävely jossa kaikki 24 luukkua napautetaan loppuun**. `--mutaatiot` |
+| `julkinen/joulu-testi/` | **uusi tarinakalenteri, Markon hyväksyttävänä.** Pizzatehtaan kadonnut sydän. `?kaikki=1` avaa kaiken, `?paiva=N` teeskentelee joulukuun päivää. **Suomeksi, ei kielivalikossa** |
+| `julkinen/joulu/` | **livenä oleva pulmakalenteri (3.11.2026).** Ei kosketa ennen kuin uusi hyväksytään |
+| `tyokalut/joulupulmat.py` | `/joulu/`:n pulmien generaattori. Raaka-aine myös minipeliluukuille 11, 16, 19, 20 ja 24 |
+| `tyokalut/joulupizzamysteeri.py` | **parkissa.** 29.11.2026 aamun tarinakalenteri («joulupizzan resepti on kadonnut»), jonka v2-käsikirjoitus korvasi samana päivänä. Ei koskaan ollut livenä |
 | `docs/` | valmis sivusto, jonka GitHub Pages julkaisee. **Älä muokkaa käsin.** |
 | `julkinen/play/` | peli. **Lähde on `../pizzaparty/`** — älä muokkaa täällä, ks. alla. |
 

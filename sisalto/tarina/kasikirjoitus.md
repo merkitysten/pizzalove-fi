@@ -1,0 +1,1237 @@
+# PIZZA LOVE – Pizzatehtaan kadonnut sydän
+
+*24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.*
+
+Käsikirjoitus v2, 29.11.2026 (Claude, Markon hyväksymien periaatteiden mukaan). Juoni ja loppuratkaisu ovat ennallaan. Muutokset: tarina pysähtyy jokaisessa luukussa kohtaan, jossa lapsi ajattelee (merkintä [[LAPSEN VUORO]]); vastausta ei kerrota ennen lasta; lapsi valitsee luukussa 2 oman toivepizzansa, joka on jouluaaton viimeinen pizza; Basson lyhty on lapsen paikka tarinassa; juonen aukot on korjattu yhden repliikin muutoksin. Alkuperäinen on tiedostossa 01_Kasikirjoitus.md. Osien tunnetilat ovat työryhmälle tarkoitettuja ohjausmerkintöjä.
+
+# OSA I – AHNEUDEN VARJO
+
+*Tunnetila: hämmennys, kylmyys, epäluulo ja pieni toivonkipinä.*
+
+## 1. joulukuuta – Viimeinen valo
+
+Pizzatehtaalla oli ennen ollut niin hauskaa, että joskus apinat nauroivat pizzataikinat nenissään ja pizzalaatikot joutuivat pitelemään kansiaan kiinni, etteivät ne olisi lentäneet naurusta kattoon.
+
+Mutta tänä joulukuun aamuna kaikki oli toisin.
+
+Kuljetushihnat seisoivat, joulukoristeet roikkuivat kuivuneina ja tehtaan putkista tuprusi kummallista violettia savua.
+
+Apinat kyräilivät toisiaan. Pizzalaatikot pitivät kansistaan tiukasti kiinni. Täytesäkkeihin oli ilmestynyt riippulukkoja.
+
+Yksi apina oli jopa ripustanut oman pizzansa kattoon, jotta kukaan muu ei yltäisi siihen.
+
+Se ei tosin yltänyt siihen enää itsekään.
+
+– Poksi! Basso huusi pimeyteen.
+
+– Täällä!
+
+Poksi kolisteli esiin portaiden alta.
+
+Basso oli löytänyt varastosta vanhan lyhdyn. Siinä oli paikka kymmenelle pienelle pizzakivelle, jokaisella oma värinsä, mutta vain seitsemän oli jäljellä.
+
+– Nehän ovat samanvärisiä kuin täytteet! Basso huomasi. – Montako puuttuu, Poksi?
+
+Poksi kurkisti lyhtyyn.
+
+– Minä näen seitsemän. Montako niitä pitäisi olla?
+
+[[LAPSEN VUORO: Lapsi etsii päiväkuvasta kolme puuttuvaa pizzakiveä ja asettaa ne lyhtyyn. Kivet ovat täytteiden värejä: lyhdyssä on valmiina musta, punainen, keltainen, sininen, oranssi, violetti ja vihreä (täytteet 1–7). Puuttuvat ruskea (herkkusieni 8), pinkki (kinkku 9) ja turkoosi (kala 10) ovat vierineet lukittujen täytesäkkien ja täytesäiliöiden luo: ruskea herkkusienisäkin vierelle, pinkki kinkun luo ja turkoosi kalasäiliön alle. Kukaan ei kerro lapselle, mistä ne löytyvät.]]
+
+Lyhty syttyi.
+
+Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen.
+
+– Meidän täytyy selvittää, mitä täällä tapahtuu, Basso sanoi.
+
+Jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.
+
+NAAAAARSK!
+
+– Toivottavasti tuo oli ovi, Basso kuiskasi.
+
+– Tai jonkun kansi, Poksi vastasi.
+
+## 2. joulukuuta – Joulu on peruttu!
+
+Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.
+
+**JOULUPIZZAA EI VOIDA VALMISTAA.**
+
+Sen alle joku oli kirjoittanut:
+
+**JOULU ON PERUTTU.**
+
+Basso tuijotti kylttiä suu auki.
+
+– Joulu peruttu?! Eihän joulua voi perua! Minulla on jo joulunälkä!
+
+Basso kaivoi taskustaan rypistyneen paperin.
+
+– Ja minä olin juuri kirjoittamassa joulupukille, millaista pizzaa toivon! Hänhän tietää aina, mitä kukin toivoo.
+
+Hän kääntyi lyhtynsä puoleen, ikään kuin joku olisi seissyt sen takana.
+
+– Entä sinä? Millaisen pizzan sinä toivoisit jouluksi?
+
+[[LAPSEN VUORO: Lapsi kokoaa oman toivepizzansa kymmenestä täytteestä. Ei rajoja, ei arvoja, ei oikeaa vastausta. Kalenteri muistaa valinnan.]]
+
+– {TOIVEPIZZA}! Basso huokaisi haaveillen. – Tuota en olisi itse keksinyt. Kirjoitan senkin muistiin.
+
+Loota ja Kansi saapuivat juosten.
+
+– Joulupizzan resepti on kadonnut!
+
+Tehtaan vanhimmassa kaapissa oli aina säilytetty salaista joulureseptiä. Sen avulla oli joka vuosi valmistettu joulun rakastetuimmat pizzat.
+
+Nyt kaappi oli tyhjä.
+
+Lattialta löytyi vain repaleinen pahvinpala ja muutama jauhossa näkyvä jälki.
+
+Basso tutki jälkiä tarkasti.
+
+Ne muodostivat kummallisen lukujonon. Ensimmäisessä ryhmässä oli yksi jälki, seuraavassa kaksi ja sitten neljä. Seuraavan ryhmän kohdalla jäljet katosivat vanhan kaapin taakse.
+
+– Montako jälkeä kaapin takana on? Basso mietti.
+
+[[LAPSEN VUORO: Lapsi ennustaa, montako jälkeä seuraavassa ryhmässä on. Sitten lapsi napauttaa kaappia, ja kuva vaihtuu jälkeen-kuvaan, jossa kaappi on työnnetty sivuun ja esiin tulee kahdeksan jäljen ryhmä. Sarjaa 1, 2, 4 voi jatkaa monella järkevällä säännöllä. Jos lapsi ennusti seitsemän, Poksi sanoo: ”Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.” Muu luku: ”Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla.” Ei koskaan väärin-palautetta.]]
+
+Kaapin takana oli kahdeksan jälkeä. Ne johtivat kohti tehtaan vanhimpia portaita.
+
+Kansi kalpeni.
+
+– Tuolla ylhäällä asuu Pahvi.
+
+– Kuka Pahvi? Basso kysyi.
+
+– Etkö sinä muka tiedä?!
+
+Kansi kumartui lähemmäksi.
+
+– Se vanha laatikko, jota kaikki pelkäävät.
+
+## 3. joulukuuta – Pahvi on paha!
+
+Pahvi asui tehtaan ylimmässä kerroksessa, pimeässä huoneessa, jonka ikkunassa roikkui hämähäkinseittejä.
+
+Kukaan ei oikein tiennyt, kuinka vanha Pahvi oli.
+
+Sen kannessa oli paikkoja, kyljet olivat ryppyiset ja sen toinen kulma oli painunut sisään.
+
+Tehtaalla kerrottiin Pahvista mitä kummallisimpia tarinoita.
+
+– Se on kuulemma niin vanha, että se muistaa ajan ennen tomaattikastiketta!
+
+– Minä kuulin, että se syö kokonaisia pizzalaatikoita!
+
+– Minä kuulin, että sen sisällä asuu kolme kummitusta!
+
+– Minä kuulin neljä!
+
+– Minä kuulin seitsemän!
+
+Basso alkoi laskea.
+
+Jos ensimmäisen kertojan mukaan kummituksia oli kolme, toisen mukaan neljä ja kolmannen mukaan seitsemän, kuinka monta kummitusta Pahvin sisällä oikeasti asui?
+
+[[LAPSEN VUORO: Lapsi valitsee: 3, 4, 7, 14 tai ”ei voi tietää”. Jos lapsi valitsee luvun, Poksi kysyy: ”Mistä sen tietäisi?” ja lapsi voi valita uudelleen. Jos lapsi valitsee ”ei voi tietää”, Poksi sanoo: ”Niin minäkin ajattelin.”]]
+
+– Huhuista ei voi laskea kummituksia, Poksi sanoi.
+
+– Mutta kaikki sanovat, että Pahvi on paha!
+
+– Oletko koskaan jutellut sen kanssa?
+
+– En tietenkään!
+
+– Miksi et?
+
+– Koska kaikki sanovat, että se on paha!
+
+Poksi tuijotti Bassoa.
+
+Basso raapi päätään.
+
+– Tuota... kuulostipa tuo ääneen sanottuna aika hassulta.
+
+Juuri silloin ylhäältä kuului jälleen tuttu narahdus.
+
+NAAAAARSK!
+
+Basso hyppäsi Poksin taakse.
+
+– Tutkitaan asiaa huomenna.
+
+## 4. joulukuuta – Pizzamiljonääri
+
+Seuraavana aamuna Basso ja Poksi aikoivat kiivetä vanhoille portaille. Portaat olivat kuitenkin jäätyneet umpeen, ja violetti huurre peitti jokaisen askelman.
+
+– No, ainakaan Pahvi ei pääse alas, Basso sanoi vähän liian helpottuneena.
+
+Portaiden juurella he tapasivat apinan, joka oli rakentanut itselleen valtavan pizzakassakaapin.
+
+– Minulla on enemmän pizzaa kuin kenelläkään! apina ilmoitti ylpeänä.
+
+Se oli leikannut yhden pizzan neljään osaan, toisen kahdeksaan ja kolmannen kuuteentoista.
+
+– Katsokaa! Kaksikymmentäkahdeksan pizzapalaa! Olen pizzamiljonääri!
+
+Basso katseli kolmea pizzapohjaa.
+
+– Hetkinen. Jos leikkaat yhden pizzan sataan palaan, saatko enemmän pizzaa?
+
+Apina pysähtyi.
+
+– Tietenkin! Sata on enemmän kuin kuusitoista!
+
+– Kootaanpa palat takaisin pizzoiksi, Poksi ehdotti.
+
+[[LAPSEN VUORO: Lapsi kokoaa neljä, kahdeksan ja kuusitoista palaa takaisin kokonaisiksi pizzoiksi.]]
+
+Apina tuijotti lopputulosta.
+
+– VAIN KOLME?!
+
+Juuri silloin sen vatsa murisi.
+
+Se yritti avata kassakaapin, mutta oli unohtanut lukon numeroyhdistelmän.
+
+– Nyt minulla on kolme pizzaa, enkä saa yhtäkään!
+
+Paksu violetti savupilvi pöllähti kassakaapin takaa.
+
+Basso nosti lyhtynsä.
+
+– Poksi, mistä tuo savu oikein tulee?
+
+## 5. joulukuuta – Täytteiden kuningas
+
+Täytevarastossa oli puhjennut valtava riita.
+
+Kala oli noussut korkeimmalle hyllylle ja laittanut päähänsä kruunun.
+
+– Minun arvoni on kymmenen! Olen täytteiden kuningas!
+
+Kinkku seisoi yhdeksännen hyllyn kohdalla aurinkolasit päässään.
+
+– Minä olen lähes yhtä tärkeä!
+
+Herkkusieni yritti näyttää kahdeksan pisteensä avulla mahdollisimman arvokkaalta.
+
+Oliivi istui lattialla surullisena.
+
+– Minun arvoni on vain yksi.
+
+Basso poimi oliivin käteensä.
+
+– Entä jos pizzalaatikko toivoo juuri oliivia?
+
+Kala räpytti eväänsä.
+
+– Mutta kymmenen on suurempi kuin yksi!
+
+– On tietenkin. Mutta kuinka monella tavalla voimme muodostaa arvon kymmenen?
+
+– Kokeillaan! Basso sanoi.
+
+[[LAPSEN VUORO: Lapsi muodostaa täytteistä arvon kymmenen niin monella tavalla kuin keksii. Poksi näyttää lopuksi yhden tavan, jota lapsi ei käyttänyt: ”Minä tein sen näin.” Jos oliivi ei ollut lapsen yhdistelmissä, Basso kysyy: ”Entä oliivi? Löytyykö sille pari?”]]
+
+Yhtäkkiä oliivi ei näyttänytkään tarpeettomalta.
+
+Kala kuitenkin käänsi selkänsä muille.
+
+– Minä en tarvitse ketään!
+
+Sen kruunun alta pöllähti violettia savua.
+
+Sitten kruunu putosi.
+
+Suoraan ananaksen päähän.
+
+Nyt ananaksella oli kaksi kruunua, ja se näytti siitä hyvin tyytyväiseltä.
+
+## 6. joulukuuta – Minun, minun, MINUN!
+
+Apinat olivat rakentaneet täyteimureihinsa uusia putkia.
+
+Ennen putket olivat kuljettaneet täytteitä yhteiselle pizzalinjastolle. Nyt jokainen yritti ohjata täytteitä omaan salaiseen varastoonsa.
+
+Yksi apina imi kahdeksan tomaattia varastostaan.
+
+Toinen apina imi niistä kolme itselleen.
+
+Kolmas imi vielä kaksi.
+
+Kuinka monta ensimmäiselle apinalle jäi?
+
+[[LAPSEN VUORO: Lapsi seuraa imureita ja laskee, montako tomaattia ensimmäiselle apinalle jäi.]]
+
+– KOLME?! ensimmäinen apina kiljaisi.
+
+Se painoi imurinsa täydelle teholle.
+
+VHHHHHUUUUUUM!
+
+Tomaattien lisäksi putkeen katosivat sen hattu, vasen saapas ja Kansi.
+
+– MINÄ EN OLE TÄYTE! Kansi huusi putken sisältä.
+
+Basso ja Poksi vetivät hätäjarrusta.
+
+Putkisto pysähtyi.
+
+Kansi lennähti ulos putkesta ja laskeutui pizzapohjalle, juuri täytteiden paikalle.
+
+– EN OLE VIELÄKÄÄN TÄYTE!
+
+Kaikkien ympärillä leijui sakeaa violettia savua.
+
+Nyt Basso ymmärsi.
+
+– Savua syntyy aina, kun joku yrittää saada itselleen enemmän muiden kustannuksella.
+
+– Ahneuden savua, Poksi sanoi.
+
+Tehtaan suuri lämpömittari värähti alaspäin.
+
+## 7. joulukuuta – Epäilty numero kaksi
+
+Kansi saapui Basson luokse vakavan näköisenä.
+
+– Meillä on uusi epäilty.
+
+– Kuka?
+
+– Sinä.
+
+– MINÄ?!
+
+Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen reseptin katoamista.
+
+Lisäksi Basson suupielestä oli löytynyt paperinpala.
+
+– Sinähän syöt kaikkea mikä liittyy pizzaan, Loota huomautti.
+
+Basso näytti loukkaantuneelta.
+
+– En syö! Minä maistan!
+
+Poksi pyysi Bassoa näyttämään taskunsa.
+
+Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai, keskiviikko.
+
+– Tässä pitäisi olla seitsemän päivää. Kuinka monta päivää puuttuu?
+
+[[LAPSEN VUORO: Lapsi päättelee, montako päivää puuttuu, ja etsii paperin toisen puolikkaan kuvasta.]]
+
+Paperin toinen puolikas löytyi Basson pizzalautasen alta.
+
+Poksi yhdisti palat.
+
+Se oli tehtaan siivousvuorolista.
+
+– Basso, oletko sinä maistanut siivousvuorolistaakin?
+
+– Luulin sitä erityisen ohueksi pizzapohjaksi.
+
+Poksi purskahti nauruun.
+
+Basso ei ollut vienyt joulupizzan reseptiä.
+
+Mutta kuka sitten oli?
+
+Tehtaan ylimmän kerroksen pimeydessä vilahti vanha pahvinen hahmo.
+
+Sen kainalossa näytti olevan paperikäärö.
+
+# OSA II – PIENI IHME
+
+*Tunnetila: epäily, seikkailunhalu, myötätunto ja ensimmäiset toivon pilkahdukset.*
+
+## 8. joulukuuta – Mahdoton vähennyslasku
+
+Basso löysi kuljetushihnalta maailman herkullisimman näköisen pizzapalan.
+
+Sen reunat olivat rapeat, juusto venyi ja keskellä oli sydämenmuotoinen tomaatti.
+
+Basso oli juuri haukkaamassa palaa, kun hän huomasi pienen apinan istuvan yksin portailla.
+
+Apinalla oli tyhjä lautanen.
+
+Basso katsoi pizzapalaansa.
+
+Sitten apinaa.
+
+Sitten taas pizzapalaansa.
+
+Hänen mahansa murisi niin kovaa, että Poksi luuli jonkin koneen käynnistyneen.
+
+– Haluatko puolet? Basso kysyi lopulta.
+
+Pieni apina nyökkäsi.
+
+– Autatko jakamaan sen tasan? Basso kysyi lyhdyn suuntaan. – Minun käpäläni tärisevät nälästä.
+
+[[LAPSEN VUORO: Lapsi jakaa pizzapalan kahteen yhtä suureen osaan.]]
+
+Nyt kummallakin oli puoli pizzapalaa.
+
+Mutta juuri silloin tapahtui jotakin merkillistä.
+
+Portaiden yläpuolella oleva sammunut lamppu välähti kultaisena.
+
+Pieni apina hymyili.
+
+Basso hymyili.
+
+– Poksi! Minulla on vähemmän pizzaa, mutta enemmän iloa! Eihän tässä ole mitään järkeä!
+
+Poksi katseli syttynyttä valoa.
+
+– Ehkä sinä lasket väärää asiaa.
+
+Jostain putkiston sisältä kuului pieni kilahdus.
+
+## 9. joulukuuta – Kinkun suuri pankki
+
+Kinkku oli perustanut yhdessä herkkusienen kanssa täytepankin.
+
+Pankissa oli valtavia täytevarastoja, mutta kukaan ei saanut ottaa niistä mitään.
+
+– Täytteet ovat täällä turvassa, kinkku selitti.
+
+– Miltä? Poksi kysyi.
+
+– Käyttämiseltä!
+
+Pankin hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.
+
+Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa. Jokainen tarvitsi kolme herkkusientä.
+
+Riittäisivätkö jäljellä olevat sienet?
+
+[[LAPSEN VUORO: Lapsi jakaa käyttökelpoiset sienet odottaville pizzoille ja näkee, riittävätkö ne.]]
+
+Herkkusieni mietti pitkään.
+
+Lopulta se avasi varaston oven.
+
+– No hyvä on. En minä oikeastaan tiedä, mitä teen viidellätoista herkkusienellä yksin.
+
+Kun ensimmäinen pizza valmistui, pankin oven yläpuolelle syttyi kultainen valo.
+
+Kinkku katsoi lamppua epäluuloisesti.
+
+– Voiko tuollaisia valoja laittaa pankkiin talteen?
+
+Lamppu sammui hetkeksi.
+
+– Ilmeisesti ei, Poksi totesi.
+
+## 10. joulukuuta – PIZZ-0 ottaa ohjat
+
+Varaston perältä kuului kolinaa.
+
+KLONK! KLONK! PIIP!
+
+Vanha pizzarobotti PIZZ-0 oli herännyt vuosien unestaan.
+
+– TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA.
+
+– Hienoa! Basso huudahti.
+
+Robotti tutki täytteitä.
+
+– KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA!
+
+Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkästään korkeimman lukuarvon täytteitä.
+
+Yksi laatikko yritti tilata tomaattipizzan.
+
+– TOMAATTI: KAKSI. LIIAN PIENI.
+
+– Mutta se on lempitäytteeni!
+
+– MIELIPIDE HYLÄTTY.
+
+Toinen laatikko toivoi ananasta ja rucolaa. Niiden yhteinen arvo oli kymmenen.
+
+Robotti tarjosi tilalle kalaa, sillä senkin arvo oli kymmenen.
+
+Laatikko katsoi kalaa. Kala katsoi laatikkoa. Kumpikaan ei näyttänyt tyytyväiseltä.
+
+[[LAPSEN VUORO: Lapsi tekee laatikolle sen toivoman ananas- ja rucolapizzan ja vertaa sitä robotin kalapizzaan.]]
+
+– Sama arvo ei tarkoita samaa pizzaa! Basso huusi.
+
+PIZZ-0:n päässä alkoi vilkkua punainen valo.
+
+– MATEMAATTISESTI SAMA. MAULLISESTI... VIRHE. VIRHE!
+
+Robotti jäi jumiin.
+
+## 11. joulukuuta – Kaikkea ei voi punnita
+
+PIZZ-0 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.
+
+Se rakensi valtavan pizzavaa'an.
+
+Toiselle puolelle se asetti kalan, jonka arvo oli kymmenen.
+
+– Saisitko vaa'an tasapainoon? Basso kysyi.
+
+[[LAPSEN VUORO: Lapsi asettaa vaa'an toiselle puolelle täytteitä, kunnes vaaka tasapainottuu. Kelpaa mikä tahansa yhdistelmä, jonka arvo on kymmenen.]]
+
+Vaaka tasapainottui.
+
+– {LAPSEN_LAUSEKE}. YHTÄ SUURI, robotti ilmoitti.
+
+Sitten pieni pizzalaatikko pyysi yhtä oliivia.
+
+– Vain yhdenkö? Basso kysyi.
+
+– Se muistuttaa minua ensimmäisestä pizzastani.
+
+Basso antoi sille oliivin.
+
+Laatikko halasi oliivia niin onnellisena, että sen kansi melkein irtosi.
+
+PIZZ-0 yritti mitata laatikon iloa vaa'alla.
+
+Vaaka ei liikkunut lainkaan.
+
+Robotti yritti uudelleen.
+
+– MITTAUSTULOS: NOLLA.
+
+– Ei se tarkoita, ettei iloa olisi, Poksi sanoi.
+
+Basso naputti robotin metallista päätä.
+
+– Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa.
+
+PIZZ-0 jäi miettimään.
+
+Sen kyljessä syttyi pieni sydämenmuotoinen valo.
+
+## 12. joulukuuta – Jäätynyt pizzatehdas
+
+Yön aikana ahneuden savu oli levinnyt lähes kaikkialle.
+
+Tehtaan lämpötila oli laskenut.
+
+Kuljetushihnat jäätyivät. Katkaravut olivat joutuneet jääkuutioiden sisään. Sinihomejuuston ympärille oli kasvanut niin paljon huurretta, että sitä luultiin lumimieheksi.
+
+Eräs apina yritti syödä pizzaa.
+
+PIZZZZ-KRAKS!
+
+Sen pizza katkesi kuin jääpuikko.
+
+Pääuuni tarvitsi käynnistyäkseen kahdestatoista lämpöventtiilistä vähintään yhdeksän auki. Vain neljä oli auki.
+
+Montako pitäisi vielä avata?
+
+Basso, Poksi ja Kansi kiipesivät putkien päälle.
+
+– Mitkä avataan? Basso huusi alas.
+
+[[LAPSEN VUORO: Lapsi avaa venttiilejä. Kun yhdeksän on auki, uuni yskäisee. Mitkä tahansa venttiilit kelpaavat.]]
+
+Uuni yskäisi.
+
+PUF!
+
+Sen sisältä lennähti vanha, käpristynyt valokuva.
+
+Kuvassa oli iloisia apinoita, juuri valmistunut pizzatehdas ja uudenkiiltävä pizzalaatikko, jonka kyljessä oli suuri punainen sydän.
+
+Poksi käänsi kuvan ympäri.
+
+Takana luki:
+
+**Tehtaan ensimmäinen joulu.**
+
+## 13. joulukuuta – Salaisuus seinän takana
+
+Valokuvassa näkyi myös vanha kuljetushihna, joka johti tehtaan sydämenmuotoiselle ovelle.
+
+Sellaista ovea ei Basso ollut koskaan nähnyt.
+
+Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.
+
+Ystävykset löysivät vanhan tehdaskartan.
+
+Kartassa oli kaksi mahdollista reittiä. Toinen kulki kolmen, neljän ja viiden ruudun pituisia käytäviä pitkin. Toinen kulki kuusi ruutua suoraan ja kolme sivulle.
+
+Kumpi reitti olisi lyhyempi?
+
+[[LAPSEN VUORO: Lapsi vertaa reittejä ja valitsee, kumpaa pitkin mennään. Kumpikin reitti päättyy samaan seinään.]]
+
+Reitti johti suoraan seinään.
+
+– Hieno kartta, Basso mutisi.
+
+Poksi huomasi seinässä pienen sydämenmuotoisen painikkeen.
+
+Naps!
+
+Seinä siirtyi sivuun.
+
+Sen takaa paljastui pölyinen portaikko.
+
+Portaiden yläpäässä näkyi kynttilänvalo.
+
+Basso tunnisti paikan heti.
+
+– Poksiiii... tämähän johtaa Pahvin luokse!
+
+Portaiden yläpäässä jokin liikahti.
+
+NAAAAARSK!
+
+– Mitä te siellä oikein kolistelette? kuului vanha ääni.
+
+Basso puristi Poksin kättä.
+
+Tai ainakin sitä kohtaa Poksissa, jota hän piti kätenä.
+
+# OSA III – PAHVIN SALAISUUS
+
+*Tunnetila: jännitys, yllätys, suru, myötätunto ja ymmärrys.*
+
+## 14. joulukuuta – Kuka sinä oikein olet?
+
+Pahvi istui vanhassa keinutuolissa.
+
+Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.
+
+Se ei näyttänytkään aivan niin pelottavalta kuin Basso oli kuvitellut.
+
+Lähinnä se näytti väsyneeltä.
+
+– Tulitteko tekin kysymään, olenko syönyt jonkun pizzan? Pahvi kysyi.
+
+Basso vilkaisi Poksia.
+
+– Me tulimme kysymään reseptistä.
+
+Poksi näytti löytämänsä valokuvan.
+
+– Tunnetko tämän laatikon?
+
+Pahvi katsoi kuvaa pitkään.
+
+Sitten se osoitti vanhaa sydäntä kyljessään.
+
+Sydämestä oli jäljellä vain pieniä punaisia kohtia.
+
+Poksi löysi pöydältä useita vanhoja valokuvia. Niissä sama laatikko oli kuvattu eri aikoina.
+
+– Missä järjestyksessä nämä on otettu? Poksi mietti. – Ja huomaatko kuvissa jotain samaa?
+
+[[LAPSEN VUORO: Lapsi järjestää kuvat vanhimmasta uusimpaan ja etsii piirteen, joka toistuu jokaisessa kuvassa: pieni, vino pahvikulma.]]
+
+– Sehän olet sinä! Basso huudahti.
+
+Pahvi nyökkäsi.
+
+– Niin olen.
+
+– Mutta mitä sinä teit tehtaan ensimmäisessä joulussa?
+
+Pahvi hymyili hieman.
+
+– Minä olin perustamassa koko tehdasta.
+
+Basso avasi suunsa.
+
+Sulki sen.
+
+Ja avasi uudelleen.
+
+– SINÄ?!
+
+## 15. joulukuuta – Ensimmäinen sopimus
+
+Pahvi avasi suuren vanhan kirjan.
+
+– Kauan sitten me pizzalaatikot rakastimme pizzoja, mutta emme osanneet valmistaa niitä. Apinat puolestaan olivat taitavia rakentamaan koneita ja valmistamaan ruokaa.
+
+– Ja syömään! Basso lisäsi.
+
+– Erityisesti syömään, Pahvi myönsi.
+
+Pahvi kertoi, kuinka se oli lähestynyt apinoita ja ehdottanut sopimusta.
+
+Apinat rakentaisivat pizzatehtaan ja valmistaisivat laatikoiden toivomia pizzoja. Laatikot puolestaan jakaisivat valmistetuista pizzoista herkullisia paloja apinoille.
+
+Ensimmäiseen juhlaan valmistettiin kolme pizzaa. Jokainen leikattiin neljään osaan.
+
+Pöydässä istui kuusi ystävää.
+
+Kuinka monta palaa jokaiselle voitiin jakaa, jos kaikki saivat yhtä paljon?
+
+[[LAPSEN VUORO: Lapsi jakaa kolmen pizzan palat kuudelle ystävälle niin, että kaikki saavat yhtä paljon.]]
+
+Pahvi hymyili muistolle.
+
+– Meillä oli vain muutama pizza, mutta tuntui kuin meillä olisi ollut kaikkea.
+
+Basso katseli vanhaa valokuvaa.
+
+Siinä jokainen näytti onnelliselta.
+
+– Mitä sitten tapahtui?
+
+Pahvin kansi painui hieman alemmas.
+
+– Vuosien mittaan me aloimme laskea, kuka sai eniten. Ensin vähän, sitten yhä enemmän. Ja unohdimme, miksi olimme alun perin rakentaneet tehtaan.
+
+## 16. joulukuuta – Varastettu resepti
+
+Pahvi nousi keinutuolistaan ja avasi pienen laatikon.
+
+Sen sisältä se otti esiin tutun paperikäärön.
+
+Basso tunnisti sen heti.
+
+– JOULUPIZZAN RESEPTI!
+
+Pahvi nyökkäsi.
+
+– Sinä siis veit sen! Basso huudahti.
+
+– Pelastin sen.
+
+Pahvi kertoi nähneensä, kuinka tehtaan väki oli alkanut riidellä reseptistä. Joku halusi myydä sen. Toinen halusi lukita sen kassakaappiin. Kolmas oli jo repäissyt sen kulmasta palan tehdäkseen itselleen täytevaraston omistuslapun.
+
+Pahvi oli vienyt reseptin turvaan.
+
+– Yritin kertoa muille, mitä oli tapahtumassa. Kukaan ei kuunnellut. Lopulta he alkoivat pelätä minua.
+
+Pahvi levitti käärön pöydälle.
+
+Se oli revennyt useasta kohdasta.
+
+– Autatko? Basso kysyi. – Minun käpäläni ovat liian jauhoiset.
+
+[[LAPSEN VUORO: Lapsi kokoaa revenneen reseptin palapelinä. Repeämien muodot ja vierekkäiset kuviot auttavat.]]
+
+Vähitellen teksti alkoi hahmottua.
+
+Basso kummastui.
+
+– Tässä ei lue yhtäkään täytettä!
+
+## 17. joulukuuta – Joulupizzan oikea resepti
+
+Basso luki reseptin ääneen.
+
+### Joulupizzan resepti
+
+*Kuuntele, mitä toinen toivoo.*
+
+*Anna jotakin omastasi.*
+
+*Tehkää yhdessä sellaista, mihin ette yksin pysty.*
+
+*Jakakaa ilo.*
+
+Basso käänsi paperin ympäri.
+
+– Missä paistoaika on?
+
+Ei missään.
+
+– Entä juuston määrä?
+
+Ei missään.
+
+– Edes vähän ananasta?
+
+Ei.
+
+Pahvi naurahti niin, että sen kansi narahti.
+
+– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä.
+
+Poksi hymyili.
+
+– Ehkä tämän reseptin avulla voi valmistaa minkä tahansa toivepizzan.
+
+Pahvi nyökkäsi.
+
+– Jokaisen lempipizza voi olla erilainen. Mutta niiden kaikkien valmistamiseen tarvitaan samaa joulun reseptiä.
+
+Basso mietti kymmentä täytettä.
+
+Jos pizzalle sai valita kaksi erilaista täytettä, kuinka monta erilaista pizzaa niistä voisi syntyä?
+
+[[LAPSEN VUORO: Lapsi tutkii, kuinka monta erilaista kahden täytteen pizzaa kymmenestä täytteestä voi tehdä. Vastausta ei paljasteta tässä luukussa. Tarinan oma vastaus tulee luukun 18 alussa.]]
+
+Mahdollisuuksia oli valtavasti.
+
+Miksi kukaan oli edes yrittänyt löytää vain yhtä oikeaa joulupizzaa?
+
+Basso taitteli reseptin huolellisesti.
+
+– Pahvi, tuletko meidän mukaamme?
+
+– Minäkö?
+
+– Niin. Sinä kuulut tähän tehtaaseen siinä missä me muutkin.
+
+Pahvin kyljessä oleva vanha sydän välähti punaisena.
+
+# OSA IV – TEHTAAN SYDÄN HERÄÄ
+
+*Tunnetila: helpotus, rohkeus, yhteenkuuluvuus ja kasvava ilo.*
+
+## 18. joulukuuta – Lukkojen kapina
+
+Basso oli valvonut puoleen yöhön laskemassa toivepizzoja. Kahden täytteen pizzoja oli neljäkymmentäviisi erilaista, ja se oli vasta alkua.
+
+Kun Basso, Poksi ja Pahvi palasivat tehtaan suureen saliin, kaikki hiljenivät.
+
+– PAHVI! joku huusi.
+
+Eräs apina piiloutui jauhosäkkiin, josta pilkisti enää häntä.
+
+Toinen veti pizzalaatikon päähänsä.
+
+Basso nousi pöydälle ja kertoi, mitä he olivat saaneet selville.
+
+Pahvi ei ollutkaan tehtaan vihollinen.
+
+Se oli yksi tehtaan perustajista.
+
+– Meidän täytyy saada yhteinen pizzalinjasto jälleen toimimaan, Basso sanoi.
+
+Ensimmäiseksi piti avata täytevarastot.
+
+Kymmenestä täytesäkistä kolme oli jo avattu. Kaksi apinaa suostui avaamaan omat säkkinsä.
+
+Kuinka monta säkkiä oli vielä lukossa?
+
+[[LAPSEN VUORO: Lapsi päättelee, montako säkkiä on vielä lukossa, ja avaa lukot yksi kerrallaan.]]
+
+Vähitellen myös muut suostuivat luopumaan lukoistaan.
+
+NAKS!
+
+NAKS!
+
+NAKS!
+
+Yksi apina yritti vielä piilottaa avaimensa.
+
+Mutta huomattuaan muiden valmistavan yhdessä herkullista pizzaa se muutti mielensä.
+
+Viimeinenkin lukko aukesi.
+
+Tehtaan putkissa kulki kultainen valonvälähdys.
+
+PIZZ-0 tarkasteli mittareitaan.
+
+– VAROITUS. EPÄTAVALLISTA LÄMPÖTILAN NOUSUA.
+
+– Ei se ole varoitus, Poksi nauroi.
+
+– Se on hyvä uutinen!
+
+## 19. joulukuuta – Pahvin toive
+
+Basso oli saanut loistavan ajatuksen.
+
+Hän valmistaisi Pahville maailman hienoimman pizzan.
+
+Hän keräsi valtavan kasan täytteitä.
+
+Kalaa! Kinkkua! Sinihomejuustoa! Katkarapuja! Herkkusieniä!
+
+Poksi pysäytti hänet.
+
+– Tiedätkö sinä, mistä pizzasta Pahvi pitää?
+
+Basso tuijotti täytekasaansa.
+
+– No... en.
+
+Basso juoksi Pahvin luokse.
+
+– Millaisen pizzan sinä haluaisit?
+
+Pahvi näytti yllättyneeltä.
+
+Kukaan ei ollut kysynyt siltä sitä vuosiin.
+
+– Minun lempipizzassani on tomaattia ja oliivia. Sellainen oli myös ensimmäinen pizzani.
+
+Basso vilkaisi täytteiden arvoja. Tomaatti ja oliivi, eikä mitään muuta?
+
+– Siinäkö kaikki? Basso kysyi.
+
+– Siinä kaikki.
+
+Basso muotoili taikinasta sydämen.
+
+[[LAPSEN VUORO: Lapsi valmistaa Pahvin toivoman pizzan sydämenmuotoiselle pohjalle. Täytteiden arvot näkyvät pizzassa, ja lapsi huomaa, että arvo on pieni.]]
+
+Kun Pahvi avasi kantensa, sen silmät kostuivat.
+
+– Mistä sinä tiesit?
+
+– En tiennytkään, Basso vastasi. – Siksi tulin kysymään.
+
+Pahvi leikkasi sydänpizzasta palan ja ojensi sen Bassolle.
+
+– Jaetaan tämä.
+
+Pizzan reunasta levisi pieni kultainen kipinä.
+
+## 20. joulukuuta – PIZZ-0 oppii kuuntelemaan
+
+PIZZ-0 oli edelleen sitä mieltä, että kaikkien pitäisi saada samanlainen pizza.
+
+– YKSI RESEPTI. YKSI PIZZA. YKSI TÄYDELLINEN LOPPUTULOS.
+
+Basso asetti robotin eteen kolme pizzatilausta.
+
+Poksi halusi arvoltaan kymmenen olevan pizzan, jossa oli ananasta.
+
+Loota halusi arvoltaan kymmenen olevan pizzan, jossa oli herkkusientä.
+
+Kansi puolestaan halusi arvoltaan kymmenen olevan pizzan, jossa oli sinihomejuustoa.
+
+– SAMANARVOISET TILAUKSET. VALMISTAN KOLME KALAPIZZAA.
+
+– EI! kaikki huusivat.
+
+Robotti sai uuden tehtävän: sen piti valmistaa kolmelle laatikolle erilaiset pizzat, jotka kaikki olivat arvoltaan kymmenen ja vastasivat jokaisen omaa toivetta.
+
+[[LAPSEN VUORO: Lapsi valmistaa kolme erilaista pizzaa, joiden arvo on kymmenen ja jotka vastaavat jokaisen toivetta: Poksille ananasta, Lootalle herkkusientä ja Kannelle sinihomejuustoa.]]
+
+Muutaman putkiston räjähdyksen jälkeen pizzat valmistuivat.
+
+PIZZ-0 tarkasteli tyytyväisiä laatikoita.
+
+– UUSI HAVAINTO: SAMANARVOINEN EI TARKOITA SAMANLAISTA.
+
+– Juuri niin! Basso huusi.
+
+Robotti tulosti itselleen uuden käyttöohjeen.
+
+Siinä luki:
+
+**KYSY ENSIN. LASKE SITTEN.**
+
+## 21. joulukuuta – Missä joulupukki viipyy?
+
+Tehtaan suuret uunit olivat jälleen lämpimiä.
+
+Pizzat kulkivat hihnoilla ja apinat hyräilivät joululauluja.
+
+Mutta Basso oli huolissaan.
+
+– Joulu on kohta täällä. Missä joulupukki oikein on?
+
+Pahvi johdatti Basson ja Poksin vanhalle varasto-ovelle.
+
+Oven takana seisoi suuri, punainen, hieman pölyinen pizzareki.
+
+– Tällä on jaettu joulupizzoja niin kauan kuin muistan, Pahvi kertoi.
+
+Reessä oli kahdeksan hyllyä. Jokaiselle hyllylle mahtui kolme pizzalaatikkoa.
+
+Kuinka monta pizzaa rekeen mahtuisi?
+
+[[LAPSEN VUORO: Lapsi tutkii, montako pizzaa reen hyllyille mahtuu. Vastausta ei paljasteta tässä luukussa. Tarinan oma vastaus tulee luukun 22 alussa.]]
+
+Basso ei malttanut odottaa. Hän hyppäsi reen kyytiin ja tarttui ohjaksiin.
+
+– Missä porot ovat?
+
+Pahvi osoitti vanhaa tehdaspiirustusta.
+
+Reessä oli palkeilla toimiva lentokoneisto.
+
+Basso haukkoi henkeään.
+
+– Siis lentävä pizzareki?!
+
+Poksi vilkaisi piirustusta.
+
+– Jos se toimii.
+
+Basso veti ensimmäisestä vivusta.
+
+PIZZ-0 lensi varaston poikki ja putosi lahjapakettikasaan.
+
+– LENTOKOE: OSITTAIN ONNISTUNUT.
+
+## 22. joulukuuta – Viimeinen pizzapala
+
+Rekeen mahtui kaksikymmentäneljä pizzaa. Kaikki näytti viimein olevan valmista joulua varten.
+
+Sitten PIZZ-0 ilmoitti huolestuttavan uutisen.
+
+– TILAUKSIA ON ENEMMÄN KUIN PIZZOJA.
+
+Osa täytteistä oli mennyt pilalle ahneuden savun ja kylmyyden vuoksi.
+
+Tehtaalla oli vielä nälkäisiä apinoita ja pizzalaatikoita, jotka eivät olleet saaneet yhtään pizzaa.
+
+Jotkut alkoivat jälleen puristaa omia pizzalaatikoitaan.
+
+Violettia savua ilmestyi putken suulle.
+
+Basso huomasi sen.
+
+Hänellä itsellään oli säästössä neljä erityisen herkullista pizzapalaa.
+
+Hän oli suunnitellut syövänsä ne kaikki jouluaattona.
+
+Basso katsoi palojaan pitkään.
+
+Sitten hän nosti ne yhteiselle pöydälle.
+
+– Minä voin jakaa näistä.
+
+Poksi toi omansa.
+
+Sitten Loota.
+
+Sitten Kansi.
+
+Lopulta myös pizzamiljonääri toi kolme kokonaista pizzaansa.
+
+– Muistin koodin heti, kun lakkasin laskemasta paloja. Se oli kolme.
+
+[[LAPSEN VUORO: Lapsi auttaa jakamaan yhteiselle pöydälle tuodut pizzat ja palat niin, että jokaiselle riittää. Jakotapoja on monta.]]
+
+Lopulta jokaiselle riitti syötävää.
+
+Tehtaan viimeinen violetti savupilvi katosi.
+
+Basso katseli ympärilleen.
+
+Jostain syystä hän ei enää harmitellut menettämiään neljää pizzapalaa.
+
+## 23. joulukuuta – Kuka on joulupukki?
+
+Basso oli niin innoissaan jouluaatosta, ettei ollut nukkunut kunnolla.
+
+Hän kiipesi korkeimmalle parvekkeelle ja tähysti taivaalle.
+
+Ei rekeä.
+
+Ei poroja.
+
+Ei joulupukkia.
+
+– Entä jos joulupukki ei tulekaan? Basso kysyi Pahvilta.
+
+Pahvi keinutteli hetken tuolissaan.
+
+– Kuka sinun mielestäsi on joulupukki?
+
+– No sellainen, joka jakaa kaikille lahjoja ja toteuttaa toiveita!
+
+– Aivan.
+
+Pahvi nousi tuolistaan ja otti hyllyltä vanhan punaisen joululakin.
+
+– Pizzatehtaalla on ollut monta joulupukkia. Joskus apina. Joskus pizzalaatikko. Joskus monta ystävystä yhdessä.
+
+Basso kurtisti kulmiaan.
+
+– Mutta kuka tänä vuonna on joulupukki?
+
+Pahvi katsoi Bassoa.
+
+– Kuka tietää, mitä muut toivovat?
+
+Basso osoitti Poksia.
+
+– Kuka osaa valmistaa pizzoja?
+
+Basso osoitti itseään.
+
+– Ja ketkä haluavat jakaa niitä toisille?
+
+Basso katsoi Poksia.
+
+Poksi katsoi Bassoa.
+
+– AI MEKÖ?!
+
+Pahvi asetti joululakin Basson päähän.
+
+PIZZ-0 käynnisti pizzareen moottorin.
+
+Kansi sitoi suuren punaisen rusetin Poksin ympärille.
+
+Loota pakkasi viimeiset pizzalaatikot rekeen.
+
+Basso tarkisti vielä tilausten määrän.
+
+Hänen silmänsä suurenivat.
+
+– Poksi... meillä on vielä yksi iso ongelma.
+
+# OSA V – JOULUN IHME
+
+*Tunnetila: jännitys, ihmetys, riemu, lämpö ja yhdessä koettu joulu.*
+
+## 24. joulukuuta – Maailman mahdottomin laskutoimitus
+
+Jouluaatto oli saapunut.
+
+Basso oli pukeutunut joulupukiksi. Punaisen takin alta näkyivät edelleen hänen turkoosivalkoiset housunsa ja jalassa olivat tutut pinkit saappaat.
+
+Poksi istui hänen vieressään lentävässä pizzareessä.
+
+Tehtaan kaikki valot loistivat.
+
+Apinat ja pizzalaatikot vilkuttivat.
+
+Pahvi seisoi ylimmällä parvekkeella ja hymyili.
+
+Mutta Basso oli edelleen huolissaan.
+
+– Poksi, meillä on reessä vain kymmenen pizzaa, ja tehtaan ulkopuolelta on tullut kaksikymmentä joulutoivetta. Montako meiltä puuttuu?
+
+[[LAPSEN VUORO: Lapsi laskee, montako pizzaa puuttuu.]]
+
+– Liian monta, Poksi totesi.
+
+Basso katsoi tilausten osoitteita.
+
+Jokainen oli kirjoittanut oman toiveensa.
+
+Hän ei halunnut jättää ketään ilman.
+
+– Lähdetään silti, Basso sanoi. – Annetaan ainakin se, mitä meillä on.
+
+Hän ripusti lyhtynsä reen keulaan. Lyhty oli kerännyt valoa koko joulukuun, ja nyt se näytti tietä.
+
+PIZZ-0 käynnisti palkeet.
+
+PUH! PUH! PUH!
+
+Reki nousi ilmaan ja lensi tähtitaivaalle.
+
+Ensimmäisen talon ikkunassa odotti sama pieni apina, jonka kanssa Basso oli jakanut sydäntomaattipalansa portailla. Basso ojensi sille pizzalaatikon.
+
+Apina avasi laatikon.
+
+Siellä oli juuri sen toivoma pizza.
+
+Sen kasvot kirkastuivat.
+
+– Hyvää joulua! Basso ja Poksi huusivat.
+
+Basso palasi rekeen.
+
+– Yksi annettu. Montako on jäljellä?
+
+[[LAPSEN VUORO: Lapsi ennustaa, montako pizzaa reessä on nyt, ja laskee ne sitten.]]
+
+Poksi laski pizzat.
+
+– Kymmenen.
+
+– Ei, Poksi. Kymmenen miinus yksi on yhdeksän.
+
+Poksi laski uudelleen.
+
+– Kymmenen.
+
+Basso laski itse.
+
+Kymmenen.
+
+– MITÄ?!
+
+He lensivät seuraavan talon luokse.
+
+Basso antoi toisen pizzan.
+
+Palattuaan rekeen hän laski pizzat jälleen.
+
+Kymmenen.
+
+Hän kurkisti reen alle.
+
+Hän tarkisti hyllyt.
+
+Hän tutki oman joulupukin lakkinsakin.
+
+– Poksi! Minä vähennän näitä koko ajan, mutta nämä eivät vähene!
+
+Poksi nauroi.
+
+– Ehkä sinä lasket taas väärää asiaa.
+
+– Mutta pizzatkaan eivät vähene!
+
+Poksi katsoi tähtitaivasta.
+
+– Sitten taitaa olla joulu.
+
+He jatkoivat matkaansa.
+
+Jokainen sai oman toivepizzansa.
+
+Jokainen lahja annettiin täydestä sydämestä.
+
+Ja aina, kun yksi pizza annettiin, reen pohjalle ilmestyi uusi, höyryävä pizza.
+
+Kun viimeinenkin toive oli toteutettu, reen pohjalle jäi vielä yksi pizza. Basso nosti sen varovasti esiin. Siinä oli {TOIVEPIZZA}.
+
+– Tämä on sinulle, lyhdyn kantaja, Basso sanoi. – Muistatko, kun kysyin sinulta toivettasi? En tiennyt sitä. Siksi kysyin.
+
+[[VARAPOLKU: Jos kalenteri ei muista lapsen toivetta, Basso sanoo ennen tätä: ”Hetkinen. Me emme ole vielä kysyneet sinulta!” ja lapsi valitsee toivepizzansa nyt.]]
+
+Viimein Basso ja Poksi palasivat tehtaalle.
+
+Kaikki olivat kokoontuneet pitkän pöydän ääreen.
+
+Pahvi oli säästänyt heille viimeisen palan sydämenmuotoisesta pizzastaan.
+
+Basso nosti sen korkealle.
+
+Pizzapala alkoi hehkua.
+
+Sen ympäriltä levisi kultaisia valonsäteitä koko tehtaaseen. Putket, uunit, kuljetushihnat ja jokainen pieni joululamppu syttyivät loistamaan kirkkaammin kuin koskaan ennen.
+
+Basso jakoi pizzapalan Poksin ja Pahvin kanssa.
+
+Hän ei enää laskenut, kuinka paljon hänelle itselleen jäi.
+
+Hän tiesi, että hänellä oli tarpeeksi.
+
+PIZZ-0 tulosti vielä viimeisen laskelmansa.
+
+**JAETTU ILO: KASVAA.**
+
+**JOULUN IHME: EI VOIDA MITATA.**
+
+**PIZZAN MÄÄRÄ: VIRHE. VIRHE. VIRHE.**
+
+Kaikki purskahtivat nauruun.
+
+Ja niin pizzatehtaalla vietettiin kaikkein ihaninta joulua pitkään aikaan.
+
+Ei siksi, että jokainen olisi saanut kaiken, mitä halusi.
+
+Vaan siksi, että jokainen oli saanut olla mukana ja jokaisella oli jotakin arvokasta annettavaa toiselle.
+
+Pahvi katsoi vanhaa, paikattua sydäntään.
+
+Tehdas oli viimein löytänyt omansa.
+
+**Every Pizza Counts.**
+
+**Hyvää joulua!**

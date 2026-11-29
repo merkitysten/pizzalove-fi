@@ -1,0 +1,938 @@
+/* Generoitu: tyokalut/tarina.py. Ala muokkaa kasin.
+   Lahde: sisalto/tarina/kasikirjoitus.md + tehtavat.json */
+window.TARINA = {
+ "versio": 2,
+ "paikkamerkit": {
+  "TOIVEPIZZA_tyhja_iso": "Pelkkä pohja! Sekin on rohkea valinta",
+  "TOIVEPIZZA_tyhja_pieni": "pelkkä rapea pohja",
+  "LAPSEN_LAUSEKE_oletus": "VIISI PLUS KAKSI PLUS KOLME"
+ },
+ "taytteet": [
+  {
+   "arvo": 1,
+   "nimi": "oliivi",
+   "osittain": "oliivia",
+   "vari": "#141414",
+   "merkki": "⚫"
+  },
+  {
+   "arvo": 2,
+   "nimi": "tomaatti",
+   "osittain": "tomaattia",
+   "vari": "#e03127",
+   "merkki": "🍅"
+  },
+  {
+   "arvo": 3,
+   "nimi": "ananas",
+   "osittain": "ananasta",
+   "vari": "#f2c21b",
+   "merkki": "🍍"
+  },
+  {
+   "arvo": 4,
+   "nimi": "sinihomejuusto",
+   "osittain": "sinihomejuustoa",
+   "vari": "#4a7bd4",
+   "merkki": "🧀"
+  },
+  {
+   "arvo": 5,
+   "nimi": "katkarapu",
+   "osittain": "katkarapuja",
+   "vari": "#f1832f",
+   "merkki": "🦐"
+  },
+  {
+   "arvo": 6,
+   "nimi": "munakoiso",
+   "osittain": "munakoisoa",
+   "vari": "#7d3fa4",
+   "merkki": "🍆"
+  },
+  {
+   "arvo": 7,
+   "nimi": "rucola",
+   "osittain": "rucolaa",
+   "vari": "#3da84f",
+   "merkki": "🌿"
+  },
+  {
+   "arvo": 8,
+   "nimi": "herkkusieni",
+   "osittain": "herkkusieniä",
+   "vari": "#8d6440",
+   "merkki": "🍄"
+  },
+  {
+   "arvo": 9,
+   "nimi": "kinkku",
+   "osittain": "kinkkua",
+   "vari": "#f29ac0",
+   "merkki": "🥩"
+  },
+  {
+   "arvo": 10,
+   "nimi": "kala",
+   "osittain": "kalaa",
+   "vari": "#2ab6bd",
+   "merkki": "🐟"
+  }
+ ],
+ "vaiheet": [
+  {
+   "nro": 1,
+   "nimi": "Ahneuden varjo",
+   "alkaen": 1,
+   "kuva": "vaihe-1.webp"
+  },
+  {
+   "nro": 2,
+   "nimi": "Ensimmäinen kipinä",
+   "alkaen": 9,
+   "kuva": "vaihe-2.webp"
+  },
+  {
+   "nro": 3,
+   "nimi": "Pahvin sydän",
+   "alkaen": 18,
+   "kuva": "vaihe-3.webp"
+  },
+  {
+   "nro": 4,
+   "nimi": "Sydän herää",
+   "alkaen": 21,
+   "kuva": "vaihe-4.webp"
+  },
+  {
+   "nro": 5,
+   "nimi": "Joulun ihme",
+   "alkaen": 25,
+   "kuva": "vaihe-5.webp"
+  }
+ ],
+ "paikat": [
+  {
+   "paiva": 1,
+   "x": 0.588,
+   "y": 0.554,
+   "mika": "Basson lyhty"
+  },
+  {
+   "paiva": 2,
+   "x": 0.072,
+   "y": 0.254,
+   "mika": "lukittu täytesäkki"
+  },
+  {
+   "paiva": 3,
+   "x": 0.862,
+   "y": 0.105,
+   "mika": "Pahvin ikkuna"
+  },
+  {
+   "paiva": 4,
+   "x": 0.395,
+   "y": 0.268,
+   "mika": "kokkiapinan kattila"
+  },
+  {
+   "paiva": 5,
+   "x": 0.905,
+   "y": 0.33,
+   "mika": "pizzalaatikkopino"
+  },
+  {
+   "paiva": 6,
+   "x": 0.526,
+   "y": 0.125,
+   "mika": "täyteputki"
+  },
+  {
+   "paiva": 7,
+   "x": 0.336,
+   "y": 0.421,
+   "mika": "mittari"
+  },
+  {
+   "paiva": 8,
+   "x": 0.79,
+   "y": 0.42,
+   "mika": "uuni"
+  },
+  {
+   "paiva": 9,
+   "x": 0.961,
+   "y": 0.189,
+   "mika": "seinälamppu"
+  },
+  {
+   "paiva": 10,
+   "x": 0.151,
+   "y": 0.105,
+   "mika": "rusetti"
+  },
+  {
+   "paiva": 11,
+   "x": 0.717,
+   "y": 0.299,
+   "mika": "sydänluukku"
+  },
+  {
+   "paiva": 12,
+   "x": 0.5,
+   "y": 0.35,
+   "mika": "kaiteen köynnös"
+  },
+  {
+   "paiva": 13,
+   "x": 0.454,
+   "y": 0.627,
+   "mika": "Basson paita"
+  },
+  {
+   "paiva": 14,
+   "x": 0.9,
+   "y": 0.52,
+   "mika": "rusetti oikealla"
+  },
+  {
+   "paiva": 15,
+   "x": 0.283,
+   "y": 0.096,
+   "mika": "kaari-ikkuna"
+  },
+  {
+   "paiva": 16,
+   "x": 0.175,
+   "y": 0.38,
+   "mika": "tomaatit hyllyllä"
+  },
+  {
+   "paiva": 17,
+   "x": 0.71,
+   "y": 0.653,
+   "mika": "Poksin sydän"
+  },
+  {
+   "paiva": 18,
+   "x": 0.075,
+   "y": 0.52,
+   "mika": "pizzaa syövä apina"
+  },
+  {
+   "paiva": 19,
+   "x": 0.15,
+   "y": 0.69,
+   "mika": "nukkuva apina"
+  },
+  {
+   "paiva": 20,
+   "x": 0.355,
+   "y": 0.741,
+   "mika": "Basson saapas"
+  },
+  {
+   "paiva": 21,
+   "x": 0.845,
+   "y": 0.7,
+   "mika": "laatikkopino alhaalla"
+  },
+  {
+   "paiva": 22,
+   "x": 0.559,
+   "y": 0.855,
+   "mika": "munakoisoallas"
+  },
+  {
+   "paiva": 23,
+   "x": 0.941,
+   "y": 0.855,
+   "mika": "kala-allas"
+  },
+  {
+   "paiva": 24,
+   "x": 0.079,
+   "y": 0.947,
+   "mika": "alaputkisto"
+  }
+ ],
+ "luukut": [
+  {
+   "paiva": 1,
+   "otsikko": "Viimeinen valo",
+   "osa": "OSA I – AHNEUDEN VARJO",
+   "kuva": "luukku-01.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Pizzatehtaalla oli ennen ollut niin hauskaa, että joskus apinat nauroivat pizzataikinat nenissään ja pizzalaatikot joutuivat pitelemään kansiaan kiinni, etteivät ne olisi lentäneet naurusta kattoon.</p><p>Mutta tänä joulukuun aamuna kaikki oli toisin.</p><p>Kuljetushihnat seisoivat, joulukoristeet roikkuivat kuivuneina ja tehtaan putkista tuprusi kummallista violettia savua.</p><p>Apinat kyräilivät toisiaan. Pizzalaatikot pitivät kansistaan tiukasti kiinni. Täytesäkkeihin oli ilmestynyt riippulukkoja.</p><p>Yksi apina oli jopa ripustanut oman pizzansa kattoon, jotta kukaan muu ei yltäisi siihen.</p><p>Se ei tosin yltänyt siihen enää itsekään.</p><p>– Poksi! Basso huusi pimeyteen.</p><p>– Täällä!</p><p>Poksi kolisteli esiin portaiden alta.</p><p>Basso oli löytänyt varastosta vanhan lyhdyn. Siinä oli paikka kymmenelle pienelle pizzakivelle, jokaisella oma värinsä, mutta vain seitsemän oli jäljellä.</p><p>– Nehän ovat samanvärisiä kuin täytteet! Basso huomasi. – Montako puuttuu, Poksi?</p><p>Poksi kurkisti lyhtyyn.</p><p>– Minä näen seitsemän. Montako niitä pitäisi olla?</p>"
+    },
+    {
+     "ohje": "Etsi kolme puuttuvaa valokiveä ja napauta ne lyhtyyn.",
+     "paikalla": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "piilossa": [
+      {
+       "arvo": 8,
+       "x": 0.845,
+       "y": 0.557,
+       "vihje": "Jotain kimaltaa herkkusienisäkin vierellä."
+      },
+      {
+       "arvo": 9,
+       "x": 0.947,
+       "y": 0.652,
+       "vihje": "Jotain kimaltaa kinkun luona."
+      },
+      {
+       "arvo": 10,
+       "x": 0.93,
+       "y": 0.938,
+       "vihje": "Jotain kimaltaa kalasäiliön alla."
+      }
+     ],
+     "tehtava": "kivet",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Lyhty syttyi.</p><p>Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen.</p><p>– Meidän täytyy selvittää, mitä täällä tapahtuu, Basso sanoi.</p><p>Jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.</p><p>NAAAAARSK!</p><p>– Toivottavasti tuo oli ovi, Basso kuiskasi.</p><p>– Tai jonkun kansi, Poksi vastasi.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 2,
+   "otsikko": "Joulu on peruttu!",
+   "osa": "OSA I – AHNEUDEN VARJO",
+   "kuva": "luukku-02.webp",
+   "kuvaJalkeen": "luukku-02-jalkeen.webp",
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.</p><p><strong>JOULUPIZZAA EI VOIDA VALMISTAA.</strong></p><p>Sen alle joku oli kirjoittanut:</p><p><strong>JOULU ON PERUTTU.</strong></p><p>Basso tuijotti kylttiä suu auki.</p><p>– Joulu peruttu?! Eihän joulua voi perua! Minulla on jo joulunälkä!</p><p>Basso kaivoi taskustaan rypistyneen paperin.</p><p>– Ja minä olin juuri kirjoittamassa joulupukille, millaista pizzaa toivon! Hänhän tietää aina, mitä kukin toivoo.</p><p>Hän kääntyi lyhtynsä puoleen, ikään kuin joku olisi seissyt sen takana.</p><p>– Entä sinä? Millaisen pizzan sinä toivoisit jouluksi?</p>"
+    },
+    {
+     "ohje": "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta.",
+     "tehtava": "toivepizza",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>– {TOIVEPIZZA}! Basso huokaisi haaveillen. – Tuota en olisi itse keksinyt. Kirjoitan senkin muistiin.</p><p>Loota ja Kansi saapuivat juosten.</p><p>– Joulupizzan resepti on kadonnut!</p><p>Tehtaan vanhimmassa kaapissa oli aina säilytetty salaista joulureseptiä. Sen avulla oli joka vuosi valmistettu joulun rakastetuimmat pizzat.</p><p>Nyt kaappi oli tyhjä.</p><p>Lattialta löytyi vain repaleinen pahvinpala ja muutama jauhossa näkyvä jälki.</p><p>Basso tutki jälkiä tarkasti.</p><p>Ne muodostivat kummallisen lukujonon. Ensimmäisessä ryhmässä oli yksi jälki, seuraavassa kaksi ja sitten neljä. Seuraavan ryhmän kohdalla jäljet katosivat vanhan kaapin taakse.</p><p>– Montako jälkeä kaapin takana on? Basso mietti.</p>"
+    },
+    {
+     "ohje": "Montako jälkeä seuraavassa ryhmässä on?",
+     "ryhmat": [
+      1,
+      2,
+      4
+     ],
+     "valinnat": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "paljastus": 8,
+     "napautus": {
+      "x": 0.655,
+      "y": 0.47,
+      "teksti": "Työnnä kaappia"
+     },
+     "vastaukset": {
+      "7": "– Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.",
+      "muu": "– Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla."
+     },
+     "tehtava": "ennuste",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Kaapin takana oli kahdeksan jälkeä. Ne johtivat kohti tehtaan vanhimpia portaita.</p><p>Kansi kalpeni.</p><p>– Tuolla ylhäällä asuu Pahvi.</p><p>– Kuka Pahvi? Basso kysyi.</p><p>– Etkö sinä muka tiedä?!</p><p>Kansi kumartui lähemmäksi.</p><p>– Se vanha laatikko, jota kaikki pelkäävät.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 3,
+   "otsikko": "Pahvi on paha!",
+   "osa": "OSA I – AHNEUDEN VARJO",
+   "kuva": "luukku-03.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Pahvi asui tehtaan ylimmässä kerroksessa, pimeässä huoneessa, jonka ikkunassa roikkui hämähäkinseittejä.</p><p>Kukaan ei oikein tiennyt, kuinka vanha Pahvi oli.</p><p>Sen kannessa oli paikkoja, kyljet olivat ryppyiset ja sen toinen kulma oli painunut sisään.</p><p>Tehtaalla kerrottiin Pahvista mitä kummallisimpia tarinoita.</p><p>– Se on kuulemma niin vanha, että se muistaa ajan ennen tomaattikastiketta!</p><p>– Minä kuulin, että se syö kokonaisia pizzalaatikoita!</p><p>– Minä kuulin, että sen sisällä asuu kolme kummitusta!</p><p>– Minä kuulin neljä!</p><p>– Minä kuulin seitsemän!</p><p>Basso alkoi laskea.</p><p>Jos ensimmäisen kertojan mukaan kummituksia oli kolme, toisen mukaan neljä ja kolmannen mukaan seitsemän, kuinka monta kummitusta Pahvin sisällä oikeasti asui?</p>"
+    },
+    {
+     "ohje": "Kuinka monta kummitusta Pahvin sisällä asuu?",
+     "valinnat": [
+      {
+       "tunnus": "3",
+       "teksti": "Kolme"
+      },
+      {
+       "tunnus": "4",
+       "teksti": "Neljä"
+      },
+      {
+       "tunnus": "7",
+       "teksti": "Seitsemän"
+      },
+      {
+       "tunnus": "14",
+       "teksti": "Neljätoista"
+      },
+      {
+       "tunnus": "ei",
+       "teksti": "Ei voi tietää"
+      }
+     ],
+     "vastaukset": {
+      "ei": "– Niin minäkin ajattelin, Poksi sanoi.",
+      "muu": "– Mistä sen tietäisi? Poksi kysyi."
+     },
+     "paattaa": [
+      "ei"
+     ],
+     "tehtava": "valinta",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>– Huhuista ei voi laskea kummituksia, Poksi sanoi.</p><p>– Mutta kaikki sanovat, että Pahvi on paha!</p><p>– Oletko koskaan jutellut sen kanssa?</p><p>– En tietenkään!</p><p>– Miksi et?</p><p>– Koska kaikki sanovat, että se on paha!</p><p>Poksi tuijotti Bassoa.</p><p>Basso raapi päätään.</p><p>– Tuota... kuulostipa tuo ääneen sanottuna aika hassulta.</p><p>Juuri silloin ylhäältä kuului jälleen tuttu narahdus.</p><p>NAAAAARSK!</p><p>Basso hyppäsi Poksin taakse.</p><p>– Tutkitaan asiaa huomenna.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 4,
+   "otsikko": "Pizzamiljonääri",
+   "osa": "OSA I – AHNEUDEN VARJO",
+   "kuva": "luukku-04.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Seuraavana aamuna Basso ja Poksi aikoivat kiivetä vanhoille portaille. Portaat olivat kuitenkin jäätyneet umpeen, ja violetti huurre peitti jokaisen askelman.</p><p>– No, ainakaan Pahvi ei pääse alas, Basso sanoi vähän liian helpottuneena.</p><p>Portaiden juurella he tapasivat apinan, joka oli rakentanut itselleen valtavan pizzakassakaapin.</p><p>– Minulla on enemmän pizzaa kuin kenelläkään! apina ilmoitti ylpeänä.</p><p>Se oli leikannut yhden pizzan neljään osaan, toisen kahdeksaan ja kolmannen kuuteentoista.</p><p>– Katsokaa! Kaksikymmentäkahdeksan pizzapalaa! Olen pizzamiljonääri!</p><p>Basso katseli kolmea pizzapohjaa.</p><p>– Hetkinen. Jos leikkaat yhden pizzan sataan palaan, saatko enemmän pizzaa?</p><p>Apina pysähtyi.</p><p>– Tietenkin! Sata on enemmän kuin kuusitoista!</p><p>– Kootaanpa palat takaisin pizzoiksi, Poksi ehdotti.</p>"
+    },
+    {
+     "ohje": "Kokoa palat takaisin pizzoiksi.",
+     "pizzat": [
+      4,
+      8,
+      16
+     ],
+     "tehtava": "palat",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Apina tuijotti lopputulosta.</p><p>– VAIN KOLME?!</p><p>Juuri silloin sen vatsa murisi.</p><p>Se yritti avata kassakaapin, mutta oli unohtanut lukon numeroyhdistelmän.</p><p>– Nyt minulla on kolme pizzaa, enkä saa yhtäkään!</p><p>Paksu violetti savupilvi pöllähti kassakaapin takaa.</p><p>Basso nosti lyhtynsä.</p><p>– Poksi, mistä tuo savu oikein tulee?</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 5,
+   "otsikko": "Täytteiden kuningas",
+   "osa": "OSA I – AHNEUDEN VARJO",
+   "kuva": "luukku-05.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Täytevarastossa oli puhjennut valtava riita.</p><p>Kala oli noussut korkeimmalle hyllylle ja laittanut päähänsä kruunun.</p><p>– Minun arvoni on kymmenen! Olen täytteiden kuningas!</p><p>Kinkku seisoi yhdeksännen hyllyn kohdalla aurinkolasit päässään.</p><p>– Minä olen lähes yhtä tärkeä!</p><p>Herkkusieni yritti näyttää kahdeksan pisteensä avulla mahdollisimman arvokkaalta.</p><p>Oliivi istui lattialla surullisena.</p><p>– Minun arvoni on vain yksi.</p><p>Basso poimi oliivin käteensä.</p><p>– Entä jos pizzalaatikko toivoo juuri oliivia?</p><p>Kala räpytti eväänsä.</p><p>– Mutta kymmenen on suurempi kuin yksi!</p><p>– On tietenkin. Mutta kuinka monella tavalla voimme muodostaa arvon kymmenen?</p><p>– Kokeillaan! Basso sanoi.</p>"
+    },
+    {
+     "ohje": "Muodosta täytteistä arvo kymmenen niin monella tavalla kuin keksit.",
+     "tavoite": 10,
+     "poksinTapa": "– Minä tein sen näin.",
+     "oliivikysymys": "– Entä oliivi? Löytyykö sille pari?",
+     "tehtava": "kymppi",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Yhtäkkiä oliivi ei näyttänytkään tarpeettomalta.</p><p>Kala kuitenkin käänsi selkänsä muille.</p><p>– Minä en tarvitse ketään!</p><p>Sen kruunun alta pöllähti violettia savua.</p><p>Sitten kruunu putosi.</p><p>Suoraan ananaksen päähän.</p><p>Nyt ananaksella oli kaksi kruunua, ja se näytti siitä hyvin tyytyväiseltä.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 6,
+   "otsikko": "Minun, minun, MINUN!",
+   "osa": "OSA I – AHNEUDEN VARJO",
+   "kuva": "luukku-06.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Apinat olivat rakentaneet täyteimureihinsa uusia putkia.</p><p>Ennen putket olivat kuljettaneet täytteitä yhteiselle pizzalinjastolle. Nyt jokainen yritti ohjata täytteitä omaan salaiseen varastoonsa.</p><p>Yksi apina imi kahdeksan tomaattia varastostaan.</p><p>Toinen apina imi niistä kolme itselleen.</p><p>Kolmas imi vielä kaksi.</p><p>Kuinka monta ensimmäiselle apinalle jäi?</p>"
+    },
+    {
+     "ohje": "Montako tomaattia ensimmäiselle apinalle jäi?",
+     "alku": 8,
+     "imut": [
+      3,
+      2
+     ],
+     "valinnat": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "tehtava": "imurit",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>– KOLME?! ensimmäinen apina kiljaisi.</p><p>Se painoi imurinsa täydelle teholle.</p><p>VHHHHHUUUUUUM!</p><p>Tomaattien lisäksi putkeen katosivat sen hattu, vasen saapas ja Kansi.</p><p>– MINÄ EN OLE TÄYTE! Kansi huusi putken sisältä.</p><p>Basso ja Poksi vetivät hätäjarrusta.</p><p>Putkisto pysähtyi.</p><p>Kansi lennähti ulos putkesta ja laskeutui pizzapohjalle, juuri täytteiden paikalle.</p><p>– EN OLE VIELÄKÄÄN TÄYTE!</p><p>Kaikkien ympärillä leijui sakeaa violettia savua.</p><p>Nyt Basso ymmärsi.</p><p>– Savua syntyy aina, kun joku yrittää saada itselleen enemmän muiden kustannuksella.</p><p>– Ahneuden savua, Poksi sanoi.</p><p>Tehtaan suuri lämpömittari värähti alaspäin.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 7,
+   "otsikko": "Epäilty numero kaksi",
+   "osa": "OSA I – AHNEUDEN VARJO",
+   "kuva": "luukku-07.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Kansi saapui Basson luokse vakavan näköisenä.</p><p>– Meillä on uusi epäilty.</p><p>– Kuka?</p><p>– Sinä.</p><p>– MINÄ?!</p><p>Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen reseptin katoamista.</p><p>Lisäksi Basson suupielestä oli löytynyt paperinpala.</p><p>– Sinähän syöt kaikkea mikä liittyy pizzaan, Loota huomautti.</p><p>Basso näytti loukkaantuneelta.</p><p>– En syö! Minä maistan!</p><p>Poksi pyysi Bassoa näyttämään taskunsa.</p><p>Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai, keskiviikko.</p><p>– Tässä pitäisi olla seitsemän päivää. Kuinka monta päivää puuttuu?</p>"
+    },
+    {
+     "ohje": "Montako päivää puuttuu? Etsi sitten paperin toinen puolikas.",
+     "nakyvat": [
+      "maanantai",
+      "tiistai",
+      "keskiviikko"
+     ],
+     "kaikki": [
+      "maanantai",
+      "tiistai",
+      "keskiviikko",
+      "torstai",
+      "perjantai",
+      "lauantai",
+      "sunnuntai"
+     ],
+     "valinnat": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "puolikas": {
+      "x": 0.624,
+      "y": 0.672,
+      "teksti": "Basson taskusta pilkistävä paperi"
+     },
+     "tehtava": "paivat",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Paperin toinen puolikas löytyi Basson pizzalautasen alta.</p><p>Poksi yhdisti palat.</p><p>Se oli tehtaan siivousvuorolista.</p><p>– Basso, oletko sinä maistanut siivousvuorolistaakin?</p><p>– Luulin sitä erityisen ohueksi pizzapohjaksi.</p><p>Poksi purskahti nauruun.</p><p>Basso ei ollut vienyt joulupizzan reseptiä.</p><p>Mutta kuka sitten oli?</p><p>Tehtaan ylimmän kerroksen pimeydessä vilahti vanha pahvinen hahmo.</p><p>Sen kainalossa näytti olevan paperikäärö.</p><p># OSA II – PIENI IHME</p><p><em>Tunnetila: epäily, seikkailunhalu, myötätunto ja ensimmäiset toivon pilkahdukset.</em></p>"
+    }
+   ]
+  },
+  {
+   "paiva": 8,
+   "otsikko": "Mahdoton vähennyslasku",
+   "osa": "OSA II – PIENI IHME",
+   "kuva": "luukku-08.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Basso löysi kuljetushihnalta maailman herkullisimman näköisen pizzapalan.</p><p>Sen reunat olivat rapeat, juusto venyi ja keskellä oli sydämenmuotoinen tomaatti.</p><p>Basso oli juuri haukkaamassa palaa, kun hän huomasi pienen apinan istuvan yksin portailla.</p><p>Apinalla oli tyhjä lautanen.</p><p>Basso katsoi pizzapalaansa.</p><p>Sitten apinaa.</p><p>Sitten taas pizzapalaansa.</p><p>Hänen mahansa murisi niin kovaa, että Poksi luuli jonkin koneen käynnistyneen.</p><p>– Haluatko puolet? Basso kysyi lopulta.</p><p>Pieni apina nyökkäsi.</p><p>– Autatko jakamaan sen tasan? Basso kysyi lyhdyn suuntaan. – Minun käpäläni tärisevät nälästä.</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Nyt kummallakin oli puoli pizzapalaa.</p><p>Mutta juuri silloin tapahtui jotakin merkillistä.</p><p>Portaiden yläpuolella oleva sammunut lamppu välähti kultaisena.</p><p>Pieni apina hymyili.</p><p>Basso hymyili.</p><p>– Poksi! Minulla on vähemmän pizzaa, mutta enemmän iloa! Eihän tässä ole mitään järkeä!</p><p>Poksi katseli syttynyttä valoa.</p><p>– Ehkä sinä lasket väärää asiaa.</p><p>Jostain putkiston sisältä kuului pieni kilahdus.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 9,
+   "otsikko": "Kinkun suuri pankki",
+   "osa": "OSA II – PIENI IHME",
+   "kuva": "luukku-09.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Kinkku oli perustanut yhdessä herkkusienen kanssa täytepankin.</p><p>Pankissa oli valtavia täytevarastoja, mutta kukaan ei saanut ottaa niistä mitään.</p><p>– Täytteet ovat täällä turvassa, kinkku selitti.</p><p>– Miltä? Poksi kysyi.</p><p>– Käyttämiseltä!</p><p>Pankin hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.</p><p>Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa. Jokainen tarvitsi kolme herkkusientä.</p><p>Riittäisivätkö jäljellä olevat sienet?</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Herkkusieni mietti pitkään.</p><p>Lopulta se avasi varaston oven.</p><p>– No hyvä on. En minä oikeastaan tiedä, mitä teen viidellätoista herkkusienellä yksin.</p><p>Kun ensimmäinen pizza valmistui, pankin oven yläpuolelle syttyi kultainen valo.</p><p>Kinkku katsoi lamppua epäluuloisesti.</p><p>– Voiko tuollaisia valoja laittaa pankkiin talteen?</p><p>Lamppu sammui hetkeksi.</p><p>– Ilmeisesti ei, Poksi totesi.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 10,
+   "otsikko": "PIZZ-0 ottaa ohjat",
+   "osa": "OSA II – PIENI IHME",
+   "kuva": "luukku-10.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Varaston perältä kuului kolinaa.</p><p>KLONK! KLONK! PIIP!</p><p>Vanha pizzarobotti PIZZ-0 oli herännyt vuosien unestaan.</p><p>– TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA.</p><p>– Hienoa! Basso huudahti.</p><p>Robotti tutki täytteitä.</p><p>– KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA!</p><p>Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkästään korkeimman lukuarvon täytteitä.</p><p>Yksi laatikko yritti tilata tomaattipizzan.</p><p>– TOMAATTI: KAKSI. LIIAN PIENI.</p><p>– Mutta se on lempitäytteeni!</p><p>– MIELIPIDE HYLÄTTY.</p><p>Toinen laatikko toivoi ananasta ja rucolaa. Niiden yhteinen arvo oli kymmenen.</p><p>Robotti tarjosi tilalle kalaa, sillä senkin arvo oli kymmenen.</p><p>Laatikko katsoi kalaa. Kala katsoi laatikkoa. Kumpikaan ei näyttänyt tyytyväiseltä.</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>– Sama arvo ei tarkoita samaa pizzaa! Basso huusi.</p><p>PIZZ-0:n päässä alkoi vilkkua punainen valo.</p><p>– MATEMAATTISESTI SAMA. MAULLISESTI... VIRHE. VIRHE!</p><p>Robotti jäi jumiin.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 11,
+   "otsikko": "Kaikkea ei voi punnita",
+   "osa": "OSA II – PIENI IHME",
+   "kuva": "luukku-11.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>PIZZ-0 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.</p><p>Se rakensi valtavan pizzavaa'an.</p><p>Toiselle puolelle se asetti kalan, jonka arvo oli kymmenen.</p><p>– Saisitko vaa'an tasapainoon? Basso kysyi.</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Vaaka tasapainottui.</p><p>– {LAPSEN_LAUSEKE}. YHTÄ SUURI, robotti ilmoitti.</p><p>Sitten pieni pizzalaatikko pyysi yhtä oliivia.</p><p>– Vain yhdenkö? Basso kysyi.</p><p>– Se muistuttaa minua ensimmäisestä pizzastani.</p><p>Basso antoi sille oliivin.</p><p>Laatikko halasi oliivia niin onnellisena, että sen kansi melkein irtosi.</p><p>PIZZ-0 yritti mitata laatikon iloa vaa'alla.</p><p>Vaaka ei liikkunut lainkaan.</p><p>Robotti yritti uudelleen.</p><p>– MITTAUSTULOS: NOLLA.</p><p>– Ei se tarkoita, ettei iloa olisi, Poksi sanoi.</p><p>Basso naputti robotin metallista päätä.</p><p>– Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa.</p><p>PIZZ-0 jäi miettimään.</p><p>Sen kyljessä syttyi pieni sydämenmuotoinen valo.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 12,
+   "otsikko": "Jäätynyt pizzatehdas",
+   "osa": "OSA II – PIENI IHME",
+   "kuva": "luukku-12.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Yön aikana ahneuden savu oli levinnyt lähes kaikkialle.</p><p>Tehtaan lämpötila oli laskenut.</p><p>Kuljetushihnat jäätyivät. Katkaravut olivat joutuneet jääkuutioiden sisään. Sinihomejuuston ympärille oli kasvanut niin paljon huurretta, että sitä luultiin lumimieheksi.</p><p>Eräs apina yritti syödä pizzaa.</p><p>PIZZZZ-KRAKS!</p><p>Sen pizza katkesi kuin jääpuikko.</p><p>Pääuuni tarvitsi käynnistyäkseen kahdestatoista lämpöventtiilistä vähintään yhdeksän auki. Vain neljä oli auki.</p><p>Montako pitäisi vielä avata?</p><p>Basso, Poksi ja Kansi kiipesivät putkien päälle.</p><p>– Mitkä avataan? Basso huusi alas.</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Uuni yskäisi.</p><p>PUF!</p><p>Sen sisältä lennähti vanha, käpristynyt valokuva.</p><p>Kuvassa oli iloisia apinoita, juuri valmistunut pizzatehdas ja uudenkiiltävä pizzalaatikko, jonka kyljessä oli suuri punainen sydän.</p><p>Poksi käänsi kuvan ympäri.</p><p>Takana luki:</p><p><strong>Tehtaan ensimmäinen joulu.</strong></p>"
+    }
+   ]
+  },
+  {
+   "paiva": 13,
+   "otsikko": "Salaisuus seinän takana",
+   "osa": "OSA II – PIENI IHME",
+   "kuva": "luukku-13.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Valokuvassa näkyi myös vanha kuljetushihna, joka johti tehtaan sydämenmuotoiselle ovelle.</p><p>Sellaista ovea ei Basso ollut koskaan nähnyt.</p><p>Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.</p><p>Ystävykset löysivät vanhan tehdaskartan.</p><p>Kartassa oli kaksi mahdollista reittiä. Toinen kulki kolmen, neljän ja viiden ruudun pituisia käytäviä pitkin. Toinen kulki kuusi ruutua suoraan ja kolme sivulle.</p><p>Kumpi reitti olisi lyhyempi?</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Reitti johti suoraan seinään.</p><p>– Hieno kartta, Basso mutisi.</p><p>Poksi huomasi seinässä pienen sydämenmuotoisen painikkeen.</p><p>Naps!</p><p>Seinä siirtyi sivuun.</p><p>Sen takaa paljastui pölyinen portaikko.</p><p>Portaiden yläpäässä näkyi kynttilänvalo.</p><p>Basso tunnisti paikan heti.</p><p>– Poksiiii... tämähän johtaa Pahvin luokse!</p><p>Portaiden yläpäässä jokin liikahti.</p><p>NAAAAARSK!</p><p>– Mitä te siellä oikein kolistelette? kuului vanha ääni.</p><p>Basso puristi Poksin kättä.</p><p>Tai ainakin sitä kohtaa Poksissa, jota hän piti kätenä.</p><p># OSA III – PAHVIN SALAISUUS</p><p><em>Tunnetila: jännitys, yllätys, suru, myötätunto ja ymmärrys.</em></p>"
+    }
+   ]
+  },
+  {
+   "paiva": 14,
+   "otsikko": "Kuka sinä oikein olet?",
+   "osa": "OSA III – PAHVIN SALAISUUS",
+   "kuva": "luukku-14.webp",
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Pahvi istui vanhassa keinutuolissa.</p><p>Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.</p><p>Se ei näyttänytkään aivan niin pelottavalta kuin Basso oli kuvitellut.</p><p>Lähinnä se näytti väsyneeltä.</p><p>– Tulitteko tekin kysymään, olenko syönyt jonkun pizzan? Pahvi kysyi.</p><p>Basso vilkaisi Poksia.</p><p>– Me tulimme kysymään reseptistä.</p><p>Poksi näytti löytämänsä valokuvan.</p><p>– Tunnetko tämän laatikon?</p><p>Pahvi katsoi kuvaa pitkään.</p><p>Sitten se osoitti vanhaa sydäntä kyljessään.</p><p>Sydämestä oli jäljellä vain pieniä punaisia kohtia.</p><p>Poksi löysi pöydältä useita vanhoja valokuvia. Niissä sama laatikko oli kuvattu eri aikoina.</p><p>– Missä järjestyksessä nämä on otettu? Poksi mietti. – Ja huomaatko kuvissa jotain samaa?</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>– Sehän olet sinä! Basso huudahti.</p><p>Pahvi nyökkäsi.</p><p>– Niin olen.</p><p>– Mutta mitä sinä teit tehtaan ensimmäisessä joulussa?</p><p>Pahvi hymyili hieman.</p><p>– Minä olin perustamassa koko tehdasta.</p><p>Basso avasi suunsa.</p><p>Sulki sen.</p><p>Ja avasi uudelleen.</p><p>– SINÄ?!</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 15,
+   "otsikko": "Ensimmäinen sopimus",
+   "osa": "OSA III – PAHVIN SALAISUUS",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Pahvi avasi suuren vanhan kirjan.</p><p>– Kauan sitten me pizzalaatikot rakastimme pizzoja, mutta emme osanneet valmistaa niitä. Apinat puolestaan olivat taitavia rakentamaan koneita ja valmistamaan ruokaa.</p><p>– Ja syömään! Basso lisäsi.</p><p>– Erityisesti syömään, Pahvi myönsi.</p><p>Pahvi kertoi, kuinka se oli lähestynyt apinoita ja ehdottanut sopimusta.</p><p>Apinat rakentaisivat pizzatehtaan ja valmistaisivat laatikoiden toivomia pizzoja. Laatikot puolestaan jakaisivat valmistetuista pizzoista herkullisia paloja apinoille.</p><p>Ensimmäiseen juhlaan valmistettiin kolme pizzaa. Jokainen leikattiin neljään osaan.</p><p>Pöydässä istui kuusi ystävää.</p><p>Kuinka monta palaa jokaiselle voitiin jakaa, jos kaikki saivat yhtä paljon?</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Pahvi hymyili muistolle.</p><p>– Meillä oli vain muutama pizza, mutta tuntui kuin meillä olisi ollut kaikkea.</p><p>Basso katseli vanhaa valokuvaa.</p><p>Siinä jokainen näytti onnelliselta.</p><p>– Mitä sitten tapahtui?</p><p>Pahvin kansi painui hieman alemmas.</p><p>– Vuosien mittaan me aloimme laskea, kuka sai eniten. Ensin vähän, sitten yhä enemmän. Ja unohdimme, miksi olimme alun perin rakentaneet tehtaan.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 16,
+   "otsikko": "Varastettu resepti",
+   "osa": "OSA III – PAHVIN SALAISUUS",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Pahvi nousi keinutuolistaan ja avasi pienen laatikon.</p><p>Sen sisältä se otti esiin tutun paperikäärön.</p><p>Basso tunnisti sen heti.</p><p>– JOULUPIZZAN RESEPTI!</p><p>Pahvi nyökkäsi.</p><p>– Sinä siis veit sen! Basso huudahti.</p><p>– Pelastin sen.</p><p>Pahvi kertoi nähneensä, kuinka tehtaan väki oli alkanut riidellä reseptistä. Joku halusi myydä sen. Toinen halusi lukita sen kassakaappiin. Kolmas oli jo repäissyt sen kulmasta palan tehdäkseen itselleen täytevaraston omistuslapun.</p><p>Pahvi oli vienyt reseptin turvaan.</p><p>– Yritin kertoa muille, mitä oli tapahtumassa. Kukaan ei kuunnellut. Lopulta he alkoivat pelätä minua.</p><p>Pahvi levitti käärön pöydälle.</p><p>Se oli revennyt useasta kohdasta.</p><p>– Autatko? Basso kysyi. – Minun käpäläni ovat liian jauhoiset.</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Vähitellen teksti alkoi hahmottua.</p><p>Basso kummastui.</p><p>– Tässä ei lue yhtäkään täytettä!</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 17,
+   "otsikko": "Joulupizzan oikea resepti",
+   "osa": "OSA III – PAHVIN SALAISUUS",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Basso luki reseptin ääneen.</p><h3>Joulupizzan resepti</h3><p><em>Kuuntele, mitä toinen toivoo.</em></p><p><em>Anna jotakin omastasi.</em></p><p><em>Tehkää yhdessä sellaista, mihin ette yksin pysty.</em></p><p><em>Jakakaa ilo.</em></p><p>Basso käänsi paperin ympäri.</p><p>– Missä paistoaika on?</p><p>Ei missään.</p><p>– Entä juuston määrä?</p><p>Ei missään.</p><p>– Edes vähän ananasta?</p><p>Ei.</p><p>Pahvi naurahti niin, että sen kansi narahti.</p><p>– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä.</p><p>Poksi hymyili.</p><p>– Ehkä tämän reseptin avulla voi valmistaa minkä tahansa toivepizzan.</p><p>Pahvi nyökkäsi.</p><p>– Jokaisen lempipizza voi olla erilainen. Mutta niiden kaikkien valmistamiseen tarvitaan samaa joulun reseptiä.</p><p>Basso mietti kymmentä täytettä.</p><p>Jos pizzalle sai valita kaksi erilaista täytettä, kuinka monta erilaista pizzaa niistä voisi syntyä?</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Mahdollisuuksia oli valtavasti.</p><p>Miksi kukaan oli edes yrittänyt löytää vain yhtä oikeaa joulupizzaa?</p><p>Basso taitteli reseptin huolellisesti.</p><p>– Pahvi, tuletko meidän mukaamme?</p><p>– Minäkö?</p><p>– Niin. Sinä kuulut tähän tehtaaseen siinä missä me muutkin.</p><p>Pahvin kyljessä oleva vanha sydän välähti punaisena.</p><p># OSA IV – TEHTAAN SYDÄN HERÄÄ</p><p><em>Tunnetila: helpotus, rohkeus, yhteenkuuluvuus ja kasvava ilo.</em></p>"
+    }
+   ]
+  },
+  {
+   "paiva": 18,
+   "otsikko": "Lukkojen kapina",
+   "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Basso oli valvonut puoleen yöhön laskemassa toivepizzoja. Kahden täytteen pizzoja oli neljäkymmentäviisi erilaista, ja se oli vasta alkua.</p><p>Kun Basso, Poksi ja Pahvi palasivat tehtaan suureen saliin, kaikki hiljenivät.</p><p>– PAHVI! joku huusi.</p><p>Eräs apina piiloutui jauhosäkkiin, josta pilkisti enää häntä.</p><p>Toinen veti pizzalaatikon päähänsä.</p><p>Basso nousi pöydälle ja kertoi, mitä he olivat saaneet selville.</p><p>Pahvi ei ollutkaan tehtaan vihollinen.</p><p>Se oli yksi tehtaan perustajista.</p><p>– Meidän täytyy saada yhteinen pizzalinjasto jälleen toimimaan, Basso sanoi.</p><p>Ensimmäiseksi piti avata täytevarastot.</p><p>Kymmenestä täytesäkistä kolme oli jo avattu. Kaksi apinaa suostui avaamaan omat säkkinsä.</p><p>Kuinka monta säkkiä oli vielä lukossa?</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Vähitellen myös muut suostuivat luopumaan lukoistaan.</p><p>NAKS!</p><p>NAKS!</p><p>NAKS!</p><p>Yksi apina yritti vielä piilottaa avaimensa.</p><p>Mutta huomattuaan muiden valmistavan yhdessä herkullista pizzaa se muutti mielensä.</p><p>Viimeinenkin lukko aukesi.</p><p>Tehtaan putkissa kulki kultainen valonvälähdys.</p><p>PIZZ-0 tarkasteli mittareitaan.</p><p>– VAROITUS. EPÄTAVALLISTA LÄMPÖTILAN NOUSUA.</p><p>– Ei se ole varoitus, Poksi nauroi.</p><p>– Se on hyvä uutinen!</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 19,
+   "otsikko": "Pahvin toive",
+   "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Basso oli saanut loistavan ajatuksen.</p><p>Hän valmistaisi Pahville maailman hienoimman pizzan.</p><p>Hän keräsi valtavan kasan täytteitä.</p><p>Kalaa! Kinkkua! Sinihomejuustoa! Katkarapuja! Herkkusieniä!</p><p>Poksi pysäytti hänet.</p><p>– Tiedätkö sinä, mistä pizzasta Pahvi pitää?</p><p>Basso tuijotti täytekasaansa.</p><p>– No... en.</p><p>Basso juoksi Pahvin luokse.</p><p>– Millaisen pizzan sinä haluaisit?</p><p>Pahvi näytti yllättyneeltä.</p><p>Kukaan ei ollut kysynyt siltä sitä vuosiin.</p><p>– Minun lempipizzassani on tomaattia ja oliivia. Sellainen oli myös ensimmäinen pizzani.</p><p>Basso vilkaisi täytteiden arvoja. Tomaatti ja oliivi, eikä mitään muuta?</p><p>– Siinäkö kaikki? Basso kysyi.</p><p>– Siinä kaikki.</p><p>Basso muotoili taikinasta sydämen.</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Kun Pahvi avasi kantensa, sen silmät kostuivat.</p><p>– Mistä sinä tiesit?</p><p>– En tiennytkään, Basso vastasi. – Siksi tulin kysymään.</p><p>Pahvi leikkasi sydänpizzasta palan ja ojensi sen Bassolle.</p><p>– Jaetaan tämä.</p><p>Pizzan reunasta levisi pieni kultainen kipinä.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 20,
+   "otsikko": "PIZZ-0 oppii kuuntelemaan",
+   "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>PIZZ-0 oli edelleen sitä mieltä, että kaikkien pitäisi saada samanlainen pizza.</p><p>– YKSI RESEPTI. YKSI PIZZA. YKSI TÄYDELLINEN LOPPUTULOS.</p><p>Basso asetti robotin eteen kolme pizzatilausta.</p><p>Poksi halusi arvoltaan kymmenen olevan pizzan, jossa oli ananasta.</p><p>Loota halusi arvoltaan kymmenen olevan pizzan, jossa oli herkkusientä.</p><p>Kansi puolestaan halusi arvoltaan kymmenen olevan pizzan, jossa oli sinihomejuustoa.</p><p>– SAMANARVOISET TILAUKSET. VALMISTAN KOLME KALAPIZZAA.</p><p>– EI! kaikki huusivat.</p><p>Robotti sai uuden tehtävän: sen piti valmistaa kolmelle laatikolle erilaiset pizzat, jotka kaikki olivat arvoltaan kymmenen ja vastasivat jokaisen omaa toivetta.</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Muutaman putkiston räjähdyksen jälkeen pizzat valmistuivat.</p><p>PIZZ-0 tarkasteli tyytyväisiä laatikoita.</p><p>– UUSI HAVAINTO: SAMANARVOINEN EI TARKOITA SAMANLAISTA.</p><p>– Juuri niin! Basso huusi.</p><p>Robotti tulosti itselleen uuden käyttöohjeen.</p><p>Siinä luki:</p><p><strong>KYSY ENSIN. LASKE SITTEN.</strong></p>"
+    }
+   ]
+  },
+  {
+   "paiva": 21,
+   "otsikko": "Missä joulupukki viipyy?",
+   "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Tehtaan suuret uunit olivat jälleen lämpimiä.</p><p>Pizzat kulkivat hihnoilla ja apinat hyräilivät joululauluja.</p><p>Mutta Basso oli huolissaan.</p><p>– Joulu on kohta täällä. Missä joulupukki oikein on?</p><p>Pahvi johdatti Basson ja Poksin vanhalle varasto-ovelle.</p><p>Oven takana seisoi suuri, punainen, hieman pölyinen pizzareki.</p><p>– Tällä on jaettu joulupizzoja niin kauan kuin muistan, Pahvi kertoi.</p><p>Reessä oli kahdeksan hyllyä. Jokaiselle hyllylle mahtui kolme pizzalaatikkoa.</p><p>Kuinka monta pizzaa rekeen mahtuisi?</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Basso ei malttanut odottaa. Hän hyppäsi reen kyytiin ja tarttui ohjaksiin.</p><p>– Missä porot ovat?</p><p>Pahvi osoitti vanhaa tehdaspiirustusta.</p><p>Reessä oli palkeilla toimiva lentokoneisto.</p><p>Basso haukkoi henkeään.</p><p>– Siis lentävä pizzareki?!</p><p>Poksi vilkaisi piirustusta.</p><p>– Jos se toimii.</p><p>Basso veti ensimmäisestä vivusta.</p><p>PIZZ-0 lensi varaston poikki ja putosi lahjapakettikasaan.</p><p>– LENTOKOE: OSITTAIN ONNISTUNUT.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 22,
+   "otsikko": "Viimeinen pizzapala",
+   "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Rekeen mahtui kaksikymmentäneljä pizzaa. Kaikki näytti viimein olevan valmista joulua varten.</p><p>Sitten PIZZ-0 ilmoitti huolestuttavan uutisen.</p><p>– TILAUKSIA ON ENEMMÄN KUIN PIZZOJA.</p><p>Osa täytteistä oli mennyt pilalle ahneuden savun ja kylmyyden vuoksi.</p><p>Tehtaalla oli vielä nälkäisiä apinoita ja pizzalaatikoita, jotka eivät olleet saaneet yhtään pizzaa.</p><p>Jotkut alkoivat jälleen puristaa omia pizzalaatikoitaan.</p><p>Violettia savua ilmestyi putken suulle.</p><p>Basso huomasi sen.</p><p>Hänellä itsellään oli säästössä neljä erityisen herkullista pizzapalaa.</p><p>Hän oli suunnitellut syövänsä ne kaikki jouluaattona.</p><p>Basso katsoi palojaan pitkään.</p><p>Sitten hän nosti ne yhteiselle pöydälle.</p><p>– Minä voin jakaa näistä.</p><p>Poksi toi omansa.</p><p>Sitten Loota.</p><p>Sitten Kansi.</p><p>Lopulta myös pizzamiljonääri toi kolme kokonaista pizzaansa.</p><p>– Muistin koodin heti, kun lakkasin laskemasta paloja. Se oli kolme.</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Lopulta jokaiselle riitti syötävää.</p><p>Tehtaan viimeinen violetti savupilvi katosi.</p><p>Basso katseli ympärilleen.</p><p>Jostain syystä hän ei enää harmitellut menettämiään neljää pizzapalaa.</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 23,
+   "otsikko": "Kuka on joulupukki?",
+   "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Basso oli niin innoissaan jouluaatosta, ettei ollut nukkunut kunnolla.</p><p>Hän kiipesi korkeimmalle parvekkeelle ja tähysti taivaalle.</p><p>Ei rekeä.</p><p>Ei poroja.</p><p>Ei joulupukkia.</p><p>– Entä jos joulupukki ei tulekaan? Basso kysyi Pahvilta.</p><p>Pahvi keinutteli hetken tuolissaan.</p><p>– Kuka sinun mielestäsi on joulupukki?</p><p>– No sellainen, joka jakaa kaikille lahjoja ja toteuttaa toiveita!</p><p>– Aivan.</p><p>Pahvi nousi tuolistaan ja otti hyllyltä vanhan punaisen joululakin.</p><p>– Pizzatehtaalla on ollut monta joulupukkia. Joskus apina. Joskus pizzalaatikko. Joskus monta ystävystä yhdessä.</p><p>Basso kurtisti kulmiaan.</p><p>– Mutta kuka tänä vuonna on joulupukki?</p><p>Pahvi katsoi Bassoa.</p><p>– Kuka tietää, mitä muut toivovat?</p><p>Basso osoitti Poksia.</p><p>– Kuka osaa valmistaa pizzoja?</p><p>Basso osoitti itseään.</p><p>– Ja ketkä haluavat jakaa niitä toisille?</p><p>Basso katsoi Poksia.</p><p>Poksi katsoi Bassoa.</p><p>– AI MEKÖ?!</p><p>Pahvi asetti joululakin Basson päähän.</p><p>PIZZ-0 käynnisti pizzareen moottorin.</p><p>Kansi sitoi suuren punaisen rusetin Poksin ympärille.</p><p>Loota pakkasi viimeiset pizzalaatikot rekeen.</p><p>Basso tarkisti vielä tilausten määrän.</p><p>Hänen silmänsä suurenivat.</p><p>– Poksi... meillä on vielä yksi iso ongelma.</p><p># OSA V – JOULUN IHME</p><p><em>Tunnetila: jännitys, ihmetys, riemu, lämpö ja yhdessä koettu joulu.</em></p>"
+    }
+   ]
+  },
+  {
+   "paiva": 24,
+   "otsikko": "Maailman mahdottomin laskutoimitus",
+   "osa": "OSA V – JOULUN IHME",
+   "kuva": null,
+   "kuvaJalkeen": null,
+   "varapolku": true,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Jouluaatto oli saapunut.</p><p>Basso oli pukeutunut joulupukiksi. Punaisen takin alta näkyivät edelleen hänen turkoosivalkoiset housunsa ja jalassa olivat tutut pinkit saappaat.</p><p>Poksi istui hänen vieressään lentävässä pizzareessä.</p><p>Tehtaan kaikki valot loistivat.</p><p>Apinat ja pizzalaatikot vilkuttivat.</p><p>Pahvi seisoi ylimmällä parvekkeella ja hymyili.</p><p>Mutta Basso oli edelleen huolissaan.</p><p>– Poksi, meillä on reessä vain kymmenen pizzaa, ja tehtaan ulkopuolelta on tullut kaksikymmentä joulutoivetta. Montako meiltä puuttuu?</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>– Liian monta, Poksi totesi.</p><p>Basso katsoi tilausten osoitteita.</p><p>Jokainen oli kirjoittanut oman toiveensa.</p><p>Hän ei halunnut jättää ketään ilman.</p><p>– Lähdetään silti, Basso sanoi. – Annetaan ainakin se, mitä meillä on.</p><p>Hän ripusti lyhtynsä reen keulaan. Lyhty oli kerännyt valoa koko joulukuun, ja nyt se näytti tietä.</p><p>PIZZ-0 käynnisti palkeet.</p><p>PUH! PUH! PUH!</p><p>Reki nousi ilmaan ja lensi tähtitaivaalle.</p><p>Ensimmäisen talon ikkunassa odotti sama pieni apina, jonka kanssa Basso oli jakanut sydäntomaattipalansa portailla. Basso ojensi sille pizzalaatikon.</p><p>Apina avasi laatikon.</p><p>Siellä oli juuri sen toivoma pizza.</p><p>Sen kasvot kirkastuivat.</p><p>– Hyvää joulua! Basso ja Poksi huusivat.</p><p>Basso palasi rekeen.</p><p>– Yksi annettu. Montako on jäljellä?</p>"
+    },
+    {
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Poksi laski pizzat.</p><p>– Kymmenen.</p><p>– Ei, Poksi. Kymmenen miinus yksi on yhdeksän.</p><p>Poksi laski uudelleen.</p><p>– Kymmenen.</p><p>Basso laski itse.</p><p>Kymmenen.</p><p>– MITÄ?!</p><p>He lensivät seuraavan talon luokse.</p><p>Basso antoi toisen pizzan.</p><p>Palattuaan rekeen hän laski pizzat jälleen.</p><p>Kymmenen.</p><p>Hän kurkisti reen alle.</p><p>Hän tarkisti hyllyt.</p><p>Hän tutki oman joulupukin lakkinsakin.</p><p>– Poksi! Minä vähennän näitä koko ajan, mutta nämä eivät vähene!</p><p>Poksi nauroi.</p><p>– Ehkä sinä lasket taas väärää asiaa.</p><p>– Mutta pizzatkaan eivät vähene!</p><p>Poksi katsoi tähtitaivasta.</p><p>– Sitten taitaa olla joulu.</p><p>He jatkoivat matkaansa.</p><p>Jokainen sai oman toivepizzansa.</p><p>Jokainen lahja annettiin täydestä sydämestä.</p><p>Ja aina, kun yksi pizza annettiin, reen pohjalle ilmestyi uusi, höyryävä pizza.</p><p>Kun viimeinenkin toive oli toteutettu, reen pohjalle jäi vielä yksi pizza. Basso nosti sen varovasti esiin. Siinä oli {TOIVEPIZZA}.</p><p>– Tämä on sinulle, lyhdyn kantaja, Basso sanoi. – Muistatko, kun kysyin sinulta toivettasi? En tiennyt sitä. Siksi kysyin.</p><p>Viimein Basso ja Poksi palasivat tehtaalle.</p><p>Kaikki olivat kokoontuneet pitkän pöydän ääreen.</p><p>Pahvi oli säästänyt heille viimeisen palan sydämenmuotoisesta pizzastaan.</p><p>Basso nosti sen korkealle.</p><p>Pizzapala alkoi hehkua.</p><p>Sen ympäriltä levisi kultaisia valonsäteitä koko tehtaaseen. Putket, uunit, kuljetushihnat ja jokainen pieni joululamppu syttyivät loistamaan kirkkaammin kuin koskaan ennen.</p><p>Basso jakoi pizzapalan Poksin ja Pahvin kanssa.</p><p>Hän ei enää laskenut, kuinka paljon hänelle itselleen jäi.</p><p>Hän tiesi, että hänellä oli tarpeeksi.</p><p>PIZZ-0 tulosti vielä viimeisen laskelmansa.</p><p><strong>JAETTU ILO: KASVAA.</strong></p><p><strong>JOULUN IHME: EI VOIDA MITATA.</strong></p><p><strong>PIZZAN MÄÄRÄ: VIRHE. VIRHE. VIRHE.</strong></p><p>Kaikki purskahtivat nauruun.</p><p>Ja niin pizzatehtaalla vietettiin kaikkein ihaninta joulua pitkään aikaan.</p><p>Ei siksi, että jokainen olisi saanut kaiken, mitä halusi.</p><p>Vaan siksi, että jokainen oli saanut olla mukana ja jokaisella oli jotakin arvokasta annettavaa toiselle.</p><p>Pahvi katsoi vanhaa, paikattua sydäntään.</p><p>Tehdas oli viimein löytänyt omansa.</p><p><strong>Every Pizza Counts.</strong></p><p><strong>Hyvää joulua!</strong></p>"
+    }
+   ]
+  }
+ ]
+};

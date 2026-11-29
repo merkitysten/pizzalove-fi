@@ -3,11 +3,13 @@
 
 Kaksi osaa, ja ne kysyvat eri asiaa:
 
-  1 DATA     `tyokalut/joulukalenteri.py --vain-tarkista` sisaltoa vasten
-  2 SIVU     sivun oma `?koe=1` OIKEASSA SELAIMESSA, paattomana
+  1 DATA   `tyokalut/tarina.py --vain-tarkista` kasikirjoitusta vasten
+  2 SIVU   sivun oma `?koe=1` OIKEASSA SELAIMESSA, paattomana
 
-⚠️ OSA 2 ON AINOA JOKA NAKEE NAKYMAN. Osa 1 lukee JSONia; se ei kerro
-avautuuko luukku, kelpaako lapsen vastaus tai onko luukkuja laudalla 24.
+⚠️ OSA 2 ON AINOA JOKA NAKEE NAKYMAN. Osa 1 lukee tekstia; se ei kerro
+avautuuko luukku, piirtyyko tehtava tai paaseeko lapsi tarinan loppuun.
+Ja osa 2:n tarkein vaite on LAPIKAVELY: se napauttaa luukut 1-7 lapi
+niin kuin lapsi tekisi. Kaikki muu tarkistaa rakennetta.
 
 ⚠️ MUTAATIOT TEHDAAN KOPIOON `$TMPDIR`:ssa, EI TYOPUUHUN. `Merkitysten
 kansio` on Google Driven kaksisuuntaisesti peilaama, ja mitattuna
@@ -15,8 +17,11 @@ kansio` on Google Driven kaksisuuntaisesti peilaama, ja mitattuna
 palautuksen jalkeen — jolloin koe on vihrea ja repo rikki.
 
 ⚠️ SELAIN AJETAAN HTTP:N YLI, EI `file://`:n. Sivu kayttaa localStoragea,
-ja `file://`-alkuperassa se voi heittaa. Silloin koe mittaisi eri
-ymparistoa kuin kayttaja.
+ja `file://`-alkuperassa se voi heittaa.
+
+⚠️ VIRTUAALIAIKA ON PAKOLLINEN. Lapikavely odottaa tehtavien viiveita
+(kuvan haivytys, palautteen lukuaika), joten oikeassa ajassa se kestaisi
+minuutteja. `--virtual-time-budget` kelaa ne sekunneissa.
 
 Ajo:
     python3 tyokalut/joulukoe.py
@@ -26,7 +31,6 @@ import http.server
 import os
 import re
 import shutil
-import socket
 import socketserver
 import subprocess
 import sys
@@ -35,12 +39,10 @@ import threading
 
 TANNE = os.path.dirname(os.path.abspath(__file__))
 JUURI = os.path.dirname(TANNE)
-JOULU = os.path.join(JUURI, 'julkinen', 'joulu')
+SIVU = os.path.join(JUURI, 'julkinen', 'joulu-testi')
 CHROME = os.environ.get(
     'CHROME', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 
-
-# ---------------------------------------------------------------- palvelin
 
 class Hiljainen(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
@@ -48,26 +50,24 @@ class Hiljainen(http.server.SimpleHTTPRequestHandler):
 
 
 def palvele(kansio):
-    """Palauttaa (portti, sulje). Portti 0 = kayttojarjestelma valitsee —
-    ⚠️ kiintea portti osuisi toisen istunnon palvelimeen."""
+    """Portti 0 = kayttojarjestelma valitsee.
+    ⚠️ Kiintea portti osuisi toisen istunnon palvelimeen."""
     kasittelija = lambda *a, **k: Hiljainen(*a, directory=kansio, **k)
     palvelin = socketserver.TCPServer(('127.0.0.1', 0), kasittelija)
     palvelin.allow_reuse_address = True
-    saie = threading.Thread(target=palvelin.serve_forever, daemon=True)
-    saie.start()
+    threading.Thread(target=palvelin.serve_forever, daemon=True).start()
     return palvelin.server_address[1], palvelin.shutdown
 
 
-def aja_sivu(kansio, kysely=''):
-    """Avaa sivun paattomassa Chromessa ja palauttaa #koetulos-tekstin.
-
-    Kolme tilaa, ei kahta: teksti · None (koetta ei ajettu) · poikkeus."""
+def aja_sivu(kansio):
+    """Palauttaa #koetulos-tekstin, tai None jos koe ei ajautunut."""
     portti, sulje = palvele(kansio)
     try:
-        url = 'http://127.0.0.1:%d/index.html?koe=1%s' % (portti, kysely)
+        url = 'http://127.0.0.1:%d/index.html?koe=1' % portti
         komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
-                   '--virtual-time-budget=4000', '--dump-dom', url]
-        tulos = subprocess.run(komento, capture_output=True, text=True, timeout=90)
+                   '--window-size=390,844',
+                   '--virtual-time-budget=120000', '--dump-dom', url]
+        tulos = subprocess.run(komento, capture_output=True, text=True, timeout=240)
     finally:
         sulje()
     osuma = re.search(r'<pre id="koetulos"[^>]*>(.*?)</pre>', tulos.stdout, re.S)
@@ -79,10 +79,9 @@ def aja_sivu(kansio, kysely=''):
 
 
 def hiekka():
-    """Kopio sivusta, jota saa rikkoa."""
     kansio = tempfile.mkdtemp(prefix='joulukoe-')
     kohde = os.path.join(kansio, 'joulu')
-    shutil.copytree(JOULU, kohde)
+    shutil.copytree(SIVU, kohde)
     return kansio, kohde
 
 
@@ -95,11 +94,10 @@ def vaitteita(teksti):
 
 def osa1():
     virheet = []
-    aja = [sys.executable, os.path.join(TANNE, 'joulukalenteri.py'),
-           '--vain-tarkista']
+    aja = [sys.executable, os.path.join(TANNE, 'tarina.py'), '--vain-tarkista']
     tulos = subprocess.run(aja, capture_output=True, text=True)
     if tulos.returncode != 0:
-        virheet.append('sisalto ei lapaise tarkistusta:\n' + tulos.stdout.strip())
+        virheet.append('kasikirjoitus ei lapaise tarkistusta:\n' + tulos.stdout.strip())
     print('Osa 1 · data: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:
         print('   ' + v)
@@ -113,7 +111,7 @@ def osa2():
     if not os.path.exists(CHROME):
         print('Osa 2 · sivu: EI MITATTAVISSA (Chromea ei loydy: %s)' % CHROME)
         return virheet, None
-    teksti = aja_sivu(JOULU)
+    teksti = aja_sivu(SIVU)
     if teksti is None:
         virheet.append('sivun itsetesti ei ajautunut lainkaan (#koetulos puuttuu)')
         print('Osa 2 · sivu: 🔴 itsetesti ei ajautunut')
@@ -135,26 +133,51 @@ def osa2():
 
 MUTAATIOT = [
     # (nimi, tiedosto, vanha, uusi)
-    ('vastauksen luku ottaa ENSIMMAISEN luvun viimeisen sijaan',
+
+    # Tama on se oikea vika, joka loytyi lapikavelylla 29.11.2026: `close`
+    # tulee omana tehtavanaan, ja ilman ehtoa se nollaa juuri avatun luukun.
+    ('arkin sulkeminen nollaa myos juuri avatun luukun',
      'kalenteri.js',
-     "return { tila: 'luku', arvo: parseInt(luvut[luvut.length - 1], 10) };",
-     "return { tila: 'luku', arvo: parseInt(luvut[0], 10) };"),
-    ('tyhja kentta luetaan samaksi kuin sanavastaus',
-     'kalenteri.js',
-     "if (!s) return { tila: 'tyhja' };",
-     "if (!s) return { tila: 'ei-lukua' };"),
-    ('luukkujen paikkoja on 23',
-     'kalenteri.js',
-     "[41.2, 50], [50.4, 47], [59.8, 50.5], [69.0, 47.5]",
-     "[41.2, 50], [50.4, 47], [59.8, 50.5]"),
-    ('yhden luukun vastaus ei ole luku',
-     'luukut.js',
-     '"vastaus": 4,',
-     '"vastaus": "4",'),
+     '  if (!arkki.open) nyky = null;',
+     '  nyky = null;'),
+
     ('lukossa oleva luukku avautuu liian aikaisin',
      'kalenteri.js',
-     "return n.getMonth() === 11 && n.getDate() >= paiva;",
-     "return true;"),
+     '  return n.getMonth() === 11 && n.getDate() >= paiva;',
+     '  return true;'),
+
+    ('toivepizzan paikkamerkkia ei korvata',
+     'kalenteri.js',
+     "  html = html.replace(/\\{TOIVEPIZZA\\}/g, function (osuma, kohta) {",
+     "  html = html.replace(/\\{EI_OSU\\}/g, function (osuma, kohta) {"),
+
+    ('avustettu eteneminen katoaa',
+     'kalenteri.js',
+     "  nappi.textContent = 'Näytä, miten tarina jatkuu';",
+     "  nappi.textContent = 'Jatka';"),
+
+    # Toinen 29.11. loytynyt oikea vika: lapsi valitsee toivepizzansa
+    # luukussa 24, ja tarina loppuu siihen — se osa, jossa toive on reen
+    # pohjalla, jai kokonaan nayttamatta.
+    ('varapolun jalkeen viimeinen tarinaosa jaa valiin',
+     'kalenteri.js',
+     '      nyky.kohta--;',
+     '      nyky.kohta -= 0;'),
+
+    ('tehtavan nimi ei vastaa yhtaan tehtavaa',
+     'tarina.js',
+     '"tehtava": "kivet"',
+     '"tehtava": "kivia"'),
+
+    ('kalenteri sanoo lapselle «vaarin»',
+     'tehtavat.js',
+     "      kerro(palaute, 'Tämä pala ei ole tämän pizzan kokoinen. Kokeile toista pizzaa.');",
+     "      kerro(palaute, 'Väärin!');"),
+
+    ('luukku 1 ei paase loppuun: lyhty vaatii nelja kivea',
+     'tehtavat.js',
+     '      if (loydetyt.length === 3) {',
+     '      if (loydetyt.length === 4) {'),
 ]
 
 
