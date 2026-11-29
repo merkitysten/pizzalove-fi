@@ -93,9 +93,15 @@ Kaikki alla olevat kuvat ovat Markon kuvitukset-kansiossa.
 - `door_01_jalkeen.png`: lyhty palaa, kaikki 10 kiveä paikallaan ja kivet poissa säkkien luota.
 - `door_07.png` (korjattu): Kansi etsivän hatussa, ja Basson vieressä oikealla on laatikon päällä lautanen, jonka alta pilkistää paperinkulma. Paperinkulma on suunnilleen kohdassa **x 91 %, y 78,5 %** (1024 × 1536 -kuvassa noin 935, 1205). Säädä napautuskohta tähän. Vanha versio on talletettu nimellä `vanhat_versiot/door_07_ilman_lautasta.png`.
 - `door_07_jalkeen.png`: Poksi yhdistää paperin, siivousvuorolistassa on 7 luutariviä, Basso nolona.
-- `door_15.png`, `door_18.png`, `door_19.png`. Tiedostot `door_16.png` ja `door_17.png` ovat tulossa.
+- `door_15.png`, `door_18.png` ja `door_19.png`.
 
-**Tilattu ChatGPT:ltä (tässä järjestyksessä):** `door_04_jalkeen`, `door_05_jalkeen` ja `door_06_jalkeen`. Täyteikonit odottavat Markon päätöstä (ks. alla).
+**Päivitys klo 20.20: kaikki alla oleva on valmiina kuvitukset-kansiossa.**
+
+- `door_04_jalkeen.png`: kolme yhtä suurta kokonaista pizzaa (4, 8 ja 16 palaa), miljonääri järkyttynyt.
+- `door_05_jalkeen.png`: ananas kahdessa kruunussa, kala ilman kruunua selkä käännettynä, Basso pitelee oliivia.
+- `door_06_jalkeen.png`: Kansi pizzapohjalla, Basso ja Poksi hätäjarrulla.
+- `door_16.png` ja `door_17.png`.
+- **Täyteikonit:** `kuvitukset/taytteet/tayte_01_oliivi.png` … `tayte_10_kala.png` (512 × 512, RGBA, läpinäkyvä tausta, kalenterin tyyli). **Marko päätti:** käytetään näitä, ei pelien täytekuvia. Vaihda `taytekuva` osoittamaan näihin (toivepizza, L5 ja myöhemmät).
 
 **Kuvat 20–24:** ChatGPT:n generointi lähti väärään tyyliin, joten ne tehdään myöhemmin.
 
