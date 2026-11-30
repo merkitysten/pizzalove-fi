@@ -187,6 +187,7 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
    - ⚠️ **Älä siirrä kalenterikuvaa yläpalkin alle.** Luukut 15 (y 0,096), 3 (0,105) ja 10 (0,105) ovat kuvan yläreunassa ja jäisivät otsikon, viirin tai lyhdyn alle.
 2. **Pizza Love -viiri roikkuu ruudun yläreunasta, ja sen kärki ulottuu noin 15–20 px kalenterikuvan vasemman yläkulman päälle**, kuin tehtaan katosta riippuva lippu. Pehmeä varjo viirin alle. Lähin luukku (10, x 0,15, y 0,105) on noin 60 px kuvan yläreunasta puhelimessa, joten viiri ei saa peittää sitä. Tarkista mittaamalla.
 3. **Otsikko** (P16 kohta 5) näkyy kokonaan, ei rajausta.
+   - **Viirin yläreunassa ei saa olla liikaa mustaa PIZZA-sanan päällä** (Marko klo 12.33: muuten se näyttää rumalta). Käytä uutta tiedostoa `kuvat/pizza-love-viiri-nostettu.webp` (340 × 296): alkuperäisestä on leikattu 26 px mustaa yläreunasta, joten tyhjää PIZZA-sanan yläpuolella on suunnilleen yhtä paljon kuin sivuilla. Käytä sitä yläpalkissa ja valikossa. Vanhaa `pizza-love-viiri.webp`:tä en voinut korvata (tiedosto oli kirjoitussuojattu), joten se jää paikalleen.
 4. **Lyhty on piirretty kuva** Coden SVG:n tilalla. Koordinaattori toimittaa `kuvat/lyhty-sammunut.webp` ja `kuvat/lyhty-palava.webp` (sama rajaus, läpinäkyvä) sekä uudet `kuvake-180.png` ja `kuvake-512.png`. Liekin kirkastuminen edistymisen mukaan: palavan kuvan läpinäkyvyys 0 → 1 sammuneen päällä. P16:n syke ja loimu toimivat kuten ennen. Säilytä `id="lyhty"` ja `aria-label`. Kunnes kuvat ovat repossa, nykyinen SVG pysyy.
 
 ## Odottaa Markon päätöstä
