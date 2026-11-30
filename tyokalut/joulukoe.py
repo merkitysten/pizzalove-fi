@@ -334,10 +334,14 @@ MUTAATIOT = [
     # merkinta jaa tekematta, se aukeaa joka latauksella.
     # P17 (30.11.2026): ulkoinen linkki ei saa viedä kalenteria pois
     # kesken tarinan, ja tilauslupaus katoaa 15.12.
+    # ⚠️ ANKKURI SIIRTYI P20:SSA (30.11.2026): valikon linkkilista poistui ja
+    #    tilalle tulivat nappilinkit. Ankkuri ei osunut mihinkaan, eli vaite
+    #    ulkoisista linkeista oli ilman vartijaa — koe sanoi «2 virhetta»
+    #    kertomatta kumpaa. Vartija tarvitsee ankkurin joka on olemassa.
     ('ulkoinen linkki vie kalenterin pois',
      'index.html',
-     '<li><a href="https://pizzalove.fi" target="_blank" rel="noopener">Tutustu',
-     '<li><a href="https://pizzalove.fi">Tutustu'),
+     '<a class="valikko__osta" target="_blank" rel="noopener"',
+     '<a class="valikko__osta"'),
 
     ('tilausrivi jaa nakyviin joulun jalkeenkin',
      'kalenteri.js',
@@ -367,7 +371,7 @@ MUTAATIOT = [
     # 10 ovat kuvan ylareunassa eivatka saa jaada sen alle.
     ('viiri peittaa ylareunan luukut',
      'kalenteri.css',
-     '.palkki__pl img{width:119px;height:auto;display:block;',
+     '.palkki__pl img{width:70px;height:auto;display:block;',
      '.palkki__pl img{width:260px;height:auto;display:block;'),
 
     ('ylapalkin tausta ei seuraa vaihekuvaa',
@@ -447,13 +451,54 @@ def mutaatiot():
     return virheet
 
 
+def ankkurit():
+    """Osuuko jokainen mutaatio koodiin — ILMAN Chromea, sekunnissa.
+
+    ⚠️ AJAUTUNUT ANKKURI ON VAITE ILMAN VARTIJAA, eika se nay mitenkaan
+    tavallisessa ajossa: mutaatio ohitetaan ja koe nayttaa vihrealta sen
+    osalta. 30.11.2026 kaksi ankkuria oli ajautunut P20:n mukana, ja ne
+    loytyivat vasta kun koko mutaatiosarja oli ajettu loppuun.
+
+    ⛔ Tama EI korvaa mutaatiosarjaa. Se kertoo vain, etta ankkuri osuu —
+    ei sita, huomaako koe muutoksen. """
+    virheet = []
+    for rivi in MUTAATIOT:
+        nimi, tiedosto, vanha = rivi[0], rivi[1], rivi[2]
+        polku = os.path.join(SIVU, tiedosto)
+        if not os.path.isfile(polku):
+            virheet.append('%s: tiedostoa %s ei ole' % (nimi, tiedosto))
+            continue
+        with open(polku, encoding='utf-8') as f:
+            n = f.read().count(vanha)
+        if n != 1:
+            virheet.append('%s: ankkuri osuu %s %d kertaa, ei kerran'
+                           % (nimi, tiedosto, n))
+    print('Ankkurit: %s (%d)'
+          % ('\U0001f534 %d' % len(virheet) if virheet else 'OK', len(MUTAATIOT)))
+    return virheet
+
+
 def main():
+    if '--ankkurit' in sys.argv:
+        virheet = ankkurit()
+        for v in virheet:
+            print('   \U0001f534 %s' % v)
+        return 1 if virheet else 0
     virheet = list(osa1())
     v2, _ = osa2()
     virheet += v2
     virheet += osa3()
     if '--mutaatiot' in sys.argv:
+        # Ankkurit ensin: sekunnin tarkistus ennen puolen tunnin ajoa.
+        virheet += ankkurit()
         virheet += mutaatiot()
+    # ⚠️ PUNAINEN ILMAN SYYTA EI OLE MITTAUS. Virhetekstit jaivat 30.11.2026
+    #    asti tulostamatta: koe sanoi «🔴 2 virhetta» eika kertonut kumpaa,
+    #    ja kaksi ankkuria oli ajautunut huomaamatta.
+    if virheet:
+        print()
+        for v in virheet:
+            print('   🔴 %s' % v)
     print('\nJoulukoe: %s' % ('🔴 %d virhetta' % len(virheet) if virheet else 'OK'))
     return 1 if virheet else 0
 

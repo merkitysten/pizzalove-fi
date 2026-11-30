@@ -22,45 +22,48 @@ body{
    lyhty ja valikko. Esittelylause poistettiin 29.11.2026. */
 /* ⚠️ `position: relative` JA `overflow: visible`. Taustakerros on
    absoluuttinen palkin sisalla, mutta viiri saa roikkua sen ALAREUNAN
-   yli kuvan paalle — siksi palkkia ei saa leikata. */
-.palkki{position:relative;max-width:980px;margin:0 auto;padding:6px 14px 4px;
+   yli kuvan paalle — siksi palkkia ei saa leikata.
+   Mitat: P20 (Marko 30.11.2026 klo 13.09), koordinaattori kokeili ne
+   oikeassa kalenterissa 375 px:n ruudulla. */
+.palkki{position:relative;max-width:980px;margin:0 auto;
+  padding:6px 20px 4px 94px;min-height:88px;
   display:flex;gap:12px;align-items:center;z-index:2}
-/* Sumea kuvitus palkin taustana. Oma kerroksensa, koska `filter` palkissa
-   itsessaan sumentaisi myos logon, otsikon ja lyhdyn. */
-.palkki__tausta{position:absolute;inset:-2px 0 0;z-index:-1;overflow:hidden;
-  background-size:cover;background-position:center 12%;
-  filter:blur(16px) brightness(.55);transform:scale(1.08)}
-/* Pehmea liukuma kalenterikuvaan, ei kovaa rajaa. */
-.palkki::after{content:'';position:absolute;left:0;right:0;bottom:-18px;
-  height:26px;z-index:-1;pointer-events:none;
-  background:linear-gradient(to bottom, rgba(26,16,48,.55), rgba(26,16,48,0))}
-/* ⚠️ ABSOLUUTTINEN, EI VIRRASSA (P19 kohta 2). Viiri roikkuu ruudun
-   ylareunasta ja sen karki ulottuu kalenterikuvan paalle; virrassa se
-   kasvattaisi palkkia ja tyontaisi kuvaa alas. `left` jattaa tilaa
-   luukulle 10 (x 0,15), joka on kuvan ylareunassa. */
-.palkki__pl{position:absolute;left:10px;top:0;line-height:0;z-index:3}
-.palkki__pl img{width:119px;height:auto;display:block;
-  filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
-@media (max-width:359px){ .palkki__pl img{width:102px} }
-/* Viiri on absoluuttinen, joten otsikko tarvitsee sen verran tilaa
-   vasemmalle ettei se mene viirin alle. */
-.palkki{padding-left:135px}
-@media (max-width:359px){ .palkki{padding-left:120px} }
-/* E3: logo on kaksinkertainen, joten nimi saa kutistua ja rivittyä
-   kahdelle riville. `balance` jakaa rivit tasan eikä jätä yhtä sanaa
-   yksin. */
-/* P16: otsikko on kirjainkuva. Kuva saa kaiken tilan logon ja lyhdyn
-   välissä; `max-height` estää sitä kasvattamasta palkkia puhelimella. */
-.palkki__nimi{flex:1 1 auto;min-width:0;line-height:0;margin:0}
-/* ⚠️ EI `max-height`-RAJAUSTA (P19 kohta 3). Kuva on 800 x 340, ja
-   kiintea korkeus jatti siita osan nakymatta. Leveys ratkaisee, korkeus
-   seuraa. */
+/* ⚠️ KUVITUS JATKUU PEILATTUNA (P20 kohta 4). Pelkka sumennus nayttti
+   tahralta; peilaus jatkaa holvikaarta ylospain, jolloin palkki on osa
+   samaa tehdasta. Oma kerroksensa, koska `filter` palkissa itsessaan
+   sumentaisi myos logon, otsikon ja lyhdyn. */
+.palkki__tausta{position:absolute;inset:0;z-index:-1;overflow:hidden;
+  background-size:100% auto;background-position:center 0%;
+  background-repeat:no-repeat;
+  transform:scaleY(-1) scaleX(1.04);
+  filter:blur(3px) brightness(.78) saturate(1.15)}
+/* Liukuma alareunaa kohti: raja kalenterikuvaan on pehmea, ei kova viiva. */
+.palkki::after{content:'';position:absolute;inset:0;z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(to bottom, rgba(26,16,48,0) 55%, rgba(26,16,48,.75) 100%)}
+
+/* ⚠️ OTSIKKO ON RUUDUN KESKELLA, ei logon ja lyhdyn valisen tilan
+   keskella (P20 kohta 1). Virrassa se ajautui oikealle, koska viiri vie
+   vasemmalta enemman tilaa kuin lyhty oikealta. */
+.palkki__nimi{position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);width:196px;margin:0;line-height:0}
 .palkki__nimi img{display:block;width:100%;height:auto;
-  max-width:172px;object-position:left center}
-@media (max-width:359px){ .palkki__nimi img{max-width:136px} }
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+@media (max-width:359px){ .palkki__nimi{width:170px} }
+
+/* Viiri roikkuu ruudun ylareunasta; `left` jattaa tilaa luukuille. */
+.palkki__pl{position:absolute;left:12px;top:0;line-height:0;z-index:3}
+.palkki__pl img{width:70px;height:auto;display:block;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
+@media (max-width:359px){
+  .palkki__pl img{width:60px}
+  .palkki{padding-left:82px}
+}
+
 /* ⚠️ `.palkki__valikko` (☰) POISTETTU 30.11.2026 (E1): lyhty on nyt
-   valikkonappi. Älä lisää erillistä valikkonappia takaisin — kaksi ovea
-   samaan valikkoon oli juuri se mikä teki lyhdystä pelkän koristeen. */
+   valikkonappi. Ala lisaa erillista valikkonappia takaisin — kaksi ovea
+   samaan valikkoon oli juuri se mika teki lyhdysta pelkan koristeen. */
+
 /* Kehittäjätila: näkyy vain, kun ?kaikki=1 tai ?paiva=N on käytössä. */
 .tila{max-width:980px;margin:0 auto;padding:0 14px 4px;
   font-weight:700;color:var(--kulta);font-size:12.5px}
@@ -69,8 +72,11 @@ body{
 /* Lyhty on lapsen paikka tarinassa: valo kirkastuu jokaisesta koetusta
    luukusta. Ei numeroa, ei pisteitä — vain valoa. --valo on 0…1. */
 /* E1: napautettava kohde vähintään 44 px, ja painallus tuntuu. */
-/* P19: piirretty lyhty, noin 46 px korkea. Kuvasuhde 159 x 256. */
-.lyhty{position:relative;flex:0 0 auto;width:29px;height:46px;color:#caa64a;
+/* P20: lyhty 36 x 58 px, ja oikealla 20 px tilaa ruudun reunaan
+   (palkin `padding-right`). `margin-left:auto` tyontaa sen oikeaan
+   reunaan, koska otsikko on absoluuttinen eika vie virrasta tilaa. */
+.lyhty{position:relative;flex:0 0 auto;margin-left:auto;
+  width:36px;height:58px;color:#caa64a;
   border:0;background:none;padding:0;cursor:pointer;
   transition:transform .12s ease}
 .lyhty:hover{transform:scale(1.06)}
@@ -80,7 +86,10 @@ body{
 /* Kaksi kuvaa paallekkain: sammunut pohjalla, palava sen paalla. */
 .lyhty__kuva{position:absolute;inset:0;width:100%;height:100%;z-index:1;
   object-fit:contain}
-.lyhty__kuva--palava{opacity:var(--valo, 0);transition:opacity .6s ease}
+/* ⚠️ LYHTY PALAA AINA (P20 kohta 3). Sammunut lyhty ylapalkissa nayttaa
+   rikkinaiselta, eika lapsi tieda etta se on nappi. Edistyminen
+   kirkastaa LOIMUA, ei sytyta lyhtya. */
+.lyhty__kuva--palava{opacity:max(.85, var(--valo, 0));transition:opacity .6s ease}
 /* ⚠️ `lyhty__liekki` oli SVG:n oma osa, ja SVG korvattiin piirretylla
    kuvalla (P19). Valahdys kohdistuu nyt palavaan kuvaan. */
 .lyhty--valahtaa .lyhty__kuva--palava{animation:liekkiValahtaa .9s ease}
@@ -88,9 +97,13 @@ body{
 @keyframes liekkiValahtaa{0%{filter:brightness(1)}35%{filter:brightness(2.4)}100%{filter:brightness(1)}}
 @media (prefers-reduced-motion: reduce){
   .lyhty--valahtaa .lyhty__kuva--palava,.lyhty--valahtaa .lyhty__hehku{animation:none} }
-.lyhty__hehku{position:absolute;inset:-40%;border-radius:50%;
-  background:radial-gradient(circle, rgba(255,197,61,.85) 0%, rgba(255,197,61,0) 68%);
-  opacity:calc(var(--valo, 0) * .9); transition:opacity .6s ease}
+/* ⚠️ LOIMU PYOREANA. `inset:-40%` neliottomassa elementissa teki siita
+   pitkulaisen, ja se nakyi soikeana tahrana lyhdyn ympärilla. Nyt loimu
+   on oma NELION muotoinen kerroksensa. */
+.lyhty__hehku{position:absolute;left:50%;top:50%;width:150%;
+  aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,197,61,.8), transparent);
+  opacity:calc(.25 + var(--valo, 0) * .75); transition:opacity .6s ease}
 /* ⚠️ SYKE LOPPUU, KUN VALIKKO ON KERRAN AVATTU (P16 kohta 3). Pysyvä
    liike yläpalkissa olisi häiriö; kertaluontoinen kutsu ei ole.
    Sykkii myös silloin kun valoa ei vielä ole (--valo 0), koska juuri
@@ -283,68 +296,154 @@ body{
 .muutos__jatka:hover{background:rgba(255,197,61,.24)}
 .muutos__jatka:focus-visible{outline:3px solid var(--kulta);outline-offset:3px}
 
-/* ---------- valikon kauppa ja jakaminen (P17) ---------- */
-.valikko__tilaus{font-size:13px;line-height:1.5;color:var(--oranssi);
-  font-weight:700;margin:9px 0 0;text-align:center}
-.valikko__tilaus[hidden]{display:none}
-.valikko__jaa{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  margin-top:14px}
-.valikko__jaa .nappi{flex:0 0 auto}
-.valikko__jaaviesti{font-size:13px;font-weight:700;color:#17893f}
-
-/* ---------- ensikäynnin opastus (P16) ---------- */
-.opastus{border:0;padding:0;background:transparent;color:var(--musta);
-  max-width:360px;width:calc(100% - 32px);margin:auto;border-radius:18px}
-.opastus::backdrop{background:rgba(10,6,16,.72)}
-.opastus__sisus{background:#fffaf2;border-radius:18px;padding:22px 22px 20px;
-  text-align:center}
-.opastus h2{font-size:19px;margin-bottom:10px;line-height:1.25}
-.opastus p{font-size:15px;line-height:1.6;color:#3a342d;margin-bottom:10px;
+/* ---------- ensikäynnin opastus (P16 + P20) ---------- */
+.opastus{border:0;padding:0;background:transparent;color:#eadcc4;
+  max-width:360px;width:calc(100% - 32px);margin:auto;border-radius:18px;
+  overflow:visible}
+.opastus::backdrop{background:rgba(10,6,16,.78)}
+/* ⚠️ KORTTI ON SAMAA YOTA KUIN KALENTERI (P20 kohta 14). Vaalea kortti
+   kalenterin paalla nayttti jarjestelman ilmoitukselta, ei tarinan
+   alulta. */
+.opastus__sisus{background:linear-gradient(180deg,#2b1d42,#1a1030);
+  border:1.5px solid rgba(246,200,98,.55);border-radius:18px;
+  box-shadow:0 0 40px rgba(255,190,80,.25);
+  padding:0 22px 20px;text-align:center;overflow:hidden}
+/* Kuvan alareuna liukuu korttiin, jottei synny kovaa rajaa. */
+.opastus__kuva{display:block;width:calc(100% + 44px);height:auto;
+  margin:0 -22px 14px;
+  aspect-ratio:16/10;object-fit:cover;
+  -webkit-mask-image:linear-gradient(#000 75%, transparent);
+  mask-image:linear-gradient(#000 75%, transparent)}
+.opastus h2{font-size:22px;margin-bottom:10px;line-height:1.25;color:#f6c862}
+.opastus p{font-size:15px;line-height:1.6;color:#eadcc4;margin-bottom:10px;
   text-wrap:pretty}
-.opastus form{margin-top:16px}
-.opastus .nappi{width:100%}
+.opastus form{margin-top:18px}
+.opastus .nappi{width:100%;border-radius:999px;border:0;
+  background:linear-gradient(180deg,#ffd36b,#e9a72a);color:#2a1a08;
+  font:700 17px/1.2 inherit;padding:14px 18px;cursor:pointer;
+  box-shadow:0 4px 0 #a8701a}
+.opastus .nappi:active{transform:translateY(2px);box-shadow:0 2px 0 #a8701a}
+.opastus .nappi:focus-visible{outline:3px solid #f6c862;outline-offset:3px}
+
+/* ---------- valikko: tumma teema (P20) ---------- */
+/* ⚠️ OSA SAANNOISTA ON `.valikko .valikko__x` EIKA `.valikko__x`, JA SE ON
+   TARKOITUKSELLISTA. `.valikko p` on tarkkuudeltaan 0,1,1 ja voittaa
+   paljaan komponenttiluokan 0,1,0 — mitattu 30.11.2026: «Tilaa 14.12.»
+   -rivi oli kermanvarinen 14,5 px vaikka saannossa luki kulta 13,5 px,
+   ja samoin kavi viidelle muulle. Jarjestys ei vaikuta tahan lainkaan,
+   joten lohkon siirtaminen ei korjaa sita. Jos lisaat uuden
+   `.valikko__x`-saannon jonka elementti on <p>, anna sille sama etuliite. */
+/* ⚠️ VALIKKO ON SAMAA YOTA KUIN KALENTERI (Marko 30.11.2026 klo 13.09).
+   Vaalea arkki oli eri maailmaa kuin tehdas, ja se katkaisi tunnelman
+   juuri siina kohdassa jossa vanhempi tutustuu tuotteeseen. */
+.valikko{border:0;padding:0;background:transparent;color:#eadcc4;
+  margin:auto auto 0;width:100%;max-width:520px}
+.valikko::backdrop{background:rgba(10,6,16,.78)}
+.valikko__sisus{position:relative;
+  background:linear-gradient(180deg,#2b1d42 0%,#1a1030 55%,#140b24 100%);
+  box-shadow:inset 0 1px 0 rgba(255,214,140,.35);
+  border-radius:22px 22px 0 0;
+  padding:0 22px calc(26px + env(safe-area-inset-bottom));
+  max-height:92vh;overflow:auto}
+
+/* Viiri roikkuu valikon ylareunasta, kiinni reunassa kuten ylapalkissa. */
+.valikko__pl{display:block;line-height:0;width:70px;margin:0 0 6px;
+  position:relative;z-index:2;filter:drop-shadow(0 5px 12px rgba(0,0,0,.45))}
+.valikko__pl img{width:100%;height:auto;display:block}
+
+/* ⚠️ RUKSIN TILALLA SAMMUNUT LYHTY (P20 kohta 7). Palava lyhty avaa,
+   sammunut sulkee — sama merkki molemmissa suunnissa. */
+.valikko__sulku{position:absolute;top:14px;right:20px;z-index:3}
+.valikko__sulku button{width:40px;height:62px;border:0;background:none;
+  padding:0;cursor:pointer;line-height:0}
+.valikko__sulku img{width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.valikko__sulku button:focus-visible{outline:3px solid #f6c862;outline-offset:3px}
+
+.valikko__otsikkokuva{display:block;width:64%;height:auto;margin:2px auto 14px;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+
+.valikko h2{font-size:17.5px;margin-bottom:9px;line-height:1.3;color:#f6c862}
+.valikko h3{font-size:15px;margin:30px 0 8px;color:#f6c862}
+.valikko p{font-size:14.5px;line-height:1.62;color:#eadcc4;
+  margin-bottom:12px;text-wrap:pretty}
+.valikko p:last-child{margin-bottom:0}
+.valikko__linkki{color:#f6c862;font-weight:700}
+.valikko .valikko__pieni{font-size:13px;line-height:1.55;color:#b9a98f;
+  margin-bottom:12px;text-wrap:pretty}
+.valikko .valikko__valiotsikko{font-weight:700;font-size:13.5px;color:#f6c862;
+  margin:16px 16px 6px;letter-spacing:.01em}
+
+/* Taytteet koristeena: samat kymmenen jotka lapsi kohtaa pelissa. */
+.valikko .valikko__taytteet{display:flex;justify-content:space-between;
+  align-items:center;gap:4px;margin:22px 0}
+.valikko__taytteet img{width:26px;height:26px;display:block;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+
+/* ---------- valikon napit (P20 kohta 11) ---------- */
+.valikko .valikko__napit{margin:0;display:flex;align-items:center;gap:10px;
+  flex-wrap:wrap}
+.valikko__osta,.valikko__pelit,.valikko__jaanappi{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;border-radius:999px;padding:14px 18px;
+  font:700 16px/1.2 inherit;text-align:center;text-decoration:none;
+  cursor:pointer;border:0}
+/* ⚠️ OSTO ENSIMMAISENA JA AINOANA TAYTENA NAPPINA: valikossa on yksi
+   teko joka maksaa, ja sen pitaa erottua muista. */
+.valikko__osta{background:linear-gradient(180deg,#ffa53d,#ef7a1a);color:#fff;
+  box-shadow:0 4px 0 #b8540c, 0 8px 18px rgba(239,122,26,.35)}
+.valikko__osta:active{transform:translateY(2px);box-shadow:0 2px 0 #b8540c}
+.valikko .valikko__tilaus{font-size:13.5px;line-height:1.5;color:#f6c862;
+  font-weight:700;margin:16px 0 4px;text-align:center}
+.valikko__tilaus[hidden]{display:none}
+.valikko__pelit{margin-top:14px;background:transparent;color:#f6c862;
+  border:2px solid #d9a441}
+.valikko__jaanappi{margin-top:22px;background:rgba(255,255,255,.08);
+  color:#eadcc4;border:2px solid rgba(243,231,209,.55)}
+.valikko__jaanappi img{width:34px;height:27px;object-fit:contain;display:block}
+.valikko__osta:focus-visible,.valikko__pelit:focus-visible,
+.valikko__jaanappi:focus-visible{outline:3px solid #f6c862;outline-offset:3px}
+.valikko__jaaviesti{font-size:13px;font-weight:700;color:#8fe0a6;
+  width:100%;text-align:center}
 
 /* ---------- valikon avautuvat osiot ---------- */
-.valikko__laatikko{margin-top:18px;border:1px solid #e6ded2;border-radius:13px;
-  background:#fff;overflow:hidden}
+.valikko__laatikko{margin-top:18px;border:1px solid rgba(246,200,98,.22);
+  border-radius:13px;background:rgba(255,255,255,.05);overflow:hidden}
 .valikko__laatikko > summary{display:flex;align-items:baseline;gap:8px;
   flex-wrap:wrap;padding:13px 15px;cursor:pointer;list-style:none;
-  font-weight:700;font-size:15px;color:var(--musta)}
+  font-weight:700;font-size:15px;color:#f6c862}
 .valikko__laatikko > summary::-webkit-details-marker{display:none}
-/* Nuoli kertoo etta tassa on jotain avattavaa — ilman sita rivi nayttaa
-   otsikolta eika kukaan napauta sita. */
 .valikko__laatikko > summary::after{content:'▾';margin-left:auto;
   font-size:13px;opacity:.6;transition:transform .15s ease}
 .valikko__laatikko[open] > summary::after{transform:rotate(180deg)}
-.valikko__laatikko > summary:hover{background:#fff4e8}
-.valikko__laatikko > summary:focus-visible{outline:3px solid var(--oranssi);
+.valikko__laatikko > summary:hover{background:rgba(246,200,98,.1)}
+.valikko__laatikko > summary:focus-visible{outline:3px solid #f6c862;
   outline-offset:-3px}
-/* Tiivistelma nakyy aina: vanhempi saa olennaisen avaamatta mitaan. */
-.valikko__tiiviste{font-weight:400;font-size:13px;color:#8a8178}
-/* ⚠️ Sisällölle oma pehmuste: pelkkä sivumarginaali jätti tekstin
-   kiinni summary-riviin ja laatikon pohjaan. */
+.valikko__tiiviste{font-weight:400;font-size:13px;color:#b9a98f}
 .valikko__laatikko > *:not(summary){margin-left:16px;margin-right:16px}
 .valikko__laatikko > *:first-of-type:not(summary){margin-top:4px}
 .valikko__laatikko > *:last-child{margin-bottom:16px}
-/* Tiivis väliotsikko avatun osion sisällä. */
-.valikko__valiotsikko{font-weight:700;font-size:13.5px;color:var(--musta);
-  margin:16px 16px 6px;letter-spacing:.01em}
-/* Tuhoava osio erottuu hennosti — ei punaista huutoa, mutta ei myoskaan
-   samannakoinen kuin tietosuoja. */
-.valikko__laatikko--vakava{border-color:#edd9d2;background:#fffaf8}
+.valikko__laatikko--vakava{border-color:rgba(237,170,150,.3);
+  background:rgba(255,160,120,.07)}
 
 /* ---------- valikon lapsen kohdat (E1) ---------- */
 .valikko__lapsi:empty{display:none}
-/* ⚠️ EI NEGATIIVISTA YLAMARGINAALIA. `-18px` oli peraisin ajalta, jolloin
-   lapsen kohta oli valikon ENSIMMAINEN elementti ja se vedettiin ylos
-   arkin reunaan. Logon siirryttya ensimmaiseksi (30.11.) sama marginaali
-   veti napin 4 px LOGON PAALLE — mitattu, ei arvattu. */
 .valikko__lapsi{margin:2px 0 18px}
-.valikko__lapsinappi{display:block;width:100%;border:1px solid var(--viiva,#e4d8c6);
-  background:#fff;color:var(--musta);border-radius:13px;padding:14px 16px;
-  font:700 15px/1.25 inherit;cursor:pointer;text-align:left}
+.valikko__lapsinappi{display:block;width:100%;
+  border:2px solid rgba(243,231,209,.4);
+  background:rgba(255,255,255,.06);color:#eadcc4;border-radius:13px;
+  padding:14px 16px;font:700 15px/1.25 inherit;cursor:pointer;text-align:left}
 .valikko__lapsinappi:hover,.valikko__lapsinappi:focus-visible{
-  background:rgba(255,197,61,.2);border-color:var(--kulta)}
+  background:rgba(246,200,98,.16);border-color:#f6c862}
+
+.valikko .valikko__vahvistus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  margin-top:10px;font-weight:700;font-size:14px}
+.valikko .valikko__vahvistus[hidden]{display:none}
+.valikko__signeeraus{margin-top:26px;text-align:center}
+.valikko__signeeraus img{width:92px;height:auto}
+.valikko__signeeraus a:focus-visible{outline:3px solid #f6c862;outline-offset:3px}
+.valikko .valikko__alanimi{text-align:center;font-size:12.5px;font-weight:700;
+  color:#b9a98f;margin:8px 0 0}
 
 /* ---------- luukkulista ---------- */
 /* ⚠️ NÄKYVÄ NUMEROLISTA VEISI ETSIMISEN. Lista jää silti olemassa
@@ -640,65 +739,14 @@ body{
 .loppukortti__nimi{margin-top:16px;opacity:.45}
 .loppukortti__nimi img{width:84px;height:auto}
 
-/* ---------- valikko «Vanhemmille» ----------
-   Nousee alhaalta puhelimessa, keskelle isommalla ruudulla. */
-.valikko{border:0;padding:0;background:transparent;color:var(--musta);
-  width:min(520px,100%);max-width:100%;max-height:92vh;
-  margin:auto auto 0;border-radius:20px 20px 0 0;overflow:visible}
-.valikko::backdrop{background:rgba(10,6,16,.72)}
-.valikko__sisus{background:#fffaf2;border-radius:20px 20px 0 0;
-  padding:18px 22px calc(26px + env(safe-area-inset-bottom));
-  max-height:92vh;overflow:auto}
-.valikko__sulku{position:absolute;top:10px;right:10px;z-index:3}
-.valikko__sulku button{width:38px;height:38px;border-radius:50%;border:0;
-  background:#fff;color:var(--musta);font-size:17px;cursor:pointer;
-  box-shadow:0 3px 10px rgba(0,0,0,.2)}
-/* ⚠️ EI NEGATIIVISTA MARGINAALIA. Viiri roikkui arkin ylapuolella
-   (`margin:-30px`), ja arkin pyoristetty ylareuna LEIKKASI sen —
-   puhelimella se nakyi rumana katkaisuna. Nyt logo on arkin sisalla,
-   vasemmassa reunassa ja lahes kaksinkertainen (54 -> 96 px).
-   ⚠️ Oikeaan reunaan jaa tilaa sulkunapille (38 px + reunus). */
-.valikko__pl{display:block;line-height:0;width:96px;margin:2px 0 14px;
-  position:relative;z-index:2;filter:drop-shadow(0 5px 12px rgba(0,0,0,.35))}
-.valikko__pl img{width:100%;height:auto;display:block}
-/* Siirtyi valikon loppuun 30.11.2026: ylhaalla se vei tilan silta mita
-   vanhempi tuli etsimaan. */
-.valikko__alanimi{text-align:center;font-size:12.5px;font-weight:700;
-  color:#8a8178;margin:8px 0 0}
-/* ⚠️ `*{margin:0}` SIVUN ALUSSA NOLLAA KAPPALEVÄLIT. Valikossa se
-   tarkoitti, ettei kappaleiden väliin jäänyt tilaa lainkaan: avattu
-   tietosuoja oli yhtä tekstimuuria. Väli palautetaan tässä, ei
-   poistamalla nollausta — moni muu lohko nojaa siihen.
-   Marko 30.11.2026: «vähän enemmän väljyyksiä … rivitykset kuntoon». */
-.valikko h2{font-size:17.5px;margin-bottom:9px;line-height:1.3}
-.valikko h3{font-size:15px;margin:22px 0 8px}
-.valikko p{font-size:14.5px;line-height:1.62;color:#3a342d;
-  margin-bottom:12px;text-wrap:pretty}
-.valikko p:last-child{margin-bottom:0}
-.valikko__linkki{color:var(--oranssi);font-weight:700}
-.valikko__linkit{list-style:none;margin:18px 0 0;display:grid;gap:11px}
-.valikko__linkit a{display:block;background:#fff;border:2px solid #e6ded2;
-  border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px;
-  color:var(--musta);text-decoration:none}
-.valikko__linkit a:hover{border-color:var(--oranssi);background:#fff4e8}
-.valikko__pieni{font-size:13px;line-height:1.55;color:#8a8178;
-  margin-bottom:12px;text-wrap:pretty}
-/* ⚠️ `display:flex` VOITTAA `hidden`-MÄÄREEN. Ilman tätä riviä vahvistus
-   «Varmasti? Tätä ei voi perua.» näkyisi koko ajan. */
-.valikko__vahvistus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-  margin-top:10px;font-weight:700;font-size:14px}
-.valikko__vahvistus[hidden]{display:none}
-/* ⚠️ EI `opacity` (Marko 30.11.2026: «harmaa ei ole brandivari»). SVG on
-   mustaa (#000000), ja lapinakyvyys teki siita harmaan — eli varin jota
-   brandissa ei ole. Jos logo tarvitsee joskus vaimennusta, se tehdaan
-   koolla tai valilla, ei varilla. */
-.valikko__signeeraus{margin-top:26px;text-align:center}
-.valikko__signeeraus img{width:92px;height:auto}
-.valikko__signeeraus a:focus-visible{outline:3px solid var(--oranssi);outline-offset:3px}
-
+/* ---------- kapea puhelin ---------- */
+/* ⚠️ EI VALIKON SAANTOJA. Tama lohko koskee sivun omaa asettelua, ja se
+   asui 30.11.2026 asti poistetun valikkolohkon perassa — poistin sen
+   vahingossa mukana, koska sisennetyt valitsimet eivat nakyneet
+   lohkotarkistuksessa. Pida se omana osionaan. */
 @media (max-width:520px){
   .palkki{padding-top:calc(6px + env(safe-area-inset-top,0px));gap:9px}
-  .lyhty{width:26px;height:42px}
+  .lyhty{width:32px;height:52px}
   .sisus{padding:14px 16px 0}
   .vuoro{margin:16px 0 0}
 }
