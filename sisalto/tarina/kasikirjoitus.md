@@ -406,7 +406,13 @@ Pankissa oli valtavia täytevarastoja, mutta kukaan ei saanut ottaa niistä mit�
 
 Pankin hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.
 
-Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa. Jokainen tarvitsi kolme herkkusientä.
+Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa.
+
+– Ohjeen mukaan jokaiseen tarvitaan kolme herkkusientä, tehtaan kokki sanoi.
+
+Yksi laatikko kysyi, saisiko sen pizzaan vähän lisää juustoa.
+
+– Ohjeen mukaan! kokki tiuskaisi. – Ei toiveen mukaan!
 
 Riittäisivätkö jäljellä olevat sienet?
 
@@ -453,6 +459,10 @@ Yksi laatikko yritti tilata tomaattipizzan.
 – Mutta se on lempitäytteeni!
 
 – MIELIPIDE HYLÄTTY.
+
+Tehtaan kokki nyökkäsi hyväksyvästi.
+
+– Ohjeen mukaan!
 
 Toinen laatikko toivoi ananasta ja rucolaa. Niiden yhteinen arvo oli kymmenen.
 
@@ -836,7 +846,9 @@ Kokki luki sen kahteen kertaan.
 
 – Ei luekaan, Pahvi sanoi. – Täytteet saat tietää, kun kysyt.
 
-Kokki nosti hattuaan ja lähti kyselemään.
+Kokki mietti hetken. Sitten hän nosti hattuaan.
+
+– Toiveen mukaan! hän sanoi ja lähti kyselemään.
 
 – Meidän täytyy saada yhteinen pizzalinjasto jälleen toimimaan, Basso sanoi.
 
