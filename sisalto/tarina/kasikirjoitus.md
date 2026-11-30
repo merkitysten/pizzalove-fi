@@ -810,7 +810,7 @@ Se oli yksi tehtaan perustajista.
 
 Tehtaan kokki nosti arasti kätensä.
 
-– Minä kirjoitin sen kyltin. Olen tehnyt joulupizzan joka vuosi reseptin mukaan. Kun resepti katosi, en tiennyt, miten sitä voisi tehdä ilman sitä.
+– Minä kirjoitin sen kyltin. Olen tehnyt joulupizzan joka vuosi reseptin mukaan. Kun resepti katosi, en tiennyt, miten joulupizza tehdään ilman sitä.
 
 – Mutta kuka sanoi, että koko joulu on peruttu? Basso kysyi.
 
