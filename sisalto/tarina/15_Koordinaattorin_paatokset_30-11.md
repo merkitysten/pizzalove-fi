@@ -120,13 +120,20 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 - Muuttuvat repliikit, kuten toivepizza ja hahmon vastaus lapsen valintaan, jäävät pelkäksi tekstiksi.
 - Äänitteitä tulee päivä kerrallaan. Luukku 1 tänään, jos Marko ehtii.
 
+**P12. Laskuri ei tallenna laitteelle mitään (Marko 30.11. klo 10.12).**
+- Poista `-laskuPvm` ja kaikki muu laskuria varten tehty lukeminen tai kirjoittaminen laitteelle.
+- Laskuri ei myöskään käytä kalenterin omaa edistymistä (avatut ja koetut) päättääkseen, lähetetäänkö tapahtuma.
+- `avaus` lähetetään jokaisella kalenterin latauksella.
+- `luukku-NN`, `koettu-NN` ja `apu-NN` lähetetään joka kerta, kun ne tapahtuvat. Luvut ovat isompia, mutta käyrän muoto säilyy, ja se on mittauksen tarkoitus.
+- Suostumusvalintaa ei tehdä. Tarkempi mittaus ei olisi sen arvoinen, että lapsen ensimmäinen näkymä olisi evästekysymys.
+- Tarkista, tallentaako norsu.merkitysten.fi:n palvelin (verkkopalvelimen lokit) IP-osoitteita tai selaintietoja, ja kuinka kauan. Korjaa tietosuojateksti vastaamaan totuutta:
+  - poista "kerran päivässä"
+  - lauseen "Mukana ei ole nimeä, tunnistetta, kellonaikaa eikä mitään muuta" pitää olla totta myös palvelimen lokien osalta. Jos lokeja ei voi poistaa käytöstä, kerro se tekstissä lyhyesti.
+- Tee ennen 1.12. klo 00, koska laskuri kirjaa jo oikeasta kalenterista.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
-- **Laskurin laitteelle tallentama päivämerkintä (`-laskuPvm`).** Koordinaattori huomautti 30.11. klo 10.15: tieto, joka tallennetaan laitteelle mittausta varten, voidaan katsoa "evästeen kaltaiseksi tekniikaksi", joka vaatii suostumuksen (SVPL 205 §, Traficomin valvonta). Kalenterin oma edistyminen on välttämätöntä, mittaus ei ole.
-  - Ehdotus: laskuri ei lue eikä kirjoita laitteelle mitään. `avaus` lasketaan jokaisesta avauksesta, ja luukkutapahtumat jokaisesta kerrasta. Käyrän muoto säilyy.
-  - Lisäksi tarkistetaan, tallentaako norsu.merkitysten.fi:n palvelin IP-osoitteita lokeihin. Tietosuojateksti ei saa luvata enempää kuin on totta.
-  - Odottaa Markon päätöstä.
 
 ## Coden ehdotuksista: mitä voi aloittaa heti
 
