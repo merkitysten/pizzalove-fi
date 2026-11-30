@@ -26,7 +26,7 @@ Se ei tosin yltänyt siihen enää itsekään.
 
 – Täällä!
 
-Poksi kahisteli esiin portaiden alta.
+Poksi pomppasi esiin laatikkopinon takaa.
 
 Basso oli löytänyt varastosta vanhan lyhdyn. Siinä oli paikka kymmenelle pienelle pizzakivelle, jokaisella oma värinsä, mutta vain seitsemän oli jäljellä.
 
