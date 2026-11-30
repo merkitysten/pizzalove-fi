@@ -270,7 +270,11 @@ body{
 
 /* ---------- valikon lapsen kohdat (E1) ---------- */
 .valikko__lapsi:empty{display:none}
-.valikko__lapsi{margin:-18px 0 18px}
+/* ⚠️ EI NEGATIIVISTA YLAMARGINAALIA. `-18px` oli peraisin ajalta, jolloin
+   lapsen kohta oli valikon ENSIMMAINEN elementti ja se vedettiin ylos
+   arkin reunaan. Logon siirryttya ensimmaiseksi (30.11.) sama marginaali
+   veti napin 4 px LOGON PAALLE — mitattu, ei arvattu. */
+.valikko__lapsi{margin:2px 0 18px}
 .valikko__lapsinappi{display:block;width:100%;border:1px solid var(--viiva,#e4d8c6);
   background:#fff;color:var(--musta);border-radius:13px;padding:14px 16px;
   font:700 15px/1.25 inherit;cursor:pointer;text-align:left}
