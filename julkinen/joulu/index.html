@@ -14,13 +14,15 @@
      sivuston yöllinen konekäännös ei koske tätä kansiota. Siksi myös
      etusivun linkki on vain suomenkielisellä etusivulla.
 
-     ⚠️ JAKOKUVA ON SIVUSTON YLEINEN `kuvat/jako-fi.jpg` (1200 × 630).
-     Kalenterin oma jakokuva on pieni kuvatilaus; päiväkuvat ovat
-     pystymallisia, ja some rajaisi niistä keskeltä kaistaleen. -->
+     ⚠️ JAKOKUVA ON KALENTERIN OMA (P15, 30.11.2026). Päiväkuvat ovat
+     pystymallisia, ja some rajaisi niistä keskeltä kaistaleen, joten
+     tämä on tehty 1200 × 630:een. Tekstitön pohja käännösversioita
+     varten on kalenterikansiossa. -->
 <link rel="canonical" href="https://pizzalove.fi/joulu/">
 <meta property="og:title" content="Joulupizzan salaisuus — Pizza Love® -joulukalenteri">
-<meta property="og:description" content="24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle. Jokaisessa luukussa lapsi ajattelee itse.">
-<meta property="og:image" content="https://pizzalove.fi/kuvat/jako-fi.jpg">
+<meta property="og:description" content="Ilmainen 24 luukun jouluseikkailu Pizza Loven pizzatehtaassa. Joulupizzan resepti on kadonnut, ja jokaisessa luukussa lapsi ajattelee itse.">
+<meta property="og:image" content="https://pizzalove.fi/joulu/kuvat/jako-joulu-fi.jpg">
+<meta property="og:image:alt" content="Basso ja Poksi hehkuvan lyhdyn kanssa jäisessä pizzatehtaassa. Joulupizzan salaisuus.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://pizzalove.fi/joulu/">
@@ -29,20 +31,20 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <title>Joulupizzan salaisuus</title>
-<meta name="description" content="24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.">
+<meta name="description" content="Ilmainen 24 luukun jouluseikkailu Pizza Loven pizzatehtaassa. Joulupizzan resepti on kadonnut, ja jokaisessa luukussa lapsi ajattelee itse.">
 <!-- ⚠️ KEVYT PWA (P9, Marko 30.11.2026 klo 10.03): kotivalikkoon
      lisättynä kalenteri aukeaa koko ruudulle ja selain säilyttää
      tallenteen varmemmin. ⛔ Service workeria EI tehdä joulukuussa —
      väärin välimuistitettu kalenteri olisi pahempi kuin ei PWA:ta.
      Kuvake on lyhty: sama merkki kuin yläpalkissa. -->
-<link rel="manifest" href="manifest.webmanifest?v=20261130c">
+<link rel="manifest" href="manifest.webmanifest?v=20261130d">
 <meta name="theme-color" content="#1a1030">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Joulukalenteri">
-<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261130c">
-<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261130c">
-<link rel="stylesheet" href="kalenteri.css?v=20261130c">
+<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261130d">
+<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261130d">
+<link rel="stylesheet" href="kalenteri.css?v=20261130d">
 </head>
 <body>
 
@@ -53,7 +55,13 @@
   <a class="palkki__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
     <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
   </a>
-  <h1 class="palkki__nimi">Joulupizzan&nbsp;salaisuus</h1>
+  <!-- ⚠️ KIRJAINKUVA, EI TEKSTI (P16, Marko 30.11.2026). `alt` kantaa
+       nimen, joten hakukone ja ruudunlukija saavat sen entiseen tapaan.
+       Sivu on vain suomeksi; muunkielinen saa oman kirjainkuvansa. -->
+  <h1 class="palkki__nimi">
+    <img src="kuvat/otsikko.webp?v=20261130d" alt="Joulupizzan salaisuus"
+         width="800" height="267">
+  </h1>
   <!-- ⚠️ LYHTY ON VALIKKONAPPI (E1, Marko 30.11.2026). Ennen tässä oli
        pelkkä koriste ja vieressä erillinen ☰-nappi. Lyhty on lapsen oma
        merkki tarinassa, joten se on myös se mitä hän painaa.
@@ -99,6 +107,20 @@
 <dialog id="arkki" class="arkki" aria-labelledby="arkkiOtsikko">
   <form method="dialog" class="arkki__sulku"><button aria-label="Sulje luukku">✕</button></form>
   <div id="arkkiSisus" class="arkki__sisus" tabindex="-1"></div>
+</dialog>
+
+<!-- ⚠️ ENSIKÄYNNIN OPASTUS (P16, Marko 30.11.2026). Kalenterinäkymään EI
+     lisätä selitystekstiä — tämä näkyy kerran ja katoaa. Teksti kertoo
+     vain kaksi asiaa: mistä valo löytyy ja mistä valikko löytyy.
+     ⛔ Älä lisää tähän logoja, mainoksia tai kolmatta riviä. -->
+<dialog id="opastus" class="opastus" aria-labelledby="opastusOtsikko">
+  <div class="opastus__sisus">
+    <h2 id="opastusOtsikko">Tervetuloa pizzatehtaaseen!</h2>
+    <p id="opastusRivi">Joka päivä tehtaassa syttyy uusi valo. Etsi se kuvasta
+      ja napauta.</p>
+    <p>Lyhdystä löydät valikon.</p>
+    <form method="dialog"><button class="nappi">Etsitään!</button></form>
+  </div>
 </dialog>
 
 <!-- ⚠️ VALIKKO ON AIKUISEN PAIKKA. Lapsen näkymässä ei ole linkkejä eikä
@@ -203,8 +225,8 @@
 
 <!-- tarina.js on GENEROITU: tyokalut/tarina.py lukee
      sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
-<script src="tarina.js?v=20261130c"></script>
-<script src="tehtavat.js?v=20261130c"></script>
-<script src="kalenteri.js?v=20261130c"></script>
+<script src="tarina.js?v=20261130d"></script>
+<script src="tehtavat.js?v=20261130d"></script>
+<script src="kalenteri.js?v=20261130d"></script>
 </body>
 </html>

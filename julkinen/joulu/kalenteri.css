@@ -30,9 +30,12 @@ body{
 /* E3: logo on kaksinkertainen, joten nimi saa kutistua ja rivittyä
    kahdelle riville. `balance` jakaa rivit tasan eikä jätä yhtä sanaa
    yksin. */
-.palkki__nimi{flex:1 1 auto;min-width:0;font-size:clamp(12px,2.4vw,17px);
-  font-weight:700;line-height:1.18;letter-spacing:-.01em;opacity:.92;
-  text-wrap:balance}
+/* P16: otsikko on kirjainkuva. Kuva saa kaiken tilan logon ja lyhdyn
+   välissä; `max-height` estää sitä kasvattamasta palkkia puhelimella. */
+.palkki__nimi{flex:1 1 auto;min-width:0;line-height:0;margin:0}
+.palkki__nimi img{display:block;width:100%;height:auto;
+  max-width:232px;max-height:58px;object-fit:contain;object-position:left center}
+@media (max-width:359px){ .palkki__nimi img{max-width:180px} }
 /* ⚠️ `.palkki__valikko` (☰) POISTETTU 30.11.2026 (E1): lyhty on nyt
    valikkonappi. Älä lisää erillistä valikkonappia takaisin — kaksi ovea
    samaan valikkoon oli juuri se mikä teki lyhdystä pelkän koristeen. */
@@ -63,6 +66,15 @@ body{
 .lyhty__hehku{position:absolute;inset:-40%;border-radius:50%;
   background:radial-gradient(circle, rgba(255,197,61,.85) 0%, rgba(255,197,61,0) 68%);
   opacity:calc(var(--valo, 0) * .9); transition:opacity .6s ease}
+/* ⚠️ SYKE LOPPUU, KUN VALIKKO ON KERRAN AVATTU (P16 kohta 3). Pysyvä
+   liike yläpalkissa olisi häiriö; kertaluontoinen kutsu ei ole.
+   Sykkii myös silloin kun valoa ei vielä ole (--valo 0), koska juuri
+   silloin lyhty on himmeimmillään eikä erotu. */
+.lyhty--kutsuu .lyhty__hehku{animation:lyhtyKutsuu 2s ease-in-out infinite;
+  opacity:calc(.25 + var(--valo, 0) * .75)}
+@keyframes lyhtyKutsuu{
+  0%,100%{filter:brightness(1);transform:scale(1)}
+  50%{filter:brightness(1.9);transform:scale(1.18)}}
 
 /* ---------- tehdas ---------- */
 /* ⚠️ KUVA ON PÄÄOSASSA. Luukut ovat pieniä merkkejä luonnollisissa kohdissa,
@@ -131,18 +143,25 @@ body{
   box-shadow:0 0 10px 4px rgba(255,186,64,.55)}
 .luukku--koettu .luukku__nro{opacity:.9;color:#4a2c06}
 
-/* Tämän päivän luukku kimaltaa hiljaa. */
-.luukku--tanaan::before{animation:kimalla 3.2s ease-in-out infinite}
+/* ⚠️ VIIVE ON OSA TEHTÄVÄÄ (P16 kohta 4, Marko 30.11.2026). Ensimmäiset
+   neljä sekuntia ei tapahdu mitään, jotta lapsi ehtii etsiä itse — syke
+   on apu sille joka ei löydä, ei vastaus kaikille. Ei numeroa, ei
+   nuolta, ei rengasta: vain luukun oma valo. */
+.luukku--tanaan::before{animation:kimalla 2.5s ease-in-out 4s infinite}
 @keyframes kimalla{
-  0%,100%{box-shadow:0 0 6px 2px rgba(255,220,150,.3)}
-  50%{box-shadow:0 0 14px 7px rgba(255,220,150,.8)}}
+  0%,100%{box-shadow:0 0 6px 2px rgba(255,220,150,.28)}
+  50%{box-shadow:0 0 16px 8px rgba(255,220,150,.85)}}
 /* Vihjepainike saa päivän luukun hehkumaan hetken. */
 .luukku--vihje::before{animation:vinkkaa 1.1s ease-in-out 3}
 @keyframes vinkkaa{
   0%,100%{box-shadow:0 0 6px 2px rgba(255,220,150,.3);transform:scale(1)}
   50%{box-shadow:0 0 26px 12px rgba(255,236,190,1);transform:scale(1.5)}}
 @media (prefers-reduced-motion: reduce){
-  .luukku--tanaan::before,.luukku--vihje::before{animation:none}
+  /* Paikallaan oleva hehku sykkeen sijaan — kutsu säilyy, liike ei. */
+  .luukku--tanaan::before{animation:none;
+    box-shadow:0 0 16px 8px rgba(255,220,150,.85)}
+  .lyhty--kutsuu .lyhty__hehku{animation:none}
+  .luukku--vihje::before{animation:none}
   .luukku--vihje::before{box-shadow:0 0 22px 10px rgba(255,236,190,1)}
   .tehdas__kuva.vaihtuu{animation:none}
 }
@@ -198,6 +217,18 @@ body{
   cursor:pointer;backdrop-filter:blur(3px)}
 .muutos__jatka:hover{background:rgba(255,197,61,.24)}
 .muutos__jatka:focus-visible{outline:3px solid var(--kulta);outline-offset:3px}
+
+/* ---------- ensikäynnin opastus (P16) ---------- */
+.opastus{border:0;padding:0;background:transparent;color:var(--musta);
+  max-width:360px;width:calc(100% - 32px);margin:auto;border-radius:18px}
+.opastus::backdrop{background:rgba(10,6,16,.72)}
+.opastus__sisus{background:#fffaf2;border-radius:18px;padding:22px 22px 20px;
+  text-align:center}
+.opastus h2{font-size:19px;margin-bottom:10px;line-height:1.25}
+.opastus p{font-size:15px;line-height:1.6;color:#3a342d;margin-bottom:10px;
+  text-wrap:pretty}
+.opastus form{margin-top:16px}
+.opastus .nappi{width:100%}
 
 /* ---------- valikon avautuvat osiot ---------- */
 .valikko__laatikko{margin-top:18px;border:1px solid #e6ded2;border-radius:13px;

@@ -330,6 +330,24 @@ MUTAATIOT = [
     # Tuhoava toiminto kahden napautuksen takana (Marko 30.11.2026:
     # «ei voi vahingossa painaa»). Osio auki valmiiksi = nappi suoraan
     # kauppalinkkien vieressa.
+    # P16 (Marko 30.11.2026): ensikaynnin opastus nakyy KERRAN. Jos
+    # merkinta jaa tekematta, se aukeaa joka latauksella.
+    ('opastus aukeaa joka kerta',
+     'kalenteri.js',
+     "  merkitseOpastus('tervetuloa');",
+     '  /* merkinta pois */;'),
+
+    ('paivan luukku sykkii avaamisen jalkeenkin',
+     'kalenteri.js',
+     "      if (p.paiva === tanaan && tila.avatut.indexOf(p.paiva) < 0) {",
+     "      if (p.paiva === tanaan) {"),
+
+    # Paivan luukun syke on apu sille joka ei loyda — ei vastaus kaikille.
+    ('paivan luukku paljastaa itsensa heti',
+     'kalenteri.css',
+     '.luukku--tanaan::before{animation:kimalla 2.5s ease-in-out 4s infinite}',
+     '.luukku--tanaan::before{animation:kimalla 2.5s ease-in-out infinite}'),
+
     ('Aloita alusta on suoraan napautettavissa',
      'index.html',
      '<details class="valikko__laatikko valikko__laatikko--vakava">',

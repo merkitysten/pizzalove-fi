@@ -69,7 +69,12 @@ var tila = {
   koetut:   lue('-koetut', []),
   toive:    lue('-toivepizza', null),
   lauseke:  lue('-lauseke', null),
-  kympit:   lue('-kympit', [])
+  kympit:   lue('-kympit', []),
+  /* ⚠️ TOIMINNALLINEN TIETO, EI MITTAUS (P16). Tämä on sama laji kuin
+     edistyminen: se muistaa, onko lapselle jo näytetty mistä aloitetaan.
+     Mittausta varten laitteelle ei tallenneta mitään (P12), ja
+     `kirjoitusKoe`n avainlista vartioi sitä. */
+  opastus:  lue('-opastus', {})
 };
 
 /* ---------------------------------------------------------- varasto */
@@ -250,7 +255,15 @@ function kytkeValikko() {
   // ⚠️ LYHTY ON NAPPI (E1, 30.11.2026). Erillinen ☰ poistettiin: kaksi
   //    ovea samaan valikkoon teki lyhdystä pelkän koristeen.
   if (!lyhty || !valikko) return;
-  lyhty.addEventListener('click', avaaValikko);
+  /* ⚠️ SYKE ON KUTSU, EI KORISTE (P16 kohta 3). Lyhty on ainoa ovi
+     valikkoon, eikä mikään teksti kerro siitä — joten se kutsuu itse,
+     kunnes valikko on avattu kerran tällä laitteella. */
+  if (!tila.opastus.valikko) lyhty.classList.add('lyhty--kutsuu');
+  lyhty.addEventListener('click', function () {
+    lyhty.classList.remove('lyhty--kutsuu');
+    merkitseOpastus('valikko');
+    avaaValikko();
+  });
 
   /* Lapsen kohdat valikon yläosaan. Rakennetaan koodissa, koska kohta
      näytetään vain kun siitä on hyötyä: marraskuussa ei ole luukkua
@@ -295,6 +308,7 @@ function kytkeValikko() {
    joten mikään muu sivuston tallenne ei ole vaarassa. */
 function tyhjennaKaikki() {
   if (KOE) return;
+  tila.opastus = {};
   try {
     var poistettavat = [];
     for (var i = 0; i < localStorage.length; i++) {
@@ -343,7 +357,13 @@ function piirraLauta() {
       nappi.disabled = true;
     } else {
       if (koettu(p.paiva)) nappi.classList.add('luukku--koettu');
-      if (p.paiva === tanaan && !koettu(p.paiva)) nappi.classList.add('luukku--tanaan');
+      /* ⚠️ AVATTU, EI KOETTU (P16 kohta 4). Syke on kutsu etsimään; kun
+         lapsi on löytänyt luukun, kutsua ei enää tarvita — vaikka hän
+         sulkisi sen kesken. Viive on CSS:ssä: ensimmäiset sekunnit ei
+         mitään, jotta lapsi ehtii etsiä itse. */
+      if (p.paiva === tanaan && tila.avatut.indexOf(p.paiva) < 0) {
+        nappi.classList.add('luukku--tanaan');
+      }
       nappi.addEventListener('click', function () { avaaLuukku(p.paiva); });
     }
     kehys.appendChild(nappi);
@@ -1177,6 +1197,58 @@ function koeAjo() {
     if (!oliAuki && valikko.close) valikko.close();
   }
 
+  /* 5c · ENSIKÄYNNIN OPASTUS NÄKYY KERRAN (P16). Itsetesti ei näytä sitä
+     läpikävelyn aikana (modaali peittäisi luukun), joten se mitataan
+     tässä suoraan: ensimmäisellä kutsulla aukeaa, toisella ei. */
+  var opastusIkkuna = document.getElementById('opastus');
+  vaite(!!opastusIkkuna, 'ensikäynnin opastusikkunaa ei ole');
+  if (opastusIkkuna) {
+    var pOpastus = tila.opastus;
+    tila.opastus = {};
+    naytaOpastus();
+    vaite(opastusIkkuna.open === true, 'opastus ei aukea ensimmäisellä käynnillä');
+    vaite((opastusIkkuna.innerText || '').indexOf('Lyhdystä') >= 0,
+          'opastus ei kerro mistä valikko löytyy');
+    if (opastusIkkuna.close) opastusIkkuna.close();
+    naytaOpastus();
+    vaite(opastusIkkuna.open === false, 'opastus aukeaa toisellakin käynnillä');
+    if (opastusIkkuna.close) opastusIkkuna.close();
+    tila.opastus = pOpastus;
+  }
+
+  /* 5d · LYHTY KUTSUU, KUNNES VALIKKO ON AVATTU (P16). Lyhty on ainoa ovi
+     valikkoon, eikä mikään teksti kerro siitä. */
+  vaite(!!lyhty && lyhty.tagName === 'BUTTON', 'lyhty ei ole nappi');
+
+  /* 5e · PÄIVÄN LUUKKU EI PALJASTA ITSEÄÄN HETI (P16 kohta 4). Syke on
+     apu sille joka ei löydä, ei vastaus kaikille — ensimmäiset sekunnit
+     lapsi saa etsiä itse.
+     ⚠️ Vaatii teeskennellyn joulukuun päivän: marraskuussa tämän päivän
+     luukkua ei ole olemassa, eikä väite ajautuisi kertaakaan. */
+  var pAvatutP16 = tila.avatut.slice();
+  var hakuP16 = par.get;
+  par.get = function (k) { return k === 'paiva' ? '5' : (k === 'kaikki' ? null : hakuP16.call(par, k)); };
+  tila.avatut = [];
+  piirraLauta();
+  var tanaanNappi = kehys.querySelector('.luukku--tanaan');
+  vaite(!!tanaanNappi, 'päivän luukku ei saa omaa merkintäänsä 5. joulukuuta');
+  if (tanaanNappi) {
+    var tyyliP16 = getComputedStyle(tanaanNappi, '::before');
+    var viive = parseFloat(tyyliP16.animationDelay) || 0;
+    vaite(viive >= 2,
+          'päivän luukku paljastaa itsensä heti (viive ' + viive + ' s)');
+    vaite(tanaanNappi.querySelectorAll('.luukku__nuoli, .luukku__rengas').length === 0,
+          'päivän luukussa on nuoli tai rengas — vain oma valo');
+  }
+  /* Ja syke loppuu avaamisesta, ei vasta loppuun pääsystä. */
+  tila.avatut = [5];
+  piirraLauta();
+  vaite(!kehys.querySelector('.luukku--tanaan'),
+        'päivän luukku sykkii vielä senkin jälkeen kun se on avattu');
+  par.get = hakuP16;
+  tila.avatut = pAvatutP16;
+  piirraLauta();
+
   // 6 · käyttöliittymän teksteissä ei saa olla sanaa «väärin»
   var teksti = document.body.innerText || '';
   vaite(teksti.toLowerCase().indexOf('väärin') < 0,
@@ -1620,7 +1692,11 @@ function kirjoitusKoe() {
          «ennen»-kuvassa valmiina eikä mikään muuttunut. Lista ei
          riipu ajoituksesta — ja se löytää myös seuraavan avaimen,
          jota kukaan ei ole vielä keksinyt. */
-      var SALLITUT = ['-avatut', '-koetut', '-toivepizza', '-lauseke', '-kympit'];
+      /* ⚠️ Lisää tähän VAIN toiminnallista tietoa (edistyminen, lapsen
+         oma tuotos, onko opastus nähty). Mittausta varten laitteelle ei
+         tallenneta mitään — se on P12, ja tämä lista on sen vartija. */
+      var SALLITUT = ['-avatut', '-koetut', '-toivepizza', '-lauseke',
+                      '-kympit', '-opastus'];
       var ylimaaraiset = [];
       try {
         for (var i = 0; i < localStorage.length; i++) {
@@ -1677,6 +1753,35 @@ function kirjoitusKoe() {
   document.body.appendChild(pre);
 }
 
+/* ------------------------------------------------- ensikäynnin opastus */
+/* ⚠️ KERRAN, EI JOKA KÄYNNILLÄ. Kalenterinäkymään ei tule selitystekstiä
+   (P16 kohta 1); opastus on hetki, joka katoaa itsestään eikä palaa.
+   «Aloita alusta» nollaa sen, koska silloin kalenteri alkaa alusta myös
+   sisarukselle. */
+function merkitseOpastus(nimi) {
+  if (tila.opastus[nimi]) return;
+  tila.opastus[nimi] = true;
+  talleta('-opastus', tila.opastus);
+}
+
+function naytaOpastus() {
+  var ikkuna = document.getElementById('opastus');
+  if (!ikkuna || tila.opastus.tervetuloa) return;
+  /* Marraskuussa toinen rivi kertoo milloin aloitetaan — sama ehto kuin
+     kuvan alla olevalla rivillä (A5), luettuna samasta funktiosta. */
+  var rivi = document.getElementById('opastusRivi');
+  if (rivi && mikaanEiAuennut()) {
+    rivi.textContent = 'Ensimmäinen valo syttyy 1. joulukuuta.';
+  }
+  merkitseOpastus('tervetuloa');
+  if (ikkuna.showModal) ikkuna.showModal();
+  else ikkuna.setAttribute('open', '');
+  // Taustan napautus sulkee, kuten valikossa.
+  ikkuna.addEventListener('click', function (e) {
+    if (e.target === ikkuna) ikkuna.close();
+  });
+}
+
 /* ---------------------------------------------------------- käynnistys */
 /* ⚠️ MARRASKUUSSA MIKÄÄN EI AUKEA, JA SE ON SANOTTAVA (testipalaute 3, A5).
    Linkki voi levitä jo ennen 1. joulukuuta, ja silloin vanhempi napautti
@@ -1697,6 +1802,9 @@ if (vihjerivi && mikaanEiAuennut()) {
 kytkeValikko();
 piirraLauta();
 laske('avaus');
+// ⚠️ EI ITSETESTISSÄ: modaali-ikkuna peittäisi läpikävelyn. Opastus
+//    mitataan omalla väitteellään (`koeAjo`, kohta 5c).
+if (!KOE) naytaOpastus();
 if (par.get('koe') === '1') {
   // Kuvien lataus ei saa estää itsetestiä.
   setTimeout(koeAjo, 60);

@@ -1,7 +1,7 @@
 {
   "name": "Joulupizzan salaisuus",
   "short_name": "Joulukalenteri",
-  "description": "24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.",
+  "description": "Ilmainen 24 luukun jouluseikkailu Pizza Loven pizzatehtaassa. Joulupizzan resepti on kadonnut, ja jokaisessa luukussa lapsi ajattelee itse.",
   "lang": "fi",
   "start_url": ".",
   "scope": ".",
