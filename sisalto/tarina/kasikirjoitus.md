@@ -230,7 +230,7 @@ Kala räpytti eväänsä.
 
 – Mutta kymmenen on suurempi kuin yksi!
 
-– On tietenkin. Mutta kuinka monella tavalla voimme muodostaa arvon kymmenen?
+– On tietenkin. Mutta kuinka monella tavalla voimme muodostaa arvon kymmenen? Poksi kysyi.
 
 – Kokeillaan! Basso sanoi.
 
