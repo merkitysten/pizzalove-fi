@@ -206,7 +206,7 @@ Koordinaattori kokeili kaikki alla olevat arvot oikeassa kalenterissa puhelinkoo
 6. **Pizza Love -viiri roikkuu valikon yläreunasta** (70 px, ei irti reunasta: `padding-top:0`, viiri kiinni yläreunassa).
 7. **Ruksin tilalla sammunut lyhty** (`lyhty-sammunut.webp`, 40 × 62 px), `top:14px; right:20px`. `aria-label="Sulje valikko"`. Valikko sulkeutuu myös taustaa napauttamalla ja Esc-näppäimellä.
 8. **Valikon ylälaidassa otsikkokuva** (`otsikko.webp`, 64 % leveys, keskellä), sitten "Mikä tämä kalenteri on?".
-9. **Esittelyteksti** (Marko klo 13.09: vanha oli kankea; uusi on koordinaattorin ehdotus, Marko voi vielä muokata):
+9. **Esittelyteksti** — ⚠️ **vaihdettu klo 18.56** (Marko: positiivisesti, ei "vääriä vastauksia ei ole" -lausetta; koordinaattori vaihtoi `index.html`:ään itse): "Joulupizzan resepti on kadonnut, ja Basso ja Poksi lähtevät etsimään sitä. Joka päivä aukeaa uusi luukku ja sen mukana uusi, mieltä kihelmöivä matikkapähkinä." + "Auta Bassoa ja Poksia selvittämään joulupizzan salaisuus!" **Linjaus kaikkiin teksteihin:** kerrotaan myönteisesti (hauska seikkailu, matikkapähkinät, auta Bassoa ja Poksia), ei lupauksia siitä, mitä kalenteri *ei* tee. Alla oleva lainaus on vanha versio:
    > Joulupizzan resepti on kadonnut, ja Basso ja Poksi lähtevät etsimään sitä. Joka päivä aukeaa uusi luukku, ja jokaisessa lapsi pääsee auttamaan: laskemaan, päättelemään ja keksimään omia ratkaisujaan.
    >
    > Vääriä vastauksia ei ole. Lapsen oma ajatus vie tarinaa eteenpäin.
