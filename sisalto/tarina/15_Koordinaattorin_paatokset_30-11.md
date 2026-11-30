@@ -113,7 +113,7 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 
 **P11. Kuuntelunappi, Marko lukee (klo 10.03).**
 - Äänitteet tulevat kalenterikansion `aanet/`-kansioon nimillä `luukku-01-a.m4a`, `luukku-01-b.m4a` ja niin edelleen. Jaot on kuvattu tiedostossa `aanet/00_Aanitysohje_ja_jaot.md`.
-- Muunna AAC- tai MP3-muotoon, normalisoi äänenvoimakkuus ja leikkaa alun ja lopun hiljaisuus.
+- Marko käsittelee äänitteet itse Adobe Auditionissa (−16 LUFS, huippu −1 dB). **Älä käsittele ääntä uudelleen.** Muunna vain AAC- tai MP3-muotoon (vähintään 128 kbit/s) ja leikkaa tarvittaessa alun ja lopun ylimääräinen hiljaisuus.
 - **Luukussa "Kuuntele"-nappi** on tarinan alussa ja jatkon alussa. Ei automaattista toistoa.
 - Osa a soi lapsen vuoroon asti, ja osa b alkaa muutoshetken jälkeen vasta lapsen napautuksesta.
 - **Jos äänitettä ei ole, nappia ei näytetä.** Ääni ei siis estä luukun julkaisua, ja sen voi lisätä myöhemmin.
