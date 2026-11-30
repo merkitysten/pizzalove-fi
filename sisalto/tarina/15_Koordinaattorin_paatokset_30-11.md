@@ -251,6 +251,17 @@ Koordinaattori mittasi nettiversion (`kalenteri.css?v=20261130v`) koossa 768 × 
 - ⚠️ Martta-Kaisa Virta **ei ole kalenterin tekijä** vaan Pizza Loven alkuperäinen kuvittaja (sovittu hänen kanssaan). Siksi hänen nimensä ei ole tiivisteessä eikä "Tekijät"-otsikon vieressä, vaan oma pieni rivi tekoälyrivin jälkeen, pienemmällä tekstillä (`.valikko__pieni`).
 - Kun äänitteet tulevat (P11), lisätään rivi "**Kertoja:** Marko Blomqvist" ensimmäisen rivin jälkeen.
 
+**P23. Selkeä reitti kalenteriin pizzalove.fi:stä (Marko 30.11. klo 20.26). Tee 1.12. aamuun mennessä.**
+Koordinaattori katsoi https://pizzalove.fi/fi/ puhelinkoossa: etusivun joulubanneri on jo olemassa (`joulu_banneri`, `sisalto/fi.json → etusivu.joulu`), mutta sen teksti on väärä ("Joulupizzan salaisuus on kadonnut" — kadonnut on resepti) ja kuva on pelipaketin kansi, joka on banneri­koossa postimerkki.
+1. **Teksti** `sisalto/fi.json → etusivu.joulu` (P20 kohta 9:n myönteinen linja):
+   - otsikko: "Joulupizzan salaisuus"
+   - teksti: "Joulupizzan resepti on kadonnut! Auta Bassoa ja Poksia selvittämään salaisuus. Joka päivä aukeaa uusi luukku ja mieltä kihelmöivä matikkapähkinä. Ilmainen joulukalenteri koko perheelle."
+   - nappi: "Avaa joulukalenteri"
+2. **Kuva** `julkinen/kuvat/joulu-banneri.webp` (760 × 475, valmis, repossa: Basso ja Poksi lyhdyn kanssa). Puhelimessa kuva koko leveydeltä tekstin yläpuolella, ei pikkukuvana vasemmalla. `alt=""`.
+3. **Ylävalikkoon välilehti "Joulukalenteri"** heti "Etusivu"-välilehden jälkeen (vain fi, joulukuun ajan), osoite `../joulu/`.
+4. Banneri säilyy nykyisellä paikallaan heti esittelyn jälkeen, joten se näkyy puhelimessa ilman vierittämistä.
+5. Linkki merkitysten.fi:stä tulee osoitteeseen `https://pizzalove.fi/joulu/?utm_source=merkitysten` (ei tallenna laitteelle mitään).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
