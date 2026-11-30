@@ -643,6 +643,11 @@ function jatka() {
     }
 
     if (o.laji === 'tarina') { lisaaTarina(o.html); nyky.kohta++; continue; }
+    /* ⚠️ KOUKKU ON LUUKUN VIIMEINEN ASIA (P18). Se tulee lyhdyn
+       syttymisen ja muutoshetken jälkeen, eikä siinä ole nappia eikä
+       vastauskenttää: kysymyksiin ei vastata kalenterissa, vaan ne
+       jäävät mieleen huomiseen. */
+    if (o.laji === 'koukku') { lisaaKoukku(o.html); nyky.kohta++; continue; }
     lisaaVuoro(o);
     return;
   }
@@ -660,6 +665,15 @@ function virta() {
 function lisaaTarina(html) {
   var d = document.createElement('div');
   d.className = 'tarina tarina--uusi';
+  d.innerHTML = korvaaPaikkamerkit(html);
+  virta().appendChild(d);
+  if (!kuvanHetki()) vierita(d);
+}
+
+/* P18 · kertojan koukkukysymykset luukun lopussa. */
+function lisaaKoukku(html) {
+  var d = document.createElement('div');
+  d.className = 'koukku tarina--uusi';
   d.innerHTML = korvaaPaikkamerkit(html);
   virta().appendChild(d);
   if (!kuvanHetki()) vierita(d);
@@ -1381,6 +1395,7 @@ function koeAjo() {
     vaite(linkkiMitattu, 'luukkujen linkittömyyttä ei mitattu kertaakaan');
     vaite(korttiMitattu, 'jouluaaton loppukorttia ei mitattu kertaakaan');
     vaite(hetkiMitattu, 'muutoshetkea ei mitattu kertaakaan — onko ajastin palannut?');
+    vaite(koukkuMitattu, 'kertojan koukkua ei mitattu kertaakaan');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')
@@ -1409,6 +1424,24 @@ function koeAjo() {
         + 'napautuksin (jäljellä: ' + (jaljella || 'ei nappeja') + '; palaute: '
         + ((sisus.querySelector('.palaute') || {}).textContent || '—').slice(0, 60) + ')');
       vaite(koettu(paiva), 'luukku ' + paiva + ': luukku ei merkitty koetuksi');
+      /* ⚠️ KOUKKU ON LUUKUN VIIMEINEN ASIA (P18). Jos se renderöityy
+         tavallisena tarinana, se sulautuu kohtaukseen eikä erotu
+         kertojan ääneksi — eikä mikään kaadu. */
+      if (nyky && nyky.luukku.osat.some(function (x) { return x.laji === 'koukku'; })) {
+        koukkuMitattu = true;
+        var k = sisus.querySelector('.koukku');
+        vaite(!!k, 'luukku ' + paiva + ': koukku ei piirry');
+        if (k) {
+          var jalkeenKoukun = false, osuiKoukku = false;
+          Array.prototype.slice.call(virta().children).forEach(function (x) {
+            if (x === k) { osuiKoukku = true; return; }
+            if (osuiKoukku && x.classList.contains('tarina')) jalkeenKoukun = true;
+          });
+          vaite(!jalkeenKoukun, 'luukku ' + paiva + ': tarinaa tulee koukun jälkeen');
+          vaite(k.querySelectorAll('button, input').length === 0,
+                'luukku ' + paiva + ': koukussa on nappi tai vastauskenttä');
+        }
+      }
       /* ⚠️ LUUKUN SISÄLLÄ EI OLE LINKKEJÄ EIKÄ MAINOKSIA (Marko 29.11.2026).
          Ainoa poikkeus on jouluaaton loppukortti, joka tulee vasta koko
          tarinan jälkeen. */
@@ -1539,6 +1572,7 @@ function koeAjo() {
   }
 
   var hetkiMitattu = false;
+  var koukkuMitattu = false;
   var vihjeMitattu = false;
   function vihjeNakyy(paiva) {
     var apu = nappi('En löydä');

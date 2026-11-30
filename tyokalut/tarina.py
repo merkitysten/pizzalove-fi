@@ -55,7 +55,7 @@ LAATU = 80
 
 PAIVA = re.compile(r'^##\s+(\d+)\.\s*joulukuuta\s*[–—-]\s*(.+?)\s*$', re.M)
 OSA = re.compile(r'^#\s+(OSA\s+.+?)\s*$', re.M)
-MERKINTA = re.compile(r'\[\[(LAPSEN VUORO|VARAPOLKU)\s*:?(.*?)\]\]', re.S)
+MERKINTA = re.compile(r'\[\[(LAPSEN VUORO|VARAPOLKU|KOUKKU)\s*:?(.*?)\]\]', re.S)
 # ⚠️ OSAN OTSIKKO JA TUNNETILA EIVAT KUULU LAPSELLE. Ne ovat
 # kasikirjoituksen keskella, siis paivan tekstin seassa: «# OSA II – PIENI
 # IHME» ja «*Tunnetila: epaily, seikkailunhalu...*» ovat tyoryhman
@@ -111,6 +111,18 @@ def jasenna(lahde):
         kohta = 0
         for merkinta in MERKINTA.finditer(runko):
             edella = runko[kohta:merkinta.start()]
+            if merkinta.group(1) == 'KOUKKU':
+                # ⚠️ KOUKKU VIE LUUKUN LOPUN (P18). Kaikki merkinnan
+                # jalkeen seuraavaan luukkuun asti on kertojan koukku, ei
+                # tarinaa — siksi se otetaan kokonaisena tassa eika
+                # jateta `loput`-haaralle, joka tekisi siita tarinaa.
+                if edella.strip():
+                    osat.append({'laji': 'tarina', 'html': teksti_htmlksi(edella)})
+                koukku = runko[merkinta.end():].strip()
+                if koukku:
+                    osat.append({'laji': 'koukku', 'html': teksti_htmlksi(koukku)})
+                kohta = len(runko)
+                break
             if merkinta.group(1) == 'VARAPOLKU':
                 # Ohje minulle: ei oma vuoronsa, vaan luukun 24 varareitti.
                 varapolku = merkinta.group(2).strip()
@@ -176,7 +188,8 @@ def tarkista(paivat, tehtavat):
     # ⚠️ Merkinnan teksti ei saa vuotaa nayttoon. Tama on sen vartija.
     for p in paivat:
         for o in p['osat']:
-            if o['laji'] == 'tarina' and ('LAPSEN VUORO' in o['html']
+            if o['laji'] in ('tarina', 'koukku') and ('LAPSEN VUORO' in o['html']
+                                          or 'KOUKKU' in o['html']
                                           or 'VARAPOLKU' in o['html']
                                           # Koordinaattori 30.11.: [[KOUKKU]]
                                           # odottaa jasenninta (P18). Ennen
@@ -400,6 +413,11 @@ def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
         for o in p['osat']:
             if o['laji'] == 'tarina':
                 osat.append({'laji': 'tarina', 'html': o['html']})
+            elif o['laji'] == 'koukku':
+                # ⚠️ KOUKKU EI OLE VUORO. Ilman tata haaraa se putosi
+                # `else`en ja yritti kuluttaa tehtavalistaa, joka on jo
+                # tyhja — IndexError, ja koko tarina jai kirjoittamatta.
+                osat.append({'laji': 'koukku', 'html': o['html']})
             else:
                 # ⚠️ `laji` on selaimessa 'vuoro'; tehtavan nimi siirtyy
                 # omaan kenttaansa. Jos se kirjoitetaan `laji`n paalle,

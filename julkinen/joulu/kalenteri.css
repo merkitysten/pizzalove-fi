@@ -180,6 +180,20 @@ body{
   transform:rotate(-3deg);color:#8a2b1c;
   font-family:"Bradley Hand","Segoe Script","Comic Sans MS",cursive}
 
+/* ---------- kertojan koukku (P18) ---------- */
+/* ⚠️ KERTOJAN AANI, EI HAHMON. Kysymykset ovat rauhallisesti allekkain ja
+   hieman isommalla rivivalilla kuin tarina — ne eivat kuljeta kohtausta
+   vaan jaavat mieleen. Ei nappia eika vastauskenttaa: kysymyksiin ei
+   vastata kalenterissa. */
+.koukku{margin-top:18px;padding-top:16px;border-top:1px solid var(--viiva,#e4d8c6)}
+.koukku p{font-size:15.5px;line-height:1.85;margin-bottom:10px;
+  color:var(--musta);text-wrap:pretty}
+/* Kehotus («Naihin etsitaan vastauksia huomenna.») on pienempi ja
+   himmeampi viimeinen rivi. */
+.koukku p:last-child{margin-bottom:0}
+.koukku em{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;
+  color:#8a8178;font-style:italic}
+
 /* ---------- muutoshetki (E5) ---------- */
 /* ⚠️ `position: fixed` DIALOGIN SISÄLLÄ. Hetki lisätään `#arkki`-dialogiin,
    koska `showModal()` nostaa sen selaimen ylimpään kerrokseen — bodyyn

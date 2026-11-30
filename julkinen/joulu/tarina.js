@@ -341,6 +341,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Lyhty syttyi.</p><p>Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen.</p><p>– Meidän täytyy selvittää, mitä täällä tapahtuu, Basso sanoi.</p><p>Jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.</p><p>NAAAAARSK!</p><p>– Toivottavasti tuo oli ovi, Basso kuiskasi.</p><p>– Tai jonkun kansi, Poksi vastasi.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Kuinka kauan pizza pysyy katossa pelkän juuston varassa?</p><p>Entä jos se tippuu juuri silloin, kun joku kävelee alta?</p><p>Ja mikä tehtaan ylimmässä kerroksessa oikein narahtaa?</p><p><em>Näihin etsitään vastauksia huomenna.</em></p>"
     }
    ]
   },
@@ -407,6 +411,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Pahvinpalan alla oli kahdeksan jälkeä. Niistä jäljet jatkuivat kohti tehtaan vanhimpia portaita.</p><p>Kansi kalpeni.</p><p>– Tuolla ylhäällä asuu Pahvi.</p><p>– Kuka Pahvi? Basso kysyi.</p><p>– Etkö sinä muka tiedä?!</p><p>Kansi kallistui lähemmäksi.</p><p>– Se vanha laatikko, jota kaikki pelkäävät.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Millaista joulupizzaa joulupukki itse toivoisi?</p><p>Kuka kävelee niin, että jälkiä tulee joka kerta kaksi kertaa enemmän?</p><p>Ja jos kaikki pelkäävät Pahvia, uskaltaako Pahvi pestä hampaitaan peilin edessä?</p><p><em>Ehkä huomenna saamme tietää.</em></p>"
     }
    ]
   },
@@ -463,6 +471,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>– Huhuista ei voi laskea kummituksia, Poksi sanoi.</p><p>– Mutta kaikki sanovat, että Pahvi on paha!</p><p>– Oletko koskaan jutellut sen kanssa?</p><p>– En tietenkään!</p><p>– Miksi et?</p><p>– Koska kaikki sanovat, että se on paha!</p><p>Poksi tuijotti Bassoa.</p><p>Basso raapi päätään.</p><p>– Tuota... kuulostipa tuo ääneen sanottuna aika hassulta.</p><p>Juuri silloin ylhäältä kuului jälleen tuttu narahdus.</p><p>NAAAAARSK!</p><p>Basso hyppäsi Poksin taakse.</p><p>– Tutkitaan asiaa huomenna.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Mahtuuko yhteen pahvilaatikkoon seitsemän kummitusta?</p><p>Jos mahtuu, missä ne nukkuvat?</p><p>Ja kuka keksi ensimmäisenä, että Pahvi on paha?</p><p><em>Katsotaan huomenna, mitä selviää.</em></p>"
     }
    ]
   },
@@ -495,6 +507,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Apina tuijotti lopputulosta.</p><p>– VAIN KOLME?!</p><p>Juuri silloin sen vatsa murisi.</p><p>Se yritti avata kassakaapin, mutta oli unohtanut lukon numeroyhdistelmän.</p><p>– Nyt minulla on kolme pizzaa, enkä saa yhtäkään!</p><p>Paksu violetti savupilvi pöllähti kassakaapin takaa.</p><p>Basso nosti lyhtynsä.</p><p>– Poksi, mistä tuo savu oikein tulee?</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Kuinka moneen palaan pizzan voi leikata, ennen kuin siitä tulee pelkkiä muruja?</p><p>Ja miksi täytevarastosta kuuluu niin kovaa huutoa?</p><p><em>Vastauksia etsitään huomenna.</em></p>"
     }
    ]
   },
@@ -525,6 +541,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Yhtäkkiä oliivi ei näyttänytkään tarpeettomalta.</p><p>Kala kuitenkin käänsi selkänsä muille.</p><p>– Minä en tarvitse ketään!</p><p>Sen kruunun alta pöllähti violettia savua.</p><p>Sitten kruunu putosi.</p><p>Suoraan ananaksen päähän.</p><p>Nyt ananaksella oli kaksi kruunua, ja se näytti siitä hyvin tyytyväiseltä.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Mihin ananas tarvitsee kahta kruunua?</p><p>Ja mitä apinat rakentelevat yöllä täyteimureihinsa?</p><p><em>Ehkä huomenna selviää.</em></p>"
     }
    ]
   },
@@ -568,6 +588,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>– KOLME?! ensimmäinen apina kiljaisi.</p><p>Se painoi imurinsa täydelle teholle.</p><p>VHHHHHUUUUUUM!</p><p>Tomaattien lisäksi putkeen katosivat sen hattu, vasen saapas ja Kansi.</p><p>– MINÄ EN OLE TÄYTE! Kansi huusi putken sisältä.</p><p>Basso ja Poksi vetivät hätäjarrusta.</p><p>Putkisto pysähtyi.</p><p>Kansi lennähti ulos putkesta ja laskeutui pizzapohjalle, juuri täytteiden paikalle.</p><p>– EN OLE VIELÄKÄÄN TÄYTE!</p><p>Kaikkien ympärillä leijui sakeaa violettia savua.</p><p>Nyt Basso ymmärsi.</p><p>– Savua syntyy aina, kun joku yrittää saada itselleen enemmän muiden kustannuksella.</p><p>– Ahneuden savua, Poksi sanoi.</p><p>Tehtaan suuri lämpömittari värähti alaspäin.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Kenellä on nyt apinan vasen saapas?</p><p>Jos ahneudesta syntyy savua, mitä syntyy, kun joku jakaa?</p><p>Ja miksi Kansi katsoo Bassoa niin oudosti?</p><p><em>Huomenna etsitään vastauksia.</em></p>"
     }
    ]
   },
@@ -623,6 +647,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Paperin toinen puolikas löytyi Basson pizzalautasen alta.</p><p>Se oli tehtaan siivousvuorolista.</p><p>– Basso, oletko sinä maistanut siivousvuorolistaakin?</p><p>– Luulin sitä erityisen ohueksi pizzapohjaksi.</p><p>Poksin kansi lepatti holtittomasti naurusta.</p><p>Basso ei ollut vienyt joulupizzan reseptiä.</p><p>Mutta kuka sitten oli?</p><p>Tehtaan ylimmän kerroksen pimeydessä vilahti vanha pahvinen hahmo.</p><p>Sen kainalossa näytti olevan paperikäärö.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Miltä maistuu siivousvuorolista?</p><p>Kuka siivoaa tällä viikolla, kun lista on syöty?</p><p>Ja mitä Pahvin kainalossa olevassa paperikäärössä lukee?</p><p><em>Ehkä huomenna saamme vastauksen.</em></p>"
     }
    ]
   },

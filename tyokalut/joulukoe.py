@@ -344,6 +344,13 @@ MUTAATIOT = [
      "  rivi.hidden = !((n.getMonth() === 10) || (n.getMonth() === 11 && n.getDate() <= 14));",
      '  rivi.hidden = false;'),
 
+    # P18 (30.11.2026): kertojan koukku on luukun viimeinen asia ja oma
+    # aanensa. Tavallisena tarinana se sulautuu kohtaukseen.
+    ('koukku renderoityy tavallisena tarinana',
+     'kalenteri.js',
+     "    if (o.laji === 'koukku') { lisaaKoukku(o.html); nyky.kohta++; continue; }",
+     "    if (o.laji === 'koukku') { lisaaTarina(o.html); nyky.kohta++; continue; }"),
+
     ('opastus aukeaa joka kerta',
      'kalenteri.js',
      "  merkitseOpastus('tervetuloa');",
