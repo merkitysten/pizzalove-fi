@@ -1396,12 +1396,25 @@ function koeAjo() {
        ⚠️ `arkki` eikä `sisus`: hetki on dialogissa itsessään, ja
        `uudet()` suodattaisi sen pois — `position: fixed` -elementillä
        `offsetParent` on null. */
+    var hetki = arkki.querySelector('.muutos');
+    /* ⚠️ HETKI EI SAA OLLA AJASTETTU (E5 kohta 3), JA SE ON MITATTAVA
+       ODOTTAMALLA. Pelkka «nappi loytyi» -lippu ei riita: jos hetki
+       katoaa itsestaan, kavelija vain ei nae sita, ja lippu on jo
+       ehtinyt asettua toisessa luukussa. Siksi ENSIMMAISELLA
+       kohtaamisella odotetaan — ja vaitetaan, etta hetki on yha auki. */
+    if (hetki && !hetki.getAttribute('data-koe-odotti')) {
+      hetki.setAttribute('data-koe-odotti', '1');
+      setTimeout(function () {
+        hetkiMitattu = true;
+        vaite(!!arkki.querySelector('.muutos'),
+              'luukku ' + paiva + ': muutoshetki katosi itsestaan — '
+              + 'onko ajastin palannut?');
+        toimi(paiva, askel + 1, valmis);
+      }, 1500);
+      return;
+    }
     var hetkiJatka = arkki.querySelector('.muutos__jatka');
     if (hetkiJatka) {
-      hetkiMitattu = true;
-      /* ⚠️ HETKI EI SAA OLLA AJASTETTU (E5 kohta 3). Jos joku palauttaa
-         ajastimen, hetki on ehtinyt kadota eika tata nappia ole — ja
-         `hetkiMitattu` jaa epatodeksi, jolloin koe on punainen. */
       hetkiJatka.click();
       setTimeout(function () {
         /* E5 kohta 4: kuittaus on nakyvissa, ei luukun ylareunassa.
