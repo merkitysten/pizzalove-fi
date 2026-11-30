@@ -18,9 +18,9 @@ Kuljetushihnat seisoivat, joulukoristeet roikkuivat kuivuneina ja tehtaan putkis
 
 Apinat kyräilivät toisiaan. Pizzalaatikot pitivät kansistaan tiukasti kiinni. Täytesäkkeihin oli ilmestynyt riippulukkoja.
 
-Yksi apina oli jopa ripustanut oman pizzansa kattoon, jotta kukaan muu ei yltäisi siihen.
+Yksi apina oli jopa heittänyt oman pizzansa kattoon, jotta kukaan muu ei yltäisi siihen. Pizza jäi roikkumaan juustostaan.
 
-Se ei tosin yltänyt siihen enää itsekään.
+Apina ei tosin yltänyt siihen enää itsekään.
 
 – Poksi! Basso huusi pimeyteen.
 
@@ -106,7 +106,7 @@ Kansi kalpeni.
 
 – Etkö sinä muka tiedä?!
 
-Kansi kumartui lähemmäksi.
+Kansi kallistui lähemmäksi.
 
 – Se vanha laatikko, jota kaikki pelkäävät.
 
@@ -216,7 +216,7 @@ Kinkku seisoi yhdeksännen hyllyn kohdalla aurinkolasit päässään.
 
 – Minä olen lähes yhtä tärkeä!
 
-Herkkusieni yritti näyttää kahdeksan pisteensä avulla mahdollisimman arvokkaalta.
+Herkkusieni pullisti hattunsa ja vatsansa niin pyöreiksi, että se näytti itsekin kahdeksikolta.
 
 Oliivi istui lattialla surullisena.
 
@@ -332,7 +332,7 @@ Se oli tehtaan siivousvuorolista.
 
 – Luulin sitä erityisen ohueksi pizzapohjaksi.
 
-Poksi purskahti nauruun.
+Poksin kansi lepatti holtittomasti naurusta.
 
 Basso ei ollut vienyt joulupizzan reseptiä.
 
