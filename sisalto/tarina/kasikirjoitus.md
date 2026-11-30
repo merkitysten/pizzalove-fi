@@ -326,8 +326,6 @@ Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai
 
 Paperin toinen puolikas löytyi Basson pizzalautasen alta.
 
-Poksi yhdisti palat.
-
 Se oli tehtaan siivousvuorolista.
 
 – Basso, oletko sinä maistanut siivousvuorolistaakin?

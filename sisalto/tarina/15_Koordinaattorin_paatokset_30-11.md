@@ -44,19 +44,65 @@ Coden suositus jättää luukku tarinaluukuksi hylättiin. Lapsi selvittää its
 - **Taika säilyy.** Kysymys on "kuka on pizzatehtaan joulupukki tänä vuonna", ei "onko joulupukki olemassa". Älä lisää mitään tekstiä, joka kyseenalaistaa joulupukin.
 - Uutta mekaniikkaa ei tarvita: luukun 4 ele ja monivalinta. Luukku avautuu 23.12., ja rakennusjärjestys on Coden luvun 3 mukainen.
 
+**P6. Vaaka vain luukussa 11 (klo 9.30).** Vaakaa ei lisätä muihin luukkuihin.
+
+**P7. Luukku 7: rivi "Poksi yhdisti palat." on poistettu käsikirjoituksesta (klo 9.30).** Muutos on tehty `kasikirjoitus.md`:hen. Aja `tarina.py`. Kuittaus testipalautteen 3 mukaan: "Valitsit 4. Löysit toisen puolikkaan."
+
+**P8. Luukut 12 ja 21: ennuste ensin (klo 9.30).** Lapsi arvioi ensin valintanapeilla, montako venttiiliä pitää vielä avata (12) tai montako pizzaa rekeen mahtuu (21). Vasta sen jälkeen hän avaa tai täyttää, ja maailma näyttää tuloksen. Arviota ei arvioida. Malli on luukku 2 (ennuste, sitten paljastus). Luukussa 21 hyllyn napautus täyttää koko hyllyn kerralla (3 paikkaa), jolloin 8 × 3 näkyy rakenteena eikä lapsen tarvitse napauttaa 24 kertaa. Vastausta ei edelleenkään paljasteta luukussa 21.
+
+## Etusivu ja muutoshetki (Markon toiveet 30.11. klo 9.30, tee ennen julkaisua)
+
+**E1. Lyhty on valikkonappi.**
+- Poista ☰-nappi. Yläpalkin lyhty avaa valikon, ja saavutettava nimi on "Valikko".
+- Tee lyhdystä selvästi napautettava: isompi (noin 44–48 px), hento hehku ja painallukselle reaktio.
+- Valikon yläosassa ovat lapsen kohdat:
+  1. "Missä tämän päivän luukku on?"
+  2. myöhemmin "Lue tarina" (ks. ehdotus V2).
+- Valikon alaosassa on nykyinen Vanhemmille-osio sellaisenaan.
+
+**E2. "Missä tämän päivän luukku on?" -nappi pois kuvan alta.**
+- Vihje on lyhtyvalikossa. Valinta sulkee valikon, ja tämän päivän luukku sykkii kuten nyt.
+- Tämän päivän luukku hehkuu hennosti itsestään, kunnes se on avattu (`luukku--tanaan`).
+- Marraskuussa kuvan alle tulee kehittäjätilan ulkopuolella pieni rivi "Ensimmäinen luukku aukeaa 1. joulukuuta." (testipalaute 3, A5).
+
+**E3. Pizza Love -logo isommaksi.**
+- Puhelimella logo on liian pieni. Kasvata se noin kaksinkertaiseksi.
+- Kalenterin nimi saa rivittyä kahdelle riville pienemmällä fontilla, jos tila ei muuten riitä. Palkki ei saa näyttää ahtaalta.
+
+**E4. Merkitysten-logo isommaksi ja ilman tummaa taustaa.**
+- Poista tumma tausta ja kasvata logoa selvästi.
+- Luettavuuden varmistaa pehmeä varjo tai hehku logon ympärillä, ei laatikko.
+- Logo ei saa peittää luukkua 24 eikä hahmoja.
+
+**E5. Muutoshetki: kuva on tärkeämpi kuin teksti.**
+Tämä korvaa testipalautteen 3 kohdan A3. Kun lapsen teko ratkaisee tilanteen:
+1. Näytä jälkeen-kuva **koko näytön hetkenä** luukun päällä.
+2. Kun ennen- ja jälkeen-kuvan sommittelu on sama (esim. luukku 1), käytä hidasta ristiinhäivytystä (noin 1,5 s). Kun sommittelu on eri (esim. luukun 2 lähikuva), käytä zoomausta kuvaan.
+3. **Ei ajastinta.** Kuva jää näkyviin, kunnes lapsi napauttaa sitä tai pientä "Jatka"-painiketta. Lapsi ehtii rekisteröidä muutoksen omaan tahtiinsa.
+4. Sen jälkeen näkymä on kuittauksen ja tarinan jatkon kohdalla, ei luukun yläreunassa.
+
+Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 on tärkein, koska se on ensimmäinen kokemus.
+
+**E6. Luukun 2 kyltti.**
+- Päiväkuvassa `door_02` reseptikaapin yllä on tyhjä kyltti. Siihen tulee koodilla (HTML/CSS kuvan päälle, ei kuvaan) käsikirjoituksen teksti:
+  - **JOULUPIZZAA EI VOIDA VALMISTAA.**
+  - sen alle käsialalla **JOULU ON PERUTTU.**
+- Teksti tulee käsikirjoituksesta, jotta se käännetään tarinan mukana.
+- Kuvat ovat muuten tekstittömiä. Pidä kaikki kuvissa näkyvä teksti koodissa, jotta käännös toimii.
+
+## Ehdotettu, odottaa Markon päätöstä (älä rakenna vielä)
+
+- **V1. Kevyt PWA.** Manifesti ja kuvake, jotta kalenterin voi lisätä kotivalikkoon ja se aukeaa koko ruudulle. Service workeria ei tehdä joulukuussa, jotta päivitykset eivät jää välimuistiin.
+- **V2. "Lue tarina" -kuvakirjatila** lyhtyvalikossa. Siinä on vain jo avautuneet päivät.
+- **V3. Kuuntelunappi.** Marko lukee tarinan itse, ja jokaiseen luukkuun tulee kaksi äänitettä: ennen lapsen vuoroa ja sen jälkeen.
+- **Luukun 22 luvut** (ei kiireellinen).
+
 ## Coden ehdotuksista: mitä voi aloittaa heti
 
-- **Ensin** testipalautteen 3 A-kohdat (A1–A5). Ne pitää tehdä ennen 1.12. klo 00.
+- **Ensin** testipalautteen 3 A-kohdat (A1, A2, A4 ja A5; A3 korvautuu E5:llä) ja etusivun kohdat E1–E6. Ne tehdään ennen 1.12. klo 00, ja luukun 2 kyltti (E6) ennen 2.12.
 - **Sen jälkeen luukku 8** (leikkaus), Coden ehdotuksen mukaan. Se ei odota mitään päätöstä.
 - Luukut 9 ja 15 voi rakentaa ehdotuksen mukaan (luukun 4 ele).
 - Luukut 10, 19 ja 20 voi rakentaa P2:n ja P3:n mukaan.
 - **Luukun 19 sydänpohja:** koordinaattori tilaa kuvan ChatGPT:ltä (tyhjä ja paistettu). Älä lisää sitä Coden kuvatilauksiin.
-
-## Odottaa Markon päätöstä (älä rakenna vielä)
-
-- Vaaka vain luukussa 11 vai useammin.
-- Luukun 7 käsikirjoitusrivi "Poksi yhdisti palat." pois vai ei (testipalaute 3, K3).
-- Luukut 12 ja 21: ennuste ensin ennen avaamista ja täyttämistä.
-- Luukun 22 luvut. Tämä ei ole kiireellinen, koska luukku aukeaa 22.12.
 
 Koordinaattori päivittää tämän tiedoston, kun päätökset tulevat.

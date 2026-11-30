@@ -1928,6 +1928,62 @@ def korttipeli_ohjaus(k):
 ''' % (k, OSOITE, k, uusi, uusi, json.dumps(uusi), uusi)
 
 
+def hakukonetiedostot(ulos):
+    """robots.txt ja sitemap.xml (Marko 30.11.2026: «Saa kalenteri nakya
+    googlessa»). Search Console lukee naita; ilman sivukarttaa Google loytaa
+    vain sen mihin joku linkittaa, ja kalenteriin linkitetaan toistaiseksi
+    yhdesta paikasta.
+
+    ⚠️ SIVUKARTTA LUETAAN VALMIISTA `docs/`-KANSIOSTA, ei kasin yllapidetysta
+    listasta. Lista vanhenisi juuri silla sivulla joka lisattiin viimeksi —
+    ja sivukartta joka valehtelee on huonompi kuin ei sivukarttaa.
+
+    ⚠️ EI `Disallow`-RIVEJA noindex-sivuille. Se on houkutteleva mutta
+    vaarin pain: estetylla sivulla Google EI voi lukea `noindex`-merkintaa,
+    joten osoite voi jaada hakutuloksiin ilman sisaltoa. Merkinta hoitaa
+    tyon, robots.txt vain kertoo sivukartan paikan.
+
+    ⚠️ EI `lastmod`-KENTTAA. `docs/` kirjoitetaan joka ajolla kokonaan
+    uusiksi, joten tiedoston aikaleima sanoisi, etta kaikki muuttui tanaan.
+    Se olisi mitattu valhe."""
+    sivut = []
+    for juuri, _, tiedostot in os.walk(ulos):
+        for t in sorted(tiedostot):
+            if not t.endswith('.html') or t == '404.html':
+                continue
+            polku = os.path.join(juuri, t)
+            with open(polku, encoding='utf-8', errors='replace') as f:
+                teksti = f.read()
+            # ⚠️ MERKINTA LUETAAN TAGISTA, EI SANASTA. Ensimmainen versio
+            #    etsi merkkijonoa «noindex», ja se osui KOMMENTTIIN, jossa
+            #    luki «tama oli siihen asti noindex» — kalenteri jai pois
+            #    sivukartasta juuri sina paivana kun se avattiin Googlelle.
+            if re.search(r'<meta[^>]+name="robots"[^>]+noindex', teksti, re.I):
+                continue
+            osuma = re.search(r'<link rel="canonical" href="([^"]+)"', teksti)
+            if osuma:
+                sivut.append(osuma.group(1))
+                continue
+            suht = os.path.relpath(polku, ulos).replace(os.sep, '/')
+            if suht == 'index.html':
+                sivut.append(OSOITE + '/')
+            elif suht.endswith('/index.html'):
+                sivut.append(OSOITE + '/' + suht[:-len('index.html')])
+            else:
+                sivut.append(OSOITE + '/' + suht)
+
+    sivut = sorted(set(sivut))
+    with open(os.path.join(ulos, 'robots.txt'), 'w', encoding='utf-8') as out:
+        out.write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % OSOITE)
+    with open(os.path.join(ulos, 'sitemap.xml'), 'w', encoding='utf-8') as out:
+        out.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u in sivut:
+            out.write('  <url><loc>%s</loc></url>\n' % e(u))
+        out.write('</urlset>\n')
+    return len(sivut)
+
+
 def main():
     KONEKIELET.update(lue_konekaannokset())
     kaikki = {k: lue(k) for k in KIELET if os.path.exists(os.path.join(SISALTO, k + '.json'))}
@@ -1977,6 +2033,7 @@ def main():
             out.write('pizzalove.fi')  # sama muoto kuin GitHubin asetussivun luoma tiedosto
     with open(os.path.join(ULOS, '.nojekyll'), 'w') as out:
         out.write('')
+    print('sivukartta:', hakukonetiedostot(ULOS), 'indeksoitavaa sivua')
     print('valmis:', ULOS)
 
 

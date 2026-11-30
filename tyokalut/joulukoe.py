@@ -239,6 +239,22 @@ MUTAATIOT = [
      'var VANHAT_AVAIMET = [];',
      OSA3_KYSELY),
 
+    # Nimeton laskuri (Marko 30.11.2026). ⚠️ Ilman porttia joulukoe itse
+    # kirjoittaisi lukuihin satoja olemattomia lapsia: koe kavelee kaikki
+    # 24 luukkua lapi joka ajolla.
+    ('laskuri laukeaa kehittajatilassa',
+     'kalenteri.js',
+     '  if (KOE || KEHITYS) return;\n  try {\n    var kuva = new Image();',
+     '  try {\n    var kuva = new Image();',
+     OSA3_KYSELY),
+
+    # Lupaus valikossa sanoo, ettei mukana ole tunnistetta eika kellonaikaa.
+    ('laskuri lahettaa ylimaaraisen kentan',
+     'kalenteri.js',
+     "      + '&c=' + Math.floor(Math.random() * 1e9);",
+     "      + '&c=' + Math.floor(Math.random() * 1e9) + '&aika=' + Date.now();",
+     OSA3_KYSELY),
+
     # Jouluaaton loppukortti on ainoa paikka, jossa kalenteri puhuu kaupasta,
     # ja se tulee vasta koko tarinan jalkeen (Marko 29.11.2026).
     # Pohja on oikea kuva 30.11.2026 alkaen, ja juusto loppuu aiemmin kuin
