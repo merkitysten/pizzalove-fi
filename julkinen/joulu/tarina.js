@@ -669,8 +669,11 @@ window.TARINA = {
      "html": "<p>Basso löysi kuljetushihnalta maailman herkullisimman näköisen pizzapalan.</p><p>Sen reunat olivat rapeat, juusto venyi ja keskellä oli sydämenmuotoinen tomaatti.</p><p>Basso oli juuri haukkaamassa palaa, kun hän huomasi pienen apinan istuvan yksin portailla.</p><p>Apinalla oli tyhjä lautanen.</p><p>Basso katsoi pizzapalaansa.</p><p>Sitten apinaa.</p><p>Sitten taas pizzapalaansa.</p><p>Hänen mahansa murisi niin kovaa, että Poksi luuli jonkin koneen käynnistyneen.</p><p>– Haluatko puolet? Basso kysyi lopulta.</p><p>Pieni apina nyökkäsi.</p><p>– Autatko jakamaan sen tasan? Basso kysyi lyhdyn suuntaan. – Minun käpäläni tärisevät nälästä.</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Vedä viivaa tai napauta palaa: mistä kohdasta leikkaat?",
+     "poikkeama": 0.055,
+     "kuittaus": "Jaoit palan tasan.",
+     "kuittausApu": "Poksi jakoi palan.",
+     "tehtava": "jako",
      "laji": "vuoro"
     },
     {

@@ -344,6 +344,25 @@ MUTAATIOT = [
      "  rivi.hidden = !((n.getMonth() === 10) || (n.getMonth() === 11 && n.getDate() <= 14));",
      '  rivi.hidden = false;'),
 
+    # Luukku 8 (30.11.2026): lapsi leikkaa palan kahtia. Raahaus, napautus
+    # ja nappaimisto ovat kaikki omia reittejaan — Marko: «molempi parempi».
+    ('luukussa 8 ei voi raahata',
+     'tehtavat.js',
+     "  lava.addEventListener('pointermove', function (ev) { if (raahaa) aseta(ev); });",
+     "  lava.addEventListener('pointermove', function (ev) { if (false) aseta(ev); });"),
+
+    ('luukussa 8 nuolinappaimet eivat toimi',
+     'tehtavat.js',
+     "    kulma = Math.max(ALKU + 4, Math.min(LOPPU - 4, kulma + askel));",
+     '    kulma = kulma;'),
+
+    # Jos poikkeama on liian salliva, mika tahansa leikkaus kelpaa — ja
+    # «jaa tasan» lakkaa olemasta tehtava.
+    ('luukussa 8 mika tahansa leikkaus kelpaa',
+     'tehtavat.js',
+     "    var tasan = Math.abs(osuus - 0.5) <= (o.poikkeama || 0.055);",
+     '    var tasan = true;'),
+
     # P19 (30.11.2026): viiri roikkuu kuvan paalle, mutta luukut 15, 3 ja
     # 10 ovat kuvan ylareunassa eivatka saa jaada sen alle.
     ('viiri peittaa ylareunan luukut',

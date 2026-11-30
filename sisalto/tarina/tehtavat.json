@@ -373,8 +373,11 @@
     ],
     "8": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "jako",
+        "ohje": "Vedä viivaa tai napauta palaa: mistä kohdasta leikkaat?",
+        "poikkeama": 0.055,
+        "kuittaus": "Jaoit palan tasan.",
+        "kuittausApu": "Poksi jakoi palan."
       }
     ],
     "9": [

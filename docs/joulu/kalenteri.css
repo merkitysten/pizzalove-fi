@@ -205,6 +205,32 @@ body{
   transform:rotate(-3deg);color:#8a2b1c;
   font-family:"Bradley Hand","Segoe Script","Comic Sans MS",cursive}
 
+/* ---------- luukku 8: jaa pala kahtia ---------- */
+.jako{display:flex;flex-direction:column;align-items:center;gap:14px;
+  margin-top:6px}
+/* ⚠️ `touch-action: none` ON PAKOLLINEN. Ilman sita selain tulkitsee
+   sormen vedon sivun vierittamiseksi, eika raahaus toimi puhelimella
+   lainkaan — ja se on juuri se tapa jonka Marko halusi mukaan. */
+.jako__pala{width:min(260px,74vw);height:auto;aspect-ratio:1/1;
+  touch-action:none;cursor:grab;filter:drop-shadow(0 6px 14px rgba(0,0,0,.22))}
+.jako__pala:active{cursor:grabbing}
+.jako__pala:focus-visible{outline:3px solid var(--oranssi);outline-offset:4px;
+  border-radius:12px}
+.jako__kahva{cursor:grab}
+/* Leikattu pala ei enaa ota vastaan kosketusta. */
+.jako__pala--leikattu{touch-action:auto;cursor:default;opacity:.35;
+  transition:opacity .5s ease}
+.jako__lautaset{display:flex;gap:14px;justify-content:center;
+  opacity:0;transform:translateY(-8px);transition:opacity .4s ease,transform .4s ease}
+.jako__lautaset--nakyy{opacity:1;transform:none}
+/* Lautanen on vaalea ympyra: palat nakyvat sen paalla kokoina, ei lukuina. */
+.jako__lautanen{width:104px;height:104px;border-radius:50%;background:#fffaf2;
+  border:2px solid #e6ded2;display:flex;align-items:center;justify-content:center}
+.jako__lautanen svg{width:84px;height:84px}
+.jako__leikkaa{min-width:150px}
+@media (prefers-reduced-motion: reduce){
+  .jako__lautaset{transition:none} }
+
 /* ---------- kertojan koukku (P18) ---------- */
 /* ⚠️ KERTOJAN AANI, EI HAHMON. Kysymykset ovat rauhallisesti allekkain ja
    hieman isommalla rivivalilla kuin tarina — ne eivat kuljeta kohtausta

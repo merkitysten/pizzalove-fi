@@ -1433,6 +1433,7 @@ function koeAjo() {
     vaite(korttiMitattu, 'jouluaaton loppukorttia ei mitattu kertaakaan');
     vaite(hetkiMitattu, 'muutoshetkea ei mitattu kertaakaan — onko ajastin palannut?');
     vaite(koukkuMitattu, 'kertojan koukkua ei mitattu kertaakaan');
+    vaite(jakoMitattu, 'luukun 8 kolmea syöttötapaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')
@@ -1610,6 +1611,7 @@ function koeAjo() {
 
   var hetkiMitattu = false;
   var koukkuMitattu = false;
+  var jakoMitattu = false;
   var vihjeMitattu = false;
   function vihjeNakyy(paiva) {
     var apu = nappi('En löydä');
@@ -1687,6 +1689,78 @@ function koeAjo() {
         toimi(paiva, askel + 1, valmis);
       }, 1200);
       return;
+    }
+    /* ⚠️ LUUKKU 8 ON ENSIMMÄINEN TEHTÄVÄ, JOSSA NAPAUTUKSEN PAIKALLA
+       ON MERKITYSTÄ. `element.click()` antaisi clientX = 0, eli
+       leikkauskohdaksi tulisi kiilan reuna — ja koe «ratkaisisi»
+       tehtävän väärin joka kerta. Siksi napautus lähetetään
+       koordinaatteineen, kuten lapsen sormi tekee.
+       ⚠️ Ensin TAHALLAAN VÄÄRÄ leikkaus: se on tämän luukun ainoa
+       kohta jossa maailma kieltäytyy, ja siksi ainoa paikka jossa
+       «väärin» voisi livahtaa tekstiin. */
+    var jakoPala = sisus.querySelector('.jako__pala');
+    if (jakoPala && !jakoPala.classList.contains('jako__pala--leikattu')) {
+      var jr = jakoPala.getBoundingClientRect();
+      var napautaKohtaan = function (osuusX, osuusY) {
+        jakoPala.dispatchEvent(new MouseEvent('click', {
+          clientX: jr.left + jr.width * osuusX,
+          clientY: jr.top + jr.height * osuusY,
+          bubbles: true, cancelable: true
+        }));
+      };
+      var leikkaa = nappi('Leikkaa');
+      if (jr.width > 20 && leikkaa) {
+        if (!nyky.jakoVaara) {
+          nyky.jakoVaara = true;
+          /* ⚠️ RAAHAUS ON MITATTAVA ERIKSEEN (Marko 30.11.2026: «molempi
+             parempi»). Kävelijä napauttaa, joten pelkkä läpimeno ei
+             kerro raahauksesta mitään — ja jos se lakkaa toimimasta,
+             mikään ei kaadu. Kolme tapaa, kolme väitettä. */
+          jakoMitattu = true;
+          var arvo = function () {
+            return parseInt(jakoPala.getAttribute('aria-valuenow'), 10);
+          };
+          var osoitin = function (tyyppi, ox, oy) {
+            jakoPala.dispatchEvent(new PointerEvent(tyyppi, {
+              clientX: jr.left + jr.width * ox, clientY: jr.top + jr.height * oy,
+              bubbles: true, cancelable: true, pointerId: 1
+            }));
+          };
+          /* ⚠️ MITTAA LIIKE, EI PAINALLUSTA. Ensimmäinen versio
+             väitti pelkkää muutosta `pointerdown`in jälkeen — ja koska
+             painallus siirtää kohdan jo itse, väite meni läpi vaikka
+             `pointermove` oli poistettu. Raahaus joka toimii vain
+             painalluksesta ei ole raahaus. */
+          osoitin('pointerdown', 0.82, 0.34);
+          var painalluksen_jalkeen = arvo();
+          osoitin('pointermove', 0.22, 0.30);
+          vaite(arvo() !== painalluksen_jalkeen,
+                'luukku 8: sormen liike ei siirrä leikkauskohtaa (raahaus rikki)');
+          osoitin('pointerup', 0.22, 0.30);
+          var ennenNappainta = arvo();
+          jakoPala.dispatchEvent(new KeyboardEvent('keydown',
+            { key: 'ArrowRight', bubbles: true, cancelable: true }));
+          vaite(arvo() !== ennenNappainta,
+                'luukku 8: nuolinäppäin ei siirrä leikkauskohtaa');
+          var ennenNapautusta = arvo();
+          napautaKohtaan(0.50, 0.05);
+          vaite(arvo() !== ennenNapautusta,
+                'luukku 8: napautus ei siirrä leikkauskohtaa');
+          napautaKohtaan(0.86, 0.30);      // selvästi sivussa
+          leikkaa.click();
+          var jp = sisus.querySelector('.palaute');
+          vaite(jp && jp.textContent.length > 3,
+                'luukku 8: epätasainen leikkaus ei sano mitään');
+          vaite(!jp || jp.textContent.toLowerCase().indexOf('väärin') < 0,
+                'luukku 8: epätasaisesta leikkauksesta sanotaan «väärin»');
+        } else {
+          // Keskikohta: kärki (50, 97), säde 92, kulma -90° → (50, 5).
+          napautaKohtaan(0.50, 0.05);
+          leikkaa.click();
+        }
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 420);
+        return;
+      }
     }
     var pisteet = uudet('.loytopiste');
     var taytteet = uudet('.tayte');

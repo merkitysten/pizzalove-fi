@@ -922,5 +922,186 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
   paikka.appendChild(rivi);
 };
 
+/* ---------------------------------------------- 8 · jaa pala kahtia */
+/* ⚠️ KOKONAISUUS SÄILYY, KAKSI SAA OSANSA. Luukun 8 matemaattinen ydin ei
+   ole «mikä on puolet» vaan se, että sama pala riittää kahdelle. Siksi
+   lapsi LEIKKAA itse: valmiiksi pilkottu pala tekisi tehtävästä palojen
+   siirtelyä, ja se on luukun 15 tehtävä.
+
+   ⚠️ RAAHAUS JA NAPAUTUS MOLEMMAT (Marko 30.11.2026: «pidä se
+   raahausmahdollisuuskin mukana, koska se on usein se intuitiivisin.
+   Eli molempi parempi. Tämä koskee kaikkia pelejä.»). Kolme tapaa:
+   raahaa viivaa · napauta kohtaa palassa · nuolinäppäimet. Yksikään ei
+   ole ainoa reitti, eikä mikään niistä vaadi tarkkuutta jota lapsen
+   sormi ei anna.
+
+   ⛔ EI VIHJETTÄ ENNEN LEIKKAUSTA. Kalenteri ei kerro «nyt on tasan» —
+   se olisi vastaus. Lapsi leikkaa ja näkee tuloksen.
+
+   ⚠️ JA TEHTÄVÄ ON HILJAA LOPUKSI: tarina sanoo heti perään «lamppu
+   välähti kultaisena». Sama lause kahdesti näyttää virheeltä (A4). */
+/* ⚠️ TÄMÄ SVG-PALA ON HAHMOTELMA, EI LOPULLINEN KUVA. Marko 30.11.2026:
+   «kaikki piirtäminen ulkoistetaan ChatGPT:lle … voit hahmotella, mutta
+   kaikki lopulliset piirrettävät asiat tulee ChatGPT:ltä.» Tilaus ja sen
+   kolme geometrista ehtoa: `sisalto/tarina/19_Kuvatilaukset_luukku8_Codelta.md`.
+   Kuvan vaihtaminen ei vaadi muuta kuin tiedoston: leikkausviiva, kahva ja
+   palojen jako lasketaan erikseen kuvan päälle. */
+TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
+  var ALKU = -128, LOPPU = -52;            // kiilan reunat asteina
+  var KESKI = (ALKU + LOPPU) / 2;
+  var KARKI_X = 50, KARKI_Y = 97, SADE = 92;
+  // Aloituskulma EI ole keskellä: muuten tehtävä olisi valmiina.
+  var kulma = ALKU + (LOPPU - ALKU) * 0.78;
+  var leikattu = false;
+
+  var palaute = palauteKentta(paikka);
+
+  var kehys = e('div', 'jako');
+  var lava = svg('svg', { viewBox: '0 0 100 100', class: 'jako__pala' });
+  lava.setAttribute('role', 'slider');
+  lava.setAttribute('tabindex', '0');
+  lava.setAttribute('aria-label', 'Leikkauskohta. Vedä, napauta tai käytä nuolinäppäimiä.');
+  lava.setAttribute('aria-valuemin', '0');
+  lava.setAttribute('aria-valuemax', '100');
+  kehys.appendChild(lava);
+
+  function piste(aste, r) {
+    var a = aste * Math.PI / 180;
+    return [KARKI_X + r * Math.cos(a), KARKI_Y + r * Math.sin(a)];
+  }
+  function kiila(a1, a2, tayte) {
+    var p1 = piste(a1, SADE), p2 = piste(a2, SADE);
+    var d = 'M' + KARKI_X + ' ' + KARKI_Y + ' L' + p1[0] + ' ' + p1[1]
+      + ' A' + SADE + ' ' + SADE + ' 0 0 1 ' + p2[0] + ' ' + p2[1] + ' Z';
+    return svg('path', { d: d, fill: tayte, stroke: '#c67f31', 'stroke-width': 1.6,
+                         'stroke-linejoin': 'round' });
+  }
+
+  function piirra() {
+    lava.innerHTML = '';
+    lava.appendChild(kiila(ALKU, kulma, '#f0c069'));
+    lava.appendChild(kiila(kulma, LOPPU, '#f0c069'));
+    // Rapea reuna: kaari ulkoreunassa.
+    var k1 = piste(ALKU, SADE - 7), k2 = piste(LOPPU, SADE - 7);
+    lava.appendChild(svg('path', {
+      d: 'M' + k1[0] + ' ' + k1[1] + ' A' + (SADE - 7) + ' ' + (SADE - 7)
+         + ' 0 0 1 ' + k2[0] + ' ' + k2[1],
+      fill: 'none', stroke: '#dba65a', 'stroke-width': 9, 'stroke-linecap': 'round'
+    }));
+    // Sydämenmuotoinen tomaatti keskellä, kuten tarinassa.
+    var sy = piste(KESKI, SADE * 0.52);
+    lava.appendChild(svg('path', {
+      d: 'M' + sy[0] + ' ' + (sy[1] + 5)
+         + ' c -7 -6 -11 -10 -11 -14 a 5.5 5.5 0 0 1 11 -3'
+         + ' a 5.5 5.5 0 0 1 11 3 c 0 4 -4 8 -11 14 z',
+      fill: '#d8392b', opacity: '.92'
+    }));
+    // Leikkausviiva ja sen kahva.
+    var lp = piste(kulma, SADE);
+    lava.appendChild(svg('line', {
+      x1: KARKI_X, y1: KARKI_Y, x2: lp[0], y2: lp[1],
+      stroke: '#fff', 'stroke-width': 2.6, 'stroke-dasharray': '5 4',
+      'stroke-linecap': 'round', class: 'jako__viiva'
+    }));
+    var kahva = piste(kulma, SADE - 4);
+    lava.appendChild(svg('circle', {
+      cx: kahva[0], cy: kahva[1], r: 7, fill: '#fff', stroke: '#c67f31',
+      'stroke-width': 2, class: 'jako__kahva'
+    }));
+    lava.setAttribute('aria-valuenow',
+      String(Math.round((kulma - ALKU) / (LOPPU - ALKU) * 100)));
+  }
+
+  /* Kulma osoittimen paikasta. ⚠️ Lasketaan SVG:n omissa yksiköissä eikä
+     pikseleinä: kuva skaalautuu ruudun mukaan, ja pikselit olisivat eri
+     asia joka laitteella. */
+  function kulmaOsoittimesta(ev) {
+    var r = lava.getBoundingClientRect();
+    if (!r.width) return null;
+    var x = (ev.clientX - r.left) / r.width * 100;
+    var y = (ev.clientY - r.top) / r.height * 100;
+    var a = Math.atan2(y - KARKI_Y, x - KARKI_X) * 180 / Math.PI;
+    if (a > 0) a -= 360;                 // pidä kulma ylänurkassa
+    return Math.max(ALKU + 4, Math.min(LOPPU - 4, a));
+  }
+  function aseta(ev) {
+    if (leikattu) return;
+    var a = kulmaOsoittimesta(ev);
+    if (a === null) return;
+    kulma = a;
+    piirra();
+  }
+
+  // 1 · raahaus
+  var raahaa = false;
+  lava.addEventListener('pointerdown', function (ev) {
+    if (leikattu) return;
+    raahaa = true;
+    if (lava.setPointerCapture) { try { lava.setPointerCapture(ev.pointerId); } catch (x) {} }
+    aseta(ev);
+    ev.preventDefault();
+  });
+  lava.addEventListener('pointermove', function (ev) { if (raahaa) aseta(ev); });
+  lava.addEventListener('pointerup', function () { raahaa = false; });
+  lava.addEventListener('pointercancel', function () { raahaa = false; });
+  // 2 · napautus (myös niille selaimille joissa pointer-tapahtumia ei ole)
+  lava.addEventListener('click', aseta);
+  // 3 · näppäimistö
+  lava.addEventListener('keydown', function (ev) {
+    if (leikattu) return;
+    var askel = (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') ? -3
+              : (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') ? 3 : 0;
+    if (!askel) return;
+    ev.preventDefault();
+    kulma = Math.max(ALKU + 4, Math.min(LOPPU - 4, kulma + askel));
+    piirra();
+  });
+
+  var lautaset = e('div', 'jako__lautaset');
+  kehys.appendChild(lautaset);
+  paikka.appendChild(kehys);
+
+  var nappi = e('button', 'nappi', 'Leikkaa');
+  nappi.type = 'button';
+  nappi.className = 'nappi jako__leikkaa';
+  var rivi = e('div', 'vuoro__apu');
+  rivi.appendChild(nappi);
+  paikka.appendChild(rivi);
+
+  nappi.addEventListener('click', function () {
+    if (leikattu) return;
+    var osuus = (kulma - ALKU) / (LOPPU - ALKU);
+    var tasan = Math.abs(osuus - 0.5) <= (o.poikkeama || 0.055);
+    // ⚠️ Lautaset näyttävät TULOKSEN, myös kun se ei ole tasan: lapsi
+    //    näkee itse kumpi sai enemmän. Kalenteri ei sano sitä.
+    lautaset.innerHTML = '';
+    [[ALKU, kulma], [kulma, LOPPU]].forEach(function (pari) {
+      var lautanen = e('div', 'jako__lautanen');
+      var s = svg('svg', { viewBox: '0 0 100 100' });
+      s.appendChild(kiila(pari[0], pari[1], '#f0c069'));
+      lautanen.appendChild(s);
+      lautaset.appendChild(lautanen);
+    });
+    lautaset.classList.add('jako__lautaset--nakyy');
+    if (!tasan) {
+      kerro(palaute, 'Palat lähtivät takaisin.');
+      setTimeout(function () {
+        lautaset.classList.remove('jako__lautaset--nakyy');
+        lautaset.innerHTML = '';
+      }, 1500);
+      return;
+    }
+    leikattu = true;
+    nappi.disabled = true;
+    lava.classList.add('jako__pala--leikattu');
+    lava.setAttribute('tabindex', '-1');
+    // ⚠️ Ei tekstiä: tarina sanoo heti perään mitä tapahtui.
+    kerro(palaute, '', true);
+    setTimeout(valmis, 900);
+  });
+
+  piirra();
+};
+
 window.TEHTAVAT = TEHTAVAT;
 })();
