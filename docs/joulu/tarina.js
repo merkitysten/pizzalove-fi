@@ -676,6 +676,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Nyt kummallakin oli puoli pizzapalaa.</p><p>Mutta juuri silloin tapahtui jotakin merkillistä.</p><p>Portaiden yläpuolella oleva sammunut lamppu välähti kultaisena.</p><p>Samalla Basson lyhty lämpeni hieman.</p><p>Pieni apina hymyili.</p><p>Basso hymyili.</p><p>– Poksi! Minulla on vähemmän pizzaa, mutta enemmän iloa! Eihän tässä ole mitään järkeä!</p><p>Poksi katseli syttynyttä valoa.</p><p>– Ehkä sinä lasket väärää asiaa.</p><p>Jostain putkiston sisältä kuului pieni kilahdus.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Mikä kone Basson mahassa oikein käynnistyi?</p><p>Voiko pizzapalan jakaa niin monta kertaa, että iloa riittää koko tehtaalle?</p><p>Ja mikä putkiston sisällä kilahti?</p><p><em>Huomenna etsitään vastauksia.</em></p>"
     }
    ]
   },
@@ -701,6 +705,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Herkkusieni mietti pitkään.</p><p>Lopulta se avasi varaston oven.</p><p>– No hyvä on. En minä oikeastaan tiedä, mitä teen viidellätoista herkkusienellä yksin.</p><p>Kun ensimmäinen pizza valmistui, pankin oven yläpuolelle syttyi kultainen valo.</p><p>Kinkku katsoi lamppua epäluuloisesti.</p><p>– Voiko tuollaisia valoja laittaa pankkiin talteen?</p><p>Lamppu sammui hetkeksi.</p><p>– Ilmeisesti ei, Poksi totesi.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Tarvitseeko kokki ohjeen siihenkin, saako pizzaan vähän lisää juustoa?</p><p>Ja mikä kolisee varaston perällä, kun kaikki muut nukkuvat?</p><p><em>Ehkä huomenna saamme tietää.</em></p>"
     }
    ]
   },
@@ -726,6 +734,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>– Sama arvo ei tarkoita samaa pizzaa! Basso huusi.</p><p>PIZZ-0:n päässä alkoi vilkkua punainen valo.</p><p>– MATEMAATTISESTI SAMA. MAULLISESTI... VIRHE. VIRHE!</p><p>Robotti jäi jumiin.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Onko roboteilla lempitäytettä?</p><p>Jos ananas ja rucola ovat yhdessä yhtä paljon kuin kala, miksi kala näyttää niin loukkaantuneelta?</p><p>Ja miten jumiin jäänyt robotti saadaan taas liikkeelle?</p><p><em>Katsotaan huomenna, mitä selviää.</em></p>"
     }
    ]
   },
@@ -751,6 +763,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Vaaka tasapainottui.</p><p>– {LAPSEN_LAUSEKE}. YHTÄ SUURI, robotti ilmoitti.</p><p>Sitten pieni pizzalaatikko pyysi yhtä oliivia.</p><p>– Vain yhdenkö? Basso kysyi.</p><p>– Se muistuttaa minua ensimmäisestä pizzastani.</p><p>Basso antoi sille oliivin.</p><p>Laatikko halasi oliivia niin onnellisena, että sen kansi melkein irtosi.</p><p>PIZZ-0 yritti mitata laatikon iloa vaa'alla.</p><p>Vaaka ei liikkunut lainkaan.</p><p>Robotti yritti uudelleen.</p><p>– MITTAUSTULOS: NOLLA.</p><p>– Ei se tarkoita, ettei iloa olisi, Poksi sanoi.</p><p>Basso naputti robotin metallista päätä.</p><p>– Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa.</p><p>PIZZ-0 jäi miettimään.</p><p>Sen kyljessä syttyi pieni sydämenmuotoinen valo.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Millä iloa voisi mitata, jos ei vaa'alla?</p><p>Ja miksi tehtaassa on yhtäkkiä niin kylmä?</p><p><em>Vastauksia etsitään huomenna.</em></p>"
     }
    ]
   },
@@ -776,6 +792,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Uuni yskäisi.</p><p>PUF!</p><p>Sen sisältä lennähti vanha, käpristynyt valokuva.</p><p>Kuvassa oli iloisia apinoita, juuri valmistunut pizzatehdas ja uudenkiiltävä pizzalaatikko, jonka kyljessä oli suuri punainen sydän.</p><p>Poksi käänsi kuvan ympäri.</p><p>Takana luki:</p><p><strong>Tehtaan ensimmäinen joulu.</strong></p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Sulaako jäätynyt pizza nopeammin uunissa vai apinan kainalossa?</p><p>Kuka laittaisi sinihomejuustolumiukolle porkkananenän?</p><p>Ja kuka on se laatikko, jonka kyljessä on suuri punainen sydän?</p><p><em>Ehkä huomenna selviää.</em></p>"
     }
    ]
   },
@@ -801,6 +821,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>Reitti johti suoraan seinään.</p><p>– Hieno kartta, Basso mutisi.</p><p>Poksi huomasi seinässä pienen sydämenmuotoisen painikkeen.</p><p>Naps!</p><p>Seinä siirtyi sivuun.</p><p>Sen takaa paljastui pölyinen portaikko.</p><p>Portaiden yläpäässä näkyi kynttilänvalo.</p><p>Basso tunnisti paikan heti.</p><p>– Poksiiii... tämähän johtaa Pahvin luokse!</p><p>Portaiden yläpäässä jokin liikahti.</p><p>NAAAAARSK!</p><p>– Mitä te siellä oikein kolistelette? kuului vanha ääni.</p><p>Basso puristi Poksin kättä.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Kumpi pelkää enemmän: Basso, joka puristaa Poksin kättä, vai Poksi, jonka kättä puristetaan?</p><p>Ja mitä Pahvi tekee kynttilänvalossa, kun kukaan ei näe?</p><p><em>Huomenna kurkistetaan portaiden yläpäähän.</em></p>"
     }
    ]
   },
@@ -826,6 +850,10 @@ window.TARINA = {
     {
      "laji": "tarina",
      "html": "<p>– Sehän olet sinä! Basso huudahti.</p><p>Pahvi nyökkäsi.</p><p>– Niin olen.</p><p>– Mutta mitä sinä teit tehtaan ensimmäisessä joulussa?</p><p>Pahvi hymyili hieman.</p><p>– Minä olin perustamassa koko tehdasta.</p><p>Basso avasi suunsa.</p><p>Sulki sen.</p><p>Ja avasi uudelleen.</p><p>– SINÄ?!</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Mitä Basso olisi sanonut, jos hän olisi saanut suunsa auki neljännellä kerralla?</p><p>Ja jos Pahvi perusti koko tehtaan, miksi siitä tuli se, jota kaikki pelkäävät?</p><p><em>Ehkä huomenna saamme vastauksen.</em></p>"
     }
    ]
   },
