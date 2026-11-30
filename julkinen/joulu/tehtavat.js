@@ -344,7 +344,12 @@ TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
         kivi.setAttribute('aria-label', tayte.varinimi + ' kivi paikallaan');
         if (loydetyt.length === o.piilossa.length) {
           ruudukko.classList.add('kivet--syttyi');
-          kerro(palaute, 'Lyhty syttyi!', true);
+          /* ⚠️ EI TEKSTIA (testipalaute 3, A4). «Lyhty syttyi.» on tarinan
+             seuraava rivi, ja kuittauksessa se luki samaan aikaan — sama
+             lause kahdesti nayttaa virheelta. Lyhdyn syttyminen NAKYY:
+             ruudukko syttyy ja ylapalkin lyhty sytytetaan. Sama kuvio kuin
+             luukussa 4 (`kerro(palaute, '', true)`). */
+          kerro(palaute, '', true);
           setTimeout(valmis, 900);
         } else {
           // ⚠️ Ei määrää: «puuttuu vielä 2» olisi vastaus.

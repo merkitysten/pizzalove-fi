@@ -331,7 +331,7 @@ window.TARINA = {
        "vihje": "Jotain kimaltaa kalasäiliön alla."
       }
      ],
-     "kuittaus": "Lyhty syttyi.",
+     "kuittaus": "Löysit kolme valokiveä.",
      "kuittausApu": "Poksi löysi loput kivet.",
      "tehtava": "kivet",
      "laji": "vuoro"
@@ -954,7 +954,16 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Basso oli niin innoissaan jouluaatosta, ettei ollut nukkunut kunnolla.</p><p>Hän kiipesi korkeimmalle parvekkeelle ja tähysti taivaalle.</p><p>Ei rekeä.</p><p>Ei poroja.</p><p>Ei joulupukkia.</p><p>– Entä jos joulupukki ei tulekaan? Basso kysyi Pahvilta.</p><p>Pahvi keinutteli hetken tuolissaan.</p><p>– Kuka sinun mielestäsi on joulupukki?</p><p>– No sellainen, joka jakaa kaikille lahjoja ja toteuttaa toiveita!</p><p>– Aivan.</p><p>Pahvi nousi tuolistaan ja otti hyllyltä vanhan punaisen joululakin.</p><p>– Pizzatehtaalla on ollut monta joulupukkia. Joskus apina. Joskus pizzalaatikko. Joskus monta ystävystä yhdessä.</p><p>Basso kurtisti kulmiaan.</p><p>– Mutta kuka tänä vuonna on joulupukki?</p><p>Pahvi katsoi Bassoa.</p><p>– Kuka tietää, mitä muut toivovat?</p><p>Basso osoitti Poksia.</p><p>– Kuka osaa valmistaa pizzoja?</p><p>Basso osoitti itseään.</p><p>– Ja ketkä haluavat jakaa niitä toisille?</p><p>Basso katsoi Poksia.</p><p>Poksi katsoi Bassoa.</p><p>– AI MEKÖ?!</p><p>Pahvi asetti joululakin Basson päähän.</p><p>PIZZ-0 käynnisti pizzareen moottorin.</p><p>Kansi sitoi suuren punaisen rusetin Poksin ympärille.</p><p>Loota pakkasi viimeiset pizzalaatikot rekeen.</p><p>Basso tarkisti vielä tilausten määrän.</p><p>Hänen silmänsä suurenivat.</p><p>– Poksi... meillä on vielä yksi iso ongelma.</p>"
+     "html": "<p>Basso oli niin innoissaan jouluaatosta, ettei ollut nukkunut kunnolla.</p><p>Hän kiipesi korkeimmalle parvekkeelle ja tähysti taivaalle.</p><p>Ei rekeä.</p><p>Ei poroja.</p><p>Ei joulupukkia.</p><p>– Entä jos joulupukki ei tulekaan? Basso kysyi Pahvilta.</p><p>Pahvi keinutteli hetken tuolissaan.</p><p>– Kuka sinun mielestäsi on joulupukki?</p><p>– No sellainen, joka jakaa kaikille lahjoja ja toteuttaa toiveita!</p><p>– Aivan.</p><p>Pahvi nousi tuolistaan ja otti hyllyltä vanhan punaisen joululakin.</p><p>– Pizzatehtaalla on ollut monta joulupukkia. Joskus apina. Joskus pizzalaatikko. Joskus monta ystävystä yhdessä.</p><p>Basso kurtisti kulmiaan.</p><p>– Mutta kuka tänä vuonna on joulupukki?</p><p>Pahvi katsoi Bassoa ja sitten lyhtyä.</p><p>– Selvitetään se. Minulla on kolme kysymystä. Kuka tietää, mitä muut toivovat? Kuka osaa valmistaa pizzoja? Ja ketkä haluavat jakaa niitä toisille?</p>"
+    },
+    {
+     "kuittaus": "Tarina jatkuu.",
+     "tehtava": "kertomus",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>– Sinä ajattelit itse etkä uskonut huhuja, Pahvi sanoi.</p><p>Basso mietti.</p><p>– Poksi tietää, mitä muut toivovat. Ja minä osaan valmistaa pizzoja.</p><p>Basso katsoi Poksia.</p><p>Poksi katsoi Bassoa.</p><p>Sitten molemmat katsoivat lyhtyä.</p><p>– AI MEKÖ?!</p><p>Pahvi asetti joululakin Basson päähän.</p><p>PIZZ-0 käynnisti pizzareen moottorin.</p><p>Kansi sitoi suuren punaisen rusetin Poksin ympärille.</p><p>Loota pakkasi viimeiset pizzalaatikot rekeen.</p><p>Basso tarkisti vielä tilausten määrän.</p><p>Hänen silmänsä suurenivat.</p><p>– Poksi... meillä on vielä yksi iso ongelma.</p>"
     }
    ]
   },

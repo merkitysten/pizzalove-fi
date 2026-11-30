@@ -39,8 +39,8 @@ import sys
 TANNE = os.path.dirname(os.path.abspath(__file__))
 JUURI = os.path.dirname(TANNE)
 LAHDE = os.path.join(JUURI, 'sisalto', 'joulukalenteri-fi.json')
-KUVAKOHDE = os.path.join(JUURI, 'julkinen', 'joulu', 'kuvat')
-KOHDE = os.path.join(JUURI, 'julkinen', 'joulu', 'luukut.js')
+KUVAKOHDE = os.path.join(JUURI, 'julkinen', 'arkisto', 'joulu-pulmakalenteri', 'kuvat')
+KOHDE = os.path.join(JUURI, 'julkinen', 'arkisto', 'joulu-pulmakalenteri', 'luukut.js')
 
 # Mista alkuperaiset PNG:t loytyvat. Ensimmainen olemassa oleva voittaa.
 KUVALAHTEET = [

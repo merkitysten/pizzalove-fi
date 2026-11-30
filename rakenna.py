@@ -688,6 +688,33 @@ def varainhankinta_osio(s, avain='varainhankinta'):
 </section>''' % (e(v['otsikko']), e(v['teksti']), v['url'], e(v['nappi']))
 
 
+def joulu_banneri(s):
+    """Joulukalenterin paikka etusivulla (Marko 30.11.2026: «Sen pitää myös
+    saada oma paikkansa pizzalove.fi -sivustolla»).
+
+    ⚠️ VALINNAINEN OSIO, EI KIELIEHTO. Kalenteri on suomenkielinen, eikä
+    yöllinen konekäännös koske sitä — joten linkki syntyy vain niille
+    kielille, joiden sisällössä on `etusivu.joulu`. Nyt se on vain `fi`.
+    Sama kuvio kuin `varainhankinta_osio`lla: puuttuva avain = ei osiota,
+    ei haaraa koodissa.
+
+    ⚠️ Kuva on sivuston OMA `kansi-winter.webp` (760 × 570, 53 kt).
+    Kalenterin päiväkuvat ovat pystymallisia ja 380 kt kappale — niistä
+    etusivulle rajattu 84 px:n kuvake maksaisi latauksessa kymmenkertaisesti
+    eikä näyttäisi miltään."""
+    v = s.get('joulu')
+    if not v:
+        return ''
+    return '''<a class="pelaa-banneri" href="%s" style="margin-top:24px">
+  <img src="../kuvat/kansi-winter.webp" width="760" height="570" alt="">
+  <div>
+    <strong>%s</strong>
+    <span>%s</span>
+    <span class="nappi">%s</span>
+  </div>
+</a>''' % (v['url'], e(v['otsikko']), e(v['teksti']), e(v['nappi']))
+
+
 def etusivu(t, kaikki):
     s = t['etusivu']
     lang = t['lang']
@@ -701,6 +728,7 @@ def etusivu(t, kaikki):
   <img class="sankari__basso" src="../kuvat/halaus.webp" width="420" height="420" alt="">
 </section>
 
+%s
 <h2 style="margin-top:36px">%s</h2>
 <div class="pelit">
   <a class="peli-kortti" href="korttipeli.html">
@@ -734,6 +762,7 @@ def etusivu(t, kaikki):
 %s
 ''' % (e(s['h1']), s['ingressi'],
        e(kauppa_etusivu(t, 'sankari')), e(t['ui'].get('osta_peli') or t['ui']['kauppaan']),
+       joulu_banneri(s),
        e(s['valitse']),
        e(t['ui']['nav_korttipeli']), e(s['korttipeli_tiedot']), e(s['avaa']),
        e(t['ui']['nav_lautapeli']), e(s['lautapeli_tiedot']), e(s['avaa']),

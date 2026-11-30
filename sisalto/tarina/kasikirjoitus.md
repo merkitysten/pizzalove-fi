@@ -1052,21 +1052,23 @@ Basso kurtisti kulmiaan.
 
 – Mutta kuka tänä vuonna on joulupukki?
 
-Pahvi katsoi Bassoa.
+Pahvi katsoi Bassoa ja sitten lyhtyä.
 
-– Kuka tietää, mitä muut toivovat?
+– Selvitetään se. Minulla on kolme kysymystä. Kuka tietää, mitä muut toivovat? Kuka osaa valmistaa pizzoja? Ja ketkä haluavat jakaa niitä toisille?
 
-Basso osoitti Poksia.
+[[LAPSEN VUORO: Salapoliisitehtävä. Lapsi yhdistää todistekortit joulukuun tapahtumista Pahvin kolmeen kysymykseen ja päättää sitten, kuka tai ketkä ovat tänä vuonna pizzatehtaan joulupukki. Valittavana on myös lyhdyn kantaja eli lapsi itse. Oikeaa vastausta ei ole, eikä tarina kerro omaa vastaustaan ennen lasta.]]
 
-– Kuka osaa valmistaa pizzoja?
+– Sinä ajattelit itse etkä uskonut huhuja, Pahvi sanoi.
 
-Basso osoitti itseään.
+Basso mietti.
 
-– Ja ketkä haluavat jakaa niitä toisille?
+– Poksi tietää, mitä muut toivovat. Ja minä osaan valmistaa pizzoja.
 
 Basso katsoi Poksia.
 
 Poksi katsoi Bassoa.
+
+Sitten molemmat katsoivat lyhtyä.
 
 – AI MEKÖ?!
 

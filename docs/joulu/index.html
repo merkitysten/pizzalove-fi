@@ -2,61 +2,138 @@
 <html lang="fi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<!-- PIILOSSA: ei linkkia navigaatiosta, ei hakukoneisiin. Sama merkinta kuin
-     apinavaaka-testi/, pelimuodot-testi/ ja play/ -sivuilla. Marko 3.11.2026:
-     «Linkita kalenteri sivustolle, mutta piiloon siten, etta sen loytaa vain
-     oikealla osoitteella.»
-     ⚠️ `noindex` pitaa sivun pois Googlesta. Se EI tee osoitteesta salaista:
-     /joulu/ on arvattavissa, ja jaettu linkki leviaa eteenpain. -->
-<meta name="robots" content="noindex, nofollow">
-<title>Pizza Love® -joulukalenteri</title>
-<meta name="description" content="24 luukkua, 28 matikkapulmaa Pizza Love -kortti- ja lautapelistä. Avaa luukku pizzatehtaan seinästä.">
-<link rel="stylesheet" href="../play/apinavaaka/apinavaaka.css?v=20261020b">
-<link rel="stylesheet" href="kalenteri.css?v=20261103k">
+<!-- ⚠️ JULKINEN SIVU 30.11.2026 ALKAEN (Marko: «Saa kalenteri näkyä
+     googlessa. Sen pitää myös saada oma paikkansa pizzalove.fi -sivustolla.»)
+     Tämä oli siihen asti `/joulu-testi/` ja `noindex`. Vanha pulmakalenteri
+     on arkistossa `julkinen/arkisto/joulu-pulmakalenteri/`, ja se pitää
+     oman noindexinsa; `/joulu-testi/` ohjaa tänne.
+
+     ⚠️ SUOMENKIELINEN SIVU EIKÄ KIELIVALIKOSSA. Tarina on suomeksi, ja
+     sivuston yöllinen konekäännös ei koske tätä kansiota. Siksi myös
+     etusivun linkki on vain suomenkielisellä etusivulla.
+
+     ⚠️ JAKOKUVA ON SIVUSTON YLEINEN `kuvat/jako-fi.jpg` (1200 × 630).
+     Kalenterin oma jakokuva on pieni kuvatilaus; päiväkuvat ovat
+     pystymallisia, ja some rajaisi niistä keskeltä kaistaleen. -->
+<link rel="canonical" href="https://pizzalove.fi/joulu/">
+<meta property="og:title" content="Pizzatehtaan kadonnut sydän — Pizza Love® -joulukalenteri">
+<meta property="og:description" content="24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle. Jokaisessa luukussa lapsi ajattelee itse.">
+<meta property="og:image" content="https://pizzalove.fi/kuvat/jako-fi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://pizzalove.fi/joulu/">
+<meta property="og:site_name" content="Pizza Love®">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Pizzatehtaan kadonnut sydän</title>
+<meta name="description" content="24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.">
+<link rel="stylesheet" href="kalenteri.css?v=20261130a">
 </head>
 <body>
-<header class="ylaosa">
-  <h1>Pizza&nbsp;Love<span class="r">®</span> -joulukalenteri</h1>
-  <p class="ingressi">Pizzatehtaassa on 24 luukkua. Jokaisen takana on pulma
-     kortti- tai lautapelistä — ja neljän takana kaksi. Pulmat helpottuvat
-     joulua kohti… eivät tietenkään: ne vaikeutuvat.</p>
-  <p class="tila" id="tila"></p>
+
+<!-- ⚠️ KAKSI KERROSTA: kuva on lapsen, palkki on aikuisen. Kaikki muu on
+     valikon takana, eikä luukkujen sisällä ole linkkejä. Esittelylause ja
+     alalaidan linkit poistettiin 29.11.2026 tällä periaatteella. -->
+<header class="palkki">
+  <a class="palkki__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
+    <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
+  </a>
+  <h1 class="palkki__nimi">Pizzatehtaan kadonnut&nbsp;sydän</h1>
+  <div class="lyhty" id="lyhty" aria-hidden="true">
+    <div class="lyhty__hehku"></div>
+    <svg class="lyhty__kuva" viewBox="0 0 40 56" fill="none" aria-hidden="true">
+      <path d="M14 4h12M20 4v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="8" y="8" width="24" height="6" rx="2" fill="currentColor"/>
+      <path d="M11 14h18l3 30H8z" fill="rgba(255,255,255,.22)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse class="lyhty__liekki" cx="20" cy="30" rx="5.5" ry="8"/>
+      <rect x="6" y="44" width="28" height="6" rx="2" fill="currentColor"/>
+    </svg>
+  </div>
+  <button class="palkki__valikko" id="valikkoNappi" aria-label="Vanhemmille">
+    <span aria-hidden="true">☰</span>
+  </button>
 </header>
 
-<div class="lautakehys">
-  <div class="lauta" id="lauta">
-    <img src="pelitehdas.webp" alt="Pizza Love -pelilauta: apinoiden pizzatehdas" width="2400" height="1140">
-    <!-- luukut lisätään tähän kalenteri.js:ssä -->
-  </div>
-</div>
-<p class="vihje" id="vihje">Vieritä lautaa sivusuunnassa nähdäksesi koko tehtaan.</p>
+<!-- Näkyy vain kehittäjätilassa (?kaikki=1 tai ?paiva=N). -->
+<p class="tila" id="tila"></p>
 
-<dialog id="arkki" class="arkki">
-  <form method="dialog" class="arkki__sulku"><button aria-label="Sulje">✕</button></form>
-  <div id="arkkiSisus"></div>
+<main class="tehdas" id="tehdas">
+  <div class="tehdas__kehys" id="kehys">
+    <img class="tehdas__kuva" id="tausta" alt="Pizzatehdas" width="1024" height="1536">
+    <!-- luukut lisätään tähän kalenteri.js:ssä -->
+    <!-- Signeeraus: pieni ja kuvan päällä, ei saa peittää luukkua. -->
+    <a class="signeeraus" href="https://merkitysten.fi" aria-label="Merkitysten">
+      <img src="kuvat/merkitysten-logo-valkoinen.svg" alt="" width="314" height="110">
+    </a>
+  </div>
+</main>
+
+<p class="vihjerivi">
+  <button class="vihjenappi" id="vihjenappi">Missä tämän päivän luukku on?</button>
+</p>
+
+<nav class="lista" id="lista" aria-label="Luukut luettelona">
+  <!-- ⚠️ EI NÄKYVISSÄ: numerolista veisi etsimisen, joka on osa leikkiä.
+       Lista on silti olemassa ruudunlukijalle ja näppäimistölle, ja
+       focus tuo sen näkyviin. -->
+</nav>
+
+<dialog id="arkki" class="arkki" aria-labelledby="arkkiOtsikko">
+  <form method="dialog" class="arkki__sulku"><button aria-label="Sulje luukku">✕</button></form>
+  <div id="arkkiSisus" class="arkki__sisus" tabindex="-1"></div>
 </dialog>
 
-<footer class="alaosa">
-  <a href="../fi/">pizzalove.fi</a>
-  <a href="../fi/korttipeli.html">Korttipelin säännöt</a>
-  <a href="../fi/lautapeli.html">Lautapelin säännöt</a>
-  <a href="../play/">Pelaa selaimessa</a>
-</footer>
+<!-- ⚠️ VALIKKO ON AIKUISEN PAIKKA. Lapsen näkymässä ei ole linkkejä eikä
+     mainoksia; kaikki kauppa ja kerronta on tämän napin takana. -->
+<dialog id="valikko" class="valikko" aria-labelledby="valikkoOtsikko">
+  <form method="dialog" class="valikko__sulku"><button aria-label="Sulje valikko">✕</button></form>
+  <div class="valikko__sisus">
+    <a class="valikko__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
+      <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
+    </a>
+    <p class="valikko__alanimi">Pizza Love on Merkitysten tuote.</p>
 
-<!-- ⚠️ PELIN OMAT MODUULIT, EI KOPIOITA. kortit.js antaa oikeat kortit ja
-     niiden kuvat, kierros.js rakentaa lausekkeen ja TARKISTAA vastauksen
-     (sama funktio jolla yhteispelin isäntä tarkistaa pelaajat), laskin.js
-     laskee murtoluvuilla. ratkoja.js on kierros.js:n ilmoittama riippuvuus. -->
-<script src="../play/kortit.js?v=20260912b"></script>
-<script src="../play/laskin.js?v=20260909c"></script>
-<script src="../play/ratkoja.js?v=20261009a"></script>
-<script src="../play/kierros.js?v=20261019a"></script>
-<!-- Lautapulma on peli itse: apinavaaka upotetaan sellaisenaan (Marko 3.11.2026). -->
-<script src="../play/apinavaaka/noppa3d.js?v=20261015b"></script>
-<script src="../play/apinavaaka/apinavaaka.js?v=20261116a"></script>
-<script src="pulmat.js?v=e944fae677"></script>
-<script src="kalenteri.js?v=20261103k"></script>
+    <h2 id="valikkoOtsikko">Mikä tämä kalenteri on?</h2>
+    <p>Pizzatehtaan kadonnut sydän on 24 luukun jouluseikkailu, jossa lapsi
+      auttaa Bassoa ja Poksia ratkomaan tehtaan arvoituksia. Kalenteri perustuu
+      Merkitysten pedagogiikkaan: lapsi ajattelee itse, eikä mitään vastausta
+      arvioida vääräksi.</p>
+    <p><a class="valikko__linkki" href="https://merkitysten.fi">Lue lisää</a></p>
+
+    <ul class="valikko__linkit">
+      <li><a href="https://pizzalove.fi">Tutustu Pizza Love -peleihin</a></li>
+      <li><a href="https://merkitysten.fi/shop/">Osta Pizza Love</a></li>
+    </ul>
+
+    <h3>Tietosuoja</h3>
+    <p>Kalenteri muistaa edistymisen ja toivepizzan vain tällä laitteella eikä
+      lähetä mitään minnekään.</p>
+
+    <h3>Aloita alusta</h3>
+    <p class="valikko__pieni">Tyhjentää avatut luukut ja toivepizzan tältä
+      laitteelta. Kätevä, kun sisarus aloittaa samalla puhelimella.</p>
+    <button type="button" class="nappi nappi--kevyt" id="alustaNappi">Aloita alusta</button>
+    <p class="valikko__vahvistus" id="alustaVahvistus" hidden>
+      <span>Varmasti? Tätä ei voi perua.</span>
+      <button type="button" class="nappi" id="alustaKylla">Kyllä, tyhjennä</button>
+      <button type="button" class="nappi nappi--kevyt" id="alustaEi">Peruuta</button>
+    </p>
+
+    <p class="valikko__signeeraus">
+      <a href="https://merkitysten.fi" aria-label="Merkitysten">
+        <img src="kuvat/merkitysten-logo.svg" alt="" width="314" height="110">
+      </a>
+    </p>
+  </div>
+</dialog>
+
+<!-- tarina.js on GENEROITU: tyokalut/tarina.py lukee
+     sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
+<script src="tarina.js?v=20261130a"></script>
+<script src="tehtavat.js?v=20261130a"></script>
+<script src="kalenteri.js?v=20261130a"></script>
 </body>
 </html>

@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """Toimiiko joulukalenteri — ja huomaisiko sen jos ei toimisi?
 
-Kaksi osaa, ja ne kysyvat eri asiaa:
+Kolme osaa, ja ne kysyvat eri asiaa:
 
-  1 DATA   `tyokalut/tarina.py --vain-tarkista` kasikirjoitusta vasten
-  2 SIVU   sivun oma `?koe=1` OIKEASSA SELAIMESSA, paattomana
+  1 DATA     `tyokalut/tarina.py --vain-tarkista` kasikirjoitusta vasten
+  2 SIVU     sivun oma `?koe=1` OIKEASSA SELAIMESSA, paattomana
+  3 VARASTO  jattaako kehittajatila jaljen lapsen kalenteriin (A2)
 
 ⚠️ OSA 2 ON AINOA JOKA NAKEE NAKYMAN. Osa 1 lukee tekstia; se ei kerro
 avautuuko luukku, piirtyyko tehtava tai paaseeko lapsi tarinan loppuun.
@@ -39,7 +40,7 @@ import threading
 
 TANNE = os.path.dirname(os.path.abspath(__file__))
 JUURI = os.path.dirname(TANNE)
-SIVU = os.path.join(JUURI, 'julkinen', 'joulu-testi')
+SIVU = os.path.join(JUURI, 'julkinen', 'joulu')
 CHROME = os.environ.get(
     'CHROME', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 
@@ -59,11 +60,11 @@ def palvele(kansio):
     return palvelin.server_address[1], palvelin.shutdown
 
 
-def aja_sivu(kansio):
+def aja_sivu(kansio, kysely='koe=1'):
     """Palauttaa #koetulos-tekstin, tai None jos koe ei ajautunut."""
     portti, sulje = palvele(kansio)
     try:
-        url = 'http://127.0.0.1:%d/index.html?koe=1' % portti
+        url = 'http://127.0.0.1:%d/index.html?%s' % (portti, kysely)
         komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
                    '--window-size=390,844',
                    '--virtual-time-budget=120000', '--dump-dom', url]
@@ -129,6 +130,37 @@ def osa2():
     return virheet, n
 
 
+# ---------------------------------------------------------------- osa 3
+
+# ⚠️ OMA KYSELY, KOSKA `?koe=1` ESTAA KIRJOITUKSET ITSESSAAN. Kehittajatilan
+# kirjoittamattomuutta ei voi mitata itsetestin sisalta: KOE-lippu vaientaisi
+# `talleta`n riippumatta siita, onko KEHITYS-portti paikallaan.
+OSA3_KYSELY = 'kaikki=1&kirjoituskoe=1'
+
+
+def osa3():
+    """Jattaako kehittajatila jaljen lapsen kalenteriin? (testipalaute 3, A2)"""
+    virheet = []
+    if not os.path.exists(CHROME):
+        print('Osa 3 · varasto: EI MITATTAVISSA (Chromea ei loydy)')
+        return virheet
+    teksti = aja_sivu(SIVU, OSA3_KYSELY)
+    if teksti is None:
+        virheet.append('varastovartija ei ajautunut lainkaan (#koetulos puuttuu)')
+        print('Osa 3 · varasto: 🔴 vartija ei ajautunut')
+        return virheet
+    n = vaitteita(teksti)
+    if n == 0:
+        virheet.append('varastovartija ajoi 0 vaitetta — tyhja sarja ei ole lapimeno')
+    if '✅' not in teksti:
+        virheet.append('varastovartija punainen:\n' + teksti.strip())
+    print('Osa 3 · varasto: %s (%d vaitetta selaimessa)'
+          % ('🔴' if virheet else 'OK', n))
+    for v in virheet:
+        print('   ' + v)
+    return virheet
+
+
 # ---------------------------------------------------------------- mutaatiot
 
 MUTAATIOT = [
@@ -187,8 +219,25 @@ MUTAATIOT = [
     # selaimeen jai `avatut: [1..24]`, eli koko tarina auki kerralla.
     ('itsetesti kirjoittaa lapsen kalenteriin',
      'kalenteri.js',
-     '  if (KOE) return;\n  try { localStorage.setItem(',
+     '  if (KOE || KEHITYS) return;\n  try { localStorage.setItem(',
      '  try { localStorage.setItem('),
+
+    # Kehittajatila kirjoitti avatun luukun levylle, ja kalenteri siirtyi
+    # SAMAAN originiin osoitteeseen /joulu/ — jokaisella testatulla
+    # puhelimella olisi ollut 24 luukkua auki 1.12. (testipalaute 3, A2).
+    # ⚠️ Nama kaksi ajetaan osan 3 kyselylla: `?koe=1` estaa kirjoitukset
+    # jo itsessaan, joten se ei naita naita vikoja lainkaan.
+    ('kehittajatila kirjoittaa lapsen kalenteriin',
+     'kalenteri.js',
+     '  if (KOE || KEHITYS) return;\n  try { localStorage.setItem(',
+     '  if (KOE) return;\n  try { localStorage.setItem(',
+     OSA3_KYSELY),
+
+    ('vanhaa testijaannetta ei siivota',
+     'kalenteri.js',
+     "var VANHAT_AVAIMET = ['pl-joulu-2026-v2'];",
+     'var VANHAT_AVAIMET = [];',
+     OSA3_KYSELY),
 
     # Jouluaaton loppukortti on ainoa paikka, jossa kalenteri puhuu kaupasta,
     # ja se tulee vasta koko tarinan jalkeen (Marko 29.11.2026).
@@ -250,7 +299,9 @@ def mutaatiot():
         print('Mutaatiot: EI MITATTAVISSA (Chromea ei loydy)')
         return []
     virheet = []
-    for nimi, tiedosto, vanha, uusi in MUTAATIOT:
+    for rivi in MUTAATIOT:
+        nimi, tiedosto, vanha, uusi = rivi[:4]
+        kysely = rivi[4] if len(rivi) > 4 else 'koe=1'
         kansio, kohde = hiekka()
         try:
             polku = os.path.join(kohde, tiedosto)
@@ -264,7 +315,7 @@ def mutaatiot():
                 continue
             with open(polku, 'w', encoding='utf-8') as f:
                 f.write(s.replace(vanha, uusi, 1))
-            teksti = aja_sivu(kohde)
+            teksti = aja_sivu(kohde, kysely)
             if teksti is None:
                 print('   ✓ %s (sivu kaatui — huomattiin)' % nimi)
                 continue
@@ -284,6 +335,7 @@ def main():
     virheet = list(osa1())
     v2, _ = osa2()
     virheet += v2
+    virheet += osa3()
     if '--mutaatiot' in sys.argv:
         virheet += mutaatiot()
     print('\nJoulukoe: %s' % ('🔴 %d virhetta' % len(virheet) if virheet else 'OK'))

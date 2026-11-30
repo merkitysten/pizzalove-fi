@@ -40,7 +40,7 @@ TANNE = os.path.dirname(os.path.abspath(__file__))
 JUURI = os.path.dirname(TANNE)
 KASIKIRJOITUS = os.path.join(JUURI, 'sisalto', 'tarina', 'kasikirjoitus.md')
 TEHTAVAT = os.path.join(JUURI, 'sisalto', 'tarina', 'tehtavat.json')
-SIVU = os.path.join(JUURI, 'julkinen', 'joulu-testi')
+SIVU = os.path.join(JUURI, 'julkinen', 'joulu')
 KUVAKOHDE = os.path.join(SIVU, 'kuvat')
 KOHDE = os.path.join(SIVU, 'tarina.js')
 

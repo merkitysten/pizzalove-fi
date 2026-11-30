@@ -362,7 +362,7 @@ def tarkista(luukut):
     return virheet
 
 
-SIVU = os.path.join(os.path.dirname(TANNE), 'julkinen', 'joulu', 'index.html')
+SIVU = os.path.join(os.path.dirname(TANNE), 'julkinen', 'arkisto', 'joulu-pulmakalenteri', 'index.html')
 
 
 def leimaa_sivu():
