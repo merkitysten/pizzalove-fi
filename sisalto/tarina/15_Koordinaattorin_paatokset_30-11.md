@@ -190,6 +190,38 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
    - **Viirin yläreunassa ei saa olla liikaa mustaa PIZZA-sanan päällä** (Marko klo 12.33: muuten se näyttää rumalta). Käytä uutta tiedostoa `kuvat/pizza-love-viiri-nostettu.webp` (340 × 296): alkuperäisestä on leikattu 26 px mustaa yläreunasta, joten tyhjää PIZZA-sanan yläpuolella on suunnilleen yhtä paljon kuin sivuilla. Käytä sitä yläpalkissa ja valikossa. Vanhaa `pizza-love-viiri.webp`:tä en voinut korvata (tiedosto oli kirjoitussuojattu), joten se jää paikalleen.
 4. **Lyhty on piirretty kuva** Coden SVG:n tilalla. **Kuvat ovat repossa (klo 12.45):** `kuvat/lyhty-sammunut.webp` ja `kuvat/lyhty-palava.webp` (159 × 256, sama rajaus, läpinäkyvä, kivet samassa järjestyksessä kuin täytteet 1–10 myötäpäivään vasemmalta ylhäältä) sekä uudet `kuvake-180.png` ja `kuvake-512.png` (palava lyhty tummalla, lämpimästi hehkuvalla taustalla). Näytä lyhty yläpalkissa noin 46 px korkeana. Liekin kirkastuminen edistymisen mukaan: palavan kuvan läpinäkyvyys 0 → 1 sammuneen päällä. P16:n syke ja loimu toimivat kuten ennen. Säilytä `id="lyhty"` ja `aria-label`. Kunnes kuvat ovat repossa, nykyinen SVG pysyy.
 
+**P20. Yläpalkin, valikon ja tervetuloikkunan viimeistely (Marko 30.11. klo 13.09: "Paljon parempi" + tarkennukset). Tee ennen 1.12. klo 00. Korvaa P19:n mitat siltä osin kuin ne eroavat.**
+Koordinaattori kokeili kaikki alla olevat arvot oikeassa kalenterissa puhelinkoossa (375 × 812) ja Marko näki kuvat. Mitat ovat CSS-pikseleitä 375 px leveällä ruudulla.
+
+*Yläpalkki*
+1. **Otsikko on ruudun keskellä**, ei logon ja lyhdyn välisen tilan keskellä: `.palkki__nimi { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:196px }`, kuva `width:196px`, `filter: drop-shadow(0 3px 6px rgba(0,0,0,.6))`. Mitattu: otsikko 90–286 px, keskikohta 187,5.
+2. **Viiri 70 px leveä** (`pizza-love-viiri-nostettu.webp`), `left:12px; top:0`, roikkuu yläreunasta. Pienemmillä kuin 360 px ruuduilla viiri 60 px ja otsikko 170 px.
+3. **Lyhty 36 × 58 px**, oikealla 20 px tilaa ruudun reunaan (`margin-left:auto`, palkin `padding-right:20px`). **Lyhty palaa aina:** palavan kuvan läpinäkyvyys vähintään 0,85 (`max(.85, var(--valo))`); edistyminen kirkastaa loimua, ei sytytä lyhtyä. Loimu **pyöreänä**: `radial-gradient(closest-side, rgba(255,197,61,.8), transparent)` neliön muotoisessa elementissä (ei pitkulainen), syke P16 kohdan 3 mukaan.
+4. **Kuvitus jatkuu yläpalkkiin peilattuna:** `.palkki__tausta { transform: scaleY(-1) scaleX(1.04); background-size:100% auto; background-position:center 0%; filter: blur(3px) brightness(.78) saturate(1.15) }`. Päälle liukuma alareunaa kohti tummaan (`rgba(26,16,48,0)` 55 % → `rgba(26,16,48,.75)` 100 %), jotta raja kalenterikuvaan on pehmeä eikä kova viiva. Palkin korkeus vähintään 88 px.
+
+*Valikko*
+5. **Tumma teema**: tausta `linear-gradient(180deg,#2b1d42 0%,#1a1030 55%,#140b24 100%)`, yläreunassa `inset 0 1px 0 rgba(255,214,140,.35)`, kulmat 22 px. Teksti `#eadcc4`, otsikot ja linkit kulta `#f6c862`, pienet selitteet `#b9a98f`.
+6. **Pizza Love -viiri roikkuu valikon yläreunasta** (70 px, ei irti reunasta: `padding-top:0`, viiri kiinni yläreunassa).
+7. **Ruksin tilalla sammunut lyhty** (`lyhty-sammunut.webp`, 40 × 62 px), `top:14px; right:20px`. `aria-label="Sulje valikko"`. Valikko sulkeutuu myös taustaa napauttamalla ja Esc-näppäimellä.
+8. **Valikon ylälaidassa otsikkokuva** (`otsikko.webp`, 64 % leveys, keskellä), sitten "Mikä tämä kalenteri on?".
+9. **Esittelyteksti** (Marko klo 13.09: vanha oli kankea; uusi on koordinaattorin ehdotus, Marko voi vielä muokata):
+   > Joulupizzan resepti on kadonnut, ja Basso ja Poksi lähtevät etsimään sitä. Joka päivä aukeaa uusi luukku, ja jokaisessa lapsi pääsee auttamaan: laskemaan, päättelemään ja keksimään omia ratkaisujaan.
+   >
+   > Vääriä vastauksia ei ole. Lapsen oma ajatus vie tarinaa eteenpäin.
+10. **Täytteiden rivi koristeena** ennen nappeja: kymmenen täytekuvaa (`tayte-01…10.webp`) 26 × 26 px tasavälein, `drop-shadow(0 2px 3px rgba(0,0,0,.5))`, ylä- ja alamarginaali 22 px. Vain yksi rivi.
+11. **Napit**, järjestys ja välit (Marko: tekstillä tilaa nappien lähellä):
+   - **Osta Pizza Love** ensimmäisenä: pilleri (`border-radius:999px`), `linear-gradient(180deg,#ffa53d,#ef7a1a)`, valkoinen lihava teksti 16 px, varjo `0 4px 0 #b8540c, 0 8px 18px rgba(239,122,26,.35)`.
+   - **"Tilaa 14.12. mennessä, niin ehtii jouluksi."** heti Osta-napin alla, kulta, 16 px yläpuolella ja 4 px alapuolella.
+   - **Tutustu Pizza Love -peleihin**: pilleri, läpinäkyvä, `2px solid #d9a441`, kultainen teksti. Väli edelliseen 14 px.
+   - **Jaa kalenteri kaverille**: pilleri, `rgba(255,255,255,.08)`, `2px solid rgba(243,231,209,.55)`, vaalea teksti, 22 px yläpuolella. **Ei nuolta.** Tekstin vasemmalla puolella kuvake `kuvat/jaa-ystava.webp` (28 × 28 px), jonka koordinaattori toimittaa. Kunnes se on repossa, nappi ilman kuvaketta.
+12. **Vinkki-otsikko** 30 px nappien alapuolella. Tietosuoja- ja Aloita alusta -laatikot: `rgba(255,255,255,.05)`, reuna `rgba(246,200,98,.22)`, teksti vaalea.
+13. **Merkitysten-logo valikon alareunassa valkoisena** (`merkitysten-logo-valkoinen.svg`).
+
+*Tervetuloikkuna (P16 kohta 2)*
+14. Kortti tumma kuten valikko (`linear-gradient(180deg,#2b1d42,#1a1030)`), reuna `1.5px solid rgba(246,200,98,.55)`, hehku `0 0 40px rgba(255,190,80,.25)`, kulmat 18 px.
+15. Kortin yläosassa kuva `kuvat/opastus-basso-poksi.webp` (800 × 500, valmis, repossa), koko leveys, `aspect-ratio:16/10; object-fit:cover`, alareuna liukuu korttiin (`mask-image: linear-gradient(#000 75%, transparent)`). `alt=""` (koriste).
+16. Otsikko kulta `#f6c862` 22 px, teksti `#eadcc4`. Nappi **Etsitään!**: pilleri `linear-gradient(180deg,#ffd36b,#e9a72a)`, tumma teksti `#2a1a08`, lihava 17 px, varjo `0 4px 0 #a8701a`.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
