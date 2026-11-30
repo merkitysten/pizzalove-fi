@@ -170,13 +170,12 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 1. **Ulkoiset linkit avautuvat uuteen välilehteen** (`target="_blank" rel="noopener"`): kauppa, pizzalove.fi, merkitysten.fi.
 2. **"Osta Pizza Love" vie suoraan Pizza Love -tuotteeseen**, ei kaupan etusivulle. Selvitä tuotesivun osoite merkitysten.fi/shop-sivulta. Linkkiin `?utm_source=joulukalenteri&utm_medium=valikko`. Tämä ei tallenna laitteelle mitään.
 3. **"Jaa kalenteri" -nappi valikkoon** (Web Share API: otsikko "Joulupizzan salaisuus", osoite https://pizzalove.fi/joulu/). Jos jakaminen ei ole tuettu, kopioi linkki ja näytä "Linkki kopioitu".
-4. **Joulun viimeinen tilauspäivä** ostonapin viereen. Odottaa päivää Markolta.
+4. **Joulun viimeinen tilauspäivä** ostonapin viereen (Marko 30.11. klo 11.53): "Tilaa 14.12. mennessä, niin ehtii jouluksi." Piilota rivi 15.12. alkaen samalla päiväehdolla kuin luukut.
 5. **Kotivalikkovinkkiin ohje:** "iPhone: Jaa → Lisää Koti-valikkoon. Android: ⋮ → Lisää aloitusnäyttöön."
 
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
-- **Joulun viimeinen tilauspäivä** valikkoon ostonapin viereen (P17 kohta 4): Marko kertoo päivän.
 - Tietokonenäkymä (kuva pieni keskellä, reunat tyhjinä): ei kiireellinen, joulukuun aikana.
 
 ## Coden ehdotuksista: mitä voi aloittaa heti
