@@ -18,7 +18,7 @@ Kuljetushihnat seisoivat, joulukoristeet roikkuivat kuivuneina ja tehtaan putkis
 
 Apinat kyräilivät toisiaan. Pizzalaatikot pitivät kansistaan tiukasti kiinni. Täytesäkkeihin oli ilmestynyt riippulukkoja.
 
-Yksi apina oli jopa heittänyt oman pizzansa kattoon, jotta kukaan muu ei yltäisi siihen. Pizza jäi roikkumaan juustostaan.
+Yksi apina oli jopa liimannut oman pizzansa juustolla kattoon, jotta kukaan muu ei yltäisi siihen.
 
 Apina ei tosin yltänyt siihen enää itsekään.
 
