@@ -344,6 +344,18 @@ MUTAATIOT = [
      "  rivi.hidden = !((n.getMonth() === 10) || (n.getMonth() === 11 && n.getDate() <= 14));",
      '  rivi.hidden = false;'),
 
+    # P19 (30.11.2026): viiri roikkuu kuvan paalle, mutta luukut 15, 3 ja
+    # 10 ovat kuvan ylareunassa eivatka saa jaada sen alle.
+    ('viiri peittaa ylareunan luukut',
+     'kalenteri.css',
+     '.palkki__pl img{width:119px;height:auto;display:block;',
+     '.palkki__pl img{width:260px;height:auto;display:block;'),
+
+    ('ylapalkin tausta ei seuraa vaihekuvaa',
+     'kalenteri.js',
+     "  if (palkkiTausta) palkkiTausta.style.backgroundImage = 'url(\"' + uusi + '\")';",
+     '  if (palkkiTausta) palkkiTausta.style.backgroundColor = \'#1a1030\';'),
+
     # P18 (30.11.2026): kertojan koukku on luukun viimeinen asia ja oma
     # aanensa. Tavallisena tarinana se sulautuu kohtaukseen.
     ('koukku renderoityy tavallisena tarinana',

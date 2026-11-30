@@ -20,22 +20,44 @@ body{
    ⚠️ KAPEA RIVI, EI OTSIKKOLOHKO. Kuva on lapsen näkymä ja saa tilan; palkki
    on aikuisen. Siksi siinä on vain neljä asiaa: Pizza Love, kalenterin nimi,
    lyhty ja valikko. Esittelylause poistettiin 29.11.2026. */
-.palkki{max-width:980px;margin:0 auto;padding:6px 14px 4px;
-  display:flex;gap:12px;align-items:center}
-.palkki__pl{flex:0 0 auto;line-height:0;align-self:flex-start;margin-top:-6px}
-/* Viiri roikkuu palkista kuten painotuotteissa. */
-.palkki__pl img{width:84px;height:auto;display:block;
-  filter:drop-shadow(0 4px 9px rgba(0,0,0,.5))}
-@media (max-width:359px){ .palkki__pl img{width:66px} }
+/* ⚠️ `position: relative` JA `overflow: visible`. Taustakerros on
+   absoluuttinen palkin sisalla, mutta viiri saa roikkua sen ALAREUNAN
+   yli kuvan paalle — siksi palkkia ei saa leikata. */
+.palkki{position:relative;max-width:980px;margin:0 auto;padding:6px 14px 4px;
+  display:flex;gap:12px;align-items:center;z-index:2}
+/* Sumea kuvitus palkin taustana. Oma kerroksensa, koska `filter` palkissa
+   itsessaan sumentaisi myos logon, otsikon ja lyhdyn. */
+.palkki__tausta{position:absolute;inset:-2px 0 0;z-index:-1;overflow:hidden;
+  background-size:cover;background-position:center 12%;
+  filter:blur(16px) brightness(.55);transform:scale(1.08)}
+/* Pehmea liukuma kalenterikuvaan, ei kovaa rajaa. */
+.palkki::after{content:'';position:absolute;left:0;right:0;bottom:-18px;
+  height:26px;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom, rgba(26,16,48,.55), rgba(26,16,48,0))}
+/* ⚠️ ABSOLUUTTINEN, EI VIRRASSA (P19 kohta 2). Viiri roikkuu ruudun
+   ylareunasta ja sen karki ulottuu kalenterikuvan paalle; virrassa se
+   kasvattaisi palkkia ja tyontaisi kuvaa alas. `left` jattaa tilaa
+   luukulle 10 (x 0,15), joka on kuvan ylareunassa. */
+.palkki__pl{position:absolute;left:10px;top:0;line-height:0;z-index:3}
+.palkki__pl img{width:119px;height:auto;display:block;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
+@media (max-width:359px){ .palkki__pl img{width:102px} }
+/* Viiri on absoluuttinen, joten otsikko tarvitsee sen verran tilaa
+   vasemmalle ettei se mene viirin alle. */
+.palkki{padding-left:135px}
+@media (max-width:359px){ .palkki{padding-left:120px} }
 /* E3: logo on kaksinkertainen, joten nimi saa kutistua ja rivittyä
    kahdelle riville. `balance` jakaa rivit tasan eikä jätä yhtä sanaa
    yksin. */
 /* P16: otsikko on kirjainkuva. Kuva saa kaiken tilan logon ja lyhdyn
    välissä; `max-height` estää sitä kasvattamasta palkkia puhelimella. */
 .palkki__nimi{flex:1 1 auto;min-width:0;line-height:0;margin:0}
+/* ⚠️ EI `max-height`-RAJAUSTA (P19 kohta 3). Kuva on 800 x 340, ja
+   kiintea korkeus jatti siita osan nakymatta. Leveys ratkaisee, korkeus
+   seuraa. */
 .palkki__nimi img{display:block;width:100%;height:auto;
-  max-width:232px;max-height:58px;object-fit:contain;object-position:left center}
-@media (max-width:359px){ .palkki__nimi img{max-width:180px} }
+  max-width:172px;object-position:left center}
+@media (max-width:359px){ .palkki__nimi img{max-width:136px} }
 /* ⚠️ `.palkki__valikko` (☰) POISTETTU 30.11.2026 (E1): lyhty on nyt
    valikkonappi. Älä lisää erillistä valikkonappia takaisin — kaksi ovea
    samaan valikkoon oli juuri se mikä teki lyhdystä pelkän koristeen. */
@@ -47,22 +69,25 @@ body{
 /* Lyhty on lapsen paikka tarinassa: valo kirkastuu jokaisesta koetusta
    luukusta. Ei numeroa, ei pisteitä — vain valoa. --valo on 0…1. */
 /* E1: napautettava kohde vähintään 44 px, ja painallus tuntuu. */
-.lyhty{position:relative;flex:0 0 auto;width:46px;height:62px;color:#caa64a;
+/* P19: piirretty lyhty, noin 46 px korkea. Kuvasuhde 159 x 256. */
+.lyhty{position:relative;flex:0 0 auto;width:29px;height:46px;color:#caa64a;
   border:0;background:none;padding:0;cursor:pointer;
   transition:transform .12s ease}
 .lyhty:hover{transform:scale(1.06)}
 .lyhty:active{transform:scale(.94)}
 .lyhty:focus-visible{outline:3px solid var(--kulta);outline-offset:4px;
   border-radius:10px}
-.lyhty__kuva{width:100%;height:100%;position:relative;z-index:1}
-.lyhty__liekki{fill:#fff3c4;
-  opacity:calc(.12 + var(--valo, 0) * .88);
-  transition:opacity .6s ease}
-.lyhty--valahtaa .lyhty__liekki{animation:liekkiValahtaa .9s ease}
+/* Kaksi kuvaa paallekkain: sammunut pohjalla, palava sen paalla. */
+.lyhty__kuva{position:absolute;inset:0;width:100%;height:100%;z-index:1;
+  object-fit:contain}
+.lyhty__kuva--palava{opacity:var(--valo, 0);transition:opacity .6s ease}
+/* ⚠️ `lyhty__liekki` oli SVG:n oma osa, ja SVG korvattiin piirretylla
+   kuvalla (P19). Valahdys kohdistuu nyt palavaan kuvaan. */
+.lyhty--valahtaa .lyhty__kuva--palava{animation:liekkiValahtaa .9s ease}
 .lyhty--valahtaa .lyhty__hehku{animation:liekkiValahtaa .9s ease}
 @keyframes liekkiValahtaa{0%{filter:brightness(1)}35%{filter:brightness(2.4)}100%{filter:brightness(1)}}
 @media (prefers-reduced-motion: reduce){
-  .lyhty--valahtaa .lyhty__liekki,.lyhty--valahtaa .lyhty__hehku{animation:none} }
+  .lyhty--valahtaa .lyhty__kuva--palava,.lyhty--valahtaa .lyhty__hehku{animation:none} }
 .lyhty__hehku{position:absolute;inset:-40%;border-radius:50%;
   background:radial-gradient(circle, rgba(255,197,61,.85) 0%, rgba(255,197,61,0) 68%);
   opacity:calc(var(--valo, 0) * .9); transition:opacity .6s ease}
@@ -647,7 +672,7 @@ body{
 
 @media (max-width:520px){
   .palkki{padding-top:calc(6px + env(safe-area-inset-top,0px));gap:9px}
-  .lyhty{width:42px;height:56px}
+  .lyhty{width:26px;height:42px}
   .sisus{padding:14px 16px 0}
   .vuoro{margin:16px 0 0}
 }

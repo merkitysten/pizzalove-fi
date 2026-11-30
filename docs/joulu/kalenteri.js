@@ -371,6 +371,11 @@ function piirraLauta() {
   }
   tausta.alt = 'Pizzatehdas: ' + v.nimi;
 
+  /* P19.1 · yläpalkin tausta on sama kuva sumeana. Asetetaan tässä, jotta
+     se vaihtuu vaiheen mukana itsestään eikä jää jälkeen kuvituksesta. */
+  var palkkiTausta = document.getElementById('palkkiTausta');
+  if (palkkiTausta) palkkiTausta.style.backgroundImage = 'url("' + uusi + '")';
+
   Array.prototype.slice.call(kehys.querySelectorAll('.luukku'))
     .forEach(function (e) { e.remove(); });
 
@@ -1334,6 +1339,38 @@ function koeAjo() {
     vaite(paivana('15') === false, 'tilausrivi näkyy vielä 15. joulukuuta');
     vaite(paivana('24') === false, 'tilausrivi näkyy jouluaattona');
     kytkeTilausrivi();
+  }
+
+  /* 5h · VIIRI EI SAA PEITTÄÄ YHTÄÄN LUUKKUA (P19 kohta 2). Viiri
+     roikkuu kuvan päälle, ja luukut 15, 3 ja 10 ovat kuvan yläreunassa
+     (y 0,096–0,105). Koordinaattori pyysi tarkistamaan mittaamalla —
+     tämä tekee sen joka ajolla, myös kun kuvan koko muuttuu. */
+  var viiriKuva = document.querySelector('.palkki__pl img');
+  vaite(!!viiriKuva, 'Pizza Love -viiriä ei ole yläpalkissa');
+  if (viiriKuva) {
+    var vr = viiriKuva.getBoundingClientRect();
+    if (vr.width > 0) {
+      var peitetyt = [];
+      Array.prototype.slice.call(kehys.querySelectorAll('.luukku'))
+        .forEach(function (e) {
+          var r = e.getBoundingClientRect();
+          if (!(vr.right < r.left || vr.left > r.right ||
+                vr.bottom < r.top || vr.top > r.bottom)) {
+            peitetyt.push(e.getAttribute('data-paiva'));
+          }
+        });
+      vaite(peitetyt.length === 0,
+            'viiri peittää luukut: ' + peitetyt.join(', '));
+    }
+  }
+
+  /* 5i · YLÄPALKIN TAUSTA SEURAA VAIHEKUVAA (P19 kohta 1). Jos se jää
+     kiinteäksi, kuvitus lakkaa jatkumasta ylös vaiheen vaihtuessa. */
+  var pTausta = document.getElementById('palkkiTausta');
+  vaite(!!pTausta, 'yläpalkin taustakerrosta ei ole');
+  if (pTausta) {
+    vaite((pTausta.style.backgroundImage || '').indexOf('vaihe-') >= 0,
+          'yläpalkin tausta ei ole vaihekuva: ' + pTausta.style.backgroundImage);
   }
 
   // 6 · käyttöliittymän teksteissä ei saa olla sanaa «väärin»

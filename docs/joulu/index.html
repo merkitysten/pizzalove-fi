@@ -37,14 +37,14 @@
      tallenteen varmemmin. ⛔ Service workeria EI tehdä joulukuussa —
      väärin välimuistitettu kalenteri olisi pahempi kuin ei PWA:ta.
      Kuvake on lyhty: sama merkki kuin yläpalkissa. -->
-<link rel="manifest" href="manifest.webmanifest?v=20261130g">
+<link rel="manifest" href="manifest.webmanifest?v=20261130l">
 <meta name="theme-color" content="#1a1030">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Joulukalenteri">
-<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261130g">
-<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261130g">
-<link rel="stylesheet" href="kalenteri.css?v=20261130g">
+<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261130l">
+<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261130l">
+<link rel="stylesheet" href="kalenteri.css?v=20261130l">
 </head>
 <body>
 
@@ -52,30 +52,47 @@
      valikon takana, eikä luukkujen sisällä ole linkkejä. Esittelylause ja
      alalaidan linkit poistettiin 29.11.2026 tällä periaatteella. -->
 <header class="palkki">
-  <a class="palkki__pl" href="https://pizzalove.fi" target="_blank" rel="noopener" aria-label="Pizza Love">
-    <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
-  </a>
+  <!-- ⚠️ KUVITUS JATKUU YLOS ASTI (P19, Marko 30.11.2026): sama vaihekuva
+       sumeana ja tummennettuna, alareunassa pehmea liukuma kalenterikuvaan.
+       Vaihtuu vaiheen mukana itsestaan, koska `piirraLauta` asettaa sen.
+       ⚠️ ALA SIIRRA KALENTERIKUVAA PALKIN ALLE: luukut 15, 3 ja 10 ovat
+       kuvan ylareunassa (y 0,096-0,105) ja jaisivat otsikon alle. -->
+  <div class="palkki__tausta" id="palkkiTausta" aria-hidden="true"></div>
   <!-- ⚠️ KIRJAINKUVA, EI TEKSTI (P16, Marko 30.11.2026). `alt` kantaa
        nimen, joten hakukone ja ruudunlukija saavat sen entiseen tapaan.
        Sivu on vain suomeksi; muunkielinen saa oman kirjainkuvansa. -->
   <h1 class="palkki__nimi">
-    <img src="kuvat/otsikko.webp?v=20261130g" alt="Joulupizzan salaisuus"
-         width="800" height="267">
+    <img src="kuvat/otsikko.webp?v=20261130l" alt="Joulupizzan salaisuus"
+         width="800" height="340">
   </h1>
+  <!-- ⚠️ VIIRI ROIKKUU RUUDUN YLAREUNASTA kuvan paalle, kuin tehtaan
+       katosta (P19 kohta 2). Absoluuttinen, jotta se saa ulottua palkin
+       alareunan yli ilman etta palkki kasvaa.
+       ⚠️ Lahin luukku on 10 (x 0,15 · y 0,105) — viiri ei saa peittaa
+       sita. Mitattu, ei arvattu. -->
+  <a class="palkki__pl" href="https://pizzalove.fi" target="_blank" rel="noopener"
+     aria-label="Pizza Love">
+    <img src="kuvat/pizza-love-viiri-nostettu.webp?v=20261130l" alt=""
+         width="340" height="296">
+  </a>
   <!-- ⚠️ LYHTY ON VALIKKONAPPI (E1, Marko 30.11.2026). Ennen tässä oli
        pelkkä koriste ja vieressä erillinen ☰-nappi. Lyhty on lapsen oma
        merkki tarinassa, joten se on myös se mitä hän painaa.
        ⚠️ `id="lyhty"` on säilytettävä: kalenteri.js kirkastaa valoa
        (`--valo`) tällä tunnuksella joka koetusta luukusta. -->
+  <!-- ⚠️ PIIRRETTY LYHTY SVG:N TILALLA (P19 kohta 4). Kaksi kuvaa
+       paallekkain: sammunut pohjalla, palava sen paalla, ja palavan
+       lapinakyvyys seuraa edistymista (`--valo` 0 -> 1). Kivet ovat
+       taytteiden jarjestyksessa, joten lyhty kertoo saman tarinan kuin
+       luukun 1 tehtava.
+       ⚠️ `id="lyhty"` ja `aria-label` sailytettava: valikko avataan
+       tasta, ja `paivitaLyhty` kirjoittaa `--valo`n tahan. -->
   <button class="lyhty" id="lyhty" type="button" aria-label="Valikko">
     <span class="lyhty__hehku" aria-hidden="true"></span>
-    <svg class="lyhty__kuva" viewBox="0 0 40 56" fill="none" aria-hidden="true">
-      <path d="M14 4h12M20 4v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-      <rect x="8" y="8" width="24" height="6" rx="2" fill="currentColor"/>
-      <path d="M11 14h18l3 30H8z" fill="rgba(255,255,255,.22)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-      <ellipse class="lyhty__liekki" cx="20" cy="30" rx="5.5" ry="8"/>
-      <rect x="6" y="44" width="28" height="6" rx="2" fill="currentColor"/>
-    </svg>
+    <img class="lyhty__kuva lyhty__kuva--sammunut" src="kuvat/lyhty-sammunut.webp?v=20261130l"
+         alt="" width="159" height="256">
+    <img class="lyhty__kuva lyhty__kuva--palava" src="kuvat/lyhty-palava.webp?v=20261130l"
+         alt="" width="159" height="256">
   </button>
 </header>
 
@@ -247,8 +264,8 @@
 
 <!-- tarina.js on GENEROITU: tyokalut/tarina.py lukee
      sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
-<script src="tarina.js?v=20261130g"></script>
-<script src="tehtavat.js?v=20261130g"></script>
-<script src="kalenteri.js?v=20261130g"></script>
+<script src="tarina.js?v=20261130l"></script>
+<script src="tehtavat.js?v=20261130l"></script>
+<script src="kalenteri.js?v=20261130l"></script>
 </body>
 </html>
