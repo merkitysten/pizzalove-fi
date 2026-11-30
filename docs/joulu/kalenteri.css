@@ -199,6 +199,29 @@ body{
 .muutos__jatka:hover{background:rgba(255,197,61,.24)}
 .muutos__jatka:focus-visible{outline:3px solid var(--kulta);outline-offset:3px}
 
+/* ---------- valikon avautuvat osiot ---------- */
+.valikko__laatikko{margin-top:16px;border:1px solid #e6ded2;border-radius:13px;
+  background:#fff;overflow:hidden}
+.valikko__laatikko > summary{display:flex;align-items:baseline;gap:8px;
+  flex-wrap:wrap;padding:13px 15px;cursor:pointer;list-style:none;
+  font-weight:700;font-size:15px;color:var(--musta)}
+.valikko__laatikko > summary::-webkit-details-marker{display:none}
+/* Nuoli kertoo etta tassa on jotain avattavaa — ilman sita rivi nayttaa
+   otsikolta eika kukaan napauta sita. */
+.valikko__laatikko > summary::after{content:'▾';margin-left:auto;
+  font-size:13px;opacity:.6;transition:transform .15s ease}
+.valikko__laatikko[open] > summary::after{transform:rotate(180deg)}
+.valikko__laatikko > summary:hover{background:#fff4e8}
+.valikko__laatikko > summary:focus-visible{outline:3px solid var(--oranssi);
+  outline-offset:-3px}
+/* Tiivistelma nakyy aina: vanhempi saa olennaisen avaamatta mitaan. */
+.valikko__tiiviste{font-weight:400;font-size:13px;color:#8a8178}
+.valikko__laatikko > *:not(summary){margin-left:15px;margin-right:15px}
+.valikko__laatikko > *:last-child{margin-bottom:14px}
+/* Tuhoava osio erottuu hennosti — ei punaista huutoa, mutta ei myoskaan
+   samannakoinen kuin tietosuoja. */
+.valikko__laatikko--vakava{border-color:#edd9d2;background:#fffaf8}
+
 /* ---------- valikon lapsen kohdat (E1) ---------- */
 .valikko__lapsi:empty{display:none}
 .valikko__lapsi{margin:-18px 0 18px}
@@ -515,11 +538,18 @@ body{
 .valikko__sulku button{width:38px;height:38px;border-radius:50%;border:0;
   background:#fff;color:var(--musta);font-size:17px;cursor:pointer;
   box-shadow:0 3px 10px rgba(0,0,0,.2)}
-.valikko__pl{display:block;line-height:0;width:54px;margin:-30px auto 0;
-  position:relative;z-index:2;filter:drop-shadow(0 5px 12px rgba(0,0,0,.4))}
+/* ⚠️ EI NEGATIIVISTA MARGINAALIA. Viiri roikkui arkin ylapuolella
+   (`margin:-30px`), ja arkin pyoristetty ylareuna LEIKKASI sen —
+   puhelimella se nakyi rumana katkaisuna. Nyt logo on arkin sisalla,
+   vasemmassa reunassa ja lahes kaksinkertainen (54 -> 96 px).
+   ⚠️ Oikeaan reunaan jaa tilaa sulkunapille (38 px + reunus). */
+.valikko__pl{display:block;line-height:0;width:96px;margin:2px 0 14px;
+  position:relative;z-index:2;filter:drop-shadow(0 5px 12px rgba(0,0,0,.35))}
 .valikko__pl img{width:100%;height:auto;display:block}
+/* Siirtyi valikon loppuun 30.11.2026: ylhaalla se vei tilan silta mita
+   vanhempi tuli etsimaan. */
 .valikko__alanimi{text-align:center;font-size:12.5px;font-weight:700;
-  color:#8a8178;margin:7px 0 16px}
+  color:#8a8178;margin:8px 0 0}
 .valikko h2{font-size:17px;margin-bottom:7px}
 .valikko h3{font-size:15px;margin:18px 0 6px}
 .valikko p{font-size:14.5px;line-height:1.5;color:#3a342d}
@@ -535,7 +565,11 @@ body{
 .valikko__vahvistus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
   margin-top:10px;font-weight:700;font-size:14px}
 .valikko__vahvistus[hidden]{display:none}
-.valikko__signeeraus{margin-top:22px;text-align:center;opacity:.5}
+/* ⚠️ EI `opacity` (Marko 30.11.2026: «harmaa ei ole brandivari»). SVG on
+   mustaa (#000000), ja lapinakyvyys teki siita harmaan — eli varin jota
+   brandissa ei ole. Jos logo tarvitsee joskus vaimennusta, se tehdaan
+   koolla tai valilla, ei varilla. */
+.valikko__signeeraus{margin-top:26px;text-align:center}
 .valikko__signeeraus img{width:92px;height:auto}
 .valikko__signeeraus a:focus-visible{outline:3px solid var(--oranssi);outline-offset:3px}
 

@@ -1150,6 +1150,32 @@ function koeAjo() {
   talleta('-koetut', pKoetut); talleta('-avatut', pAvatut); talleta('-toivepizza', pToive);
   piirraLauta();
 
+  /* 5b · TUHOAVAA TOIMINTOA EI SAA VOIDA PAINAA VAHINGOSSA (Marko
+     30.11.2026). «Aloita alusta» tyhjentää lapsen koko joulukuun, ja se
+     on valikossa kauppalinkkien vieressä.
+     ⚠️ OSUMATESTI, EI `offsetParent`. Mitattu 30.11.: suljetun
+     `<details>`in sisällä nappi palauttaa `offsetParent`in (selain
+     käyttää `content-visibility`a eikä `display:none`ia), joten
+     näkyvyystesti sanoisi «näkyvissä» vaikka nappiin ei voi osua.
+     `elementFromPoint` kertoo mikä on oikeasti päällä. */
+  var alustaNappi = document.getElementById('alustaNappi');
+  var alustaOsio = alustaNappi && alustaNappi.parentNode;
+  while (alustaOsio && alustaOsio.tagName !== 'DETAILS') alustaOsio = alustaOsio.parentNode;
+  vaite(!!alustaOsio, 'Aloita alusta ei ole avattavan osion sisällä');
+  if (alustaOsio && valikko) {
+    vaite(!alustaOsio.open, 'Aloita alusta -osio on auki valmiiksi');
+    var oliAuki = valikko.open;
+    if (!oliAuki && valikko.showModal) valikko.showModal();
+    var ar = alustaNappi.getBoundingClientRect();
+    if (ar.width > 0) {
+      var paalla = document.elementFromPoint(ar.left + ar.width / 2,
+                                             ar.top + ar.height / 2);
+      vaite(paalla !== alustaNappi,
+            'Aloita alusta on napautettavissa ilman osion avaamista');
+    }
+    if (!oliAuki && valikko.close) valikko.close();
+  }
+
   // 6 · käyttöliittymän teksteissä ei saa olla sanaa «väärin»
   var teksti = document.body.innerText || '';
   vaite(teksti.toLowerCase().indexOf('väärin') < 0,

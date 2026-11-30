@@ -327,6 +327,14 @@ MUTAATIOT = [
      "  hetki.addEventListener('click', sulje);",
      "  hetki.addEventListener('click', sulje); setTimeout(sulje, 300);"),
 
+    # Tuhoava toiminto kahden napautuksen takana (Marko 30.11.2026:
+    # «ei voi vahingossa painaa»). Osio auki valmiiksi = nappi suoraan
+    # kauppalinkkien vieressa.
+    ('Aloita alusta on suoraan napautettavissa',
+     'index.html',
+     '<details class="valikko__laatikko valikko__laatikko--vakava">',
+     '<details class="valikko__laatikko valikko__laatikko--vakava" open>'),
+
     ('osan tunnetila vuotaa lapsen naytolle',
      'tarina.js',
      'Sen kainalossa näytti olevan paperikäärö.',

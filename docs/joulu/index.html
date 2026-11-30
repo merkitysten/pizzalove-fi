@@ -108,11 +108,14 @@
   <div class="valikko__sisus">
     <!-- ⚠️ LAPSEN KOHDAT ENSIN, VANHEMMAN OSIO ALLA (E1). Lapsi avaa
          lyhdyn, joten ensimmäisenä on se mitä hän etsii. -->
-    <div class="valikko__lapsi" id="valikkoLapsi"></div>
+    <!-- ⚠️ LOGO VASEMPAAN REUNAAN EIKÄ KESKELLE RIIPPUMAAN (Marko
+         30.11.2026). Viiri roikkui arkin yläpuolella negatiivisella
+         marginaalilla, ja arkin pyöristetty yläreuna LEIKKASI sen.
+         Riippuva viiri on painotuotteen kuvio; tässä se on tunniste. -->
     <a class="valikko__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
       <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
     </a>
-    <p class="valikko__alanimi">Pizza Love on Merkitysten tuote.</p>
+    <div class="valikko__lapsi" id="valikkoLapsi"></div>
 
     <h2 id="valikkoOtsikko">Mikä tämä kalenteri on?</h2>
     <p>Pizzatehtaan kadonnut sydän on 24 luukun jouluseikkailu, jossa lapsi
@@ -137,7 +140,14 @@
       alussa, niin se aukeaa koko ruudulle ja muistaa edistymisen
       varmemmin.</p>
 
-    <h3>Tietosuoja</h3>
+    <!-- ⚠️ AVATTAVA, EI PIILOTETTU (Marko 30.11.2026: «ettei tule niin
+         raskaan oloista valikkonäkymää»). Tiivistelmä näkyy aina, joten
+         vanhempi näkee olennaisen avaamatta mitään; yksityiskohdat ovat
+         yhden napautuksen päässä. `<details>` on selaimen oma: toimii
+         ilman JavaScriptiä ja ruudunlukija kertoo tilan itse. -->
+    <details class="valikko__laatikko">
+    <summary><span>Tietosuoja</span><span class="valikko__tiiviste">Lapsesta ei
+      tallenneta mitään</span></summary>
     <p><strong>Lapsesta ei tallenneta mitään.</strong> Kalenteri ei kysy
       nimeä eikä ikää, siinä ei ole tunnusta eikä kirjautumista, eikä se
       käytä evästeitä.</p>
@@ -156,8 +166,17 @@
       käytetään vain palvelimen ylläpitoon ja häiriöiden selvittämiseen,
       sitä ei yhdistetä yllä kuvattuihin lukuihin, eikä sen avulla
       seurata ketään.</p>
+    </details>
 
-    <h3>Aloita alusta</h3>
+    <!-- ⚠️ TUHOAVA TOIMINTO KAHDEN NAPAUTUKSEN TAKANA (Marko 30.11.2026:
+         «ei voi vahingossa painaa»). Nappi ei ole näkyvissä ennen kuin
+         osio avataan, ja sen jälkeen tulee vielä erillinen vahvistus.
+         ⛔ Älä nosta tätä nappia suoraan valikkoon: se on vieressä
+         kauppalinkkien kanssa, ja vahinkopainallus veisi lapsen koko
+         joulukuun. -->
+    <details class="valikko__laatikko valikko__laatikko--vakava">
+    <summary><span>Aloita alusta</span><span class="valikko__tiiviste">Tyhjentää
+      tämän laitteen</span></summary>
     <p class="valikko__pieni">Tyhjentää avatut luukut ja toivepizzan tältä
       laitteelta. Kätevä, kun sisarus aloittaa samalla puhelimella.</p>
     <button type="button" class="nappi nappi--kevyt" id="alustaNappi">Aloita alusta</button>
@@ -166,12 +185,16 @@
       <button type="button" class="nappi" id="alustaKylla">Kyllä, tyhjennä</button>
       <button type="button" class="nappi nappi--kevyt" id="alustaEi">Peruuta</button>
     </p>
+    </details>
 
+    <!-- Merkitysten allekirjoitus valikon lopussa: tuotteen omistaja
+         kerrotaan kerran, ja siinä missä se kuuluu. -->
     <p class="valikko__signeeraus">
       <a href="https://merkitysten.fi" aria-label="Merkitysten">
         <img src="kuvat/merkitysten-logo.svg" alt="" width="314" height="110">
       </a>
     </p>
+    <p class="valikko__alanimi">Pizza Love on Merkitysten tuote.</p>
   </div>
 </dialog>
 
