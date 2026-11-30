@@ -1,4 +1,4 @@
-# PIZZA LOVE – Pizzatehtaan kadonnut sydän
+# PIZZA LOVE – Joulupizzan salaisuus
 
 *24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.*
 
@@ -694,7 +694,7 @@ Siinä jokainen näytti onnelliselta.
 
 Pahvin kansi painui hieman alemmas.
 
-– Vuosien mittaan me aloimme laskea, kuka sai eniten. Ensin vähän, sitten yhä enemmän. Ja unohdimme, miksi olimme alun perin rakentaneet tehtaan.
+– Vuosien mittaan me aloimme laskea, kuka sai eniten. Ensin vähän, sitten yhä enemmän. Ja unohdimme, miksi olimme alun perin rakentaneet tehtaan. Niin tehdas kadotti sydämensä.
 
 ## 16. joulukuuta – Varastettu resepti
 
@@ -766,7 +766,7 @@ Ei.
 
 Pahvi naurahti niin, että sen kansi narahti.
 
-– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä.
+– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä. Eikä sitä oikeastaan kuulu säilyttää kaapissa.
 
 Poksi hymyili.
 
@@ -1282,7 +1282,7 @@ Vaan siksi, että jokainen oli saanut olla mukana ja jokaisella oli jotakin arvo
 
 Pahvi katsoi vanhaa, paikattua sydäntään.
 
-Tehdas oli viimein löytänyt omansa.
+Tehdas oli löytänyt kadonneen sydämensä.
 
 **Every Pizza Counts.**
 

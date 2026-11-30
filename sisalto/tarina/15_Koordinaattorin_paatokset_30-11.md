@@ -94,7 +94,7 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 
 **P9. Kevyt PWA (klo 10.03).**
 - Lisää `manifest.webmanifest`:
-  - nimi "Pizzatehtaan kadonnut sydän" ja lyhyt nimi "Joulukalenteri"
+  - nimi "Joulupizzan salaisuus" (P14) ja lyhyt nimi "Joulukalenteri"
   - `display: standalone`, tumma teema
   - kuvake lyhdystä (180 ja 512 px).
 - Lisää iOS-metatagit (`apple-mobile-web-app-capable`, `apple-touch-icon`).
@@ -139,6 +139,12 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 5. Pizzalaatikot esitellään nimellä ensimmäisellä kerralla ("Pizzalaatikko Kansi", "Pizzalaatikko Loota").
 6. **Kokin kyltti on rehellinen huoli, ei pahan julistus** (Marko klo 10.24). Kokki on aina tehnyt joulupizzan reseptin mallin mukaan, eikä osaa tehdä sitä ilman. Päähenkilöt tulkitsevat kyltin pahan tekijän viestiksi. Luukussa 18 Pahvi antaa kokille reseptin: "Täytteet saat tietää, kun kysyt." Kuvissa kokki saa näyttää epäilyttävältä luukkuun 18 asti.
 7. **Kokin hokema "Ohjeen mukaan!"** (Marko klo 10.29; klo 10.31: alkupäässä pelkästään "Ohjeen mukaan!", ei "Ei toiveen mukaan"). Kokki esiintyy tekstissä luukuissa 9 ja 10 sekä luukussa 18, jossa hokema kääntyy muotoon "Toiveen mukaan!". Luukussa 24 "Toiveen mukaan!" on kokin uusi sisäinen ohje (Marko klo 10.30). Kokin ulkonäköä ei muuteta (ei italialaisvaikutteita), vaan hän näyttää samalta kuin hyväksytyissä kuvissa.
+
+**P14. Kalenterin nimi on "Joulupizzan salaisuus" (Marko 30.11. klo 11.20).** Nimi "Pizzatehtaan kadonnut sydän" poistuu käytöstä.
+- Perustelu: nimi kertoo sen, mitä tarinassa konkreettisesti etsitään, eikä paljasta vastausta etukäteen. Salaisuus löytyy sydämestä, ja samalla tehdas löytää kadonneen sydämensä.
+- **Vaihda ennen julkaisua** kaikkiin lapselle ja vanhemmalle näkyviin paikkoihin: `<title>`, `og:title` ("Joulupizzan salaisuus — Pizza Love® -joulukalenteri"), yläpalkin nimi, Vanhemmille-valikon esittelyteksti ("Joulupizzan salaisuus on 24 luukun jouluseikkailu…"), PWA-manifestin `name` (P9) ja jouluaaton loppukortti, jos nimi esiintyy siinä.
+- Osoite `/joulu/` ja kansioiden nimet eivät muutu.
+- Käsikirjoitukseen lisättiin samalla kolme lausetta, jotka sitovat sydämen ja salaisuuden: luukku 15 "Niin tehdas kadotti sydämensä.", luukku 17 "Eikä sitä oikeastaan kuulu säilyttää kaapissa." ja luukku 24 "Tehdas oli löytänyt kadonneen sydämensä." Aja `tarina.py`.
 
 ## Odottaa Markon päätöstä
 
