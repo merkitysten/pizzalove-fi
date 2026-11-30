@@ -90,11 +90,38 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 - Teksti tulee käsikirjoituksesta, jotta se käännetään tarinan mukana.
 - Kuvat ovat muuten tekstittömiä. Pidä kaikki kuvissa näkyvä teksti koodissa, jotta käännös toimii.
 
-## Ehdotettu, odottaa Markon päätöstä (älä rakenna vielä)
+## Lisäpäätökset (Marko 30.11. klo 10.03)
 
-- **V1. Kevyt PWA.** Manifesti ja kuvake, jotta kalenterin voi lisätä kotivalikkoon ja se aukeaa koko ruudulle. Service workeria ei tehdä joulukuussa, jotta päivitykset eivät jää välimuistiin.
-- **V2. "Lue tarina" -kuvakirjatila** lyhtyvalikossa. Siinä on vain jo avautuneet päivät.
-- **V3. Kuuntelunappi.** Marko lukee tarinan itse, ja jokaiseen luukkuun tulee kaksi äänitettä: ennen lapsen vuoroa ja sen jälkeen.
+**P9. Kevyt PWA (klo 10.03).**
+- Lisää `manifest.webmanifest`:
+  - nimi "Pizzatehtaan kadonnut sydän" ja lyhyt nimi "Joulukalenteri"
+  - `display: standalone`, tumma teema
+  - kuvake lyhdystä (180 ja 512 px).
+- Lisää iOS-metatagit (`apple-mobile-web-app-capable`, `apple-touch-icon`).
+- **Service workeria ei tehdä joulukuussa.**
+- Vanhemmille-valikkoon tulee yksi rivi: "Vinkki: lisää kalenteri puhelimen kotivalikkoon heti alussa, niin se aukeaa koko ruudulle ja muistaa edistymisen varmemmin."
+- Tehdään tänään, jos aikaa jää kohtien A ja E jälkeen. Muuten 1.–2.12.
+
+**P10. "Lue tarina" -kuvakirjatila lyhtyvalikossa (klo 10.03).**
+- Kuvakirja on selattava sivu kerrallaan: päiväkuva ja teksti, eteen ja taakse.
+- **Mukana ovat vain jo avautuneet päivät.** Tulevia ei näytetä.
+- Lapsen vuorojen kohdalla:
+  - Jos lapsi on kokenut luukun, näytetään hänen oma tuotoksensa ja kuittauksensa.
+  - Jos ei ole, näytetään tarinan oma jatko kuten "Näytä, miten tarina jatkuu" -polulla.
+- Ääni (P11) toimii kuvakirjassa samoilla napeilla.
+- Aikataulu: valmis viimeistään 6.12.
+
+**P11. Kuuntelunappi, Marko lukee (klo 10.03).**
+- Äänitteet tulevat kalenterikansion `aanet/`-kansioon nimillä `luukku-01-a.m4a`, `luukku-01-b.m4a` ja niin edelleen. Jaot on kuvattu tiedostossa `aanet/00_Aanitysohje_ja_jaot.md`.
+- Muunna AAC- tai MP3-muotoon, normalisoi äänenvoimakkuus ja leikkaa alun ja lopun hiljaisuus.
+- **Luukussa "Kuuntele"-nappi** on tarinan alussa ja jatkon alussa. Ei automaattista toistoa.
+- Osa a soi lapsen vuoroon asti, ja osa b alkaa muutoshetken jälkeen vasta lapsen napautuksesta.
+- **Jos äänitettä ei ole, nappia ei näytetä.** Ääni ei siis estä luukun julkaisua, ja sen voi lisätä myöhemmin.
+- Muuttuvat repliikit, kuten toivepizza ja hahmon vastaus lapsen valintaan, jäävät pelkäksi tekstiksi.
+- Äänitteitä tulee päivä kerrallaan. Luukku 1 tänään, jos Marko ehtii.
+
+## Odottaa Markon päätöstä
+
 - **Luukun 22 luvut** (ei kiireellinen).
 
 ## Coden ehdotuksista: mitä voi aloittaa heti
