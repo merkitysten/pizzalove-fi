@@ -86,7 +86,7 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 **E6. Luukun 2 kyltti.**
 - Päiväkuvassa `door_02` reseptikaapin yllä on tyhjä kyltti. Siihen tulee koodilla (HTML/CSS kuvan päälle, ei kuvaan) käsikirjoituksen teksti:
   - **JOULUPIZZAA EI VOIDA VALMISTAA.**
-  - sen alle käsialalla **JOULU ON PERUTTU.**
+  - Ei muuta tekstiä. Rivi "JOULU ON PERUTTU" poistui käsikirjoituksesta (P13).
 - Teksti tulee käsikirjoituksesta, jotta se käännetään tarinan mukana.
 - Kuvat ovat muuten tekstittömiä. Pidä kaikki kuvissa näkyvä teksti koodissa, jotta käännös toimii.
 
@@ -130,6 +130,13 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
   - poista "kerran päivässä"
   - lauseen "Mukana ei ole nimeä, tunnistetta, kellonaikaa eikä mitään muuta" pitää olla totta myös palvelimen lokien osalta. Jos lokeja ei voi poistaa käytöstä, kerro se tekstissä lyhyesti.
 - Tee ennen 1.12. klo 00, koska laskuri kirjaa jo oikeasta kalenterista.
+
+**P13. Juonikorjaukset (Marko 30.11. klo 10.22).** Käsikirjoitus on päivitetty, aja `tarina.py`.
+1. **Luukku 2:** kyltissä lukee vain "JOULUPIZZAA EI VOIDA VALMISTAA." Kansi kysyy: "Onko joulukin siis peruttu?" Kysymyksestä tulee huhu. Loota saapuu yksin kertomaan reseptistä.
+2. **Luukku 8:** "Samalla Basson lyhty lämpeni hieman." Lyhty kerää valoa. Kalenterissa jokaisen luukun valo saa näkyä yläpalkin lyhdyssä.
+3. **Luukku 13:** vitsi Poksin kädestä on poistettu, koska laatikoilla on kuvissa kädet.
+4. **Luukku 18:** kokki kertoo kirjoittaneensa kyltin. Huhun jäljitys päättyy Kanteen ("Minä vain kysyin"), ja Poksi sanoo: "Huhuista ei voi laskea kummituksia. Eikä jouluja." NAKSeja on nyt neljä, joten lukkoja on yhteensä viisi.
+5. Pizzalaatikot esitellään nimellä ensimmäisellä kerralla ("Pizzalaatikko Kansi", "Pizzalaatikko Loota").
 
 ## Odottaa Markon päätöstä
 

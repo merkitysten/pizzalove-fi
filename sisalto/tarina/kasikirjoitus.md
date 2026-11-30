@@ -58,9 +58,9 @@ Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.
 
 **JOULUPIZZAA EI VOIDA VALMISTAA.**
 
-Sen alle joku oli kirjoittanut:
+Pizzalaatikko Kansi luki kyltin kahteen kertaan.
 
-**JOULU ON PERUTTU.**
+– Onko joulukin siis peruttu?
 
 Basso tuijotti kylttiä suu auki.
 
@@ -78,7 +78,7 @@ Hän kääntyi lyhtynsä puoleen, ikään kuin joku olisi seissyt sen takana.
 
 – {TOIVEPIZZA}! Basso huokaisi haaveillen. – Tuota en olisi itse keksinyt. Kirjoitan senkin muistiin.
 
-Loota ja Kansi saapuivat juosten.
+Pizzalaatikko Loota saapui juosten.
 
 – Joulupizzan resepti on kadonnut!
 
@@ -378,6 +378,8 @@ Mutta juuri silloin tapahtui jotakin merkillistä.
 
 Portaiden yläpuolella oleva sammunut lamppu välähti kultaisena.
 
+Samalla Basson lyhty lämpeni hieman.
+
 Pieni apina hymyili.
 
 Basso hymyili.
@@ -591,8 +593,6 @@ NAAAAARSK!
 – Mitä te siellä oikein kolistelette? kuului vanha ääni.
 
 Basso puristi Poksin kättä.
-
-Tai ainakin sitä kohtaa Poksissa, jota hän piti kätenä.
 
 # OSA III – PAHVIN SALAISUUS
 
@@ -808,6 +808,26 @@ Pahvi ei ollutkaan tehtaan vihollinen.
 
 Se oli yksi tehtaan perustajista.
 
+Tehtaan kokki nosti arasti kätensä.
+
+– Minä kirjoitin sen kyltin. Kun resepti katosi, en tiennyt, miten joulupizza tehdään.
+
+– Mutta kuka sanoi, että koko joulu on peruttu? Basso kysyi.
+
+Kaikki katsoivat toisiaan.
+
+– Minä kuulin sen Lootalta, sanoi yksi apina.
+
+– Minä kuulin sen Kanneltä, sanoi Loota.
+
+Kaikki katsoivat Kantta.
+
+– Minä vain kysyin, Kansi sanoi pienellä äänellä.
+
+Poksi vilkaisi Bassoa.
+
+– Huhuista ei voi laskea kummituksia. Eikä jouluja.
+
 – Meidän täytyy saada yhteinen pizzalinjasto jälleen toimimaan, Basso sanoi.
 
 Ensimmäiseksi piti avata täytevarastot.
@@ -819,6 +839,8 @@ Kuinka monta säkkiä oli vielä lukossa?
 [[LAPSEN VUORO: Lapsi päättelee, montako säkkiä on vielä lukossa, ja avaa lukot yksi kerrallaan.]]
 
 Vähitellen myös muut suostuivat luopumaan lukoistaan.
+
+NAKS!
 
 NAKS!
 
