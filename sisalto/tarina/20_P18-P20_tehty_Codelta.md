@@ -44,8 +44,27 @@ väitteeni oli voimaton: se mittasi muutosta `pointerdown`in jälkeen, ja
 painallus siirtää kohdan jo itse — eli väite meni läpi silloinkin, kun
 raahausta ei ollut lainkaan.
 
-🔴 **Luukku 4 on vielä pelkällä napautuksella** — se on juuri se luukku,
-josta Marko puhui. Lisään raahauksen siihen jälkikäteen.
+✅ **Luukku 4 sai raahauksen jälkikäteen** (30.11.2026) — se on juuri se
+luukku, josta Marko puhui. Pala seuraa sormea, kohdepizza korostuu, ja
+pudotus tyhjään vie palan takaisin riviin ilman moitetta.
+
+⚠️ **Pitoviive eikä `touch-action:none`.** Palarivi vierii (28 palaa ei
+mahdu puhelimen ruudulle), ja `touch-action:none` palan päällä olisi
+vienyt vierityksen juuri siitä kohdasta jota sormi koskettaa — eli tehnyt
+listasta käyttökelvottoman korjatakseen sen käytön. Kosketus aloittaa
+vedon 180 ms:n pidon jälkeen; hiirellä veto alkaa heti liikkeestä.
+
+📐 Ja mittaus löysi ehdon, jota en ollut ajatellut: **raahaus on
+mahdotonta, jos kohde ei ole ruudulla.** Ensimmäinen väitteeni kaatui
+siihen — kohdepizza oli 1 484 px:n kohdalla 812 px:n ruudulla, ja
+`elementFromPoint` palauttaa silloin `null`, aivan kuten lapsen sormi
+osuisi tyhjään. Tarttuva pizzarivi (`.pizzat{position:sticky}`) on se,
+joka pitää kohteen näkyvissä — ja siksi se on nyt oma väitteensä eikä
+oletus.
+
+**Tämä koskee jokaista tulevaa raahaustehtävää:** jos kohde ja
+siirrettävä eivät mahdu ruudulle yhtä aikaa, raahaus ei ole vaihtoehto
+vaan harha.
 
 ### 2.2 Kaikki lopullinen piirtäminen tulee ChatGPT:ltä
 
