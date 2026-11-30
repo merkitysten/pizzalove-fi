@@ -60,7 +60,7 @@ Entä jos se tippuu juuri silloin, kun joku kävelee alta?
 
 Ja mikä tehtaan ylimmässä kerroksessa oikein narahtaa?
 
-*Huomenna tehtaassa syttyy uusi valo.*
+*Näihin etsitään vastauksia huomenna.*
 
 ## 2. joulukuuta – Joulu on peruttu!
 
@@ -128,7 +128,7 @@ Kuka kävelee niin, että jälkiä tulee joka kerta kaksi kertaa enemmän?
 
 Ja jos kaikki pelkäävät Pahvia, pelkääkö Pahvi ketään?
 
-*Lyhty odottaa huomista.*
+*Ehkä huomenna saamme tietää.*
 
 ## 3. joulukuuta – Pahvi on paha!
 
@@ -190,7 +190,7 @@ Jos mahtuu, missä ne nukkuvat?
 
 Ja kuka keksi ensimmäisenä, että Pahvi on paha?
 
-*Palataan tehtaaseen huomenna.*
+*Katsotaan huomenna, mitä selviää.*
 
 ## 4. joulukuuta – Pizzamiljonääri
 
@@ -240,7 +240,7 @@ Kuinka moneen palaan pizzan voi leikata, ennen kuin siitä tulee pelkkiä muruja
 
 Ja miksi täytevarastosta kuuluu niin kovaa huutoa?
 
-*Huomenna tehtaassa syttyy uusi valo.*
+*Vastauksia etsitään huomenna.*
 
 ## 5. joulukuuta – Täytteiden kuningas
 
@@ -294,7 +294,7 @@ Mihin ananas tarvitsee kahta kruunua?
 
 Ja mitä apinat rakentelevat yöllä täyteimureihinsa?
 
-*Katsotaan huomenna.*
+*Ehkä huomenna selviää.*
 
 ## 6. joulukuuta – Minun, minun, MINUN!
 
@@ -348,7 +348,7 @@ Jos ahneudesta syntyy savua, mitä syntyy, kun joku jakaa?
 
 Ja miksi Kansi katsoo Bassoa niin oudosti?
 
-*Lyhty odottaa huomista.*
+*Huomenna etsitään vastauksia.*
 
 ## 7. joulukuuta – Epäilty numero kaksi
 
@@ -406,7 +406,7 @@ Kuka siivoaa tällä viikolla, kun lista on syöty?
 
 Ja mitä Pahvin kainalossa olevassa paperikäärössä lukee?
 
-*Huomenna tehtaassa syttyy uusi valo.*
+*Ehkä huomenna saamme vastauksen.*
 
 # OSA II – PIENI IHME
 
