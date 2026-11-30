@@ -75,6 +75,10 @@ ensin käsikirjoitukseen**, ja se näkyy kyltissä ilman koodimuutosta.
 `tarina.py` tarkistaa, että rivi esiintyy saman päivän tekstissä. Muuten
 kuvassa voisi joskus lukea eri asia kuin tarinassa, eikä mikään kaatuisi.
 
+✅ **P13 (klo 10.22) päätti saman asian:** *«kyltissä lukee vain
+JOULUPIZZAA EI VOIDA VALMISTAA.»* Toteutus ja päätös ovat siis
+yhtenevät, eikä mitään tarvitse muuttaa.
+
 ⓘ **Kyltin paikka lasketaan kuvan piirtoalueesta, ei elementistä.**
 Päiväkuva on rajattu (`cover`, `object-position: center 28%`) ja
 suurennettuna `contain`; elementin prosentit osoittaisivat yli sata
@@ -82,7 +86,34 @@ pikseliä väärään kohtaan.
 
 ---
 
-## 4. Vastaus koordinaattorin tietosuojahuomioon (`-laskuPvm`)
+## 4. P12 on tehty: laskuri ei tallenna laitteelle mitään
+
+Marko päätti klo 10.12, ja se on nyt toteutettu. `-laskuPvm` ja koko
+«kerran päivässä» -malli ovat poissa: `avaus` lähtee jokaisella
+latauksella, `luukku-NN` joka avauksesta ja `koettu-NN` joka kerta.
+Laskuri ei myöskään katso kalenterin omaa edistymistä päättääkseen
+lähetyksestä — se olisi laitteen lukemista välillisesti.
+
+⚠️ **Hinta on kirjattava ääneen:** luvut ovat isompia kuin kävijämäärä,
+koska sama laite näkyy joka latauksella. Käyrän **muoto** säilyy, ja se on
+mittauksen tarkoitus. Älä siis vertaa näitä lukuja mihinkään
+kävijämäärään.
+
+📐 **Palvelimen lokit mitattiin, ja vastaus on kyllä.**
+`norsu.merkitysten.fi` kirjaa IP-osoitteet ja selaintiedot omaan
+web-lokiinsa (`~/access-logs/`, kuukausiarkistot syyskuusta alkaen). Sitä
+ei voi kytkeä pois meidän päästämme. **Tietosuojateksti kertoo sen nyt
+suoraan** sen sijaan että lupaisi enemmän kuin on totta: lokia käytetään
+vain ylläpitoon, sitä ei yhdistetä lukuihin, eikä sillä seurata ketään.
+
+⚠️ **Vartija on avainten valkolista, ei ennen/jälkeen-vertailu.**
+Ensimmäinen yritys vertasi varastoa `laske()`-kutsun ympäriltä ja oli
+sokea: sivun lataus kutsuu laskuria jo ennen koetta, joten avain oli
+«ennen»-kuvassa valmiina eikä mikään muuttunut. Lista ei riipu
+ajoituksesta ja löytää myös seuraavan avaimen, jota kukaan ei ole vielä
+keksinyt.
+
+## 4b. Aiempi vastaukseni samaan huomioon (historiaa)
 
 Huomio on oikea ja se on nyt Markolla. Tarkennan kaksi asiaa mittauksella:
 
