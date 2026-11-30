@@ -1,4 +1,5 @@
-/* Pizzatehtaan kadonnut sydän — kalenterin runko.
+/* Joulupizzan salaisuus — kalenterin runko (nimi vaihtui P14, 30.11.2026;
+   oli «Pizzatehtaan kadonnut sydän»).
    Tarina tulee tarina.js:stä (generoitu), tehtävät tehtavat.js:stä.
 
    ⚠️ KALENTERI EI SANO «VÄÄRIN». Jos lapsen teko ei ratkaise tilannetta,

@@ -18,7 +18,7 @@
      Kalenterin oma jakokuva on pieni kuvatilaus; päiväkuvat ovat
      pystymallisia, ja some rajaisi niistä keskeltä kaistaleen. -->
 <link rel="canonical" href="https://pizzalove.fi/joulu/">
-<meta property="og:title" content="Pizzatehtaan kadonnut sydän — Pizza Love® -joulukalenteri">
+<meta property="og:title" content="Joulupizzan salaisuus — Pizza Love® -joulukalenteri">
 <meta property="og:description" content="24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle. Jokaisessa luukussa lapsi ajattelee itse.">
 <meta property="og:image" content="https://pizzalove.fi/kuvat/jako-fi.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,21 +28,21 @@
 <meta property="og:locale" content="fi_FI">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<title>Pizzatehtaan kadonnut sydän</title>
+<title>Joulupizzan salaisuus</title>
 <meta name="description" content="24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.">
 <!-- ⚠️ KEVYT PWA (P9, Marko 30.11.2026 klo 10.03): kotivalikkoon
      lisättynä kalenteri aukeaa koko ruudulle ja selain säilyttää
      tallenteen varmemmin. ⛔ Service workeria EI tehdä joulukuussa —
      väärin välimuistitettu kalenteri olisi pahempi kuin ei PWA:ta.
      Kuvake on lyhty: sama merkki kuin yläpalkissa. -->
-<link rel="manifest" href="manifest.webmanifest?v=20261130b">
+<link rel="manifest" href="manifest.webmanifest?v=20261130c">
 <meta name="theme-color" content="#1a1030">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Joulukalenteri">
-<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261130b">
-<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261130b">
-<link rel="stylesheet" href="kalenteri.css?v=20261130b">
+<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261130c">
+<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261130c">
+<link rel="stylesheet" href="kalenteri.css?v=20261130c">
 </head>
 <body>
 
@@ -53,7 +53,7 @@
   <a class="palkki__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
     <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
   </a>
-  <h1 class="palkki__nimi">Pizzatehtaan kadonnut&nbsp;sydän</h1>
+  <h1 class="palkki__nimi">Joulupizzan&nbsp;salaisuus</h1>
   <!-- ⚠️ LYHTY ON VALIKKONAPPI (E1, Marko 30.11.2026). Ennen tässä oli
        pelkkä koriste ja vieressä erillinen ☰-nappi. Lyhty on lapsen oma
        merkki tarinassa, joten se on myös se mitä hän painaa.
@@ -118,7 +118,7 @@
     <div class="valikko__lapsi" id="valikkoLapsi"></div>
 
     <h2 id="valikkoOtsikko">Mikä tämä kalenteri on?</h2>
-    <p>Pizzatehtaan kadonnut sydän on 24 luukun jouluseikkailu, jossa lapsi
+    <p>Joulupizzan salaisuus on 24 luukun jouluseikkailu, jossa lapsi
       auttaa Bassoa ja Poksia ratkomaan tehtaan arvoituksia. Kalenteri perustuu
       Merkitysten pedagogiikkaan: lapsi ajattelee itse, eikä mitään vastausta
       arvioida vääräksi.</p>
@@ -149,23 +149,26 @@
     <summary><span>Tietosuoja</span><span class="valikko__tiiviste">Lapsesta ei
       tallenneta mitään</span></summary>
     <p><strong>Lapsesta ei tallenneta mitään.</strong> Kalenteri ei kysy
-      nimeä eikä ikää, siinä ei ole tunnusta eikä kirjautumista, eikä se
+      nimeä eikä ikää. Siinä ei ole tunnusta eikä kirjautumista, eikä se
       käytä evästeitä.</p>
     <p>Edistyminen ja toivepizza muistetaan <strong>vain tällä
-      laitteella</strong>. Ne eivät lähde mihinkään, eikä niitä voi lukea
-      mistään muualta.</p>
+      laitteella</strong>. Ne eivät lähde mihinkään.</p>
+
+    <p class="valikko__valiotsikko">Mitä palvelimelle kerrotaan</p>
     <p>Jotta tietäisimme, onko kalenterista iloa, kalenteri kertoo
       Merkitysten omalle palvelimelle, kun se avataan ja kun jokin luukku
-      avataan — pelkän <strong>luukun numeron</strong>, esimerkiksi
-      «luukku 5 avattiin». Mukana ei ole nimeä, tunnistetta, kellonaikaa
-      eikä mitään muuta, eikä kalenteri tallenna laitteelle mitään tätä
-      varten. Palvelimelle kertyy vain päiväkohtainen lukumäärä, kuten
+      avataan — pelkän <strong>luukun numeron</strong>.</p>
+    <p>Palvelimelle kertyy siis vain päiväkohtainen lukumäärä, kuten
       «luukku 5 avattiin 312 kertaa». Lukuja ei jaeta eteenpäin.</p>
+
+    <p class="valikko__valiotsikko">Mitä ei kerrota</p>
+    <p>Mukana ei ole nimeä, tunnistetta, kellonaikaa eikä mitään muuta.
+      Kalenteri ei myöskään tallenna laitteelle mitään tätä varten.</p>
     <p class="valikko__pieni">Kuten kaikki verkkosivut, palvelin kirjaa
       käynnin yhteydessä laitteen IP-osoitteen omaan lokiinsa. Sitä
-      käytetään vain palvelimen ylläpitoon ja häiriöiden selvittämiseen,
-      sitä ei yhdistetä yllä kuvattuihin lukuihin, eikä sen avulla
-      seurata ketään.</p>
+      käytetään vain ylläpitoon ja häiriöiden selvittämiseen, sitä ei
+      yhdistetä yllä kuvattuihin lukuihin, eikä sen avulla seurata
+      ketään.</p>
     </details>
 
     <!-- ⚠️ TUHOAVA TOIMINTO KAHDEN NAPAUTUKSEN TAKANA (Marko 30.11.2026:
@@ -200,8 +203,8 @@
 
 <!-- tarina.js on GENEROITU: tyokalut/tarina.py lukee
      sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
-<script src="tarina.js?v=20261130b"></script>
-<script src="tehtavat.js?v=20261130b"></script>
-<script src="kalenteri.js?v=20261130b"></script>
+<script src="tarina.js?v=20261130c"></script>
+<script src="tehtavat.js?v=20261130c"></script>
+<script src="kalenteri.js?v=20261130c"></script>
 </body>
 </html>

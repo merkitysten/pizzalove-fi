@@ -65,8 +65,8 @@
     "h1": "Tervetuloa pizzatehtaalle!",
     "ingressi": "Täältä löydät Pizza Love® -pelien säännöt ja ohjevideot. Valitse pelisi, niin pääset pelaamaan muutamassa minuutissa.",
     "joulu": {
-      "otsikko": "Pizzatehtaan kadonnut sydän — joulukalenteri",
-      "teksti": "Pizzatehtaan sydän on kadonnut, ja Basso tarvitsee apua. 24 luukkua, joissa lapsi ajattelee itse: jokaisessa on tarina ja oma tehtävä. Ilmainen eikä vaadi tunnusta.",
+      "otsikko": "Joulupizzan salaisuus — joulukalenteri",
+      "teksti": "Joulupizzan salaisuus on kadonnut, ja Basso tarvitsee apua. 24 luukkua, joissa lapsi ajattelee itse: jokaisessa on tarina ja oma tehtävä. Ilmainen eikä vaadi tunnusta.",
       "nappi": "Avaa joulukalenteri",
       "url": "../joulu/"
     },

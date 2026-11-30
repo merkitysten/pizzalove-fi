@@ -1,4 +1,4 @@
-/* Pizzatehtaan kadonnut sydän. Värit ovat pelin omat (#EE7203 brändioranssi).
+/* Joulupizzan salaisuus (nimi vaihtui P14, 30.11.2026). Värit ovat pelin omat (#EE7203 brändioranssi).
    ⚠️ TÄSSÄ EI OLE SANAA «VÄÄRIN» EIKÄ SEN TYYLIÄ. Kalenteri ei arvioi lapsen
    tekoa: maailma joko reagoi tai ei. Siksi palautteella on vain kaksi sävyä,
    ohjaava ja iloinen — ei punaista virhettä. Vartija: tyokalut/joulukoe.py */
@@ -200,7 +200,7 @@ body{
 .muutos__jatka:focus-visible{outline:3px solid var(--kulta);outline-offset:3px}
 
 /* ---------- valikon avautuvat osiot ---------- */
-.valikko__laatikko{margin-top:16px;border:1px solid #e6ded2;border-radius:13px;
+.valikko__laatikko{margin-top:18px;border:1px solid #e6ded2;border-radius:13px;
   background:#fff;overflow:hidden}
 .valikko__laatikko > summary{display:flex;align-items:baseline;gap:8px;
   flex-wrap:wrap;padding:13px 15px;cursor:pointer;list-style:none;
@@ -216,8 +216,14 @@ body{
   outline-offset:-3px}
 /* Tiivistelma nakyy aina: vanhempi saa olennaisen avaamatta mitaan. */
 .valikko__tiiviste{font-weight:400;font-size:13px;color:#8a8178}
-.valikko__laatikko > *:not(summary){margin-left:15px;margin-right:15px}
-.valikko__laatikko > *:last-child{margin-bottom:14px}
+/* ⚠️ Sisällölle oma pehmuste: pelkkä sivumarginaali jätti tekstin
+   kiinni summary-riviin ja laatikon pohjaan. */
+.valikko__laatikko > *:not(summary){margin-left:16px;margin-right:16px}
+.valikko__laatikko > *:first-of-type:not(summary){margin-top:4px}
+.valikko__laatikko > *:last-child{margin-bottom:16px}
+/* Tiivis väliotsikko avatun osion sisällä. */
+.valikko__valiotsikko{font-weight:700;font-size:13.5px;color:var(--musta);
+  margin:16px 16px 6px;letter-spacing:.01em}
 /* Tuhoava osio erottuu hennosti — ei punaista huutoa, mutta ei myoskaan
    samannakoinen kuin tietosuoja. */
 .valikko__laatikko--vakava{border-color:#edd9d2;background:#fffaf8}
@@ -532,7 +538,7 @@ body{
   margin:auto auto 0;border-radius:20px 20px 0 0;overflow:visible}
 .valikko::backdrop{background:rgba(10,6,16,.72)}
 .valikko__sisus{background:#fffaf2;border-radius:20px 20px 0 0;
-  padding:18px 20px calc(22px + env(safe-area-inset-bottom));
+  padding:18px 22px calc(26px + env(safe-area-inset-bottom));
   max-height:92vh;overflow:auto}
 .valikko__sulku{position:absolute;top:10px;right:10px;z-index:3}
 .valikko__sulku button{width:38px;height:38px;border-radius:50%;border:0;
@@ -550,16 +556,24 @@ body{
    vanhempi tuli etsimaan. */
 .valikko__alanimi{text-align:center;font-size:12.5px;font-weight:700;
   color:#8a8178;margin:8px 0 0}
-.valikko h2{font-size:17px;margin-bottom:7px}
-.valikko h3{font-size:15px;margin:18px 0 6px}
-.valikko p{font-size:14.5px;line-height:1.5;color:#3a342d}
+/* ⚠️ `*{margin:0}` SIVUN ALUSSA NOLLAA KAPPALEVÄLIT. Valikossa se
+   tarkoitti, ettei kappaleiden väliin jäänyt tilaa lainkaan: avattu
+   tietosuoja oli yhtä tekstimuuria. Väli palautetaan tässä, ei
+   poistamalla nollausta — moni muu lohko nojaa siihen.
+   Marko 30.11.2026: «vähän enemmän väljyyksiä … rivitykset kuntoon». */
+.valikko h2{font-size:17.5px;margin-bottom:9px;line-height:1.3}
+.valikko h3{font-size:15px;margin:22px 0 8px}
+.valikko p{font-size:14.5px;line-height:1.62;color:#3a342d;
+  margin-bottom:12px;text-wrap:pretty}
+.valikko p:last-child{margin-bottom:0}
 .valikko__linkki{color:var(--oranssi);font-weight:700}
-.valikko__linkit{list-style:none;margin:16px 0 0;display:grid;gap:9px}
+.valikko__linkit{list-style:none;margin:18px 0 0;display:grid;gap:11px}
 .valikko__linkit a{display:block;background:#fff;border:2px solid #e6ded2;
   border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px;
   color:var(--musta);text-decoration:none}
 .valikko__linkit a:hover{border-color:var(--oranssi);background:#fff4e8}
-.valikko__pieni{font-size:13px;color:#8a8178;margin-bottom:9px}
+.valikko__pieni{font-size:13px;line-height:1.55;color:#8a8178;
+  margin-bottom:12px;text-wrap:pretty}
 /* ⚠️ `display:flex` VOITTAA `hidden`-MÄÄREEN. Ilman tätä riviä vahvistus
    «Varmasti? Tätä ei voi perua.» näkyisi koko ajan. */
 .valikko__vahvistus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
