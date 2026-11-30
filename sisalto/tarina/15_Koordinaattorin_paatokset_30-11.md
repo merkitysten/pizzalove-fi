@@ -237,6 +237,20 @@ Koordinaattori mittasi nettiversion (`kalenteri.css?v=20261130v`) koossa 768 × 
 3. **Sivun tausta tabletilla ja tietokoneella:** sama päivän vaihekuva koko ikkunan taustana, `position:fixed; inset:0; background-size:cover; filter: blur(28px) brightness(.35) saturate(1.1); transform:scale(1.1)` (reunat eivät vaalene sumennuksessa), `z-index:-1`. Vain `@media (min-width:700px)`. Kalenterikuva näkyy kuin ikkuna tehtaaseen. Kalenterikuvan koko säilyy: koko kuva mahtuu ruudulle kerralla (nyt 480 × 720 px 1440 × 900 -ruudulla), se on oikein.
 4. **Luukun lukunäkymän sulkunappi samaksi kuin valikossa.** Lukunäkymän vaalea paperi säilyy (luettavuus), mutta oikean yläkulman ✕ vaihtuu tummaksi pyöreäksi napiksi: 44 × 44 px, tausta `#1a1030`, reuna `2px solid #d9a441`, ✕ kultainen `#f6c862`, varjo `0 4px 12px rgba(0,0,0,.35)`. `aria-label="Sulje luukku"` säilyy.
 
+**P22. Tekijät-kohta valikkoon (Marko 30.11. klo 18.52–18.54). Tee 1.12. aikana.**
+- Valikon alareunaan oma suljettava laatikko **Tekijät**, samaa tyyliä kuin Tietosuoja ja Aloita alusta (P20 kohta 12), niiden jälkeen ja ennen Merkitysten-logoa. Kalenterinäkymään ei tule mitään.
+- Suljettuna tiiviste: "Marko Blomqvist".
+- Avattuna, tässä järjestyksessä:
+  > **Tarina ja maailma:** Marko Blomqvist, Yle Areenan Matikkataikaa-kuunnelman käsikirjoittaja.
+  >
+  > **Tekoäly:** Kalenterin kuvat on tehty tekoälyllä Pizza Love -hahmojen pohjalta, ja tekoälyä on käytetty myös tekstien ja verkkosivun toteutuksessa. Tarinan, tehtävät ja jokaisen kuvan on hyväksynyt Marko Blomqvist.
+  >
+  > Pizza Love -hahmojen alkuperäinen kuvittaja: Martta-Kaisa Virta.
+  >
+  > © 2026 Merkitysten Oy. Pizza Love® on Merkitysten Oy:n tavaramerkki.
+- ⚠️ Martta-Kaisa Virta **ei ole kalenterin tekijä** vaan Pizza Loven alkuperäinen kuvittaja (sovittu hänen kanssaan). Siksi hänen nimensä ei ole tiivisteessä eikä "Tekijät"-otsikon vieressä, vaan oma pieni rivi tekoälyrivin jälkeen, pienemmällä tekstillä (`.valikko__pieni`).
+- Kun äänitteet tulevat (P11), lisätään rivi "**Kertoja:** Marko Blomqvist" ensimmäisen rivin jälkeen.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
