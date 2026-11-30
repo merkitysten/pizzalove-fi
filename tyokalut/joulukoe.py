@@ -303,6 +303,19 @@ MUTAATIOT = [
      '    kehys.scrollLeft += (p.left + p.width / 2) - (k.left + k.width / 2);',
      '    kehys.scrollLeft += 0;'),
 
+    # E5 (30.11.2026): muutoshetki odottaa lasta eika ajastinta, ja sen
+    # jalkeen nakyma on kuittauksessa. Mitattu vika: luukku 2:n lahikuva
+    # kasvatti sisaltoa vasta kohdistuksen jalkeen.
+    ('muutoshetken jalkeen nakyma jaa luukun ylareunaan',
+     'kalenteri.js',
+     '      arkki.scrollTop = arkki.scrollTop + (r.top - a.top) - 12;',
+     '      arkki.scrollTop = arkki.scrollTop;'),
+
+    ('muutoshetki katoaa itsestaan ilman lapsen napautusta',
+     'kalenteri.js',
+     "  hetki.addEventListener('click', sulje);",
+     "  hetki.addEventListener('click', sulje); setTimeout(sulje, 300);"),
+
     ('osan tunnetila vuotaa lapsen naytolle',
      'tarina.js',
      'Sen kainalossa näytti olevan paperikäärö.',

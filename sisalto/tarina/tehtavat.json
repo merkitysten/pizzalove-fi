@@ -142,6 +142,17 @@
       "nimi": "Joulun ihme"
     }
   ],
+  "muutoshetki": {
+    "_lue": [
+      "E5 (Marko 30.11.2026): jalkeen-kuva naytetaan koko ruudun hetkena.",
+      "Kun ennen- ja jalkeen-kuvan sommittelu on SAMA, ristiinhaivytys",
+      "nayttaa muutoksen (luukku 1: lyhty syttyy samassa kuvassa).",
+      "Kun sommittelu on ERI, haivytys nayttaisi sekasotkulta ja tilalle",
+      "tulee zoomaus (luukku 2: jalkeen-kuva on lahikuva).",
+      "Oletus on haivytys; tassa luetellaan vain poikkeukset."
+    ],
+    "2": "zoom"
+  },
   "paikkamerkit": {
     "_lue": [
       "Kasikirjoituksessa on kaksi paikkamerkkia, jotka selain korvaa.",

@@ -294,6 +294,7 @@ window.TARINA = {
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-01.webp",
    "kuvaJalkeen": "luukku-01-jalkeen.webp",
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -348,6 +349,7 @@ window.TARINA = {
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-02.webp",
    "kuvaJalkeen": "luukku-02-jalkeen.webp",
+   "muutos": "zoom",
    "varapolku": false,
    "osat": [
     {
@@ -399,6 +401,7 @@ window.TARINA = {
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-03.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -453,6 +456,7 @@ window.TARINA = {
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-04.webp",
    "kuvaJalkeen": "luukku-04-jalkeen.webp",
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -483,6 +487,7 @@ window.TARINA = {
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-05.webp",
    "kuvaJalkeen": "luukku-05-jalkeen.webp",
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -511,6 +516,7 @@ window.TARINA = {
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-06.webp",
    "kuvaJalkeen": "luukku-06-jalkeen.webp",
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -552,6 +558,7 @@ window.TARINA = {
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-07.webp",
    "kuvaJalkeen": "luukku-07-jalkeen.webp",
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -595,7 +602,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Paperin toinen puolikas löytyi Basson pizzalautasen alta.</p><p>Poksi yhdisti palat.</p><p>Se oli tehtaan siivousvuorolista.</p><p>– Basso, oletko sinä maistanut siivousvuorolistaakin?</p><p>– Luulin sitä erityisen ohueksi pizzapohjaksi.</p><p>Poksi purskahti nauruun.</p><p>Basso ei ollut vienyt joulupizzan reseptiä.</p><p>Mutta kuka sitten oli?</p><p>Tehtaan ylimmän kerroksen pimeydessä vilahti vanha pahvinen hahmo.</p><p>Sen kainalossa näytti olevan paperikäärö.</p>"
+     "html": "<p>Paperin toinen puolikas löytyi Basson pizzalautasen alta.</p><p>Se oli tehtaan siivousvuorolista.</p><p>– Basso, oletko sinä maistanut siivousvuorolistaakin?</p><p>– Luulin sitä erityisen ohueksi pizzapohjaksi.</p><p>Poksi purskahti nauruun.</p><p>Basso ei ollut vienyt joulupizzan reseptiä.</p><p>Mutta kuka sitten oli?</p><p>Tehtaan ylimmän kerroksen pimeydessä vilahti vanha pahvinen hahmo.</p><p>Sen kainalossa näytti olevan paperikäärö.</p>"
     }
    ]
   },
@@ -605,6 +612,7 @@ window.TARINA = {
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-08.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -628,6 +636,7 @@ window.TARINA = {
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-09.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -651,6 +660,7 @@ window.TARINA = {
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-10.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -674,6 +684,7 @@ window.TARINA = {
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-11.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -697,6 +708,7 @@ window.TARINA = {
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-12.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -720,6 +732,7 @@ window.TARINA = {
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-13.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -743,6 +756,7 @@ window.TARINA = {
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-14.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -766,6 +780,7 @@ window.TARINA = {
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-15.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -789,6 +804,7 @@ window.TARINA = {
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-16.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -812,6 +828,7 @@ window.TARINA = {
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-17.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -835,6 +852,7 @@ window.TARINA = {
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-18.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -858,6 +876,7 @@ window.TARINA = {
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-19.webp",
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -881,6 +900,7 @@ window.TARINA = {
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": null,
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -904,6 +924,7 @@ window.TARINA = {
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": null,
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -927,6 +948,7 @@ window.TARINA = {
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": null,
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -950,6 +972,7 @@ window.TARINA = {
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": null,
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
@@ -973,6 +996,7 @@ window.TARINA = {
    "osa": "OSA V – JOULUN IHME",
    "kuva": null,
    "kuvaJalkeen": null,
+   "muutos": "haivytys",
    "varapolku": true,
    "osat": [
     {

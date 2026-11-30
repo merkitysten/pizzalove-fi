@@ -24,15 +24,18 @@ body{
   display:flex;gap:12px;align-items:center}
 .palkki__pl{flex:0 0 auto;line-height:0;align-self:flex-start;margin-top:-6px}
 /* Viiri roikkuu palkista kuten painotuotteissa. */
-.palkki__pl img{width:42px;height:auto;display:block;
+.palkki__pl img{width:84px;height:auto;display:block;
   filter:drop-shadow(0 4px 9px rgba(0,0,0,.5))}
-.palkki__nimi{flex:1 1 auto;min-width:0;font-size:clamp(13px,2.6vw,17px);
-  font-weight:700;line-height:1.2;letter-spacing:-.01em;opacity:.92}
-.palkki__valikko{flex:0 0 auto;width:42px;height:42px;border:0;border-radius:12px;
-  background:rgba(255,255,255,.09);color:#fff;font-size:20px;line-height:1;
-  cursor:pointer}
-.palkki__valikko:hover{background:rgba(255,255,255,.16)}
-.palkki__valikko:focus-visible{outline:3px solid var(--kulta);outline-offset:2px}
+@media (max-width:359px){ .palkki__pl img{width:66px} }
+/* E3: logo on kaksinkertainen, joten nimi saa kutistua ja rivittyä
+   kahdelle riville. `balance` jakaa rivit tasan eikä jätä yhtä sanaa
+   yksin. */
+.palkki__nimi{flex:1 1 auto;min-width:0;font-size:clamp(12px,2.4vw,17px);
+  font-weight:700;line-height:1.18;letter-spacing:-.01em;opacity:.92;
+  text-wrap:balance}
+/* ⚠️ `.palkki__valikko` (☰) POISTETTU 30.11.2026 (E1): lyhty on nyt
+   valikkonappi. Älä lisää erillistä valikkonappia takaisin — kaksi ovea
+   samaan valikkoon oli juuri se mikä teki lyhdystä pelkän koristeen. */
 /* Kehittäjätila: näkyy vain, kun ?kaikki=1 tai ?paiva=N on käytössä. */
 .tila{max-width:980px;margin:0 auto;padding:0 14px 4px;
   font-weight:700;color:var(--kulta);font-size:12.5px}
@@ -40,7 +43,14 @@ body{
 
 /* Lyhty on lapsen paikka tarinassa: valo kirkastuu jokaisesta koetusta
    luukusta. Ei numeroa, ei pisteitä — vain valoa. --valo on 0…1. */
-.lyhty{position:relative;flex:0 0 auto;width:38px;height:52px;color:#caa64a}
+/* E1: napautettava kohde vähintään 44 px, ja painallus tuntuu. */
+.lyhty{position:relative;flex:0 0 auto;width:46px;height:62px;color:#caa64a;
+  border:0;background:none;padding:0;cursor:pointer;
+  transition:transform .12s ease}
+.lyhty:hover{transform:scale(1.06)}
+.lyhty:active{transform:scale(.94)}
+.lyhty:focus-visible{outline:3px solid var(--kulta);outline-offset:4px;
+  border-radius:10px}
 .lyhty__kuva{width:100%;height:100%;position:relative;z-index:1}
 .lyhty__liekki{fill:#fff3c4;
   opacity:calc(.12 + var(--valo, 0) * .88);
@@ -75,12 +85,17 @@ body{
    läpikuultava, jottei se peitä luukkua; varjo pitää sen luettavana
    vaaleallakin kohdalla. Luukku 24 on kuvan vasemmassa alakulmassa, joten
    oikea alakulma on vapaa. */
-.signeeraus{position:absolute;right:9px;bottom:8px;line-height:0;opacity:.72;
-  padding:4px;border-radius:8px;background:rgba(0,0,0,.28);
-  backdrop-filter:blur(2px)}
-.signeeraus img{width:clamp(42px,7.5vw,62px);height:auto;display:block;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+/* ⚠️ EI TUMMAA LAATIKKOA (E4, Marko 30.11.2026). Luettavuuden hoitaa
+   pehmeä hehku logon ympärillä, ei tausta: laatikko näytti tarralta
+   kuvituksen päällä. Kaksi varjoa — tiukka reunaa varten ja laaja
+   vaaleaa kohtaa varten. */
+.signeeraus{position:absolute;right:10px;bottom:9px;line-height:0;opacity:.9;
+  padding:2px}
+.signeeraus img{width:clamp(74px,13vw,108px);height:auto;display:block;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.95))
+         drop-shadow(0 0 12px rgba(0,0,0,.65))}
 .signeeraus:hover{opacity:1}
+.signeeraus:active{opacity:1}
 .signeeraus:focus-visible{outline:3px solid var(--kulta);outline-offset:2px}
 @keyframes haivy{from{opacity:.25}to{opacity:1}}
 
@@ -131,6 +146,53 @@ body{
   .luukku--vihje::before{box-shadow:0 0 22px 10px rgba(255,236,190,1)}
   .tehdas__kuva.vaihtuu{animation:none}
 }
+
+/* ---------- muutoshetki (E5) ---------- */
+/* ⚠️ `position: fixed` DIALOGIN SISÄLLÄ. Hetki lisätään `#arkki`-dialogiin,
+   koska `showModal()` nostaa sen selaimen ylimpään kerrokseen — bodyyn
+   lisätty peite jäisi luukun alle riippumatta z-indeksistä. */
+.muutos{position:fixed;inset:0;z-index:5;display:flex;
+  align-items:center;justify-content:center;
+  background:#0b0712;cursor:pointer;padding:0}
+.muutos__kuvat{position:relative;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center}
+.muutos__kuva{position:absolute;max-width:100%;max-height:100%;
+  width:auto;height:auto;object-fit:contain}
+
+/* Sommittelu sama → ristiinhäivytys. Jälkeen-kuva nousee ennen-kuvan
+   päälle, jolloin muutos tapahtuu lapsen silmien edessä samassa kuvassa. */
+.muutos--haivytys .muutos__kuva--jalkeen{opacity:0;
+  transition:opacity 1.5s ease}
+.muutos--haivytys.muutos--kaynnissa .muutos__kuva--jalkeen{opacity:1}
+
+/* Sommittelu eri → zoomaus. Häivytys näyttäisi kahden eri rajauksen
+   päällekkäin sotkulta, joten kuva tulee lähelle ja asettuu. */
+.muutos--zoom .muutos__kuva--jalkeen{opacity:0;transform:scale(1.14);
+  transition:opacity .7s ease, transform 1.2s cubic-bezier(.2,.7,.3,1)}
+.muutos--zoom.muutos--kaynnissa .muutos__kuva--jalkeen{opacity:1;transform:scale(1)}
+
+/* Rauhallinen tila: ei liikettä, kuva vain on. Hetki EI katoa — lapsi
+   päättää yhä itse, milloin jatketaan. */
+.muutos--heti .muutos__kuva--jalkeen{transition:none;opacity:1;transform:none}
+
+/* ⚠️ «Jatka» on pieni eikä kilpaile kuvan kanssa, mutta se on olemassa:
+   pelkkä «napauta kuvaa» ei kerro kaikille, että jotain pitää tehdä. */
+.muutos__jatka{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+  border:1px solid rgba(255,255,255,.3);background:rgba(16,10,24,.72);
+  color:#fff;border-radius:12px;padding:10px 22px;font:700 14px/1 inherit;
+  cursor:pointer;backdrop-filter:blur(3px)}
+.muutos__jatka:hover{background:rgba(255,197,61,.24)}
+.muutos__jatka:focus-visible{outline:3px solid var(--kulta);outline-offset:3px}
+
+/* ---------- valikon lapsen kohdat (E1) ---------- */
+.valikko__lapsi:empty{display:none}
+.valikko__lapsi{margin:-18px 0 18px}
+.valikko__lapsinappi{display:block;width:100%;border:1px solid var(--viiva,#e4d8c6);
+  background:#fff;color:var(--musta);border-radius:13px;padding:14px 16px;
+  font:700 15px/1.25 inherit;cursor:pointer;text-align:left}
+.valikko__lapsinappi:hover,.valikko__lapsinappi:focus-visible{
+  background:rgba(255,197,61,.2);border-color:var(--kulta)}
 
 /* ---------- luukkulista ---------- */
 /* ⚠️ NÄKYVÄ NUMEROLISTA VEISI ETSIMISEN. Lista jää silti olemassa
@@ -465,7 +527,7 @@ body{
 
 @media (max-width:520px){
   .palkki{padding-top:calc(6px + env(safe-area-inset-top,0px));gap:9px}
-  .lyhty{width:34px;height:46px}
+  .lyhty{width:42px;height:56px}
   .sisus{padding:14px 16px 0}
   .vuoro{margin:16px 0 0}
 }

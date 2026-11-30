@@ -412,6 +412,8 @@ def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
             'osa': p['osa'],
             'kuva': paivakuvat.get(p['paiva']),
             'kuvaJalkeen': jalkeenkuvat.get(p['paiva']),
+            # E5: 'haivytys' (oletus) tai 'zoom'. Ks. tehtavat.json/muutoshetki.
+            'muutos': tehtavat.get('muutoshetki', {}).get(str(p['paiva']), 'haivytys'),
             'varapolku': p['varapolku'],
             'osat': osat,
         })

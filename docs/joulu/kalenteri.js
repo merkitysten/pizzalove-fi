@@ -224,13 +224,39 @@ var valikko = document.getElementById('valikko');
    ⚠️ AIKUISEN PAIKKA. Lapsen näkymässä ei ole linkkejä eikä mainoksia —
    kauppa, tietosuoja ja alusta aloittaminen ovat kaikki täällä. Valikko ei
    kysy mitään lapselta eikä muuta mitään ennen vahvistusta. */
+function avaaValikko() {
+  if (!valikko) return;
+  if (valikko.showModal) valikko.showModal();
+  else valikko.setAttribute('open', '');
+}
+function suljeValikko() {
+  if (!valikko) return;
+  if (valikko.close) valikko.close();
+  else valikko.removeAttribute('open');
+}
+
 function kytkeValikko() {
-  var nappi = document.getElementById('valikkoNappi');
-  if (!nappi || !valikko) return;
-  nappi.addEventListener('click', function () {
-    if (valikko.showModal) valikko.showModal();
-    else valikko.setAttribute('open', '');
-  });
+  // ⚠️ LYHTY ON NAPPI (E1, 30.11.2026). Erillinen ☰ poistettiin: kaksi
+  //    ovea samaan valikkoon teki lyhdystä pelkän koristeen.
+  if (!lyhty || !valikko) return;
+  lyhty.addEventListener('click', avaaValikko);
+
+  /* Lapsen kohdat valikon yläosaan. Rakennetaan koodissa, koska kohta
+     näytetään vain kun siitä on hyötyä: marraskuussa ei ole luukkua
+     jota etsiä. */
+  var lapsi = document.getElementById('valikkoLapsi');
+  if (lapsi && !mikaanEiAuennut()) {
+    var v = document.createElement('button');
+    v.type = 'button';
+    v.className = 'valikko__lapsinappi';
+    v.textContent = 'Missä tämän päivän luukku on?';
+    v.addEventListener('click', function () {
+      // ⚠️ Valikko kiinni ENSIN: luukku sykkii kuvassa, jota valikko peittää.
+      suljeValikko();
+      setTimeout(naytaVihje, 90);
+    });
+    lapsi.appendChild(v);
+  }
 
   var alusta = document.getElementById('alustaNappi');
   var vahvistus = document.getElementById('alustaVahvistus');
@@ -634,49 +660,188 @@ function vuoroValmis(kaari, kuittaus, teko) {
   naytaJalkeen(jatka);
 }
 
-/* ⚠️ RATKAISUN JÄLKEINEN KUVAMUUTOS. Jos luukulla on `door_XX_jalkeen`,
-   se näytetään lapsen teon jälkeen ennen jatkotekstiä. Tämä on yleinen
-   mekanismi: uusi jälkeen-kuva alkaa toimia ilman koodimuutosta heti kun
-   tiedosto on `kuvitukset/`-kansiossa. */
+/* ⚠️ MUUTOSHETKI: KUVA ON TÄRKEÄMPI KUIN TEKSTI (E5, Marko 30.11.2026).
+   Korvaa testipalautteen 3 kohdan A3.
+
+   Jälkeen-kuva näytetään KOKO RUUDUN hetkenä luukun päällä, ei pienenä
+   vaihdoksena tarinan seassa. Neljä sääntöä:
+
+     1. koko ruutu, luukun päällä
+     2. sommittelu sama → ristiinhäivytys · sommittelu eri → zoomaus
+        (`luukku.muutos`, lähde `tehtavat.json`/`muutoshetki`)
+     3. EI AJASTINTA: kuva jää, kunnes lapsi napauttaa sitä tai «Jatka»
+     4. sen jälkeen näkymä on kuittauksessa, ei luukun yläreunassa
+
+   ⚠️ AJASTIN OLI SE, JOKA POISTETTIIN. Aiempi versio odotti 2,4 s ja
+   jatkoi itsestään. Lapsi ei ehdi rekisteröidä muutosta vieraassa
+   tahdissa, ja hitaalla yhteydellä kuva saattoi ilmestyä vasta kun hetki
+   oli jo ohi.
+
+   ⚠️ HETKI MENEE `arkki`-DIALOGIN SISÄÄN, EI `body`YN. `showModal()`
+   nostaa dialogin selaimen YLIMPÄÄN KERROKSEEN, jonka yli `z-index` ei
+   yllä — bodyyn lisätty peite jäisi luukun alle eikä näkyisi lainkaan. */
 function naytaJalkeen(sitten) {
   if (!nyky || nyky.jalkeenNaytetty || !nyky.luukku.kuvaJalkeen) {
     sitten();
     return;
   }
   nyky.jalkeenNaytetty = true;
-  var kuva = document.getElementById('paivakuva');
-  if (!kuva) { sitten(); return; }
+  nyky.hetkiAuki = true;
+  var l = nyky.luukku;
   var rauhallinen = window.matchMedia
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var uusi = new Image();
-  uusi.onload = uusi.onerror = function () {
-    kuva.src = 'kuvat/' + nyky.luukku.kuvaJalkeen;
-    /* ⚠️ JÄLKEEN-KUVA KOKONAISENA. Päiväkuva on rajattu (`object-fit: cover`),
-       ja luukussa 2 jälkien alarivi jäi rajauksen ulkopuolelle — lapsi laski
-       silloin väärin. Jälkeen-kuva on se, jota katsotaan, joten se näytetään
-       kokonaan. */
-    kuva.classList.add('paivakuva--koko');
-    if (!rauhallinen) {
-      kuva.classList.add('paivakuva--vaihtuu');
-      setTimeout(function () { kuva.classList.remove('paivakuva--vaihtuu'); }, 1150);
-    }
-    /* ⚠️ KESKELLE, EI «NEAREST». Pitkä kuva vieritettiin vähimmällä
-       liikkeellä, jolloin näkyviin jäi sen alareuna — ja luukussa 1 syttyvä
-       lyhty jäi ruudun yläpuolelle. Ja hetki on pidempi kuin häivytys, jotta
-       jatkoteksti ei vie katsetta heti. */
-    vierita(kuva, 'center');
-    nyky.kuvaHetki = Date.now();
-    setTimeout(function () {
-      sitten();
-      /* ⚠️ KUVA EI OLE LUUKUN LOPPU (testipalaute 3, A3). Näkymä jäi
-         jälkeen-kuvaan, ja jatko oli koko luetun tarinan verran alempana —
-         luukussa 1 noin 1000 px puhelimessa. Lapsi luuli, että luukku
-         loppui siihen. Kuittaus ylös, jolloin jatko on heti sen alla. */
+
+  var hetki = document.createElement('div');
+  hetki.className = 'muutos muutos--' + (l.muutos === 'zoom' ? 'zoom' : 'haivytys');
+  hetki.setAttribute('role', 'button');
+  hetki.setAttribute('tabindex', '-1');
+  hetki.setAttribute('aria-label', 'Katso mitä tapahtui. Jatka napauttamalla.');
+
+  var kuvat = document.createElement('div');
+  kuvat.className = 'muutos__kuvat';
+  // Ennen-kuva pohjalle vain häivytyksessä: zoomissa sommittelu on eri,
+  // ja kahden eri rajauksen ristiinhäivytys näyttää sekasotkulta.
+  if (l.kuva && l.muutos !== 'zoom') {
+    var ennen = document.createElement('img');
+    ennen.className = 'muutos__kuva muutos__kuva--ennen';
+    ennen.src = 'kuvat/' + l.kuva;
+    ennen.alt = '';
+    kuvat.appendChild(ennen);
+  }
+  var jalkeen = document.createElement('img');
+  jalkeen.className = 'muutos__kuva muutos__kuva--jalkeen';
+  jalkeen.alt = l.otsikko || '';
+  kuvat.appendChild(jalkeen);
+  hetki.appendChild(kuvat);
+
+  var jatka = document.createElement('button');
+  jatka.type = 'button';
+  jatka.className = 'muutos__jatka';
+  jatka.textContent = 'Jatka';
+  hetki.appendChild(jatka);
+
+  var suljettu = false;
+  function sulje() {
+    if (suljettu) return;
+    suljettu = true;
+    if (nyky) { nyky.hetkiAuki = false; nyky.kuvaHetki = Date.now(); }
+    document.removeEventListener('keydown', nappain);
+    if (hetki.parentNode) hetki.parentNode.removeChild(hetki);
+    /* Luukun oma kuva jää muuttuneeseen tilaan: kun lapsi vierittää
+       ylös, maailma on se jonka hän juuri muutti. */
+    var kuva = document.getElementById('paivakuva');
+
+    /* ⚠️ LASKETTU KOHDISTUS, EI `scrollIntoView`, EIKA SILEA VIERITYS.
+       Mitattu 30.11.2026 kahdesti:
+         · `block: 'start'` jatti luukun 1 kuittauksen 312 px:n paahan ja
+           luukun 2:n ruudun YLAPUOLELLE — dialogin oma siirtyma muuttaa
+           lahtokohtaa;
+         · `arkki.scrollTo({behavior:'smooth'})` EI LIIKUTA tata dialogia
+           lainkaan (1234 -> 1234), kun suora sijoitus toimii (-> 900).
+       Suora on tassa myos oikein: lapsi juuri napautti «Jatka». */
+    /* `omaVieritys` = viimeisin arvo JONKA ME asetimme. Sita vasten
+       erotetaan lapsen oma vieritys meidan omastamme. -1 = emme ole
+       viela vierittaneet kertaakaan. */
+    var omaVieritys = -1;
+    function kohdista() {
       var tehdyt = sisus.querySelectorAll('.vuoro--tehty');
-      if (tehdyt.length) vierita(tehdyt[tehdyt.length - 1], 'start');
-    }, rauhallinen ? 400 : 2400);
+      var tehty = tehdyt[tehdyt.length - 1];
+      if (!tehty) return;
+      var r = tehty.getBoundingClientRect(), a = arkki.getBoundingClientRect();
+      arkki.scrollTop = arkki.scrollTop + (r.top - a.top) - 12;
+      omaVieritys = arkki.scrollTop;
+    }
+    /* ⚠️ TOISTUVA KOHDISTUS, EIKA YKSI OIKEA HETKI. Tata yritettiin
+       kahdesti yhdella ajoituksella, ja molemmat toimivat VAIN
+       toisessa ymparistossa:
+         · `requestAnimationFrame` — oikeassa selaimessa oikein, mutta
+           rAF ei laukea lainkaan paattomassa selaimessa eika
+           taustavalilehdessa (kuittaus jai 1549 px:aan);
+         · pelkka `setTimeout(0/150)` — paattomassa oikein, mutta
+           oikeassa selaimessa luukun 2 lahikuva kasvoi vasta sen
+           jalkeen (kuittaus jai 839 px:aan, ruutu 812).
+       Oikea hetki riippuu kuvan koosta ja koneen nopeudesta, eika sita
+       voi tietaa etukateen. Siksi kohdistetaan muutaman kerran, kunnes
+       asettelu on asettunut — ja lopetetaan heti kun lapsi vierittaa
+       itse. Toisto on halpa; arvaus ei ollut. */
+    var kohdistukset = [0, 120, 320, 700, 1300];
+    function kohdistaPian() {
+      kohdistukset.forEach(function (ms) {
+        setTimeout(function () {
+          // Lapsen oma vieritys voittaa aina meidan.
+          if (omaVieritys >= 0 && Math.abs(arkki.scrollTop - omaVieritys) > 2) return;
+          kohdista();
+        }, ms);
+      });
+    }
+
+    if (kuva) {
+      /* ⚠️ KUUNTELIJA ENNEN `src`:ia. `complete`-tarkistus oli arvaus:
+         valimuistissa oleva kuva ehti valilla valmiiksi ennen tarkistusta
+         ja valilla ei, joten kohdistus ajoittui eri tavalla eri luukuissa. */
+      kuva.addEventListener('load', kohdistaPian, { once: true });
+      kuva.addEventListener('error', kohdistaPian, { once: true });
+      kuva.src = 'kuvat/' + l.kuvaJalkeen;
+      /* ⚠️ `--koko` ON PAKKO SAILYTTAA. Paivakuva on rajattu, ja luukussa 2
+         jalkien alarivi jai rajauksen ulkopuolelle — lapsi laski silloin
+         vaarin. Jalkeen-kuva on se jota katsotaan. */
+      kuva.classList.add('paivakuva--koko');
+    }
+    sitten();
+    kohdistaPian();
+
+    /* ⚠️ AJASTIN EI RIITA, JA SE MITATTIIN. Luukun 2 jalkeen-kuva on
+       lahikuva: se kasvattaa sisaltoa VASTA kohdistuksen jalkeen, ja
+       vieritys rajautui 547 px liian aikaisin — kuittaus jai ruudun
+       alapuolelle (839 px, ruutu 812). Yhden 500 ms:n korjauksen jalkeen
+       se oli yha 839: arvaus osui vaaraan hetkeen.
+
+       Siksi kuunnellaan kuvan TODELLISTA kokoa eika kelloa. Korjaus
+       loppuu heti kun lapsi itse vierittaa — hanen katseensa voittaa
+       aina meidan. */
+    if (window.ResizeObserver && kuva) {
+      var vahti = new ResizeObserver(function () {
+        /* ⚠️ VERTAA OMAAN VIERITYKSEEN, EI ALKUTILAAN. `ResizeObserver`
+           laukeaa HETI `observe()`-kutsusta, ja ensimmainen versio luki
+           silloin MEIDAN oman vierityksemme lapsen vieritykseksi ja
+           sulki vahdin — luukku 2 jai 839 px:aan kolmella perakkaisella
+           mittauksella. Ennen kuin olemme vierittaneet kertaakaan
+           (`omaVieritys < 0`), mitaan ei ole verrattavana. */
+        if (omaVieritys >= 0 && Math.abs(arkki.scrollTop - omaVieritys) > 2) {
+          vahti.disconnect();
+          return;
+        }
+        kohdista();
+      });
+      vahti.observe(kuva);
+      // Hetken paasta kuva on asettunut, eika vahtia enaa tarvita.
+      setTimeout(function () { vahti.disconnect(); }, 2500);
+    }
+  }
+  function nappain(e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+      e.preventDefault();
+      sulje();
+    }
+  }
+  hetki.addEventListener('click', sulje);
+  jatka.addEventListener('click', function (e) { e.stopPropagation(); sulje(); });
+  document.addEventListener('keydown', nappain);
+
+  /* ⚠️ SIIRTYMÄ ALKAA VASTA KUN KUVA ON LADATTU. Muuten häivytys ajetaan
+     tyhjälle kuvalle ja lapsi näkee mustan ruudun — ja hitaalla yhteydellä
+     juuri hän näkisi sen. `onerror` päästää myös rikkoutuneen kuvan läpi:
+     mittaus ei saa jumittaa tarinaa. */
+  jalkeen.onload = jalkeen.onerror = function () {
+    if (rauhallinen) hetki.classList.add('muutos--heti');
+    // Kaksi kehystä, jotta selain ehtii maalata alkutilan ennen siirtymää.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { hetki.classList.add('muutos--kaynnissa'); });
+    });
+    jatka.focus();
   };
-  uusi.src = 'kuvat/' + nyky.luukku.kuvaJalkeen;
+  jalkeen.src = 'kuvat/' + l.kuvaJalkeen;
+  arkki.appendChild(hetki);
 }
 
 function paata() {
@@ -722,8 +887,16 @@ function paata() {
    ja aiemmin jatkoteksti vei katseen samalla sekunnilla — lapsi ei nähnyt
    sitä kertaakaan. Tämän ikkunan ajan mikään lisätty osa ei vieritä: teksti
    ilmestyy paikalleen, mutta katse jää kuvaan. */
+/* ⚠️ HETKEN AIKANA MIKAAN MUU EI SAA VIEDA KATSETTA. `lisaaTarina` ja
+   `paata` vierittavat omiin kohtiinsa; muutoshetken aikana ne lisaavat
+   sisaltoa sen ALLE, eika kumpikaan saa liikuttaa nakymaa.
+   ⚠️ Kun ajastin poistui (E5), tama ehto jai hetkeksi pysyvasti
+   epatodeksi — ja silloin «Sulje luukku» veti nakyman pohjalle juuri kun
+   lapsi oli palaamassa kuittaukseen. Mitattu 30.11.2026. */
 function kuvanHetki() {
-  return !!(nyky && nyky.kuvaHetki && Date.now() - nyky.kuvaHetki < 3600);
+  if (!nyky) return false;
+  if (nyky.hetkiAuki) return true;
+  return !!(nyky.kuvaHetki && Date.now() - nyky.kuvaHetki < 1500);
 }
 
 function vierita(e, kohdistus) {
@@ -959,6 +1132,7 @@ function koeAjo() {
     vaite(tuotosMitattu, 'lapsen tuotoksen säilymistä ei mitattu kertaakaan');
     vaite(linkkiMitattu, 'luukkujen linkittömyyttä ei mitattu kertaakaan');
     vaite(korttiMitattu, 'jouluaaton loppukorttia ei mitattu kertaakaan');
+    vaite(hetkiMitattu, 'muutoshetkea ei mitattu kertaakaan — onko ajastin palannut?');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')
@@ -1116,6 +1290,7 @@ function koeAjo() {
       });
   }
 
+  var hetkiMitattu = false;
   var vihjeMitattu = false;
   function vihjeNakyy(paiva) {
     var apu = nappi('En löydä');
@@ -1149,6 +1324,38 @@ function koeAjo() {
       viimeRepliikki = iloinen.textContent.trim();
     }
     var tehty = false;
+    /* ⚠️ MUUTOSHETKI ODOTTAA NAPAUTUSTA (E5). Aiemmin se jatkui 2,4 s
+       ajastimella, ja kävelijä eteni sen yli itsestään. Nyt hetki on
+       lapsen oma, joten myös kokeen on napautettava se.
+       ⚠️ `arkki` eikä `sisus`: hetki on dialogissa itsessään, ja
+       `uudet()` suodattaisi sen pois — `position: fixed` -elementillä
+       `offsetParent` on null. */
+    var hetkiJatka = arkki.querySelector('.muutos__jatka');
+    if (hetkiJatka) {
+      hetkiMitattu = true;
+      /* ⚠️ HETKI EI SAA OLLA AJASTETTU (E5 kohta 3). Jos joku palauttaa
+         ajastimen, hetki on ehtinyt kadota eika tata nappia ole — ja
+         `hetkiMitattu` jaa epatodeksi, jolloin koe on punainen. */
+      hetkiJatka.click();
+      setTimeout(function () {
+        /* E5 kohta 4: kuittaus on nakyvissa, ei luukun ylareunassa.
+           📐 Mitattu 30.11.2026: luukku 2:n lahikuva kasvatti sisaltoa
+           vasta kohdistuksen jalkeen, ja kuittaus jai 839 px:aan
+           (ruutu 812). Kolme perakkaista korjausyritysta nayttivat
+           vihrealta ilman tata vaitetta. */
+        var tehdyt = sisus.querySelectorAll('.vuoro--tehty');
+        var t = tehdyt[tehdyt.length - 1];
+        if (t) {
+          var r = t.getBoundingClientRect();
+          vaite(r.top > 0 && r.top < window.innerHeight,
+                'luukku ' + paiva + ': muutoshetken jalkeen kuittaus ei ole '
+                + 'nakyvissa (' + Math.round(r.top) + ' px, ruutu '
+                + window.innerHeight + ')');
+        }
+        toimi(paiva, askel + 1, valmis);
+      }, 1200);
+      return;
+    }
     var pisteet = uudet('.loytopiste');
     var taytteet = uudet('.tayte');
     var valinnat = uudet('.valinta');
@@ -1336,14 +1543,12 @@ function mikaanEiAuennut() {
   for (var p = 1; p <= 24; p++) if (avautunut(p)) return false;
   return true;
 }
-var vihjenappi = document.getElementById('vihjenappi');
-if (vihjenappi && mikaanEiAuennut()) {
-  var odotus = document.createElement('p');
+var vihjerivi = document.getElementById('vihjerivi');
+if (vihjerivi && mikaanEiAuennut()) {
+  var odotus = document.createElement('span');
   odotus.className = 'vihjeodotus';
   odotus.textContent = 'Ensimmäinen luukku aukeaa 1. joulukuuta.';
-  vihjenappi.parentNode.replaceChild(odotus, vihjenappi);
-} else if (vihjenappi) {
-  vihjenappi.addEventListener('click', naytaVihje);
+  vihjerivi.appendChild(odotus);
 }
 kytkeValikko();
 piirraLauta();

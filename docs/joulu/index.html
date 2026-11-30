@@ -42,8 +42,13 @@
     <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
   </a>
   <h1 class="palkki__nimi">Pizzatehtaan kadonnut&nbsp;sydän</h1>
-  <div class="lyhty" id="lyhty" aria-hidden="true">
-    <div class="lyhty__hehku"></div>
+  <!-- ⚠️ LYHTY ON VALIKKONAPPI (E1, Marko 30.11.2026). Ennen tässä oli
+       pelkkä koriste ja vieressä erillinen ☰-nappi. Lyhty on lapsen oma
+       merkki tarinassa, joten se on myös se mitä hän painaa.
+       ⚠️ `id="lyhty"` on säilytettävä: kalenteri.js kirkastaa valoa
+       (`--valo`) tällä tunnuksella joka koetusta luukusta. -->
+  <button class="lyhty" id="lyhty" type="button" aria-label="Valikko">
+    <span class="lyhty__hehku" aria-hidden="true"></span>
     <svg class="lyhty__kuva" viewBox="0 0 40 56" fill="none" aria-hidden="true">
       <path d="M14 4h12M20 4v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
       <rect x="8" y="8" width="24" height="6" rx="2" fill="currentColor"/>
@@ -51,9 +56,6 @@
       <ellipse class="lyhty__liekki" cx="20" cy="30" rx="5.5" ry="8"/>
       <rect x="6" y="44" width="28" height="6" rx="2" fill="currentColor"/>
     </svg>
-  </div>
-  <button class="palkki__valikko" id="valikkoNappi" aria-label="Vanhemmille">
-    <span aria-hidden="true">☰</span>
   </button>
 </header>
 
@@ -71,9 +73,10 @@
   </div>
 </main>
 
-<p class="vihjerivi">
-  <button class="vihjenappi" id="vihjenappi">Missä tämän päivän luukku on?</button>
-</p>
+<!-- ⚠️ TYHJÄ TARKOITUKSELLA (E2). Vihje siirtyi lyhtyvalikkoon, ja tämän
+     päivän luukku hehkuu itsestään. Rivi jää paikalleen, koska marraskuussa
+     siihen kirjoitetaan «Ensimmäinen luukku aukeaa 1. joulukuuta.» -->
+<p class="vihjerivi" id="vihjerivi"></p>
 
 <nav class="lista" id="lista" aria-label="Luukut luettelona">
   <!-- ⚠️ EI NÄKYVISSÄ: numerolista veisi etsimisen, joka on osa leikkiä.
@@ -88,9 +91,12 @@
 
 <!-- ⚠️ VALIKKO ON AIKUISEN PAIKKA. Lapsen näkymässä ei ole linkkejä eikä
      mainoksia; kaikki kauppa ja kerronta on tämän napin takana. -->
-<dialog id="valikko" class="valikko" aria-labelledby="valikkoOtsikko">
+<dialog id="valikko" class="valikko" aria-label="Valikko">
   <form method="dialog" class="valikko__sulku"><button aria-label="Sulje valikko">✕</button></form>
   <div class="valikko__sisus">
+    <!-- ⚠️ LAPSEN KOHDAT ENSIN, VANHEMMAN OSIO ALLA (E1). Lapsi avaa
+         lyhdyn, joten ensimmäisenä on se mitä hän etsii. -->
+    <div class="valikko__lapsi" id="valikkoLapsi"></div>
     <a class="valikko__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
       <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
     </a>
