@@ -458,6 +458,16 @@ Poksi katseli syttynyttä valoa.
 
 Jostain putkiston sisältä kuului pieni kilahdus.
 
+[[KOUKKU]]
+
+Mikä kone Basson mahassa oikein käynnistyi?
+
+Voiko pizzapalan jakaa niin monta kertaa, että iloa riittää koko tehtaalle?
+
+Ja mikä putkiston sisällä kilahti?
+
+*Huomenna etsitään vastauksia.*
+
 ## 9. joulukuuta – Kinkun suuri pankki
 
 Kinkku oli perustanut yhdessä herkkusienen kanssa täytepankin.
@@ -499,6 +509,14 @@ Kinkku katsoi lamppua epäluuloisesti.
 Lamppu sammui hetkeksi.
 
 – Ilmeisesti ei, Poksi totesi.
+
+[[KOUKKU]]
+
+Tarvitseeko kokki ohjeen siihenkin, saako pizzaan vähän lisää juustoa?
+
+Ja mikä kolisee varaston perällä, kun kaikki muut nukkuvat?
+
+*Ehkä huomenna saamme tietää.*
 
 ## 10. joulukuuta – PIZZ-0 ottaa ohjat
 
@@ -546,6 +564,16 @@ PIZZ-0:n päässä alkoi vilkkua punainen valo.
 
 Robotti jäi jumiin.
 
+[[KOUKKU]]
+
+Onko roboteilla lempitäytettä?
+
+Jos ananas ja rucola ovat yhdessä yhtä paljon kuin kala, miksi kala näyttää niin loukkaantuneelta?
+
+Ja miten jumiin jäänyt robotti saadaan taas liikkeelle?
+
+*Katsotaan huomenna, mitä selviää.*
+
 ## 11. joulukuuta – Kaikkea ei voi punnita
 
 PIZZ-0 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.
@@ -590,6 +618,14 @@ PIZZ-0 jäi miettimään.
 
 Sen kyljessä syttyi pieni sydämenmuotoinen valo.
 
+[[KOUKKU]]
+
+Millä iloa voisi mitata, jos ei vaa'alla?
+
+Ja miksi tehtaassa on yhtäkkiä niin kylmä?
+
+*Vastauksia etsitään huomenna.*
+
 ## 12. joulukuuta – Jäätynyt pizzatehdas
 
 Yön aikana ahneuden savu oli levinnyt lähes kaikkialle.
@@ -627,6 +663,16 @@ Poksi käänsi kuvan ympäri.
 Takana luki:
 
 **Tehtaan ensimmäinen joulu.**
+
+[[KOUKKU]]
+
+Sulaako jäätynyt pizza nopeammin uunissa vai apinan kainalossa?
+
+Kuka laittaisi sinihomejuustolumiukolle porkkananenän?
+
+Ja kuka on se laatikko, jonka kyljessä on suuri punainen sydän?
+
+*Ehkä huomenna selviää.*
 
 ## 13. joulukuuta – Salaisuus seinän takana
 
@@ -669,6 +715,14 @@ NAAAAARSK!
 – Mitä te siellä oikein kolistelette? kuului vanha ääni.
 
 Basso puristi Poksin kättä.
+
+[[KOUKKU]]
+
+Kumpi pelkää enemmän: Basso, joka puristaa Poksin kättä, vai Poksi, jonka kättä puristetaan?
+
+Ja mitä Pahvi tekee kynttilänvalossa, kun kukaan ei näe?
+
+*Huomenna kurkistetaan portaiden yläpäähän.*
 
 # OSA III – PAHVIN SALAISUUS
 
@@ -725,6 +779,14 @@ Sulki sen.
 Ja avasi uudelleen.
 
 – SINÄ?!
+
+[[KOUKKU]]
+
+Mitä Basso olisi sanonut, jos hän olisi saanut suunsa auki neljännellä kerralla?
+
+Ja jos Pahvi perusti koko tehtaan, miksi siitä tuli se, jota kaikki pelkäävät?
+
+*Ehkä huomenna saamme vastauksen.*
 
 ## 15. joulukuuta – Ensimmäinen sopimus
 
