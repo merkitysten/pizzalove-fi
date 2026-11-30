@@ -126,7 +126,7 @@ Millaista joulupizzaa joulupukki itse toivoisi?
 
 Kuka kävelee niin, että jälkiä tulee joka kerta kaksi kertaa enemmän?
 
-Ja jos kaikki pelkäävät Pahvia, pelkääkö Pahvi ketään?
+Ja jos kaikki pelkäävät Pahvia, uskaltaako Pahvi pestä hampaitaan peilin edessä?
 
 *Ehkä huomenna saamme tietää.*
 
