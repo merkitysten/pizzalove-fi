@@ -152,6 +152,33 @@ mitään.
 
 ---
 
+## 5b. P14 — nimi on «Joulupizzan salaisuus»
+
+Vaihdettu kaikkiin näkyviin paikkoihin: `<title>`, `og:title`, yläpalkki,
+valikon esittelyteksti, PWA-manifestin `name`, `/joulu-testi/`-ohjaus ja
+pizzalove.fi:n etusivun banneri. `tarina.py` ajettu — kolme sydänlausetta
+(luukut 15, 17 ja 24) ovat mukana.
+
+ⓘ Osoite ja kansiot eivät muuttuneet, joten jaetut linkit ja sivukartta
+kestävät nimenvaihdon.
+
+## 5c. Valikon luettavuus
+
+📐 **Avatun tietosuojan tekstimuurilla oli yksi syy, ja se oli
+tyylitiedoston ensimmäisillä riveillä:** `*{margin:0}` nollaa kappalevälit
+koko sivulla. Avatussa osiossa kappaleiden väliin ei siis jäänyt tilaa
+lainkaan. Väli palautettiin valikon omissa säännöissä — **ei poistamalla
+nollausta**, koska moni muu lohko nojaa siihen.
+
+Lisäksi: riviväli 1,5 → 1,62, `text-wrap: pretty`, enemmän tilaa
+otsikoiden ja linkkien ympärille, ja avautuville osioille oma
+sisäpehmuste (pelkkä sivumarginaali jätti tekstin kiinni summary-riviin).
+
+Tietosuojan teksti jaettiin lyhyempiin kappaleisiin ja sai kaksi
+väliotsikkoa: **«Mitä palvelimelle kerrotaan»** ja **«Mitä ei kerrota»**.
+Sama sisältö, luettavampi rytmi — pitkä keskimmäinen kappale oli kuusi
+riviä yhtenä palana.
+
 ## 6. Mitattu tila
 
 | | |
