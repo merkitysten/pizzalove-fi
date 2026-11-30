@@ -123,6 +123,10 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
+- **Laskurin laitteelle tallentama päivämerkintä (`-laskuPvm`).** Koordinaattori huomautti 30.11. klo 10.15: tieto, joka tallennetaan laitteelle mittausta varten, voidaan katsoa "evästeen kaltaiseksi tekniikaksi", joka vaatii suostumuksen (SVPL 205 §, Traficomin valvonta). Kalenterin oma edistyminen on välttämätöntä, mittaus ei ole.
+  - Ehdotus: laskuri ei lue eikä kirjoita laitteelle mitään. `avaus` lasketaan jokaisesta avauksesta, ja luukkutapahtumat jokaisesta kerrasta. Käyrän muoto säilyy.
+  - Lisäksi tarkistetaan, tallentaako norsu.merkitysten.fi:n palvelin IP-osoitteita lokeihin. Tietosuojateksti ei saa luvata enempää kuin on totta.
+  - Odottaa Markon päätöstä.
 
 ## Coden ehdotuksista: mitä voi aloittaa heti
 
