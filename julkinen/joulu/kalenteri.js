@@ -439,6 +439,71 @@ function avaaLuukku(paiva) {
   sisus.focus();
 }
 
+/* ⚠️ KUVISSA EI OLE TEKSTIA — SE ON KUVABRIEFIN SAANTO (E6). Kuvassa
+   nakyva teksti kirjoitetaan kuvan PAALLE koodilla, jotta se kaantyy
+   tarinan mukana. Ilman tata jokainen kieli vaatisi uuden kuvituksen,
+   ja se on kaannoksen kallein yksittainen asia.
+
+   ⚠️ PAIKKA LASKETAAN KUVAN PIIRTOALUEESTA, EI ELEMENTISTA. Paivakuva on
+   rajattu (`object-fit: cover`, `object-position: center 28%`) ja
+   `--koko`-tilassa `contain`, joten elementin prosentit osoittaisivat
+   eri kohtaan kuin kuvan omat. Nama kaksi eroavat tassa yli sadalla
+   pikselilla. */
+function kuvanAla(kuva) {
+  var r = kuva.getBoundingClientRect();
+  var lw = kuva.naturalWidth, lh = kuva.naturalHeight;
+  if (!lw || !lh) return null;
+  var tyyli = getComputedStyle(kuva);
+  var sovitus = tyyli.objectFit || 'fill';
+  var k = sovitus === 'contain'
+    ? Math.min(r.width / lw, r.height / lh)
+    : Math.max(r.width / lw, r.height / lh);
+  var pw = lw * k, ph = lh * k;
+  // object-position, esim. «50% 28%»
+  var osat = (tyyli.objectPosition || '50% 50%').split(/\s+/);
+  var px = parseFloat(osat[0]) / 100, py = parseFloat(osat[1] || osat[0]) / 100;
+  if (isNaN(px)) px = 0.5;
+  if (isNaN(py)) py = 0.5;
+  return {
+    x: (r.width - pw) * px, y: (r.height - ph) * py,
+    leveys: pw, korkeus: ph
+  };
+}
+
+function lisaaKyltti(kaari, kuva, kyltti) {
+  kaari.classList.add('kuvakaari');
+  var laatikko = document.createElement('div');
+  laatikko.className = 'kyltti';
+  // ⚠️ `aria-hidden`: sama teksti on tarinassa heti alla, eika
+  //    ruudunlukijan kuulu lukea sita kahdesti.
+  laatikko.setAttribute('aria-hidden', 'true');
+  kyltti.rivit.forEach(function (rivi) {
+    var r = document.createElement('span');
+    r.className = 'kyltti__rivi kyltti__rivi--' + (rivi.tyyli || 'painettu');
+    r.textContent = rivi.teksti;
+    laatikko.appendChild(r);
+  });
+  kaari.appendChild(laatikko);
+
+  function aseta() {
+    var a = kuvanAla(kuva);
+    if (!a) { laatikko.style.visibility = 'hidden'; return; }
+    var v = kyltti.ala;
+    laatikko.style.visibility = '';
+    laatikko.style.left   = (a.x + v[0] * a.leveys) + 'px';
+    laatikko.style.top    = (a.y + v[1] * a.korkeus) + 'px';
+    laatikko.style.width  = ((v[2] - v[0]) * a.leveys) + 'px';
+    laatikko.style.height = ((v[3] - v[1]) * a.korkeus) + 'px';
+    // Kirjasinkoko seuraa kylttia, jottei teksti valu reunojen yli.
+    laatikko.style.fontSize = Math.max(7, (v[2] - v[0]) * a.leveys / 13) + 'px';
+  }
+  if (kuva.complete) aseta();
+  kuva.addEventListener('load', aseta);
+  // Kuva vaihtaa kokoa napautuksesta (`--koko`) ja ruudun kaantyessa.
+  if (window.ResizeObserver) new ResizeObserver(aseta).observe(kuva);
+  else window.addEventListener('resize', aseta);
+}
+
 function otsikkoOsa(l) {
   var kaari = document.createElement('div');
 
@@ -468,6 +533,7 @@ function otsikkoOsa(l) {
     if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); vaihdaKoko(); }
   });
   kaari.appendChild(kuva);
+  if (l.kyltti) lisaaKyltti(kaari, kuva, l.kyltti);
 
   var s = document.createElement('div');
   s.className = 'sisus';

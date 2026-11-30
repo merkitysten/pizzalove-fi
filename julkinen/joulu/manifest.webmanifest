@@ -1,0 +1,17 @@
+{
+  "name": "Pizzatehtaan kadonnut sydän",
+  "short_name": "Joulukalenteri",
+  "description": "24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.",
+  "lang": "fi",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1030",
+  "theme_color": "#1a1030",
+  "icons": [
+    { "src": "kuvat/kuvake-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "kuvat/kuvake-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "kuvat/kuvake-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

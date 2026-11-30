@@ -142,6 +142,25 @@
       "nimi": "Joulun ihme"
     }
   ],
+  "kyltit": {
+    "_lue": [
+      "E6 (Marko 30.11.2026): paivakuvissa ei ole tekstia, numeroita eika",
+      "kirjaimia — se on kuvabriefin saanto, ja se on kaannoksen kannalta",
+      "kallein yksittainen asia. Siksi kuvassa nakyva teksti kirjoitetaan",
+      "KOODILLA kuvan paalle, ei kuvaan.",
+      "ala = [vasen, ylä, oikea, ala] osuuksina KUVAN piirtoalueesta.",
+      "Mitattu luukku-02.webp:sta 30.11.2026 (900x1350).",
+      "rivit[0] on kasikirjoituksen oma lihavoitu rivi, ja tarina.py",
+      "TARKISTAA etta se esiintyy saman paivan tekstissa — kopio ilman",
+      "vartijaa ajautuisi erilleen."
+    ],
+    "2": {
+      "ala": [0.54, 0.105, 0.935, 0.2],
+      "rivit": [
+        { "teksti": "JOULUPIZZAA EI VOIDA VALMISTAA.", "tyyli": "painettu" }
+      ]
+    }
+  },
   "muutoshetki": {
     "_lue": [
       "E5 (Marko 30.11.2026): jalkeen-kuva naytetaan koko ruudun hetkena.",

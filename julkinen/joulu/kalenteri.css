@@ -147,6 +147,20 @@ body{
   .tehdas__kuva.vaihtuu{animation:none}
 }
 
+/* ---------- kyltti kuvan paalla (E6) ---------- */
+.kuvakaari{position:relative}
+/* ⚠️ `pointer-events:none`: kuva on napautettava (koko kuva / pieni),
+   eika kyltti saa syoda sita napautusta. */
+.kyltti{position:absolute;pointer-events:none;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:.35em;text-align:center;color:#3a2a16;line-height:1.1}
+.kyltti__rivi--painettu{font-weight:800;letter-spacing:.01em;
+  text-transform:uppercase;font-size:1em}
+/* Käsiala: toisen käden lisäys painetun kyltin alle. */
+.kyltti__rivi--kasiala{font-size:1.05em;font-weight:700;
+  transform:rotate(-3deg);color:#8a2b1c;
+  font-family:"Bradley Hand","Segoe Script","Comic Sans MS",cursive}
+
 /* ---------- muutoshetki (E5) ---------- */
 /* ⚠️ `position: fixed` DIALOGIN SISÄLLÄ. Hetki lisätään `#arkki`-dialogiin,
    koska `showModal()` nostaa sen selaimen ylimpään kerrokseen — bodyyn

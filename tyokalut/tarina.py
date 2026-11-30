@@ -412,11 +412,28 @@ def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
             'osa': p['osa'],
             'kuva': paivakuvat.get(p['paiva']),
             'kuvaJalkeen': jalkeenkuvat.get(p['paiva']),
+            # E6: kuvan paalle koodilla kirjoitettava kyltti (tai None).
+            'kyltti': tehtavat.get('kyltit', {}).get(str(p['paiva'])),
             # E5: 'haivytys' (oletus) tai 'zoom'. Ks. tehtavat.json/muutoshetki.
             'muutos': tehtavat.get('muutoshetki', {}).get(str(p['paiva']), 'haivytys'),
             'varapolku': p['varapolku'],
             'osat': osat,
         })
+
+    # ⚠️ KYLTIN TEKSTI ON KOPIO KASIKIRJOITUKSESTA, JA KOPIO TARVITSEE
+    # VARTIJAN. Jos kasikirjoituksen rivi muuttuu eika kyltti, kuvassa
+    # lukee eri asia kuin tarinassa — eika mikaan kaadu.
+    def siisti(x):
+        return re.sub(r'[^a-z0-9aao]', '', x.lower())
+    for p2 in paivat:
+        kyltti = tehtavat.get('kyltit', {}).get(str(p2['paiva']))
+        if not kyltti:
+            continue
+        teksti = siisti(' '.join(o['html'] for o in p2['osat'] if o['laji'] != 'vuoro'))
+        for rivi in kyltti['rivit']:
+            if siisti(rivi['teksti']) not in teksti:
+                virheet.append('luukku %d: kyltin rivi ei ole kasikirjoituksessa: %s'
+                               % (p2['paiva'], rivi['teksti']))
 
     vaiheet = []
     for v in tehtavat['vaiheet']:

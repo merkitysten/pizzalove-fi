@@ -30,7 +30,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Pizzatehtaan kadonnut sydän</title>
 <meta name="description" content="24 luukun jouluseikkailu siitä, mitä tapahtuu, kun kaikkein arvokkaimman aarteensa antaa toiselle.">
-<link rel="stylesheet" href="kalenteri.css?v=20261130a">
+<!-- ⚠️ KEVYT PWA (P9, Marko 30.11.2026 klo 10.03): kotivalikkoon
+     lisättynä kalenteri aukeaa koko ruudulle ja selain säilyttää
+     tallenteen varmemmin. ⛔ Service workeria EI tehdä joulukuussa —
+     väärin välimuistitettu kalenteri olisi pahempi kuin ei PWA:ta.
+     Kuvake on lyhty: sama merkki kuin yläpalkissa. -->
+<link rel="manifest" href="manifest.webmanifest?v=20261130b">
+<meta name="theme-color" content="#1a1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Joulukalenteri">
+<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261130b">
+<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261130b">
+<link rel="stylesheet" href="kalenteri.css?v=20261130b">
 </head>
 <body>
 
@@ -120,6 +132,11 @@
          asti tässä luki «eikä lähetä mitään minnekään». Jos lisäät
          laskuriin kentän, muuta tätä samalla. Mitä lähtee: `laske()`
          kalenteri.js:ssä. Vartija: norsu-site/tools/laskurikoe.py. -->
+    <h3>Vinkki</h3>
+    <p class="valikko__pieni">Lisää kalenteri puhelimen kotivalikkoon heti
+      alussa, niin se aukeaa koko ruudulle ja muistaa edistymisen
+      varmemmin.</p>
+
     <h3>Tietosuoja</h3>
     <p><strong>Lapsesta ei tallenneta mitään.</strong> Kalenteri ei kysy
       nimeä eikä ikää, siinä ei ole tunnusta eikä kirjautumista, eikä se
@@ -155,8 +172,8 @@
 
 <!-- tarina.js on GENEROITU: tyokalut/tarina.py lukee
      sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
-<script src="tarina.js?v=20261130a"></script>
-<script src="tehtavat.js?v=20261130a"></script>
-<script src="kalenteri.js?v=20261130a"></script>
+<script src="tarina.js?v=20261130b"></script>
+<script src="tehtavat.js?v=20261130b"></script>
+<script src="kalenteri.js?v=20261130b"></script>
 </body>
 </html>
