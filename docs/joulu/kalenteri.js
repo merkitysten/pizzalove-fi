@@ -385,10 +385,10 @@ function piirraLauta() {
   T.paikat.forEach(function (p) {
     var nappi = document.createElement('button');
     nappi.className = 'luukku';
-    var nro = document.createElement('span');
-    nro.className = 'luukku__nro';
-    nro.textContent = p.paiva;
-    nappi.appendChild(nro);
+    var nroSolmu = document.createElement('span');
+    nroSolmu.className = 'luukku__nro';
+    nroSolmu.textContent = p.paiva;
+    nappi.appendChild(nroSolmu);
     nappi.style.left = (p.x * 100) + '%';
     nappi.style.top  = (p.y * 100) + '%';
     var auki = avautunut(p.paiva);
@@ -867,11 +867,15 @@ function naytaJalkeen(sitten) {
   kuvat.appendChild(jalkeen);
   hetki.appendChild(kuvat);
 
-  var jatka = document.createElement('button');
-  jatka.type = 'button';
-  jatka.className = 'muutos__jatka';
-  jatka.textContent = 'Jatka';
-  hetki.appendChild(jatka);
+  /* ⚠️ EI `jatka`: tiedostossa on jo `function jatka()`, ja paikallinen
+     `var jatka` peittaa sen koko tasta funktiosta. Tanaan se oli
+     harmiton, mutta se on sama ansa joka kaatoi itsetestin 30.11.2026
+     (`var virta` vs. `function virta`). Vartija: osa 0. */
+  var jatkaNappi = document.createElement('button');
+  jatkaNappi.type = 'button';
+  jatkaNappi.className = 'muutos__jatka';
+  jatkaNappi.textContent = 'Jatka';
+  hetki.appendChild(jatkaNappi);
 
   var suljettu = false;
   function sulje() {
@@ -978,7 +982,7 @@ function naytaJalkeen(sitten) {
     }
   }
   hetki.addEventListener('click', sulje);
-  jatka.addEventListener('click', function (e) { e.stopPropagation(); sulje(); });
+  jatkaNappi.addEventListener('click', function (e) { e.stopPropagation(); sulje(); });
   document.addEventListener('keydown', nappain);
 
   /* ⚠️ SIIRTYMÄ ALKAA VASTA KUN KUVA ON LADATTU. Muuten häivytys ajetaan
@@ -991,7 +995,7 @@ function naytaJalkeen(sitten) {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { hetki.classList.add('muutos--kaynnissa'); });
     });
-    jatka.focus();
+    jatkaNappi.focus();
   };
   jalkeen.src = 'kuvat/' + l.kuvaJalkeen;
   arkki.appendChild(hetki);
@@ -1323,6 +1327,49 @@ function koeAjo() {
       vaite((a.getAttribute('rel') || '').indexOf('noopener') >= 0,
             'ulkoiselta linkiltä puuttuu rel="noopener": ' + mihin.slice(0, 48));
     });
+
+  /* 5f2 · VALIKON LAATIKOT JA TEKIJÄT (P22, 30.11.2026).
+     ⚠️ Martta-Kaisa Virta ei ole kalenterin tekijä vaan Pizza Loven
+     alkuperäinen kuvittaja, ja se on sovittu hänen kanssaan. Siksi hänen
+     nimensä ei saa olla tiivisteessä eikä «Tarina ja maailma» -rivillä.
+     Tämä on lupaus ihmiselle, joten se on väite eikä kommentti. */
+  var laatikot = Array.prototype.slice.call(
+    document.querySelectorAll('#valikko .valikko__laatikko'));
+  var otsikot = laatikot.map(function (d) {
+    var s1 = d.querySelector('summary span');
+    return s1 ? s1.textContent.trim() : '';
+  });
+  vaite(otsikot.join('|') === 'Tietosuoja|Aloita alusta|Tekijät',
+        'valikon laatikot ovat väärässä järjestyksessä: ' + otsikot.join('|'));
+  var tekijat = laatikot[otsikot.indexOf('Tekijät')];
+  vaite(!!tekijat, 'valikosta puuttuu Tekijät-laatikko');
+  if (tekijat) {
+    var tiiviste = tekijat.querySelector('.valikko__tiiviste');
+    vaite(!!tiiviste && tiiviste.textContent.indexOf('Marko') >= 0,
+          'Tekijät-laatikon tiiviste ei ole «Marko Blomqvist»');
+    vaite(!!tiiviste && tiiviste.textContent.indexOf('Martta') < 0,
+          'Martta-Kaisa Virran nimi on Tekijät-laatikon tiivisteessä');
+    var rivit = Array.prototype.slice.call(tekijat.querySelectorAll('p'));
+    var eka = rivit[0] ? rivit[0].textContent : '';
+    vaite(eka.indexOf('Martta') < 0,
+          'Martta-Kaisa Virran nimi on «Tarina ja maailma» -rivillä');
+    /* ⚠️ EI `virta`: tiedostossa on jo `function virta()`, ja `var virta`
+       korvasi sen ennen kuin sita kutsuttiin — koko itsetesti kaatui
+       «virta is not a function», eika yksikaan vaite ajautunut. */
+    var kuvittajaRivi = rivit.filter(function (r) {
+      return r.textContent.indexOf('Martta') >= 0; })[0];
+    vaite(!!kuvittajaRivi, 'Pizza Loven alkuperäinen kuvittaja puuttuu Tekijät-laatikosta');
+    vaite(!kuvittajaRivi || kuvittajaRivi.classList.contains('valikko__pieni'),
+          'kuvittajan rivi ei ole pienellä tekstillä (.valikko__pieni)');
+    /* Laatikko on ennen Merkitysten-logoa, ei sen jälkeen. */
+    var allek = document.querySelector('#valikko .valikko__signeeraus');
+    vaite(!!allek && (tekijat.compareDocumentPosition(allek)
+          & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+          'Tekijät-laatikko ei ole ennen Merkitysten-logoa');
+  }
+  /* Kalenterinäkymään ei tule mitään (P22). */
+  vaite(!document.querySelector('.tehdas .valikko__laatikko'),
+        'Tekijät-laatikko vuoti kalenterinäkymään');
 
   /* 5g · JOULUN VIIMEINEN TILAUSPÄIVÄ KATOAA 15.12. Lupaus joka ei enää
      pidä paikkaansa on pahempi kuin ei lupausta. */

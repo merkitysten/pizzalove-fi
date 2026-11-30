@@ -474,6 +474,43 @@ def mutaatiot():
     return virheet
 
 
+def nimitormaykset():
+    """Peittaako paikallinen `var` ylatason funktion nimen?
+
+    ⚠️ TAMA KAATOI ITSETESTIN 30.11.2026. `var virta = <elementti>`
+    kirjoitettiin funktioon, jossa myohemmin kutsuttiin ylatason
+    `function virta()`:a — `var` hoistataan koko funktioon, joten kutsu
+    sai elementin ja heitti «virta is not a function». Koko itsetesti
+    jai ajamatta, eika yksikaan vaite kertonut siita: tulos oli vain
+    «#koetulos puuttuu».
+
+    ⛔ Ei poikkeuslistaa. Kun tama kirjoitettiin, osumia oli kaksi
+    (`nro`, `jatka`), ja ne nimettiin uudelleen — lista olisi
+    vaimentanut juuri sen mita vartioidaan.
+    ⓘ Shadowing on laillista JavaScriptia, ja osa osumista voi olla
+    taysin harmittomia. Se ei ole peruste paastaa niita lapi: nimen
+    vaihtaminen on halvempaa kuin sen todistaminen, ettei kutsua tule.
+    """
+    virheet = []
+    for tiedosto in ('kalenteri.js', 'tehtavat.js'):
+        polku = os.path.join(SIVU, tiedosto)
+        if not os.path.isfile(polku):
+            continue
+        with open(polku, encoding='utf-8') as f:
+            s = f.read()
+        puhdas = re.sub(r'/\*.*?\*/', '', s, flags=re.S)
+        puhdas = re.sub(r'//[^\n]*', '', puhdas)
+        ylataso = set(re.findall(r'^function\s+([A-Za-z_$][\w$]*)', puhdas, re.M))
+        for m in re.finditer(r'\bvar\s+([A-Za-z_$][\w$]*)', puhdas):
+            if m.group(1) in ylataso:
+                rivi = puhdas[:m.start()].count('\n') + 1
+                virheet.append('%s: `var %s` peittaa ylatason funktion (noin rivi %d)'
+                               % (tiedosto, m.group(1), rivi))
+    print('Nimitormaykset: %s'
+          % ('\U0001f534 %d' % len(virheet) if virheet else 'OK'))
+    return virheet
+
+
 def ankkurit():
     """Osuuko jokainen mutaatio koodiin — ILMAN Chromea, sekunnissa.
 
@@ -502,12 +539,18 @@ def ankkurit():
 
 
 def main():
+    if '--nimet' in sys.argv:
+        virheet = nimitormaykset()
+        for v in virheet:
+            print('   \U0001f534 %s' % v)
+        return 1 if virheet else 0
     if '--ankkurit' in sys.argv:
         virheet = ankkurit()
         for v in virheet:
             print('   \U0001f534 %s' % v)
         return 1 if virheet else 0
-    virheet = list(osa1())
+    virheet = nimitormaykset()
+    virheet += list(osa1())
     v2, _ = osa2()
     virheet += v2
     virheet += osa3()
