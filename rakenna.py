@@ -340,11 +340,19 @@ def valikkolippu(k, lisaluokka='', paikanpitaja=True, polku='../kuvat/liput/'):
 
 def ylaosa(t, sivu, kaikki):
     ui = t['ui']
-    nav = [('index.html', ui['nav_etusivu'], 'etusivu'),
-           (sivutiedosto('korttipeli', t['lang']), ui['nav_korttipeli'], 'korttipeli'),
-           ('lautapeli.html', ui['nav_lautapeli'], 'lautapeli'),
-           ('essen-2026.html', 'Essen 2026', 'essen'),
-           ('../play/?kieli=' + t['lang'], ui['nav_pelaa'], 'pelaa')]
+    nav = [('index.html', ui['nav_etusivu'], 'etusivu')]
+    # Joulukalenteri heti Etusivun jalkeen (Marko 30.11.2026, P23 kohta 3).
+    # ⚠️ YKSI POISTO RIITTAA JOULUN JALKEEN: valilehti ja etusivun banneri
+    #    syntyvat SAMASTA avaimesta `etusivu.joulu`, joten sen poistaminen
+    #    sisalto/fi.json:ista vie molemmat. Ei paivamaaraehtoa koodiin —
+    #    rakenna.py ei lue kelloa, ja sivusto rakennetaan kerran: ehto
+    #    kertoisi vain siita paivasta jona ajo satuttiin tekemaan.
+    if ui.get('nav_joulu') and t['etusivu'].get('joulu'):
+        nav.append((t['etusivu']['joulu']['url'], ui['nav_joulu'], 'joulu'))
+    nav += [(sivutiedosto('korttipeli', t['lang']), ui['nav_korttipeli'], 'korttipeli'),
+            ('lautapeli.html', ui['nav_lautapeli'], 'lautapeli'),
+            ('essen-2026.html', 'Essen 2026', 'essen'),
+            ('../play/?kieli=' + t['lang'], ui['nav_pelaa'], 'pelaa')]
     # Varainhankinta on vain suomeksi, joten välilehti näkyy vain kielillä joilla avain on.
     if ui.get('nav_varainhankinta') and t['etusivu'].get('varainhankinta'):
         nav.append((t['etusivu']['varainhankinta']['url'], ui['nav_varainhankinta'], 'varainhankinta'))
@@ -698,15 +706,19 @@ def joulu_banneri(s):
     Sama kuvio kuin `varainhankinta_osio`lla: puuttuva avain = ei osiota,
     ei haaraa koodissa.
 
-    ⚠️ Kuva on sivuston OMA `kansi-winter.webp` (760 × 570, 53 kt).
-    Kalenterin päiväkuvat ovat pystymallisia ja 380 kt kappale — niistä
-    etusivulle rajattu 84 px:n kuvake maksaisi latauksessa kymmenkertaisesti
-    eikä näyttäisi miltään."""
+    ⚠️ KUVA VAIHTUI 30.11.2026 (Marko, P23 kohta 2). Tässä oli sivuston oma
+    `kansi-winter.webp` eli PELIPAKETIN KANSI, ja se oli 84 px:n kuvakkeena
+    postimerkki: kalenterista se ei kertonut mitään. Tilalla on kalenterin
+    oma `joulu-banneri.webp` (760 × 475, 115 kt, Basso ja Poksi lyhdyn
+    kanssa) KOKO LEVEYDELTÄ tekstin yläpuolella.
+
+    ⚠️ Kalenterin päiväkuvia tähän ei saa ottaa: ne ovat pystymallisia ja
+    380 kt kappale, eli kymmenkertainen lataus tästä hyödystä."""
     v = s.get('joulu')
     if not v:
         return ''
-    return '''<a class="pelaa-banneri" href="%s" style="margin-top:24px">
-  <img src="../kuvat/kansi-winter.webp" width="760" height="570" alt="">
+    return '''<a class="pelaa-banneri pelaa-banneri--joulu" href="%s" style="margin-top:24px">
+  <img src="../kuvat/joulu-banneri.webp" width="760" height="475" alt="">
   <div>
     <strong>%s</strong>
     <span>%s</span>

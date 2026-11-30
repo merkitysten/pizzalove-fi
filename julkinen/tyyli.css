@@ -338,6 +338,17 @@ ul.lista li,ol.lista li{margin:4px 0}
 .pelaa-banneri span:not(.nappi){display:block;font-size:15px;color:var(--soft);margin-top:4px}
 .pelaa-banneri .nappi{margin-top:10px;opacity:1;display:inline-flex;font-size:16px}
 
+/* 🎄 JOULUKALENTERIN BANNERI (Marko 30.11.2026, P23 kohta 2): kuva KOKO
+ * LEVEYDELTÄ tekstin yläpuolella, ei 84 px:n kuvakkeena vasemmalla. Kuva on
+ * vaakamallinen (760 × 475), ja kuvakkeena siitä ei nähnyt mitään.
+ * ⚠️ TARKKUUS EIKÄ JÄRJESTYS: `.pelaa-banneri img` (0,1,1) on yhtä tarkka
+ *    kuin `.pelaa-banneri--joulu img`, joten 84 px voittaisi pelkällä
+ *    tiedostojärjestyksellä — ja lohkon siirtäminen vain siirtäisi ansan.
+ *    Siksi kuvasäännössä on kaksi luokkaa (0,2,1). */
+.pelaa-banneri--joulu{grid-template-columns:1fr;gap:0;padding:0;overflow:hidden}
+.pelaa-banneri.pelaa-banneri--joulu img{display:block;width:100%;height:auto}
+.pelaa-banneri--joulu > div{padding:16px 18px 18px}
+
 /* Kauppaan ohjaava laatikko (18.10.2026): etusivun "Lisää peliä?" ja pelisivujen
  * loppu, jossa tarjotaan toista peliä. Vaalea pinta, ettei sekoitu oranssiin pelaa-banneriin. */
 .kauppa-banneri{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;
