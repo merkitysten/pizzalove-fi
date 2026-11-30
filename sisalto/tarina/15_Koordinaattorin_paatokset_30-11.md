@@ -153,18 +153,31 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 - Tekstitön pohja käännösversioita varten on kalenterikansiossa: `kuvitukset/some_kuva/joulu-jako-pohja-tekstiton.jpg` (ilman logoja). Alkuperäiset ChatGPT-kuvat ovat samassa kansiossa.
 - Tarkista julkaisun jälkeen Facebookin Sharing Debuggerilla, että uusi kuva näkyy (Facebook muistaa vanhan kuvan, kunnes sivu haetaan uudelleen).
 
+**P16. Etusivun opastus: ei selostustekstiä, vaan ensikäynnin ponnahdus ja sykkivät valot (Marko 30.11. klo 11.46). Tee ennen 1.12. klo 00.**
+1. **Kalenterinäkymään ei tule selitystekstiä.** Kuvan alle ei lisätä rivejä. Marraskuun rivi "Ensimmäinen luukku aukeaa 1. joulukuuta." saa jäädä, koska se katoaa itsestään.
+2. **Ensikäynnin ponnahdusikkuna.** Näkyy kerran, ensimmäisellä käynnillä, ja sulkeutuu napista tai taustaa napauttamalla. Tieto "nähty" tallennetaan kalenterin omaan edistymisavaimeen (toiminnallinen tieto kuten edistyminen, ei mittausta). "Aloita alusta" nollaa sen. Teksti:
+   - **Tervetuloa pizzatehtaaseen!**
+   - Joka päivä tehtaassa syttyy uusi valo. Etsi se kuvasta ja napauta.
+   - Lyhdystä löydät valikon.
+   - Nappi: **Etsitään!**
+   - Ennen 1.12. toinen rivi on: "Ensimmäinen valo syttyy 1. joulukuuta." (sama ehto kuin A5).
+   - Tyyli kuten valikko (vaalea kortti). Ei logoja, ei muuta tekstiä.
+3. **Lyhtyvalikko sykkii.** Pehmeä kultainen loimu, joka voimistuu ja himmenee (noin 2 s sykli). Sykkii, kunnes valikko on avattu kerran tällä laitteella. Sen jälkeen lyhty hehkuu hiljaa ilman sykettä. Tieto tallennetaan samaan edistymisavaimeen.
+4. **Tämän päivän luukku sykkii, mutta ei paljasta itseään heti.** Ensimmäiset noin 4 sekuntia ei mitään, jotta lapsi ehtii etsiä. Sitten hidas hehkun sykintä (noin 2,5 s sykli) luukun omalla valolla. Ei numeroa, nuolta eikä rengasta. Syke loppuu, kun päivän luukku on avattu. Luukussa 1 sykkii Basson lyhty. `prefers-reduced-motion`: paikallaan oleva hehku sykkeen sijaan.
+5. **Yläpalkin otsikko on kirjainkuva.** `julkinen/joulu/kuvat/otsikko.webp` (800 × 267, läpinäkyvä, valmis). Korvaa tekstin "Joulupizzan salaisuus" yläpalkissa. `alt="Joulupizzan salaisuus"`. Puhelimessa kuva saa kaiken tilan logon ja lyhdyn välissä (noin 200–230 px leveä), ja se voi olla korkeampi kuin nykyinen teksti. Sivu on vain suomeksi; muunkielinen versio saa oman kirjainkuvansa.
+
+**P17. Valikko ja liiketoiminta (Marko 30.11. klo 11.46). Tee tällä viikolla.**
+1. **Ulkoiset linkit avautuvat uuteen välilehteen** (`target="_blank" rel="noopener"`): kauppa, pizzalove.fi, merkitysten.fi.
+2. **"Osta Pizza Love" vie suoraan Pizza Love -tuotteeseen**, ei kaupan etusivulle. Selvitä tuotesivun osoite merkitysten.fi/shop-sivulta. Linkkiin `?utm_source=joulukalenteri&utm_medium=valikko`. Tämä ei tallenna laitteelle mitään.
+3. **"Jaa kalenteri" -nappi valikkoon** (Web Share API: otsikko "Joulupizzan salaisuus", osoite https://pizzalove.fi/joulu/). Jos jakaminen ei ole tuettu, kopioi linkki ja näytä "Linkki kopioitu".
+4. **Joulun viimeinen tilauspäivä** ostonapin viereen. Odottaa päivää Markolta.
+5. **Kotivalikkovinkkiin ohje:** "iPhone: Jaa → Lisää Koti-valikkoon. Android: ⋮ → Lisää aloitusnäyttöön."
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
-- **Etusivun ja valikon kehitysehdotukset 30.11. klo 11.45** (koordinaattorin tarkastus, puhelinkoko ja tietokone). Odottavat Markon päätöstä, älä toteuta ennen sitä:
-  1. Tämän päivän luukku ei erotu: luukku 1 on lyhty ilman numeroa ja ilman liikettä, eikä etusivulla kerrota, mitä tehdä. Ehdotus: hehkuva pulssi tämän päivän luukkuun ja kuvan alle yksi rivi, esim. "Etsi kuvasta hehkuva luukku ja napauta sitä."
-  2. Linkin kautta tuleva vanhempi ei näe etusivulla mitään selitystä (esittely on vain valikossa). Ehdotus: kuvan alle lyhyt rivi, esim. "Ilmainen joulukalenteri lapselle. Yksi luukku päivässä, noin 5 minuuttia yhdessä."
-  3. Lyhty ei näytä valikolta ensikertalaiselle. Ehdotus: lyhty sykähtää kerran ensimmäisellä käynnillä tai sen alla on pieni teksti "Valikko".
-  4. "Osta Pizza Love" vie kaupan etusivulle. Ehdotus: suoraan Pizza Love -tuotteeseen, ja linkkiin `?utm_source=joulukalenteri` (ei tallenna laitteelle mitään), jotta kaupasta näkee kalenterin tuomat ostot. Lisäksi joulun viimeinen tilauspäivä näkyviin.
-  5. Valikkoon "Jaa kalenteri" -nappi (Web Share, varalla linkin kopiointi). Jokainen jako on ilmaista markkinointia.
-  6. Ulkoiset linkit (kauppa, pizzalove.fi, merkitysten.fi) avautuvat samaan välilehteen, jolloin lapsen kalenteri katoaa. Ehdotus: uuteen välilehteen.
-  7. Kotivalikkovinkkiin konkreettinen ohje: iPhone "Jaa → Lisää Koti-valikkoon", Android "⋮ → Lisää aloitusnäyttöön".
-  8. Tietokoneella kuva on pieni keskellä ja sivut tyhjinä. Ei kiireellinen.
+- **Joulun viimeinen tilauspäivä** valikkoon ostonapin viereen (P17 kohta 4): Marko kertoo päivän.
+- Tietokonenäkymä (kuva pieni keskellä, reunat tyhjinä): ei kiireellinen, joulukuun aikana.
 
 ## Coden ehdotuksista: mitä voi aloittaa heti
 
