@@ -1246,6 +1246,10 @@ Viimein Basso ja Poksi palasivat tehtaalle.
 
 Kaikki olivat kokoontuneet pitkän pöydän ääreen.
 
+Kokki kantoi pöytään pizzan jokaiselle, ja jokainen pizza oli erilainen.
+
+– Toiveen mukaan! hän hihkaisi.
+
 Pahvi oli säästänyt heille viimeisen palan sydämenmuotoisesta pizzastaan.
 
 Basso nosti sen korkealle.
