@@ -218,6 +218,15 @@ body{
 .muutos__jatka:hover{background:rgba(255,197,61,.24)}
 .muutos__jatka:focus-visible{outline:3px solid var(--kulta);outline-offset:3px}
 
+/* ---------- valikon kauppa ja jakaminen (P17) ---------- */
+.valikko__tilaus{font-size:13px;line-height:1.5;color:var(--oranssi);
+  font-weight:700;margin:9px 0 0;text-align:center}
+.valikko__tilaus[hidden]{display:none}
+.valikko__jaa{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:14px}
+.valikko__jaa .nappi{flex:0 0 auto}
+.valikko__jaaviesti{font-size:13px;font-weight:700;color:#17893f}
+
 /* ---------- ensikäynnin opastus (P16) ---------- */
 .opastus{border:0;padding:0;background:transparent;color:var(--musta);
   max-width:360px;width:calc(100% - 32px);margin:auto;border-radius:18px}

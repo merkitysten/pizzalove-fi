@@ -282,6 +282,41 @@ function kytkeValikko() {
     lapsi.appendChild(v);
   }
 
+  /* P17.4 · JOULUN VIIMEINEN TILAUSPÄIVÄ. ⚠️ Rivi katoaa 15.12.: lupaus
+     joka ei enää pidä paikkaansa on pahempi kuin ei lupausta. Ehto
+     luetaan samasta `nyt()`-funktiosta kuin luukkujen aukeaminen, joten
+     `?paiva=` testaa myös tämän. */
+  kytkeTilausrivi();
+
+  /* P17.3 · JAA KALENTERI. Web Share avaa puhelimen oman jakovalikon;
+     jos sitä ei ole, linkki kopioidaan leikepöydälle. ⚠️ Kumpikaan ei
+     tallenna laitteelle mitään eikä kerro meille kenellekään jaettiin. */
+  var jaa = document.getElementById('jaaNappi');
+  var jaaViesti = document.getElementById('jaaViesti');
+  if (jaa) {
+    jaa.addEventListener('click', function () {
+      var osoite = 'https://pizzalove.fi/joulu/';
+      var tiedot = { title: 'Joulupizzan salaisuus', url: osoite };
+      if (navigator.share) {
+        navigator.share(tiedot).catch(function () {});
+        return;
+      }
+      var kerro = function (teksti) {
+        if (!jaaViesti) return;
+        jaaViesti.textContent = teksti;
+        setTimeout(function () { jaaViesti.textContent = ''; }, 2600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(osoite)
+          .then(function () { kerro('Linkki kopioitu'); })
+          .catch(function () { kerro(osoite); });
+      } else {
+        // Vanha selain: näytetään osoite, jotta sen voi kopioida käsin.
+        kerro(osoite);
+      }
+    });
+  }
+
   var alusta = document.getElementById('alustaNappi');
   var vahvistus = document.getElementById('alustaVahvistus');
   var kylla = document.getElementById('alustaKylla');
@@ -959,11 +994,18 @@ function paata() {
     kortti.innerHTML =
       '<h3>Tehtaan tarina jatkuu pöydällä</h3>'
       + '<p>Basso ja Poksi pelaavat mielellään uudelleen — nyt sinun kanssasi.</p>'
+      /* ⚠️ MYÖS NÄMÄ UUTEEN VÄLILEHTEEN (P17). Loppukortti tulee vasta
+         koko tarinan jälkeen, mutta lapsi voi yhä haluta palata siihen
+         — eikä kauppa saa viedä kalenteria pois. Vartija löysi nämä:
+         ne olivat jääneet, koska ne syntyvät koodissa eivätkä HTML:ssä. */
       + '<p class="loppukortti__linkit">'
-      + '<a href="https://pizzalove.fi">Tutustu Pizza Love -peleihin</a>'
-      + '<a href="https://merkitysten.fi/shop/">Kauppaan</a></p>'
+      + '<a href="https://pizzalove.fi" target="_blank" rel="noopener">'
+      + 'Tutustu Pizza Love -peleihin</a>'
+      + '<a href="https://merkitysten.fi/tuote/pizza-love-korttipeli/'
+      + '?utm_source=joulukalenteri&amp;utm_medium=loppukortti" '
+      + 'target="_blank" rel="noopener">Kauppaan</a></p>'
       + '<p class="loppukortti__nimi">'
-      + '<a href="https://merkitysten.fi" aria-label="Merkitysten">'
+      + '<a href="https://merkitysten.fi" target="_blank" rel="noopener" aria-label="Merkitysten">'
       + '<img src="kuvat/merkitysten-logo.svg" alt="" width="314" height="110"></a></p>';
     virta().appendChild(kortti);
   }
@@ -1248,6 +1290,37 @@ function koeAjo() {
   par.get = hakuP16;
   tila.avatut = pAvatutP16;
   piirraLauta();
+
+  /* 5f · ULKOISET LINKIT AVAUTUVAT UUTEEN VÄLILEHTEEN (P17). Kalenteri
+     on kesken: saman välilehden vievä linkki veisi lapsen paikan
+     tarinassa. `rel="noopener"` on turvallisuussyy. */
+  Array.prototype.slice.call(document.querySelectorAll('a[href^="http"]'))
+    .forEach(function (a) {
+      var mihin = a.getAttribute('href') || '';
+      vaite(a.getAttribute('target') === '_blank',
+            'ulkoinen linkki vie saman välilehden pois: ' + mihin.slice(0, 48));
+      vaite((a.getAttribute('rel') || '').indexOf('noopener') >= 0,
+            'ulkoiselta linkiltä puuttuu rel="noopener": ' + mihin.slice(0, 48));
+    });
+
+  /* 5g · JOULUN VIIMEINEN TILAUSPÄIVÄ KATOAA 15.12. Lupaus joka ei enää
+     pidä paikkaansa on pahempi kuin ei lupausta. */
+  var tilaus = document.getElementById('tilausRivi');
+  vaite(!!tilaus, 'tilausriviä ei ole');
+  if (tilaus) {
+    var hakuP17 = par.get;
+    var paivana = function (pv) {
+      par.get = function (k) { return k === 'paiva' ? pv : (k === 'kaikki' ? null : hakuP17.call(par, k)); };
+      kytkeTilausrivi();
+      var nakyy = !tilaus.hidden;
+      par.get = hakuP17;
+      return nakyy;
+    };
+    vaite(paivana('14') === true, 'tilausrivi ei näy 14. joulukuuta');
+    vaite(paivana('15') === false, 'tilausrivi näkyy vielä 15. joulukuuta');
+    vaite(paivana('24') === false, 'tilausrivi näkyy jouluaattona');
+    kytkeTilausrivi();
+  }
 
   // 6 · käyttöliittymän teksteissä ei saa olla sanaa «väärin»
   var teksti = document.body.innerText || '';
@@ -1751,6 +1824,15 @@ function kirjoitusKoe() {
                                     : '✅ kaikki kunnossa')
     + '\nAjettuja väitteitä: ' + vaitteita;
   document.body.appendChild(pre);
+}
+
+/* P17.4 · JOULUN VIIMEINEN TILAUSPÄIVÄ. Omana funktionaan, jotta sen
+   voi mitata eri päivillä — ehto on sama `nyt()` kuin luukuilla. */
+function kytkeTilausrivi() {
+  var rivi = document.getElementById('tilausRivi');
+  if (!rivi) return;
+  var n = nyt();
+  rivi.hidden = !((n.getMonth() === 10) || (n.getMonth() === 11 && n.getDate() <= 14));
 }
 
 /* ------------------------------------------------- ensikäynnin opastus */

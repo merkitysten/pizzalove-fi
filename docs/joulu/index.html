@@ -37,14 +37,14 @@
      tallenteen varmemmin. ⛔ Service workeria EI tehdä joulukuussa —
      väärin välimuistitettu kalenteri olisi pahempi kuin ei PWA:ta.
      Kuvake on lyhty: sama merkki kuin yläpalkissa. -->
-<link rel="manifest" href="manifest.webmanifest?v=20261130d">
+<link rel="manifest" href="manifest.webmanifest?v=20261130e">
 <meta name="theme-color" content="#1a1030">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Joulukalenteri">
-<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261130d">
-<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261130d">
-<link rel="stylesheet" href="kalenteri.css?v=20261130d">
+<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261130e">
+<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261130e">
+<link rel="stylesheet" href="kalenteri.css?v=20261130e">
 </head>
 <body>
 
@@ -52,14 +52,14 @@
      valikon takana, eikä luukkujen sisällä ole linkkejä. Esittelylause ja
      alalaidan linkit poistettiin 29.11.2026 tällä periaatteella. -->
 <header class="palkki">
-  <a class="palkki__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
+  <a class="palkki__pl" href="https://pizzalove.fi" target="_blank" rel="noopener" aria-label="Pizza Love">
     <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
   </a>
   <!-- ⚠️ KIRJAINKUVA, EI TEKSTI (P16, Marko 30.11.2026). `alt` kantaa
        nimen, joten hakukone ja ruudunlukija saavat sen entiseen tapaan.
        Sivu on vain suomeksi; muunkielinen saa oman kirjainkuvansa. -->
   <h1 class="palkki__nimi">
-    <img src="kuvat/otsikko.webp?v=20261130d" alt="Joulupizzan salaisuus"
+    <img src="kuvat/otsikko.webp?v=20261130e" alt="Joulupizzan salaisuus"
          width="800" height="267">
   </h1>
   <!-- ⚠️ LYHTY ON VALIKKONAPPI (E1, Marko 30.11.2026). Ennen tässä oli
@@ -87,7 +87,8 @@
     <img class="tehdas__kuva" id="tausta" alt="Pizzatehdas" width="1024" height="1536">
     <!-- luukut lisätään tähän kalenteri.js:ssä -->
     <!-- Signeeraus: pieni ja kuvan päällä, ei saa peittää luukkua. -->
-    <a class="signeeraus" href="https://merkitysten.fi" aria-label="Merkitysten">
+    <a class="signeeraus" href="https://merkitysten.fi" target="_blank"
+       rel="noopener" aria-label="Merkitysten">
       <img src="kuvat/merkitysten-logo-valkoinen.svg" alt="" width="314" height="110">
     </a>
   </div>
@@ -134,7 +135,7 @@
          30.11.2026). Viiri roikkui arkin yläpuolella negatiivisella
          marginaalilla, ja arkin pyöristetty yläreuna LEIKKASI sen.
          Riippuva viiri on painotuotteen kuvio; tässä se on tunniste. -->
-    <a class="valikko__pl" href="https://pizzalove.fi" aria-label="Pizza Love">
+    <a class="valikko__pl" href="https://pizzalove.fi" target="_blank" rel="noopener" aria-label="Pizza Love">
       <img src="kuvat/pizza-love-viiri.webp" alt="" width="340" height="322">
     </a>
     <div class="valikko__lapsi" id="valikkoLapsi"></div>
@@ -144,12 +145,30 @@
       auttaa Bassoa ja Poksia ratkomaan tehtaan arvoituksia. Kalenteri perustuu
       Merkitysten pedagogiikkaan: lapsi ajattelee itse, eikä mitään vastausta
       arvioida vääräksi.</p>
-    <p><a class="valikko__linkki" href="https://merkitysten.fi">Lue lisää</a></p>
+    <p><a class="valikko__linkki" href="https://merkitysten.fi" target="_blank" rel="noopener">Lue lisää</a></p>
 
+    <!-- ⚠️ ULKOISET LINKIT UUTEEN VÄLILEHTEEN (P17). Kalenteri on kesken:
+         jos linkki vie saman välilehden pois, lapsi menettää paikkansa
+         tarinassa. `rel="noopener"` on turvallisuussyy, ei tyyliasia.
+         ⚠️ Ostolinkki vie TUOTTEESEEN eikä kaupan etusivulle. Valinta on
+         korttipeli: se on sisäänheittotuote ja sama mekaniikka kuin
+         kalenterissa. Lautapeli ja paketti löytyvät pizzalove.fi:stä,
+         johon ylempi linkki vie. -->
     <ul class="valikko__linkit">
-      <li><a href="https://pizzalove.fi">Tutustu Pizza Love -peleihin</a></li>
-      <li><a href="https://merkitysten.fi/shop/">Osta Pizza Love</a></li>
+      <li><a href="https://pizzalove.fi" target="_blank" rel="noopener">Tutustu Pizza Love -peleihin</a></li>
+      <li><a href="https://merkitysten.fi/tuote/pizza-love-korttipeli/?utm_source=joulukalenteri&amp;utm_medium=valikko"
+             target="_blank" rel="noopener">Osta Pizza Love</a></li>
     </ul>
+    <!-- Näytetään vain 14.12. asti; sen jälkeen lupaus ei pitäisi paikkaansa.
+         Ehto on sama `nyt()` kuin luukuilla, joten `?paiva=` testaa myös tämän. -->
+    <p class="valikko__tilaus" id="tilausRivi" hidden>Tilaa 14.12. mennessä,
+      niin ehtii jouluksi.</p>
+
+    <!-- P17.3 · Jakaminen on vanhemman teko, ei lapsen: siksi valikossa. -->
+    <p class="valikko__jaa">
+      <button type="button" class="nappi nappi--kevyt" id="jaaNappi">Jaa kalenteri</button>
+      <span class="valikko__jaaviesti" id="jaaViesti" role="status"></span>
+    </p>
 
     <!-- ⚠️ TÄMÄ TEKSTI JA KOODI EIVÄT SAA AJAUTUA ERILLEEN. Kalenteri
          sai nimettömän laskurin 30.11.2026 (Marko: «olisi tärkeä tieto
@@ -161,6 +180,9 @@
     <p class="valikko__pieni">Lisää kalenteri puhelimen kotivalikkoon heti
       alussa, niin se aukeaa koko ruudulle ja muistaa edistymisen
       varmemmin.</p>
+    <p class="valikko__pieni"><strong>iPhone:</strong> Jaa → Lisää
+      Koti-valikkoon. <strong>Android:</strong> ⋮ → Lisää
+      aloitusnäyttöön.</p>
 
     <!-- ⚠️ AVATTAVA, EI PIILOTETTU (Marko 30.11.2026: «ettei tule niin
          raskaan oloista valikkonäkymää»). Tiivistelmä näkyy aina, joten
@@ -215,7 +237,7 @@
     <!-- Merkitysten allekirjoitus valikon lopussa: tuotteen omistaja
          kerrotaan kerran, ja siinä missä se kuuluu. -->
     <p class="valikko__signeeraus">
-      <a href="https://merkitysten.fi" aria-label="Merkitysten">
+      <a href="https://merkitysten.fi" target="_blank" rel="noopener" aria-label="Merkitysten">
         <img src="kuvat/merkitysten-logo.svg" alt="" width="314" height="110">
       </a>
     </p>
@@ -225,8 +247,8 @@
 
 <!-- tarina.js on GENEROITU: tyokalut/tarina.py lukee
      sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
-<script src="tarina.js?v=20261130d"></script>
-<script src="tehtavat.js?v=20261130d"></script>
-<script src="kalenteri.js?v=20261130d"></script>
+<script src="tarina.js?v=20261130e"></script>
+<script src="tehtavat.js?v=20261130e"></script>
+<script src="kalenteri.js?v=20261130e"></script>
 </body>
 </html>

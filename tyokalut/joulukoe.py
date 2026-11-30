@@ -332,6 +332,18 @@ MUTAATIOT = [
     # kauppalinkkien vieressa.
     # P16 (Marko 30.11.2026): ensikaynnin opastus nakyy KERRAN. Jos
     # merkinta jaa tekematta, se aukeaa joka latauksella.
+    # P17 (30.11.2026): ulkoinen linkki ei saa viedä kalenteria pois
+    # kesken tarinan, ja tilauslupaus katoaa 15.12.
+    ('ulkoinen linkki vie kalenterin pois',
+     'index.html',
+     '<li><a href="https://pizzalove.fi" target="_blank" rel="noopener">Tutustu',
+     '<li><a href="https://pizzalove.fi">Tutustu'),
+
+    ('tilausrivi jaa nakyviin joulun jalkeenkin',
+     'kalenteri.js',
+     "  rivi.hidden = !((n.getMonth() === 10) || (n.getMonth() === 11 && n.getDate() <= 14));",
+     '  rivi.hidden = false;'),
+
     ('opastus aukeaa joka kerta',
      'kalenteri.js',
      "  merkitseOpastus('tervetuloa');",
