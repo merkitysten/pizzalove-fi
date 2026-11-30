@@ -684,6 +684,16 @@ body{
 /* Valittu pala nousee selvästi: aiemmin eroa ei juuri nähnyt. */
 .pala--valittu{transform:scale(1.22) !important;
   box-shadow:0 8px 18px rgba(0,0,0,.3);background:#fff4e2}
+/* ⚠️ RAAHAUS NAPAUTUKSEN RINNALLA (Marko 30.11.2026). Haamu on <body>:n
+   lapsi eika arkin, koska arkki on <dialog> ja sen sisalla oleva
+   `position:fixed` rajautuisi arkin omaan vieritykseen. */
+.pala--vedossa{opacity:.3}
+.pala-haamu{position:fixed;z-index:60;pointer-events:none;
+  transform:translate(-50%,-50%) scale(1.15);line-height:0;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+/* Kohde kertoo mihin pala on menossa — ilman sita veto on arvausta. */
+.pizza--kohde{transform:scale(1.1)}
+.pizza--kohde circle:first-child{stroke:var(--oranssi);stroke-width:4}
 .pizzat{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .pizza{cursor:pointer;border:0;background:none;padding:2px;line-height:0;
   border-radius:50%;transition:transform .18s ease}

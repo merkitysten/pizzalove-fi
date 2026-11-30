@@ -1434,6 +1434,7 @@ function koeAjo() {
     vaite(hetkiMitattu, 'muutoshetkea ei mitattu kertaakaan — onko ajastin palannut?');
     vaite(koukkuMitattu, 'kertojan koukkua ei mitattu kertaakaan');
     vaite(jakoMitattu, 'luukun 8 kolmea syöttötapaa ei mitattu kertaakaan');
+    vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')
@@ -1555,7 +1556,7 @@ function koeAjo() {
      kuutena palana — lapsi, joka laskee palat, sai kuusi. Mitataan KESKEN
      kävelyn: valmiit kymppipizzat ovat näkyvissä vain silloin. */
   var viimeRepliikki = null, repliikkiMitattu = false, tuotosMitattu = false;
-  var linkkiMitattu = false, korttiMitattu = false;
+  var linkkiMitattu = false, korttiMitattu = false, vetoMitattu = false;
   var kymppiMitattu = false;
   function kymppikuva(paiva) {
     Array.prototype.slice.call(sisus.querySelectorAll('.valmispizza'))
@@ -1791,6 +1792,54 @@ function koeAjo() {
               'luukku 4: väärästä siirrosta sanotaan «väärin»: ' + (pal || {}).textContent);
         palat[0].click();        // vapauta valinta
         tehty = true;
+      }
+      /* ⚠️ RAAHAUS ON MITATTAVA ERIKSEEN (Marko 30.11.2026: «molempi
+         parempi», ja nimenomaan tasta luukusta). Kavelija napauttaa,
+         joten lapimeno ei kerro raahauksesta mitaan — ja jos se lakkaa
+         toimimasta, mikaan ei kaadu. */
+      if (!tehty && !nyky.vetoMitattu) {
+        nyky.vetoMitattu = true;
+        vetoMitattu = true;
+        var vetoKohde = uudet('.pizza').filter(function (x) {
+          var k = x.getAttribute('data-kulma');
+          return k === '' || parseInt(k, 10) === maara;
+        })[0];
+        if (vetoKohde) {
+          /* ⚠️ RAAHAUS ON MAHDOTONTA, JOS KOHDE EI OLE RUUDULLA.
+             `elementFromPoint` palauttaa ruudun ulkopuolelta `null`, ja
+             niin tekee myos lapsen sormi: 28 palaa + kolme pizzaa on
+             pidempi kuin puhelimen ruutu. Tarttuva pizzarivi
+             (`.pizzat{position:sticky}`) on se, joka pitaa kohteen
+             nakyvissa — ja siksi se on oma vaitteensa eika oletus. */
+          palat[0].scrollIntoView({ block: 'center' });
+          var pr = vetoKohde.getBoundingClientRect();
+          var lr = palat[0].getBoundingClientRect();
+          vaite(pr.bottom > 0 && pr.top < window.innerHeight
+                && lr.bottom > 0 && lr.top < window.innerHeight,
+                'luukku 4: pizzat ja palat eivät ole ruudulla yhtä aikaa — palaa ei voi raahata');
+          var pala0 = palat[0];
+          var vosoitin = function (tyyppi, x, y) {
+            pala0.dispatchEvent(new PointerEvent(tyyppi, {
+              clientX: x, clientY: y, bubbles: true, cancelable: true,
+              pointerId: 2, pointerType: 'mouse'
+            }));
+          };
+          var haamu = function () { return !!document.querySelector('.pala-haamu'); };
+          var ennenPaloja = palat.length;
+          vosoitin('pointerdown', lr.left + lr.width / 2, lr.top + lr.height / 2);
+          /* ⚠️ MITTAA LIIKE, EI PAINALLUSTA — sama oppi kuin luukussa 8.
+             Ja painalluksesta alkava veto olisi oma vikansa: palarivi
+             vierii, ja silloin sita ei voisi enaa vierittaa sormella. */
+          vaite(!haamu(),
+                'luukku 4: pelkka painallus aloittaa vedon — palariviä ei voi enää vierittää');
+          vosoitin('pointermove', pr.left + pr.width / 2, pr.top + pr.height / 2);
+          vaite(haamu(), 'luukku 4: sormen liike ei aloita vetoa (raahaus rikki)');
+          vosoitin('pointerup', pr.left + pr.width / 2, pr.top + pr.height / 2);
+          vaite(!haamu(), 'luukku 4: vedon haamu jäi ruudulle');
+          vaite(uudet('.pala').length === ennenPaloja - 1,
+                'luukku 4: raahattu pala ei päätynyt pizzaan');
+          tehty = true;
+        }
       }
       if (!tehty) {
         palat[0].click();

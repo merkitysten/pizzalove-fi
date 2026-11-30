@@ -350,6 +350,20 @@ MUTAATIOT = [
 
     # Luukku 8 (30.11.2026): lapsi leikkaa palan kahtia. Raahaus, napautus
     # ja nappaimisto ovat kaikki omia reittejaan — Marko: «molempi parempi».
+    # ⚠️ Luukku 4 sai raahauksen jalkikateen (Marko 30.11.2026), ja se on
+    #    juuri se luukku josta han puhui. Kaksi mutaatiota: veto ei ala
+    #    liikkeesta, ja veto alkaa jo painalluksesta — jalkimmainen olisi
+    #    korjaus joka rikkoo palarivin vierityksen.
+    ('luukussa 4 ei voi raahata',
+     'tehtavat.js',
+     'if (veto.hiiri && matka > KYNNYS) aloitaVeto();',
+     'if (false && matka > KYNNYS) aloitaVeto();'),
+
+    ('luukussa 4 painallus aloittaa vedon',
+     'tehtavat.js',
+     '      if (!veto.hiiri) {\n        veto.ajastin = setTimeout(',
+     '      aloitaVeto();\n      if (!veto.hiiri) {\n        veto.ajastin = setTimeout('),
+
     ('luukussa 8 ei voi raahata',
      'tehtavat.js',
      "  lava.addEventListener('pointermove', function (ev) { if (raahaa) aseta(ev); });",

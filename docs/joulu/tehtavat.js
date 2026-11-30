@@ -517,7 +517,7 @@ TEHTAVAT.valinta = function (paikka, o, luukku, valmis, apu) {
    pizza kootaan. Jos pala ei sovi, se liukuu takaisin — ei virheilmoitusta. */
 TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(paikka);
-  kerro(palaute, 'Napauta palaa ja sitten pizzaa, johon haluat sen.');
+  kerro(palaute, 'Vedä pala pizzaan — tai napauta palaa ja sitten pizzaa.');
 
   var pohjat = o.pizzat.map(function () { return { kulma: null, maara: 0 }; });
   var valittuPala = null;
@@ -561,6 +561,113 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
       + (cx + r * Math.cos(a2)) + ' ' + (cy + r * Math.sin(a2));
   }
 
+  /* ⚠️ MOLEMPI PAREMPI: RAAHAUS JA NAPAUTUS (Marko 30.11.2026).
+     «Esim. niiden pizzan palojen naputtelu eri pizzoihin oli rasittavaa
+     painelemalla. Toki mahdollista ja se toimi.» Napautus jaa, koska se
+     on ainoa reitti nappaimistolla ja ruudunlukijalla — raahaus tulee
+     sen RINNALLE, ei tilalle.
+
+     ⚠️ PITOVIIVE EIKA `touch-action:none`. Palarivi VIERII (28 palaa ei
+     mahdu puhelimen ruudulle), ja `touch-action:none` palan paalla veisi
+     vierityksen juuri siita kohdasta jota sormi koskettaa — eli tekisi
+     listasta kayttokelvottoman korjatakseen sen kayton. Siksi kosketus
+     aloittaa vedon vasta lyhyen pidon jalkeen: sita ennen selain saa
+     vierittaa, ja silloin se lahettaa `pointercancel`in. Hiirella vetoa
+     ei tarvitse odottaa, koska painallus ei ole vierityksen alku. */
+  var PITO = 180, KYNNYS = 6;
+  var veto = null, vedettiin = 0;
+
+  function korostaKohde(solmu) {
+    Array.prototype.forEach.call(pizzat.children, function (n) {
+      n.classList.toggle('pizza--kohde', n === solmu);
+    });
+  }
+
+  function paataVeto() {
+    if (!veto) return;
+    if (veto.ajastin) clearTimeout(veto.ajastin);
+    if (veto.haamu && veto.haamu.parentNode) {
+      veto.haamu.parentNode.removeChild(veto.haamu);
+    }
+    if (veto.nappi) veto.nappi.classList.remove('pala--vedossa');
+    korostaKohde(null);
+    veto = null;
+  }
+
+  function siirraHaamu(x, y) {
+    veto.haamu.style.left = x + 'px';
+    veto.haamu.style.top = y + 'px';
+  }
+
+  function aloitaVeto() {
+    if (!veto || veto.alkoi) return;
+    veto.alkoi = true;
+    // Valinta tehdaan ILMAN uudelleenpiirtoa: piirra() korvaisi napin,
+    // jolta osoitin on kaapattu, ja veto katkeaisi kesken liikkeen.
+    valittuPala = veto.j;
+    veto.nappi.classList.add('pala--vedossa');
+    var haamu = e('div', 'pala-haamu');
+    haamu.appendChild(palanKuva(palat[veto.j].maara, 62));
+    document.body.appendChild(haamu);
+    veto.haamu = haamu;
+    siirraHaamu(veto.x, veto.y);
+  }
+
+  /* ⚠️ Vasta aloitettu veto estaa vierityksen, ei painallus. Ilman tata
+     selain vierittaisi listaa samalla kun pala seuraa sormea. */
+  rivi.addEventListener('touchmove', function (ev) {
+    if (veto && veto.alkoi) ev.preventDefault();
+  }, { passive: false });
+
+  function kytkeVeto(nappi, j) {
+    nappi.addEventListener('pointerdown', function (ev) {
+      if (veto) paataVeto();
+      veto = { j: j, nappi: nappi, x: ev.clientX, y: ev.clientY,
+               alkuX: ev.clientX, alkuY: ev.clientY, alkoi: false,
+               hiiri: ev.pointerType === 'mouse' };
+      try { nappi.setPointerCapture(ev.pointerId); } catch (x) {}
+      if (!veto.hiiri) {
+        veto.ajastin = setTimeout(function () {
+          if (veto) { veto.ajastin = null; aloitaVeto(); }
+        }, PITO);
+      }
+    });
+    nappi.addEventListener('pointermove', function (ev) {
+      if (!veto) return;
+      veto.x = ev.clientX; veto.y = ev.clientY;
+      if (!veto.alkoi) {
+        var matka = Math.abs(ev.clientX - veto.alkuX)
+                  + Math.abs(ev.clientY - veto.alkuY);
+        // Hiiri aloittaa liikkeesta; sormi vasta pidon jalkeen, ja jos
+        // sormi lahtee liikkeelle ennen sita, kyse oli vierityksesta.
+        if (veto.hiiri && matka > KYNNYS) aloitaVeto();
+        else if (!veto.hiiri && matka > KYNNYS && veto.ajastin) { paataVeto(); return; }
+        else return;
+      }
+      siirraHaamu(veto.x, veto.y);
+      var alla = document.elementFromPoint(veto.x, veto.y);
+      korostaKohde(alla ? alla.closest('.pizza') : null);
+    });
+    nappi.addEventListener('pointerup', function (ev) {
+      if (!veto) return;
+      var oliVeto = veto.alkoi, x = ev.clientX, y = ev.clientY;
+      // Haamu on osoittimen alla, joten se on poistettava ENNEN osumaa.
+      paataVeto();
+      if (!oliVeto) return;
+      vedettiin = Date.now();
+      var alla = document.elementFromPoint(x, y);
+      var kohde = alla ? alla.closest('.pizza') : null;
+      if (kohde) {
+        aseta(Array.prototype.indexOf.call(pizzat.children, kohde));
+      } else {
+        // ⚠️ Ei moitetta: pala vain palaa riviin, kuten torjuttu palakin.
+        valittuPala = null;
+        piirra();
+      }
+    });
+    nappi.addEventListener('pointercancel', paataVeto);
+  }
+
   function piirra() {
     rivi.innerHTML = ''; pizzat.innerHTML = '';
     palat.forEach(function (pala, j) {
@@ -575,9 +682,13 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
       if (valittuPala === j) nappi.classList.add('pala--valittu');
       nappi.setAttribute('aria-label', 'Pizzan pala');
       nappi.addEventListener('click', function () {
+        // Raahaus paattyy napsautukseen: ilman tata valinta kumoutuisi
+        // heti sen jalkeen kun pala on asetettu.
+        if (Date.now() - vedettiin < 400) return;
         valittuPala = (valittuPala === j ? null : j);
         piirra();
       });
+      kytkeVeto(nappi, j);
       rivi.appendChild(nappi);
     });
     pohjat.forEach(function (p, i) { pizzat.appendChild(piirraPizza(i)); });
