@@ -146,9 +146,25 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 - Osoite `/joulu/` ja kansioiden nimet eivät muutu.
 - Käsikirjoitukseen lisättiin samalla kolme lausetta, jotka sitovat sydämen ja salaisuuden: luukku 15 "Niin tehdas kadotti sydämensä.", luukku 17 "Eikä sitä oikeastaan kuulu säilyttää kaapissa." ja luukku 24 "Tehdas oli löytänyt kadonneen sydämensä." Aja `tarina.py`.
 
+**P15. Kalenterilla on oma somejakokuva, ja kuvausteksti kertoo, että kalenteri on ilmainen (Marko 30.11. klo 11.39).**
+- Kuva: `julkinen/joulu/kuvat/jako-joulu-fi.jpg` (1200 × 630, valmis, ei muokata). Basso ja Poksi lyhdyn kanssa, otsikko "Joulupizzan salaisuus" kuvassa, Pizza Love -viiri vasemmassa yläkulmassa ja pieni Merkitysten-signeeraus oikeassa alakulmassa. Logot on lisätty oikeista logotiedostoista.
+- Vaihda `julkinen/joulu/index.html`: `og:image` → `https://pizzalove.fi/joulu/kuvat/jako-joulu-fi.jpg` (leveys 1200, korkeus 630 säilyvät). Lisää `og:image:alt`: "Basso ja Poksi hehkuvan lyhdyn kanssa jäisessä pizzatehtaassa. Joulupizzan salaisuus." Poista kommentti "JAKOKUVA ON SIVUSTON YLEINEN".
+- `og:description` ja `<meta name="description">`: "Ilmainen 24 luukun jouluseikkailu Pizza Loven pizzatehtaassa. Joulupizzan resepti on kadonnut, ja jokaisessa luukussa lapsi ajattelee itse." Vanha kuvaus aarteen antamisesta toiselle kuului aiempaan juoneen.
+- Tekstitön pohja käännösversioita varten on kalenterikansiossa: `kuvitukset/some_kuva/joulu-jako-pohja-tekstiton.jpg` (ilman logoja). Alkuperäiset ChatGPT-kuvat ovat samassa kansiossa.
+- Tarkista julkaisun jälkeen Facebookin Sharing Debuggerilla, että uusi kuva näkyy (Facebook muistaa vanhan kuvan, kunnes sivu haetaan uudelleen).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
+- **Etusivun ja valikon kehitysehdotukset 30.11. klo 11.45** (koordinaattorin tarkastus, puhelinkoko ja tietokone). Odottavat Markon päätöstä, älä toteuta ennen sitä:
+  1. Tämän päivän luukku ei erotu: luukku 1 on lyhty ilman numeroa ja ilman liikettä, eikä etusivulla kerrota, mitä tehdä. Ehdotus: hehkuva pulssi tämän päivän luukkuun ja kuvan alle yksi rivi, esim. "Etsi kuvasta hehkuva luukku ja napauta sitä."
+  2. Linkin kautta tuleva vanhempi ei näe etusivulla mitään selitystä (esittely on vain valikossa). Ehdotus: kuvan alle lyhyt rivi, esim. "Ilmainen joulukalenteri lapselle. Yksi luukku päivässä, noin 5 minuuttia yhdessä."
+  3. Lyhty ei näytä valikolta ensikertalaiselle. Ehdotus: lyhty sykähtää kerran ensimmäisellä käynnillä tai sen alla on pieni teksti "Valikko".
+  4. "Osta Pizza Love" vie kaupan etusivulle. Ehdotus: suoraan Pizza Love -tuotteeseen, ja linkkiin `?utm_source=joulukalenteri` (ei tallenna laitteelle mitään), jotta kaupasta näkee kalenterin tuomat ostot. Lisäksi joulun viimeinen tilauspäivä näkyviin.
+  5. Valikkoon "Jaa kalenteri" -nappi (Web Share, varalla linkin kopiointi). Jokainen jako on ilmaista markkinointia.
+  6. Ulkoiset linkit (kauppa, pizzalove.fi, merkitysten.fi) avautuvat samaan välilehteen, jolloin lapsen kalenteri katoaa. Ehdotus: uuteen välilehteen.
+  7. Kotivalikkovinkkiin konkreettinen ohje: iPhone "Jaa → Lisää Koti-valikkoon", Android "⋮ → Lisää aloitusnäyttöön".
+  8. Tietokoneella kuva on pieni keskellä ja sivut tyhjinä. Ei kiireellinen.
 
 ## Coden ehdotuksista: mitä voi aloittaa heti
 
