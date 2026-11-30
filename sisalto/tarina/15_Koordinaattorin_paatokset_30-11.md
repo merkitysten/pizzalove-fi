@@ -224,6 +224,19 @@ Koordinaattori kokeili kaikki alla olevat arvot oikeassa kalenterissa puhelinkoo
 15. Kortin yläosassa kuva `kuvat/opastus-basso-poksi.webp` (800 × 500, valmis, repossa), koko leveys, `aspect-ratio:16/10; object-fit:cover`, alareuna liukuu korttiin (`mask-image: linear-gradient(#000 75%, transparent)`). `alt=""` (koriste).
 16. Otsikko kulta `#f6c862` 22 px, teksti `#eadcc4`. Nappi **Etsitään!**: pilleri `linear-gradient(180deg,#ffd36b,#e9a72a)`, tumma teksti `#2a1a08`, lihava 17 px, varjo `0 4px 0 #a8701a`.
 
+**P21. Tabletti- ja tietokonenäkymä (Marko 30.11. klo 18.15). Kohdat 1–3 ennen 1.12. klo 00, kohta 4 viimeistään 2.12.**
+Koordinaattori mittasi nettiversion (`kalenteri.css?v=20261130v`) koossa 768 × 1024 ja 1440 × 900. Puhelinnäkymä (P20) säilyy ennallaan, alla vain leveämpien ruutujen säännöt.
+
+1. **Yläpalkin elementit kasvavat ruudun mukana.** Nyt ne ovat kaikilla ruuduilla samat (viiri 70, otsikko 196, lyhty 36 × 58 px).
+   - `@media (min-width:700px)`: viiri 96 px leveä, otsikko 280 px, lyhty 44 × 70 px, palkin korkeus vähintään 112 px.
+   - `@media (min-width:1100px)`: viiri 110 px, otsikko 320 px, lyhty 50 × 80 px, palkin korkeus vähintään 124 px.
+   - Otsikko pysyy ruudun keskellä (P20 kohta 1). Tarkista, ettei otsikko osu viiriin eikä lyhtyyn millään leveydellä 360–1920 px.
+2. **Yläpalkin kuvitustausta koko ruudun levyiseksi, sisältö kalenterikuvan levyiseksi.** Nyt `.palkki` on `max-width:980px`, joten sumea tausta on 1440 px ruudulla keskellä oleva noin 1000 px kaistale, ja viiri ja lyhty ovat kaukana kalenterikuvasta.
+   - `.palkki__tausta` venyy koko ikkunan levyiseksi (esim. `left:50%; width:100vw; transform:translateX(-50%) scaleY(-1)`).
+   - Viiri ja lyhty asettuvat kalenterikuvan (`.tehdas__kehys`) reunojen kohdalle: palkin sisältö yhtä leveä kuin kuva, vähintään 560 px (jotta otsikko mahtuu), keskitettynä.
+3. **Sivun tausta tabletilla ja tietokoneella:** sama päivän vaihekuva koko ikkunan taustana, `position:fixed; inset:0; background-size:cover; filter: blur(28px) brightness(.35) saturate(1.1); transform:scale(1.1)` (reunat eivät vaalene sumennuksessa), `z-index:-1`. Vain `@media (min-width:700px)`. Kalenterikuva näkyy kuin ikkuna tehtaaseen. Kalenterikuvan koko säilyy: koko kuva mahtuu ruudulle kerralla (nyt 480 × 720 px 1440 × 900 -ruudulla), se on oikein.
+4. **Luukun lukunäkymän sulkunappi samaksi kuin valikossa.** Lukunäkymän vaalea paperi säilyy (luettavuus), mutta oikean yläkulman ✕ vaihtuu tummaksi pyöreäksi napiksi: 44 × 44 px, tausta `#1a1030`, reuna `2px solid #d9a441`, ✕ kultainen `#f6c862`, varjo `0 4px 12px rgba(0,0,0,.35)`. `aria-label="Sulje luukku"` säilyy.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
