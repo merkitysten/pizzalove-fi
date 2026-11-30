@@ -6,6 +6,28 @@
   --oranssi:#EE7203; --musta:#1A1A1A; --kulta:#FFC53D;
   --luukku: clamp(30px, 4.4vmin, 46px);
   --tausta:#140f1c;
+  /* ⚠️ KALENTERIKUVAN MITAT OVAT TOKENEITA, EIVAT KAHDESSA PAIKASSA.
+     `.tehdas__kehys` ja ylapalkin kaare (P21 kohta 2) tarvitsevat saman
+     leveyden; kaksi erillista laskua ajautuisi erilleen ensimmaisessa
+     muutoksessa. Suhde 1024/1536 = 2/3, joten leveys = korkeus / 1,5. */
+  --kuva-korkeus: min(80vh, calc((100vw - 14px) * 1.5), 900px);
+  --kuva-leveys: calc(var(--kuva-korkeus) / 1.5);
+  /* Vaihekuva asetetaan JS:ssa (`piirraLauta`). Yksi lahde sille ja
+     sivun taustalle; `none` pitaa sivun ehjana ennen ensimmaista ajoa. */
+  --vaihekuva: none;
+}
+
+/* ⚠️ SIVUN TAUSTA TABLETILLA JA TIETOKONEELLA (P21 kohta 3, Marko 30.11.2026).
+   Sama paivan vaihekuva koko ikkunan taustana, jolloin kalenterikuva nayttaa
+   ikkunalta tehtaaseen. `scale(1.1)` on siksi, etta sumennus vaalentaa reunat
+   — ilman sita ympari sivua jaa vaalea kehys. Vain leveille ruuduille:
+   puhelimella kuva tayttaa ruudun jo itse. */
+@media (min-width:700px){
+  body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:var(--vaihekuva, none);
+    background-size:cover;background-position:center;
+    filter:blur(28px) brightness(.35) saturate(1.1);
+    transform:scale(1.1)}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -25,14 +47,29 @@ body{
    yli kuvan paalle — siksi palkkia ei saa leikata.
    Mitat: P20 (Marko 30.11.2026 klo 13.09), koordinaattori kokeili ne
    oikeassa kalenterissa 375 px:n ruudulla. */
-.palkki{position:relative;max-width:980px;margin:0 auto;
+.palkki{position:relative;z-index:2}
+/* ⚠️ KAARE ON SE JOKA ASETTELEE (P21 kohta 2, 30.11.2026). Palkki itse on
+   ruudun levyinen, jotta sumea tausta ylttaa reunoihin; kaare pitaa
+   viirin ja lyhdyn kalenterikuvan reunojen kohdalla. Otsikko on
+   `left:50%` tahan nahden, ja koska kaare on keskitetty, se on samalla
+   RUUDUN keskella (P20 kohta 1). */
+.palkki__sisus{position:relative;max-width:980px;margin:0 auto;
   padding:6px 20px 4px 94px;min-height:88px;
-  display:flex;gap:12px;align-items:center;z-index:2}
+  display:flex;gap:12px;align-items:center}
 /* ⚠️ KUVITUS JATKUU PEILATTUNA (P20 kohta 4). Pelkka sumennus nayttti
    tahralta; peilaus jatkaa holvikaarta ylospain, jolloin palkki on osa
    samaa tehdasta. Oma kerroksensa, koska `filter` palkissa itsessaan
    sumentaisi myos logon, otsikon ja lyhdyn. */
-.palkki__tausta{position:absolute;inset:0;z-index:-1;overflow:hidden;
+/* ⚠️ KAKSI KERROSTA, JA SE ON PAKKO. Kuva ylivenytetaan 4 % leveaksi,
+   jotta sumennus ei vaalenna reunoja — mutta ylivenytys kasvattaa sivun
+   vieritysaluetta. P21:ssa palkista tuli ruudun levyinen, jolloin 104 %
+   on 1 440 px:n ruudulla 1 498 px ja sivu sai VAAKAVIERITYKSEN. Siksi
+   ulompi kerros leikkaa (`overflow:hidden`) ja venytys on sisemmassa.
+   ⛔ Ala siirra venytysta takaisin ulompaan ala laita `overflow-x:clip`
+   bodylle: jalkimmainen tekee bodysta pystyvierityksen sailion. */
+.palkki__tausta{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.palkki__tausta::before{content:'';position:absolute;inset:0;
+  background-image:var(--vaihekuva, none);
   background-size:100% auto;background-position:center 0%;
   background-repeat:no-repeat;
   transform:scaleY(-1) scaleX(1.04);
@@ -57,7 +94,28 @@ body{
   filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
 @media (max-width:359px){
   .palkki__pl img{width:60px}
-  .palkki{padding-left:82px}
+  .palkki__sisus{padding-left:82px}
+}
+
+/* ⚠️ TABLETTI JA TIETOKONE (P21 kohta 1, Marko 30.11.2026 klo 18.15).
+   Puhelinnakyma (P20) sailyy ennallaan; nama ovat vain leveammille.
+   Kaareen leveys seuraa KALENTERIKUVAA (`--kuva-leveys`), jotta viiri ja
+   lyhty ovat kuvan reunojen kohdalla eivatka kaukana sivuilla. Alaraja on
+   otsikkoa varten: 280 px:n otsikko ja 96 px:n viiri eivat mahdu
+   kapeampaan ilman etta ne osuvat toisiinsa. */
+@media (min-width:700px){
+  .palkki__sisus{max-width:max(560px, var(--kuva-leveys));
+    padding:8px 24px 6px 120px;min-height:112px}
+  .palkki__pl img{width:96px}
+  .palkki__nimi{width:280px}
+  .lyhty{width:44px;height:70px}
+}
+@media (min-width:1100px){
+  .palkki__sisus{max-width:max(640px, var(--kuva-leveys));
+    padding:10px 26px 8px 136px;min-height:124px}
+  .palkki__pl img{width:110px}
+  .palkki__nimi{width:320px}
+  .lyhty{width:50px;height:80px}
 }
 
 /* ⚠️ `.palkki__valikko` (☰) POISTETTU 30.11.2026 (E1): lyhty on nyt
@@ -110,9 +168,15 @@ body{
    silloin lyhty on himmeimmillään eikä erotu. */
 .lyhty--kutsuu .lyhty__hehku{animation:lyhtyKutsuu 2s ease-in-out infinite;
   opacity:calc(.25 + var(--valo, 0) * .75)}
+/* ⚠️ KESKITYS ON TOISTETTAVA JOKA RUUDUSSA. `transform` korvaa koko
+   ominaisuuden, joten pelkka `scale()` pudotti perusarvon
+   `translate(-50%,-50%)` — loimu hyppasi oikealle ja alas joka
+   sykayksella, ja oikeassa reunassa se tyonsi SIVUA vaakasuunnassa.
+   Mitattu 30.11.2026: 512 px 500 px:n ruudulla. Vartija: itsetestin
+   vaite «sivu vierittyy vaakasuunnassa». */
 @keyframes lyhtyKutsuu{
-  0%,100%{filter:brightness(1);transform:scale(1)}
-  50%{filter:brightness(1.9);transform:scale(1.18)}}
+  0%,100%{filter:brightness(1);transform:translate(-50%,-50%) scale(1)}
+  50%{filter:brightness(1.9);transform:translate(-50%,-50%) scale(1.18)}}
 
 /* ---------- tehdas ---------- */
 /* ⚠️ KUVA ON PÄÄOSASSA. Luukut ovat pieniä merkkejä luonnollisissa kohdissa,
@@ -126,7 +190,7 @@ body{
    se ei voi täyttää kokonaan rajautumatta; 80 vh on se, mihin se yltää. */
 .tehdas{padding:2px 7px 6px;display:flex;justify-content:center}
 .tehdas__kehys{position:relative;aspect-ratio:1024/1536;
-  height:min(80vh, calc((100vw - 14px) * 1.5), 900px);
+  height:var(--kuva-korkeus);
   max-width:calc(100vw - 14px)}
 .tehdas__kuva{display:block;width:100%;height:100%;object-fit:cover;
   border-radius:14px;box-shadow:0 16px 46px rgba(0,0,0,.6);background:#241a30}
@@ -483,9 +547,14 @@ body{
 }
 .arkki::backdrop{background:rgba(10,6,16,.72)}
 .arkki__sulku{position:sticky;top:0;height:0;z-index:3;text-align:right}
-.arkki__sulku button{border:0;background:rgba(255,255,255,.94);border-radius:50%;
-  font-size:19px;cursor:pointer;color:#555;width:36px;height:36px;line-height:1;
-  margin:8px 8px 0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* ⚠️ SULKUNAPPI ON SAMA KUIN VALIKOSSA (P21 kohta 4, Marko 30.11.2026).
+   Vaalea arkki sailyy luettavuuden vuoksi, mutta nappi kuuluu kalenterin
+   omaan yohon — vaalea ympyra vaalealla paperilla oli vaikea huomata.
+   44 px on myos kosketusalueen alaraja. */
+.arkki__sulku button{border:2px solid #d9a441;background:#1a1030;border-radius:50%;
+  font-size:21px;cursor:pointer;color:#f6c862;width:44px;height:44px;line-height:1;
+  margin:8px 8px 0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.arkki__sulku button:focus-visible{outline:3px solid #f6c862;outline-offset:3px}
 .arkki__sisus{padding:0 0 26px}
 .arkki__sisus:focus{outline:none}
 

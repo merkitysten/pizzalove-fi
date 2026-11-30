@@ -372,9 +372,11 @@ function piirraLauta() {
   tausta.alt = 'Pizzatehdas: ' + v.nimi;
 
   /* P19.1 · yläpalkin tausta on sama kuva sumeana. Asetetaan tässä, jotta
-     se vaihtuu vaiheen mukana itsestään eikä jää jälkeen kuvituksesta. */
-  var palkkiTausta = document.getElementById('palkkiTausta');
-  if (palkkiTausta) palkkiTausta.style.backgroundImage = 'url("' + uusi + '")';
+     se vaihtuu vaiheen mukana itsestään eikä jää jälkeen kuvituksesta.
+     ⚠️ YKSI LÄHDE: muuttuja, ei kahta elementtiä. P21 kohta 3 lisäsi sivun
+     oman taustan (`body::after`), ja jos kuva asetettaisiin molempiin
+     erikseen, toinen jäisi jälkeen heti ensimmäisessä muutoksessa. */
+  document.documentElement.style.setProperty('--vaihekuva', 'url("' + uusi + '")');
 
   Array.prototype.slice.call(kehys.querySelectorAll('.luukku'))
     .forEach(function (e) { e.remove(); });
@@ -1366,11 +1368,55 @@ function koeAjo() {
 
   /* 5i · YLÄPALKIN TAUSTA SEURAA VAIHEKUVAA (P19 kohta 1). Jos se jää
      kiinteäksi, kuvitus lakkaa jatkumasta ylös vaiheen vaihtuessa. */
+  /* ⚠️ ESITTELY ON TÄSSÄ EIKÄ MUIDEN LIPPUJEN SEASSA. `var x = false`
+     suoritetaan rivijärjestyksessä, ja muut liput esitellään vasta tämän
+     jälkeen — siellä alustus nollasi oman mittauksensa, ja koe sanoi
+     «ei mitattu kertaakaan» vaikka mittaus oli juuri ajettu. */
+  var taustaMitattu = false;
+  /* ⚠️ SIVU EI SAA VIERITTYA VAAKASUUNNASSA. Mitattu 30.11.2026: P21:n
+     taysleveassa palkissa taustan 4 %:n ylivenytys teki 1 440 px:n
+     ruudulla 1 498 px:n levyisen kerroksen, ja koko sivu sai
+     vaakavierityksen. Mikaan ei kaatunut eika konsoliin tullut mitaan. */
+  /* ⚠️ VAITTEEN ON NIMETTAVA SYYLLINEN. «Sivu vierittyy» kertoo etta jokin
+     on vialla muttei mika, ja etsiminen kasin on se osa joka maksaa. */
+  function ylivuotaja() {
+    var w = window.innerWidth, paras = null;
+    Array.prototype.slice.call(document.querySelectorAll('body *')).forEach(function (e) {
+      var r = e.getBoundingClientRect();
+      if (r.width === 0 || r.right <= w + 1) return;
+      // Leikattu esi-isa ei vuoda, vaikka lapsi ulottuisi sen yli.
+      for (var k = e.parentElement; k && k !== document.body; k = k.parentElement) {
+        var ko = getComputedStyle(k).overflowX;
+        if (ko === 'hidden' || ko === 'clip' || ko === 'auto' || ko === 'scroll') return;
+      }
+      if (!paras || r.right > paras.right) {
+        paras = { right: r.right, nimi: (e.className && e.className.baseVal !== undefined
+          ? e.className.baseVal : e.className) || e.tagName };
+      }
+    });
+    return paras ? paras.nimi + ' (oikea reuna ' + Math.round(paras.right) + ')' : 'ei yksittaista syyllista';
+  }
+  vaite(document.documentElement.scrollWidth <= window.innerWidth + 1,
+        'sivu vierittyy vaakasuunnassa: ' + document.documentElement.scrollWidth
+        + ' > ' + window.innerWidth + ' — ' + ylivuotaja());
   var pTausta = document.getElementById('palkkiTausta');
   vaite(!!pTausta, 'yläpalkin taustakerrosta ei ole');
   if (pTausta) {
-    vaite((pTausta.style.backgroundImage || '').indexOf('vaihe-') >= 0,
-          'yläpalkin tausta ei ole vaihekuva: ' + pTausta.style.backgroundImage);
+    /* ⚠️ LUETAAN LASKETTU ARVO, EI `style`-attribuuttia: kuva tulee nyt
+       muuttujasta (P21), joten oma kirjoituksemme ei enää todista mitään
+       siitä, mitä selain maalaa. */
+    // Kuva on ::before-kerroksessa (leikkaus ulommassa, venytys sisemmassa).
+    var pKuva = getComputedStyle(pTausta, '::before').backgroundImage || '';
+    vaite(pKuva.indexOf('vaihe-') >= 0,
+          'yläpalkin tausta ei ole vaihekuva: ' + pKuva);
+    /* P21 kohta 3 · sivun tausta on SAMA kuva. Leveillä ruuduilla se on
+       `body::after`; kapealla sitä ei ole, eikä se silloin ole vika. */
+    taustaMitattu = true;
+    if (window.matchMedia('(min-width:700px)').matches) {
+      var bKuva = getComputedStyle(document.body, '::after').backgroundImage || '';
+      vaite(bKuva.indexOf('vaihe-') >= 0,
+            'sivun tausta ei seuraa vaihekuvaa leveällä ruudulla: ' + bKuva);
+    }
   }
 
   // 6 · käyttöliittymän teksteissä ei saa olla sanaa «väärin»
@@ -1435,6 +1481,7 @@ function koeAjo() {
     vaite(koukkuMitattu, 'kertojan koukkua ei mitattu kertaakaan');
     vaite(jakoMitattu, 'luukun 8 kolmea syöttötapaa ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
+    vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')

@@ -388,10 +388,19 @@ MUTAATIOT = [
      '.palkki__pl img{width:70px;height:auto;display:block;',
      '.palkki__pl img{width:260px;height:auto;display:block;'),
 
+    # ⚠️ P21 (30.11.2026): taysleveassa palkissa taustan ylivenytys toi
+    #    vaakavierityksen. Mutaatio palauttaa venytyksen ulompaan kerrokseen.
+    ('ylapalkin tausta vierittaa sivua vaakasuunnassa',
+     'kalenteri.css',
+     '.palkki__tausta{position:absolute;inset:0;z-index:-1;overflow:hidden}',
+     '.palkki__tausta{position:absolute;inset:0;z-index:-1;transform:scaleX(1.04)}'),
+
+    # ⚠️ Ankkuri vaihtui P21:ssa (30.11.2026): kuva tulee nyt muuttujasta,
+    #    jota SEKA ylapalkki etta sivun tausta lukevat.
     ('ylapalkin tausta ei seuraa vaihekuvaa',
      'kalenteri.js',
-     "  if (palkkiTausta) palkkiTausta.style.backgroundImage = 'url(\"' + uusi + '\")';",
-     '  if (palkkiTausta) palkkiTausta.style.backgroundColor = \'#1a1030\';'),
+     "  document.documentElement.style.setProperty('--vaihekuva', 'url(\"' + uusi + '\")');",
+     "  document.documentElement.style.setProperty('--vaihekuva', 'none');"),
 
     # P18 (30.11.2026): kertojan koukku on luukun viimeinen asia ja oma
     # aanensa. Tavallisena tarinana se sulautuu kohtaukseen.
