@@ -178,6 +178,10 @@ def tarkista(paivat, tehtavat):
         for o in p['osat']:
             if o['laji'] == 'tarina' and ('LAPSEN VUORO' in o['html']
                                           or 'VARAPOLKU' in o['html']
+                                          # Koordinaattori 30.11.: [[KOUKKU]]
+                                          # odottaa jasenninta (P18). Ennen
+                                          # sita se kaataa ajon eika vuoda.
+                                          or 'KOUKKU' in o['html']
                                           or 'Tunnetila:' in o['html']
                                           or 'OSA I' in o['html']
                                           or 'OSA V' in o['html']):

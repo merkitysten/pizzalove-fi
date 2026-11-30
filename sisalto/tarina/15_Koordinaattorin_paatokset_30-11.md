@@ -173,6 +173,15 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 4. **Joulun viimeinen tilauspäivä** ostonapin viereen (Marko 30.11. klo 11.53): "Tilaa 14.12. mennessä, niin ehtii jouluksi." Piilota rivi 15.12. alkaen samalla päiväehdolla kuin luukut.
 5. **Kotivalikkovinkkiin ohje:** "iPhone: Jaa → Lisää Koti-valikkoon. Android: ⋮ → Lisää aloitusnäyttöön."
 
+**P18. Luukun loppuun kertojan koukkukysymykset (Marko 30.11. klo 12.09–12.14). Luukku 1 ennen 1.12. klo 00, muut ennen omaa päiväänsä.**
+- **Tarkoitus:** kysymykset kuljettavat juonta ja ovat samalla koominen lisäelementti. Kertoja jää miettimään 1–3 kysymystä. Yleensä ensin hassu ja viimeisenä juonta kuljettava kysymys: avoin lanka tai vihje huomiseen. Lopuksi kursivoitu kehotus, jonka sanamuoto vaihtelee.
+- **Käsikirjoituksessa** merkintä `[[KOUKKU]]` omalla rivillään luukun lopussa. Kaikki sen jälkeen seuraavaan luukkuun asti on koukku: kysymykset kappaleina ja viimeisenä kursivoitu kehotus. Luukut 1–7 ovat valmiina käsikirjoituksessa.
+- **`tarina.py`:** jäsennä `[[KOUKKU]]`-merkinnän jälkeinen osa omaksi osakseen (`{'laji': 'koukku', 'html': …}`), jottei merkintä näy lapselle. Koordinaattori lisäsi vuotovartijaan sanan KOUKKU, joten ajo kaatuu, kunnes jäsennys on tehty. Tämä on tarkoituksellista.
+- **Näkymä:** koukku tulee aivan viimeiseksi, lyhdyn syttymisen ja muutoshetken jälkeen, eli se on luukun viimeinen asia ennen sulkemista. Kysymykset kertojan äänellä, rauhallisesti allekkain, hieman isommalla rivivälillä kuin tarina. Kehotus pienempänä ja himmeämpänä viimeisenä rivinä. Ei nappia eikä vastauskenttää, koska kysymyksiin ei vastata kalenterissa.
+- **Ääni:** koukku on oma äänitiedostonsa `aanet/luukku-NN-koukku.m4a` (nappi piilossa, jos tiedostoa ei ole, kuten P11).
+- **Luukku 24:** koukku on erilainen (ei huomista). Koordinaattori kirjoittaa sen, kun luukku 24 lukitaan.
+- Koukut näkyvät myös P10:n "Lue tarina" -tilassa luukun lopussa.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

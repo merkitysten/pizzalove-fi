@@ -52,6 +52,16 @@ NAAAAARSK!
 
 – Tai jonkun kansi, Poksi vastasi.
 
+[[KOUKKU]]
+
+Kuinka kauan pizza pysyy katossa pelkän juuston varassa?
+
+Entä jos se tippuu juuri silloin, kun joku kävelee alta?
+
+Ja mikä tehtaan ylimmässä kerroksessa oikein narahtaa?
+
+*Huomenna tehtaassa syttyy uusi valo.*
+
 ## 2. joulukuuta – Joulu on peruttu!
 
 Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.
@@ -110,6 +120,16 @@ Kansi kallistui lähemmäksi.
 
 – Se vanha laatikko, jota kaikki pelkäävät.
 
+[[KOUKKU]]
+
+Millaista joulupizzaa joulupukki itse toivoisi?
+
+Kuka kävelee niin, että jälkiä tulee joka kerta kaksi kertaa enemmän?
+
+Ja jos kaikki pelkäävät Pahvia, pelkääkö Pahvi ketään?
+
+*Lyhty odottaa huomista.*
+
 ## 3. joulukuuta – Pahvi on paha!
 
 Pahvi asui tehtaan ylimmässä kerroksessa, pimeässä huoneessa, jonka ikkunassa roikkui hämähäkinseittejä.
@@ -162,6 +182,16 @@ Basso hyppäsi Poksin taakse.
 
 – Tutkitaan asiaa huomenna.
 
+[[KOUKKU]]
+
+Mahtuuko yhteen pahvilaatikkoon seitsemän kummitusta?
+
+Jos mahtuu, missä ne nukkuvat?
+
+Ja kuka keksi ensimmäisenä, että Pahvi on paha?
+
+*Palataan tehtaaseen huomenna.*
+
 ## 4. joulukuuta – Pizzamiljonääri
 
 Seuraavana aamuna Basso ja Poksi aikoivat kiivetä vanhoille portaille. Portaat olivat kuitenkin jäätyneet umpeen, ja violetti huurre peitti jokaisen askelman.
@@ -203,6 +233,14 @@ Paksu violetti savupilvi pöllähti kassakaapin takaa.
 Basso nosti lyhtynsä.
 
 – Poksi, mistä tuo savu oikein tulee?
+
+[[KOUKKU]]
+
+Kuinka moneen palaan pizzan voi leikata, ennen kuin siitä tulee pelkkiä muruja?
+
+Ja miksi täytevarastosta kuuluu niin kovaa huutoa?
+
+*Huomenna tehtaassa syttyy uusi valo.*
 
 ## 5. joulukuuta – Täytteiden kuningas
 
@@ -250,6 +288,14 @@ Suoraan ananaksen päähän.
 
 Nyt ananaksella oli kaksi kruunua, ja se näytti siitä hyvin tyytyväiseltä.
 
+[[KOUKKU]]
+
+Mihin ananas tarvitsee kahta kruunua?
+
+Ja mitä apinat rakentelevat yöllä täyteimureihinsa?
+
+*Katsotaan huomenna.*
+
 ## 6. joulukuuta – Minun, minun, MINUN!
 
 Apinat olivat rakentaneet täyteimureihinsa uusia putkia.
@@ -293,6 +339,16 @@ Nyt Basso ymmärsi.
 – Ahneuden savua, Poksi sanoi.
 
 Tehtaan suuri lämpömittari värähti alaspäin.
+
+[[KOUKKU]]
+
+Kenellä on nyt apinan vasen saapas?
+
+Jos ahneudesta syntyy savua, mitä syntyy, kun joku jakaa?
+
+Ja miksi Kansi katsoo Bassoa niin oudosti?
+
+*Lyhty odottaa huomista.*
 
 ## 7. joulukuuta – Epäilty numero kaksi
 
@@ -341,6 +397,16 @@ Mutta kuka sitten oli?
 Tehtaan ylimmän kerroksen pimeydessä vilahti vanha pahvinen hahmo.
 
 Sen kainalossa näytti olevan paperikäärö.
+
+[[KOUKKU]]
+
+Miltä maistuu siivousvuorolista?
+
+Kuka siivoaa tällä viikolla, kun lista on syöty?
+
+Ja mitä Pahvin kainalossa olevassa paperikäärössä lukee?
+
+*Huomenna tehtaassa syttyy uusi valo.*
 
 # OSA II – PIENI IHME
 
