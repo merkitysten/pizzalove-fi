@@ -182,6 +182,13 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 - **Luukku 24:** koukku on erilainen (ei huomista). Koordinaattori kirjoittaa sen, kun luukku 24 lukitaan.
 - Koukut näkyvät myös P10:n "Lue tarina" -tilassa luukun lopussa.
 
+**P19. Yläpalkki: kuvitus jatkuu sumeana taustana, viiri roikkuu kuvan päälle, piirretty lyhty (Marko 30.11. klo 12.32). Tee ennen 1.12. klo 00.**
+1. **Yläpalkin tausta on sama päivän vaihekuva sumennettuna ja tummennettuna** (esim. `background-image` = nykyinen `vaihe-N.webp`, kuvan yläosa, `filter: blur(16px) brightness(.55)` erillisessä taustakerroksessa). Kuvitus näyttää jatkuvan ylös asti, ja se vaihtuu vaiheen mukana itsestään. Alareunaan pehmeä liukuma kalenterikuvaan, ei kovaa rajaa.
+   - ⚠️ **Älä siirrä kalenterikuvaa yläpalkin alle.** Luukut 15 (y 0,096), 3 (0,105) ja 10 (0,105) ovat kuvan yläreunassa ja jäisivät otsikon, viirin tai lyhdyn alle.
+2. **Pizza Love -viiri roikkuu ruudun yläreunasta, ja sen kärki ulottuu noin 15–20 px kalenterikuvan vasemman yläkulman päälle**, kuin tehtaan katosta riippuva lippu. Pehmeä varjo viirin alle. Lähin luukku (10, x 0,15, y 0,105) on noin 60 px kuvan yläreunasta puhelimessa, joten viiri ei saa peittää sitä. Tarkista mittaamalla.
+3. **Otsikko** (P16 kohta 5) näkyy kokonaan, ei rajausta.
+4. **Lyhty on piirretty kuva** Coden SVG:n tilalla. Koordinaattori toimittaa `kuvat/lyhty-sammunut.webp` ja `kuvat/lyhty-palava.webp` (sama rajaus, läpinäkyvä) sekä uudet `kuvake-180.png` ja `kuvake-512.png`. Liekin kirkastuminen edistymisen mukaan: palavan kuvan läpinäkyvyys 0 → 1 sammuneen päällä. P16:n syke ja loimu toimivat kuten ennen. Säilytä `id="lyhty"` ja `aria-label`. Kunnes kuvat ovat repossa, nykyinen SVG pysyy.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
