@@ -810,7 +810,7 @@ Se oli yksi tehtaan perustajista.
 
 Tehtaan kokki nosti arasti kätensä.
 
-– Minä kirjoitin sen kyltin. Kun resepti katosi, en tiennyt, miten joulupizza tehdään.
+– Minä kirjoitin sen kyltin. Olen tehnyt joulupizzan joka vuosi reseptin mukaan. Kun resepti katosi, en tiennyt, miten sitä voisi tehdä ilman sitä.
 
 – Mutta kuka sanoi, että koko joulu on peruttu? Basso kysyi.
 
@@ -827,6 +827,16 @@ Kaikki katsoivat Kantta.
 Poksi vilkaisi Bassoa.
 
 – Huhuista ei voi laskea kummituksia. Eikä jouluja.
+
+Pahvi ojensi kokille joulureseptin.
+
+Kokki luki sen kahteen kertaan.
+
+– Tässä ei lue yhtäkään täytettä.
+
+– Ei luekaan, Pahvi sanoi. – Täytteet saat tietää, kun kysyt.
+
+Kokki nosti hattuaan ja lähti kyselemään.
 
 – Meidän täytyy saada yhteinen pizzalinjasto jälleen toimimaan, Basso sanoi.
 

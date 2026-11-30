@@ -137,6 +137,7 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 3. **Luukku 13:** vitsi Poksin kädestä on poistettu, koska laatikoilla on kuvissa kädet.
 4. **Luukku 18:** kokki kertoo kirjoittaneensa kyltin. Huhun jäljitys päättyy Kanteen ("Minä vain kysyin"), ja Poksi sanoo: "Huhuista ei voi laskea kummituksia. Eikä jouluja." NAKSeja on nyt neljä, joten lukkoja on yhteensä viisi.
 5. Pizzalaatikot esitellään nimellä ensimmäisellä kerralla ("Pizzalaatikko Kansi", "Pizzalaatikko Loota").
+6. **Kokin kyltti on rehellinen huoli, ei pahan julistus** (Marko klo 10.24). Kokki on aina tehnyt joulupizzan reseptin mallin mukaan, eikä osaa tehdä sitä ilman. Päähenkilöt tulkitsevat kyltin pahan tekijän viestiksi. Luukussa 18 Pahvi antaa kokille reseptin: "Täytteet saat tietää, kun kysyt." Kuvissa kokki saa näyttää epäilyttävältä luukkuun 18 asti.
 
 ## Odottaa Markon päätöstä
 
