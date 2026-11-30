@@ -109,8 +109,13 @@ function varastoKuva() {
    ei evästettä, ei toivepizzaa, ei mitään lapsesta. Palvelimelle kertyy
    päiväkohtainen lukumäärä, ja `data/` on siellä `Deny from all`.
    ⛔ Jos lisäät tähän kentän, muuta samalla valikon tietosuojateksti —
-   lupaus ja koodi eivät saa ajautua erilleen. Vartija:
-   `norsu-site/tools/laskurikoe.py`.
+   lupaus ja koodi eivät saa ajautua erilleen. Vartijat:
+   `norsu-site/tools/laskurikoe.py` ja joulukokeen osa 3.
+
+   📐 Mitattu 30.11.2026: palvelin kirjaa IP-osoitteet omaan
+   web-lokiinsa (`~/access-logs/`, kuukausiarkistot). Sita ei voi
+   kytkea pois taalta, joten se KERROTAAN tietosuojatekstissa sen
+   sijaan etta luvattaisiin enemman kuin on totta.
 
    ⚠️ KUVAMAJAKKA EIKÄ `fetch`: ei CORSia, ei esilentoa, ei evästeitä, ja
    epäonnistuminen on hiljainen — mittaus ei saa koskaan rikkoa kalenteria.
@@ -134,15 +139,20 @@ function nro(paiva) {
   return (paiva < 10 ? '0' : '') + paiva;
 }
 
-/* Avaus kerran päivässä laitetta kohden, ei kerran latauksessa: muuten
-   luku kertoisi sivun uudelleenlatauksista eikä siitä, montako kalenteria
-   oli käytössä. Päivä jää VAIN laitteelle, kuten edistyminenkin. */
-function laskeAvaus() {
-  var tanaan = new Date().toISOString().slice(0, 10);
-  if (lue('-laskuPvm', null) === tanaan) return;
-  talleta('-laskuPvm', tanaan);
-  laske('avaus');
-}
+/* ⚠️ LASKURI EI LUE EIKÄ KIRJOITA LAITTEELLE MITÄÄN (P12, Marko
+   30.11.2026 klo 10.12). Aiempi versio tallensi päivämäärän, jotta sama
+   laite laskettaisiin kerran päivässä. Se oli tarkempi mittaus, mutta
+   mittausta varten laitteelle tallennettu tieto voidaan katsoa
+   «evästeen kaltaiseksi tekniikaksi» (SVPL 205 §) — ja kalenterin oma
+   edistyminen on välttämätöntä, mittaus ei ole.
+
+   ⚠️ Laskuri ei myöskään katso kalenterin omaa edistymistä päättääkseen,
+   lähetetäänkö tapahtuma: silloin mittaus lukisi laitteelta välillisesti.
+
+   Hinta on kirjattava ääneen: luvut ovat isompia kuin kävijämäärä,
+   koska sama laite näkyy joka latauksella. Käyrän MUOTO säilyy, ja se
+   on mittauksen tarkoitus. ⛔ Suostumusvalintaa ei tehdä: lapsen
+   ensimmäinen näkymä ei ole evästekysymys. */
 
 /* ---------------------------------------------------------- aika */
 function kaikkiAuki() { return par.get('kaikki') === '1'; }
@@ -427,10 +437,10 @@ function avaaLuukku(paiva) {
   if (tila.avatut.indexOf(paiva) < 0) {
     tila.avatut.push(paiva);
     talleta('-avatut', tila.avatut);
-    // Vain ensimmäinen avaus: toisella katselukerralla sama lapsi ei ole
-    // uusi lapsi, ja juuri sitä käyrää tässä mitataan.
-    laske('luukku-' + nro(paiva));
   }
+  // P12: joka avauksesta. Ehto `jos ei ole vielä avattu` olisi laitteen
+  // muistin lukemista mittausta varten.
+  laske('luukku-' + nro(paiva));
   nyky = { luukku: l, kohta: 0, varapolkuTehty: false };
   sisus.innerHTML = '';
   sisus.appendChild(otsikkoOsa(l));
@@ -915,8 +925,8 @@ function paata() {
   if (!koettu(paiva)) {
     tila.koetut.push(paiva);
     talleta('-koetut', tila.koetut);
-    laske('koettu-' + nro(paiva));
   }
+  laske('koettu-' + nro(paiva));   // P12: joka kerta
   /* ⚠️ AINOA PAIKKA, JOSSA KALENTERI PUHUU KAUPASTA. Luukkujen sisällä ei
      ole linkkejä eikä mainoksia; jouluaaton loppukortti on se poikkeus, ja
      se tulee vasta kun koko tarina on luettu. EI 1.12. ehtoa — kortti seuraa
@@ -1570,16 +1580,44 @@ function kirjoitusKoe() {
     };
     try {
       laske('avaus');
-      laskeAvaus();
       vaite(yrityksia === 0,
             'kehittäjätila lähetti laskurille ' + yrityksia + ' pyyntöä');
+      /* ⚠️ P12: LAITTEELLE EI TALLENNETA MUUTA KUIN LAPSEN OMA
+         EDISTYMINEN. Mittausta varten tallennettu tieto voidaan katsoa
+         «evästeen kaltaiseksi tekniikaksi» (SVPL 205 §), ja aiempi
+         versio tallensi päivämäärän laskuria varten.
+
+         ⚠️ VALKOLISTA EIKÄ ENNEN/JÄLKEEN-VERTAILU. Ensimmäinen yritys
+         vertasi varastoa `laske()`-kutsun ympäriltä, ja se oli sokea:
+         sivun lataus kutsuu laskuria jo ennen koetta, joten avain oli
+         «ennen»-kuvassa valmiina eikä mikään muuttunut. Lista ei
+         riipu ajoituksesta — ja se löytää myös seuraavan avaimen,
+         jota kukaan ei ole vielä keksinyt. */
+      var SALLITUT = ['-avatut', '-koetut', '-toivepizza', '-lauseke', '-kympit'];
+      var ylimaaraiset = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var avain = localStorage.key(i);
+          if (!avain || avain.indexOf(AVAIN) !== 0) continue;
+          var loppu = avain.slice(AVAIN.length);
+          if (SALLITUT.indexOf(loppu) < 0) ylimaaraiset.push(loppu);
+        }
+      } catch (e) { ylimaaraiset = ['EI MITATTAVISSA']; }
+      vaite(ylimaaraiset.length === 0,
+            'laitteelle tallennettiin muuta kuin lapsen edistyminen: '
+            + ylimaaraiset.join(', '));
+      KEHITYS = false;
+      laske('avaus');
+      KEHITYS = true;
       /* POSITIIVINEN KONTROLLI: ilman kehittäjätilaa pyyntö ON lähdettävä,
          tai vartija olisi vihreä myös silloin kun laskuri on kokonaan
          rikki — eikä kukaan huomaisi sitä ennen tammikuuta. */
+      var ennenYritykset = yrityksia;
       KEHITYS = false;
       laske('luukku-07');
       KEHITYS = true;
-      vaite(yrityksia === 1, 'laskuri ei lähetä mitään edes oikeassa tilassa');
+      vaite(yrityksia === ennenYritykset + 1,
+            'laskuri ei lähetä mitään edes oikeassa tilassa');
       vaite(osoite.indexOf('laskuri.php?t=luukku-07') > 0,
             'laskurin osoite on odottamaton: ' + osoite);
       /* ⚠️ JA OSOITTEESSA EI SAA OLLA MUUTA. Lupaus valikossa sanoo, ettei
@@ -1631,7 +1669,7 @@ if (vihjerivi && mikaanEiAuennut()) {
 }
 kytkeValikko();
 piirraLauta();
-laskeAvaus();
+laske('avaus');
 if (par.get('koe') === '1') {
   // Kuvien lataus ei saa estää itsetestiä.
   setTimeout(koeAjo, 60);

@@ -249,6 +249,17 @@ MUTAATIOT = [
      OSA3_KYSELY),
 
     # Lupaus valikossa sanoo, ettei mukana ole tunnistetta eika kellonaikaa.
+    # P12 (Marko 30.11. klo 10.12): laskuri ei saa tallentaa laitteelle
+    # mitaan. Mittausta varten tallennettu tieto voidaan katsoa
+    # «evasteen kaltaiseksi tekniikaksi» (SVPL 205 §).
+    ('laskuri tallentaa laitteelle',
+     'kalenteri.js',
+     "function laske(tapahtuma) {\n  if (KOE || KEHITYS) return;",
+     "function laske(tapahtuma) {\n"
+     "  try { localStorage.setItem(AVAIN + '-laskuPvm', '1'); } catch (e) {}\n"
+     "  if (KOE || KEHITYS) return;",
+     OSA3_KYSELY),
+
     ('laskuri lahettaa ylimaaraisen kentan',
      'kalenteri.js',
      "      + '&c=' + Math.floor(Math.random() * 1e9);",
