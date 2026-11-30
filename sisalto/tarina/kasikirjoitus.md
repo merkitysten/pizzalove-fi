@@ -412,7 +412,7 @@ Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa.
 
 Yksi laatikko kysyi, saisiko sen pizzaan vähän lisää juustoa.
 
-– Ohjeen mukaan! kokki tiuskaisi. – Ei toiveen mukaan!
+– Ohjeen mukaan! kokki tiuskaisi.
 
 Riittäisivätkö jäljellä olevat sienet?
 

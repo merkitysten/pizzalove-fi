@@ -138,7 +138,7 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
 4. **Luukku 18:** kokki kertoo kirjoittaneensa kyltin. Huhun jäljitys päättyy Kanteen ("Minä vain kysyin"), ja Poksi sanoo: "Huhuista ei voi laskea kummituksia. Eikä jouluja." NAKSeja on nyt neljä, joten lukkoja on yhteensä viisi.
 5. Pizzalaatikot esitellään nimellä ensimmäisellä kerralla ("Pizzalaatikko Kansi", "Pizzalaatikko Loota").
 6. **Kokin kyltti on rehellinen huoli, ei pahan julistus** (Marko klo 10.24). Kokki on aina tehnyt joulupizzan reseptin mallin mukaan, eikä osaa tehdä sitä ilman. Päähenkilöt tulkitsevat kyltin pahan tekijän viestiksi. Luukussa 18 Pahvi antaa kokille reseptin: "Täytteet saat tietää, kun kysyt." Kuvissa kokki saa näyttää epäilyttävältä luukkuun 18 asti.
-7. **Kokin hokema "Ohjeen mukaan! Ei toiveen mukaan!"** (Marko klo 10.29). Kokki esiintyy tekstissä luukuissa 9 ja 10 sekä luukussa 18, jossa hokema kääntyy muotoon "Toiveen mukaan!". Luukussa 24 "Toiveen mukaan!" on kokin uusi sisäinen ohje (Marko klo 10.30). Kokin ulkonäköä ei muuteta (ei italialaisvaikutteita), vaan hän näyttää samalta kuin hyväksytyissä kuvissa.
+7. **Kokin hokema "Ohjeen mukaan!"** (Marko klo 10.29; klo 10.31: alkupäässä pelkästään "Ohjeen mukaan!", ei "Ei toiveen mukaan"). Kokki esiintyy tekstissä luukuissa 9 ja 10 sekä luukussa 18, jossa hokema kääntyy muotoon "Toiveen mukaan!". Luukussa 24 "Toiveen mukaan!" on kokin uusi sisäinen ohje (Marko klo 10.30). Kokin ulkonäköä ei muuteta (ei italialaisvaikutteita), vaan hän näyttää samalta kuin hyväksytyissä kuvissa.
 
 ## Odottaa Markon päätöstä
 
