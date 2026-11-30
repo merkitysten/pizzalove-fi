@@ -213,7 +213,7 @@ Koordinaattori kokeili kaikki alla olevat arvot oikeassa kalenterissa puhelinkoo
    - **Osta Pizza Love** ensimmäisenä: pilleri (`border-radius:999px`), `linear-gradient(180deg,#ffa53d,#ef7a1a)`, valkoinen lihava teksti 16 px, varjo `0 4px 0 #b8540c, 0 8px 18px rgba(239,122,26,.35)`.
    - **"Tilaa 14.12. mennessä, niin ehtii jouluksi."** heti Osta-napin alla, kulta, 16 px yläpuolella ja 4 px alapuolella.
    - **Tutustu Pizza Love -peleihin**: pilleri, läpinäkyvä, `2px solid #d9a441`, kultainen teksti. Väli edelliseen 14 px.
-   - **Jaa kalenteri kaverille**: pilleri, `rgba(255,255,255,.08)`, `2px solid rgba(243,231,209,.55)`, vaalea teksti, 22 px yläpuolella. **Ei nuolta.** Tekstin vasemmalla puolella kuvake `kuvat/jaa-ystava.webp` (28 × 28 px), jonka koordinaattori toimittaa. Kunnes se on repossa, nappi ilman kuvaketta.
+   - **Jaa kalenteri kaverille**: pilleri, `rgba(255,255,255,.08)`, `2px solid rgba(243,231,209,.55)`, vaalea teksti, 22 px yläpuolella. **Ei nuolta.** Tekstin vasemmalla puolella kuvake `kuvat/jaa-ystava.webp` (**repossa**, 140 × 104, kaksi pizzapalaa kilistää ja sydän): näytä 36 × 27 px, `alt=""`, väli tekstiin 10 px.
 12. **Vinkki-otsikko** 30 px nappien alapuolella. Tietosuoja- ja Aloita alusta -laatikot: `rgba(255,255,255,.05)`, reuna `rgba(246,200,98,.22)`, teksti vaalea.
 13. **Merkitysten-logo valikon alareunassa valkoisena** (`merkitysten-logo-valkoinen.svg`).
 
