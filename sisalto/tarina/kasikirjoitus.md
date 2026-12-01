@@ -60,13 +60,13 @@ NAAAAARSK!
 
 [[KOUKKU]]
 
-Kuinka kauan pizza pysyy katossa pelkän juuston varassa?
+Mikä yläkerrassa narahtaa?
 
-Entä jos se tippuu juuri silloin, kun joku kävelee alta?
+Pysyykö pizza katossa?
 
-Ja mikä tehtaan ylimmässä kerroksessa oikein narahtaa?
+Ja kenen päähän se tippuu?
 
-*Näihin etsitään vastauksia huomenna.*
+*Avaa huominen luukku.*
 
 ## 2. joulukuuta – Onko joulu peruttu?
 
@@ -130,13 +130,13 @@ Kansi kallistui lähemmäksi.
 
 [[KOUKKU]]
 
-Millaista joulupizzaa joulupukki itse toivoisi?
+Kuka jätti jauhojäljet?
 
-Kuka kävelee niin, että jälkiä tulee joka kerta kaksi kertaa enemmän?
+Onko Pahvi vienyt reseptin?
 
-Ja jos kaikki pelkäävät Pahvia, uskaltaako Pahvi pestä hampaitaan peilin edessä?
+Uskaltaako Pahvi edes pestä hampaitaan peilin edessä?
 
-*Ehkä huomenna saamme tietää.*
+*Avaa huominen luukku.*
 
 ## 3. joulukuuta – Pahvi on paha!
 
@@ -192,13 +192,13 @@ Basso hyppäsi Poksin taakse.
 
 [[KOUKKU]]
 
-Mahtuuko yhteen pahvilaatikkoon seitsemän kummitusta?
+Kuka keksi, että Pahvi on paha?
 
-Jos mahtuu, missä ne nukkuvat?
+Montako kummitusta pahvilaatikkoon mahtuu?
 
-Ja kuka keksi ensimmäisenä, että Pahvi on paha?
+Ja missä ne kaikki nukkuvat?
 
-*Katsotaan huomenna, mitä selviää.*
+*Avaa huominen luukku.*
 
 ## 4. joulukuuta – Pizzamiljonääri
 
@@ -244,11 +244,13 @@ Basso nosti lyhtynsä.
 
 [[KOUKKU]]
 
-Kuinka moneen palaan pizzan voi leikata, ennen kuin siitä tulee pelkkiä muruja?
+Mistä violetti savu tulee?
 
-Ja miksi täytevarastosta kuuluu niin kovaa huutoa?
+Miksi täytevarastosta kuuluu huutoa?
 
-*Vastauksia etsitään huomenna.*
+Jääkö pizzamiljonääri ikuisesti nälkäiseksi?
+
+*Avaa huominen luukku.*
 
 ## 5. joulukuuta – Täytteiden kuningas
 
@@ -298,11 +300,13 @@ Nyt ananaksella oli kaksi kruunua, ja se näytti siitä hyvin tyytyväiseltä.
 
 [[KOUKKU]]
 
-Mihin ananas tarvitsee kahta kruunua?
+Mitä apinat rakentelevat yöllä?
 
-Ja mitä apinat rakentelevat yöllä täyteimureihinsa?
+Onko kala yhä täytteiden kuningas?
 
-*Ehkä huomenna selviää.*
+Ja mihin ananas tarvitsee kahta kruunua?
+
+*Avaa huominen luukku.*
 
 ## 6. joulukuuta – Minun, minun, MINUN!
 
@@ -350,13 +354,13 @@ Tehtaan suuri lämpömittari värähti alaspäin.
 
 [[KOUKKU]]
 
-Kenellä on nyt apinan vasen saapas?
+Miksi Kansi katsoo Bassoa niin oudosti?
 
-Jos ahneudesta syntyy savua, mitä syntyy, kun joku jakaa?
+Mitä syntyy, kun joku jakaa?
 
-Ja miksi Kansi katsoo Bassoa niin oudosti?
+Ja kenellä on apinan vasen saapas?
 
-*Huomenna etsitään vastauksia.*
+*Avaa huominen luukku.*
 
 ## 7. joulukuuta – Epäilty numero kaksi
 
@@ -408,13 +412,13 @@ Sen kainalossa näytti olevan paperikäärö.
 
 [[KOUKKU]]
 
-Miltä maistuu siivousvuorolista?
+Mitä Pahvin paperikäärössä lukee?
 
-Kuka siivoaa tällä viikolla, kun lista on syöty?
+Kuka siivoaa tällä viikolla?
 
-Ja mitä Pahvin kainalossa olevassa paperikäärössä lukee?
+Ja miltä maistuu siivousvuorolista?
 
-*Ehkä huomenna saamme vastauksen.*
+*Avaa huominen luukku.*
 
 # OSA II – PIENI IHME
 
@@ -468,13 +472,13 @@ Jostain putkiston sisältä kuului pieni kilahdus.
 
 [[KOUKKU]]
 
-Mikä kone Basson mahassa oikein käynnistyi?
+Mikä putkistossa kilahti?
 
-Voiko pizzapalan jakaa niin monta kertaa, että iloa riittää koko tehtaalle?
+Riittääkö ilo koko tehtaalle?
 
-Ja mikä putkiston sisällä kilahti?
+Ja mikä kone Basson mahassa käynnistyi?
 
-*Huomenna etsitään vastauksia.*
+*Avaa huominen luukku.*
 
 ## 9. joulukuuta – Kinkun suuri pankki
 
@@ -520,11 +524,13 @@ Lamppu sammui hetkeksi.
 
 [[KOUKKU]]
 
-Tarvitseeko kokki ohjeen siihenkin, saako pizzaan vähän lisää juustoa?
+Mikä kolisee varaston perällä?
 
-Ja mikä kolisee varaston perällä, kun kaikki muut nukkuvat?
+Voiko valoa tallettaa pankkiin?
 
-*Ehkä huomenna saamme tietää.*
+Ja tarvitseeko kokki ohjeen lisäjuustoonkin?
+
+*Avaa huominen luukku.*
 
 ## 10. joulukuuta – PIZZ-0 ottaa ohjat
 
@@ -574,13 +580,13 @@ Robotti jäi jumiin.
 
 [[KOUKKU]]
 
+Saadaanko robotti liikkeelle?
+
 Onko roboteilla lempitäytettä?
 
-Jos ananas ja rucola ovat yhdessä yhtä paljon kuin kala, miksi kala näyttää niin loukkaantuneelta?
+Ja miksi kala on niin loukkaantunut?
 
-Ja miten jumiin jäänyt robotti saadaan taas liikkeelle?
-
-*Katsotaan huomenna, mitä selviää.*
+*Avaa huominen luukku.*
 
 ## 11. joulukuuta – Kaikkea ei voi punnita
 
@@ -628,11 +634,13 @@ Sen kyljessä syttyi pieni sydämenmuotoinen valo.
 
 [[KOUKKU]]
 
-Millä iloa voisi mitata, jos ei vaa'alla?
+Millä iloa voi mitata?
 
-Ja miksi tehtaassa on yhtäkkiä niin kylmä?
+Miksi tehtaassa on yhtäkkiä niin kylmä?
 
-*Vastauksia etsitään huomenna.*
+Onko tämä pizzatehtaan loppu?
+
+*Avaa huominen luukku.*
 
 ## 12. joulukuuta – Jäätynyt pizzatehdas
 
@@ -674,13 +682,13 @@ Takana luki:
 
 [[KOUKKU]]
 
-Sulaako jäätynyt pizza nopeammin uunissa vai apinan kainalossa?
+Kuka on laatikko, jolla on punainen sydän?
 
-Kuka laittaisi sinihomejuustolumiukolle porkkananenän?
+Saako sinihomejuustolumiukko porkkananenän?
 
-Ja kuka on se laatikko, jonka kyljessä on suuri punainen sydän?
+Ja sulaako jäinen pizza apinan kainalossa?
 
-*Ehkä huomenna selviää.*
+*Avaa huominen luukku.*
 
 ## 13. joulukuuta – Salaisuus seinän takana
 
@@ -726,11 +734,13 @@ Basso puristi Poksin kättä.
 
 [[KOUKKU]]
 
-Kumpi pelkää enemmän: Basso, joka puristaa Poksin kättä, vai Poksi, jonka kättä puristetaan?
+Kuka puhui portaiden yläpäässä?
 
-Ja mitä Pahvi tekee kynttilänvalossa, kun kukaan ei näe?
+Mitä Pahvi tekee kynttilänvalossa?
 
-*Huomenna kurkistetaan portaiden yläpäähän.*
+Ja kumpi pelkää enemmän: se, joka puristaa, vai se, jota puristetaan?
+
+*Avaa huominen luukku.*
 
 # OSA III – PAHVIN SALAISUUS
 
@@ -790,11 +800,13 @@ Ja avasi uudelleen.
 
 [[KOUKKU]]
 
-Mitä Basso olisi sanonut, jos hän olisi saanut suunsa auki neljännellä kerralla?
+Miksi kaikki pelkäävät tehtaan perustajaa?
 
-Ja jos Pahvi perusti koko tehtaan, miksi siitä tuli se, jota kaikki pelkäävät?
+Mitä tehtaalle oikein tapahtui?
 
-*Ehkä huomenna saamme vastauksen.*
+Ja saako Basso koskaan suutaan kiinni?
+
+*Avaa huominen luukku.*
 
 ## 15. joulukuuta – Ensimmäinen sopimus
 

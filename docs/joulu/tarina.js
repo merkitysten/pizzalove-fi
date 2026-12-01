@@ -344,7 +344,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Kuinka kauan pizza pysyy katossa pelkän juuston varassa?</p><p>Entä jos se tippuu juuri silloin, kun joku kävelee alta?</p><p>Ja mikä tehtaan ylimmässä kerroksessa oikein narahtaa?</p><p><em>Näihin etsitään vastauksia huomenna.</em></p>"
+     "html": "<p>Mikä yläkerrassa narahtaa?</p><p>Pysyykö pizza katossa?</p><p>Ja kenen päähän se tippuu?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -414,7 +414,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Millaista joulupizzaa joulupukki itse toivoisi?</p><p>Kuka kävelee niin, että jälkiä tulee joka kerta kaksi kertaa enemmän?</p><p>Ja jos kaikki pelkäävät Pahvia, uskaltaako Pahvi pestä hampaitaan peilin edessä?</p><p><em>Ehkä huomenna saamme tietää.</em></p>"
+     "html": "<p>Kuka jätti jauhojäljet?</p><p>Onko Pahvi vienyt reseptin?</p><p>Uskaltaako Pahvi edes pestä hampaitaan peilin edessä?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -474,7 +474,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Mahtuuko yhteen pahvilaatikkoon seitsemän kummitusta?</p><p>Jos mahtuu, missä ne nukkuvat?</p><p>Ja kuka keksi ensimmäisenä, että Pahvi on paha?</p><p><em>Katsotaan huomenna, mitä selviää.</em></p>"
+     "html": "<p>Kuka keksi, että Pahvi on paha?</p><p>Montako kummitusta pahvilaatikkoon mahtuu?</p><p>Ja missä ne kaikki nukkuvat?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -510,7 +510,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Kuinka moneen palaan pizzan voi leikata, ennen kuin siitä tulee pelkkiä muruja?</p><p>Ja miksi täytevarastosta kuuluu niin kovaa huutoa?</p><p><em>Vastauksia etsitään huomenna.</em></p>"
+     "html": "<p>Mistä violetti savu tulee?</p><p>Miksi täytevarastosta kuuluu huutoa?</p><p>Jääkö pizzamiljonääri ikuisesti nälkäiseksi?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -544,7 +544,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Mihin ananas tarvitsee kahta kruunua?</p><p>Ja mitä apinat rakentelevat yöllä täyteimureihinsa?</p><p><em>Ehkä huomenna selviää.</em></p>"
+     "html": "<p>Mitä apinat rakentelevat yöllä?</p><p>Onko kala yhä täytteiden kuningas?</p><p>Ja mihin ananas tarvitsee kahta kruunua?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -591,7 +591,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Kenellä on nyt apinan vasen saapas?</p><p>Jos ahneudesta syntyy savua, mitä syntyy, kun joku jakaa?</p><p>Ja miksi Kansi katsoo Bassoa niin oudosti?</p><p><em>Huomenna etsitään vastauksia.</em></p>"
+     "html": "<p>Miksi Kansi katsoo Bassoa niin oudosti?</p><p>Mitä syntyy, kun joku jakaa?</p><p>Ja kenellä on apinan vasen saapas?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -650,7 +650,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Miltä maistuu siivousvuorolista?</p><p>Kuka siivoaa tällä viikolla, kun lista on syöty?</p><p>Ja mitä Pahvin kainalossa olevassa paperikäärössä lukee?</p><p><em>Ehkä huomenna saamme vastauksen.</em></p>"
+     "html": "<p>Mitä Pahvin paperikäärössä lukee?</p><p>Kuka siivoaa tällä viikolla?</p><p>Ja miltä maistuu siivousvuorolista?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -682,7 +682,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Mikä kone Basson mahassa oikein käynnistyi?</p><p>Voiko pizzapalan jakaa niin monta kertaa, että iloa riittää koko tehtaalle?</p><p>Ja mikä putkiston sisällä kilahti?</p><p><em>Huomenna etsitään vastauksia.</em></p>"
+     "html": "<p>Mikä putkistossa kilahti?</p><p>Riittääkö ilo koko tehtaalle?</p><p>Ja mikä kone Basson mahassa käynnistyi?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -711,7 +711,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Tarvitseeko kokki ohjeen siihenkin, saako pizzaan vähän lisää juustoa?</p><p>Ja mikä kolisee varaston perällä, kun kaikki muut nukkuvat?</p><p><em>Ehkä huomenna saamme tietää.</em></p>"
+     "html": "<p>Mikä kolisee varaston perällä?</p><p>Voiko valoa tallettaa pankkiin?</p><p>Ja tarvitseeko kokki ohjeen lisäjuustoonkin?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -740,7 +740,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Onko roboteilla lempitäytettä?</p><p>Jos ananas ja rucola ovat yhdessä yhtä paljon kuin kala, miksi kala näyttää niin loukkaantuneelta?</p><p>Ja miten jumiin jäänyt robotti saadaan taas liikkeelle?</p><p><em>Katsotaan huomenna, mitä selviää.</em></p>"
+     "html": "<p>Saadaanko robotti liikkeelle?</p><p>Onko roboteilla lempitäytettä?</p><p>Ja miksi kala on niin loukkaantunut?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -769,7 +769,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Millä iloa voisi mitata, jos ei vaa'alla?</p><p>Ja miksi tehtaassa on yhtäkkiä niin kylmä?</p><p><em>Vastauksia etsitään huomenna.</em></p>"
+     "html": "<p>Millä iloa voi mitata?</p><p>Miksi tehtaassa on yhtäkkiä niin kylmä?</p><p>Onko tämä pizzatehtaan loppu?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -798,7 +798,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Sulaako jäätynyt pizza nopeammin uunissa vai apinan kainalossa?</p><p>Kuka laittaisi sinihomejuustolumiukolle porkkananenän?</p><p>Ja kuka on se laatikko, jonka kyljessä on suuri punainen sydän?</p><p><em>Ehkä huomenna selviää.</em></p>"
+     "html": "<p>Kuka on laatikko, jolla on punainen sydän?</p><p>Saako sinihomejuustolumiukko porkkananenän?</p><p>Ja sulaako jäinen pizza apinan kainalossa?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -827,7 +827,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Kumpi pelkää enemmän: Basso, joka puristaa Poksin kättä, vai Poksi, jonka kättä puristetaan?</p><p>Ja mitä Pahvi tekee kynttilänvalossa, kun kukaan ei näe?</p><p><em>Huomenna kurkistetaan portaiden yläpäähän.</em></p>"
+     "html": "<p>Kuka puhui portaiden yläpäässä?</p><p>Mitä Pahvi tekee kynttilänvalossa?</p><p>Ja kumpi pelkää enemmän: se, joka puristaa, vai se, jota puristetaan?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -856,7 +856,7 @@ window.TARINA = {
     },
     {
      "laji": "koukku",
-     "html": "<p>Mitä Basso olisi sanonut, jos hän olisi saanut suunsa auki neljännellä kerralla?</p><p>Ja jos Pahvi perusti koko tehtaan, miksi siitä tuli se, jota kaikki pelkäävät?</p><p><em>Ehkä huomenna saamme vastauksen.</em></p>"
+     "html": "<p>Miksi kaikki pelkäävät tehtaan perustajaa?</p><p>Mitä tehtaalle oikein tapahtui?</p><p>Ja saako Basso koskaan suutaan kiinni?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

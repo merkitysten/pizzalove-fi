@@ -294,6 +294,10 @@ Päivitetty: käsikirjoitus (molemmat), `tarina.js` (julkinen ja docs, v=2026120
 **P29. Luukku 1: ei kahta kattoa peräkkäin (Marko 1.12. klo 9.45).**
 Ensimmäinen kappale: "etteivät ne olisi lentäneet naurusta kattoon" → "etteivät ne olisi lähteneet naurusta lentoon". Katto jää apinan pizzalle. Päivitetty: käsikirjoitus (molemmat), `tarina.js` (v=20261201g), lukukäsikirjoitus ja englanninkielinen käännös ("so they wouldn't fly off with laughter").
 
+**P30. Koukkujen malli ja pohjamusiikki (Marko 1.12. klo 10.50–10.58).**
+Malli: televisiojoulukalenterin loppukysymykset. Koukussa on 3 lyhyttä kysymystä (tavoite noin 3–5 sanaa, ei ehdoton sääntö), ensin juoni, viimeisenä kertojan oma paisutteleva tai hassu kysymys. Kertoja paisuttelee jännitystä kuin jatkosarjan juontaja. Loppulause on aina sama: *Avaa huominen luukku.* Luukkujen 1–14 koukut on kirjoitettu uudelleen: käsikirjoitus (molemmat), `tarina.js` (julkinen ja docs, v=20261201h) ja lukukäsikirjoitus. Luukkujen 15–24 koukut kirjoitetaan samalla mallilla (luukku 24 on poikkeus, koska huomista ei ole).
+**Pohjamusiikki (Codelle):** koukun äänitiedoston (`luukku-NN-koukku.m4a`) alle soitetaan erillinen pohjamusiikkitiedosto, sama joka luukussa: alkaa noin 1 s ennen puhetta, soi selvästi puhetta hiljempaa ja häivytetään puheen jälkeen. Puhe äänitetään ilman musiikkia. Musiikki on vielä valitsematta (oikeudet: oma, tutun tekemä tai kaupalliseen käyttöön lisensoitu); varaa tiedostolle paikka `aanet/pohja-koukku.m4a`, ja jos tiedostoa ei ole, koukku soi ilman musiikkia.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
