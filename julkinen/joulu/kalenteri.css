@@ -17,18 +17,26 @@
   --vaihekuva: none;
 }
 
-/* ⚠️ SIVUN TAUSTA TABLETILLA JA TIETOKONEELLA (P21 kohta 3, Marko 30.11.2026).
+/* ⚠️ SIVUN TAUSTA KAIKILLA RUUDUILLA (P21 kohta 3, Marko 30.11.2026;
+   puhelin mukaan 1.12.2026).
    Sama paivan vaihekuva koko ikkunan taustana, jolloin kalenterikuva nayttaa
    ikkunalta tehtaaseen. `scale(1.1)` on siksi, etta sumennus vaalentaa reunat
-   — ilman sita ympari sivua jaa vaalea kehys. Vain leveille ruuduille:
-   puhelimella kuva tayttaa ruudun jo itse. */
-@media (min-width:700px){
-  body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:var(--vaihekuva, none);
-    background-size:cover;background-position:center;
-    filter:blur(28px) brightness(.35) saturate(1.1);
-    transform:scale(1.1)}
-}
+   — ilman sita ympari sivua jaa vaalea kehys.
+   ⚠️ TASSA LUKI «vain leveille ruuduille: puhelimella kuva tayttaa ruudun jo
+   itse», JA SE EI PIDA PAIKKAANSA. 📐 Mitattu 1.12.2026 (375 x 812): kuva on
+   leveyden mittainen ja 2:3, joten sen alle jaa 169 px tyhjaa aina kun
+   selaimen palkit piiloutuvat tai kalenteri on kotivalikon kuvakkeena.
+   Safarin palkkien kanssa (635 px) tyhjaa on 25 px — siksi sita ei huomattu.
+   Marko 1.12.: «Voiko sinne alapuolelle ottaa sita sellaista blurrattua
+   kalenterikuvaa taytteeksi, kuten on ylhaallakin?»
+   ⛔ Kuvaa EI kasvateta ruudun mittaiseksi: `cover` rajaisi sivuilta noin
+   30 %, ja luukkujen paikat lasketaan kehyksesta eika maalatusta alasta —
+   ne irtoaisivat kuvituksesta. */
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:var(--vaihekuva, none);
+  background-size:cover;background-position:center;
+  filter:blur(28px) brightness(.35) saturate(1.1);
+  transform:scale(1.1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
