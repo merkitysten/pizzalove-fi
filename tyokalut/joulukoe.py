@@ -99,6 +99,14 @@ def osa1():
     tulos = subprocess.run(aja, capture_output=True, text=True)
     if tulos.returncode != 0:
         virheet.append('kasikirjoitus ei lapaise tarkistusta:\n' + tulos.stdout.strip())
+    # ⚠️ TARKISTIN JOTA EI AJETA EI OLE TARKISTIN. `kuvan_tila`n itsetesti
+    # on `tarina.py`:n sisalla, ja ilman tata rivia se olisi komento jota
+    # kukaan ei muista antaa — juuri se kerros, jossa taman projektin
+    # viat elavat pisimpaan.
+    oma = subprocess.run([sys.executable, os.path.join(TANNE, 'tarina.py'),
+                          '--itsetesti'], capture_output=True, text=True)
+    if oma.returncode != 0:
+        virheet.append('tarina.py --itsetesti punainen:\n' + oma.stdout.strip())
     print('Osa 1 · data: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:
         print('   ' + v)

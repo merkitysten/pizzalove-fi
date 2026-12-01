@@ -28,6 +28,7 @@ valmistuvat; ilman kuvaa luukku nayttaa rajauksen vaihekuvasta. Mutta
 Ajo:
     python3 tyokalut/tarina.py                 tarkista + rakenna
     python3 tyokalut/tarina.py --vain-tarkista ei kirjoita mitaan
+    python3 tyokalut/tarina.py --itsetesti      kuvan_tila, 8 vaitetta
     python3 tyokalut/tarina.py --pakota        muunna kuvat uudelleen
 """
 import json
@@ -265,6 +266,30 @@ def kuvahakemisto():
     return None
 
 
+def kuvan_tila(sisaan, ulos, pakota):
+    """Muunnetaanko lahde, kelpaako valmis webp, vai puuttuuko kuva?
+
+    ⚠️ KOLME TILAA, EI KAHTA. Ennen 1.12.2026 taytteilla ja pizzapohjilla
+    oli vain kaksi: lahdekuva on tai ei ole. Koordinaattorin koneella
+    lahdekansiota ei ole lainkaan, joten `tarina.js` sai kaikille
+    kymmenelle taytteelle `"kuva": null` — vaikka muunnetut webpit olivat
+    koko ajan repossa. Vaihe- ja paivakuvilla kolmas haara oli jo
+    olemassa (`kuvat_kuntoon`), ja juuri siksi ne sailyivat. Ero oli
+    vahinko eika paatos, ja se maksoi sen, etta `tarina.js`:aa korjattiin
+    kasin — generoitua tiedostoa, joka voi ajautua lahteestaan erilleen.
+
+    ⚠️ «PUUTTUU» PYSYY VIRHEENA. Valmis kuva ei vaienna mitaan: se
+    kelpaa vain, jos sellainen on olemassa. Jos kumpaakaan ei ole, se on
+    yha virhe eika hiljaisuutta — sama saanto kuin pohjakuvissa ennenkin.
+    """
+    valmis = os.path.isfile(ulos)
+    if not sisaan or not os.path.isfile(sisaan):
+        return 'valmis' if valmis else 'puuttuu'
+    if valmis and not pakota and os.path.getmtime(ulos) >= os.path.getmtime(sisaan):
+        return 'valmis'
+    return 'muunna'
+
+
 def muunna(sisaan, ulos, leveys, pakota):
     """Palauttaa True jos muunnettiin, False jos oli jo ajan tasalla."""
     if os.path.isfile(ulos) and not pakota:
@@ -287,27 +312,28 @@ def taytekuvat(tehtavat, lahde, pakota):
     ⚠️ `-exact` on pakollinen: ilman sita cwebp siivoaa lapinakyvien
     pikselien varit, ja ikonin reunaan jaa harmaa haivy."""
     asetus = tehtavat.get('taytekuva')
-    if not asetus or not lahde:
-        return {}, []
-    kansio = os.path.join(lahde, asetus.get('kansio', ''))
-    if not os.path.isdir(kansio):
-        return {}, ['taytekuvien kansio puuttuu: ' + kansio]
-    kuvat, virheet = {}, []
+    if not asetus:
+        return {}, [], 0
+    kansio = os.path.join(lahde, asetus.get('kansio', '')) if lahde else None
+    kuvat, virheet, valmiina = {}, [], 0
     for t in tehtavat['taytteet']:
         tiedosto = t.get('tiedosto')
         if not tiedosto:
             virheet.append('tayte %d (%s): `tiedosto` puuttuu tehtavat.json:ista'
                            % (t['arvo'], t.get('nimi', '?')))
             continue
-        sisaan = os.path.join(kansio, tiedosto + '.png')
-        if not os.path.isfile(sisaan):
-            virheet.append('tayte %d: kuva puuttuu: %s' % (t['arvo'], sisaan))
-            continue
         nimi = 'tayte-%02d.webp' % t['arvo']
         ulos = os.path.join(KUVAKOHDE, nimi)
-        if os.path.isfile(ulos) and not pakota \
-                and os.path.getmtime(ulos) >= os.path.getmtime(sisaan):
+        sisaan = os.path.join(kansio, tiedosto + '.png') if kansio else None
+        tila = kuvan_tila(sisaan, ulos, pakota)
+        if tila == 'puuttuu':
+            virheet.append('tayte %d: kuva puuttuu: %s'
+                           % (t['arvo'], sisaan or ulos))
+            continue
+        if tila == 'valmis':
             kuvat[t['arvo']] = nimi
+            if not (sisaan and os.path.isfile(sisaan)):
+                valmiina += 1
             continue
         aja = ['cwebp', '-quiet', '-q', '90', '-exact',
                '-resize', str(asetus['leveys']), '0', sisaan, '-o', ulos]
@@ -316,7 +342,7 @@ def taytekuvat(tehtavat, lahde, pakota):
             kuvat[t['arvo']] = nimi
         except (OSError, subprocess.CalledProcessError) as e:
             virheet.append('tayte %d: cwebp epaonnistui: %s' % (t['arvo'], e))
-    return kuvat, virheet
+    return kuvat, virheet, valmiina
 
 
 def pohjakuvat(tehtavat, lahde, pakota):
@@ -331,32 +357,34 @@ def pohjakuvat(tehtavat, lahde, pakota):
     ⚠️ `-exact` kuten taytteissa: lapinakyvien pikselien varit sailyvat.
     Ilman sita pizzan reunaan jaa harmaa haivy."""
     asetus = tehtavat.get('pohjakuva')
-    if not asetus or not lahde:
-        return {}, []
-    kuvat, virheet = {}, []
-    for tila, kohde in (('tyhja', 'pizzapohja-tyhja.webp'),
+    if not asetus:
+        return {}, [], 0
+    kuvat, virheet, valmiina = {}, [], 0
+    for nimi, kohde in (('tyhja', 'pizzapohja-tyhja.webp'),
                         ('paistettu', 'pizzapohja.webp')):
-        tiedosto = asetus.get(tila)
+        tiedosto = asetus.get(nimi)
         if not tiedosto:
-            virheet.append('pohjakuva: `%s` puuttuu tehtavat.json:ista' % tila)
-            continue
-        sisaan = os.path.join(lahde, tiedosto + '.png')
-        if not os.path.isfile(sisaan):
-            virheet.append('pohjakuva %s: kuva puuttuu: %s' % (tila, sisaan))
+            virheet.append('pohjakuva: `%s` puuttuu tehtavat.json:ista' % nimi)
             continue
         ulos = os.path.join(KUVAKOHDE, kohde)
-        if os.path.isfile(ulos) and not pakota \
-                and os.path.getmtime(ulos) >= os.path.getmtime(sisaan):
-            kuvat[tila] = kohde
+        sisaan = os.path.join(lahde, tiedosto + '.png') if lahde else None
+        tila = kuvan_tila(sisaan, ulos, pakota)
+        if tila == 'puuttuu':
+            virheet.append('pohjakuva %s: kuva puuttuu: %s' % (nimi, sisaan or ulos))
+            continue
+        if tila == 'valmis':
+            kuvat[nimi] = kohde
+            if not (sisaan and os.path.isfile(sisaan)):
+                valmiina += 1
             continue
         aja = ['cwebp', '-quiet', '-q', '90', '-exact',
                '-resize', str(asetus['leveys']), '0', sisaan, '-o', ulos]
         try:
             subprocess.run(aja, check=True)
-            kuvat[tila] = kohde
+            kuvat[nimi] = kohde
         except (OSError, subprocess.CalledProcessError) as e:
-            virheet.append('pohjakuva %s: cwebp epaonnistui: %s' % (tila, e))
-    return kuvat, virheet
+            virheet.append('pohjakuva %s: cwebp epaonnistui: %s' % (nimi, e))
+    return kuvat, virheet, valmiina
 
 
 def kuvat_kuntoon(paivat, tehtavat, lahde, pakota):
@@ -482,7 +510,51 @@ def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
     return len(teksti)
 
 
+def itsetesti():
+    """Tunteeko `kuvan_tila` kaikki nelja tapausta?
+
+    ⚠️ TAMA ON SE KOE, JOKA OLISI ESTANYT KOKO VIAN. Vanha logiikka oli
+    oikein kahdessa tapauksessa neljasta, ja vaarin juuri silla koneella
+    jolla sita ajetaan ilman lahdekuvia. Nelja tapausta nimetaan tassa
+    erikseen, jotta kolmas ei voi kadota uudelleen vahingossa.
+    """
+    import tempfile
+    kokeet = []
+    with tempfile.TemporaryDirectory() as d:
+        lahde = os.path.join(d, 'lahde.png')
+        valmis = os.path.join(d, 'valmis.webp')
+        puuttuu = os.path.join(d, 'ei-ole.webp')
+        open(valmis, 'w').close()
+        kokeet.append(('ei lahdetta, valmis on -> valmis',
+                       kuvan_tila(None, valmis, False) == 'valmis'))
+        kokeet.append(('ei lahdetta eika valmista -> puuttuu',
+                       kuvan_tila(None, puuttuu, False) == 'puuttuu'))
+        kokeet.append(('lahdetta ei ole levylla -> puuttuu',
+                       kuvan_tila(lahde, puuttuu, False) == 'puuttuu'))
+        open(lahde, 'w').close()
+        kokeet.append(('lahde on, valmista ei -> muunna',
+                       kuvan_tila(lahde, puuttuu, False) == 'muunna'))
+        os.utime(valmis, (0, 0))
+        kokeet.append(('valmis vanhempi kuin lahde -> muunna',
+                       kuvan_tila(lahde, valmis, False) == 'muunna'))
+        os.utime(valmis, None)
+        kokeet.append(('valmis tuoreempi -> valmis',
+                       kuvan_tila(lahde, valmis, False) == 'valmis'))
+        kokeet.append(('--pakota ohittaa tuoreuden -> muunna',
+                       kuvan_tila(lahde, valmis, True) == 'muunna'))
+        kokeet.append(('--pakota EI keksi lahdetta tyhjasta -> valmis',
+                       kuvan_tila(None, valmis, True) == 'valmis'))
+    hyvat = sum(1 for _, ok in kokeet if ok)
+    for nimi, ok in kokeet:
+        print(('  ✓ ' if ok else '  ✗ ') + nimi)
+    print('kuvan_tila: %d/%d' % (hyvat, len(kokeet)))
+    return 0 if hyvat == len(kokeet) else 1
+
+
 def main():
+    if '--itsetesti' in sys.argv:
+        return itsetesti()
+
     pakota = '--pakota' in sys.argv
     vain = '--vain-tarkista' in sys.argv
 
@@ -509,11 +581,12 @@ def main():
         print('⚠️  Kuvakansiota ei loytynyt. Etsitty:')
         for p in KUVALAHTEET:
             print('     ' + p)
+        print('    Valmiit webpit kaytetaan sellaisenaan; teksti on sama.')
     vaihekuvat, paivakuvat, jalkeenkuvat, kuvavirheet, tehty, ohi = \
         kuvat_kuntoon(paivat, tehtavat, lahdekansio, pakota)
-    tkuvat, tvirheet = taytekuvat(tehtavat, lahdekansio, pakota)
+    tkuvat, tvirheet, tvalmiina = taytekuvat(tehtavat, lahdekansio, pakota)
     kuvavirheet += tvirheet
-    pkuvat, pvirheet = pohjakuvat(tehtavat, lahdekansio, pakota)
+    pkuvat, pvirheet, pvalmiina = pohjakuvat(tehtavat, lahdekansio, pakota)
     kuvavirheet += pvirheet
     for x in kuvavirheet:
         print('🔴 ' + x)
@@ -522,6 +595,9 @@ def main():
           '%d pizzapohjaa · %d muunnettu, %d ennallaan'
           % (len(vaihekuvat), len(paivakuvat), len(jalkeenkuvat), len(tkuvat),
              len(pkuvat), tehty, ohi))
+    if tvalmiina or pvalmiina:
+        print('       ilman lahdekuvaa, valmiista webpista: %d taytetta, '
+              '%d pizzapohjaa' % (tvalmiina, pvalmiina))
     if puuttuu:
         print('       ilman omaa kuvaa: %s (naytetaan rajaus vaihekuvasta)'
               % ', '.join(str(x) for x in puuttuu))
