@@ -350,6 +350,9 @@ Codelle (kiireellinen, luukku 2 aukeaa 2.12.):
 Teksti: "Basso raapusti täytteet kirjeeseensä ja luki ne haaveillen ääneen." → kirje ruudulla → "– Nam, onpa herkulliset täytteet! Basso huokaisi. – Tuota en olisi itse keksinyt. Kiitos vinkistä!" (`tarina.js` v=20261201o).
 Codelle: äänitys pilkotaan kolmeen: `luukku-02-b-kirje.m4a` (kertojan lause), sitten lapsen valitsemat täytteet arvojärjestyksessä tiedostoista `aanet/taytteet/tayte-NN.m4a` pienellä tauolla (noin 0,3 s) toisistaan, tyhjällä toiveella `aanet/taytteet/pelkka-pohja.m4a`, ja lopuksi `luukku-02-b.m4a` ("– Nam, …"). Ei "ja"-sanaa: Basso luettelee haaveillen. Jos täytetiedosto puuttuu, se ohitetaan hiljaa. Samat täytetiedostot käytetään luukussa 24 (muokataan, kun luukku 24 käydään läpi).
 
+**P37. Äänitteiden käsittely (Marko 1.12. klo 13.15).**
+Kaikki äänitteet käsitellään samalla ketjulla: kalenterikansion `aanet/kasittele.sh` (koeversio eq3). High-pass 80 Hz, kohinanpoisto afftdn nr 10, EQ −2,5 dB @300 Hz ja +3,5 dB @3,2 kHz, highshelf +1 dB @9 kHz, de-esser, kompressori 2:1, pehmeä gate (range 0.4), loudnorm −18 LUFS / TP −1,5 dB, M4A AAC 160 kbps. Tauot noin −81 dB, puhe −19 LUFS. Käsittelyn tekee koordinaattori; Code ei käsittele ääntä uudelleen. Korvaa äänitysohjeen aiemman Audition-ohjeen (−16 LUFS). Äänitysohjeen "Laatu ja käsittely" päivitetty.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
