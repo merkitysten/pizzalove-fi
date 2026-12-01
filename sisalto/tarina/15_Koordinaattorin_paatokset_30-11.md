@@ -374,6 +374,13 @@ Kalenterikansion `aanet/`-kansiossa valmiina, käsitelty (P37): `luukku-01-a`, `
 4. **Sulkemisnappi** ei saa peittää tehtävän otsikkoa: tilaa oikealle.
 5. **Toivepizza (luukku 2):** lapsi valitsee täytteen (nappi korostuu täytteen valokiven värillä; reunukset täytteiden väreissä myös valitsemattomina) ja napauttaa pizzaa → täyte siihen kohtaan, rajaton määrä. Pizzalla olevan täytteen napautus poistaa sen; pieni "Aloita alusta" tyhjentää. (Basson kirjettä EI näytetä tehtäväruudussa, Marko 1.12. klo 22.53; kirjekortti näkyy vasta tehtävän jälkeen P35:n mukaan.) Teksti "Tyhjä pohja" pois. Kirje, {TOIVEPIZZA} ja täyteäänet (P36) toimivat kuten ennen: kukin täyte kerran, valintajärjestyksessä. Ohje on jo "Kerro Bassolle toivetäytteesi." (v=20261201w).
 
+**P41b. Aloitusruudun viimeistely (Marko 1.12. klo 23.18, kuvakaappaus Coden versiosta).**
+- Otsikoksi Basson ensimmäinen lause **"Hei, onpa kiva nähdä!"** (kultainen, kuten nyt). Leipäteksti alkaa "Minä olen Basso. …". "Tervetuloa pizzatehtaaseen!" pois, ettei tervehditä kahdesti.
+- **Ääninappi** pois tekstin oikealta puolelta (se kaventaa tekstipalstan). Uusi paikka: tervehdyksen alle keskelle, kultareunainen pilleri kaiutinkuvakkeella ja tekstillä "Kuuntele Bassoa".
+- **Kaikki teksti keskitetään** samalla tavalla kuin otsikko ja täysi leveys käyttöön.
+- Rivi "Päivän luukku kimaltelee isossa kuvassa." pois (P41.1). Valikkorivi "Valikko löytyy oikean yläkulman lyhdystä." pienemmällä ja himmeämmällä.
+- **Aloita-nappi** kevyemmäksi: matalampi (noin 52 px), pienempi kirjasin, ohut tai ei lainkaan alavarjoa. Nyt se on paksu ja kolmiulotteinen.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
