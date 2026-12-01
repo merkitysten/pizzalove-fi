@@ -353,6 +353,14 @@ Codelle: äänitys pilkotaan kolmeen: `luukku-02-b-kirje.m4a` (kertojan lause), 
 **P37. Äänitteiden käsittely (Marko 1.12. klo 13.15).**
 Kaikki äänitteet käsitellään samalla ketjulla: kalenterikansion `aanet/kasittele.sh` (koeversio eq3). High-pass 80 Hz, kohinanpoisto afftdn nr 10, EQ −2,5 dB @300 Hz ja +3,5 dB @3,2 kHz, highshelf +1 dB @9 kHz, de-esser, kompressori 2:1, pehmeä gate (range 0.4), loudnorm −18 LUFS / TP −1,5 dB, M4A AAC 160 kbps. Tauot noin −81 dB, puhe −19 LUFS. Käsittelyn tekee koordinaattori; Code ei käsittele ääntä uudelleen. Korvaa äänitysohjeen aiemman Audition-ohjeen (−16 LUFS). Äänitysohjeen "Laatu ja käsittely" päivitetty.
 
+**P38. Etusivulle Basson tervehdys (Marko 1.12. klo 13.19).**
+Teksti: "Hei, onpa kiva nähdä! Minä olen Basso. Pizzatehtaalla on tapahtunut jotain outoa, ja tarvitsen apuasi. Avaa päivän luukku, niin lähdetään yhdessä selvittämään Joulupizzan salaisuutta!"
+Codelle:
+1. Näytä tervehdys etusivulla Basson puhekuplana tai kuvan alla, kun ääni on olemassa.
+2. Ääni `aanet/tervehdys.m4a` (Marko äänittää Basson äänellä). Soi automaattisesti vain ensimmäisellä käynnillä (tallenna tieto localStorageen, try/catch). Myöhemmin soi vain, kun lapsi napauttaa Bassoa tai puhekuplaa. Selaimen automaattitoiston esto: jos toisto estyy, näytä toistonappi, älä virhettä.
+3. Jos äänitiedostoa ei ole, näytä vain teksti.
+4. Luukku 1 alkaa edelleen kertojalla; tervehdys ei muuta tarinaa.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
