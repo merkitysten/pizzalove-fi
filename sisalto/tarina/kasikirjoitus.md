@@ -60,7 +60,7 @@ Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäist�
 
 – Meidän täytyy selvittää, mitä täällä tapahtuu, Basso sanoi.
 
-Samassa jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.
+Silloin jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.
 
 NAAAAARSK!
 

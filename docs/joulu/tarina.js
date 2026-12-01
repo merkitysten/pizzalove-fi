@@ -340,7 +340,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Lyhty syttyi.</p><p>Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäistä kertaa koko aamuna tehtaassa tuntui vähän lämpimämmältä.</p><p>– Meidän täytyy selvittää, mitä täällä tapahtuu, Basso sanoi.</p><p>Samassa jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.</p><p>NAAAAARSK!</p><p>– Olihan tuo ovi, jonka sarana vain kaipaa vähän öljyämistä, Basso kuiskasi.</p><p>– En usko. Tuo kuulosti joltain muulta – joltain pehmeämmältä, Poksi vastasi.</p>"
+     "html": "<p>Lyhty syttyi.</p><p>Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäistä kertaa koko aamuna tehtaassa tuntui vähän lämpimämmältä.</p><p>– Meidän täytyy selvittää, mitä täällä tapahtuu, Basso sanoi.</p><p>Silloin jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.</p><p>NAAAAARSK!</p><p>– Olihan tuo ovi, jonka sarana vain kaipaa vähän öljyämistä, Basso kuiskasi.</p><p>– En usko. Tuo kuulosti joltain muulta – joltain pehmeämmältä, Poksi vastasi.</p>"
     },
     {
      "laji": "koukku",
