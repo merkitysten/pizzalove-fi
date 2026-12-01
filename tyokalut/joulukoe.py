@@ -118,6 +118,17 @@ def osa1():
         if k.returncode != 0:
             virheet.append('kosketuskoe%s punainen:\n%s'
                            % (' ' + lippu if lippu else '', k.stdout.strip()))
+    # ⚠️ Lyhdyn rikkoutuminen on hiljaista: puuttuva kuva ei kaada mitaan,
+    # ja vaara prosenttiluku vie kiven kuvan ulkopuolelle. Vaitteet ovat
+    # `lyhtykoe.py`:ssa, ja ne ovat tarkistin vain jos niita ajetaan.
+    for lippu in ('--itsetesti', None):
+        aja3 = [sys.executable, os.path.join(TANNE, 'lyhtykoe.py')]
+        if lippu:
+            aja3.append(lippu)
+        l = subprocess.run(aja3, capture_output=True, text=True)
+        if l.returncode != 0:
+            virheet.append('lyhtykoe%s punainen:\n%s'
+                           % (' ' + lippu if lippu else '', l.stdout.strip()))
     print('Osa 1 · data: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:
         print('   ' + v)

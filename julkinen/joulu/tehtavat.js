@@ -290,6 +290,102 @@ function lenna(mista, mihin, sisalto, sitten) {
   setTimeout(function () { lentaja.remove(); sitten(); }, 620);
 }
 
+/* Lyhdyn kolojen keskipisteet prosentteina lyhtykuvan koosta, ja kiven
+   halkaisija prosentteina kuvan LEVEYDESTÄ. Kivet ovat täytteiden
+   järjestyksessä myötäpäivään vasemmalta ylhäältä (1 musta … 10 turkoosi).
+
+   ⚠️ LUVUT OVAT TÄSSÄ TAULUKKONA, EIVÄT AJONAIKAISESTA JSONISTA. Lähde on
+   `kuvat/lyhty-tehtava/kivien_paikat.json`, mutta sen hakeminen ajossa olisi
+   uusi epäonnistumistapa: jos haku ei onnistu, lapsi ei saa luukkua 1 läpi
+   lainkaan. Hinta on, että sama luku on kahdessa paikassa — ja juuri siksi
+   `tyokalut/lyhtykoe.py` vertaa tätä taulukkoa JSONiin joka ajolla. Korjaa
+   molemmat tai vartija huutaa. */
+var LYHDYN_KOLOT = {
+  1: [30.35, 39.12], 2: [50.35, 36.00], 3: [70.49, 39.12], 4: [82.24, 50.67],
+  5: [84.48, 63.66], 6: [73.01, 75.38], 7: [50.35, 79.68], 8: [28.25, 75.38],
+  9: [16.36, 63.66], 10: [18.60, 50.67]
+};
+var LYHDYN_KOLO_KOKO = 18.46;
+var LYHTY_KOLOJA = 10;
+
+function lyhtyNumero(nro) {
+  return (nro < 10 ? '0' : '') + nro;
+}
+
+/* Lyhty tehtävässä: oikea kuva, ei piirrettyä ruudukkoa.
+   `pohjaKuva` on sammunut lyhty, jossa osa koloista on tyhjinä; jo paikallaan
+   olevat kivet ovat MAALATTU siihen kuvaan, joten niille ei tehdä elementtiä.
+   `paikallaAlussa` on vain lukumäärä saavutettavuustekstiin. */
+/* ⚠️ LUOKAT OVAT `tehtavalyhty*`, EIVAT `lyhty*`: ylapalkin lyhty
+   omistaa `lyhty`-nimiavaruuden, ja samat nimet kirjoittivat sen
+   saannot yli (leveys ja palavan kuvan lapinakyvyys). */
+function lyhtyKuva(pohjaKuva, paikallaAlussa) {
+  var kehys = e('div', 'tehtavalyhty');
+  var pohja = e('img', 'tehtavalyhty__kuva');
+  pohja.src = 'kuvat/lyhty-tehtava/' + pohjaKuva;
+  pohja.draggable = false;
+  /* ⚠️ PALAVA KUVA ON DOMISSA HETI. Ristihäivytys vaatii molemmat kerrokset
+     yhtä aikaa, eikä sytytyshetki ole se hetki, jona kuvaa ehtii hakea. */
+  var palava = e('img', 'tehtavalyhty__kuva tehtavalyhty__kuva--palava');
+  palava.src = 'kuvat/lyhty-tehtava/lyhty-tehtava-palava.webp';
+  palava.alt = '';
+  palava.setAttribute('aria-hidden', 'true');
+  palava.draggable = false;
+  kehys.appendChild(pohja);
+  kehys.appendChild(palava);
+
+  var paikalla = paikallaAlussa;
+  function kerroTila() {
+    pohja.alt = paikalla >= LYHTY_KOLOJA
+      ? 'Lyhty palaa, kaikki kymmenen kiveä paikallaan'
+      : 'Lyhty, ' + paikalla + ' kiveä kymmenestä paikallaan';
+  }
+  kerroTila();
+
+  var kolot = {};
+  for (var nro = 1; nro <= LYHTY_KOLOJA; nro++) {
+    var p = LYHDYN_KOLOT[nro];
+    var kolo = e('span', 'tehtavalyhty__kolo');
+    kolo.style.left = p[0] + '%';
+    kolo.style.top = p[1] + '%';
+    kolo.style.width = LYHDYN_KOLO_KOKO + '%';
+    kehys.appendChild(kolo);
+    kolot[nro] = kolo;
+  }
+
+  /* Kiven kuva lyhdyn kokoon: lentävä kappale on `position:fixed` eikä peri
+     mittaansa mistään, joten koko luetaan kolosta mittaamalla. */
+  function kivenKuva(nro, mitattuLeveys) {
+    var k = e('img', 'tehtavalyhty__kivi');
+    k.src = 'kuvat/lyhty-tehtava/kivi-' + lyhtyNumero(nro) + '-sammunut.webp';
+    k.alt = '';
+    k.draggable = false;
+    if (mitattuLeveys) {
+      k.style.width = mitattuLeveys + 'px';
+      k.style.height = mitattuLeveys + 'px';
+    }
+    return k;
+  }
+
+  function tayta(nro) {
+    kolot[nro].appendChild(kivenKuva(nro));
+    paikalla++;
+    kerroTila();
+  }
+
+  function syty(sitten) {
+    kehys.classList.add('tehtavalyhty--palaa');
+    paikalla = LYHTY_KOLOJA;
+    kerroTila();
+    /* ⚠️ TARINA JATKUU VASTA SYTYTYKSEN JÄLKEEN (P31 kohta 3). Häivytys on
+       0,8 s, ja hehku ehtii näkyä vasta sen jälkeen. */
+    setTimeout(function () { if (sitten) sitten(); }, 1150);
+  }
+
+  return { kehys: kehys, kolot: kolot, kivenKuva: kivenKuva,
+           tayta: tayta, syty: syty };
+}
+
 var TEHTAVAT = {};
 
 /* ---------------------------------------------- kertomus (ei vielä omaa tekoa) */
@@ -302,25 +398,13 @@ TEHTAVAT.kertomus = function (paikka) {
 TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
   var loydetyt = [];
   var kehys = e('div', 'kivikehys');
-  var ruudukko = e('div', 'kivet');
-  ruudukko.setAttribute('role', 'list');
-  ruudukko.setAttribute('aria-label', 'Lyhdyn paikat');
-
-  var kivet = {};
-  apu.taytteet.forEach(function (t) {
-    var k = e('div', 'kivi');
-    k.setAttribute('role', 'listitem');
-    if (o.paikalla.indexOf(t.arvo) >= 0) {
-      k.classList.add('kivi--taynna');
-      k.style.background = t.vari;
-      k.setAttribute('aria-label', t.varinimi + ' kivi paikallaan');
-    } else {
-      k.setAttribute('aria-label', 'tyhjä paikka');
-    }
-    kivet[t.arvo] = k;
-    ruudukko.appendChild(k);
-  });
-  kehys.appendChild(ruudukko);
+  /* ⚠️ OIKEA LYHTY, EI PIIRRETTYÄ RUUDUKKOA (P31, Marko 1.12.2026). Sama
+     lyhty on yläpalkissa ja tarinassa: kaksi eri kuvaa samasta esineestä on
+     lapselle kaksi eri esinettä. Jo paikallaan olevat kivet ovat maalattu
+     pohjakuvaan, joten `o.paikalla` on tässä vain lukumäärä. */
+  var tehtavanLyhty = lyhtyKuva(o.lyhty || 'lyhty-tehtava.webp',
+                                o.paikalla.length);
+  kehys.appendChild(tehtavanLyhty.kehys);
   paikka.appendChild(kehys);
 
   var palaute = palauteKentta(paikka);
@@ -355,22 +439,19 @@ TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
           + (k.y * 100) + '%)';
         haku.sisus.appendChild(peite);
       }
-      var kivi = kivet[k.arvo];
-      var pallo = e('span', 'kivi kivi--taynna');
-      pallo.style.background = tayte.vari;
-      lenna(n, kivi, pallo, function () {
-        kivi.classList.add('kivi--taynna', 'kivi--uusi');
-        kivi.style.background = tayte.vari;
-        kivi.setAttribute('aria-label', tayte.varinimi + ' kivi paikallaan');
+      var kolo = tehtavanLyhty.kolot[k.arvo];
+      var lentava = tehtavanLyhty.kivenKuva(k.arvo,
+                                            kolo.getBoundingClientRect().width);
+      lenna(n, kolo, lentava, function () {
+        tehtavanLyhty.tayta(k.arvo);
         if (loydetyt.length === o.piilossa.length) {
-          ruudukko.classList.add('kivet--syttyi');
           /* ⚠️ EI TEKSTIA (testipalaute 3, A4). «Lyhty syttyi.» on tarinan
              seuraava rivi, ja kuittauksessa se luki samaan aikaan — sama
              lause kahdesti nayttaa virheelta. Lyhdyn syttyminen NAKYY:
              ruudukko syttyy ja ylapalkin lyhty sytytetaan. Sama kuvio kuin
              luukussa 4 (`kerro(palaute, '', true)`). */
           kerro(palaute, '', true);
-          setTimeout(valmis, 900);
+          tehtavanLyhty.syty(valmis);
         } else {
           // ⚠️ Ei määrää: «puuttuu vielä 2» olisi vastaus.
           kerro(palaute, 'Löysit ' + tayte.varinimi_gen + ' kiven!', true);

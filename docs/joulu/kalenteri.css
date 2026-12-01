@@ -687,18 +687,37 @@ body{
   transform:translate(-50%,-50%);transition:transform .6s cubic-bezier(.3,.8,.4,1), opacity .6s ease}
 
 /* ---------- luukku 1: lyhdyn kivet ---------- */
+/* ⚠️ `tehtavalyhty`, EI `lyhty`. Ylapalkin lyhty (rivi 136-) omistaa
+   luokat `.lyhty`, `.lyhty__kuva` ja `.lyhty__kuva--palava`. Ensimmainen
+   versioni kaytti samoja nimia, ja koska tama lohko on tiedostossa
+   JALJEMPANA, se voitti yhta tarkkana: ylapalkin lyhty olisi venynyt
+   132 pikselin levyiseksi ja sen palava kuva olisi painettu
+   lapinakyvaksi (`opacity:0`). Sama ansa kuin CLAUDE.md:n
+   CSS-jarjestysluvussa — eika mikaan olisi kaatunut. */
+/* ⚠️ OIKEA LYHTYKUVA, EI PIIRRETTYÄ RUUDUKKOA (P31, Marko 1.12.2026).
+   Kolot ovat prosenttiasemia kuvan päällä, joten ne osuvat samaan paikkaan
+   joka leveydellä — pikseliasema olisi oikein vain yhdellä koolla. */
 .kivikehys{display:flex;gap:16px;align-items:center;margin-top:12px;flex-wrap:wrap;
   justify-content:center}
-.kivet{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
-  background:#f3ecdf;border:3px solid #c9a44a;border-radius:13px;padding:11px;
-  transition:box-shadow .5s ease, background .5s ease}
-.kivet--syttyi{background:#fff6dd;
-  box-shadow:0 0 0 3px rgba(255,197,61,.6), 0 0 34px 12px rgba(255,197,61,.75)}
-.kivi{width:26px;height:26px;border-radius:50%;border:2px dashed #b9a98c;
-  background:#e7dcc7}
-.kivi--taynna{border-style:solid;border-color:rgba(0,0,0,.3);
-  box-shadow:0 0 8px rgba(255,255,255,.8) inset}
-.kivi--uusi{animation:loiskahda .7s ease}
+.tehtavalyhty{position:relative;width:132px;max-width:46%;margin:0 auto}
+/* Hehku syttyy kuvan TAAKSE: päällä se peittäisi lyhdyn. */
+.tehtavalyhty::after{content:'';position:absolute;left:50%;top:52%;
+  width:160%;height:120%;transform:translate(-50%,-50%);border-radius:50%;
+  pointer-events:none;z-index:0;opacity:0;transition:opacity .8s ease;
+  background:radial-gradient(circle,rgba(255,197,61,.55) 0%,
+    rgba(255,197,61,.2) 45%,rgba(255,197,61,0) 70%)}
+.tehtavalyhty--palaa::after{opacity:1}
+.tehtavalyhty__kuva{display:block;position:relative;z-index:1;width:100%;height:auto}
+.tehtavalyhty__kuva--palava{position:absolute;left:0;top:0;z-index:2;opacity:0;
+  transition:opacity .8s ease}
+.tehtavalyhty--palaa .tehtavalyhty__kuva--palava{opacity:1}
+.tehtavalyhty__kolo{position:absolute;z-index:3;aspect-ratio:1/1;
+  transform:translate(-50%,-50%);pointer-events:none;line-height:0}
+.tehtavalyhty__kivi{display:block;width:100%;height:100%;
+  animation:loiskahda .7s ease;transition:opacity .8s ease}
+/* Palava kuva sisältää kaikki kivet itse, joten päälle jääneet sammuneet
+   kivet häivytetään samassa tahdissa. */
+.tehtavalyhty--palaa .tehtavalyhty__kivi{opacity:0}
 @keyframes loiskahda{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:none}}
 
 /* ⚠️ ETSITTÄVÄ ON PIENI. Kuva on suurennettuna vieritettävässä laatikossa:

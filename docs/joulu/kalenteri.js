@@ -1517,6 +1517,7 @@ function koeAjo() {
     //    vihreäksi.
     vaite(vihjeMitattu, 'vihjeen näkyvyyttä ei mitattu kertaakaan');
     vaite(raahausMitattu, 'etsintakuvan raahausta ei mitattu kertaakaan');
+    vaite(lyhtyMitattu, 'lyhdyn kuvaa ja sytytysta ei mitattu kertaakaan');
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     vaite(pohjaMitattu, 'pizzapohjan kuvaa ja täytteiden paikkaa ei mitattu kertaakaan');
     vaite(repliikkiMitattu, 'hahmon vastauksen säilymistä ei mitattu kertaakaan');
@@ -1708,6 +1709,7 @@ function koeAjo() {
   var jakoMitattu = false;
   var vihjeMitattu = false;
   var raahausMitattu = false;
+  var lyhtyMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -1729,6 +1731,64 @@ function koeAjo() {
           'etsintakuvan raahaus alkaa SORMELLA: selain ja JS vierittavat samaa '
           + 'kehysta yhta aikaa, ja kuva pomppii');
   }
+  /* ⚠️ LYHTY ON LUUKUN 1 PALKINTO, JA SEN RIKKOUTUMINEN ON HILJAISTA.
+     Puuttuva kuva ei kaada mitään, väärä kolon prosentti vie kiven kuvan
+     ulkopuolelle, ja poistettu CSS-sääntö jättää lyhdyn sammuneeksi —
+     eikä yksikään niistä kirjoita konsoliin.
+
+     ⚠️ SYTYTYS MITATAAN LUOKASTA JA LASKETUSTA TYYLISTÄ, EI HETKESTÄ.
+     Lyhty palaa noin sekunnin ennen kuin paneeli tiivistyy ja koko
+     elementti poistetaan DOMista, joten oikean hetken odottaminen olisi
+     kilpa-ajo kävelijän askelten kanssa: joskus vihreä, joskus punainen.
+     Luokka lisätään tässä itse ja poistetaan heti. Se, että `syty()`
+     todella kutsutaan, on `tyokalut/lyhtykoe.py`:n väite. */
+  function lyhtyNakyy(paiva) {
+    var l = sisus.querySelector('.tehtavalyhty');
+    var pohja = l && l.querySelector('.tehtavalyhty__kuva:not(.tehtavalyhty__kuva--palava)');
+    var palava = l && l.querySelector('.tehtavalyhty__kuva--palava');
+    /* ⚠️ EI MITATA ENNEN KUIN KUVA ON LADATTU. `complete` on epätosi niin
+       kauan kuin haku on kesken, ja silloin kuvalla ei ole korkeutta —
+       jolloin JOKA kolo olisi «kuvan ulkopuolella» ja väite mittaisi
+       latausjärjestystä. Seuraava askel yrittää uudelleen, ja
+       `lyhtyMitattu` paljastaa, jos mittaus ei osu kertaakaan. */
+    if (!l || !pohja || !palava) return;
+    if (!pohja.complete || !palava.complete) return;
+    lyhtyMitattu = true;
+    vaite(pohja.naturalWidth > 0,
+          'luukku ' + paiva + ': lyhtykuvaa ei ole (' + pohja.getAttribute('src') + ')');
+    vaite(palava.naturalWidth > 0,
+          'luukku ' + paiva + ': palavaa lyhtykuvaa ei ole ('
+          + palava.getAttribute('src') + ')');
+    // Puuttuvalla kuvalla ei ole korkeutta: asettelua ei voi mitata.
+    if (pohja.clientWidth < 20 || pohja.clientHeight < 20) return;
+    var kolot = Array.prototype.slice.call(l.querySelectorAll('.tehtavalyhty__kolo'));
+    vaite(kolot.length === 10,
+          'luukku ' + paiva + ': lyhdyssä on ' + kolot.length + ' koloa, ei kymmentä');
+    var r = pohja.getBoundingClientRect();
+    var ulkona = kolot.filter(function (x) {
+      var p = x.getBoundingClientRect();
+      return p.left < r.left - 1 || p.right > r.right + 1
+          || p.top < r.top - 1 || p.bottom > r.bottom + 1;
+    });
+    vaite(ulkona.length === 0, 'luukku ' + paiva + ': ' + ulkona.length
+          + ' kiven kolo on lyhtykuvan ulkopuolella');
+    /* ⚠️ HÄIVYTYS ON KYTKETTÄVÄ POIS MITTAUKSEN AJAKSI. Kun luokka
+       lisätään, siirtymä alkaa nollasta — ja `getComputedStyle` palauttaa
+       sen hetken arvon, siis 0. Mittaus kertoi «sytytysluokka ei sytytä»
+       vaikka sääntö oli kunnossa: mitattiin animaation alkua, ei sääntöä. */
+    var siirtyma = palava.style.transition;
+    palava.style.transition = 'none';
+    var pimeana = parseFloat(getComputedStyle(palava).opacity);
+    l.classList.add('tehtavalyhty--palaa');
+    var palaen = parseFloat(getComputedStyle(palava).opacity);
+    l.classList.remove('tehtavalyhty--palaa');
+    palava.style.transition = siirtyma;
+    vaite(pimeana < 0.1,
+          'luukku ' + paiva + ': palava lyhty näkyy jo ennen sytytystä');
+    vaite(palaen > 0.9, 'luukku ' + paiva + ': sytytysluokka ei sytytä lyhtyä '
+          + '(palavan kuvan läpinäkyvyys ' + palaen + ')');
+  }
+
   function vihjeNakyy(paiva) {
     var apu = nappi('En löydä');
     var kehys = sisus.querySelector('.etsinta');
@@ -1886,7 +1946,12 @@ function koeAjo() {
     var kymppeja = sisus.querySelectorAll('.valmispizza').length;
     var valittuja = sisus.querySelectorAll('.tayte--valittu').length;
 
-    if (pisteet.length) { vihjeNakyy(paiva); pisteet[0].click(); tehty = true; }
+    if (pisteet.length) {
+      vihjeNakyy(paiva);
+      if (!lyhtyMitattu) lyhtyNakyy(paiva);
+      pisteet[0].click();
+      tehty = true;
+    }
     else if (nappi('Työnnä kaappia')) { nappi('Työnnä kaappia').click(); tehty = true; }
     else if (palat.length) {
       var maara = parseInt(palat[0].getAttribute('data-maara'), 10);
