@@ -324,6 +324,15 @@ Lisätehtävä lapselle, joka haluaa etsiä lisää:
 Marko muokkasi luukun 1 lukukäsikirjoituksessa, ja koordinaattori vei sen käsikirjoitukseen (molemmat), `tarina.js`:ään (julkinen ja docs, v=20261201i), äänitysohjeeseen ja englanninkieliseen käännökseen. Pääkohdat: oliivit pomppivat naurusta; tehtaassa on pimeää ja kylmää; savu tulee kuvauksen viimeiseksi; KOPS: Basso kolauttaa isovarpaansa lattialla lojuvaan lyhtyyn, jonka kaikki kymmenen koloa ovat tyhjiä; keltainen kivi ananaksen luota saa liekin välähtämään; Basso löytää aamun aikana seitsemän kiveä ja kutsuu Poksin apuun; Poksi: "Nehän ovat samanvärisiä kuin täytteet! – Montako kiveä vielä puuttuu?" (lapsen vuoro, kukaan ei sano lukua kolme); syttymisen jälkeen tehdas tuntuu lämpimämmältä; narahduksen jälkeen Basso toivoo ovea, Poksi: "Tuo kuulosti joltain muulta – joltain pehmeämmältä." Sana "pizzakivi" on poistettu kaikkialta, kivet ovat valokiviä.
 Äänitys: `luukku-01-a` päättyy Poksin kysymykseen "Montako kiveä vielä puuttuu?", `luukku-01-b` päättyy "…joltain pehmeämmältä, Poksi vastasi."
 
+**P34. Basso puhuttelee lasta lyhdyn kautta (Marko 1.12. klo 11.47–11.50).**
+Lyhty on vertauskuva lapselle. Vain Basso puhuttelee lasta, aina lyhdyn kautta, ja vain kun hän tarvitsee apua tai tunne on suuri. Tunnistettava ele: "Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon."
+- Luukku 1, syttymisen jälkeen: ele + "– Kiitos, Basso kuiskasi. – Nyt voimme yhdessä selvittää, mikä täällä kaikkia vaivaa." (korvaa repliikin "Meidän täytyy selvittää, mitä täällä tapahtuu").
+- Luukku 2: Basson kirje on kesken: "Siinä luki: *Rakas joulupukki. Toivon jouluksi pizzaa, jossa on…* Loppu puuttui." / "– En ole vielä keksinyt, mitä siihen tulee, Basso huokaisi." / ele / "– Entä sinä? …". Poistettu "Hänhän tietää aina, mitä kukin toivoo" ja "ikään kuin joku olisi seissyt sen takana".
+- Luukku 16: "Autatko? Basso kysyi" saa lyhdyn kuten luukku 8 (tehdään, kun luukku 16 käydään läpi).
+Päivitetty: käsikirjoitus (molemmat), `tarina.js` (v=20261201k), lukukäsikirjoitus, englanninkielinen käännös.
+
+**Huom. käsikirjoituksen synkronointi (koordinaattori 1.12. klo 11.55).** Code korjasi klo 11.48 (commit 021d4ae) käsikirjoitukseen luukkujen 6, 11 ja 18 muutokset, jotka olivat jo `tarina.js`:ssä: luukku 6 repliikki "– Minun, minun, MINUN!", luukku 11 nimi "Mittaustulos: nolla", luukku 18 nimi "Kuka sanoi, että joulu on peruttu?". Koordinaattorin kopio kalenterikansiosta kumosi ne hetkeksi; nyt ne ovat molemmissa käsikirjoituksissa. Jatkossa koordinaattori muokkaa repon `kasikirjoitus.md`:tä ja kopioi sen kalenterikansioon, ei toisin päin.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

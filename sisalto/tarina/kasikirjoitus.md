@@ -58,7 +58,9 @@ Lyhty syttyi.
 
 Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäistä kertaa koko aamuna tehtaassa tuntui vähän lämpimämmältä.
 
-– Meidän täytyy selvittää, mitä täällä tapahtuu, Basso sanoi.
+Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.
+
+– Kiitos, Basso kuiskasi. – Nyt voimme yhdessä selvittää, mikä täällä kaikkia vaivaa.
 
 Silloin jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.
 
@@ -92,11 +94,11 @@ Basso tuijotti kylttiä suu auki.
 
 – Joulu peruttu?! Eihän joulua voi perua! Minulla on jo joulunälkä!
 
-Basso kaivoi taskustaan rypistyneen paperin.
+Basso kaivoi taskustaan rypistyneen paperin. Siinä luki: *Rakas joulupukki. Toivon jouluksi pizzaa, jossa on…* Loppu puuttui.
 
-– Ja minä olin juuri kirjoittamassa joulupukille, millaista pizzaa toivon! Hänhän tietää aina, mitä kukin toivoo.
+– En ole vielä keksinyt, mitä siihen tulee, Basso huokaisi.
 
-Hän kääntyi lyhtynsä puoleen, ikään kuin joku olisi seissyt sen takana.
+Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.
 
 – Entä sinä? Millaisen pizzan sinä toivoisit jouluksi?
 

@@ -340,7 +340,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Lyhty syttyi.</p><p>Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäistä kertaa koko aamuna tehtaassa tuntui vähän lämpimämmältä.</p><p>– Meidän täytyy selvittää, mitä täällä tapahtuu, Basso sanoi.</p><p>Silloin jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.</p><p>NAAAAARSK!</p><p>– Olihan tuo ovi, jonka sarana vain kaipaa vähän öljyämistä, Basso kuiskasi.</p><p>– En usko. Tuo kuulosti joltain muulta – joltain pehmeämmältä, Poksi vastasi.</p>"
+     "html": "<p>Lyhty syttyi.</p><p>Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäistä kertaa koko aamuna tehtaassa tuntui vähän lämpimämmältä.</p><p>Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.</p><p>– Kiitos, Basso kuiskasi. – Nyt voimme yhdessä selvittää, mikä täällä kaikkia vaivaa.</p><p>Silloin jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.</p><p>NAAAAARSK!</p><p>– Olihan tuo ovi, jonka sarana vain kaipaa vähän öljyämistä, Basso kuiskasi.</p><p>– En usko. Tuo kuulosti joltain muulta – joltain pehmeämmältä, Poksi vastasi.</p>"
     },
     {
      "laji": "koukku",
@@ -373,7 +373,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.</p><p><strong>JOULUPIZZAA EI VOIDA VALMISTAA.</strong></p><p>Pizzalaatikko Kansi luki kyltin kahteen kertaan.</p><p>– Onko joulukin siis peruttu?</p><p>Basso tuijotti kylttiä suu auki.</p><p>– Joulu peruttu?! Eihän joulua voi perua! Minulla on jo joulunälkä!</p><p>Basso kaivoi taskustaan rypistyneen paperin.</p><p>– Ja minä olin juuri kirjoittamassa joulupukille, millaista pizzaa toivon! Hänhän tietää aina, mitä kukin toivoo.</p><p>Hän kääntyi lyhtynsä puoleen, ikään kuin joku olisi seissyt sen takana.</p><p>– Entä sinä? Millaisen pizzan sinä toivoisit jouluksi?</p>"
+     "html": "<p>Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.</p><p><strong>JOULUPIZZAA EI VOIDA VALMISTAA.</strong></p><p>Pizzalaatikko Kansi luki kyltin kahteen kertaan.</p><p>– Onko joulukin siis peruttu?</p><p>Basso tuijotti kylttiä suu auki.</p><p>– Joulu peruttu?! Eihän joulua voi perua! Minulla on jo joulunälkä!</p><p>Basso kaivoi taskustaan rypistyneen paperin. Siinä luki: <em>Rakas joulupukki. Toivon jouluksi pizzaa, jossa on…</em> Loppu puuttui.</p><p>– En ole vielä keksinyt, mitä siihen tulee, Basso huokaisi.</p><p>Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.</p><p>– Entä sinä? Millaisen pizzan sinä toivoisit jouluksi?</p>"
     },
     {
      "ohje": "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta.",
