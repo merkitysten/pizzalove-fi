@@ -1516,6 +1516,7 @@ function koeAjo() {
     //    kokoaan kertaakaan, vihjeväite ei ajautunut — ja hiljaisuus luettaisiin
     //    vihreäksi.
     vaite(vihjeMitattu, 'vihjeen näkyvyyttä ei mitattu kertaakaan');
+    vaite(raahausMitattu, 'etsintakuvan raahausta ei mitattu kertaakaan');
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     vaite(pohjaMitattu, 'pizzapohjan kuvaa ja täytteiden paikkaa ei mitattu kertaakaan');
     vaite(repliikkiMitattu, 'hahmon vastauksen säilymistä ei mitattu kertaakaan');
@@ -1706,6 +1707,28 @@ function koeAjo() {
   var koukkuMitattu = false;
   var jakoMitattu = false;
   var vihjeMitattu = false;
+  var raahausMitattu = false;
+  /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
+     sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
+     samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
+     1.12.2026 yhdellä puhelimella neljästä, joten väite on tehtävä
+     KOODISTA eikä laitteesta — laite ratkaisee vain sen, kumpi vierittäjä
+     voittaa, ei sitä onko kilpailua. */
+  function raahausVainHiirella(kehys) {
+    function alkaako(laji) {
+      kehys.dispatchEvent(new PointerEvent('pointerdown',
+        { pointerType: laji, bubbles: true, clientX: 10, clientY: 10 }));
+      var alkoi = kehys.classList.contains('etsinta--raahataan');
+      window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+      return alkoi;
+    }
+    raahausMitattu = true;
+    vaite(alkaako('mouse') === true,
+          'etsintakuvan raahaus ei ala hiirella — tietokoneella kuvaa ei voi liikuttaa');
+    vaite(alkaako('touch') === false,
+          'etsintakuvan raahaus alkaa SORMELLA: selain ja JS vierittavat samaa '
+          + 'kehysta yhta aikaa, ja kuva pomppii');
+  }
   function vihjeNakyy(paiva) {
     var apu = nappi('En löydä');
     var kehys = sisus.querySelector('.etsinta');
@@ -1714,6 +1737,7 @@ function koeAjo() {
     //    mittaisi latausjärjestystä eikä vihjettä. Seuraava askel yrittää
     //    uudelleen, ja `vihjeMitattu` paljastaa, jos mittaus ei osu kertaakaan.
     if (!apu || !kehys || kehys.clientHeight < 20) return;
+    if (!raahausMitattu) raahausVainHiirella(kehys);
     apu.click();
     var piste = uudet('.loytopiste--vihje')[0];
     if (!piste) return;

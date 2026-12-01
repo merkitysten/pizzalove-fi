@@ -190,8 +190,28 @@ function etsintaKuva(luukku, alt) {
   }
   sisus.style.width = '200%';
 
+  /* ⚠️ JS RAAHAA VAIN HIIRELLÄ, EI SORMELLA. Kehys on `overflow:auto` ja
+     `touch-action: pan-x pan-y`, eli SELAIN vierittää sitä sormella itse.
+     Kun tämä käsittelijä kirjoitti lisäksi `scrollLeft`in joka
+     `pointermove`ssa, samaa arvoa kirjoitti kaksi vierittäjää — ja kuva
+     pomppi niin, ettei kiveä saanut napautettua.
+
+     📐 Oire sopii syyhyn tarkasti (Marko 1.12.2026, käyttäjän Honor):
+     pienimmällä suurennuksella (0,7) kuva mahtuu kehykseen, jolloin
+     vieritettävää ei ole, selain ei vieritä — eikä pomppimista ole.
+     Juuri sillä tavalla käyttäjä sai kivet napattua.
+
+     ⚠️ `ev.preventDefault()` EI AUTA tähän: kun `touch-action` sallii
+     panoroinnin, selain on jo ottanut eleen eikä `pointermove` ole enää
+     peruttavissa. Siksi vika ei korjaannu estämällä oletustoimintoa.
+
+     ⚠️ Vika näkyi yhdellä laitteella neljästä, ja se on odotettavaa:
+     LAITE RATKAISEE KUMPI VIERITTÄJÄ VOITTAA, EI SITÄ ONKO KILPAILUA.
+     Tietokoneella kilpailua ei ole lainkaan, koska hiirellä selaimella ei
+     ole omaa raahausvieritystä — ja siksi JS-raahaus jää sinne. */
   var raahaa = null;
   kehys.addEventListener('pointerdown', function (ev) {
+    if (ev.pointerType && ev.pointerType !== 'mouse') return;
     if (ev.target.closest('.loytopiste')) return;   // napautus ei ole raahaus
     raahaa = { x: ev.clientX, y: ev.clientY, sl: kehys.scrollLeft, st: kehys.scrollTop };
     kehys.classList.add('etsinta--raahataan');
