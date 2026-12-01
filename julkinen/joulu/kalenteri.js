@@ -589,8 +589,11 @@ function lisaaKyltti(kaari, kuva, kyltti) {
     // Itsetesti lukee kulman tasta: `transform`in matriisista se pitaisi
     // purkaa takaisin asteiksi, ja purku on oma virhelahteensa.
     laatikko.dataset.kallistus = kyltti.kallistus || 0;
-    // Kirjasinkoko seuraa kylttia, jottei teksti valu reunojen yli.
-    laatikko.style.fontSize = Math.max(7, (v[2] - v[0]) * a.leveys / 11) + 'px';
+    /* Kirjasinkoko seuraa kylttia, jottei teksti valu reunojen yli.
+       📐 `/9` oli 1.12.2026 kaksi pikselia liian suuri kolmelle riville
+       (77 px / 75 px), ja itsetesti sanoi sen heti. `/10` on yha 30 %
+       suurempi kuin alkuperainen `/13`. */
+    laatikko.style.fontSize = Math.max(7, (v[2] - v[0]) * a.leveys / 10) + 'px';
   }
   if (kuva.complete) aseta();
   kuva.addEventListener('load', aseta);
@@ -1881,16 +1884,22 @@ function koeAjo() {
     Array.prototype.slice.call(sisus.querySelectorAll('.kyltti'))
       .forEach(function (k) {
         if (k.style.visibility === 'hidden') return;
-        var kr = k.getBoundingClientRect();
+        /* ⚠️ `offsetWidth` EIKA `getBoundingClientRect` — KIERTO ON JO SIINA.
+           Kierretyn elementin rect on akselien suuntainen reunalaatikko, eli
+           se SISALTAA jo `leveys · sin(kulma)` -lisan. Ensimmainen versio
+           laski sen paalle viela kerran ja vaitti kolmirivisen kyltin
+           ylivuotavan 94 px:lla 74:sta, vaikka se mahtui. Kaksinkertainen
+           kirjaus on sita ilkeampi, etta se nakyy vasta kallistetulla
+           kyltilla — eli juuri silla muutoksella jota varten vaite on. */
+        var kleveys = k.offsetWidth, kkorkeus = k.offsetHeight;
         // Kuvan latautuessa laatikolla ei ole kokoa: silloin mitattaisiin latausta.
-        if (kr.width < 20) return;
+        if (kleveys < 20) return;
         var kulma = Math.abs(parseFloat(k.dataset.kallistus || '0')) * Math.PI / 180;
         var korkein = 0, levein = 0;
         Array.prototype.slice.call(k.querySelectorAll('.kyltti__rivi'))
           .forEach(function (r) {
-            var rr = r.getBoundingClientRect();
-            levein = Math.max(levein, rr.width);
-            korkein += rr.height;
+            levein = Math.max(levein, r.offsetWidth);
+            korkein += r.offsetHeight;
           });
         if (!levein) return;
         kylttiMitattu = true;
@@ -1900,13 +1909,18 @@ function koeAjo() {
         vaite(!kulma || getComputedStyle(k).transform !== 'none',
               'luukku ' + paiva + ': kyltille on annettu kallistus, mutta '
               + 'teksti on suorassa');
-        vaite(levein <= kr.width + 1,
+        /* Kierto levittaa tekstilohkoa molempiin suuntiin: leveys kasvaa
+           `korkeus · sin`, korkeus `leveys · sin`. Molemmat on laskettava,
+           tai kallistus vie tekstin reunan yli huomaamatta. */
+        var sin = Math.sin(kulma), cos = Math.cos(kulma);
+        var tarveL = levein * cos + korkein * sin;
+        var tarveK = korkein * cos + levein * sin;
+        vaite(tarveL <= kleveys + 1,
               'luukku ' + paiva + ': kyltin teksti on leveämpi kuin kyltti ('
-              + Math.round(levein) + ' px / ' + Math.round(kr.width) + ' px)');
-        var tarve = korkein + levein * Math.sin(kulma);
-        vaite(tarve <= kr.height + 1,
+              + Math.round(tarveL) + ' px / ' + Math.round(kleveys) + ' px)');
+        vaite(tarveK <= kkorkeus + 1,
               'luukku ' + paiva + ': kyltin teksti ei mahdu korkeussuunnassa ('
-              + Math.round(tarve) + ' px / ' + Math.round(kr.height) + ' px)');
+              + Math.round(tarveK) + ' px / ' + Math.round(kkorkeus) + ' px)');
       });
   }
 
@@ -2097,11 +2111,16 @@ function koeAjo() {
          sen DOMista ja napautti, oli se ruudulla tai ei. */
       var jr = hetkiJatka.getBoundingClientRect();
       jatkaMitattu = true;
+      /* ⚠️ 24 px EIKA 8 px. Kahdeksan riitti todistamaan etta nappi on
+         ruudulla, muttei etta se on IRTI alareunasta — ja iOS-Safarissa
+         alareuna on tyokalupalkin takana. Marko 1.12.2026: «saisi olla
+         vähän ylempänä». Palkkia itseaan ei voi mitata talla koneella,
+         joten vaite mittaa sen mita voi: valin. */
       vaite(jr.height > 10 && jr.top >= 0
-            && window.innerHeight - jr.bottom >= 8,
-            'luukku ' + paiva + ': muutoshetken «Jatka» ei mahdu ruudulle '
-            + '(alareuna ' + Math.round(jr.bottom) + ' px, ruutu '
-            + window.innerHeight + ')');
+            && window.innerHeight - jr.bottom >= 24,
+            'luukku ' + paiva + ': muutoshetken «Jatka» on liian lähellä '
+            + 'alareunaa (' + Math.round(window.innerHeight - jr.bottom)
+            + ' px, vaaditaan 24)');
       var paalla = document.elementFromPoint(jr.left + jr.width / 2,
                                              jr.top + jr.height / 2);
       vaite(!!paalla && (paalla === hetkiJatka || hetkiJatka.contains(paalla)),

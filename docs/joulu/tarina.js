@@ -424,15 +424,23 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-02-jalkeen.webp",
    "kyltti": {
     "ala": [
-     0.54,
-     0.105,
-     0.935,
-     0.2
+     0.555,
+     0.1,
+     0.885,
+     0.205
     ],
-    "kallistus": -6,
+    "kallistus": -8,
     "rivit": [
      {
-      "teksti": "JOULUPIZZAA EI VOIDA VALMISTAA.",
+      "teksti": "JOULUPIZZAA",
+      "tyyli": "painettu"
+     },
+     {
+      "teksti": "EI VOIDA",
+      "tyyli": "painettu"
+     },
+     {
+      "teksti": "VALMISTAA.",
       "tyyli": "painettu"
      }
     ]

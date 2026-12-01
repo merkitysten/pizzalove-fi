@@ -122,3 +122,60 @@ ja että annettu kallistus tosiaan näkyy tyylissä.
 ➜ **Koordinaattorille:** jos lisäät kyltin toiseen luukkuun, anna sille
 `ala` **ja** `kallistus`. Jos kyltti on kuvassa suorassa, `kallistus` saa
 puuttua. Pidä rivi yhtenä lauseena — selain rivittää sen itse.
+
+---
+
+# Jatko 2: Jatka-nappi ja kyltti kolmelle riville
+
+## 3 · «Jatka» leikkaantui selaimen palkin taakse
+
+Marko: *«Jatka -nappi saisi olla vähän ylempänä, jotta se ei leikkaannu
+selaimen osoitekentän takia.»*
+
+📐 Mitattu syy: muutoshetki on `position:fixed; inset:0`, ja **iOS-Safarissa
+se venyy isoon näkymään** — siihen korkeuteen jossa työkalupalkki on
+piilossa. Alareunan viimeiset kymmenet pikselit jäävät siis palkin taakse.
+Eikä turva-alue auta: `env(safe-area-inset-bottom)` on **nolla** juuri
+silloin kun palkki näkyy, koska palkki ei ole turva-alue.
+
+Korjaus: `height: 100svh` (pieni näkymä = se korkeus jossa palkki ON
+näkyvissä) ja alareunan väli 20 → 28 px.
+
+⚠️ **Tätä ei voi mitata tällä koneella.** Päätön Chrome ei piirrä Safarin
+työkalupalkkia, joten `100svh === 100vh` kokeessa. Koe vartioi sen minkä
+voi: että nappi on **irti** alareunasta (≥ 24 px; oli 8 px, mikä todisti
+vain että nappi on ruudulla).
+
+## 4 · Kyltti kolmelle riville
+
+Marko: *«Käännä tekstiä vieläkin vähän enemmän. Mitä se sanoo, jos se
+lukisi kolmella rivillä keskitettynä?»*
+
+- **Kallistus** −6° → **−8°**.
+- **Rivijako siirtyi dataan.** Selaimen `text-wrap: balance` teki kaksi
+  riviä ja venytti rivin leveämmäksi kuin vino paneeli kestää: **vino
+  kyltti on kapeampi kuin sen leveys**, koska rivin päät osuvat kulmiin.
+  Nyt `rivit` on kolme: JOULUPIZZAA / EI VOIDA / VALMISTAA.
+- **`ala` rajattiin paneelin omaan pintaan.** Oikea reuna oli `0.935`, eli
+  kehyksen puun päällä — siitä teksti valui yli Markon kuvassa. Nyt
+  `[0.555, 0.1, 0.885, 0.205]`.
+- **Kirjasin** `leveys/13` → `leveys/10` (+30 %).
+- `gap: .35em` siirtyi `.kyltti__rivi--kasiala`n omaksi `margin-top`iksi:
+  väli kuuluu käsialan ja painetun tekstin väliin, ei painetun tekstin
+  omien rivien väliin.
+
+➜ **Koordinaattorille, tämä korvaa aiemman ohjeen:** kyltin `rivit` on nyt
+**rivijako**, ei yksi lause. Kirjoita rivit niin kuin ne kyltillä luetaan.
+`tarina.py` tarkistaa ne **yhteen liitettynä** käsikirjoitusta vasten, joten
+väärä järjestys tai puuttuva välirivi jää kiinni — se oli aiemmin
+mahdollista, koska jokainen pala löytyy tekstistä erikseenkin.
+
+## Kaksi vikaa jotka mittaus löysi omasta työstäni
+
+1. **Väite laski kierron kahteen kertaan.** Kierretyn elementin
+   `getBoundingClientRect` on jo akselien suuntainen reunalaatikko, eli se
+   sisältää `leveys · sin(kulma)` -lisän. Lisäsin sen päälle vielä kerran,
+   ja väite sanoi kolmirivisen kyltin ylivuotavan 94 px:llä 74:stä vaikka
+   se mahtui. Nyt mitataan `offsetWidth`illa ja kierto lasketaan kerran.
+2. **Kirjasin oli kaksi pikseliä liian iso** (`/9`): koe sanoi 77 px / 75 px
+   heti ensimmäisellä ajolla. `/10` mahtuu marginaalilla.

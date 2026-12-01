@@ -274,17 +274,22 @@ body{
    eika kyltti saa syoda sita napautusta. */
 .kyltti{position:absolute;pointer-events:none;display:flex;
   flex-direction:column;align-items:center;justify-content:center;
-  gap:.35em;text-align:center;color:#3a2a16;line-height:1.1}
-/* ⚠️ `balance` EIKA KASIN KATKAISTU RIVI. Teksti on kasikirjoituksen oma
-   lause, ja `tarina.py` tarkistaa sen merkki merkilta — kahdeksi riviksi
-   kirjoitettuna se ajautuisi erilleen tarinasta. Selain jakaa sen tasan:
-   «JOULUPIZZAA EI / VOIDA VALMISTAA.» eika «… EI VOIDA / VALMISTAA.».
-   Vanhemmassa selaimessa ominaisuutta ei ole, ja silloin rivitys on
-   entisellaan — ei rikki, vain epatasaisempi. */
+  gap:0;text-align:center;color:#3a2a16;line-height:1.15}
+/* ⚠️ RIVIJAKO ON DATASSA, EI SELAIMEN PAATTAMA (Marko 1.12.2026: «Mitä se
+   sanoo, jos se lukisi kolmella rivillä keskitettynä?»). Selaimen `balance`
+   jakoi lauseen kahtia ja teki rivista leveamman kuin vino paneeli — vino
+   kyltti on kapeampi kuin sen leveys, koska rivin paat osuvat kulmiin.
+   Kylttimaalari paattaa rivit, ja `tarina.py` tarkistaa ne YHTEEN
+   LIITETTYNA kasikirjoitusta vasten, joten jako ei voi ajautua erilleen.
+   `balance` jaa varalle: jos yksi rivi on silti liian pitka, se jakautuu
+   tasan eika yhden sanan hannaksi. */
 .kyltti__rivi--painettu{font-weight:800;letter-spacing:.01em;
   text-transform:uppercase;font-size:1em;text-wrap:balance}
 /* Käsiala: toisen käden lisäys painetun kyltin alle. */
-.kyltti__rivi--kasiala{font-size:1.05em;font-weight:700;
+/* ⚠️ `margin-top` TASSA EIKA `gap` YLLA. Vali kuuluu kasialan ja painetun
+   tekstin VALIIN, ei painetun tekstin omien rivien valiin — se oli `gap`,
+   ja kolmirivinen kyltti levisi siita. */
+.kyltti__rivi--kasiala{margin-top:.35em;font-size:1.05em;font-weight:700;
   transform:rotate(-3deg);color:#8a2b1c;
   font-family:"Bradley Hand","Segoe Script","Comic Sans MS",cursive}
 
@@ -342,11 +347,26 @@ body{
    Nyt kuva saa oman alueensa (`flex:1`, `min-height:0`) ja nappi on
    virrassa sen alla: kuva kutistuu, jos tila loppuu, eika nappi voi
    jaada ruudun ulkopuolelle milla tahansa korkeudella. */
-.muutos{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;
+/* ⚠️ `100svh` EIKA PELKKA `inset:0` (Marko 1.12.2026: «Jatka-nappi saisi
+   olla vähän ylempänä, jotta se ei leikkaannu selaimen osoitekentän
+   takia»). iOS-Safarissa `position:fixed; inset:0` venyy ISOON nakymaan —
+   siihen korkeuteen jossa tyokalupalkki on piilossa — joten alareunan
+   viimeiset kymmenet pikselit jaavat palkin taakse. Eika turva-alue auta:
+   `env(safe-area-inset-bottom)` on NOLLA juuri silloin kun palkki on
+   nakyvissa, koska palkki ei ole turva-alue. `svh` on pieni nakyma eli se
+   korkeus jossa palkki ON nakyvissa.
+   ⛔ Ala vaihda tata takaisin `vh`:ksi tai `dvh`:ksi: `vh` on sama iso
+   nakyma kuin ennenkin, ja `dvh` kutistuu ja kasvaa vierittaessa, jolloin
+   nappi hyppii kesken hetken.
+   ⚠️ TATA EI VOI MITATA TALLA KONEELLA. Paaton Chrome ei piirra Safarin
+   tyokalupalkkia, joten `100svh === 100vh` kokeessa. Koe vartioi sen mita
+   se voi: etta nappi on irti alareunasta (>= 24 px). */
+.muutos{position:fixed;inset:0;height:100svh;z-index:5;
+  display:flex;flex-direction:column;
   align-items:center;justify-content:center;
   background:#0b0712;cursor:pointer;
   padding:calc(6px + env(safe-area-inset-top,0px)) 0
-          calc(20px + env(safe-area-inset-bottom,0px))}
+          calc(28px + env(safe-area-inset-bottom,0px))}
 .muutos__kuvat{position:relative;flex:1 1 auto;min-height:0;width:100%;
   display:flex;align-items:center;justify-content:center}
 .muutos__kuva{position:absolute;max-width:100%;max-height:100%;

@@ -336,8 +336,9 @@ MUTAATIOT = [
     # kaada mitaan, vaan nayttaa silta kuin kyltti olisi vaaran kokoinen.
     ('kyltin teksti valuu paneelin yli',
      'kalenteri.js',
-     "(v[2] - v[0]) * a.leveys / 11) + 'px';",
+     "(v[2] - v[0]) * a.leveys / 10) + 'px';",
      "(v[2] - v[0]) * a.leveys / 5) + 'px';"),
+
 
     # Kyltti ei ole kuvassa suorassa (mitattu luukusta 2: noin 7 astetta),
     # joten vaakasuora teksti sen paalla nayttaa liimatulta.

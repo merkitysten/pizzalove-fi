@@ -474,17 +474,14 @@ def rakenna(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
     # ⚠️ KYLTIN TEKSTI ON KOPIO KASIKIRJOITUKSESTA, JA KOPIO TARVITSEE
     # VARTIJAN. Jos kasikirjoituksen rivi muuttuu eika kyltti, kuvassa
     # lukee eri asia kuin tarinassa — eika mikaan kaadu.
-    def siisti(x):
-        return re.sub(r'[^a-z0-9aao]', '', x.lower())
     for p2 in paivat:
         kyltti = tehtavat.get('kyltit', {}).get(str(p2['paiva']))
         if not kyltti:
             continue
-        teksti = siisti(' '.join(o['html'] for o in p2['osat'] if o['laji'] != 'vuoro'))
-        for rivi in kyltti['rivit']:
-            if siisti(rivi['teksti']) not in teksti:
-                virheet.append('luukku %d: kyltin rivi ei ole kasikirjoituksessa: %s'
-                               % (p2['paiva'], rivi['teksti']))
+        teksti = ' '.join(o['html'] for o in p2['osat'] if o['laji'] != 'vuoro')
+        if not kyltin_teksti_loytyy(kyltti['rivit'], teksti):
+            virheet.append('luukku %d: kyltin teksti ei ole kasikirjoituksessa: %s'
+                           % (p2['paiva'], ' / '.join(r['teksti'] for r in kyltti['rivit'])))
 
     vaiheet = []
     for v in tehtavat['vaiheet']:
@@ -544,6 +541,22 @@ def vertaa(teksti):
     return erot
 
 
+def kyltin_teksti_loytyy(rivit, teksti):
+    """Onko kyltin teksti kasikirjoituksessa — KOKONAISENA ja jarjestyksessa?
+
+    Kyltti kirjoitetaan koodilla kuvan paalle (E6), ja sen rivijako on
+    datassa, koska vino kyltti on kapeampi kuin sen leveys. Siita seuraa
+    ansa: rivi kerrallaan tehty tarkistus hyvaksyisi myos VAARAN
+    JARJESTYKSEN ja puuttuvan valirivin, koska jokainen pala loytyy
+    tekstista erikseenkin. Siksi rivit liitetaan yhteen ennen vertailua.
+
+    Valilyonnit ja valimerkit poistetaan, jotta rivijako ei itse ole ero.
+    """
+    def siisti(x):
+        return re.sub(r'[^a-z0-9aao]', '', x.lower())
+    return siisti(''.join(r['teksti'] for r in rivit)) in siisti(teksti)
+
+
 def itsetesti():
     """Tunteeko `kuvan_tila` kaikki nelja tapausta?
 
@@ -578,10 +591,25 @@ def itsetesti():
                        kuvan_tila(lahde, valmis, True) == 'muunna'))
         kokeet.append(('--pakota EI keksi lahdetta tyhjasta -> valmis',
                        kuvan_tila(None, valmis, True) == 'valmis'))
+    # Kyltin rivit: kokonaisuus ja jarjestys, ei pala kerrallaan.
+    lause = '<p><strong>JOULUPIZZAA EI VOIDA VALMISTAA.</strong></p>'
+    def R(*osat):
+        return [{'teksti': t} for t in osat]
+    kokeet.append(('yksi rivi lapi',
+                   kyltin_teksti_loytyy(R('JOULUPIZZAA EI VOIDA VALMISTAA.'), lause)))
+    kokeet.append(('kolme riviä oikeassa järjestyksessä läpi',
+                   kyltin_teksti_loytyy(R('JOULUPIZZAA', 'EI VOIDA', 'VALMISTAA.'), lause)))
+    kokeet.append(('väärä järjestys torjutaan',
+                   not kyltin_teksti_loytyy(R('EI VOIDA', 'JOULUPIZZAA', 'VALMISTAA.'), lause)))
+    kokeet.append(('puuttuva välirivi torjutaan',
+                   not kyltin_teksti_loytyy(R('JOULUPIZZAA', 'VALMISTAA.'), lause)))
+    kokeet.append(('käsikirjoituksessa oleva eri lause torjutaan',
+                   not kyltin_teksti_loytyy(R('PIZZAA SAA'), lause)))
+
     hyvat = sum(1 for _, ok in kokeet if ok)
     for nimi, ok in kokeet:
         print(('  ✓ ' if ok else '  ✗ ') + nimi)
-    print('kuvan_tila: %d/%d' % (hyvat, len(kokeet)))
+    print('tarina.py itsetesti: %d/%d' % (hyvat, len(kokeet)))
     return 0 if hyvat == len(kokeet) else 1
 
 
