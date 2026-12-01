@@ -262,6 +262,10 @@ Koordinaattori katsoi https://pizzalove.fi/fi/ puhelinkoossa: etusivun joulubann
 4. Banneri säilyy nykyisellä paikallaan heti esittelyn jälkeen, joten se näkyy puhelimessa ilman vierittämistä.
 5. Linkki merkitysten.fi:stä tulee osoitteeseen `https://pizzalove.fi/joulu/?utm_source=merkitysten` (ei tallenna laitteelle mitään).
 
+**P24. Somekuvien alateksti ja englanninkielinen käsikirjoitus (Marko 1.12. klo 7.04).**
+1. Somekuvan alateksti on muotoa "#N Luukun nimi" (esim. "#1 Viimeinen valo"), ei "LUUKKU N". Nimi luetaan käsikirjoituksen otsikosta `## N. joulukuuta – Nimi`. Skripti `some_postaukset/tee_somekuva.sh` v2 tekee tämän: fontti VAG Rounded, kultainen, 96 pt, pienenee leveyden mukaan (min 72 pt), sen jälkeen kahdelle riville. Luukut 1–7 on tehty uudelleen; vanhat versiot ovat kansiossa `some_postaukset/_tyotiedostot/vanhat_LUUKKU-N/`.
+2. Käsikirjoituksesta on tehty englanninkielinen käännös jaettavaksi (Markon kv-hanke): Claude Docs "PIZZA LOVE – The Secret of the Christmas Pizza (English script)", https://claude.ai/artifact/29oqo3MzTXNVFnKxZhChch. Britannian englanti. Nimet: Basso, Poksi ja PIZZ-0 ennallaan; Pahvi = Cardboard, Kansi = Lid, Loota = Boxy; pizzakivet = pizza gems; kokin "Ohjeen mukaan!" = "Just as the recipe says!" ja "Toiveen mukaan!" = "Just as you wish!"; joulupukki = Father Christmas. Itse kalenteri pysyy suomenkielisenä. Kun suomenkielinen käsikirjoitus muuttuu, käännös päivitetään vastaavasti.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
