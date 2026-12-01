@@ -60,7 +60,7 @@ Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäist�
 
 Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.
 
-– Kiitos, Basso kuiskasi. – Nyt voimme yhdessä selvittää, mikä täällä kaikkia vaivaa.
+– Kiitos, Basso kuiskasi. – Nyt voimme yhdessä selvittää, mikä täällä oikein on vikana.
 
 Silloin jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.
 

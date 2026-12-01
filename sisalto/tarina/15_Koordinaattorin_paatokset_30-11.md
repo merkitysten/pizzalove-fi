@@ -332,6 +332,8 @@ Lyhty on vertauskuva lapselle. Vain Basso puhuttelee lasta, aina lyhdyn kautta, 
 Päivitetty: käsikirjoitus (molemmat), `tarina.js` (v=20261201k), lukukäsikirjoitus, englanninkielinen käännös.
 
 **Huom. käsikirjoituksen synkronointi (koordinaattori 1.12. klo 11.55).** Code korjasi klo 11.48 (commit 021d4ae) käsikirjoitukseen luukkujen 6, 11 ja 18 muutokset, jotka olivat jo `tarina.js`:ssä: luukku 6 repliikki "– Minun, minun, MINUN!", luukku 11 nimi "Mittaustulos: nolla", luukku 18 nimi "Kuka sanoi, että joulu on peruttu?". Koordinaattorin kopio kalenterikansiosta kumosi ne hetkeksi; nyt ne ovat molemmissa käsikirjoituksissa. Jatkossa koordinaattori muokkaa repon `kasikirjoitus.md`:tä ja kopioi sen kalenterikansioon, ei toisin päin.
+Marko 1.12. klo 11.54: luukkujen 6, 11 ja 18 muutokset hyväksytään toistaiseksi; kokonaisuus katsotaan, kun käsikirjoituksen läpikäynti etenee niihin luukkuihin.
+Marko muutti luukun 1 Basson repliikin loppuun "mikä täällä oikein on vikana".
 
 ## Odottaa Markon päätöstä
 

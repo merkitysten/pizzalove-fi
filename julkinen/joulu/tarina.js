@@ -335,12 +335,80 @@ window.TARINA = {
      ],
      "kuittaus": "Löysit kolme valokiveä.",
      "kuittausApu": "Poksi löysi loput kivet.",
+     "lisatehtava": {
+      "nappi": "Lisätehtävä: Etsi kaikki kymmenen valokiveä",
+      "ohje": "Lyhdyn kaikki kymmenen koloa ovat tyhjiä. Etsi kivet kuvasta ja napauta ne lyhtyyn.",
+      "kuittaus": "Löysit kaikki kymmenen valokiveä!",
+      "lyhty": "lyhty-tyhja.webp",
+      "piilossa": [
+       {
+        "arvo": 1,
+        "x": 0.105,
+        "y": 0.868,
+        "vihje": "Jotain kimaltaa oliivilaatikossa."
+       },
+       {
+        "arvo": 2,
+        "x": 0.215,
+        "y": 0.285,
+        "vihje": "Jotain kimaltaa tomaattisäkkien välissä."
+       },
+       {
+        "arvo": 3,
+        "x": 0.115,
+        "y": 0.625,
+        "vihje": "Jotain kimaltaa ananaspalojen päällä."
+       },
+       {
+        "arvo": 4,
+        "x": 0.365,
+        "y": 0.873,
+        "vihje": "Jotain kimaltaa sinihomejuuston laatikossa."
+       },
+       {
+        "arvo": 5,
+        "x": 0.515,
+        "y": 0.245,
+        "vihje": "Jotain kimaltaa putkessa katkarapujen luona."
+       },
+       {
+        "arvo": 6,
+        "x": 0.8,
+        "y": 0.465,
+        "vihje": "Jotain kimaltaa munakoisojen vieressä."
+       },
+       {
+        "arvo": 7,
+        "x": 0.93,
+        "y": 0.45,
+        "vihje": "Jotain kimaltaa rucolan lehdissä."
+       },
+       {
+        "arvo": 8,
+        "x": 0.795,
+        "y": 0.525,
+        "vihje": "Jotain kimaltaa herkkusienisäkin reunalla."
+       },
+       {
+        "arvo": 9,
+        "x": 0.8,
+        "y": 0.7,
+        "vihje": "Jotain kimaltaa kinkkusäkin kulmassa."
+       },
+       {
+        "arvo": 10,
+        "x": 0.915,
+        "y": 0.862,
+        "vihje": "Jotain kimaltaa kalalaatikossa."
+       }
+      ]
+     },
      "tehtava": "kivet",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Lyhty syttyi.</p><p>Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäistä kertaa koko aamuna tehtaassa tuntui vähän lämpimämmältä.</p><p>Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.</p><p>– Kiitos, Basso kuiskasi. – Nyt voimme yhdessä selvittää, mikä täällä kaikkia vaivaa.</p><p>Silloin jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.</p><p>NAAAAARSK!</p><p>– Olihan tuo ovi, jonka sarana vain kaipaa vähän öljyämistä, Basso kuiskasi.</p><p>– En usko. Tuo kuulosti joltain muulta – joltain pehmeämmältä, Poksi vastasi.</p>"
+     "html": "<p>Lyhty syttyi.</p><p>Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäistä kertaa koko aamuna tehtaassa tuntui vähän lämpimämmältä.</p><p>Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.</p><p>– Kiitos, Basso kuiskasi. – Nyt voimme yhdessä selvittää, mikä täällä oikein on vikana.</p><p>Silloin jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.</p><p>NAAAAARSK!</p><p>– Olihan tuo ovi, jonka sarana vain kaipaa vähän öljyämistä, Basso kuiskasi.</p><p>– En usko. Tuo kuulosti joltain muulta – joltain pehmeämmältä, Poksi vastasi.</p>"
     },
     {
      "laji": "koukku",
