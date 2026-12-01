@@ -70,6 +70,8 @@ var tila = {
   toive:    lue('-toivepizza', null),
   lauseke:  lue('-lauseke', null),
   kympit:   lue('-kympit', []),
+  // P32: luukun 1 vapaaehtoinen lisatehtava, lapaistyt paivat.
+  lisat:    lue('-lisat', []),
   /* ⚠️ TOIMINNALLINEN TIETO, EI MITTAUS (P16). Tämä on sama laji kuin
      edistyminen: se muistaa, onko lapselle jo näytetty mistä aloitetaan.
      Mittausta varten laitteelle ei tallenneta mitään (P12), ja
@@ -732,6 +734,14 @@ function vuoroValmis(kaari, kuittaus, teko) {
   // juuri siinä kohdassa, jossa lapsi teki kaiken oikein.
   if (!nyky) return;
   if (kaari.classList.contains('vuoro--tehty')) return;
+  tiivistaVuoro(kaari, kuittaus, teko);
+  jatkaVuorosta();
+}
+
+/* Paneelin tiivistys omana tekonaan, koska luukun 1 vapaaehtoinen
+   lisätehtävä (P32) päättyy samalla tavalla mutta EI jatka tarinaa:
+   luukku on jo luettu loppuun, kun se alkaa. */
+function tiivistaVuoro(kaari, kuittaus, teko) {
 
   // ⚠️ PANEELI TIIVISTYY. Kaikki napit katoavat — «En löydä», «Näytä,
   // miten tarina jatkuu» ja valintanapit — ja tilalle jää yksi rivi siitä
@@ -800,6 +810,9 @@ function vuoroValmis(kaari, kuittaus, teko) {
     kaari.appendChild(laatikko);
   }
 
+}
+
+function jatkaVuorosta() {
   nyky.kohta++;
   // ⚠️ JÄLKEEN-KUVA VAIN LUUKUN VIIMEISEN VUORON JÄLKEEN. Luukussa 2 on
   // kaksi vuoroa, ja kuva kuuluu jälkimmäiseen (pahvinpala nostetaan).
@@ -1033,6 +1046,8 @@ function paata() {
     virta().appendChild(kortti);
   }
 
+  lisatehtavanTarjous();
+
   var loppu = document.createElement('div');
   loppu.className = 'vuoro__apu vuoro__apu--loppu';
   var n = document.createElement('button');
@@ -1043,6 +1058,75 @@ function paata() {
   virta().appendChild(loppu);
   if (!kuvanHetki()) vierita(loppu);
   piirraLauta();
+}
+
+/* P32 · vapaaehtoinen lisatehtava luukun lopussa, koukun jalkeen.
+
+   ⚠️ TARJOUS, EI TEHTAVA. Luukku on tassa kohtaa jo koettu ja tarina
+   luettu; tama ei vaikuta mihinkaan muuhun eika jaa kenellekaan
+   tekematta. Siksi se ei ole `osat`-listan vuoro vaan oma nappinsa:
+   vuorona se olisi kasvattanut `nyky.kohta`a ja ajanut luukun lopun
+   toiseen kertaan.
+
+   Lahde on luukun oman tehtavan `lisatehtava`-kentta, eli sisalto on
+   `tehtavat.json`:issa — koordinaattori muokkaa tekstit ja kivien
+   paikat siella, ei taalla. */
+function lisatehtavanTarjous() {
+  var lisa = null;
+  nyky.luukku.osat.forEach(function (o) { if (o.lisatehtava) lisa = o.lisatehtava; });
+  if (!lisa || nyky.lisaAvattu) return;
+
+  var paiva = nyky.luukku.paiva;
+  var rivi = document.createElement('div');
+  rivi.className = 'lisatehtava';
+  var n = document.createElement('button');
+  n.className = 'nappi nappi--kevyt';
+  n.textContent = lisa.nappi || 'Lisätehtävä';
+  n.addEventListener('click', function () {
+    nyky.lisaAvattu = true;
+    /* ⚠️ PANEELI TULEE TARJOUKSEN PAIKALLE, EI VIRRAN LOPPUUN. Appendilla
+       se putosi «Sulje luukku» -napin ALAPUOLELLE, ja luukun lopetusnappi
+       jai keskelle tehtavaa. */
+    var kohta = rivi.nextSibling;
+    rivi.remove();
+    avaaLisatehtava(lisa, paiva, kohta);
+  });
+  rivi.appendChild(n);
+  if (tila.lisat.indexOf(paiva) >= 0) {
+    var t = document.createElement('p');
+    t.className = 'lisatehtava__tehty';
+    t.textContent = 'Olet löytänyt kaikki kymmenen.';
+    rivi.appendChild(t);
+  }
+  virta().appendChild(rivi);
+}
+
+function avaaLisatehtava(lisa, paiva, kohta) {
+  var kaari = document.createElement('section');
+  kaari.className = 'vuoro';
+  kaari.setAttribute('aria-label', 'Lisätehtävä');
+  if (lisa.ohje) {
+    var ohje = document.createElement('p');
+    ohje.className = 'vuoro__ohje';
+    ohje.textContent = lisa.ohje;
+    kaari.appendChild(ohje);
+  }
+  var paikkaTeholle = document.createElement('div');
+  kaari.appendChild(paikkaTeholle);
+  if (kohta && kohta.parentNode === virta()) virta().insertBefore(kaari, kohta);
+  else virta().appendChild(kaari);
+  vierita(kaari);
+
+  window.TEHTAVAT.kaikkiKivet(paikkaTeholle, lisa, nyky.luukku, function () {
+    /* ⚠️ EI `vuoroValmis`: se jatkaisi tarinaa, joka on jo luettu
+       loppuun. Paneeli tiivistyy samalla tavalla, mutta siihen se jaa. */
+    if (!nyky) return;
+    if (tila.lisat.indexOf(paiva) < 0) {
+      tila.lisat.push(paiva);
+      talleta('-lisat', tila.lisat);
+    }
+    tiivistaVuoro(kaari, lisa.kuittaus);
+  }, apuvalineet());
 }
 
 /* ⚠️ JÄLKEEN-KUVA SAA HETKENSÄ. Luukun 1 tärkein hetki on syttyvä lyhty,
@@ -1176,8 +1260,14 @@ function koeAjo() {
   // Luukku 2: «– {TOIVEPIZZA}!» on virkkeen alku → iso kirjain.
   var l2 = T.luukut[1];
   tila.toive = [10];
-  var h2 = korvaaPaikkamerkit(l2.osat.filter(function (o) {
-    return o.laji === 'tarina' && o.html.indexOf('huokaisi') >= 0; })[0].html);
+  /* ⚠️ OSA ETSITAAN PAIKKAMERKISTA, EI SANASTA «huokaisi». Sanahaku osui
+     1.12.2026 vaaraan kappaleeseen heti kun luukun 2 tekstia muokattiin
+     (P34): kylttikohtaukseen oli tullut sama sana, ja koe vaitti ettei
+     toive ala isolla — vaikka vika oli kokeessa. */
+  var h2osa = l2.osat.filter(function (o) {
+    return o.laji === 'tarina' && o.html.indexOf('{TOIVEPIZZA}') >= 0; })[0];
+  vaite(!!h2osa, 'luukku 2: {TOIVEPIZZA}-paikkamerkki on kadonnut tarinasta');
+  var h2 = h2osa ? korvaaPaikkamerkit(h2osa.html) : '';
   vaite(h2.indexOf('– Kalaa!') >= 0, 'luukku 2: toive ei ala isolla: ' + h2.slice(0, 60));
   // Luukku 24: «Siinä oli {TOIVEPIZZA}.» on keskellä virkettä → pieni.
   var h24 = korvaaPaikkamerkit(T.luukut[23].osat.filter(function (o) {
@@ -1518,6 +1608,7 @@ function koeAjo() {
     vaite(vihjeMitattu, 'vihjeen näkyvyyttä ei mitattu kertaakaan');
     vaite(raahausMitattu, 'etsintakuvan raahausta ei mitattu kertaakaan');
     vaite(lyhtyMitattu, 'lyhdyn kuvaa ja sytytysta ei mitattu kertaakaan');
+    vaite(lisaMitattu, 'lisätehtävän tarjousta ei mitattu kertaakaan');
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     vaite(pohjaMitattu, 'pizzapohjan kuvaa ja täytteiden paikkaa ei mitattu kertaakaan');
     vaite(repliikkiMitattu, 'hahmon vastauksen säilymistä ei mitattu kertaakaan');
@@ -1557,6 +1648,18 @@ function koeAjo() {
         + 'napautuksin (jäljellä: ' + (jaljella || 'ei nappeja') + '; palaute: '
         + ((sisus.querySelector('.palaute') || {}).textContent || '—').slice(0, 60) + ')');
       vaite(koettu(paiva), 'luukku ' + paiva + ': luukku ei merkitty koetuksi');
+      /* ⚠️ VAPAAEHTOINEN TEHTAVA KATOAA HILJAA (P32). Se on luukun lopussa
+         eika kavelija koskaan tarvitse sita, joten rikkoutunut tarjous ei
+         nayttaisi missaan — lapselle vain ei tarjota sita. */
+      var lisaOsa = null;
+      nyky.luukku.osat.forEach(function (x) { if (x.lisatehtava) lisaOsa = x.lisatehtava; });
+      if (lisaOsa) {
+        lisaMitattu = true;
+        var tarjous = sisus.querySelector('.lisatehtava button');
+        vaite(!!tarjous, 'luukku ' + paiva + ': lisätehtävää ei tarjota lopussa');
+        vaite(!tarjous || tarjous.textContent === lisaOsa.nappi,
+              'luukku ' + paiva + ': lisätehtävän napissa on eri teksti kuin datassa');
+      }
       /* ⚠️ KOUKKU ON LUUKUN VIIMEINEN ASIA (P18). Jos se renderöityy
          tavallisena tarinana, se sulautuu kohtaukseen eikä erotu
          kertojan ääneksi — eikä mikään kaadu. */
@@ -1710,6 +1813,7 @@ function koeAjo() {
   var vihjeMitattu = false;
   var raahausMitattu = false;
   var lyhtyMitattu = false;
+  var lisaMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -2144,7 +2248,7 @@ function kirjoitusKoe() {
          oma tuotos, onko opastus nähty). Mittausta varten laitteelle ei
          tallenneta mitään — se on P12, ja tämä lista on sen vartija. */
       var SALLITUT = ['-avatut', '-koetut', '-toivepizza', '-lauseke',
-                      '-kympit', '-opastus'];
+                      '-kympit', '-opastus', '-lisat'];
       var ylimaaraiset = [];
       try {
         for (var i = 0; i < localStorage.length; i++) {

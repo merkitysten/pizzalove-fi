@@ -8,7 +8,7 @@ Lyhdyn rikkoutuminen on HILJAISTA, ja siksi tama koe on olemassa:
   · sytytys jolle ei ole kutsua jattaa lyhdyn sammuneeksi, ja tarina silti
     sanoo «Lyhty syttyi.»
 
-Viisi vaitetta, ja ne kysyvat eri asiaa:
+Kuusi vaitetta, ja ne kysyvat eri asiaa:
 
   1 TAULUKKO  `LYHDYN_KOLOT` (tehtavat.js) == `kivien_paikat.json`
   2 TIEDOSTOT jokainen lyhtykuva on SEKA julkisessa ETTA docsissa
@@ -16,6 +16,7 @@ Viisi vaitetta, ja ne kysyvat eri asiaa:
   4 KUVA      kolon keskipiste osuu palavassa lyhtykuvassa OIKEAN VARISEEN
               kiveen (savy taytteen varista, ±35°)
   5 NIMET     tehtavan lyhty ei kayta ylapalkin lyhdyn luokkanimia
+  6 LISA      P32: kymmenen kivea, omat paikat, ei paallekkain
 
 ⚠️ VAITE 4 ON AINOA JOKA MITTAA KUVAA. Kolme ensimmaista vertaavat lukuja
 toisiinsa, eli ne huomaavat vain eroon ajautumisen. Jos koordinaattori
@@ -170,6 +171,42 @@ def vaite5(js, css):
     return virheet
 
 
+def vaite6(tehtavat, kolot, koko):
+    """P32: lisatehtavan kymmenen kivea.
+
+    ⚠️ KIVI JOTA EI VOI NAPAUTTAA EI KAADA MITAAN. Jos paikka valuu kuvan
+    ulkopuolelle tai kaksi kivea on paallekkain, lapsi etsii loputtomiin
+    eika mikaan kerro siita."""
+    virheet = []
+    t = tehtavat['luukut']['1'][0]
+    lisa = t.get('lisatehtava')
+    if not lisa:
+        return ['luukun 1 tehtavalla ei ole `lisatehtava`-kenttaa (P32)']
+    kivet = lisa.get('piilossa') or []
+    arvot = sorted(k['arvo'] for k in kivet)
+    if arvot != list(range(1, 11)):
+        virheet.append('lisatehtavan kivet eivat ole 1-10: %s' % arvot)
+    for k in kivet:
+        if not (0.02 <= k['x'] <= 0.98 and 0.02 <= k['y'] <= 0.98):
+            virheet.append('kivi %d (%.3f, %.3f) on kuvan reunan ulkopuolella'
+                           % (k['arvo'], k['x'], k['y']))
+        if not (k.get('vihje') or '').strip():
+            virheet.append('kivella %d ei ole vihjetta' % k['arvo'])
+    # Paallekkaisyys: kivi on 4,4 % kuvan leveydesta, kuva 900 x 1350.
+    for i, a_ in enumerate(kivet):
+        for b_ in kivet[i + 1:]:
+            dx = (a_['x'] - b_['x'])
+            dy = (a_['y'] - b_['y']) * 1350.0 / 900.0
+            if (dx * dx + dy * dy) ** 0.5 < 0.05:
+                virheet.append('kivet %d ja %d ovat paallekkain'
+                               % (a_['arvo'], b_['arvo']))
+    if not (lisa.get('nappi') or '').strip():
+        virheet.append('lisatehtavalla ei ole nappitekstia')
+    if len(kolot) != 10 or koko is None:
+        virheet.append('lisatehtava tarvitsee kaikki kymmenen koloa')
+    return virheet
+
+
 # ------------------------------------------------------------------ kuvamittaus
 
 def png_pikselit(polku):
@@ -233,6 +270,71 @@ def savy(r, g, b):
 def savyero(a, b):
     d = abs(a - b) % 360
     return min(d, 360 - d)
+
+
+def tyhja_lyhty(juuri, kolot):
+    """Onko `lyhty-tyhja.webp`:n jokainen kolo TYHJA?
+
+    Kymmenen samanvarista tummaa kuoppaa. Jos kolot eivat osu kuoppiin tai
+    kuvassa on kivia, varit eroavat toisistaan."""
+    png = webp_pngksi(juuri, 'lyhty-tyhja.webp')
+    if png is None:
+        return None
+    w, h, kan, px = png
+    varit = []
+    for nro in sorted(kolot):
+        kx, ky = kolot[nro]
+        varit.append(nayte(px, w, h, kan, kx, ky))
+    virheet = []
+    for nro, (r, g, b, a) in zip(sorted(kolot), varit):
+        if a < 128:
+            virheet.append('tyhja lyhty: kolo %d osuu lapinakyvaan kohtaan' % nro)
+        elif (r + g + b) / 3.0 > 110:
+            virheet.append('tyhja lyhty: kolo %d ei ole tyhja kuoppa '
+                           '(rgb(%d,%d,%d))' % (nro, r, g, b))
+    for i in range(len(varit)):
+        for j in range(i + 1, len(varit)):
+            ero = max(abs(varit[i][k] - varit[j][k]) for k in range(3))
+            if ero > 70:
+                virheet.append('tyhja lyhty: kolot %d ja %d nayttavat eri '
+                               'varisilta (ero %d)' % (i + 1, j + 1, ero))
+    return virheet
+
+
+def nayte(px, w, h, kan, kx, ky):
+    x = int(round(kx / 100.0 * w))
+    y = int(round(ky / 100.0 * h))
+    sr = sg = sb = sa = n = 0
+    for dy in range(-3, 4):
+        for dx in range(-3, 4):
+            xx = min(w - 1, max(0, x + dx))
+            yy = min(h - 1, max(0, y + dy))
+            o = (yy * w + xx) * kan
+            sr += px[o]
+            sg += px[o + 1]
+            sb += px[o + 2]
+            sa += px[o + kan - 1]
+            n += 1
+    return sr // n, sg // n, sb // n, sa // n
+
+
+def webp_pngksi(juuri, nimi):
+    """-> (w, h, kanavia, pikselit) tai None jos ei mitattavissa."""
+    if not shutil.which('dwebp'):
+        return None
+    webp = os.path.join(juuri, 'julkinen', 'joulu', KANSIO, nimi)
+    if not os.path.isfile(webp):
+        return None
+    tmp = tempfile.mkdtemp(prefix='lyhtykoe-')
+    try:
+        png = os.path.join(tmp, 'kuva.png')
+        aja = subprocess.run(['dwebp', webp, '-o', png],
+                             capture_output=True, text=True)
+        if aja.returncode != 0 or not os.path.isfile(png):
+            return None
+        return png_pikselit(png)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def vaite4(juuri, kolot, varit):
@@ -312,7 +414,15 @@ def aja(juuri):
             ('tiedostot', vaite2(juuri)),
             ('johto', vaite3(js)),
             ('nimet', vaite5(js, css))]
+    osat.append(('lisatehtava', vaite6(
+        json.loads(lue(os.path.join(juuri, 'sisalto', 'tarina', 'tehtavat.json'))),
+        js_k, js_koko)))
     kuva = vaite4(juuri, js_k, taytteiden_varit(juuri))
+    tyhja = tyhja_lyhty(juuri, js_k)
+    if kuva is None or tyhja is None:
+        kuva = None
+    else:
+        kuva = kuva + tyhja
     osat.append(('kuva', kuva))
 
     virheet = []
@@ -380,6 +490,38 @@ def itsetesti():
                    any('--valo' in v for v in
                        vaite5("e('div', 'tehtavalyhty__kuva')",
                               '.tehtavalyhty{position:relative}'))))
+
+    def lisa(muutos=None):
+        d = {'luukut': {'1': [{'laji': 'kivet', 'lisatehtava': {
+            'nappi': 'Lisatehtava',
+            'piilossa': [{'arvo': n, 'x': 0.1 + n * 0.08, 'y': 0.2 + n * 0.06,
+                          'vihje': 'Jotain kimaltaa.'} for n in range(1, 11)]}}]}}
+        if muutos:
+            muutos(d['luukut']['1'][0]['lisatehtava'])
+        return d
+    kymmenen = dict((n, (15.0 + n * 6, 15.0 + n * 5)) for n in range(1, 11))
+    kokeet.append(('lisa: kelvollinen aineisto lapaisee',
+                   vaite6(lisa(), kymmenen, 18.46) == []))
+    kokeet.append(('lisa: puuttuva lisatehtava huomataan',
+                   any('lisatehtava' in v for v in
+                       vaite6({'luukut': {'1': [{'laji': 'kivet'}]}},
+                              kymmenen, 18.46))))
+    kokeet.append(('lisa: yhdeksan kivea huomataan',
+                   any('1-10' in v for v in
+                       vaite6(lisa(lambda x: x['piilossa'].pop()), kymmenen, 18.46))))
+    kokeet.append(('lisa: kuvan ulkopuolinen kivi huomataan',
+                   any('reunan' in v for v in
+                       vaite6(lisa(lambda x: x['piilossa'][0].update(x=1.4)),
+                              kymmenen, 18.46))))
+    kokeet.append(('lisa: paallekkaiset kivet huomataan',
+                   any('paallekkain' in v for v in
+                       vaite6(lisa(lambda x: x['piilossa'][1].update(
+                           x=x['piilossa'][0]['x'], y=x['piilossa'][0]['y'])),
+                           kymmenen, 18.46))))
+    kokeet.append(('lisa: puuttuva vihje huomataan',
+                   any('vihjetta' in v for v in
+                       vaite6(lisa(lambda x: x['piilossa'][2].update(vihje='')),
+                              kymmenen, 18.46))))
 
     # Taulukon poiminta: rikki kirjoitettu JS ei saa nayttaa tyhjalta JA vihrealta.
     k, koko = js_kolot('var LYHDYN_KOLOT = {\n  1: [1.0, 2.0], 2: [3.0, 4.0]\n};\n'

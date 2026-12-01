@@ -752,6 +752,23 @@ body{
 .loytopiste--vihje{box-shadow:0 0 0 3px rgba(255,197,61,.9),0 0 22px 7px rgba(255,197,61,.7)}
 .loytopiste[disabled]{cursor:default}
 
+/* ---------- luukku 1 · lisatehtava: kivet kuvan paalla ---------- */
+/* ⚠️ KIVI ON TASSA NAKYVA, EI NAKYMATON MERKKI. Paatehtavassa kivet ovat
+   maalattu kuvaan ja `.loytopiste` on lapinakyva napautuskohta; tassa
+   kuva on se, josta kivet on poistettu, joten kivi tuodaan paalle.
+   Leveys on prosenttia KUVASTA, ei pikseleita: kuva elaa suurennuksen
+   mukana, ja pikselikoko olisi oikein vain yhdella zoomilla. */
+.piilokivi{position:absolute;width:4.4%;aspect-ratio:1;padding:0;border:0;
+  background:none;transform:translate(-50%,-50%);cursor:pointer;line-height:0}
+.piilokivi img{display:block;width:100%;height:100%}
+.piilokivi:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:50%}
+.piilokivi--loydetty{pointer-events:none;opacity:0}
+.piilokivi--vihje{border-radius:50%;
+  box-shadow:0 0 0 3px rgba(255,197,61,.9),0 0 22px 7px rgba(255,197,61,.7)}
+/* Lisatehtavan nappi luukun lopussa: ei paanappi, vaan tarjous. */
+.lisatehtava{margin-top:14px;text-align:center}
+.lisatehtava__tehty{margin:6px 0 0;font:700 13.5px/1.4 inherit;color:#17893f}
+
 /* ---------- luukku 2b, 3, 6, 7: valinnat ---------- */
 .valinnat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .valinta{border:2px solid #e6ded2;background:#fff;border-radius:11px;

@@ -163,11 +163,14 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
 
 /* Vieritettävä etsintäkuva. ⚠️ Tietokoneella myös hiirellä raahaamalla:
    pelkkä rulla ei ole ilmeinen tapa liikuttaa kuvaa. */
-function etsintaKuva(luukku, alt) {
+function etsintaKuva(luukku, alt, kuvaNimi) {
   var kehys = e('div', 'etsinta');
   var sisus = e('div', 'etsinta__sisus');
   var kuva = e('img');
-  kuva.src = 'kuvat/' + (luukku.kuva || '');
+  /* ⚠️ LISATEHTAVA KAYTTAA JALKEEN-KUVAA. Paivan omassa kuvassa kolme
+     kiveä on MAALATTU paikalleen, ja lisatehtavassa ne olisivat kolme
+     kiveä joita ei voi napauttaa — lapsi etsisi niita turhaan. */
+  kuva.src = 'kuvat/' + (kuvaNimi || luukku.kuva || '');
   kuva.alt = alt;
   kuva.draggable = false;
   sisus.appendChild(kuva);
@@ -473,6 +476,75 @@ TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
     haku.naytaKohta(merkityt.filter(function (x) { return !x.disabled; })[0]);
     var jaljella = o.piilossa.filter(function (k) { return loydetyt.indexOf(k.arvo) < 0; });
     kerro(palaute, jaljella.map(function (k) { return k.vihje; }).join(' '));
+  });
+  var rivi = e('div', 'vuoro__apu');
+  rivi.appendChild(apunappi);
+  paikka.appendChild(rivi);
+};
+
+/* ------------------------------- 1b · vapaaehtoinen lisatehtava: kaikki kymmenen */
+/* ⚠️ VAPAAEHTOINEN EIKA PAKOLLINEN (P32). Tama ei vaikuta mihinkaan muuhun:
+   luukku on jo koettu, tarina on luettu, eika tasta jaa mitaan tekematta.
+   Kivet ovat TASSA kuvan paalle lisattyja elementteja — paatehtavassa ne
+   ovat maalattu kuvaan ja napautuskohta on nakymaton merkki. */
+TEHTAVAT.kaikkiKivet = function (paikka, o, luukku, valmis, apu) {
+  var loydetyt = [];
+  var kehys = e('div', 'kivikehys');
+  var tehtavanLyhty = lyhtyKuva(o.lyhty || 'lyhty-tyhja.webp', 0);
+  kehys.appendChild(tehtavanLyhty.kehys);
+  paikka.appendChild(kehys);
+
+  var palaute = palauteKentta(paikka);
+  kerro(palaute, 'Yksi kivi jokaisen täytteen luona.');
+
+  var haku = etsintaKuva(luukku, 'Pizzatehdas — etsi kaikki kymmenen valokiveä',
+                         luukku.kuvaJalkeen || luukku.kuva);
+
+  o.piilossa.forEach(function (k) {
+    var tayte = apu.taytteet.filter(function (t) { return t.arvo === k.arvo; })[0];
+    var n = e('button', 'piilokivi');
+    n.type = 'button';
+    n.style.left = (k.x * 100) + '%';
+    n.style.top = (k.y * 100) + '%';
+    n.setAttribute('aria-label', 'Valokivi kuvassa');
+    n.appendChild(tehtavanLyhty.kivenKuva(k.arvo));
+    n.addEventListener('click', function () {
+      if (loydetyt.indexOf(k.arvo) >= 0) return;
+      loydetyt.push(k.arvo);
+      n.disabled = true;
+      n.classList.add('piilokivi--loydetty');
+      var kolo = tehtavanLyhty.kolot[k.arvo];
+      var lentava = tehtavanLyhty.kivenKuva(k.arvo,
+                                            kolo.getBoundingClientRect().width);
+      lenna(n, kolo, lentava, function () {
+        n.remove();
+        tehtavanLyhty.tayta(k.arvo);
+        if (loydetyt.length === o.piilossa.length) {
+          kerro(palaute, o.kuittaus || 'Löysit kaikki kymmenen valokiveä!', true);
+          tehtavanLyhty.syty(valmis);
+        } else {
+          kerro(palaute, 'Löysit ' + tayte.varinimi_gen + ' kiven!', true);
+        }
+      });
+    });
+    haku.sisus.appendChild(n);
+  });
+
+  paikka.appendChild(haku.kehys);
+  paikka.appendChild(haku.saatimet);
+  paikka.appendChild(e('p', 'etsinta__ohje',
+    'Liikuta kuvaa sormella tai hiirellä raahaamalla.'));
+
+  /* ⚠️ APU MERKITSEE, EI LUETTELE. Paatehtavassa on kolme kivea ja vihjeet
+     mahtuvat lauseeksi; kymmenen vihjetta olisi tekstiseina. */
+  var apunappi = e('button', 'nappi nappi--kevyt', 'En löydä — näytä mistä etsiä');
+  apunappi.type = 'button';
+  apunappi.addEventListener('click', function () {
+    var jaljella = Array.prototype.slice.call(
+      haku.sisus.querySelectorAll('.piilokivi:not(.piilokivi--loydetty)'));
+    jaljella.forEach(function (x) { x.classList.add('piilokivi--vihje'); });
+    if (jaljella[0]) haku.naytaKohta(jaljella[0]);
+    kerro(palaute, 'Loput kivet välkkyvät nyt kuvassa.');
   });
   var rivi = e('div', 'vuoro__apu');
   rivi.appendChild(apunappi);

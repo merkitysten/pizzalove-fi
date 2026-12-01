@@ -62,6 +62,7 @@ TEKSTI = {
     'teksti',          # valinnan, napautuksen, kyltin ja puolikkaan teksti
     'oliivikysymys',
     'poksinTapa',
+    'nappi',           # lisatehtavan tarjousnappi (P32)
 }
 
 EI = {
@@ -72,6 +73,7 @@ EI = {
     'merkki',          # emoji
     'tyyli',           # kyltin piirtotyyli
     'mika',            # luukkupaikan kuvaus meille, ei selaimeen
+    'lyhty',           # lyhtykuvan tiedostonimi (P31/P32)
 }
 
 # Listat ja sanakirjat joiden ARVOT ovat tekstia tai eivat, riippumatta
