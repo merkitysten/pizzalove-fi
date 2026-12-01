@@ -453,7 +453,7 @@ window.TARINA = {
      "html": "<p>Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.</p><p><strong>JOULUPIZZAA EI VOIDA VALMISTAA.</strong></p><p>Poksi luki kyltin kahteen kertaan.</p><p>– Onko joulukin siis peruttu?</p><p>Basso tuijotti kylttiä monttu auki.</p><p>– Joulu peruttu?! Eihän joulua voi perua! Minulla on jo joulunälkä!</p><p>Basso kaivoi taskustaan rypistyneen paperin. Siinä luki: <em>Rakas joulupukki. Toivon jouluksi pizzaa, jossa on…</em> Loppu puuttui.</p><p>– Olin tämänkin jo aloittanut. En vain ole vielä keksinyt, mitä siihen laittaisin, Basso huokaisi.</p><p>Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.</p><p>– Kerro sinä. Millaisen pizzan sinä toivoisit jouluksi?</p>"
     },
     {
-     "ohje": "Valitse täytteet toivepizzaasi.",
+     "ohje": "Kerro Bassolle toivetäytteesi.",
      "kuittaus": "Basso kirjoitti toiveesi muistiin.",
      "tehtava": "toivepizza",
      "laji": "vuoro"
