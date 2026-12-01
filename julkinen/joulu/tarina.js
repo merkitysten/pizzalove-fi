@@ -479,6 +479,7 @@ window.TARINA = {
      },
      "vastaukset": {
       "7": "– Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.",
+      "8": "– Sinä hoksasit jälkien säännön! Jälkiä tuli joka kerta kaksi kertaa enemmän.",
       "muu": "– Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla."
      },
      "kuittaus": "Pahvinpala on nostettu.",
