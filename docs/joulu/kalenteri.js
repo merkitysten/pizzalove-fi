@@ -726,7 +726,30 @@ function jatka() {
       return;
     }
 
-    if (o.laji === 'tarina') { lisaaTarina(o.html); nyky.kohta++; continue; }
+    if (o.laji === 'tarina') {
+      var lupaus = lisaaTarina(o.html);
+      nyky.kohta++;
+      /* ⚠️ KUUNTELUTILASSA KERTOJAN OSAT SOIVAT PERÄKKÄIN, EIVÄT
+         PÄÄLLEKKÄIN — MUTTA VAIN KERTOJAN OSAT.
+         📐 Mitattu 2.12.2026: ensimmäinen korjaukseni odotti JOKAISEN
+         osan loppuun, ja `luukku-02-b.m4a` on 97 sekuntia. Lapsi olisi
+         kuunnellut puolitoista minuuttia ennen kuin tehtävä edes ilmestyy.
+         Tehtävä saa siis tulla heti; kertoja jatkaa sen päällä, ja
+         `naytaVuoroKuuntelussa` nostaa tehtävän esiin kun ääni loppuu.
+         Odotus koskee vain seuraavaa KERTOJAN osaa (tarina tai koukku),
+         jonka ääni muuten katkaisisi edellisen alkuunsa.
+         ⛔ Älä poista `oma`-tarkistusta: luukku voi sulkeutua kesken
+         raidan, ja silloin `jatka()` kirjoittaisi suljettuun arkkiin. */
+      var seuraava = l.osat[nyky.kohta];
+      var kertojaJatkaa = seuraava
+        && (seuraava.laji === 'tarina' || seuraava.laji === 'koukku');
+      if (kuunnellaan() && kertojaJatkaa) {
+        var oma = nyky;
+        lupaus.then(function () { if (nyky === oma) jatka(); });
+        return;
+      }
+      continue;
+    }
     /* ⚠️ KOUKKU ON LUUKUN VIIMEINEN ASIA (P18). Se tulee lyhdyn
        syttymisen ja muutoshetken jälkeen, eikä siinä ole nappia eikä
        vastauskenttää: kysymyksiin ei vastata kalenterissa, vaan ne
@@ -919,11 +942,44 @@ function lisaaTarina(html) {
   d.className = 'tarina tarina--uusi';
   d.innerHTML = korvaaPaikkamerkit(html);
   virta().appendChild(d);
-  if (!kuvanHetki()) vierita(d);
+  /* Kuuntelutilassa teksti on piilossa, joten sen luo vierittäminen veisi
+     ruudun tyhjään kohtaan — kuva on se, mitä kuunnellessa katsotaan. */
+  if (kuunnellaan()) naytaKuvaKuunnellessa();
+  else if (!kuvanHetki()) vierita(d);
   /* Monesko tarinapala tässä luukussa? Siitä tulee äänitiedoston
      kirjain (a, b, c…), eikä sitä tarvitse kirjoittaa dataan. */
   var jarjestys = virta().querySelectorAll('.tarina').length - 1;
-  soitaPala(jarjestys).then(naytaVuoroKuuntelussa);
+  /* ⚠️ LUPAUS PALAUTETAAN, JOTTA SEURAAVA OSA VOI ODOTTAA TÄMÄN LOPPUUN.
+     📐 Mitattu 2.12.2026 luukusta 2: `jatka()` lisäsi tarinaosan ja koukun
+     SAMALLA KIERROKSELLA, ja koukun ääni katkaisi osan c:n heti alkuunsa.
+     Äänilokissa se näkyi kolmena rivinä: ▶ c · ✂ c · ▶ koukku. Lapselle se
+     näytti siltä, että tarina hyppäsi tehtävästä suoraan loppukysymyksiin. */
+  return soitaPala(jarjestys).then(naytaVuoroKuuntelussa);
+}
+
+/* Kuunnellaanko juuri nyt? Ääni päällä JA tällä luukulla on äänitys. */
+function kuunnellaan() {
+  return tila.aani === true && aaniKaytossa === true;
+}
+
+/* ⚠️ KUN KERTOJA PUHUU, RUUDULLA ON KUVA (Marko 2.12.2026: «oletus
+   pitäisi aina olla, että kun ääntä käyttää, niin silloin on joku kuva
+   näkymässä isona»).
+   📐 Mitattu luukusta 2: osan c soidessa päiväkuvasta näkyi 55 % —
+   yläreuna oli 235 px ruudun yläpuolella, koska näkymä oli jäänyt
+   edellisen tehtävän kohdalle. Kuunteleva lapsi katsoi siis puolikasta
+   kuvaa ja kolmea kuitattua tehtävää.
+   Rytmi on nyt: kertoja alkaa -> kuva esiin · kertoja vaikenee ->
+   tehtävä esiin (`naytaVuoroKuuntelussa`). */
+function naytaKuvaKuunnellessa() {
+  /* ⚠️ EHTO ON `hetkiAuki`, EI `kuvanHetki()`. 📐 Mitattu 2.12.2026:
+     `kuvanHetki()` on tosi vielä 1 500 ms muutoshetken sulkeutumisen
+     jälkeen, ja juuri siinä ikkunassa seuraava tarinaosa lisätään —
+     joten kuva jäi nostamatta ja siitä näkyi 64 %. Se raja on olemassa
+     `vierita()`a varten, jotta se ei taistele kohdistuksen kanssa; tämä
+     funktio ON kuuntelutilan kohdistus, joten raja ei koske sitä. */
+  if (!kuunnellaan() || !nyky || nyky.hetkiAuki) return;
+  arkki.scrollTop = 0;
 }
 
 /* ⚠️ KUN KERTOJA VAIKENEE, LAPSEN ON NÄHTÄVÄ MITÄ TEHDÄ.
@@ -955,7 +1011,9 @@ function lisaaKoukku(html) {
   d.className = 'koukku tarina--uusi';
   d.innerHTML = korvaaPaikkamerkit(html);
   virta().appendChild(d);
-  if (!kuvanHetki()) vierita(d);
+  /* Koukku on kertojan osa siinä missä muutkin: kuunnellessa kuva esiin. */
+  if (kuunnellaan()) naytaKuvaKuunnellessa();
+  else if (!kuvanHetki()) vierita(d);
   if (tila.aani && nyky) NorsuAani.soita(NorsuAani.koukunAani(nyky.luukku.paiva));
 }
 
@@ -1162,9 +1220,11 @@ function naytaJalkeen(sitten) {
   hetki.appendChild(jatkaNappi);
 
   var suljettu = false;
+  var hetkiAjastin = null;
   function sulje() {
     if (suljettu) return;
     suljettu = true;
+    if (hetkiAjastin) { clearTimeout(hetkiAjastin); hetkiAjastin = null; }
     if (nyky) { nyky.hetkiAuki = false; nyky.kuvaHetki = Date.now(); }
     document.removeEventListener('keydown', nappain);
     if (hetki.parentNode) hetki.parentNode.removeChild(hetki);
@@ -1185,6 +1245,13 @@ function naytaJalkeen(sitten) {
        viela vierittaneet kertaakaan. */
     var omaVieritys = -1;
     function kohdista() {
+      /* ⚠️ KUUNTELUTILASSA KUVA VOITTAA KUITTAUKSEN (Marko 2.12.2026).
+         📐 Mitattu: `naytaKuvaKuunnellessa` vieritti kuvan esiin, ja
+         tämä toistuva kohdistus veti näkymän heti takaisin kuitattuun
+         tehtävään — kuvasta jäi 55 %. Kuittaus on lukijan apu: hän
+         haluaa nähdä mitä juuri teki. Kuuntelija katsoo kuvaa, ja
+         kertoja kertoo saman asian ääneen. */
+      if (kuunnellaan()) { naytaKuvaKuunnellessa(); omaVieritys = arkki.scrollTop; return; }
       var tehdyt = sisus.querySelectorAll('.vuoro--tehty');
       var tehty = tehdyt[tehdyt.length - 1];
       if (!tehty) return;
@@ -1263,6 +1330,20 @@ function naytaJalkeen(sitten) {
       e.preventDefault();
       sulje();
     }
+  }
+  /* ⚠️ KUUNTELUTILASSA HETKI EI JÄÄ ODOTTAMAAN NAPAUTUSTA (Marko
+     2.12.2026: «kun tehtävä on suoritettu, niin tarina jatkuu esim.
+     3 sekunnin jälkeen, ellei käyttäjä paina jotain»). Kertoja vie
+     tarinaa, ja hiljainen odotus keskellä jaksoa on kuolleena aikaa.
+
+     ⚠️ LUKUTILASSA HETKI EI OLE AJASTETTU, JA SE ON VANHA PÄÄTÖS
+     (E5 kohta 3). Lukija etenee omaan tahtiinsa, eikä kuva saa kadota
+     kesken katselun. Ero on siis tila, ei mielipide: ajastin on siellä
+     missä joku muu pitää tahtia.
+
+     Napautus ja «Jatka» toimivat yhä, ja kumpikin peruu ajastimen. */
+  if (kuunnellaan()) {
+    hetkiAjastin = setTimeout(sulje, 3000);
   }
   hetki.addEventListener('click', sulje);
   jatkaNappi.addEventListener('click', function (e) { e.stopPropagation(); sulje(); });
