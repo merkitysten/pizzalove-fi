@@ -759,6 +759,8 @@ function saadinNappi(laji, kuvake, sana) {
    poistamalla: ruudunlukija ja «näytä tekstit» tarvitsevat sen yhä. */
 function paivitaSaatimet() {
   arkki.classList.toggle('arkki--ei-tekstia', !tila.teksti);
+  /* Kuuntelutilassa tehtava on ruudun paaasia, ei tarinan alaviite. */
+  arkki.classList.toggle('arkki--kuuntelu', !!tila.aani);
   var napit = sisus.querySelectorAll('.saadin');
   Array.prototype.forEach.call(napit, function (n) {
     var aani = n.classList.contains('saadin--aani');
@@ -814,7 +816,12 @@ function soitaNykyinen() {
     NorsuAani.soita(NorsuAani.koukunAani(nyky.luukku.paiva));
     return;
   }
-  soitaPala(v.querySelectorAll('.tarina').length - 1);
+  /* ⚠️ SAMA JATKO KUIN `lisaaTarina`SSA. 📐 Mitattu 1.12.2026: ilman tätä
+     kesken luukun avattu ääni soitti kyllä raidan, mutta tehtävä jäi
+     ruudun alareunan taakse (näkyvissä 12 %) — eli juuri se vika, jota
+     vastaan `naytaVuoroKuuntelussa` kirjoitettiin, jäi yhteen reittiin. */
+  soitaPala(v.querySelectorAll('.tarina').length - 1)
+    .then(naytaVuoroKuuntelussa);
 }
 
 /* Soittaa luukun tarinapalan, jos ääni on päällä. Palauttaa lupauksen,
@@ -840,7 +847,30 @@ function lisaaTarina(html) {
   /* Monesko tarinapala tässä luukussa? Siitä tulee äänitiedoston
      kirjain (a, b, c…), eikä sitä tarvitse kirjoittaa dataan. */
   var jarjestys = virta().querySelectorAll('.tarina').length - 1;
-  soitaPala(jarjestys);
+  soitaPala(jarjestys).then(naytaVuoroKuuntelussa);
+}
+
+/* ⚠️ KUN KERTOJA VAIKENEE, LAPSEN ON NÄHTÄVÄ MITÄ TEHDÄ.
+   Marko 1.12.2026: «Nyt sitä jaksokuvaa jää katsomaan ja sitten vain
+   yhtäkkiä ääni loppuu eikä käyttäjä tiedä mitä pitäisi tehdä, jos ei
+   tiedä että tehtävä löytyy ruudulta alempaa.»
+
+   📐 Syy on kuuntelutilan oma: teksti on piilossa, joten ruudulla on vain
+   iso jaksokuva — eikä mikään vieritä sitä pois. Lukutilassa tätä ei ole,
+   koska lapsi on lukenut itsensä alas tehtävän viereen.
+
+   ⚠️ Tarkistetaan `tila.aani` VASTA TÄSSÄ eikä kutsuhetkellä: lupaus
+   täyttyy myös silloin kun lapsi sammuttaa äänen kesken lauseen
+   (`katkaise`), eikä se saa silloin hypäyttää näkymää. */
+function naytaVuoroKuuntelussa() {
+  if (!tila.aani || !nyky) return;
+  var v = virta().querySelector('.vuoro:not(.vuoro--tehty)');
+  if (!v) return;
+  /* 'start' eika 'center': keskitettyna pitkan tehtavan ylaosa (ohjerivi)
+     jaa ruudun ylapuolelle — mitattu -94 px. Ohje on se mita lapsi lukee
+     ensin, joten se ei saa olla se mika leikkautuu. */
+  vierita(v, 'start');
+  v.classList.add('vuoro--nyt');
 }
 
 /* P18 · kertojan koukkukysymykset luukun lopussa. */
@@ -1829,6 +1859,7 @@ function koeAjo() {
     vaite(lyhtyMitattu, 'lyhdyn kuvaa ja sytytysta ei mitattu kertaakaan');
     vaite(lisaMitattu, 'lisätehtävän tarjousta ei mitattu kertaakaan');
     vaite(jatkaMitattu, 'muutoshetken «Jatka»-napin paikkaa ei mitattu kertaakaan');
+    vaite(kuunteluMitattu, 'kuuntelutilan tehtävänäkymää ei mitattu kertaakaan');
     vaite(sulkuMitattu, 'sulkunapin kosketusaluetta ei mitattu kertaakaan');
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     vaite(pohjaMitattu, 'pizzapohjan kuvaa ja täytteiden paikkaa ei mitattu kertaakaan');
@@ -2112,6 +2143,7 @@ function koeAjo() {
   var lyhtyMitattu = false;
   var lisaMitattu = false;
   var jatkaMitattu = false;
+  var kuunteluMitattu = false;
   var sulkuMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
@@ -2249,6 +2281,50 @@ function koeAjo() {
       }, 1500);
       return;
     }
+    /* ⚠️ KUUNTELUTILASSA TEHTÄVÄN ON OLTAVA RUUDULLA, KUN KERTOJA VAIKENEE.
+       Marko 1.12.2026: «sitten vain yhtäkkiä ääni loppuu eikä käyttäjä
+       tiedä mitä pitäisi tehdä». 📐 Mitattu samana päivänä: tehtävästä
+       näkyi 12 % — se oli kuvan alapuolella eikä mikään vienyt sinne.
+       Väite ajaa oikean funktion oikealla näkymällä; ääni kytketään
+       päälle vain mittauksen ajaksi eikä mitään soiteta. */
+    var vuoroNyt = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+    if (vuoroNyt && !kuunteluMitattu) {
+      kuunteluMitattu = true;
+      /* ⚠️ NAPISTA, EI MUUTTUJASTA. Ensimmäinen versio asetti `tila.aani`
+         suoraan, jolloin tekstit jäivät näkyviin eikä `arkki--kuuntelu`
+         ollut päällä — näkymä oli siis eri kuin lapsella, ja väite oli
+         punainen 1855 px:llä syystä jota ei ollut olemassa. Nappi tekee
+         saman kuin lapsen sormi: piilottaa tekstin, soittaa kohdan ja
+         vierittää tehtävän esiin. */
+      var aaniNappi = sisus.querySelector('.saadin--aani');
+      var aaniOli = tila.aani;
+      if (aaniNappi && !aaniOli) aaniNappi.click();
+      /* ⚠️ VIERITYS ON PEHMEÄ ELI ASYNKRONINEN, JA SITÄ ON ODOTETTAVA.
+         📐 Mitattu 1.12.2026: heti kutsun jälkeen luettuna yläreuna oli
+         1821 px eli vanha sijainti, ja väite oli punainen vaikka koodi
+         oli oikein. Sama kuvio kuin muutoshetken odotuksessa ylempänä:
+         kun mittaus ja tapahtuma ovat eri tahdissa, odota tapahtumaa
+         äläkä kelloa — ja kun kelloa on pakko käyttää, sano se ääneen. */
+      setTimeout(function () {
+        var vr = vuoroNyt.getBoundingClientRect();
+        var ohje = vuoroNyt.querySelector('.vuoro__ohje');
+        vaite(vr.top < window.innerHeight - 40,
+              'luukku ' + paiva + ': kuuntelutilassa tehtävä jää ruudun '
+              + 'alapuolelle (yläreuna ' + Math.round(vr.top) + ' px, ruutu '
+              + window.innerHeight + ')');
+        if (ohje) {
+          var o = ohje.getBoundingClientRect();
+          vaite(o.top >= 0,
+                'luukku ' + paiva + ': kuuntelutilassa tehtävän ohjerivi jää '
+                + 'ruudun yläpuolelle (' + Math.round(o.top) + ' px)');
+        }
+        // Takaisin lukutilaan, jottei kävely jatku eri näkymässä.
+        if (aaniNappi && !aaniOli && tila.aani) aaniNappi.click();
+        toimi(paiva, askel + 1, valmis);
+      }, 800);
+      return;
+    }
+
     var hetkiJatka = arkki.querySelector('.muutos__jatka');
     if (hetkiJatka) {
       /* ⚠️ «JATKA» ON MAHDUTTAVA RUUDULLE JA OLTAVA PAALLIMMAISENA

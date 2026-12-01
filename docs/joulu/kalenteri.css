@@ -966,3 +966,29 @@ body{
    ruudunlukija lukee sen yhä. */
 .arkki--ei-tekstia .tarina,
 .arkki--ei-tekstia .koukku{display:none}
+
+/* ---------- kuuntelutila: lapsen vuoro on ruudun pääasia ---------- */
+/* ⚠️ Marko 1.12.2026: kuuntelutilassa teksti on piilossa, joten ruudulla
+   on vain iso jaksokuva. Kun kertoja vaikenee, lapsen on NÄHTÄVÄ mitä
+   tehdä — muuten hän jää katsomaan kuvaa eikä tiedä, että tehtävä on
+   alempana. Vieritys tekee sen näkyväksi, nämä säännöt tekevät siitä
+   ruudun pääasian. */
+.arkki--kuuntelu .vuoro{border:2px solid #e0c383;border-radius:14px;
+  padding:16px 14px;background:#fffdf8;
+  box-shadow:0 6px 18px rgba(80,55,10,.10)}
+.arkki--kuuntelu .vuoro__ohje{font-size:19px;line-height:1.45;
+  font-weight:700;color:#3a2a16;margin-bottom:12px}
+/* Lyhyt korostus, joka kertoo «tässä, nyt». Ei toistu eikä jää päälle. */
+@media (prefers-reduced-motion: no-preference){
+  .arkki--kuuntelu .vuoro--nyt{animation:vuoroHerata .9s ease-out}
+}
+@keyframes vuoroHerata{
+  0%{box-shadow:0 0 0 0 rgba(224,195,131,.75)}
+  100%{box-shadow:0 6px 18px rgba(80,55,10,.10)}
+}
+/* ⚠️ VIERITYS PYSÄHTYY SULKUNAPIN ALAPUOLELLE. 📐 Mitattu 1.12.2026:
+   kun tehtävä vieritetään ruudun ylälaitaan, ohjerivi menee sulkunapin
+   (✕) alle ja sanoja katoaa sen taakse. `scroll-margin-top` siirtää vain
+   vierityksen pysähdyskohtaa — asettelu ei muutu, eikä sääntö koske
+   lukutilaa, jossa lapsi vierittää itse. */
+.arkki--kuuntelu .vuoro{scroll-margin-top:62px}
