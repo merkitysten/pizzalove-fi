@@ -590,6 +590,21 @@ function lisaaKyltti(kaari, kuva, kyltti) {
   });
   kaari.appendChild(laatikko);
 
+  /* ⚠️ KYLTTI KUULUU VAIN ALKUPERÄISEEN PÄIVÄKUVAAN (P39, 1.12.2026).
+     Teksti on maalattu siihen kuvaan. Luukun 2 lähikuvassa kylttiä ei ole,
+     mutta laatikko jäi sen päälle — eli lupasi tekstiä kohdassa, jossa ei
+     ole mitään. ⛔ Ei `jos paiva === 2`: side on KUVAAN eikä luukkuun, ja
+     sama osuisi jokaiseen tulevaan kylttiluukkuun, jolla on `kuvaJalkeen`.
+     Tunnistus `src`:stä eikä lipusta, jotta se pitää riippumatta siitä,
+     kuka kuvan vaihtaa. */
+  var alkuperainen = kuva.getAttribute('src');
+  function tarkistaKuva() {
+    laatikko.classList.toggle('kyltti--pois',
+      kuva.getAttribute('src') !== alkuperainen);
+  }
+  kuva.addEventListener('load', tarkistaKuva);
+  kuva.addEventListener('error', tarkistaKuva);
+
   function aseta() {
     var a = kuvanAla(kuva);
     if (!a) { laatikko.style.visibility = 'hidden'; return; }
@@ -1902,6 +1917,7 @@ function koeAjo() {
     vaite(lisaMitattu, 'lisätehtävän tarjousta ei mitattu kertaakaan');
     vaite(jatkaMitattu, 'muutoshetken «Jatka»-napin paikkaa ei mitattu kertaakaan');
     vaite(kuunteluMitattu, 'kuuntelutilan tehtävänäkymää ei mitattu kertaakaan');
+    vaite(kylttiJalkeenMitattu, 'kyltin ja lähikuvan yhteiseloa ei mitattu kertaakaan');
     vaite(sulkuMitattu, 'sulkunapin kosketusaluetta ei mitattu kertaakaan');
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     vaite(pohjaMitattu, 'pizzapohjan kuvaa ja täytteiden paikkaa ei mitattu kertaakaan');
@@ -2186,6 +2202,7 @@ function koeAjo() {
   var lisaMitattu = false;
   var jatkaMitattu = false;
   var kuunteluMitattu = false;
+  var kylttiJalkeenMitattu = false;
   var sulkuMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
@@ -2329,6 +2346,29 @@ function koeAjo() {
        näkyi 12 % — se oli kuvan alapuolella eikä mikään vienyt sinne.
        Väite ajaa oikean funktion oikealla näkymällä; ääni kytketään
        päälle vain mittauksen ajaksi eikä mitään soiteta. */
+    /* ⚠️ KYLTTI KUULUU VAIN ALKUPERÄISEEN PÄIVÄKUVAAN (P39).
+       Kyltin teksti on maalattu kuvaan; lähikuvassa sitä ei ole, joten
+       päälle jäävä laatikko lupaa tekstiä kohdassa, jossa ei ole kylttiä. */
+    /* ⚠️ TÄTÄ EI TULE VASTAAN KÄVELLESSÄ. 📐 Mitattu 1.12.2026: luukun 2
+       koko kävelyn ajan `#paivakuva` oli `luukku-02.webp` — lähikuvaan
+       vaihdetaan vasta hetkessä, jonka jälkeen koe sulkee luukun. Siksi
+       väite AJAA mekanismin itse: vaihtaa `src`:n kuten `naytaJalkeen`
+       tekee, lukee tuloksen ja palauttaa kuvan. ⛔ Ei omaa jäljitelmää
+       piilotuksesta — `load` ja `tarkistaKuva` ovat ne oikeat. */
+    var kuvaNyt = sisus.querySelector('#paivakuva');
+    var kylttiNyt = sisus.querySelector('.kyltti');
+    if (kuvaNyt && kylttiNyt && !kylttiJalkeenMitattu
+        && nyky && nyky.luukku.kuvaJalkeen) {
+      kylttiJalkeenMitattu = true;
+      var palaa = kuvaNyt.getAttribute('src');
+      kuvaNyt.addEventListener('load', function () {
+        vaite(getComputedStyle(kylttiNyt).display === 'none',
+              'luukku ' + paiva + ': kyltin teksti jää lähikuvan päälle');
+        kuvaNyt.setAttribute('src', palaa);
+      }, { once: true });
+      kuvaNyt.setAttribute('src', 'kuvat/' + nyky.luukku.kuvaJalkeen);
+    }
+
     /* ⚠️ ÄÄNETÖN LUUKKU: KYTKIMIÄ EI SAA OLLA, TEKSTIN ON NÄYTTÄVÄ.
        📐 Mitattu 1.12.2026 luukulla 5: nappi oli, ja sen painaminen vei
        tarinan (näkyvissä 1 -> 0) ja haki 404:n. */

@@ -1011,3 +1011,6 @@ body{
 /* Ilman aanitysta ei kytkimia: nappi jonka painaminen vie tekstin eika
    anna tilalle aanta on rikkinainen nappi. 📐 Mitattu 1.12.2026 luukulla 5. */
 .arkki--ei-aania .saatimet { display: none; }
+
+/* Kyltti vain alkuperaisessa paivakuvassa (P39). */
+.kyltti--pois{display:none}
