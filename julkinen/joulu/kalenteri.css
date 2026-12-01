@@ -390,7 +390,18 @@ body{
   background:#0b0712;cursor:pointer;
   padding:calc(6px + env(safe-area-inset-top,0px)) 0
           calc(28px + env(safe-area-inset-bottom,0px))}
-.muutos__kuvat{position:relative;flex:1 1 auto;min-height:0;width:100%;
+/* ⚠️ KUVAKEHYS KUTISTUU KUVAN MITTAISEKSI (Marko 2.12.2026). 📐 Mitattu
+   375 x 812: kehys venyi 730 px:iin, vaikka kuva on 563 px, joten «Jatka»
+   jai 96 px:n paahan kuvan alareunasta — keskelle mustaa, erilleen siita
+   mita lapsi katsoo. Nyt vali on 12 px. `150vw` on kuvan 2:3-suhde
+   leveydesta laskettuna; `min(100%, …)` pitaa sen aina ruudun sisalla.
+   ⚠️ `overflow:hidden` EI OLE KOSMETIIKKAA. Luukun 2 hetki on `zoom`, eli
+   kuva alkaa `scale(1.14)`:sta — ja matalammassa kehyksessa se valui
+   napin paalle. Koe sanoi sen heti: «jokin on «Jatka»-napin paalla».
+   Zoomatun kuvan rajautuminen kehykseen on myos se, milta zoom nayttaa
+   oikein. */
+.muutos__kuvat{position:relative;flex:0 1 auto;min-height:0;width:100%;
+  height:min(100%, 150vw);overflow:hidden;
   display:flex;align-items:center;justify-content:center}
 .muutos__kuva{position:absolute;max-width:100%;max-height:100%;
   width:auto;height:auto;object-fit:contain}
@@ -411,13 +422,23 @@ body{
    päättää yhä itse, milloin jatketaan. */
 .muutos--heti .muutos__kuva--jalkeen{transition:none;opacity:1;transform:none}
 
-/* ⚠️ «Jatka» on pieni eikä kilpaile kuvan kanssa, mutta se on olemassa:
-   pelkkä «napauta kuvaa» ei kerro kaikille, että jotain pitää tehdä. */
+/* ⚠️ «JATKA» ON PAANAPPI, JA SE NAYTTAA SILTA (tyylisaannot kohta 2,
+   Marko 2.12.2026: «onko se nyt sovitun tyylin mukainen»).
+   📐 Mitattu: nappi oli 36 px korkea, lapikuultava tumma laatikko ja
+   valkoinen 30 %:n reunus mustaa taustaa vasten — ja se oli ainoa tie
+   eteenpain. Marko luki sen niin, ettei tarina jatkunut lainkaan.
+   ⛔ Ei ▶-merkkia (P42): fontin symbolimerkki kuvakkeena, ja «play»
+   lupaa mediaa eika tarinan jatkoa. Sana on lapselle yksikasitteisempi.
+   ⓘ Kuvan napautus jatkaa yha (`hetki`in on kuuntelija), mutta se on
+   piilo-oikotie — nappi on se, joka kertoo etta jotain pitaa tehda. */
 .muutos__jatka{position:static;flex:0 0 auto;margin:12px auto 0;
-  border:1px solid rgba(255,255,255,.3);background:rgba(16,10,24,.72);
-  color:#fff;border-radius:12px;padding:10px 22px;font-weight:700;font-size:14px;line-height:1;
-  cursor:pointer;backdrop-filter:blur(3px)}
-.muutos__jatka:hover{background:rgba(255,197,61,.24)}
+  border:0;background:linear-gradient(180deg,#ffd36b,#e9a72a);
+  color:#2a1a08;border-radius:999px;padding:14px 30px;
+  font-weight:800;font-size:16.5px;line-height:1.2;min-height:48px;
+  cursor:pointer;box-shadow:0 2px 0 rgba(168,112,26,.55)}
+.muutos__jatka:hover{background:linear-gradient(180deg,#ffdc85,#f0b23a)}
+.muutos__jatka:active{transform:translateY(1px);
+  box-shadow:0 1px 0 rgba(168,112,26,.55)}
 .muutos__jatka:focus-visible{outline:3px solid var(--kulta);outline-offset:3px}
 
 /* ---------- ensikäynnin opastus (P16 + P20) ---------- */

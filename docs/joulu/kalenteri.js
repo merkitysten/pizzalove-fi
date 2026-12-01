@@ -2509,6 +2509,26 @@ function koeAjo() {
                                              jr.top + jr.height / 2);
       vaite(!!paalla && (paalla === hetkiJatka || hetkiJatka.contains(paalla)),
             'luukku ' + paiva + ': jokin on muutoshetken «Jatka»-napin päällä');
+      /* ⚠️ NAPIN ON OLTAVA KUVAN ALLA, EI KESKELLÄ MUSTAA (Marko
+         2.12.2026: «ei jatkunutkaan se kertomus»). 📐 Mitattu 375 x 812:
+         kuvakehys venyi 730 px:iin vaikka kuva on 563, joten nappi jäi
+         96 px:n päähän siitä mitä lapsi katsoo — ja koska se oli lisäksi
+         läpikuultava laatikko mustalla, se luettiin tien päättymiseksi.
+         Mitataan ETÄISYYS eikä ulkonäkö: ulkonäön voi tehdä monella
+         tavalla oikein, mutta irrallaan oleva nappi on aina väärin. */
+      var hetkiKuva = document.querySelector('.muutos__kuva--jalkeen')
+                   || document.querySelector('.muutos__kuva');
+      if (hetkiKuva) {
+        var kr = hetkiKuva.getBoundingClientRect();
+        vaite(jr.top - kr.bottom <= 40,
+              'luukku ' + paiva + ': muutoshetken «Jatka» on irrallaan '
+              + 'kuvasta (' + Math.round(jr.top - kr.bottom)
+              + ' px, enintään 40)');
+      }
+      /* Päänappi on kosketusalueeltaan vähintään 44 px (tyylisäännöt 2). */
+      vaite(jr.height >= 44,
+            'luukku ' + paiva + ': muutoshetken «Jatka» on liian matala ('
+            + Math.round(jr.height) + ' px, vähintään 44)');
       hetkiJatka.click();
       setTimeout(function () {
         /* E5 kohta 4: kuittaus on nakyvissa, ei luukun ylareunassa.
