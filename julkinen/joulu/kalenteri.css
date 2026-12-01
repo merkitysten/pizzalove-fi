@@ -326,10 +326,22 @@ body{
 /* ⚠️ `position: fixed` DIALOGIN SISÄLLÄ. Hetki lisätään `#arkki`-dialogiin,
    koska `showModal()` nostaa sen selaimen ylimpään kerrokseen — bodyyn
    lisätty peite jäisi luukun alle riippumatta z-indeksistä. */
-.muutos{position:fixed;inset:0;z-index:5;display:flex;
+/* ⚠️ HETKI ON SARAKE, EI PINO (Marko 1.12.2026: «Jatka-nappi ei oikein
+   mahdu olemaan puhelimen ruudulla»). Kuva taytti koko korkeuden ja
+   «Jatka» oli sen PAALLA 16 px:n paassa alareunasta — iOS:ssa siina
+   kohdassa on selaimen oma palkki, ja `env(safe-area-inset-bottom)` on
+   nolla niin kauan kuin palkki on nakyvissa. Nappi ei siis ollut
+   16 px:n paassa mistaan.
+
+   Nyt kuva saa oman alueensa (`flex:1`, `min-height:0`) ja nappi on
+   virrassa sen alla: kuva kutistuu, jos tila loppuu, eika nappi voi
+   jaada ruudun ulkopuolelle milla tahansa korkeudella. */
+.muutos{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
-  background:#0b0712;cursor:pointer;padding:0}
-.muutos__kuvat{position:relative;width:100%;height:100%;
+  background:#0b0712;cursor:pointer;
+  padding:calc(6px + env(safe-area-inset-top,0px)) 0
+          calc(20px + env(safe-area-inset-bottom,0px))}
+.muutos__kuvat{position:relative;flex:1 1 auto;min-height:0;width:100%;
   display:flex;align-items:center;justify-content:center}
 .muutos__kuva{position:absolute;max-width:100%;max-height:100%;
   width:auto;height:auto;object-fit:contain}
@@ -352,8 +364,7 @@ body{
 
 /* ⚠️ «Jatka» on pieni eikä kilpaile kuvan kanssa, mutta se on olemassa:
    pelkkä «napauta kuvaa» ei kerro kaikille, että jotain pitää tehdä. */
-.muutos__jatka{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));
-  transform:translateX(-50%);
+.muutos__jatka{position:static;flex:0 0 auto;margin:12px auto 0;
   border:1px solid rgba(255,255,255,.3);background:rgba(16,10,24,.72);
   color:#fff;border-radius:12px;padding:10px 22px;font:700 14px/1 inherit;
   cursor:pointer;backdrop-filter:blur(3px)}
@@ -551,10 +562,21 @@ body{
    Vaalea arkki sailyy luettavuuden vuoksi, mutta nappi kuuluu kalenterin
    omaan yohon — vaalea ympyra vaalealla paperilla oli vaikea huomata.
    44 px on myos kosketusalueen alaraja. */
-.arkki__sulku button{border:2px solid #d9a441;background:#1a1030;border-radius:50%;
-  font-size:21px;cursor:pointer;color:#f6c862;width:44px;height:44px;line-height:1;
-  margin:8px 8px 0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.arkki__sulku button:focus-visible{outline:3px solid #f6c862;outline-offset:3px}
+/* ⚠️ 44 PX PYSYY, YMPYRA PIENENEE (Marko 1.12.2026: «ruksi on aika iso»).
+   Kosketusalue on 44 px, koska se on alaraja ja koska se on jo kertaalleen
+   paatetty (P21, 30.11.) — mutta SE EI OLE SE, MIKA NAKYY ISONA. Isolta
+   nakyy paksu kultareunus, tumma tayttö ja varjo. Nappi on siis yha
+   44 x 44, ja piirretty ympyra on 36 px ohuemmalla reunuksella. */
+.arkki__sulku button{width:44px;height:44px;border:0;padding:0;margin:8px 8px 0;
+  background:none;box-shadow:none;position:relative;cursor:pointer;
+  font-size:0;color:transparent;line-height:0}
+.arkki__sulku button::after{content:'✕';position:absolute;left:50%;top:50%;
+  width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%;
+  border:1.5px solid rgba(217,164,65,.8);background:#1a1030;color:#f6c862;
+  font-size:17px;line-height:1;display:flex;align-items:center;
+  justify-content:center;box-shadow:0 3px 9px rgba(0,0,0,.3)}
+.arkki__sulku button:focus-visible{outline:3px solid #f6c862;outline-offset:-2px;
+  border-radius:50%}
 .arkki__sisus{padding:0 0 26px}
 .arkki__sisus:focus{outline:none}
 
@@ -765,8 +787,16 @@ body{
 .piilokivi--loydetty{pointer-events:none;opacity:0}
 .piilokivi--vihje{border-radius:50%;
   box-shadow:0 0 0 3px rgba(255,197,61,.9),0 0 22px 7px rgba(255,197,61,.7)}
-/* Lisatehtavan nappi luukun lopussa: ei paanappi, vaan tarjous. */
+/* ⚠️ TARJOUS ON NAPPI, EI HARMAA LAATIKKO (Marko 1.12.2026: «huonon
+   varinen, ei nayta napilta»). `nappi--kevyt` on vaalea harmaa, ja
+   luukun oma tausta on vaalea kerma: nappi suli siihen. Se ei saa olla
+   yhta painava kuin musta «Sulje luukku», joten se saa lyhdyn oman
+   varin — kulta kehyksena ja lampimana tayttona. */
 .lisatehtava{margin-top:14px;text-align:center}
+.lisatehtava .nappi{background:#fff3d2;color:#6d4300;border:2px solid #d9a441;
+  font-weight:800;box-shadow:0 2px 0 rgba(217,164,65,.45)}
+.lisatehtava .nappi:hover{background:#ffe9b0}
+.lisatehtava .nappi:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
 .lisatehtava__tehty{margin:6px 0 0;font:700 13.5px/1.4 inherit;color:#17893f}
 
 /* ---------- luukku 2b, 3, 6, 7: valinnat ---------- */

@@ -228,6 +228,15 @@ function korvaaPaikkamerkit(html) {
   return html;
 }
 
+/* ⚠️ KOHDISTUSTEN AIKATAULU ON YKSI LUKU, JOTA MYOS KOE LUKEE.
+   Muutoshetken jalkeen kuittaus kohdistetaan monta kertaa, koska oikea
+   hetki riippuu kuvan koosta ja koneen nopeudesta. Itsetesti mittasi
+   tulosta 1200 ms:n kohdalla eli KESKEN aikataulun, ja kun luukun 2
+   teksti piteni (P35), vaite alkoi valahdella: sama koodi oli valilla
+   vihrea ja valilla punainen 805 px:lla. Koe odottaa nyt viimeisen
+   kohdistuksen yli, ja se lukee ajan taalta. */
+var KOHDISTUKSET = [0, 120, 320, 700, 1300];
+
 /* ---------------------------------------------------------- lauta */
 var kehys  = document.getElementById('kehys');
 var tausta = document.getElementById('tausta');
@@ -932,9 +941,8 @@ function naytaJalkeen(sitten) {
        voi tietaa etukateen. Siksi kohdistetaan muutaman kerran, kunnes
        asettelu on asettunut — ja lopetetaan heti kun lapsi vierittaa
        itse. Toisto on halpa; arvaus ei ollut. */
-    var kohdistukset = [0, 120, 320, 700, 1300];
     function kohdistaPian() {
-      kohdistukset.forEach(function (ms) {
+      KOHDISTUKSET.forEach(function (ms) {
         setTimeout(function () {
           // Lapsen oma vieritys voittaa aina meidan.
           if (omaVieritys >= 0 && Math.abs(arkki.scrollTop - omaVieritys) > 2) return;
@@ -1257,22 +1265,36 @@ function koeAjo() {
   tila.toive = [];
   vaite(toivepizzaTeksti(false) === T.paikkamerkit.TOIVEPIZZA_tyhja_pieni,
         'tyhjä toive ei saa omaa tekstiään');
-  // Luukku 2: «– {TOIVEPIZZA}!» on virkkeen alku → iso kirjain.
-  var l2 = T.luukut[1];
+  /* ⚠️ SAANTO MITATAAN SAANNOSTA, EI YHDESTA VIRKKEESTA. Tama vaite oli
+     kiinni luukun 2 sanamuodossa kahdella tavalla, ja molemmat hajosivat
+     saman paivan aikana: ensin osa etsittiin sanalla «huokaisi» (P34 toi
+     saman sanan toiseen kappaleeseen), sitten odotettiin «– Kalaa!»
+     (P35 siirsi paikkamerkin keskelle virketta, jossa pieni kirjain on
+     OIKEIN). Koe sanoi punaista oikeasta tekstista kahdesti.
+
+     Nyt kirjainkoko mitataan kahdella omalla virkkeella, jotka eivat
+     kuulu kenellekaan — ja tarinasta tarkistetaan vain se, mika siita
+     oikeasti pitaa paikkansa: paikkamerkki on olemassa ja se korvataan. */
   tila.toive = [10];
-  /* ⚠️ OSA ETSITAAN PAIKKAMERKISTA, EI SANASTA «huokaisi». Sanahaku osui
-     1.12.2026 vaaraan kappaleeseen heti kun luukun 2 tekstia muokattiin
-     (P34): kylttikohtaukseen oli tullut sama sana, ja koe vaitti ettei
-     toive ala isolla — vaikka vika oli kokeessa. */
-  var h2osa = l2.osat.filter(function (o) {
-    return o.laji === 'tarina' && o.html.indexOf('{TOIVEPIZZA}') >= 0; })[0];
-  vaite(!!h2osa, 'luukku 2: {TOIVEPIZZA}-paikkamerkki on kadonnut tarinasta');
-  var h2 = h2osa ? korvaaPaikkamerkit(h2osa.html) : '';
-  vaite(h2.indexOf('– Kalaa!') >= 0, 'luukku 2: toive ei ala isolla: ' + h2.slice(0, 60));
-  // Luukku 24: «Siinä oli {TOIVEPIZZA}.» on keskellä virkettä → pieni.
-  var h24 = korvaaPaikkamerkit(T.luukut[23].osat.filter(function (o) {
-    return o.laji === 'tarina' && o.html.indexOf('Siinä oli') >= 0; })[0].html);
-  vaite(h24.indexOf('Siinä oli kalaa.') >= 0, 'luukku 24: toive ei ole pienellä');
+  vaite(korvaaPaikkamerkit('<p>– {TOIVEPIZZA}!</p>').indexOf('– Kalaa!') >= 0,
+        'virkkeen alussa toive ei ala isolla: '
+        + korvaaPaikkamerkit('<p>– {TOIVEPIZZA}!</p>'));
+  vaite(korvaaPaikkamerkit('<p>Siinä oli {TOIVEPIZZA}.</p>')
+          .indexOf('Siinä oli kalaa.') >= 0,
+        'keskellä virkettä toive ei ole pienellä: '
+        + korvaaPaikkamerkit('<p>Siinä oli {TOIVEPIZZA}.</p>'));
+  // Ja paikkamerkki on yha siella, missa lapsen toive luvataan nayttaa.
+  [[1, 'luukku 2'], [23, 'luukku 24']].forEach(function (p) {
+    var osa = T.luukut[p[0]].osat.filter(function (o) {
+      return o.laji === 'tarina' && o.html.indexOf('{TOIVEPIZZA}') >= 0; })[0];
+    vaite(!!osa, p[1] + ': {TOIVEPIZZA}-paikkamerkki on kadonnut tarinasta');
+    if (!osa) return;
+    var teksti = korvaaPaikkamerkit(osa.html);
+    vaite(teksti.indexOf('{TOIVEPIZZA}') < 0,
+          p[1] + ': paikkamerkki jäi korvaamatta — lapsi näkee «{TOIVEPIZZA}»');
+    vaite(teksti.toLowerCase().indexOf('kalaa') >= 0,
+          p[1] + ': lapsen toive ei päätynyt tekstiin');
+  });
   tila.toive = vanhaToive;
 
   // 3 · päivämäärä: lukossa oleva luukku ei aukea
@@ -1609,6 +1631,8 @@ function koeAjo() {
     vaite(raahausMitattu, 'etsintakuvan raahausta ei mitattu kertaakaan');
     vaite(lyhtyMitattu, 'lyhdyn kuvaa ja sytytysta ei mitattu kertaakaan');
     vaite(lisaMitattu, 'lisätehtävän tarjousta ei mitattu kertaakaan');
+    vaite(jatkaMitattu, 'muutoshetken «Jatka»-napin paikkaa ei mitattu kertaakaan');
+    vaite(sulkuMitattu, 'sulkunapin kosketusaluetta ei mitattu kertaakaan');
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     vaite(pohjaMitattu, 'pizzapohjan kuvaa ja täytteiden paikkaa ei mitattu kertaakaan');
     vaite(repliikkiMitattu, 'hahmon vastauksen säilymistä ei mitattu kertaakaan');
@@ -1648,6 +1672,21 @@ function koeAjo() {
         + 'napautuksin (jäljellä: ' + (jaljella || 'ei nappeja') + '; palaute: '
         + ((sisus.querySelector('.palaute') || {}).textContent || '—').slice(0, 60) + ')');
       vaite(koettu(paiva), 'luukku ' + paiva + ': luukku ei merkitty koetuksi');
+      /* ⚠️ SULKUNAPIN KOSKETUSALUE ON 44 PX, PIIRRETTY YMPYRA PIENEMPI
+         (P21 30.11. + Marko 1.12.: «ruksi on aika iso»). Nama kaksi
+         vetavat eri suuntiin, ja ilman mittausta seuraava pienennys
+         osuu helposti kosketusalueeseen — sita ei nay mistaan, se vain
+         tekee napista vaikean lapsen sormelle. */
+      if (!sulkuMitattu) {
+        var sulku = sisus.parentNode.querySelector('.arkki__sulku button');
+        var sr = sulku && sulku.getBoundingClientRect();
+        if (sr && sr.width > 0) {
+          sulkuMitattu = true;
+          vaite(sr.width >= 44 && sr.height >= 44,
+                'luukun sulkunapin kosketusalue on alle 44 px ('
+                + Math.round(sr.width) + ' × ' + Math.round(sr.height) + ')');
+        }
+      }
       /* ⚠️ VAPAAEHTOINEN TEHTAVA KATOAA HILJAA (P32). Se on luukun lopussa
          eika kavelija koskaan tarvitse sita, joten rikkoutunut tarjous ei
          nayttaisi missaan — lapselle vain ei tarjota sita. */
@@ -1814,6 +1853,8 @@ function koeAjo() {
   var raahausMitattu = false;
   var lyhtyMitattu = false;
   var lisaMitattu = false;
+  var jatkaMitattu = false;
+  var sulkuMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -1951,6 +1992,21 @@ function koeAjo() {
     }
     var hetkiJatka = arkki.querySelector('.muutos__jatka');
     if (hetkiJatka) {
+      /* ⚠️ «JATKA» ON MAHDUTTAVA RUUDULLE JA OLTAVA PAALLIMMAISENA
+         (Marko 1.12.2026, iPhone). Nappi oli kuvan PAALLA 16 px:n
+         paassa alareunasta, eika mikaan mitannut sita: kavelija loysi
+         sen DOMista ja napautti, oli se ruudulla tai ei. */
+      var jr = hetkiJatka.getBoundingClientRect();
+      jatkaMitattu = true;
+      vaite(jr.height > 10 && jr.top >= 0
+            && window.innerHeight - jr.bottom >= 8,
+            'luukku ' + paiva + ': muutoshetken «Jatka» ei mahdu ruudulle '
+            + '(alareuna ' + Math.round(jr.bottom) + ' px, ruutu '
+            + window.innerHeight + ')');
+      var paalla = document.elementFromPoint(jr.left + jr.width / 2,
+                                             jr.top + jr.height / 2);
+      vaite(!!paalla && (paalla === hetkiJatka || hetkiJatka.contains(paalla)),
+            'luukku ' + paiva + ': jokin on muutoshetken «Jatka»-napin päällä');
       hetkiJatka.click();
       setTimeout(function () {
         /* E5 kohta 4: kuittaus on nakyvissa, ei luukun ylareunassa.
@@ -1962,13 +2018,18 @@ function koeAjo() {
         var t = tehdyt[tehdyt.length - 1];
         if (t) {
           var r = t.getBoundingClientRect();
+          /* ⚠️ VIKAILMOITUS KERTOO MYOS RAJAT. «805 px, ruutu 757» ei
+             erota kahta eri vikaa: kohdistus osui liian aikaisin, vai
+             onko sisaltoa yksinkertaisesti liian vahan jotta kuittaus
+             MAHTUISI ylos. Jalkimmainen ei ole kohdistuksen vika. */
           vaite(r.top > 0 && r.top < window.innerHeight,
                 'luukku ' + paiva + ': muutoshetken jalkeen kuittaus ei ole '
                 + 'nakyvissa (' + Math.round(r.top) + ' px, ruutu '
-                + window.innerHeight + ')');
+                + window.innerHeight + '; vieritys ' + Math.round(arkki.scrollTop)
+                + '/' + Math.round(arkki.scrollHeight - arkki.clientHeight) + ')');
         }
         toimi(paiva, askel + 1, valmis);
-      }, 1200);
+      }, KOHDISTUKSET[KOHDISTUKSET.length - 1] + 250);
       return;
     }
     /* ⚠️ LUUKKU 8 ON ENSIMMÄINEN TEHTÄVÄ, JOSSA NAPAUTUKSEN PAIKALLA
