@@ -1678,8 +1678,15 @@ function koeAjo() {
     tila.opastus = {};
     naytaOpastus();
     vaite(opastusIkkuna.open === true, 'opastus ei aukea ensimmäisellä käynnillä');
-    vaite((opastusIkkuna.innerText || '').indexOf('Lyhdystä') >= 0,
+    /* ⚠️ «oikean yläkulman lyhdystä» (Marko 1.12.2026 klo 23.10): tämän
+       ruudun kuvassa Basso pitelee lyhtyä, joten pelkkä «lyhdystä»
+       osoittaa väärään paikkaan. Väite tarkistaa molemmat sanat. */
+    var opastusTeksti = (opastusIkkuna.innerText || '').toLowerCase();
+    vaite(opastusTeksti.indexOf('lyhdyst') >= 0
+          && opastusTeksti.indexOf('yläkulman') >= 0,
           'opastus ei kerro mistä valikko löytyy');
+    vaite(opastusTeksti.indexOf('basso') >= 0,
+          'opastuksesta puuttuu Basson tervehdys');
     if (opastusIkkuna.close) opastusIkkuna.close();
     naytaOpastus();
     vaite(opastusIkkuna.open === false, 'opastus aukeaa toisellakin käynnillä');

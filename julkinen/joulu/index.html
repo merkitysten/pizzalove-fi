@@ -44,7 +44,7 @@
 <meta name="apple-mobile-web-app-title" content="Joulukalenteri">
 <link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261201b">
 <link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261201b">
-<link rel="stylesheet" href="kalenteri.css?v=20261201y">
+<link rel="stylesheet" href="kalenteri.css?v=20261201z">
 </head>
 <body>
 
@@ -153,10 +153,14 @@
         Avaa päivän luukku, niin lähdetään yhdessä selvittämään Joulupizzan
         salaisuutta!</p>
     </div>
-    <!-- ⚠️ EI SANAA «VALO» (P41.1, Marko 1.12.2026): se sekoittui lyhdyn
-         valokiviin. Päivän luukku kimaltelee kuvassa (.luukku--tanaan). -->
-    <p id="opastusRivi">Päivän luukku kimaltelee isossa kuvassa.</p>
-    <p>Lyhdystä löydät valikon.</p>
+    <!-- ⚠️ EI OHJERIVIÄ LUUKUN LÖYTÄMISESTÄ (Marko 1.12.2026 klo 23.10).
+         Basson oma «Avaa päivän luukku» riittää, ja kimallus on vinkki —
+         kolmas kehotus samasta asiasta olisi kolmas ääni samassa ruudussa.
+         ⛔ Ei myöskään sanaa «valo»: se sekoittui lyhdyn valokiviin.
+         ⚠️ «OIKEAN YLÄKULMAN lyhdystä», ei pelkkä «lyhdystä»: tämän ruudun
+         kuvassa Basso pitelee lyhtyä, joten pelkkä sana osoittaa väärään. -->
+    <p id="opastusRivi" class="opastus__pikku">Valikko löytyy oikean
+      yläkulman lyhdystä.</p>
     <form method="dialog"><button class="nappi nappi--iso">Lähdetään!</button></form>
   </div>
 </dialog>
@@ -323,6 +327,6 @@
 <script src="tarina.js?v=20261201w"></script>
   <script src="aani.js?v=20261201a"></script>
 <script src="tehtavat.js?v=20261201q"></script>
-<script src="kalenteri.js?v=2026120219"></script>
+<script src="kalenteri.js?v=2026120220"></script>
 </body>
 </html>

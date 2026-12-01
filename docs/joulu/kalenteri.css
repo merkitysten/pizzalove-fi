@@ -246,10 +246,12 @@ body{
 .luukku--koettu .luukku__nro{opacity:.9;color:#4a2c06}
 
 /* ⚠️ VIIVE ON OSA TEHTÄVÄÄ (P16 kohta 4, Marko 30.11.2026). Ensimmäiset
-   neljä sekuntia ei tapahdu mitään, jotta lapsi ehtii etsiä itse — syke
+   kahdeksan sekuntia ei tapahdu mitään, jotta lapsi ehtii etsiä itse — syke
    on apu sille joka ei löydä, ei vastaus kaikille. Ei numeroa, ei
-   nuolta, ei rengasta: vain luukun oma valo. */
-.luukku--tanaan::before{animation:kimalla 2.5s ease-in-out 4s infinite}
+   nuolta, ei rengasta: vain luukun oma valo.
+   ⚠️ 4 s → 8 s (Marko 1.12.2026 klo 23.10): aloitusruutu suljetaan ensin,
+   joten neljästä sekunnista osa kului ruudun takana eikä etsimiseen. */
+.luukku--tanaan::before{animation:kimalla 2.5s ease-in-out 8s infinite}
 @keyframes kimalla{
   0%,100%{box-shadow:0 0 6px 2px rgba(255,220,150,.28)}
   50%{box-shadow:0 0 16px 8px rgba(255,220,150,.85)}}
@@ -1070,3 +1072,6 @@ button,input,select,textarea{font-family:inherit}
 .toive__alusta{display:block;margin:10px auto 0}
 /* Valittu taytenappi tayttyy omalla varillaan; teksti pysyy luettavana. */
 .tayte--valittu{border-width:2px;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+
+/* Valikkorivi pienena: se on aikuisen tieto, ei lapsen tehtava. */
+.opastus .opastus__pikku{font-size:13.5px;color:#c9b894;margin-bottom:0}
