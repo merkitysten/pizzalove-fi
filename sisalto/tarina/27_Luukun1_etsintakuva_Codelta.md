@@ -67,3 +67,53 @@ tekstillä *«etsintakuvan raahaus alkaa SORMELLA»*.
 Ennen kuin korjaus on verkossa, kivet saa napattua loitontamalla kuvan **−**
 -napilla pienimmilleen. Korjauksen jälkeen kalenteri on **suljettava ja
 avattava uudelleen** — auki ollut välilehti ajaa yhä vanhaa koodia.
+
+---
+
+## Jatko: etteikö sama vika tule muualle (Marko 1.12.2026)
+
+**Käyttäjän palaute korjauksen jälkeen:** *«nyt toimii tosi hyvin»*.
+**Marko:** *«Pidä huoli, että samaa vikaa ei tule muualle.»*
+
+### Kävin läpi jokaisen raahauspinnan koko julkaistusta koodista
+
+📐 **14 kosketuskäsittelijää**, ja niistä **tasan yksi kirjoittaa vierityksen**
+— se oli `.etsinta`. Kaikki muut olivat jo oikein, kolmella eri tavalla:
+
+| pinta | strategia |
+|---|---|
+| `.jako__pala` (luukku 8) | `touch-action: none` — JS omistaa koko eleen |
+| `.palarivi` / `.pala` (luukku 4) | veto alkaa vasta pitopainalluksesta, ja `preventDefault` vasta kun veto on alkanut |
+| `.kasi .tayte-kortti`, `#operaattorit .op` (korttipeli) | `touch-action: none` |
+| silmien katseenseuranta (`sivu.js`, `apinavaaka`) | ei ota elettä eikä siirrä mitään |
+| **`.etsinta` (luukut 1 ja 7)** | **nyt: JS vain hiirellä** |
+
+Eli vika ei ollut linja vaan **yksi poikkeus linjasta**. Se on lohduttava
+tulos, mutta ei vartija.
+
+### Vartija: `tyokalut/kosketuskoe.py`
+
+Sääntö on kapea tarkoituksella: **käsittelijä joka kirjoittaa
+`scrollLeft`in tai `scrollTop`in sormen eleen aikana on punainen, ellei se
+jätä sormea selaimelle.** Se on tasan tämä vika, ja ainoa jonka voi tunnistaa
+koodista luotettavasti. Ajetaan `joulukoe`n osassa 1.
+
+⚠️ **Kaksi omaa virhettäni matkan varrella, ja molemmat olisivat tehneet
+työkalusta hyödyttömän:**
+
+1. Ensimmäinen versio etsi myös `.style.transform`ia ja `classList.add`ia, ja
+   osui **silmien katseenseurantaan** — joka ei ole raahaus lainkaan.
+2. Se luki ±30 riviä käsittelijän ympäriltä ja nappasi `sivu.js`:ssä **18
+   riviä alempana olevan toisen käsittelijän** `preventDefault`in.
+
+Molemmat olisivat tuottaneet punaista oikeasta koodista, ja *väärä hälytys
+opettaa ohittamaan hälytykset*. Nyt runko luetaan sulkutasapainosta ja
+strategia pienimmästä funktiosta, joka oikeasti sisältää käsittelijän.
+
+⚠️ **Perusluettelo (`tyokalut/kosketus.txt`) ei ole vaimennin.** Strategia
+päätellään koodista joka ajolla; luettelo kertoo vain mikä on jo nähty.
+Punainen tulee **luettelosta riippumatta**, jottei se voi vaientaa juuri sitä
+vikaa jota vastaan se on.
+
+📐 Todistettu mutaatiolla: kun korjausrivi poistetaan kopiosta, kosketuskoe
+menee punaiseksi ja nimeää rivin.

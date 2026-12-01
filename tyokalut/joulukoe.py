@@ -107,6 +107,17 @@ def osa1():
                           '--itsetesti'], capture_output=True, text=True)
     if oma.returncode != 0:
         virheet.append('tarina.py --itsetesti punainen:\n' + oma.stdout.strip())
+    # ⚠️ Kilpaileeko JS selaimen kanssa samasta sormen eleesta? Vika nakyi
+    # 1.12.2026 yhdella laitteella neljasta, eli sita EI voi testata
+    # laitteella — vaite on tehtava koodista joka ajolla.
+    for lippu in ('--itsetesti', None):
+        aja2 = [sys.executable, os.path.join(TANNE, 'kosketuskoe.py')]
+        if lippu:
+            aja2.append(lippu)
+        k = subprocess.run(aja2, capture_output=True, text=True)
+        if k.returncode != 0:
+            virheet.append('kosketuskoe%s punainen:\n%s'
+                           % (' ' + lippu if lippu else '', k.stdout.strip()))
     print('Osa 1 · data: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:
         print('   ' + v)

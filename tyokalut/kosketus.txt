@@ -1,0 +1,18 @@
+# Kosketuskasittelijat ja niiden strategia. Ks. kosketuskoe.py.
+# hiiri = jattaa sormen selaimelle · css = touch-action:none
+# (kirjoita valitsin kolmanteen sarakkeeseen) · kynnys = veto
+# alkaa vasta pidosta · ei-raahaus = ei siirra mitaan.
+julkinen/joulu/tehtavat.js:213       ei-vieritysta  
+julkinen/joulu/tehtavat.js:219       hiiri          
+julkinen/joulu/tehtavat.js:638       ei-vieritysta  
+julkinen/joulu/tehtavat.js:643       ei-vieritysta  
+julkinen/joulu/tehtavat.js:655       ei-vieritysta  
+julkinen/joulu/tehtavat.js:1168      ei-vieritysta  
+julkinen/joulu/tehtavat.js:1175      ei-vieritysta  
+julkinen/play/apinavaaka.html:306    ei-vieritysta  
+julkinen/play/apinavaaka.html:307    ei-vieritysta  
+julkinen/play/peli.js:944            ei-vieritysta  
+julkinen/play/peli.js:1340           ei-vieritysta  
+julkinen/play/peli.js:2279           ei-vieritysta  
+julkinen/play/peli.js:2281           ei-vieritysta  
+julkinen/sivu.js:116                 ei-vieritysta  
