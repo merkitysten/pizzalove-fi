@@ -767,21 +767,31 @@ function kuvakeAani() {
     + ' stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
     + '</svg>';
 }
+/* Basson rypistynyt kirjepaperi (P41.2, Marko 1.12.2026). ⛔ Ei sileä
+   lomakelehti: kirje on tarinan esine — se, jonka Basso kaivaa taskustaan
+   luukussa 2. Rypyt ovat ääriviivassa ja kahdessa taitteessa, teksti kahtena
+   rivinä `saadin__aalto`-ryhmässä, joka katoaa kun tekstit ovat pois. */
 function kuvakeTeksti() {
   return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-    + '<path d="M6.2 3.6h8.4l3.9 3.9v12.9H6.2z" fill="currentColor"'
-    + ' fill-opacity=".22" stroke="currentColor" stroke-width="1.6"'
+    + '<path d="M5.9 4.9 10.4 3.3l4.3 1.5 4.3-1.2-.8 5.1 1.1 4.3'
+    + '-1.4 7.1-5.1-1.3-5.2 1.5-1.5-5.2 1.3-5.1z" fill="currentColor"'
+    + ' fill-opacity=".22" stroke="currentColor" stroke-width="1.5"'
     + ' stroke-linejoin="round"/>'
-    + '<path d="M14.4 3.8v3.9h3.9" fill="none" stroke="currentColor"'
-    + ' stroke-width="1.6" stroke-linejoin="round"/>'
+    /* ⚠️ YKSI TAITE, EI VERKKOA. 📐 Katsottu 21 px:n koossa 1.12.2026:
+       kaksi taitetta ja kolme tekstiriviä muuttuivat möykyksi. Rypyn
+       kertoo ääriviiva; sisälle mahtuu yksi taite ja kaksi riviä. */
+    + '<path d="M13.6 3.9 12.4 10.3l4.9 1.1" fill="none"'
+    + ' stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"'
+    + ' stroke-linecap="round" opacity=".7"/>'
     + '<g class="saadin__aalto" fill="none" stroke="currentColor"'
     + ' stroke-width="1.5" stroke-linecap="round">'
-    + '<path d="M8.9 11h6.4"/><path d="M8.9 14h6.4"/><path d="M8.9 17h3.8"/>'
+    + '<path d="M8 13.4h3"/><path d="M8.4 16.6h4.6"/>'
     + '</g>'
     + '<path class="saadin__yli" d="M5 19 19 5" fill="none"'
     + ' stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
     + '</svg>';
 }
+
 
 function saadinNappi(laji, kuvake, sana) {
   var n = document.createElement('button');
@@ -1918,6 +1928,7 @@ function koeAjo() {
     vaite(jatkaMitattu, 'muutoshetken «Jatka»-napin paikkaa ei mitattu kertaakaan');
     vaite(kuunteluMitattu, 'kuuntelutilan tehtävänäkymää ei mitattu kertaakaan');
     vaite(kylttiJalkeenMitattu, 'kyltin ja lähikuvan yhteiseloa ei mitattu kertaakaan');
+    vaite(topsyMitattu, 'toivepizzan täytteiden töpsyttelyä ei mitattu kertaakaan');
     vaite(sulkuMitattu, 'sulkunapin kosketusaluetta ei mitattu kertaakaan');
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     vaite(pohjaMitattu, 'pizzapohjan kuvaa ja täytteiden paikkaa ei mitattu kertaakaan');
@@ -2202,6 +2213,7 @@ function koeAjo() {
   var lisaMitattu = false;
   var jatkaMitattu = false;
   var kuunteluMitattu = false;
+  var topsyMitattu = false;
   var kylttiJalkeenMitattu = false;
   var sulkuMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
@@ -2658,9 +2670,57 @@ function koeAjo() {
       tehty = true;
     }
     else if (taytteet.length) {
-      // Toivepizza: yksi täyte ja sitten Valmis. Ilman tätä ehtoa sama
-      // nappi naksuisi päälle ja pois loputtomiin.
+      /* Toivepizza (P41.5): valitse täyte → napauta pizzaa → Valmis.
+         ⚠️ PELKKÄ NAPIN PAINALLUS EI ENÄÄ RIITÄ. Täytenappi valitsee
+         työkalun; pizzalle se tulee vasta napautuksesta. Koe kaatui tähän
+         heti muutoksen jälkeen («luukku 24: varapolun toive ei
+         tallentunut»), ja se oli oikea tulos: kävelijä teki sen minkä
+         lapsikin tekisi vanhalla ohjeella, eikä pizzaan tullut mitään. */
+      var pohjaNyt = sisus.querySelector('.pohja--toive');
+      var palojaNyt = pohjaNyt
+        ? pohjaNyt.querySelectorAll('.pohja__tayte').length : 0;
       if (valittuja === 0) taytteet[0].click();
+      else if (pohjaNyt && palojaNyt === 0) {
+        var pr = pohjaNyt.getBoundingClientRect();
+        pohjaNyt.dispatchEvent(new MouseEvent('click', { bubbles: true,
+          clientX: pr.left + pr.width * 0.42, clientY: pr.top + pr.height * 0.46 }));
+        var tuli = pohjaNyt.querySelectorAll('.pohja__tayte');
+        vaite(tuli.length === 1,
+              'luukku ' + paiva + ': napautus ei tuonut täytettä pizzalle ('
+              + tuli.length + ' palaa)');
+        if (tuli.length === 1 && !topsyMitattu) {
+          topsyMitattu = true;
+          // Pala tuli napautettuun kohtaan eikä koneen valitsemaan paikkaan.
+          var osuus = parseFloat(tuli[0].style.left);
+          vaite(Math.abs(osuus - 42) < 6,
+                'luukku ' + paiva + ': täyte ei tullut napautettuun kohtaan ('
+                + Math.round(osuus) + ' %, odotettiin 42 %)');
+          // Napautus palan päälle poistaa sen.
+          tuli[0].click();
+          vaite(pohjaNyt.querySelectorAll('.pohja__tayte').length === 0,
+                'luukku ' + paiva + ': palan napautus ei poistanut sitä');
+          /* ⚠️ KUORELLE EI JÄÄDÄ, VAIKKA LAPSI NAPAUTTAISI SINNE.
+             📐 Mitattu 1.12.2026: `levitaPohjalle`n oma kuoriväite laukesi
+             539 → 355 kertaa, kun toivepizza lakkasi piirtämästä palansa
+             itse — eli töpsytellyt palat jäivät KOKONAAN ilman vartijaa.
+             Vihreä koe ja pienempi luku näyttivät samalta. */
+          pohjaNyt.dispatchEvent(new MouseEvent('click', { bubbles: true,
+            clientX: pr.left + pr.width * 0.98, clientY: pr.top + pr.height * 0.5 }));
+          var reunalla = pohjaNyt.querySelectorAll('.pohja__tayte');
+          if (reunalla.length === 1) {
+            var lx = parseFloat(reunalla[0].style.left) - 50;
+            var ly = parseFloat(reunalla[0].style.top) - 50;
+            var sadeNyt = Math.sqrt(lx * lx + ly * ly);
+            vaite(sadeNyt <= 34,
+                  'luukku ' + paiva + ': kuoren päälle napautettu täyte jäi '
+                  + 'kuorelle (' + Math.round(sadeNyt) + ' % säteestä, juusto '
+                  + 'loppuu 36 %:iin)');
+            reunalla[0].click();
+          }
+          pohjaNyt.dispatchEvent(new MouseEvent('click', { bubbles: true,
+            clientX: pr.left + pr.width * 0.42, clientY: pr.top + pr.height * 0.46 }));
+        }
+      }
       else if (nappi('Valmis')) nappi('Valmis').click();
       tehty = true;
     }
@@ -2835,6 +2895,37 @@ function merkitseOpastus(nimi) {
   talleta('-opastus', tila.opastus);
 }
 
+/* Basson tervehdyksen kuuntelunappi (P38 + P41.1).
+
+   ⚠️ NAPPI VAIN JOS ÄÄNI ON OLEMASSA. Sama sääntö kuin luukkujen
+   äänikytkimellä: nappi, jonka painaminen ei tee mitään, on rikkinäinen
+   nappi. Ilman tiedostoa jää pelkkä teksti.
+
+   ⛔ EI AUTOMAATTITOISTOA. P38 päätti automaattisoiton ensikäynnillä;
+   P41.1 (Marko 1.12.2026) korvaa sen napilla. Selaimet estävät
+   automaattitoiston muutenkin ilman napautusta, joten luvattu ääni olisi
+   usein jäänyt tulematta. */
+function lisaaTervehdysNappi() {
+  var kaari = document.getElementById('opastusTervehdys');
+  if (!kaari || kaari.querySelector('.saadin')) return;
+  NorsuAani.onko('tervehdys').then(function (on) {
+    if (!on) return;
+    var n = document.createElement('button');
+    n.type = 'button';
+    n.className = 'saadin saadin--kuuntele';
+    n.innerHTML = kuvakeAani() + '<span class="saadin__sana">Kuuntele</span>';
+    n.setAttribute('aria-label', 'Kuuntele Basson tervehdys');
+    n.addEventListener('click', function () {
+      if (NorsuAani.soiko()) { NorsuAani.katkaise(); n.classList.remove('saadin--soi'); return; }
+      n.classList.add('saadin--soi');
+      NorsuAani.soita('tervehdys').then(function () {
+        n.classList.remove('saadin--soi');
+      });
+    });
+    kaari.appendChild(n);
+  });
+}
+
 function naytaOpastus() {
   var ikkuna = document.getElementById('opastus');
   if (!ikkuna || tila.opastus.tervetuloa) return;
@@ -2844,6 +2935,7 @@ function naytaOpastus() {
   if (rivi && mikaanEiAuennut()) {
     rivi.textContent = 'Ensimmäinen valo syttyy 1. joulukuuta.';
   }
+  lisaaTervehdysNappi();
   merkitseOpastus('tervetuloa');
   if (ikkuna.showModal) ikkuna.showModal();
   else ikkuna.setAttribute('open', '');

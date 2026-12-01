@@ -44,7 +44,7 @@
 <meta name="apple-mobile-web-app-title" content="Joulukalenteri">
 <link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261201b">
 <link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261201b">
-<link rel="stylesheet" href="kalenteri.css?v=20261201s">
+<link rel="stylesheet" href="kalenteri.css?v=20261201y">
 </head>
 <body>
 
@@ -143,10 +143,21 @@
     <img class="opastus__kuva" src="kuvat/opastus-basso-poksi.webp?v=20261201b"
          alt="" width="800" height="500">
     <h2 id="opastusOtsikko">Tervetuloa pizzatehtaaseen!</h2>
-    <p id="opastusRivi">Joka päivä tehtaassa syttyy uusi valo. Etsi se kuvasta
-      ja napauta.</p>
+    <!-- ⚠️ BASSON TERVEHDYS (P38 + P41.1). Kuuntelunappi lisätään koodissa
+         ja VAIN jos aanet/tervehdys.m4a on olemassa — muuten pelkkä teksti.
+         ⛔ Ei automaattitoistoa (P41.1 korvaa P38:n kohdan 2): lapsi
+         päättää itse, milloin ääni alkaa. -->
+    <div class="tervehdys" id="opastusTervehdys">
+      <p class="tervehdys__teksti">Hei, onpa kiva nähdä! Minä olen Basso.
+        Pizzatehtaalla on tapahtunut jotain hyvin outoa, ja tarvitsen apuasi.
+        Avaa päivän luukku, niin lähdetään yhdessä selvittämään Joulupizzan
+        salaisuutta!</p>
+    </div>
+    <!-- ⚠️ EI SANAA «VALO» (P41.1, Marko 1.12.2026): se sekoittui lyhdyn
+         valokiviin. Päivän luukku kimaltelee kuvassa (.luukku--tanaan). -->
+    <p id="opastusRivi">Päivän luukku kimaltelee isossa kuvassa.</p>
     <p>Lyhdystä löydät valikon.</p>
-    <form method="dialog"><button class="nappi">Etsitään!</button></form>
+    <form method="dialog"><button class="nappi nappi--iso">Lähdetään!</button></form>
   </div>
 </dialog>
 
@@ -311,7 +322,7 @@
      sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
 <script src="tarina.js?v=20261201w"></script>
   <script src="aani.js?v=20261201a"></script>
-<script src="tehtavat.js?v=20261201n"></script>
-<script src="kalenteri.js?v=2026120213"></script>
+<script src="tehtavat.js?v=20261201q"></script>
+<script src="kalenteri.js?v=2026120219"></script>
 </body>
 </html>

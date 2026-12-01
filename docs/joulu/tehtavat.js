@@ -63,6 +63,22 @@ function tayteKuva(t, koko) {
   return p;
 }
 
+/* ⚠️ TEKSTIN VÄRI LASKETAAN TÄYTTEEN VÄRISTÄ, EI ARVATA (P41.5).
+   📐 Mitattu 1.12.2026: valittu «oliivi» sai taustakseen oman värinsä
+   rgb(20,20,20), ja kiinteä tumma teksti katosi siihen kokonaan. Kymmenen
+   täytettä on kymmenen eri taustaa, joten yksi kiinteä väri on väärin
+   ainakin osalle niistä. */
+function tummaPohja(vari) {
+  var d = document.createElement('span');
+  d.style.color = vari;
+  document.body.appendChild(d);
+  var osat = (getComputedStyle(d).color.match(/[\d.]+/g) || []).map(Number);
+  d.remove();
+  if (osat.length < 3) return false;
+  // Suhteellinen kirkkaus (ITU-R BT.601), riittää napin tekstille.
+  return (osat[0] * 299 + osat[1] * 587 + osat[2] * 114) / 1000 < 140;
+}
+
 function tayteNappi(t, naytaArvo) {
   var n = e('button', 'tayte');
   n.type = 'button';
@@ -103,7 +119,10 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
      ja tyhjennetään uudelleen (toivepizzan valintoja voi perua). */
   pohja.classList.toggle('pohja--paistettu', arvot.length > 0);
   if (!arvot.length) {
-    pohja.appendChild(e('span', 'pohja__tyhja', 'Tyhjä pohja'));
+    /* ⚠️ EI TEKSTIÄ TYHJÄN POHJAN PÄÄLLE (P41.5, Marko 1.12.2026).
+       «Tyhjä pohja» nimesi sen, minkä lapsi jo näkee — ja toivepizzassa
+       se oli ensimmäinen asia, jonka päälle hän napauttaa. Ruudunlukija
+       saa saman tiedon `aria-label`ista. */
     pohja.setAttribute('aria-label', 'Tyhjä pizzapohja');
     return;
   }
@@ -582,39 +601,162 @@ TEHTAVAT.kaikkiKivet = function (paikka, o, luukku, valmis, apu) {
 
 /* ---------------------------------------------- 2a · toivepizza (ja 24 varapolku) */
 TEHTAVAT.toivepizza = function (paikka, o, luukku, valmis, apu) {
-  var valitut = (apu.toive() || []).slice();
-  // ⚠️ `sailyta`: lapsen oma pizza jaa nakyviin, kun paneeli tiivistyy.
-  var pohja = pizzaPohja('sailyta');
+  /* ⚠️ LAPSI TÖPSYTTELEE TÄYTTEET ITSE (P41.5, Marko 1.12.2026).
+     Ennen: nappi päälle/pois ja kone levitti palat spiraalille. Nyt lapsi
+     valitsee täytteen ja napauttaa pizzaa — pala tulee siihen kohtaan,
+     määrä on rajaton, ja napautus palan päälle poistaa sen.
 
-  function piirraPohja() {
-    levitaPohjalle(pohja, apu.taytteet, valitut, 11, 'tiheys');
+     ⚠️ KAKSI ERI ASIAA, JOITA EI SAA SEKOITTAA: `palat` on se mitä lapsi
+     näkee (monta samaa täytettä, omissa kohdissaan), `toiveLista()` on se
+     mitä Bassolle kerrotaan (kukin täyte KERRAN). Kirje ja täyteäänet
+     lukevat jälkimmäistä, joten kymmenen oliivia on yksi «oliivi». */
+  var PALA_KOKO = 11;          // % pohjan leveydestä
+  /* Juusto loppuu 72 %:iin säteestä, ja kierretyn palan laatikko on
+     1,37-kertainen — sama mitattu sääntö kuin `levitaPohjalle`ssa. */
+  var MAX_SADE = 40 - PALA_KOKO * 0.70;
+
+  var pohja = pizzaPohja('sailyta pohja--toive');
+  var palat = [];
+  var valittuArvo = null;
+  var palaute = null;
+
+  function toiveLista() {
+    var nahty = [], ulos = [];
+    palat.forEach(function (x) {
+      if (nahty.indexOf(x.arvo) < 0) { nahty.push(x.arvo); ulos.push(x.arvo); }
+    });
+    return ulos;
   }
 
+  function piirraPohja() {
+    pohja.innerHTML = '';
+    pohja.classList.toggle('pohja--paistettu', palat.length > 0);
+    palat.forEach(function (x, i) {
+      var t = apu.taytteet.filter(function (y) { return y.arvo === x.arvo; })[0];
+      if (!t) return;
+      var pala = tayteKuva(t, 0);
+      pala.classList.add('pohja__tayte', 'pohja__tayte--irrotettava');
+      pala.style.width = PALA_KOKO + '%';
+      pala.style.height = PALA_KOKO + '%';
+      pala.style.left = x.x + '%';
+      pala.style.top = x.y + '%';
+      pala.style.transform = 'translate(-50%,-50%) rotate(' + x.kulma + 'deg)';
+      pala.title = 'Napauta: poista ' + t.nimi;
+      pala.addEventListener('click', function (ev) {
+        // ⚠️ Pysäytä: muuten sama napautus lisäisi heti uuden palan alle.
+        ev.stopPropagation();
+        palat.splice(i, 1);
+        piirraPohja();
+        paivitaNapit();
+      });
+      pohja.appendChild(pala);
+    });
+    var lista = toiveLista();
+    pohja.setAttribute('aria-label', lista.length
+      ? 'Pizzassa on ' + lista.length + ' eri täytettä, ' + palat.length + ' palaa'
+      : 'Pizzapohja on vielä tyhjä');
+    alusta.hidden = palat.length === 0;
+  }
+
+  /* Napautuksen kohta pohjan suhteessa. Kuoren päälle ei jätetä palaa:
+     liian kauas osunut veto vedetään juuston reunalle. */
+  function lisaaKohtaan(xOsuus, yOsuus) {
+    var dx = xOsuus * 100 - 50, dy = yOsuus * 100 - 50;
+    var sade = Math.sqrt(dx * dx + dy * dy);
+    if (sade > MAX_SADE) {
+      var k = MAX_SADE / sade;
+      dx *= k; dy *= k;
+    }
+    palat.push({ arvo: valittuArvo, x: 50 + dx, y: 50 + dy,
+                 kulma: Math.round(arpa(palat.length * 13 + 5) * 60 - 30) });
+    piirraPohja();
+    paivitaNapit();
+  }
+
+  pohja.addEventListener('click', function (ev) {
+    if (valittuArvo === null) {
+      kerro(palaute, 'Valitse ensin täyte, sitten napauta pizzaa.');
+      return;
+    }
+    var r = pohja.getBoundingClientRect();
+    lisaaKohtaan((ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height);
+  });
+  // Näppäimistöllä pala kultaisen kulman mukaiseen vapaaseen kohtaan.
+  pohja.setAttribute('tabindex', '0');
+  pohja.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    ev.preventDefault();
+    if (valittuArvo === null) { kerro(palaute, 'Valitse ensin täyte.'); return; }
+    var i = palat.length;
+    var kulma = i * Math.PI * (3 - Math.sqrt(5));
+    var sade = MAX_SADE * Math.sqrt((i + 0.5) / 12);
+    lisaaKohtaan(0.5 + Math.cos(kulma) * sade / 100,
+                 0.5 + Math.sin(kulma) * sade / 100);
+  });
+
+  /* ⚠️ REUNUS TÄYTTEEN OMASSA VÄRISSÄ MYÖS VALITSEMATTOMANA (P41.5).
+     Väri on sama kuin täytteen valokivellä kuvassa, joten nappi ja pizza
+     puhuvat samaa kieltä. Valittu nappi täyttyy samalla värillä. */
+  var napit = [];
   var taytteet = e('div', 'taytteet');
   apu.taytteet.forEach(function (t) {
-    // ⚠️ EI ARVOJA NÄKYVISSÄ. Toive ei ole laskutehtävä.
     var n = tayteNappi(t, false);
-    if (valitut.indexOf(t.arvo) >= 0) n.classList.add('tayte--valittu');
+    n.style.borderColor = t.vari;
     n.addEventListener('click', function () {
-      var i = valitut.indexOf(t.arvo);
-      if (i >= 0) { valitut.splice(i, 1); n.classList.remove('tayte--valittu'); }
-      else { valitut.push(t.arvo); n.classList.add('tayte--valittu'); }
-      n.setAttribute('aria-pressed', valitut.indexOf(t.arvo) >= 0 ? 'true' : 'false');
-      piirraPohja();
+      valittuArvo = (valittuArvo === t.arvo) ? null : t.arvo;
+      paivitaNapit();
+      if (valittuArvo !== null) kerro(palaute, 'Napauta pizzaa, niin täyte tulee siihen.');
     });
-    n.setAttribute('aria-pressed', valitut.indexOf(t.arvo) >= 0 ? 'true' : 'false');
+    napit.push({ nappi: n, tayte: t });
     taytteet.appendChild(n);
   });
 
+  function paivitaNapit() {
+    napit.forEach(function (x) {
+      var valittu = valittuArvo === x.tayte.arvo;
+      x.nappi.classList.toggle('tayte--valittu', valittu);
+      x.nappi.style.background = valittu ? x.tayte.vari : '';
+      x.nappi.style.color = valittu
+        ? (tummaPohja(x.tayte.vari) ? '#fff' : '#1b1206') : '';
+      x.nappi.setAttribute('aria-pressed', valittu ? 'true' : 'false');
+    });
+  }
+
+  /* ⚠️ OHJE ENNEN TEKOA, EI SEN JÄLKEEN. Palautekenttä luodaan tässä
+     järjestyksessä, jotta «Valitse täyte ja napauta pizzaa» on ruudulla
+     ennen nappeja — alempana se olisi vastaus kysymykseen, joka lapselta
+     jäi jo kysymättä. */
+  palaute = palauteKentta(paikka);
   paikka.appendChild(taytteet);
   paikka.appendChild(pohja);
+
+  var alusta = e('button', 'nappi nappi--kevyt toive__alusta', 'Aloita alusta');
+  alusta.type = 'button';
+  alusta.hidden = true;
+  alusta.addEventListener('click', function () {
+    palat = [];
+    piirraPohja();
+  });
+  paikka.appendChild(alusta);
+
+  kerro(palaute, 'Valitse täyte ja napauta pizzaa.');
+
+  // Aiemmin tallennettu toive: yksi pala kutakin, jotta työ ei katoa.
+  (apu.toive() || []).forEach(function (arvo, i) {
+    var kulma = i * Math.PI * (3 - Math.sqrt(5));
+    var sade = MAX_SADE * Math.sqrt((i + 0.5) / 12);
+    palat.push({ arvo: arvo, x: 50 + Math.cos(kulma) * sade,
+                 y: 50 + Math.sin(kulma) * sade,
+                 kulma: Math.round(arpa(i * 13 + 5) * 60 - 30) });
+  });
   piirraPohja();
+  paivitaNapit();
 
   var rivi = e('div', 'vuoro__apu');
   var nappi = e('button', 'nappi', 'Valmis');
   nappi.type = 'button';
   nappi.addEventListener('click', function () {
-    apu.tallennaToive(valitut);
+    apu.tallennaToive(toiveLista());
     valmis();
   });
   rivi.appendChild(nappi);
