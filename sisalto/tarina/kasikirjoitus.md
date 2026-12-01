@@ -120,6 +120,8 @@ Kansi kallistui lähemmäksi.
 
 – Se vanha laatikko, jota kaikki pelkäävät.
 
+– Ja nyt se on vienyt joulupizzan reseptin, Loota kuiskasi.
+
 [[KOUKKU]]
 
 Millaista joulupizzaa joulupukki itse toivoisi?

@@ -410,7 +410,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Pahvinpalan alla oli kahdeksan jälkeä. Niistä jäljet jatkuivat kohti tehtaan vanhimpia portaita.</p><p>Kansi kalpeni.</p><p>– Tuolla ylhäällä asuu Pahvi.</p><p>– Kuka Pahvi? Basso kysyi.</p><p>– Etkö sinä muka tiedä?!</p><p>Kansi kallistui lähemmäksi.</p><p>– Se vanha laatikko, jota kaikki pelkäävät.</p>"
+     "html": "<p>Pahvinpalan alla oli kahdeksan jälkeä. Niistä jäljet jatkuivat kohti tehtaan vanhimpia portaita.</p><p>Kansi kalpeni.</p><p>– Tuolla ylhäällä asuu Pahvi.</p><p>– Kuka Pahvi? Basso kysyi.</p><p>– Etkö sinä muka tiedä?!</p><p>Kansi kallistui lähemmäksi.</p><p>– Se vanha laatikko, jota kaikki pelkäävät.</p><p>– Ja nyt se on vienyt joulupizzan reseptin, Loota kuiskasi.</p>"
     },
     {
      "laji": "koukku",

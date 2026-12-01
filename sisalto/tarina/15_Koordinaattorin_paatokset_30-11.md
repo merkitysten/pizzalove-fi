@@ -269,6 +269,9 @@ Koordinaattori katsoi https://pizzalove.fi/fi/ puhelinkoossa: etusivun joulubann
 **P25. Osien nimet eivät näy lapselle (Marko 1.12. klo 7.12).**
 Osien otsikot ("OSA I – AHNEUDEN VARJO" jne.) ja tunnetilarivit ovat suunnitteluvaiheen merkintöjä. Ne säilyvät käsikirjoituksessa, mutta kalenterin luukussa näkyy vain päivämäärä ja luukun nimi. Koordinaattori poisti `osamerkki`-rivin `kalenteri.js`:stä (julkinen ja docs, v=20261201c); `tarina.js`:n `osa`-kenttä saa jäädä dataan. Englanninkielisestä käännöksestä poistettiin tunnetilarivit; osien otsikot jäivät lukijan avuksi.
 
+**P26. Pahvi on selvästi epäilty jo luukussa 2 (Marko 1.12. klo 7.19).**
+Luukun 7 "Meillä on uusi epäilty" ja nimi "Epäilty numero kaksi" edellyttävät, että Pahvia on epäilty ääneen. Luukun 2 loppuun, repliikin "– Se vanha laatikko, jota kaikki pelkäävät." perään, lisättiin: "– Ja nyt se on vienyt joulupizzan reseptin, Loota kuiskasi." Päivitetty: käsikirjoituksen molemmat kopiot, lukukäsikirjoitus (🟡 Loota), englanninkielinen käännös ja `tarina.js` (julkinen ja docs, v=20261201c). `tarina.js` korjattiin käsin, koska koordinaattorin koneella `tarina.py` ei löydä täytekuvia (tuotti `"kuva": null`); Coden ajama `tarina.py` tuottaa saman tekstin. Luukun 2 äänitykseen tulee tämä repliikki mukaan.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
