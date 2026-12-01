@@ -346,6 +346,10 @@ Codelle (kiireellinen, luukku 2 aukeaa 2.12.):
 2. {TOIVEPIZZA} on nyt keskellä virkettä ("jossa on kalaa ja ananasta"), joten pieni alkukirjain. Päivitä `kalenteri.js`:n itsetesti, joka odottaa luukulta 2 "– Kalaa!" (rivi noin 1270): odotettu on nyt "jossa on kalaa.".
 3. Tyhjä toive: "jossa on pelkkä rapea pohja" toimii sellaisenaan.
 
+**P36. Luukku 2: Basso lukee lapsen täytteet ääneen (Marko 1.12. klo 12.19).**
+Teksti: "Basso raapusti täytteet kirjeeseensä ja luki ne haaveillen ääneen." → kirje ruudulla → "– Nam, onpa herkulliset täytteet! Basso huokaisi. – Tuota en olisi itse keksinyt. Kiitos vinkistä!" (`tarina.js` v=20261201o).
+Codelle: äänitys pilkotaan kolmeen: `luukku-02-b-kirje.m4a` (kertojan lause), sitten lapsen valitsemat täytteet arvojärjestyksessä tiedostoista `aanet/taytteet/tayte-NN.m4a` pienellä tauolla (noin 0,3 s) toisistaan, tyhjällä toiveella `aanet/taytteet/pelkka-pohja.m4a`, ja lopuksi `luukku-02-b.m4a` ("– Nam, …"). Ei "ja"-sanaa: Basso luettelee haaveillen. Jos täytetiedosto puuttuu, se ohitetaan hiljaa. Samat täytetiedostot käytetään luukussa 24 (muokataan, kun luukku 24 käydään läpi).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
