@@ -205,6 +205,15 @@ def osa3():
 MUTAATIOT = [
     # (nimi, tiedosto, vanha, uusi)
 
+    # Pizza ei tayttynyt, vaikka lapsi lisasi taytteita: palan koko oli
+    # `46/√N`, jolloin varin maara `N · (koko/2)²` on VAKIO. Mitattu
+    # selaimesta 1.12.2026: peitto 0,74 yhdella taytteella ja 0,77
+    # kymmenella — kuva ei muuttunut lapsen valinnoista lainkaan.
+    ('toivepizza ei tayty, kun taytteita lisataan',
+     'tehtavat.js',
+     "    : Math.max(9, Math.min(12.5, 30 / Math.pow(palat.length, 0.22)));",
+     "    : Math.max(7, Math.min(16, 46 / Math.sqrt(palat.length)));"),
+
     # Tama on se oikea vika, joka loytyi lapikavelylla 29.11.2026: `close`
     # tulee omana tehtavanaan, ja ilman ehtoa se nollaa juuri avatun luukun.
     ('arkin sulkeminen nollaa myos juuri avatun luukun',
@@ -247,7 +256,15 @@ MUTAATIOT = [
 
     ('luukku 1 ei paase loppuun: lyhty vaatii yhden kiven liikaa',
      'tehtavat.js',
+     # ⚠️ KOLME RIVIA, KOSKA YKSI EI RIITA. Sama `if` on myos luukun 1
+     # lisatehtavassa (`kaikkiKivet`, P32), joten yhden rivin ankkuri osui
+     # kahteen paikkaan — ja `--ankkurit` loysi sen 1.12.2026. Ero on
+     # `n.remove()`: lisatehtavassa loydetty kivi katoaa kuvasta.
+     '      lenna(n, kolo, lentava, function () {\n'
+     '        tehtavanLyhty.tayta(k.arvo);\n'
      '        if (loydetyt.length === o.piilossa.length) {',
+     '      lenna(n, kolo, lentava, function () {\n'
+     '        tehtavanLyhty.tayta(k.arvo);\n'
      '        if (loydetyt.length === o.piilossa.length + 1) {'),
 
     # Tyoryhman ohjausmerkinnat (osan otsikko, tunnetila) eivat kuulu
@@ -311,8 +328,8 @@ MUTAATIOT = [
     # vanha liukuvari: vanha kaava jatti suurimmat palat kuorelle.
     ('taytteet makaavat pohjan kuorella',
      'tehtavat.js',
-     'var maxSade = Math.max(10, 35 - koko / 2);',
-     'var maxSade = Math.max(10, 48 - koko / 2);'),
+     'var maxSade = Math.max(10, luku ? 35 - koko / 2 : 36.5 - koko * 0.68);',
+     'var maxSade = Math.max(10, luku ? 48 - koko / 2 : 48 - koko * 0.68);'),
 
     # Tyhja taikina ei saa nayttaa paistetulta eika paistettu tyhjalta.
     ('pohjakuva ei vaihdu taytteiden mukana',

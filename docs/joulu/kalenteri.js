@@ -1295,6 +1295,43 @@ function koeAjo() {
     vaite(teksti.toLowerCase().indexOf('kalaa') >= 0,
           p[1] + ': lapsen toive ei päätynyt tekstiin');
   });
+  /* ⚠️ PIZZAN ON TÄYTYTTÄVÄ, KUN TÄYTTEITÄ LISÄTÄÄN. Marko 1.12.2026:
+     «saisi tulla vielä runsaamman näköiseksi … ei sotkuinen, mutta täydempi».
+
+     📐 Mitattu selaimesta samana päivänä: ennen korjausta pizzassa oli YHTÄ
+     PALJON väriä yhdellä ja kymmenellä täytteellä (peitto 0,74 ja 0,77).
+     Vika ei ollut säädössä vaan kaavassa: palan koko oli `46/√N`, jolloin
+     `N · (koko/2)²` on VAKIO — kaksi säädintä kumosivat toisensa, ja lapsen
+     valinnat eivät muuttaneet kuvaa lainkaan. Se ei kaadu eikä näy
+     konsolissa, joten sille tarvitaan väite.
+
+     ⚠️ MITATAAN TYYLIARVOISTA EIKÄ RUUDULTA. `style.width` on prosenttia
+     pohjasta, joten irrallinen solmu riittää eikä mittaus jää odottamaan
+     asettelua — ruudulta mitattuna tämä olisi 0 × 0 ja väite läpäisisi
+     tyhjästä (sama ansa kuin «olikohan mitattavaa olemassa»). */
+  function pizzanVari(arvot) {
+    var laatikko = document.createElement('div');
+    tila.toive = arvot.slice();
+    TEHTAVAT.toivepizza(laatikko, {}, {}, function () {}, apuvalineet());
+    var palat = laatikko.querySelectorAll('.pohja__tayte');
+    var summa = 0;
+    Array.prototype.forEach.call(palat, function (x) {
+      var k = parseFloat(x.style.width) || 0;
+      summa += k * k;
+    });
+    return { palat: palat.length, vari: summa };
+  }
+  var yksiTayte = pizzanVari([1]);
+  var kaikkiTaytteet = pizzanVari([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  vaite(yksiTayte.palat > 0 && yksiTayte.vari > 0,
+        'toivepizzaa ei saatu piirretyksi — väitettä ei mitattu');
+  vaite(kaikkiTaytteet.palat >= yksiTayte.palat * 2,
+        'kymmenen täytettä ei tuo enempää paloja kuin yksi ('
+        + yksiTayte.palat + ' → ' + kaikkiTaytteet.palat + ')');
+  vaite(kaikkiTaytteet.vari >= yksiTayte.vari * 1.8,
+        'pizza ei täyty täytteitä lisättäessä: väriä ' + Math.round(yksiTayte.vari)
+        + ' → ' + Math.round(kaikkiTaytteet.vari) + ' (kasvun oltava ≥ 1,8×)');
+
   tila.toive = vanhaToive;
 
   // 3 · päivämäärä: lukossa oleva luukku ei aukea

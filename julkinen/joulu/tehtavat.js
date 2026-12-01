@@ -108,8 +108,24 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
     return;
   }
   var luku = tapa !== 'tiheys';
-  // Tiheystilassa katto, jottei kymmenen täytettä tuota kahdeksaakymmentä palaa.
-  var perTayte = luku ? 0 : Math.max(3, Math.min(8, Math.round(28 / arvot.length)));
+  /* ⚠️ TIHEYSTILASSA PIZZAN ON TÄYTYTTÄVÄ, KUN TÄYTTEITÄ LISÄTÄÄN (Marko
+     1.12.2026: «saisi tulla vielä runsaamman näköiseksi … ei sotkuinen,
+     mutta täydempi»).
+
+     📐 Mitattu selaimesta 1.12.2026: peitto oli 0,74 yhdellä täytteellä ja
+     0,77 kymmenellä — eli kuva ei muuttunut lainkaan. Syy ei ollut säädössä
+     vaan kaavassa: palojen summa oli katkaistu noin 28:aan JA koko oli
+     `46/√N`, jolloin pinta-ala `N · (46/2√N)²` on VAKIO. Kaksi säädintä
+     kumosivat toisensa, ja lapsi näki saman tyhjän pizzan valitsipa hän
+     yhden täytteen tai kymmenen.
+
+     Siksi määrä kasvaa valintojen mukana eikä pysy vakiona. Palojen summa
+     on silti rajattu: kymmenen täytettä on runsas pizza, ei kaatopaikka. */
+  var perTayte = 0;
+  if (!luku) {
+    var yhteensa = Math.round(22 + 4.8 * arvot.length);
+    perTayte = Math.max(3, Math.round(yhteensa / arvot.length));
+  }
 
   var palat = [];
   arvot.forEach(function (arvo) {
@@ -138,8 +154,21 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
      TÄYTTEEN REUNAN on jäätävä juustolle, ei vain sen keskipisteen — siksi
      puolikas koko vähennetään. Pohjan säde on 50 yksikköä (leveys 100 %),
      joten 70 % siitä on 35. */
-  var koko = Math.max(7, Math.min(16, 46 / Math.sqrt(palat.length)));
-  var maxSade = Math.max(10, 35 - koko / 2);
+  /* ⚠️ KAKSI ERI KAAVAA, JA ERO ON TARKOITUKSELLINEN — älä yhdenmukaista.
+     `luku`-tilassa palojen määrä on VÄITE (kymppitehtävän lasku), joten koko
+     saa kutistua neliöjuurella: kuva ei lupaa runsautta vaan lukumäärän.
+     `tiheys`-tilassa kutistuminen on juuri se, mikä esti pizzaa täyttymästä,
+     joten koko pienenee hitaammin ja väri lisääntyy palojen mukana. */
+  var koko = luku
+    ? Math.max(7, Math.min(16, 46 / Math.sqrt(palat.length)))
+    : Math.max(9, Math.min(12.5, 30 / Math.pow(palat.length, 0.22)));
+  /* ⚠️ PALA ON KIERRETTY, JOTEN SEN LAATIKKO ON LEVEÄMPI KUIN SE ITSE.
+     ±30° kierto kasvattaa reunalaatikon kertoimella cos30+sin30 ≈ 1,37, eli
+     puolikas on 0,68 × koko eikä koko/2. Tiheystilassa paloja on nyt niin
+     monta, että uloin osuu käytännössä tasan `maxSade`lle — ja mitattuna
+     1.12.2026 yksi pala ylitti juuston rajan (72 % säteestä). `luku`-tila
+     pitää mitatun kaavansa: siellä paloja on vähemmän eikä uloin yllä reunaan. */
+  var maxSade = Math.max(10, luku ? 35 - koko / 2 : 36.5 - koko * 0.68);
   var kulta = Math.PI * (3 - Math.sqrt(5));
 
   palat.forEach(function (t, i) {
