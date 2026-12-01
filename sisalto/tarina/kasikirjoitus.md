@@ -322,6 +322,8 @@ Kuinka monta ensimmäiselle apinalle jäi?
 
 – KOLME?! ensimmäinen apina kiljaisi.
 
+– Minun, minun, MINUN!
+
 Se painoi imurinsa täydelle teholle.
 
 VHHHHHUUUUUUM!
@@ -582,7 +584,7 @@ Ja miten jumiin jäänyt robotti saadaan taas liikkeelle?
 
 *Katsotaan huomenna, mitä selviää.*
 
-## 11. joulukuuta – Kaikkea ei voi punnita
+## 11. joulukuuta – Mittaustulos: nolla
 
 PIZZ-0 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.
 
@@ -936,7 +938,7 @@ Pahvin kyljessä oleva vanha sydän välähti punaisena.
 
 *Tunnetila: helpotus, rohkeus, yhteenkuuluvuus ja kasvava ilo.*
 
-## 18. joulukuuta – Lukkojen kapina
+## 18. joulukuuta – Kuka sanoi, että joulu on peruttu?
 
 Basso oli valvonut puoleen yöhön laskemassa toivepizzoja. Kahden täytteen pizzoja oli neljäkymmentäviisi erilaista, ja se oli vasta alkua.
 

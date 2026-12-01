@@ -587,7 +587,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>– KOLME?! ensimmäinen apina kiljaisi.</p><p>Se painoi imurinsa täydelle teholle.</p><p>VHHHHHUUUUUUM!</p><p>Tomaattien lisäksi putkeen katosivat sen hattu, vasen saapas ja Kansi.</p><p>– MINÄ EN OLE TÄYTE! Kansi huusi putken sisältä.</p><p>Basso ja Poksi vetivät hätäjarrusta.</p><p>Putkisto pysähtyi.</p><p>Kansi lennähti ulos putkesta ja laskeutui pizzapohjalle, juuri täytteiden paikalle.</p><p>– EN OLE VIELÄKÄÄN TÄYTE!</p><p>Kaikkien ympärillä leijui sakeaa violettia savua.</p><p>Nyt Basso ymmärsi.</p><p>– Savua syntyy aina, kun joku yrittää saada itselleen enemmän muiden kustannuksella.</p><p>– Ahneuden savua, Poksi sanoi.</p><p>Tehtaan suuri lämpömittari värähti alaspäin.</p>"
+     "html": "<p>– KOLME?! ensimmäinen apina kiljaisi.</p><p>– Minun, minun, MINUN!</p><p>Se painoi imurinsa täydelle teholle.</p><p>VHHHHHUUUUUUM!</p><p>Tomaattien lisäksi putkeen katosivat sen hattu, vasen saapas ja Kansi.</p><p>– MINÄ EN OLE TÄYTE! Kansi huusi putken sisältä.</p><p>Basso ja Poksi vetivät hätäjarrusta.</p><p>Putkisto pysähtyi.</p><p>Kansi lennähti ulos putkesta ja laskeutui pizzapohjalle, juuri täytteiden paikalle.</p><p>– EN OLE VIELÄKÄÄN TÄYTE!</p><p>Kaikkien ympärillä leijui sakeaa violettia savua.</p><p>Nyt Basso ymmärsi.</p><p>– Savua syntyy aina, kun joku yrittää saada itselleen enemmän muiden kustannuksella.</p><p>– Ahneuden savua, Poksi sanoi.</p><p>Tehtaan suuri lämpömittari värähti alaspäin.</p>"
     },
     {
      "laji": "koukku",
@@ -746,7 +746,7 @@ window.TARINA = {
   },
   {
    "paiva": 11,
-   "otsikko": "Kaikkea ei voi punnita",
+   "otsikko": "Mittaustulos: nolla",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-11.webp",
    "kuvaJalkeen": null,
@@ -937,7 +937,7 @@ window.TARINA = {
   },
   {
    "paiva": 18,
-   "otsikko": "Lukkojen kapina",
+   "otsikko": "Kuka sanoi, että joulu on peruttu?",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-18.webp",
    "kuvaJalkeen": null,
