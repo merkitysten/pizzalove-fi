@@ -44,7 +44,7 @@
 <meta name="apple-mobile-web-app-title" content="Joulukalenteri">
 <link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261201b">
 <link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261201b">
-<link rel="stylesheet" href="kalenteri.css?v=2026120201">
+<link rel="stylesheet" href="kalenteri.css?v=2026120203">
 </head>
 <body>
 
@@ -130,7 +130,12 @@
 </nav>
 
 <dialog id="arkki" class="arkki" aria-labelledby="arkkiOtsikko">
-  <form method="dialog" class="arkki__sulku"><button aria-label="Sulje luukku">✕</button></form>
+  <!-- ⚠️ OMA SVG, EI MERKKI «✕» (P42, Marko 1.12.2026): kalenterissa ei
+       käytetä fontin symbolimerkkejä kuvakkeina. Lyhdyn tyyli: kultainen
+       viiva ja pyöreät päät. -->
+  <form method="dialog" class="arkki__sulku"><button aria-label="Sulje luukku"><svg
+    viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 8l8 8M16 8l-8 8"
+    fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button></form>
   <div id="arkkiSisus" class="arkki__sisus" tabindex="-1"></div>
 </dialog>
 
@@ -142,15 +147,20 @@
   <div class="opastus__sisus">
     <img class="opastus__kuva" src="kuvat/opastus-basso-poksi.webp?v=20261201b"
          alt="" width="800" height="500">
-    <h2 id="opastusOtsikko">Tervetuloa pizzatehtaaseen!</h2>
+    <!-- ⚠️ OTSIKKO ON BASSON OMA ENSIMMÄINEN LAUSE (P41b, Marko 1.12.2026).
+         «Tervetuloa pizzatehtaaseen!» oli talon ääni; nyt ruutu alkaa siitä
+         hahmosta, joka lasta puhuttelee. -->
+    <h2 id="opastusOtsikko">Hei, onpa kiva nähdä!</h2>
     <!-- ⚠️ BASSON TERVEHDYS (P38 + P41.1). Kuuntelunappi lisätään koodissa
          ja VAIN jos aanet/tervehdys.m4a on olemassa — muuten pelkkä teksti.
          ⛔ Ei automaattitoistoa (P41.1 korvaa P38:n kohdan 2): lapsi
-         päättää itse, milloin ääni alkaa. -->
+         päättää itse, milloin ääni alkaa.
+         ⚠️ NAPPI TEKSTIN ALLE, EI SEN VIEREEN (P41b): sivussa se kavensi
+         palstan ja rikkoi keskityksen (tyylisäännöt kohta 4). -->
     <div class="tervehdys" id="opastusTervehdys">
-      <p class="tervehdys__teksti">Hei, onpa kiva nähdä! Minä olen Basso.
-        Pizzatehtaalla on tapahtunut jotain hyvin outoa, ja tarvitsen apuasi.
-        Avaa päivän luukku, niin lähdetään yhdessä selvittämään Joulupizzan
+      <p class="tervehdys__teksti">Minä olen Basso. Pizzatehtaalla on
+        tapahtunut jotain hyvin outoa, ja tarvitsen apuasi. Avaa päivän
+        luukku, niin lähdetään yhdessä selvittämään Joulupizzan
         salaisuutta!</p>
     </div>
     <!-- ⚠️ EI OHJERIVIÄ LUUKUN LÖYTÄMISESTÄ (Marko 1.12.2026 klo 23.10).
@@ -161,7 +171,7 @@
          kuvassa Basso pitelee lyhtyä, joten pelkkä sana osoittaa väärään. -->
     <p id="opastusRivi" class="opastus__pikku">Valikko löytyy oikean
       yläkulman lyhdystä.</p>
-    <form method="dialog"><button class="nappi nappi--iso">Lähdetään!</button></form>
+    <form method="dialog"><button class="nappi nappi--iso">Aloita</button></form>
   </div>
 </dialog>
 
@@ -240,9 +250,12 @@
     <p class="valikko__pieni">Lisää kalenteri puhelimen kotivalikkoon heti
       alussa, niin se aukeaa koko ruudulle ja muistaa edistymisen
       varmemmin.</p>
-    <p class="valikko__pieni"><strong>iPhone:</strong> Jaa → Lisää
-      Koti-valikkoon. <strong>Android:</strong> ⋮ → Lisää
-      aloitusnäyttöön.</p>
+    <!-- ⚠️ OHJE SANOIN, EI SYMBOLEIN (P42). Tässä luki «Jaa → Lisää» ja
+         «⋮ → Lisää»: nuoli ja kolme pistettä ovat fontin symbolimerkkejä
+         kuvakkeina, eikä aikuinen lue niitä sen nopeammin kuin sanoja. -->
+    <p class="valikko__pieni"><strong>iPhone:</strong> avaa Jaa-valikko ja
+      valitse Lisää Koti-valikkoon. <strong>Android:</strong> avaa selaimen
+      valikko ja valitse Lisää aloitusnäyttöön.</p>
 
     <!-- ⚠️ TÄMÄ TEKSTI JA KOODI EIVÄT SAA AJAUTUA ERILLEEN. Jos laskuriin
          lisätään kenttä, muuta tätä samalla. Mitä lähtee: `laske()`
@@ -327,6 +340,6 @@
 <script src="tarina.js?v=20261201w"></script>
   <script src="aani.js?v=20261201a"></script>
 <script src="tehtavat.js?v=20261201q"></script>
-<script src="kalenteri.js?v=2026120220"></script>
+<script src="kalenteri.js?v=2026120221"></script>
 </body>
 </html>

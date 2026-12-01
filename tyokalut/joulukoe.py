@@ -138,6 +138,16 @@ def osa1():
         if l.returncode != 0:
             virheet.append('lyhtykoe%s punainen:\n%s'
                            % (' ' + lippu if lippu else '', l.stdout.strip()))
+    # ⚠️ Kuvakesaanto (P42) on juuri sellainen, joka unohtuu hiljaa: emoji
+    # tai ✕ on yhden merkin korjaus kiireessa, eika mikaan kaadu.
+    for lippu in ('--itsetesti', None):
+        aja4 = [sys.executable, os.path.join(TANNE, 'kuvakekoe.py')]
+        if lippu:
+            aja4.append(lippu)
+        kv = subprocess.run(aja4, capture_output=True, text=True)
+        if kv.returncode != 0:
+            virheet.append('kuvakekoe%s punainen:\n%s'
+                           % (' ' + lippu if lippu else '', kv.stdout.strip()))
     print('Osa 1 · data: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:
         print('   ' + v)

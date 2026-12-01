@@ -2917,16 +2917,20 @@ function lisaaTervehdysNappi() {
   if (!kaari || kaari.querySelector('.saadin')) return;
   NorsuAani.onko('tervehdys').then(function (on) {
     if (!on) return;
+    /* ⚠️ POIKKEUS NAPPISÄÄNTÖÖN, JA SE ON KIRJATTU (tyylisäännöt kohta 2):
+       aloitusruudun kuuntelunappi on kultareunainen pilleri kuvakkeineen ja
+       teksteineen — ei pyöreä kuvakenappi. Syy: tämä on ainoa ruutu, jossa
+       lapsi ei vielä tiedä, mitä kuvake tarkoittaa. */
     var n = document.createElement('button');
     n.type = 'button';
-    n.className = 'saadin saadin--kuuntele';
-    n.innerHTML = kuvakeAani() + '<span class="saadin__sana">Kuuntele</span>';
+    n.className = 'kuuntele';
+    n.innerHTML = kuvakeAani() + '<span>Kuuntele Bassoa</span>';
     n.setAttribute('aria-label', 'Kuuntele Basson tervehdys');
     n.addEventListener('click', function () {
-      if (NorsuAani.soiko()) { NorsuAani.katkaise(); n.classList.remove('saadin--soi'); return; }
-      n.classList.add('saadin--soi');
+      if (NorsuAani.soiko()) { NorsuAani.katkaise(); n.classList.remove('kuuntele--soi'); return; }
+      n.classList.add('kuuntele--soi');
       NorsuAani.soita('tervehdys').then(function () {
-        n.classList.remove('saadin--soi');
+        n.classList.remove('kuuntele--soi');
       });
     });
     kaari.appendChild(n);
