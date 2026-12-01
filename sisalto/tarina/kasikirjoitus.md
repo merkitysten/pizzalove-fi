@@ -104,7 +104,11 @@ Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.
 
 [[LAPSEN VUORO: Lapsi kokoaa oman toivepizzansa kymmenestä täytteestä. Ei rajoja, ei arvoja, ei oikeaa vastausta. Kalenteri muistaa valinnan.]]
 
-– {TOIVEPIZZA}! Basso huokaisi haaveillen. – Tuota en olisi itse keksinyt. Kirjoitan senkin muistiin.
+Basso raapusti täytteet kirjeeseensä.
+
+*Rakas joulupukki. Toivon jouluksi pizzaa, jossa on {TOIVEPIZZA}.*
+
+– Nam, onpa herkulliset täytteet! Basso huokaisi haaveillen. – Tuota en olisi itse keksinyt. Kiitos vinkistä!
 
 Pizzalaatikko Loota saapui juosten.
 

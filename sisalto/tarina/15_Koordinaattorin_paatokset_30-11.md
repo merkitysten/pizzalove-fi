@@ -335,6 +335,17 @@ Päivitetty: käsikirjoitus (molemmat), `tarina.js` (v=20261201k), lukukäsikirj
 Marko 1.12. klo 11.54: luukkujen 6, 11 ja 18 muutokset hyväksytään toistaiseksi; kokonaisuus katsotaan, kun käsikirjoituksen läpikäynti etenee niihin luukkuihin.
 Marko muutti luukun 1 Basson repliikin loppuun "mikä täällä oikein on vikana".
 
+**P35. Luukku 2: lapsen toive täydentää Basson kirjeen (Marko 1.12. klo 12.01).**
+Basson kirje joulupukille on kesken (P34). Lapsen valinnan jälkeen Basso kopioi toiveen kirjeeseensä kuin omakseen, ja luukussa 24 paljastuu, että hän on kertonut toiveen eteenpäin (luukku 24 muokataan, kun se käydään läpi).
+Teksti (käsikirjoitus ja `tarina.js`, v=20261201n):
+- "Basso raapusti täytteet kirjeeseensä." (ääneen)
+- *Rakas joulupukki. Toivon jouluksi pizzaa, jossa on {TOIVEPIZZA}.* (kirje, vain ruudulla, ei lueta ääneen)
+- "– Nam, onpa herkulliset täytteet! Basso huokaisi haaveillen. – Tuota en olisi itse keksinyt. Kiitos vinkistä!" (ääneen, sama kaikille)
+Codelle (kiireellinen, luukku 2 aukeaa 2.12.):
+1. Näytä kirjekappale (`<em>`, jossa {TOIVEPIZZA}) kirjeen näköisenä korttina: vaalea paperi, käsialamainen tai kursiivi fontti, hieman kallellaan. Ei äänitettä tälle kappaleelle.
+2. {TOIVEPIZZA} on nyt keskellä virkettä ("jossa on kalaa ja ananasta"), joten pieni alkukirjain. Päivitä `kalenteri.js`:n itsetesti, joka odottaa luukulta 2 "– Kalaa!" (rivi noin 1270): odotettu on nyt "jossa on kalaa.".
+3. Tyhjä toive: "jossa on pelkkä rapea pohja" toimii sellaisenaan.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
