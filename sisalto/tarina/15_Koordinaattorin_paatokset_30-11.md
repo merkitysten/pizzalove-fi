@@ -291,6 +291,9 @@ Ongelma sanotaan ääneen ennen lapsen vuoroa: tehdas on pimeä, lyhty ei syty, 
 - Lyhtykappaleen perään: "– Ehkä se syttyy vasta, kun kaikki kivet ovat paikoillaan, Poksi sanoi."
 Päivitetty: käsikirjoitus (molemmat), `tarina.js` (julkinen ja docs, v=20261201f), lukukäsikirjoitus, englanninkielinen käännös ja luukun 1 somepäivitys (ei lukua "kolme", koska se on lapsen vastaus).
 
+**P29. Luukku 1: ei kahta kattoa peräkkäin (Marko 1.12. klo 9.45).**
+Ensimmäinen kappale: "etteivät ne olisi lentäneet naurusta kattoon" → "etteivät ne olisi lähteneet naurusta lentoon". Katto jää apinan pizzalle. Päivitetty: käsikirjoitus (molemmat), `tarina.js` (v=20261201g), lukukäsikirjoitus ja englanninkielinen käännös ("so they wouldn't fly off with laughter").
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

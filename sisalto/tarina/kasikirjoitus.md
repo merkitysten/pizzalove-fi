@@ -10,7 +10,7 @@ Käsikirjoitus v2, 29.11.2026 (Claude, Markon hyväksymien periaatteiden mukaan)
 
 ## 1. joulukuuta – Viimeinen valo
 
-Pizzatehtaalla oli ennen ollut niin hauskaa, että joskus apinat nauroivat pizzataikinat nenissään ja pizzalaatikot joutuivat pitelemään kansiaan kiinni, etteivät ne olisi lentäneet naurusta kattoon.
+Pizzatehtaalla oli ennen ollut niin hauskaa, että joskus apinat nauroivat pizzataikinat nenissään ja pizzalaatikot joutuivat pitelemään kansiaan kiinni, etteivät ne olisi lähteneet naurusta lentoon.
 
 Mutta tänä joulukuun aamuna kaikki oli toisin.
 
@@ -322,8 +322,6 @@ Kuinka monta ensimmäiselle apinalle jäi?
 
 – KOLME?! ensimmäinen apina kiljaisi.
 
-– Minun, minun, MINUN!
-
 Se painoi imurinsa täydelle teholle.
 
 VHHHHHUUUUUUM!
@@ -584,7 +582,7 @@ Ja miten jumiin jäänyt robotti saadaan taas liikkeelle?
 
 *Katsotaan huomenna, mitä selviää.*
 
-## 11. joulukuuta – Mittaustulos: nolla
+## 11. joulukuuta – Kaikkea ei voi punnita
 
 PIZZ-0 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.
 
@@ -938,7 +936,7 @@ Pahvin kyljessä oleva vanha sydän välähti punaisena.
 
 *Tunnetila: helpotus, rohkeus, yhteenkuuluvuus ja kasvava ilo.*
 
-## 18. joulukuuta – Kuka sanoi, että joulu on peruttu?
+## 18. joulukuuta – Lukkojen kapina
 
 Basso oli valvonut puoleen yöhön laskemassa toivepizzoja. Kahden täytteen pizzoja oli neljäkymmentäviisi erilaista, ja se oli vasta alkua.
 
