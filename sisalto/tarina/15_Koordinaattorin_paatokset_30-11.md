@@ -298,6 +298,19 @@ Ensimmäinen kappale: "etteivät ne olisi lentäneet naurusta kattoon" → "ette
 Malli: televisiojoulukalenterin loppukysymykset. Koukussa on 3 lyhyttä kysymystä (tavoite noin 3–5 sanaa, ei ehdoton sääntö), ensin juoni, viimeisenä kertojan oma paisutteleva tai hassu kysymys. Kertoja paisuttelee jännitystä kuin jatkosarjan juontaja. Loppulause on aina sama: *Avaa huominen luukku.* Luukkujen 1–14 koukut on kirjoitettu uudelleen: käsikirjoitus (molemmat), `tarina.js` (julkinen ja docs, v=20261201h) ja lukukäsikirjoitus. Luukkujen 15–24 koukut kirjoitetaan samalla mallilla (luukku 24 on poikkeus, koska huomista ei ole).
 **Pohjamusiikki (Codelle):** koukun äänitiedoston (`luukku-NN-koukku.m4a`) alle soitetaan erillinen pohjamusiikkitiedosto, sama joka luukussa: alkaa noin 1 s ennen puhetta, soi selvästi puhetta hiljempaa ja häivytetään puheen jälkeen. Puhe äänitetään ilman musiikkia. Musiikki on vielä valitsematta (oikeudet: oma, tutun tekemä tai kaupalliseen käyttöön lisensoitu); varaa tiedostolle paikka `aanet/pohja-koukku.m4a`, ja jos tiedostoa ei ole, koukku soi ilman musiikkia.
 
+**P31. Luukun 1 tehtävä: oikea lyhty ympyräruudukon tilalle (Marko 1.12. klo 11.09). Coden työ.**
+Nyt tehtävässä on 2 × 5 -ruudukko piirrettyjä ympyröitä. Se korvataan samalla lyhdyllä, joka on yläpalkissa ja tarinassa. Kuvat ovat repossa: `kuvat/lyhty-tehtava/` (julkinen ja docs):
+- `lyhty-tehtava.webp` (362 × 600, läpinäkyvä): sammunut lyhty, jonka kolot 8 (ruskea), 9 (pinkki) ja 10 (turkoosi) ovat tyhjiä.
+- `lyhty-tehtava-palava.webp`: sama rajaus palavana, kaikki kivet paikoillaan. `lyhty-tehtava-sammunut.webp`: sama rajaus sammuneena, kaikki kivet paikoillaan (varalle).
+- `kivi-NN-sammunut.webp` ja `kivi-NN-palava.webp` (NN = 01–10): pyöreät kivikuvat.
+- `kivien_paikat.json`: jokaisen kiven keskipiste prosentteina lyhtykuvan leveydestä ja korkeudesta sekä halkaisija prosentteina leveydestä (18,46 %). Kivet ovat täytteiden järjestyksessä myötäpäivään vasemmalta ylhäältä: 1 musta, 2 punainen, 3 keltainen, 4 sininen, 5 oranssi, 6 violetti, 7 vihreä, 8 ruskea, 9 pinkki, 10 turkoosi.
+Toiminta:
+1. Tehtävässä näkyy `lyhty-tehtava.webp` noin 220 px korkeana puhelimessa (ruudukon tilalla), keskitettynä.
+2. Kun lapsi löytää kiven kuvasta, `kivi-NN-sammunut.webp` lentää (noin 0,6 s) napautuskohdasta lyhdyn oikeaan koloon `kivien_paikat.json`:n mukaan. Palaute "Löysit pinkin kiven!" säilyy.
+3. Kun kolmas kivi on paikallaan, lyhty vaihtuu ristihäivytyksellä (noin 0,8 s) `lyhty-tehtava-palava.webp`:ksi, ja sen ympärille syttyy pehmeä kultainen hehku. Vasta sen jälkeen tarina jatkuu ("Lyhty syttyi.").
+4. Tehtäväteksti pysyy: "Etsi valokivet kuvasta ja napauta ne lyhtyyn." Saavutettavuus: lyhdyllä `alt`, joka kertoo montako kiveä on paikallaan (esim. "Lyhty, 8 kiveä kymmenestä paikallaan").
+Luukku 1 on jo auki, joten tämä on kiireellinen: tee heti, kun ehdit.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
