@@ -943,19 +943,34 @@ body{
    Windowsissa — eikä bittikartta kestä 20 pikselin kokoa. Väri tulee
    `currentColor`ista, joten pois-tila on sama piirros toisella värillä
    ja vinoviivalla, ei toista tiedostoa. */
-.saatimet{display:flex;gap:10px;justify-content:flex-end;
-  margin:0 0 14px;padding-bottom:12px;
-  border-bottom:1px solid var(--viiva,#e4d8c6)}
-.saadin{display:inline-flex;align-items:center;gap:7px;
-  /* 44 px:n kosketusalue tulee pehmusteesta, ei korkeudesta: nappi saa
-     näyttää kevyeltä mutta sormi osuu silti. */
-  min-height:44px;padding:8px 13px;border-radius:11px;cursor:pointer;
-  font:600 14px/1 inherit;letter-spacing:.01em;
-  color:#8a5a12;background:#fdf1d8;border:1.5px solid #e0c383}
-.saadin svg{width:21px;height:21px;flex:0 0 auto;display:block}
+/* ⚠️ KYTKIMILLÄ ON KALENTERIN OMA NAPIN MALLI, EI LOMAKKEEN (Marko 1.12.2026).
+   Vaaleat soikiot harmain reunuksin olivat tavallisia lomakepainikkeita
+   keskellä joulukalenteria. Malli on jo olemassa: sulkemisnappi
+   (`.arkki__sulku button::after`) — tumma täyttö, kultainen reunus,
+   kultainen merkki. Sama malli, eri merkki.
+   ⚠️ 44 px pysyy kosketusalueena ja piirretty ympyrä on 38 px, kuten
+   sulkunapissa kosketus ja ympyrä on eroteltu. */
+.ylapalkki{display:flex;align-items:center;justify-content:space-between;
+  gap:10px}
+.saatimet{display:flex;gap:6px;flex:0 0 auto}
+.saadin{display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border:0;padding:0;background:none;box-shadow:none;
+  position:relative;cursor:pointer;color:#f6c862}
+.saadin::before{content:'';position:absolute;left:50%;top:50%;
+  width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;
+  border:1.5px solid rgba(217,164,65,.8);background:#1a1030;
+  box-shadow:0 3px 9px rgba(0,0,0,.3)}
+.saadin svg{position:relative;width:21px;height:21px;flex:0 0 auto;display:block}
+.saadin:focus-visible{outline:3px solid #f6c862;outline-offset:-2px;
+  border-radius:50%}
+/* Sana jää näkymättömiin mutta ruudunlukijalle: tila näkyy kuvakkeesta.
+   ⛔ Ei `display:none` — se viedään myös ruudunlukijalta. */
+.saadin__sana{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap}
 .saadin__yli{display:none}
 /* Pois: sama piirros himmeänä, aallot pois ja vinoviiva päälle. */
-.saadin--pois{color:#9c948a;background:#f4f0e8;border-color:#ddd5c8}
+.saadin--pois{color:#8d7a52}
+.saadin--pois::before{border-color:rgba(217,164,65,.35);background:#211838}
 .saadin--pois .saadin__aalto{display:none}
 .saadin--pois .saadin__yli{display:block}
 @media (prefers-reduced-motion: no-preference){
@@ -992,3 +1007,7 @@ body{
    vierityksen pysähdyskohtaa — asettelu ei muutu, eikä sääntö koske
    lukutilaa, jossa lapsi vierittää itse. */
 .arkki--kuuntelu .vuoro{scroll-margin-top:62px}
+
+/* Ilman aanitysta ei kytkimia: nappi jonka painaminen vie tekstin eika
+   anna tilalle aanta on rikkinainen nappi. 📐 Mitattu 1.12.2026 luukulla 5. */
+.arkki--ei-aania .saatimet { display: none; }

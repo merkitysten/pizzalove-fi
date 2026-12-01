@@ -510,6 +510,18 @@ function piirraTilarivi() {
 /* ---------------------------------------------------------- arkki */
 var nyky = null;   // { luukku, kohta, varapolkuTehty }
 
+/* ⚠️ ÄÄNIKYTKIN NÄKYY VAIN SILLÄ LUUKULLA, JOLLA ON ÄÄNITYS.
+   📐 Mitattu 1.12.2026 luukulla 5: nappi oli joka luukussa, ja sen
+   painaminen piilotti tarinan (näkyvissä 1 -> 0) ja haki 404:n. Lapsi
+   siis menetti tekstin saamatta tilalle ääntä. P11 päätti tämän jo
+   («nappi piilossa, jos tiedostoa ei ole»), mutta `NorsuAani.onko` jäi
+   kutsumatta yhdestäkään paikasta.
+
+   null = ei vielä tiedossa. Silloin näytetään TEKSTI eikä kytkimiä:
+   väärä oletus kumpaankin suuntaan vilahtaa ruudulla, ja tyhjä ruutu on
+   niistä se pahempi. */
+var aaniKaytossa = null;
+
 function avaaLuukku(paiva) {
   var l = luukkuData(paiva);
   if (!l || !avautunut(paiva)) return;
@@ -524,8 +536,9 @@ function avaaLuukku(paiva) {
   sisus.innerHTML = '';
   NorsuAani.katkaise();
   sisus.appendChild(otsikkoOsa(l));
-  virta().appendChild(saatimetOsa());
+  aaniKaytossa = null;
   paivitaSaatimet();
+  kysyAani(l.paiva);
   if (!arkki.open) arkki.showModal();
   jatka();
   sisus.focus();
@@ -651,7 +664,16 @@ function otsikkoOsa(l) {
   h.className = 'otsikko';
   h.id = 'arkkiOtsikko';
   h.textContent = l.otsikko;
-  s.appendChild(merkki); s.appendChild(h);
+  /* ⚠️ KYTKIMET KUULUVAT YLÄPALKKIIN, EIVÄT TARINAN SEKAAN (Marko 1.12.2026).
+     Otsikon alla oikeassa reunassa ne näyttivät sinne vahingossa jääneiltä
+     lomakepainikkeilta. Päivälapun rivillä ne ovat luukun yläpalkkia — ja
+     otsikko saa oman tilansa. ⛔ Ei kuvan päälle: kuvan alakulmissa on
+     tehtävien kohteita (luukku 2: pahvinpala oikeassa alakulmassa). */
+  var palkki = document.createElement('div');
+  palkki.className = 'ylapalkki';
+  palkki.appendChild(merkki);
+  palkki.appendChild(saatimetOsa());
+  s.appendChild(palkki); s.appendChild(h);
   kaari.appendChild(s);
   return kaari;
 }
@@ -758,9 +780,13 @@ function saadinNappi(laji, kuvake, sana) {
    että sen, näkyykö tarina. ⚠️ Teksti piilotetaan CSS:llä eikä
    poistamalla: ruudunlukija ja «näytä tekstit» tarvitsevat sen yhä. */
 function paivitaSaatimet() {
-  arkki.classList.toggle('arkki--ei-tekstia', !tila.teksti);
+  /* Ilman äänitystä teksti on ainoa tarina, joten sitä ei piiloteta —
+     vaikka lapsi olisi jättänyt äänen päälle edelliseltä luukulta. */
+  var kuuntelee = aaniKaytossa === true && tila.aani;
+  arkki.classList.toggle('arkki--ei-aania', aaniKaytossa !== true);
+  arkki.classList.toggle('arkki--ei-tekstia', aaniKaytossa === true && !tila.teksti);
   /* Kuuntelutilassa tehtava on ruudun paaasia, ei tarinan alaviite. */
-  arkki.classList.toggle('arkki--kuuntelu', !!tila.aani);
+  arkki.classList.toggle('arkki--kuuntelu', kuuntelee);
   var napit = sisus.querySelectorAll('.saadin');
   Array.prototype.forEach.call(napit, function (n) {
     var aani = n.classList.contains('saadin--aani');
@@ -802,6 +828,22 @@ function saatimetOsa() {
   return rivi;
 }
 
+/* Onko tällä luukulla äänitys? Vastaus ratkaisee, näkyvätkö kytkimet.
+
+   ⚠️ KERTOJA KÄYNNISTYY VASTA TÄSTÄ, EI `lisaaTarina`STA. Niin kilpailua
+   ei ole: ensimmäinen pala soitetaan vasta kun tiedetään, että tiedosto
+   on olemassa — ja seuraavat palat kulkevat tavallista tietä, koska
+   silloin vastaus on jo tiedossa. */
+function kysyAani(paiva) {
+  var oma = nyky;
+  NorsuAani.onko('luukku-' + nro(paiva) + '-a').then(function (on) {
+    if (nyky !== oma) return;   // luukku vaihtui kyselyn aikana
+    aaniKaytossa = on;
+    paivitaSaatimet();
+    if (on && tila.aani) soitaNykyinen();
+  });
+}
+
 /* ⚠️ ÄÄNEN AVAAMINEN KESKEN LUUKUN SOITTAA SEN KOHDAN JOSSA LAPSI ON.
    📐 Mitattu 1.12.2026: ilman tätä nappi näytti rikkinäiseltä. Lapsi
    avaa äänen keskellä tarinaa, teksti katoaa — ja mitään ei kuulu ennen
@@ -827,7 +869,7 @@ function soitaNykyinen() {
 /* Soittaa luukun tarinapalan, jos ääni on päällä. Palauttaa lupauksen,
    joka täyttyy aina — myös silloin kun ääntä ei ole. */
 function soitaPala(jarjestys) {
-  if (!tila.aani || !nyky) return Promise.resolve();
+  if (!tila.aani || !aaniKaytossa || !nyky) return Promise.resolve();
   var taytteet = (tila.toive || []).slice().sort(function (x, y) {
     return x - y;
   }).map(function (arvo) {
@@ -863,7 +905,7 @@ function lisaaTarina(html) {
    täyttyy myös silloin kun lapsi sammuttaa äänen kesken lauseen
    (`katkaise`), eikä se saa silloin hypäyttää näkymää. */
 function naytaVuoroKuuntelussa() {
-  if (!tila.aani || !nyky) return;
+  if (!tila.aani || !aaniKaytossa || !nyky) return;
   var v = virta().querySelector('.vuoro:not(.vuoro--tehty)');
   if (!v) return;
   /* 'start' eika 'center': keskitettyna pitkan tehtavan ylaosa (ohjerivi)
@@ -2287,8 +2329,29 @@ function koeAjo() {
        näkyi 12 % — se oli kuvan alapuolella eikä mikään vienyt sinne.
        Väite ajaa oikean funktion oikealla näkymällä; ääni kytketään
        päälle vain mittauksen ajaksi eikä mitään soiteta. */
+    /* ⚠️ ÄÄNETÖN LUUKKU: KYTKIMIÄ EI SAA OLLA, TEKSTIN ON NÄYTTÄVÄ.
+       📐 Mitattu 1.12.2026 luukulla 5: nappi oli, ja sen painaminen vei
+       tarinan (näkyvissä 1 -> 0) ja haki 404:n. */
+    if (aaniKaytossa === false) {
+      var palkki = sisus.querySelector('.saatimet');
+      vaite(!palkki || getComputedStyle(palkki).display === 'none',
+            'luukku ' + paiva + ': äänitystä ei ole, mutta äänikytkin näkyy');
+      var tarinaNyt = sisus.querySelector('.tarina');
+      if (tarinaNyt) {
+        vaite(getComputedStyle(tarinaNyt).display !== 'none',
+              'luukku ' + paiva + ': äänitystä ei ole, ja teksti on silti piilossa');
+      }
+    }
+    /* ⚠️ MITTAUS TEHDÄÄN LUUKULLA 2, EI ENSIMMÄISELLÄ VASTAANTULEVALLA.
+       📐 Mitattu 1.12.2026: luukun 1 lisätehtävässä (P32) lyhty palaa noin
+       sekunnin ennen kuin paneeli tiivistyy. Kun mittaus pysähtyi siihen
+       800 ms:ksi, Poksin repliikki ehti tiivistyä pois — ja koe huusi
+       «hahmon vastaus katosi tiivistykseen», eli aivan muusta kuin siitä
+       mitä rikkoontui. ⚠️ Jos luukun 2 äänitys joskus poistetaan, tämä
+       väite jää tekemättä ja alempi `vaite(kuunteluMitattu)` sanoo sen
+       ääneen — hiljaisuus ei kelpaa mittaustulokseksi. */
     var vuoroNyt = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
-    if (vuoroNyt && !kuunteluMitattu) {
+    if (vuoroNyt && !kuunteluMitattu && aaniKaytossa === true && paiva === 2) {
       kuunteluMitattu = true;
       /* ⚠️ NAPISTA, EI MUUTTUJASTA. Ensimmäinen versio asetti `tila.aani`
          suoraan, jolloin tekstit jäivät näkyviin eikä `arkki--kuuntelu`
@@ -2320,7 +2383,13 @@ function koeAjo() {
         }
         // Takaisin lukutilaan, jottei kävely jatku eri näkymässä.
         if (aaniNappi && !aaniOli && tila.aani) aaniNappi.click();
-        toimi(paiva, askel + 1, valmis);
+        /* ⚠️ SAMA ASKEL UUDELLEEN, EI SEURAAVA. 📐 Mitattu 1.12.2026:
+           `askel + 1` ohitti sen askeleen, jolla mittaus osui — ja kun
+           mittaus siirtyi toiseen kohtaan, ohitetuksi tuli luukun 1
+           lisätehtävä. Oire ei ollut «kuuntelutila rikki» vaan «hahmon
+           vastaus katosi tiivistykseen», eli neljän mutkan päässä syystä.
+           `kuunteluMitattu` estää silmukan. */
+        toimi(paiva, askel, valmis);
       }, 800);
       return;
     }
