@@ -357,7 +357,7 @@ Kaikki äänitteet käsitellään samalla ketjulla: kalenterikansion `aanet/kasi
 Teksti: "Hei, onpa kiva nähdä! Minä olen Basso. Pizzatehtaalla on tapahtunut jotain hyvin outoa, ja tarvitsen apuasi. Avaa päivän luukku, niin lähdetään yhdessä selvittämään Joulupizzan salaisuutta!"
 Codelle:
 1. Näytä tervehdys etusivulla Basson puhekuplana tai kuvan alla, kun ääni on olemassa.
-2. Ääni `aanet/tervehdys.m4a` (Marko äänittää Basson äänellä). Soi automaattisesti vain ensimmäisellä käynnillä (tallenna tieto localStorageen, try/catch). Myöhemmin soi vain, kun lapsi napauttaa Bassoa tai puhekuplaa. Selaimen automaattitoiston esto: jos toisto estyy, näytä toistonappi, älä virhettä.
+2. Ääni `aanet/tervehdys.m4a` (Marko äänittää omalla äänellään Basson tapaan, ks. äänikartta). Soi automaattisesti vain ensimmäisellä käynnillä (tallenna tieto localStorageen, try/catch). Myöhemmin soi vain, kun lapsi napauttaa Bassoa tai puhekuplaa. Selaimen automaattitoiston esto: jos toisto estyy, näytä toistonappi, älä virhettä.
 3. Jos äänitiedostoa ei ole, näytä vain teksti.
 4. Luukku 1 alkaa edelleen kertojalla; tervehdys ei muuta tarinaa.
 
