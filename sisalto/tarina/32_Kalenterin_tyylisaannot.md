@@ -22,9 +22,13 @@ Ei mustia, harmaita tai sinisiä nappeja. Ei uusia värejä ilman kysymistä.
 
 Poikkeus: kuuntelunappi aloitusruudussa on kultareunainen pilleri, jossa on kuvake ja teksti "Kuuntele Bassoa".
 
-## 3. Kuvakkeet
+## 3. Kuvakkeet ja kaikki kuvat: ei mitään valmista
 
-Omat SVG-kuvakkeet lyhdyn tyyliin: kultainen viiva, pyöreät päät, tarvittaessa lämmin täyttö. **Ei emojeita eikä valmiita kuvakekirjastoja.** Aiheet tarinasta: kaiutin, kirjepaperi, lyhty.
+**Kalenterissa ei käytetä missään valmiita kuvia** (Marko 1.12.2026): ei emojeita, ei kuvakekirjastoja, ei kuvapankkikuvia, ei fontin symbolimerkkejä kuvakkeina (esim. ✕, ▶, ✓). Jokainen kuva ja kuvake on jompaakumpaa:
+1. tehty ChatGPT:n kuvageneroinnilla Markon kanssa sovitun mukaan, tai
+2. meidän harkitsema ja työstämä yksityiskohta, esim. Coden piirtämä SVG-kuvake, jonka Marko on hyväksynyt.
+
+Kuvakkeiden tyyli: lyhdyn tyyli, eli kultainen viiva, pyöreät päät ja tarvittaessa lämmin täyttö. Aiheet tarinasta: kaiutin, kirjepaperi, lyhty. Uusi kuvake näytetään Markolle ennen käyttöönottoa.
 
 ## 4. Sijoittelu
 
@@ -66,7 +70,7 @@ Omat SVG-kuvakkeet lyhdyn tyyliin: kultainen viiva, pyöreät päät, tarvittaes
 ## 9. Tarkistus ennen kuin näytät Markolle
 
 1. Onko jokainen nappi jokin kohdan 2 kolmesta?
-2. Onko kuvakkeet SVG, ei emojeita?
+2. Onko jokainen kuva ja kuvake omaa työtä (kohta 3), ei emojeita, kirjastoja tai symbolimerkkejä?
 3. Onko tasaus yhtenäinen?
 4. Peittääkö mikään ohjain otsikkoa, tekstiä tai tehtävän kohdetta kuvassa?
 5. Läpäiseekö jokainen ruudun teksti kohdan 6?
