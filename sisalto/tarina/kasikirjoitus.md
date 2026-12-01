@@ -114,7 +114,7 @@ Tehtaan vanhimmassa kaapissa oli aina säilytetty salaista joulureseptiä. Sen a
 
 Nyt kaappi oli tyhjä.
 
-Lattialta löytyi vain repaleinen pahvinpala ja muutama jauhossa näkyvä jälki.
+Lattialla näkyi vain jauhoisia jälkiä.
 
 Basso tutki jälkiä tarkasti.
 

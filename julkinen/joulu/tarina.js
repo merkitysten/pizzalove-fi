@@ -451,7 +451,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>– {TOIVEPIZZA}! Basso huokaisi haaveillen. – Tuota en olisi itse keksinyt. Kirjoitan senkin muistiin.</p><p>Pizzalaatikko Loota saapui juosten.</p><p>– Joulupizzan resepti on kadonnut!</p><p>Tehtaan vanhimmassa kaapissa oli aina säilytetty salaista joulureseptiä. Sen avulla oli joka vuosi valmistettu joulun rakastetuimmat pizzat.</p><p>Nyt kaappi oli tyhjä.</p><p>Lattialta löytyi vain repaleinen pahvinpala ja muutama jauhossa näkyvä jälki.</p><p>Basso tutki jälkiä tarkasti.</p><p>Ne muodostivat kummallisen lukujonon. Ensimmäisessä ryhmässä oli yksi jälki, seuraavassa kaksi ja sitten neljä. Seuraavan ryhmän päällä lojui repaleinen pahvinpala.</p><p>– Montako jälkeä pahvinpalan alla on? Basso mietti.</p>"
+     "html": "<p>– {TOIVEPIZZA}! Basso huokaisi haaveillen. – Tuota en olisi itse keksinyt. Kirjoitan senkin muistiin.</p><p>Pizzalaatikko Loota saapui juosten.</p><p>– Joulupizzan resepti on kadonnut!</p><p>Tehtaan vanhimmassa kaapissa oli aina säilytetty salaista joulureseptiä. Sen avulla oli joka vuosi valmistettu joulun rakastetuimmat pizzat.</p><p>Nyt kaappi oli tyhjä.</p><p>Lattialla näkyi vain jauhoisia jälkiä.</p><p>Basso tutki jälkiä tarkasti.</p><p>Ne muodostivat kummallisen lukujonon. Ensimmäisessä ryhmässä oli yksi jälki, seuraavassa kaksi ja sitten neljä. Seuraavan ryhmän päällä lojui repaleinen pahvinpala.</p><p>– Montako jälkeä pahvinpalan alla on? Basso mietti.</p>"
     },
     {
      "ohje": "Valitse ennusteesi ja nosta sitten pahvinpala.",
