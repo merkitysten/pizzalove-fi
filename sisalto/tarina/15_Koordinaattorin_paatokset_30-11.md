@@ -320,6 +320,10 @@ Lisätehtävä lapselle, joka haluaa etsiä lisää:
 4. Napautettu kivi lentää koloonsa kuten P31:ssä. Kun kaikki kymmenen ovat paikallaan, lyhty vaihtuu palavaksi (`lyhty-tehtava-palava.webp`) ja näytetään "Löysit kaikki kymmenen valokiveä!".
 5. Edistyminen tallennetaan laitteelle samaan tapaan kuin muut tehtävät; uudelleen avattuna lisätehtävä alkaa alusta tai jatkuu, kumpi on Coden rakenteessa luontevampi.
 
+**P33. Luukun 1 teksti lukittu (Marko 1.12. klo 11.41).**
+Marko muokkasi luukun 1 lukukäsikirjoituksessa, ja koordinaattori vei sen käsikirjoitukseen (molemmat), `tarina.js`:ään (julkinen ja docs, v=20261201i), äänitysohjeeseen ja englanninkieliseen käännökseen. Pääkohdat: oliivit pomppivat naurusta; tehtaassa on pimeää ja kylmää; savu tulee kuvauksen viimeiseksi; KOPS: Basso kolauttaa isovarpaansa lattialla lojuvaan lyhtyyn, jonka kaikki kymmenen koloa ovat tyhjiä; keltainen kivi ananaksen luota saa liekin välähtämään; Basso löytää aamun aikana seitsemän kiveä ja kutsuu Poksin apuun; Poksi: "Nehän ovat samanvärisiä kuin täytteet! – Montako kiveä vielä puuttuu?" (lapsen vuoro, kukaan ei sano lukua kolme); syttymisen jälkeen tehdas tuntuu lämpimämmältä; narahduksen jälkeen Basso toivoo ovea, Poksi: "Tuo kuulosti joltain muulta – joltain pehmeämmältä." Sana "pizzakivi" on poistettu kaikkialta, kivet ovat valokiviä.
+Äänitys: `luukku-01-a` päättyy Poksin kysymykseen "Montako kiveä vielä puuttuu?", `luukku-01-b` päättyy "…joltain pehmeämmältä, Poksi vastasi."
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

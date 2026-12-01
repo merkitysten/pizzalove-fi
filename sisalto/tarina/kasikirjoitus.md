@@ -10,53 +10,63 @@ Käsikirjoitus v2, 29.11.2026 (Claude, Markon hyväksymien periaatteiden mukaan)
 
 ## 1. joulukuuta – Viimeinen valo
 
-Pizzatehtaalla oli ennen ollut niin hauskaa, että joskus apinat nauroivat pizzataikinat nenissään ja pizzalaatikot joutuivat pitelemään kansiaan kiinni, etteivät ne olisi lähteneet naurusta lentoon.
+Pizzatehtaalla oli ennen ollut niin hauskaa, että joskus apinat nauroivat niin, että oliivit pomppivat palalta toiselle ja pizzalaatikot joutuivat pitelemään kansiaan kiinni, etteivät ne olisi lähteneet naurusta lentoon.
 
 Mutta tänä joulukuun aamuna kaikki oli toisin.
 
-Kaikkialla oli pimeää ja kylmää.
+Kaikkialla tehtaassa oli pimeää ja kylmää.
 
-Kuljetushihnat seisoivat, joulukoristeet roikkuivat kuivuneina ja tehtaan putkista tuprusi kummallista violettia savua.
-
-Apinat kyräilivät toisiaan. Pizzalaatikot pitivät kansistaan tiukasti kiinni. Täytesäkkeihin oli ilmestynyt riippulukkoja.
+Kuljetushihnat seisoivat, joulukoristeet roikkuivat nuupahtaneina. Täytesäkkeihin oli ilmestynyt riippulukkoja. Pizzalaatikot pitivät kansistaan tiukasti kiinni ja apinat kyräilivät toisiaan.
 
 Yksi apina oli jopa liimannut oman pizzansa juustolla kattoon, jotta kukaan muu ei yltäisi siihen.
 
 Apina ei tosin yltänyt siihen enää itsekään.
 
-– Poksi! Basso huusi pimeyteen.
+Ja tehtaan putkista tuprusi kummallista violettia savua.
 
-– Täällä!
+KOPS!
 
-Poksi pomppasi esiin laatikkopinon takaa.
+– Auts! Basso parahti ja hyppi yhdellä jalalla. – Eihän täällä näe edes omaa hännänpäätään!
 
-– Täällä on niin pimeää, etten näe omaa häntääni, Basso sanoi.
+Basso oli kolauttanut isovarpaansa vanhaan lyhtyyn, joka lojui tehtaan lattialla. Se oli ollut sillä paikalla jo niin kauan, että sen päällä oli pölyä paksummin kuin juustoa neljän juuston pannupizzassa. Basso yritti sytyttää lyhtyä, mutta se ei välkähtänytkään. Lyhdyssä oli paikka kymmenelle pienelle valokivelle, mutta kaikki kolot olivat tyhjinä.
 
-Basso oli löytänyt varastosta vanhan lyhdyn. Hän yritti sytyttää sen, mutta lyhty pysyi pimeänä. Siinä oli paikka kymmenelle pienelle pizzakivelle, jokaisella oma värinsä, mutta vain seitsemän oli jäljellä.
+– Mitä kummaa? Basso mutisi. – Onpa surullista. Olla nyt lyhty, jossa ei ole valoa.
 
-– Ehkä se syttyy vasta, kun kaikki kivet ovat paikoillaan, Poksi sanoi.
+Samassa Basso huomasi jotain kiiltävää ananaspalojen luona.
 
-– Nehän ovat samanvärisiä kuin täytteet! Basso huomasi. – Montako puuttuu, Poksi?
+– Keltainen valokivi! Basso huudahti innoissaan ja asetti kiven lyhtyyn.
 
-Poksi kurkisti lyhtyyn.
+Lyhdyn liekki välkähti, mutta himmeni yhtä nopeasti kuin oli syttynytkin.
 
-– Minä näen seitsemän. Montako niitä pitäisi olla?
+– Selvä juttu, Basso sanoi. – Kymmenen valokiveä pitää etsiä.
 
-[[LAPSEN VUORO: Lapsi etsii päiväkuvasta kolme puuttuvaa pizzakiveä ja asettaa ne lyhtyyn. Kivet ovat täytteiden värejä: lyhdyssä on valmiina musta, punainen, keltainen, sininen, oranssi, violetti ja vihreä (täytteet 1–7). Puuttuvat ruskea (herkkusieni 8), pinkki (kinkku 9) ja turkoosi (kala 10) ovat vierineet lukittujen täytesäkkien ja täytesäiliöiden luo: ruskea herkkusienisäkin vierelle, pinkki kinkun luo ja turkoosi kalasäiliön alle. Kukaan ei kerro lapselle, mistä ne löytyvät.]]
+Koko aamun pimeässä hamuiltuaan Basso oli löytänyt seitsemän kiveä. Loput olivat niin hyvässä piilossa, että Basson kärsivällisyys alkoi loppua.
+
+– Ei tästä tule yksin yhtään mitään, Basso puuskahti. – Poksi!
+
+Poksi pomppasi esiin laatikkopinon takaa iloisena.
+
+– Mikä hätänä, Basso?
+
+– No tämä lyhty! Se ei valaise, enkä löydä puuttuvia kiviä, vaikka olen katsonut jo kaikki paikat ainakin sataan kertaan.
+
+– Nehän ovat samanvärisiä kuin täytteet! Poksi sanoi. – Montako kiveä vielä puuttuu?
+
+[[LAPSEN VUORO: Lyhdyssä on kymmenen koloa ja seitsemän valokiveä. Lapsi päättelee, montako kiveä puuttuu, ja etsii ne päiväkuvasta. Kivet ovat täytteiden värejä: lyhdyssä ovat valmiina musta, punainen, keltainen, sininen, oranssi, violetti ja vihreä (täytteet 1–7). Puuttuvat ruskea (herkkusieni 8), pinkki (kinkku 9) ja turkoosi (kala 10) ovat lukittujen täytesäkkien ja täytesäiliöiden luona: ruskea herkkusienisäkin vierellä, pinkki kinkun luona ja turkoosi kalasäiliön alla. Kukaan ei kerro lapselle, montako kiveä puuttuu tai mistä ne löytyvät. Löydetty kivi lentää lyhdyn koloon (P31). Luukun lopussa on vapaaehtoinen lisätehtävä: etsi kaikki kymmenen valokiveä (P32).]]
 
 Lyhty syttyi.
 
-Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen.
+Sen lämmin valo valaisi Basson kasvot ja Poksin pahvisen sydämen. Ensimmäistä kertaa koko aamuna tehtaassa tuntui vähän lämpimämmältä.
 
 – Meidän täytyy selvittää, mitä täällä tapahtuu, Basso sanoi.
 
-Jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.
+Samassa jostain tehtaan ylimmästä kerroksesta kuului pitkä, kylmäävä narahdus.
 
 NAAAAARSK!
 
-– Toivottavasti tuo oli ovi, Basso kuiskasi.
+– Olihan tuo ovi, jonka sarana vain kaipaa vähän öljyämistä, Basso kuiskasi.
 
-– Tai jonkun kansi, Poksi vastasi.
+– En usko. Tuo kuulosti joltain muulta – joltain pehmeämmältä, Poksi vastasi.
 
 [[KOUKKU]]
 
