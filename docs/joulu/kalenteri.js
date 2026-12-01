@@ -72,6 +72,11 @@ var tila = {
   kympit:   lue('-kympit', []),
   // P32: luukun 1 vapaaehtoinen lisatehtava, lapaistyt paivat.
   lisat:    lue('-lisat', []),
+  /* Kuuntelutila (Marko 1.12.2026). Kaksi kytkinta, molemmat muistetaan.
+     ⚠️ OLETUS ON NYKYINEN KALENTERI: aani pois, teksti nakyvissa. Lapsi
+     joka on jo aloittanut ei saa huomenna eteensa eri sovellusta. */
+  aani:     lue('-aani', false),
+  teksti:   lue('-teksti', true),
   /* ⚠️ TOIMINNALLINEN TIETO, EI MITTAUS (P16). Tämä on sama laji kuin
      edistyminen: se muistaa, onko lapselle jo näytetty mistä aloitetaan.
      Mittausta varten laitteelle ei tallenneta mitään (P12), ja
@@ -517,7 +522,10 @@ function avaaLuukku(paiva) {
   laske('luukku-' + nro(paiva));
   nyky = { luukku: l, kohta: 0, varapolkuTehty: false };
   sisus.innerHTML = '';
+  NorsuAani.katkaise();
   sisus.appendChild(otsikkoOsa(l));
+  virta().appendChild(saatimetOsa());
+  paivitaSaatimet();
   if (!arkki.open) arkki.showModal();
   jatka();
   sisus.focus();
@@ -692,12 +700,147 @@ function virta() {
   return sisus.querySelector('.sisus') || sisus;
 }
 
+/* ---------------------------------------------- kuuntelutila (P11) */
+/* Marko 1.12.2026: «Jos luukun haluaa kuunnella, niin silloin se teksti
+   voisi olla oletuksena piilossa. … Tekstit pitäisi sitten saada
+   halutessaan näkyviin napista. Pidä toteutus yksinkertaisena. Selkeitä
+   nappeja, joista saa äänet pois ja päälle ja samalla tavalla tekstit
+   näkyviin tai pois.»
+
+   Kaksi kytkintä ja YKSI sääntö niiden välillä: ääni päälle piilottaa
+   tekstin, ääni pois tuo sen takaisin. Tekstinapista sen saa näkyviin
+   milloin vain, eikä se enää katoa itsestään — lapsen oma valinta voittaa
+   säännön. Ilman tätä kytkimiä olisi kaksi, ja lapsen pitäisi ymmärtää
+   molemmat ennen kuin kumpikaan auttaa.
+
+   ⚠️ KUVAKKEET OVAT SVG:TÄ EIVÄTKÄ EMOJEITA. Emoji näyttää eri laitteilla
+   eri kuvan, ja 20 pikselissä bittikartta sumenee. Nämä piirtyvät terävinä
+   joka näytöllä, väri tulee `currentColor`ista, ja pois-tila on sama kuva
+   vinoviivalla — ei toista tiedostoa. */
+function kuvakeAani() {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    + '<path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"'
+    + ' fill-opacity=".22" stroke="currentColor" stroke-width="1.6"'
+    + ' stroke-linejoin="round"/>'
+    + '<g class="saadin__aalto" fill="none" stroke="currentColor"'
+    + ' stroke-width="1.6" stroke-linecap="round">'
+    + '<path d="M15.4 9.2a4 4 0 0 1 0 5.6"/>'
+    + '<path d="M18 6.8a7.5 7.5 0 0 1 0 10.4"/></g>'
+    + '<path class="saadin__yli" d="M5 19 19 5" fill="none"'
+    + ' stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    + '</svg>';
+}
+function kuvakeTeksti() {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    + '<path d="M6.2 3.6h8.4l3.9 3.9v12.9H6.2z" fill="currentColor"'
+    + ' fill-opacity=".22" stroke="currentColor" stroke-width="1.6"'
+    + ' stroke-linejoin="round"/>'
+    + '<path d="M14.4 3.8v3.9h3.9" fill="none" stroke="currentColor"'
+    + ' stroke-width="1.6" stroke-linejoin="round"/>'
+    + '<g class="saadin__aalto" fill="none" stroke="currentColor"'
+    + ' stroke-width="1.5" stroke-linecap="round">'
+    + '<path d="M8.9 11h6.4"/><path d="M8.9 14h6.4"/><path d="M8.9 17h3.8"/>'
+    + '</g>'
+    + '<path class="saadin__yli" d="M5 19 19 5" fill="none"'
+    + ' stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    + '</svg>';
+}
+
+function saadinNappi(laji, kuvake, sana) {
+  var n = document.createElement('button');
+  n.type = 'button';
+  n.className = 'saadin saadin--' + laji;
+  n.innerHTML = kuvake + '<span class="saadin__sana">' + sana + '</span>';
+  return n;
+}
+
+/* Kytkimien tila yhdessä paikassa: luokka kertoo sekä nappien ulkoasun
+   että sen, näkyykö tarina. ⚠️ Teksti piilotetaan CSS:llä eikä
+   poistamalla: ruudunlukija ja «näytä tekstit» tarvitsevat sen yhä. */
+function paivitaSaatimet() {
+  arkki.classList.toggle('arkki--ei-tekstia', !tila.teksti);
+  var napit = sisus.querySelectorAll('.saadin');
+  Array.prototype.forEach.call(napit, function (n) {
+    var aani = n.classList.contains('saadin--aani');
+    var paalla = aani ? tila.aani : tila.teksti;
+    n.classList.toggle('saadin--pois', !paalla);
+    n.setAttribute('aria-pressed', paalla ? 'true' : 'false');
+    n.setAttribute('aria-label', (aani ? 'Ääni' : 'Tekstit') + ': '
+      + (paalla ? 'päällä' : 'pois'));
+  });
+}
+
+function saatimetOsa() {
+  var rivi = document.createElement('div');
+  rivi.className = 'saatimet';
+
+  var a = saadinNappi('aani', kuvakeAani(), 'Ääni');
+  a.addEventListener('click', function () {
+    tila.aani = !tila.aani;
+    talleta('-aani', tila.aani);
+    /* Sääntö: ääni päälle piilottaa tekstin, pois tuo sen takaisin.
+       Jos lapsi on itse avannut tekstit äänen ollessa päällä, valinta
+       jää voimaan — `tekstiValittu` muistaa sen luukun ajan. */
+    if (!rivi.dataset.tekstiValittu) tila.teksti = !tila.aani;
+    talleta('-teksti', tila.teksti);
+    if (tila.aani) soitaNykyinen(); else NorsuAani.katkaise();
+    paivitaSaatimet();
+  });
+
+  var t = saadinNappi('teksti', kuvakeTeksti(), 'Teksti');
+  t.addEventListener('click', function () {
+    tila.teksti = !tila.teksti;
+    talleta('-teksti', tila.teksti);
+    rivi.dataset.tekstiValittu = '1';
+    paivitaSaatimet();
+  });
+
+  rivi.appendChild(a);
+  rivi.appendChild(t);
+  return rivi;
+}
+
+/* ⚠️ ÄÄNEN AVAAMINEN KESKEN LUUKUN SOITTAA SEN KOHDAN JOSSA LAPSI ON.
+   📐 Mitattu 1.12.2026: ilman tätä nappi näytti rikkinäiseltä. Lapsi
+   avaa äänen keskellä tarinaa, teksti katoaa — ja mitään ei kuulu ennen
+   kuin hän on itse napauttanut eteenpäin. Hän on siis juuri menettänyt
+   tekstin saamatta tilalle ääntä. */
+function soitaNykyinen() {
+  var v = virta();
+  var osat = v.querySelectorAll('.tarina, .koukku');
+  var viime = osat[osat.length - 1];
+  if (!viime || !nyky) return;
+  if (viime.classList.contains('koukku')) {
+    NorsuAani.soita(NorsuAani.koukunAani(nyky.luukku.paiva));
+    return;
+  }
+  soitaPala(v.querySelectorAll('.tarina').length - 1);
+}
+
+/* Soittaa luukun tarinapalan, jos ääni on päällä. Palauttaa lupauksen,
+   joka täyttyy aina — myös silloin kun ääntä ei ole. */
+function soitaPala(jarjestys) {
+  if (!tila.aani || !nyky) return Promise.resolve();
+  var taytteet = (tila.toive || []).slice().sort(function (x, y) {
+    return x - y;
+  }).map(function (arvo) {
+    return 'taytteet/tayte-' + (arvo < 10 ? '0' : '') + arvo;
+  });
+  var nimet = NorsuAani.palanAanet(nyky.luukku.paiva, jarjestys,
+                                   taytteet.length ? taytteet : null);
+  return NorsuAani.jono(nimet, 300);
+}
+
 function lisaaTarina(html) {
   var d = document.createElement('div');
   d.className = 'tarina tarina--uusi';
   d.innerHTML = korvaaPaikkamerkit(html);
   virta().appendChild(d);
   if (!kuvanHetki()) vierita(d);
+  /* Monesko tarinapala tässä luukussa? Siitä tulee äänitiedoston
+     kirjain (a, b, c…), eikä sitä tarvitse kirjoittaa dataan. */
+  var jarjestys = virta().querySelectorAll('.tarina').length - 1;
+  soitaPala(jarjestys);
 }
 
 /* P18 · kertojan koukkukysymykset luukun lopussa. */
@@ -707,6 +850,7 @@ function lisaaKoukku(html) {
   d.innerHTML = korvaaPaikkamerkit(html);
   virta().appendChild(d);
   if (!kuvanHetki()) vierita(d);
+  if (tila.aani && nyky) NorsuAani.soita(NorsuAani.koukunAani(nyky.luukku.paiva));
 }
 
 function lisaaVuoro(o) {
@@ -1209,6 +1353,8 @@ function apuvalineet() {
    kaikki napit näyttäisivät toimivan, mutta tarina ei etenisi.
    `arkki.open` kertoo, onko luukku jo uudelleen auki. */
 arkki.addEventListener('close', function () {
+  // ⚠️ Kertoja ei saa jäädä puhumaan suljetulle luukulle.
+  NorsuAani.katkaise();
   if (!arkki.open) nyky = null;
   piirraLauta();
 });
@@ -2427,7 +2573,7 @@ function kirjoitusKoe() {
          oma tuotos, onko opastus nähty). Mittausta varten laitteelle ei
          tallenneta mitään — se on P12, ja tämä lista on sen vartija. */
       var SALLITUT = ['-avatut', '-koetut', '-toivepizza', '-lauseke',
-                      '-kympit', '-opastus', '-lisat'];
+                      '-kympit', '-opastus', '-lisat', '-aani', '-teksti'];
       var ylimaaraiset = [];
       try {
         for (var i = 0; i < localStorage.length; i++) {

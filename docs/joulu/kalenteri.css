@@ -936,3 +936,33 @@ body{
   .sisus{padding:14px 16px 0}
   .vuoro{margin:16px 0 0}
 }
+
+/* ---------- kuuntelutila: ääni- ja tekstikytkin (P11) ---------- */
+/* ⚠️ KUVAKKEET OVAT SVG:TÄ EIVÄTKÄ EMOJEITA. Emoji on jokaisen laitteen
+   oma piirros — sama nappi näyttäisi eri kuvan iPhonessa, Androidissa ja
+   Windowsissa — eikä bittikartta kestä 20 pikselin kokoa. Väri tulee
+   `currentColor`ista, joten pois-tila on sama piirros toisella värillä
+   ja vinoviivalla, ei toista tiedostoa. */
+.saatimet{display:flex;gap:10px;justify-content:flex-end;
+  margin:0 0 14px;padding-bottom:12px;
+  border-bottom:1px solid var(--viiva,#e4d8c6)}
+.saadin{display:inline-flex;align-items:center;gap:7px;
+  /* 44 px:n kosketusalue tulee pehmusteesta, ei korkeudesta: nappi saa
+     näyttää kevyeltä mutta sormi osuu silti. */
+  min-height:44px;padding:8px 13px;border-radius:11px;cursor:pointer;
+  font:600 14px/1 inherit;letter-spacing:.01em;
+  color:#8a5a12;background:#fdf1d8;border:1.5px solid #e0c383}
+.saadin svg{width:21px;height:21px;flex:0 0 auto;display:block}
+.saadin__yli{display:none}
+/* Pois: sama piirros himmeänä, aallot pois ja vinoviiva päälle. */
+.saadin--pois{color:#9c948a;background:#f4f0e8;border-color:#ddd5c8}
+.saadin--pois .saadin__aalto{display:none}
+.saadin--pois .saadin__yli{display:block}
+@media (prefers-reduced-motion: no-preference){
+  .saadin{transition:color .15s ease,background .15s ease,border-color .15s ease}
+}
+/* ⚠️ PIILOTETAAN, EI POISTETA. «Näytä tekstit» tuo saman sisällön
+   takaisin ilman että tarina pitäisi rakentaa uudelleen, ja
+   ruudunlukija lukee sen yhä. */
+.arkki--ei-tekstia .tarina,
+.arkki--ei-tekstia .koukku{display:none}
