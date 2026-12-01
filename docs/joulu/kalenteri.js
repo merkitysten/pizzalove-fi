@@ -180,6 +180,15 @@ function nyt() {
   return new Date();
 }
 
+/* Monesko joulukuuta tanaan on; 0 muina kuukausina. ⚠️ Yksi lahde:
+   sama lauseke oli kirjoitettuna kahteen paikkaan, ja kolmas kopio oli
+   juuri syntymassa. `nyt()` tottelee `?paiva=N`:aa, joten tama on myos
+   testattavissa ilman kellon siirtamista. */
+function joulukuunPaiva() {
+  var n = nyt();
+  return n.getMonth() === 11 ? n.getDate() : 0;
+}
+
 function avautunut(paiva) {
   if (kaikkiAuki() || tila.avatut.indexOf(paiva) >= 0) return true;
   var n = nyt();
@@ -397,7 +406,7 @@ function piirraLauta() {
   Array.prototype.slice.call(kehys.querySelectorAll('.luukku'))
     .forEach(function (e) { e.remove(); });
 
-  var tanaan = nyt().getMonth() === 11 ? nyt().getDate() : 0;
+  var tanaan = joulukuunPaiva();
   T.paikat.forEach(function (p) {
     var nappi = document.createElement('button');
     nappi.className = 'luukku';
@@ -435,7 +444,7 @@ function piirraLauta() {
 /* «Missä tämän päivän luukku on?» — luukut ovat tarkoituksella pieniä,
    joten etsimisestä on päästävä myös eteenpäin. */
 function naytaVihje() {
-  var tanaan = nyt().getMonth() === 11 ? nyt().getDate() : 0;
+  var tanaan = joulukuunPaiva();
   var kohde = null;
   T.paikat.forEach(function (p) {
     if (!avautunut(p.paiva)) return;
@@ -1691,6 +1700,31 @@ function koeAjo() {
     naytaOpastus();
     vaite(opastusIkkuna.open === false, 'opastus aukeaa toisellakin käynnillä');
     if (opastusIkkuna.close) opastusIkkuna.close();
+
+    /* ⚠️ VANHAN RUUDUN NÄHNEET SAAVAT UUDEN KERRAN 2.12. ALKAEN.
+       📐 Mitattu 1.12.2026: ruutu muistetaan laitekohtaisesti, joten
+       1.12. pelanneet eivät olisi nähneet Basson tervehdystä koskaan —
+       uusi sisältö olisi jäänyt vain uusille laitteille. Päivämäärä
+       teeskennellään `?paiva=N`:lla, ei kelloa siirtämällä. */
+    var haku5c = par.get;
+    function paivana(n, mita) {
+      par.get = function (k) { return k === 'paiva' ? String(n) : haku5c.call(par, k); };
+      try { mita(); } finally { par.get = haku5c; }
+    }
+    tila.opastus = { tervetuloa: true };
+    paivana(1, naytaOpastus);
+    vaite(opastusIkkuna.open === false,
+          'uusi aloitusruutu hyppäsi esiin jo 1. joulukuuta');
+    if (opastusIkkuna.close) opastusIkkuna.close();
+    paivana(2, naytaOpastus);
+    vaite(opastusIkkuna.open === true,
+          'vanhan ruudun nähnyt ei saa uutta aloitusruutua 2. joulukuuta');
+    if (opastusIkkuna.close) opastusIkkuna.close();
+    // Ja vain kerran: toisella kerralla se ei enää tule.
+    paivana(3, naytaOpastus);
+    vaite(opastusIkkuna.open === false,
+          'uusi aloitusruutu tulee useammin kuin kerran');
+    if (opastusIkkuna.close) opastusIkkuna.close();
     tila.opastus = pOpastus;
   }
 
@@ -2937,9 +2971,29 @@ function lisaaTervehdysNappi() {
   });
 }
 
+/* ⚠️ UUSI ALOITUSRUUTU NAYTETAAN KERRAN MYOS NIILLE, JOTKA OVAT JO
+   KAYNEET (Marko 1.12.2026). Ruutu muistetaan laitekohtaisesti, joten
+   1.12. pelanneet eivat olisi nahneet Basson tervehdysta eivatka
+   kuulleet sita koskaan — uusi sisalto olisi jaanyt vain uusille
+   laitteille.
+
+   Ehto on paivamaara eika pelkka uusi lippu, jotta ruutu ei hyppaa
+   kesken illan niiden eteen, jotka avasivat luukun 1 juuri aamulla.
+
+   ⛔ Alä poista `tervetuloa`-lipun kirjausta: muu koodi lukee sita, ja
+   pelkka `tervetuloa2` tekisi vanhasta lipusta hiljaa merkityksettoman. */
+var TERVEHDYS_LIPPU = 'tervetuloa2';
+
+function opastusNahty() {
+  if (tila.opastus[TERVEHDYS_LIPPU]) return true;
+  if (!tila.opastus.tervetuloa) return false;
+  // Vanha ruutu nahty: uusi tulee kerran 2. joulukuuta tai sen jalkeen.
+  return joulukuunPaiva() < 2;
+}
+
 function naytaOpastus() {
   var ikkuna = document.getElementById('opastus');
-  if (!ikkuna || tila.opastus.tervetuloa) return;
+  if (!ikkuna || opastusNahty()) return;
   /* Marraskuussa toinen rivi kertoo milloin aloitetaan — sama ehto kuin
      kuvan alla olevalla rivillä (A5), luettuna samasta funktiosta. */
   var rivi = document.getElementById('opastusRivi');
@@ -2948,6 +3002,7 @@ function naytaOpastus() {
   }
   lisaaTervehdysNappi();
   merkitseOpastus('tervetuloa');
+  merkitseOpastus(TERVEHDYS_LIPPU);
   if (ikkuna.showModal) ikkuna.showModal();
   else ikkuna.setAttribute('open', '');
   // Taustan napautus sulkee, kuten valikossa.
