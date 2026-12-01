@@ -566,14 +566,18 @@ body{
    Kosketusalue on 44 px, koska se on alaraja ja koska se on jo kertaalleen
    paatetty (P21, 30.11.) — mutta SE EI OLE SE, MIKA NAKYY ISONA. Isolta
    nakyy paksu kultareunus, tumma tayttö ja varjo. Nappi on siis yha
-   44 x 44, ja piirretty ympyra on 36 px ohuemmalla reunuksella. */
+   44 x 44, ja piirretty ympyra on 32 px ohuemmalla reunuksella.
+   ⚠️ 32 px on raja, johon merkki viela mahtuu hengittaen: sita
+   pienemmaksi menee vain kutistamalla myos ✕:aa, jolloin se alkaa
+   nayttaa pisteelta eika sulkemiselta. Kosketusalue EI saa pienentya
+   mukana — se on 44 px, ja `joulukoe` mittaa sen joka ajolla. */
 .arkki__sulku button{width:44px;height:44px;border:0;padding:0;margin:8px 8px 0;
   background:none;box-shadow:none;position:relative;cursor:pointer;
   font-size:0;color:transparent;line-height:0}
 .arkki__sulku button::after{content:'✕';position:absolute;left:50%;top:50%;
-  width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%;
+  width:32px;height:32px;transform:translate(-50%,-50%);border-radius:50%;
   border:1.5px solid rgba(217,164,65,.8);background:#1a1030;color:#f6c862;
-  font-size:17px;line-height:1;display:flex;align-items:center;
+  font-size:15px;line-height:1;display:flex;align-items:center;
   justify-content:center;box-shadow:0 3px 9px rgba(0,0,0,.3)}
 .arkki__sulku button:focus-visible{outline:3px solid #f6c862;outline-offset:-2px;
   border-radius:50%}
