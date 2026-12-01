@@ -381,6 +381,8 @@ Kalenterikansion `aanet/`-kansiossa valmiina, käsitelty (P37): `luukku-01-a`, `
 - Rivi "Päivän luukku kimaltelee isossa kuvassa." pois (P41.1). Valikkorivi "Valikko löytyy oikean yläkulman lyhdystä." pienemmällä ja himmeämmällä.
 - **Aloita-nappi** kevyemmäksi: matalampi (noin 52 px), pienempi kirjasin, ohut tai ei lainkaan alavarjoa. Nyt se on paksu ja kolmiulotteinen.
 
+**P42. Tyylisäännöt (Marko 1.12. klo 23.20).** Kalenterin kaikki ruudut, napit, kuvakkeet ja ruututekstit tehdään tiedoston `sisalto/tarina/32_Kalenterin_tyylisaannot.md` mukaan. Code käy sen kohdan 9 tarkistuslistan läpi ennen kuin näyttää uuden ruudun Markolle. Lisäksi vastaukset Coden kysymyksiin (31_P39_P41_tehty_Codelta.md): täyteäänet ja {TOIVEPIZZA} **arvojärjestyksessä** (P36 pätee; P41.5:n "valintajärjestys" oli koordinaattorin lipsahdus). Ison kuvan rajaus: Markon päätös.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

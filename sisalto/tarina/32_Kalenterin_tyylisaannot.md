@@ -1,0 +1,73 @@
+# Kalenterin tyylisäännöt (Joulupizzan salaisuus)
+
+Koordinaattori 1.12.2026 Markon pyynnöstä. Nämä säännöt koskevat jokaista luukkua, ruutua ja tehtävää. Kun teet uuden elementin, katso ensin täältä. Jos jokin ei sovi sääntöön, kysy ennen kuin keksit uuden tyylin. Säännöt syntyivät P39–P41b-korjauksista, ettei samoja asioita tarvitse korjata uudelleen.
+
+## 1. Värit
+
+| rooli | väri |
+|---|---|
+| yö, tummat paneelit ja pyöreät napit | tummanvioletti (`--tausta` #140f1c ja aloitusruudun paneelin violetti) |
+| korostus, reunukset, kuvakkeet, päänappi | kulta (`--kulta` #FFC53D, otsikot #f6c862) |
+| päivämäärälappu | oranssi (`--oranssi` #EE7203) |
+| tarina-arkki | lämmin kerma, teksti `--musta` |
+| täytteet | aina täytteen oma valokiven väri (sama kuin lyhdyssä): oliivi musta, tomaatti punainen, ananas keltainen, sinihomejuusto sininen, katkarapu oranssi, munakoiso violetti, rucola vihreä, herkkusieni ruskea, kinkku pinkki, kala turkoosi |
+
+Ei mustia, harmaita tai sinisiä nappeja. Ei uusia värejä ilman kysymistä.
+
+## 2. Napit (vain nämä kolme)
+
+1. **Päänappi:** kultainen pilleri, tumma teksti, Poppins lihava. Matala (noin 48–52 px), ohut tai ei alavarjoa. Yksi päänappi ruudussa.
+2. **Varanappi:** pieni, hillitty tekstilinkki (esim. "Näytä, miten tarina jatkuu", "Aloita alusta"). Ei koskaan kilpaile päänapin kanssa.
+3. **Pyöreä kuvakenappi:** tummanvioletti, kultainen reunus, kultainen SVG-kuvake, vähintään 44 × 44 px. Sulkemisnappi, ääni- ja tekstikytkin. Pois-tila: himmeä kuvake ja vinoviiva. Teksti vain aria-labelissa.
+
+Poikkeus: kuuntelunappi aloitusruudussa on kultareunainen pilleri, jossa on kuvake ja teksti "Kuuntele Bassoa".
+
+## 3. Kuvakkeet
+
+Omat SVG-kuvakkeet lyhdyn tyyliin: kultainen viiva, pyöreät päät, tarvittaessa lämmin täyttö. **Ei emojeita eikä valmiita kuvakekirjastoja.** Aiheet tarinasta: kaiutin, kirjepaperi, lyhty.
+
+## 4. Sijoittelu
+
+- Ohjaimet eivät mene kuvituksen päälle, koska kuvan kohdat ovat tehtäviä (esim. luukun 2 pahvinpala oikeassa alakulmassa). Ainoa poikkeus on sulkemisnappi oikeassa yläkulmassa.
+- Luukun ohjaimet ovat päivämäärälapun rivillä oikealla.
+- Sulkemisnappi ei saa peittää otsikkoa tai tekstiä: varaa tilaa oikealle.
+- Ei kahta ohjainta vierekkäin tekstipalstan sivussa, koska se kaventaa tekstiä.
+
+## 5. Tasaus ja typografia
+
+- **Tarina-arkki:** vasen tasaus, Poppins, vähintään 17 px, rivinväli noin 1,6.
+- **Ponnahdusruudut** (aloitus, valikon otsikot): kaikki keskitetty, ei sekatasausta.
+- Otsikot kultaisella tummalla pohjalla tai mustalla kermalla, lihava.
+- Toissijainen tieto (esim. valikkorivi) pienempänä ja himmeämpänä, ei omana otsikkonaan.
+
+## 6. Tekstit ruudulla (mikroteksti)
+
+- Lyhyt, konkreettinen ja tarinan äänellä. Yksi asia kerrallaan.
+- Tehtävän ohje kertoo, mitä lapsi tekee, ja liittyy tarinaan: "Kerro Bassolle toivetäytteesi.", ei "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta."
+- **Ei selittäviä tai vakuuttelevia lisälauseita** ("ei rajoja", "ei oikeaa vastausta", "tämä on turvallista"). Jos lause kertoo jotain, minkä lapsi näkee muutenkin, se jätetään pois.
+- Ei sanoja, jotka sekoittuvat tarinan esineisiin (esim. "valo" muussa kuin lyhdyn merkityksessä).
+- Napin teksti on verbi tai lyhyt kutsu: "Aloita", "Valmis".
+- Hahmojen palautteet ovat repliikkejä ja puhuja nimetään: "– Seitsemänkin on järkevä! Poksi sanoi. – …"
+- Kalenteri ei arvioi lasta: ei "väärin", ei rastia. Oikean vastauksen saa tunnustaa ("Sinä hoksasit…").
+- Ei ajatusviivoja (–, —) ruudun ohjeteksteissä; repliikkiviiva on sallittu.
+- Kaikki tekstit positiivisia.
+
+## 7. Kuvat
+
+- Kuvat ovat tekstittömiä, paitsi otsikkokirjaimet ja somekuvat. Kylttien tekstit tulevat koodista.
+- Pizzoilla ei ole kasvoja.
+
+## 8. Liike ja ajoitus
+
+- Päivän luukun kimallus alkaa 8 sekunnin päästä (lapsi saa etsiä ensin).
+- Ei automaattista äänen toistoa ennen lapsen napautusta.
+- Kaikelle liikkeelle `prefers-reduced-motion`-vaihtoehto.
+
+## 9. Tarkistus ennen kuin näytät Markolle
+
+1. Onko jokainen nappi jokin kohdan 2 kolmesta?
+2. Onko kuvakkeet SVG, ei emojeita?
+3. Onko tasaus yhtenäinen?
+4. Peittääkö mikään ohjain otsikkoa, tekstiä tai tehtävän kohdetta kuvassa?
+5. Läpäiseekö jokainen ruudun teksti kohdan 6?
+6. Kuvakaappaus puhelimen koossa (375 × 812).
