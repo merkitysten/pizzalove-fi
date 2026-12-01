@@ -14,6 +14,8 @@ Pizzatehtaalla oli ennen ollut niin hauskaa, että joskus apinat nauroivat pizza
 
 Mutta tänä joulukuun aamuna kaikki oli toisin.
 
+Kaikkialla oli pimeää ja kylmää.
+
 Kuljetushihnat seisoivat, joulukoristeet roikkuivat kuivuneina ja tehtaan putkista tuprusi kummallista violettia savua.
 
 Apinat kyräilivät toisiaan. Pizzalaatikot pitivät kansistaan tiukasti kiinni. Täytesäkkeihin oli ilmestynyt riippulukkoja.
@@ -28,7 +30,11 @@ Apina ei tosin yltänyt siihen enää itsekään.
 
 Poksi pomppasi esiin laatikkopinon takaa.
 
-Basso oli löytänyt varastosta vanhan lyhdyn. Siinä oli paikka kymmenelle pienelle pizzakivelle, jokaisella oma värinsä, mutta vain seitsemän oli jäljellä.
+– Täällä on niin pimeää, etten näe omaa häntääni, Basso sanoi.
+
+Basso oli löytänyt varastosta vanhan lyhdyn. Hän yritti sytyttää sen, mutta lyhty pysyi pimeänä. Siinä oli paikka kymmenelle pienelle pizzakivelle, jokaisella oma värinsä, mutta vain seitsemän oli jäljellä.
+
+– Ehkä se syttyy vasta, kun kaikki kivet ovat paikoillaan, Poksi sanoi.
 
 – Nehän ovat samanvärisiä kuin täytteet! Basso huomasi. – Montako puuttuu, Poksi?
 

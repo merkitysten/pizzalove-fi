@@ -283,6 +283,14 @@ Päivitetty samat paikat kuin P26:ssa (tarina.js v=20261201d).
 Aiemmin "Joulu on peruttu!". Nimi on lähes Kannen repliikki ("Onko joulukin siis peruttu?"): huhu syntyy kysymyksestä, ja luukussa 18 Kansi sanoo "Minä vain kysyin." Vaihdettu: käsikirjoitus (molemmat), `tarina.js` otsikko (julkinen ja docs, v=20261201e), lukukäsikirjoitus, äänitysohje, somekuva `luukku-02_some.jpg`, englanninkielinen käännös ("Is Christmas Cancelled?") ja nimitaulukko (https://claude.ai/artifact/YMZE9d7ipawFUcZvWPNXok). Äänitysohjeessa osan `luukku-02-c` loppu on nyt Lootan repliikki (P26b).
 Luukkujen 6, 11 ja 18 nimiehdotukset odottavat Markon päätöstä (nimitaulukko).
 
+**P28. Luukku 1: miksi lyhty pitää saada loistamaan (Marko 1.12. klo 7.36).**
+Ongelma sanotaan ääneen ennen lapsen vuoroa: tehdas on pimeä, lyhty ei syty, koska kiviä puuttuu, ja kun lapsi löytää kivet, valo syttyy ja tutkiminen voi alkaa. Lisätyt kohdat:
+- "Mutta tänä joulukuun aamuna kaikki oli toisin." perään: "Kaikkialla oli pimeää ja kylmää." (Markon muotoilu)
+- "Poksi pomppasi esiin laatikkopinon takaa." perään: "– Täällä on niin pimeää, etten näe omaa häntääni, Basso sanoi."
+- Lyhtykappaleeseen: "Hän yritti sytyttää sen, mutta lyhty pysyi pimeänä."
+- Lyhtykappaleen perään: "– Ehkä se syttyy vasta, kun kaikki kivet ovat paikoillaan, Poksi sanoi."
+Päivitetty: käsikirjoitus (molemmat), `tarina.js` (julkinen ja docs, v=20261201f), lukukäsikirjoitus, englanninkielinen käännös ja luukun 1 somepäivitys (ei lukua "kolme", koska se on lapsen vastaus).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
