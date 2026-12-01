@@ -442,7 +442,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.</p><p><strong>JOULUPIZZAA EI VOIDA VALMISTAA.</strong></p><p>Pizzalaatikko Kansi luki kyltin kahteen kertaan.</p><p>– Onko joulukin siis peruttu?</p><p>Basso tuijotti kylttiä suu auki.</p><p>– Joulu peruttu?! Eihän joulua voi perua! Minulla on jo joulunälkä!</p><p>Basso kaivoi taskustaan rypistyneen paperin. Siinä luki: <em>Rakas joulupukki. Toivon jouluksi pizzaa, jossa on…</em> Loppu puuttui.</p><p>– En ole vielä keksinyt, mitä siihen tulee, Basso huokaisi.</p><p>Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.</p><p>– Entä sinä? Millaisen pizzan sinä toivoisit jouluksi?</p>"
+     "html": "<p>Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.</p><p><strong>JOULUPIZZAA EI VOIDA VALMISTAA.</strong></p><p>Poksi luki kyltin kahteen kertaan.</p><p>– Onko joulukin siis peruttu?</p><p>Basso tuijotti kylttiä monttu auki.</p><p>– Joulu peruttu?! Eihän joulua voi perua! Minulla on jo joulunälkä!</p><p>Basso kaivoi taskustaan rypistyneen paperin. Siinä luki: <em>Rakas joulupukki. Toivon jouluksi pizzaa, jossa on…</em> Loppu puuttui.</p><p>– Olin tämänkin jo aloittanut. En vain ole vielä keksinyt, mitä siihen laittaisin, Basso huokaisi.</p><p>Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.</p><p>– Kerro sinä. Millaisen pizzan sinä toivoisit jouluksi?</p>"
     },
     {
      "ohje": "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta.",
@@ -452,7 +452,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Basso raapusti täytteet kirjeeseensä ja luki ne haaveillen ääneen.</p><p><em>Rakas joulupukki. Toivon jouluksi pizzaa, jossa on {TOIVEPIZZA}.</em></p><p>– Nam, onpa herkulliset täytteet! Basso huokaisi. – Tuota en olisi itse keksinyt. Kiitos vinkistä!</p><p>Pizzalaatikko Loota saapui juosten.</p><p>– Joulupizzan resepti on kadonnut!</p><p>Tehtaan vanhimmassa kaapissa oli aina säilytetty salaista joulureseptiä. Sen avulla oli joka vuosi valmistettu joulun rakastetuimmat pizzat.</p><p>Nyt kaappi oli tyhjä.</p><p>Lattialla näkyi vain jauhoisia jälkiä.</p><p>Basso tutki jälkiä tarkasti.</p><p>Ne muodostivat kummallisen lukujonon. Ensimmäisessä ryhmässä oli yksi jälki, seuraavassa kaksi ja sitten neljä. Seuraavan ryhmän päällä lojui repaleinen pahvinpala.</p><p>– Montako jälkeä pahvinpalan alla on? Basso mietti.</p>"
+     "html": "<p>Basso raapusti täytteet kirjeeseensä ja luki ne haaveillen ääneen.</p><p><em>Rakas joulupukki. Toivon jouluksi pizzaa, jossa on {TOIVEPIZZA}.</em></p><p>– Nam, onpa herkulliset täytteet! Basso hekumoi. – Tuota pizzaa en olisi itse keksinyt. Kiitos vinkistä!</p><p>Pizzalaatikko Loota saapui juosten paikalle.</p><p>– Joulupizzan resepti on kadonnut!</p><p>Tehtaan ylväässä sinisessä kaapissa oli aina säilytetty salaista joulureseptiä. Sen avulla oli joka vuosi valmistettu joulun rakastetuimmat pizzat.</p><p>Mutta nyt kaappi oli tyhjä.</p><p>Lattialla, kaapin juurella näkyi vain jauhoisia kengänjälkiä.</p><p>Basso, Poksi ja Loota tutkivat jälkiä tarkasti.</p><p>Ne muodostivat kummallisia joukkoja, ja vähän matkan päässä niistä lojui repaleinen pahvinpala.</p><p>– Voi voi, siinäkin lojuu hyvä vanha pala. Parempi ottaa se talteen, Loota sanoi ja kurotti jo nostamaan sitä.</p><p>– Odota! Poksi sanoi. – Huomaatteko?</p><p>– Ai huomaammeko mitä? Basso kysyi.</p><p>– Jäljet ovat merkki. Niillä on sääntö, Poksi sanoi.</p><p>– Siis haluaako joku kertoa meille jotain – kengänjäljillä? Loota kysyi epäluuloisena.</p><p>– Hetkinen, nyt taidan hoksata! Basso sanoi. – Ensin on yksi, sitten kaksi ja sitten neljä, joten seuraavana täytyy olla…</p>"
     },
     {
      "ohje": "Valitse ennusteesi ja nosta sitten pahvinpala.",
@@ -479,7 +479,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Pahvinpalan alla oli kahdeksan jälkeä. Niistä jäljet jatkuivat kohti tehtaan vanhimpia portaita.</p><p>Kansi kalpeni.</p><p>– Tuolla ylhäällä asuu Pahvi.</p><p>– Kuka Pahvi? Basso kysyi.</p><p>– Etkö sinä muka tiedä?!</p><p>Kansi kallistui lähemmäksi.</p><p>– Se vanha laatikko, jota kaikki pelkäävät.</p><p>– Kaikki tietävät, että Pahvi on paha. Se on varmasti vienyt reseptin, Loota kuiskasi.</p>"
+     "html": "<p>Loota nosti pahvinpalan. Sen alla oli kahdeksan jälkeä. Ne osoittivat kohti vintille vieviä portaita.</p><p>Poksi kalpeni.</p><p>– Tuolla ylhäällä asuu Pahvi.</p><p>– Eih, älä sano sitä, voihkaisi Loota.</p><p>– Kuka Pahvi? Basso kysyi.</p><p>– Nonni, Loota vaikeroi.</p><p>– Etkö sinä muka tiedä, kuka Pahvi on?!</p><p>Poksi kallistui lähemmäksi.</p><p>– Hän on tehtaan vanhin laatikko, jota kaikki pelkäävät.</p><p>– Pelkäävät, miksi? Basso kysyi.</p><p>– Pe-pe-pe-pelkäävät, koska Pahvi on pa-pa-pa-paha. Hän on varmasti vienyt reseptin, Loota kuiskasi.</p>"
     },
     {
      "laji": "koukku",

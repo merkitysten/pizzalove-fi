@@ -86,21 +86,21 @@ Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.
 
 **JOULUPIZZAA EI VOIDA VALMISTAA.**
 
-Pizzalaatikko Kansi luki kyltin kahteen kertaan.
+Poksi luki kyltin kahteen kertaan.
 
 – Onko joulukin siis peruttu?
 
-Basso tuijotti kylttiä suu auki.
+Basso tuijotti kylttiä monttu auki.
 
 – Joulu peruttu?! Eihän joulua voi perua! Minulla on jo joulunälkä!
 
 Basso kaivoi taskustaan rypistyneen paperin. Siinä luki: *Rakas joulupukki. Toivon jouluksi pizzaa, jossa on…* Loppu puuttui.
 
-– En ole vielä keksinyt, mitä siihen tulee, Basso huokaisi.
+– Olin tämänkin jo aloittanut. En vain ole vielä keksinyt, mitä siihen laittaisin, Basso huokaisi.
 
 Basso nosti lyhdyn silmiensä tasalle ja kurkisti sen valoon.
 
-– Entä sinä? Millaisen pizzan sinä toivoisit jouluksi?
+– Kerro sinä. Millaisen pizzan sinä toivoisit jouluksi?
 
 [[LAPSEN VUORO: Lapsi kokoaa oman toivepizzansa kymmenestä täytteestä. Ei rajoja, ei arvoja, ei oikeaa vastausta. Kalenteri muistaa valinnan.]]
 
@@ -108,41 +108,57 @@ Basso raapusti täytteet kirjeeseensä ja luki ne haaveillen ääneen.
 
 *Rakas joulupukki. Toivon jouluksi pizzaa, jossa on {TOIVEPIZZA}.*
 
-– Nam, onpa herkulliset täytteet! Basso huokaisi. – Tuota en olisi itse keksinyt. Kiitos vinkistä!
+– Nam, onpa herkulliset täytteet! Basso hekumoi. – Tuota pizzaa en olisi itse keksinyt. Kiitos vinkistä!
 
-Pizzalaatikko Loota saapui juosten.
+Pizzalaatikko Loota saapui juosten paikalle.
 
 – Joulupizzan resepti on kadonnut!
 
-Tehtaan vanhimmassa kaapissa oli aina säilytetty salaista joulureseptiä. Sen avulla oli joka vuosi valmistettu joulun rakastetuimmat pizzat.
+Tehtaan ylväässä sinisessä kaapissa oli aina säilytetty salaista joulureseptiä. Sen avulla oli joka vuosi valmistettu joulun rakastetuimmat pizzat.
 
-Nyt kaappi oli tyhjä.
+Mutta nyt kaappi oli tyhjä.
 
-Lattialla näkyi vain jauhoisia jälkiä.
+Lattialla, kaapin juurella näkyi vain jauhoisia kengänjälkiä.
 
-Basso tutki jälkiä tarkasti.
+Basso, Poksi ja Loota tutkivat jälkiä tarkasti.
 
-Ne muodostivat kummallisen lukujonon. Ensimmäisessä ryhmässä oli yksi jälki, seuraavassa kaksi ja sitten neljä. Seuraavan ryhmän päällä lojui repaleinen pahvinpala.
+Ne muodostivat kummallisia joukkoja, ja vähän matkan päässä niistä lojui repaleinen pahvinpala.
 
-– Montako jälkeä pahvinpalan alla on? Basso mietti.
+– Voi voi, siinäkin lojuu hyvä vanha pala. Parempi ottaa se talteen, Loota sanoi ja kurotti jo nostamaan sitä.
+
+– Odota! Poksi sanoi. – Huomaatteko?
+
+– Ai huomaammeko mitä? Basso kysyi.
+
+– Jäljet ovat merkki. Niillä on sääntö, Poksi sanoi.
+
+– Siis haluaako joku kertoa meille jotain – kengänjäljillä? Loota kysyi epäluuloisena.
+
+– Hetkinen, nyt taidan hoksata! Basso sanoi. – Ensin on yksi, sitten kaksi ja sitten neljä, joten seuraavana täytyy olla…
 
 [[LAPSEN VUORO: Lapsi ennustaa, montako jälkeä seuraavassa ryhmässä on. Sitten lapsi napauttaa pahvinpalaa, ja avautuu lähikuva, jossa pahvinpala on nostettu ja sen alta paljastuu kahdeksan jäljen ryhmä. Sarjaa 1, 2, 4 voi jatkaa monella järkevällä säännöllä. Jos lapsi ennusti seitsemän, Poksi sanoo: ”Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.” Muu luku: ”Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla.” Ei koskaan väärin-palautetta.]]
 
-Pahvinpalan alla oli kahdeksan jälkeä. Niistä jäljet jatkuivat kohti tehtaan vanhimpia portaita.
+Loota nosti pahvinpalan. Sen alla oli kahdeksan jälkeä. Ne osoittivat kohti vintille vieviä portaita.
 
-Kansi kalpeni.
+Poksi kalpeni.
 
 – Tuolla ylhäällä asuu Pahvi.
 
+– Eih, älä sano sitä, voihkaisi Loota.
+
 – Kuka Pahvi? Basso kysyi.
 
-– Etkö sinä muka tiedä?!
+– Nonni, Loota vaikeroi.
 
-Kansi kallistui lähemmäksi.
+– Etkö sinä muka tiedä, kuka Pahvi on?!
 
-– Se vanha laatikko, jota kaikki pelkäävät.
+Poksi kallistui lähemmäksi.
 
-– Kaikki tietävät, että Pahvi on paha. Se on varmasti vienyt reseptin, Loota kuiskasi.
+– Hän on tehtaan vanhin laatikko, jota kaikki pelkäävät.
+
+– Pelkäävät, miksi? Basso kysyi.
+
+– Pe-pe-pe-pelkäävät, koska Pahvi on pa-pa-pa-paha. Hän on varmasti vienyt reseptin, Loota kuiskasi.
 
 [[KOUKKU]]
 
