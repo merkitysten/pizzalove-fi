@@ -99,6 +99,15 @@ def osa1():
     tulos = subprocess.run(aja, capture_output=True, text=True)
     if tulos.returncode != 0:
         virheet.append('kasikirjoitus ei lapaise tarkistusta:\n' + tulos.stdout.strip())
+    # ⚠️ VASTAAKO `tarina.js` KASIKIRJOITUSTA? Tiedostoa muokataan kasin,
+    # ja 1.12.2026 kolme Markon korjausta oli jaanyt VAIN siihen: kuka
+    # tahansa, joka ajaa generaattorin, olisi kumonnut ne — ja generaattori
+    # olisi kertonut onnistuneensa. Kumottu ei nay missaan.
+    vert = subprocess.run([sys.executable, os.path.join(TANNE, 'tarina.py'),
+                           '--vertaa'], capture_output=True, text=True)
+    if vert.returncode != 0:
+        virheet.append('tarina.js ja kasikirjoitus ovat eri mielta:\n'
+                       + '\n'.join(vert.stdout.strip().splitlines()[-13:]))
     # ⚠️ TARKISTIN JOTA EI AJETA EI OLE TARKISTIN. `kuvan_tila`n itsetesti
     # on `tarina.py`:n sisalla, ja ilman tata rivia se olisi komento jota
     # kukaan ei muista antaa — juuri se kerros, jossa taman projektin

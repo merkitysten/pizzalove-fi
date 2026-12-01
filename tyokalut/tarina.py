@@ -28,6 +28,7 @@ valmistuvat; ilman kuvaa luukku nayttaa rajauksen vaihekuvasta. Mutta
 Ajo:
     python3 tyokalut/tarina.py                 tarkista + rakenna
     python3 tyokalut/tarina.py --vain-tarkista ei kirjoita mitaan
+    python3 tyokalut/tarina.py --vertaa        vastaako tarina.js kasikirjoitusta
     python3 tyokalut/tarina.py --itsetesti      kuvan_tila, 8 vaitetta
     python3 tyokalut/tarina.py --pakota        muunna kuvat uudelleen
 """
@@ -433,7 +434,7 @@ def kuvat_kuntoon(paivat, tehtavat, lahde, pakota):
 
 # ------------------------------------------------------------------ kirjoitus
 
-def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
+def rakenna(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
     luukut = []
     for p in sorted(paivat, key=lambda x: x['paiva']):
         tehtava_lista = list(tehtavat['luukut'][str(p['paiva'])])
@@ -501,13 +502,46 @@ def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
         'paikat': tehtavat['luukkupaikat'],
         'luukut': luukut,
     }
-    teksti = ('/* Generoitu: tyokalut/tarina.py. Ala muokkaa kasin.\n'
-              '   Lahde: sisalto/tarina/kasikirjoitus.md + tehtavat.json */\n'
-              'window.TARINA = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
+    return ('/* Generoitu: tyokalut/tarina.py. Ala muokkaa kasin.\n'
+            '   Lahde: sisalto/tarina/kasikirjoitus.md + tehtavat.json */\n'
+            'window.TARINA = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
+
+
+def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
+    teksti = rakenna(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat)
     os.makedirs(SIVU, exist_ok=True)
     with open(KOHDE, 'w', encoding='utf-8') as f:
         f.write(teksti)
     return len(teksti)
+
+
+def vertaa(teksti):
+    """Vastaako levylla oleva `tarina.js` kasikirjoitusta?
+
+    ⚠️ TAMA OLI ELAVA VIKA (1.12.2026). `tarina.js`:aa on muokattu kasin —
+    se on tyonjako, ei vahinko — mutta kolme Markon korjausta oli jaanyt
+    VAIN siihen: luukun 6 repliikki ja luukkujen 11 ja 18 otsikot. Kuka
+    tahansa, joka ajaa taman generaattorin, olisi kumonnut ne, ja
+    generaattori olisi raportoinut onnistuneensa. Kirjoitettu nakyy,
+    kumottu ei.
+
+    Ei kirjoita mitaan. Palauttaa listan eroavista riveista."""
+    if not os.path.isfile(KOHDE):
+        return ['%s puuttuu kokonaan' % os.path.relpath(KOHDE, JUURI)]
+    with open(KOHDE, encoding='utf-8') as f:
+        levylla = f.read()
+    if levylla == teksti:
+        return []
+    import difflib
+    erot = []
+    for rivi in difflib.unified_diff(levylla.splitlines(), teksti.splitlines(),
+                                     'tarina.js (levylla)', 'kasikirjoitus.md',
+                                     n=0, lineterm=''):
+        if rivi.startswith(('---', '+++', '@@')):
+            continue
+        suunta = 'levylla  ' if rivi.startswith('-') else 'lahteessa'
+        erot.append('%s %s' % (suunta, rivi[1:].strip()[:150]))
+    return erot
 
 
 def itsetesti():
@@ -557,6 +591,7 @@ def main():
 
     pakota = '--pakota' in sys.argv
     vain = '--vain-tarkista' in sys.argv
+    vain_vertaa = '--vertaa' in sys.argv
 
     with open(KASIKIRJOITUS, encoding='utf-8') as f:
         lahde = f.read()
@@ -601,6 +636,17 @@ def main():
     if puuttuu:
         print('       ilman omaa kuvaa: %s (naytetaan rajaus vaihekuvasta)'
               % ', '.join(str(x) for x in puuttuu))
+
+    if vain_vertaa:
+        erot = vertaa(rakenna(paivat, tehtavat, vaihekuvat, paivakuvat,
+                              jalkeenkuvat, tkuvat))
+        print('Vertailu: %s'
+              % ('🔴 %d eroavaa rivia — kasin tehty muutos on VAIN '
+                 'tarina.js:ssa, ja seuraava ajo kumoaa sen' % len(erot)
+                 if erot else 'OK (tarina.js vastaa kasikirjoitusta)'))
+        for x in erot[:12]:
+            print('   ' + x)
+        return 1 if (erot or kuvavirheet) else 0
 
     koko = kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat)
     print('Kirjoitettu: %s (%.1f kt)' % (os.path.relpath(KOHDE, JUURI), koko / 1024.0))
