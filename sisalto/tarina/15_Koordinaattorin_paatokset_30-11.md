@@ -266,6 +266,9 @@ Koordinaattori katsoi https://pizzalove.fi/fi/ puhelinkoossa: etusivun joulubann
 1. Somekuvan alateksti on muotoa "#N Luukun nimi" (esim. "#1 Viimeinen valo"), ei "LUUKKU N". Nimi luetaan käsikirjoituksen otsikosta `## N. joulukuuta – Nimi`. Skripti `some_postaukset/tee_somekuva.sh` v2 tekee tämän: fontti VAG Rounded, kultainen, 96 pt, pienenee leveyden mukaan (min 72 pt), sen jälkeen kahdelle riville. Luukut 1–7 on tehty uudelleen; vanhat versiot ovat kansiossa `some_postaukset/_tyotiedostot/vanhat_LUUKKU-N/`.
 2. Käsikirjoituksesta on tehty englanninkielinen käännös jaettavaksi (Markon kv-hanke): Claude Docs "PIZZA LOVE – The Secret of the Christmas Pizza (English script)", https://claude.ai/artifact/29oqo3MzTXNVFnKxZhChch. Britannian englanti. Nimet: Basso, Poksi ja PIZZ-0 ennallaan; Pahvi = Cardboard, Kansi = Lid, Loota = Boxy; pizzakivet = pizza gems; kokin "Ohjeen mukaan!" = "Just as the recipe says!" ja "Toiveen mukaan!" = "Just as you wish!"; joulupukki = Father Christmas. Itse kalenteri pysyy suomenkielisenä. Kun suomenkielinen käsikirjoitus muuttuu, käännös päivitetään vastaavasti.
 
+**P25. Osien nimet eivät näy lapselle (Marko 1.12. klo 7.12).**
+Osien otsikot ("OSA I – AHNEUDEN VARJO" jne.) ja tunnetilarivit ovat suunnitteluvaiheen merkintöjä. Ne säilyvät käsikirjoituksessa, mutta kalenterin luukussa näkyy vain päivämäärä ja luukun nimi. Koordinaattori poisti `osamerkki`-rivin `kalenteri.js`:stä (julkinen ja docs, v=20261201c); `tarina.js`:n `osa`-kenttä saa jäädä dataan. Englanninkielisestä käännöksestä poistettiin tunnetilarivit; osien otsikot jäivät lukijan avuksi.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

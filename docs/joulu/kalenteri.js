@@ -613,14 +613,12 @@ function otsikkoOsa(l) {
   var merkki = document.createElement('span');
   merkki.className = 'paivamerkki';
   merkki.textContent = l.paiva + '. joulukuuta';
-  var osa = document.createElement('span');
-  osa.className = 'osamerkki';
-  osa.textContent = l.osa.replace(/^OSA\s+/, '');
+  // P25: osan nimi (OSA I – ...) on suunnittelumerkintä, ei näy lapselle.
   var h = document.createElement('h2');
   h.className = 'otsikko';
   h.id = 'arkkiOtsikko';
   h.textContent = l.otsikko;
-  s.appendChild(merkki); s.appendChild(osa); s.appendChild(h);
+  s.appendChild(merkki); s.appendChild(h);
   kaari.appendChild(s);
   return kaari;
 }
