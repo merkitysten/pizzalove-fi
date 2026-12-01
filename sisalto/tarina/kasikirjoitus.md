@@ -120,7 +120,7 @@ Kansi kallistui lähemmäksi.
 
 – Se vanha laatikko, jota kaikki pelkäävät.
 
-– Ja nyt se on vienyt joulupizzan reseptin, Loota kuiskasi.
+– Kaikki tietävät, että Pahvi on paha. Se on varmasti vienyt reseptin, Loota kuiskasi.
 
 [[KOUKKU]]
 
@@ -160,7 +160,7 @@ Jos ensimmäisen kertojan mukaan kummituksia oli kolme, toisen mukaan neljä ja 
 
 – Huhuista ei voi laskea kummituksia, Poksi sanoi.
 
-– Mutta kaikki sanovat, että Pahvi on paha!
+– Mutta kaikki sanovat, että Pahvi on paha! Totta kai se vei reseptin!
 
 – Oletko koskaan jutellut sen kanssa?
 
@@ -358,9 +358,9 @@ Kansi saapui Basson luokse vakavan näköisenä.
 
 – Meillä on uusi epäilty.
 
-– Kuka?
+– Eikö se ollut Pahvi? Basso kysyi.
 
-– Sinä.
+– Pahvi on epäilty numero yksi. Epäilty numero kaksi olet sinä.
 
 – MINÄ?!
 

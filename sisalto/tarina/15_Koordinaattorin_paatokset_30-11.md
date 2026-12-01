@@ -272,6 +272,13 @@ Osien otsikot ("OSA I – AHNEUDEN VARJO" jne.) ja tunnetilarivit ovat suunnitte
 **P26. Pahvi on selvästi epäilty jo luukussa 2 (Marko 1.12. klo 7.19).**
 Luukun 7 "Meillä on uusi epäilty" ja nimi "Epäilty numero kaksi" edellyttävät, että Pahvia on epäilty ääneen. Luukun 2 loppuun, repliikin "– Se vanha laatikko, jota kaikki pelkäävät." perään, lisättiin: "– Ja nyt se on vienyt joulupizzan reseptin, Loota kuiskasi." Päivitetty: käsikirjoituksen molemmat kopiot, lukukäsikirjoitus (🟡 Loota), englanninkielinen käännös ja `tarina.js` (julkinen ja docs, v=20261201c). `tarina.js` korjattiin käsin, koska koordinaattorin koneella `tarina.py` ei löydä täytekuvia (tuotti `"kuva": null`); Coden ajama `tarina.py` tuottaa saman tekstin. Luukun 2 äänitykseen tulee tämä repliikki mukaan.
 
+**P26b. Epäily perustuu huhuun, ja se sanotaan ääneen (Marko 1.12. klo 7.20).**
+Pahvia epäillään vain siksi, että huhujen mukaan Pahvi on paha. P26:n repliikki vaihdettiin, ja epäily kuuluu myös luukuissa 3 ja 7:
+- Luukku 2: "– Kaikki tietävät, että Pahvi on paha. Se on varmasti vienyt reseptin, Loota kuiskasi."
+- Luukku 3: Basson repliikki on nyt "– Mutta kaikki sanovat, että Pahvi on paha! Totta kai se vei reseptin!"
+- Luukku 7: "– Kuka?" / "– Sinä." vaihdettiin muotoon "– Eikö se ollut Pahvi? Basso kysyi." / "– Pahvi on epäilty numero yksi. Epäilty numero kaksi olet sinä."
+Päivitetty samat paikat kuin P26:ssa (tarina.js v=20261201d).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

@@ -410,7 +410,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Pahvinpalan alla oli kahdeksan jälkeä. Niistä jäljet jatkuivat kohti tehtaan vanhimpia portaita.</p><p>Kansi kalpeni.</p><p>– Tuolla ylhäällä asuu Pahvi.</p><p>– Kuka Pahvi? Basso kysyi.</p><p>– Etkö sinä muka tiedä?!</p><p>Kansi kallistui lähemmäksi.</p><p>– Se vanha laatikko, jota kaikki pelkäävät.</p><p>– Ja nyt se on vienyt joulupizzan reseptin, Loota kuiskasi.</p>"
+     "html": "<p>Pahvinpalan alla oli kahdeksan jälkeä. Niistä jäljet jatkuivat kohti tehtaan vanhimpia portaita.</p><p>Kansi kalpeni.</p><p>– Tuolla ylhäällä asuu Pahvi.</p><p>– Kuka Pahvi? Basso kysyi.</p><p>– Etkö sinä muka tiedä?!</p><p>Kansi kallistui lähemmäksi.</p><p>– Se vanha laatikko, jota kaikki pelkäävät.</p><p>– Kaikki tietävät, että Pahvi on paha. Se on varmasti vienyt reseptin, Loota kuiskasi.</p>"
     },
     {
      "laji": "koukku",
@@ -470,7 +470,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>– Huhuista ei voi laskea kummituksia, Poksi sanoi.</p><p>– Mutta kaikki sanovat, että Pahvi on paha!</p><p>– Oletko koskaan jutellut sen kanssa?</p><p>– En tietenkään!</p><p>– Miksi et?</p><p>– Koska kaikki sanovat, että se on paha!</p><p>Poksi tuijotti Bassoa.</p><p>Basso raapi päätään.</p><p>– Tuota... kuulostipa tuo ääneen sanottuna aika hassulta.</p><p>Juuri silloin ylhäältä kuului jälleen tuttu narahdus.</p><p>NAAAAARSK!</p><p>Basso hyppäsi Poksin taakse.</p><p>– Tutkitaan asiaa huomenna.</p>"
+     "html": "<p>– Huhuista ei voi laskea kummituksia, Poksi sanoi.</p><p>– Mutta kaikki sanovat, että Pahvi on paha! Totta kai se vei reseptin!</p><p>– Oletko koskaan jutellut sen kanssa?</p><p>– En tietenkään!</p><p>– Miksi et?</p><p>– Koska kaikki sanovat, että se on paha!</p><p>Poksi tuijotti Bassoa.</p><p>Basso raapi päätään.</p><p>– Tuota... kuulostipa tuo ääneen sanottuna aika hassulta.</p><p>Juuri silloin ylhäältä kuului jälleen tuttu narahdus.</p><p>NAAAAARSK!</p><p>Basso hyppäsi Poksin taakse.</p><p>– Tutkitaan asiaa huomenna.</p>"
     },
     {
      "laji": "koukku",
@@ -607,7 +607,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Kansi saapui Basson luokse vakavan näköisenä.</p><p>– Meillä on uusi epäilty.</p><p>– Kuka?</p><p>– Sinä.</p><p>– MINÄ?!</p><p>Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen reseptin katoamista.</p><p>Lisäksi Basson suupielestä oli löytynyt paperinpala.</p><p>– Sinähän syöt kaikkea mikä liittyy pizzaan, Loota huomautti.</p><p>Basso näytti loukkaantuneelta.</p><p>– En syö! Minä maistan!</p><p>Poksi pyysi Bassoa näyttämään taskunsa.</p><p>Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai, keskiviikko.</p><p>– Tässä pitäisi olla seitsemän päivää. Kuinka monta päivää puuttuu?</p>"
+     "html": "<p>Kansi saapui Basson luokse vakavan näköisenä.</p><p>– Meillä on uusi epäilty.</p><p>– Eikö se ollut Pahvi? Basso kysyi.</p><p>– Pahvi on epäilty numero yksi. Epäilty numero kaksi olet sinä.</p><p>– MINÄ?!</p><p>Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen reseptin katoamista.</p><p>Lisäksi Basson suupielestä oli löytynyt paperinpala.</p><p>– Sinähän syöt kaikkea mikä liittyy pizzaan, Loota huomautti.</p><p>Basso näytti loukkaantuneelta.</p><p>– En syö! Minä maistan!</p><p>Poksi pyysi Bassoa näyttämään taskunsa.</p><p>Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai, keskiviikko.</p><p>– Tässä pitäisi olla seitsemän päivää. Kuinka monta päivää puuttuu?</p>"
     },
     {
      "ohje": "Valitse, montako päivää puuttuu, ja etsi sitten paperin toinen puolikas.",
