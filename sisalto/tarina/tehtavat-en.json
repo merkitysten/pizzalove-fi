@@ -1,0 +1,480 @@
+{
+ "_lue": [
+  "Joulukalenterin tehtavatekstit. Tayta vain `en`-kentat.",
+  "Kentta `fi` on lahde: ala muokkaa sita taalla, vaan",
+  "sisalto/tarina/tehtavat.json:issa.",
+  "Pohjan kirjoittaa uudelleen: python3 tyokalut/kaannos.py --pohja en",
+  "Tarkistus: python3 tyokalut/kaannos.py --kieli en"
+ ],
+ "kieli": "en",
+ "tekstit": {
+  "taytteet.0.nimi": {
+   "fi": "oliivi",
+   "en": ""
+  },
+  "taytteet.0.osittain": {
+   "fi": "oliivia",
+   "en": ""
+  },
+  "taytteet.0.varinimi": {
+   "fi": "musta",
+   "en": ""
+  },
+  "taytteet.0.varinimi_gen": {
+   "fi": "mustan",
+   "en": ""
+  },
+  "taytteet.1.nimi": {
+   "fi": "tomaatti",
+   "en": ""
+  },
+  "taytteet.1.osittain": {
+   "fi": "tomaattia",
+   "en": ""
+  },
+  "taytteet.1.varinimi": {
+   "fi": "punainen",
+   "en": ""
+  },
+  "taytteet.1.varinimi_gen": {
+   "fi": "punaisen",
+   "en": ""
+  },
+  "taytteet.2.nimi": {
+   "fi": "ananas",
+   "en": ""
+  },
+  "taytteet.2.osittain": {
+   "fi": "ananasta",
+   "en": ""
+  },
+  "taytteet.2.varinimi": {
+   "fi": "keltainen",
+   "en": ""
+  },
+  "taytteet.2.varinimi_gen": {
+   "fi": "keltaisen",
+   "en": ""
+  },
+  "taytteet.3.nimi": {
+   "fi": "sinihomejuusto",
+   "en": ""
+  },
+  "taytteet.3.osittain": {
+   "fi": "sinihomejuustoa",
+   "en": ""
+  },
+  "taytteet.3.varinimi": {
+   "fi": "sininen",
+   "en": ""
+  },
+  "taytteet.3.varinimi_gen": {
+   "fi": "sinisen",
+   "en": ""
+  },
+  "taytteet.4.nimi": {
+   "fi": "katkarapu",
+   "en": ""
+  },
+  "taytteet.4.osittain": {
+   "fi": "katkarapuja",
+   "en": ""
+  },
+  "taytteet.4.varinimi": {
+   "fi": "oranssi",
+   "en": ""
+  },
+  "taytteet.4.varinimi_gen": {
+   "fi": "oranssin",
+   "en": ""
+  },
+  "taytteet.5.nimi": {
+   "fi": "munakoiso",
+   "en": ""
+  },
+  "taytteet.5.osittain": {
+   "fi": "munakoisoa",
+   "en": ""
+  },
+  "taytteet.5.varinimi": {
+   "fi": "violetti",
+   "en": ""
+  },
+  "taytteet.5.varinimi_gen": {
+   "fi": "violetin",
+   "en": ""
+  },
+  "taytteet.6.nimi": {
+   "fi": "rucola",
+   "en": ""
+  },
+  "taytteet.6.osittain": {
+   "fi": "rucolaa",
+   "en": ""
+  },
+  "taytteet.6.varinimi": {
+   "fi": "vihreä",
+   "en": ""
+  },
+  "taytteet.6.varinimi_gen": {
+   "fi": "vihreän",
+   "en": ""
+  },
+  "taytteet.7.nimi": {
+   "fi": "herkkusieni",
+   "en": ""
+  },
+  "taytteet.7.osittain": {
+   "fi": "herkkusieniä",
+   "en": ""
+  },
+  "taytteet.7.varinimi": {
+   "fi": "ruskea",
+   "en": ""
+  },
+  "taytteet.7.varinimi_gen": {
+   "fi": "ruskean",
+   "en": ""
+  },
+  "taytteet.8.nimi": {
+   "fi": "kinkku",
+   "en": ""
+  },
+  "taytteet.8.osittain": {
+   "fi": "kinkkua",
+   "en": ""
+  },
+  "taytteet.8.varinimi": {
+   "fi": "pinkki",
+   "en": ""
+  },
+  "taytteet.8.varinimi_gen": {
+   "fi": "pinkin",
+   "en": ""
+  },
+  "taytteet.9.nimi": {
+   "fi": "kala",
+   "en": ""
+  },
+  "taytteet.9.osittain": {
+   "fi": "kalaa",
+   "en": ""
+  },
+  "taytteet.9.varinimi": {
+   "fi": "turkoosi",
+   "en": ""
+  },
+  "taytteet.9.varinimi_gen": {
+   "fi": "turkoosin",
+   "en": ""
+  },
+  "vaiheet.0.nimi": {
+   "fi": "Ahneuden varjo",
+   "en": ""
+  },
+  "vaiheet.1.nimi": {
+   "fi": "Ensimmäinen kipinä",
+   "en": ""
+  },
+  "vaiheet.2.nimi": {
+   "fi": "Pahvin sydän",
+   "en": ""
+  },
+  "vaiheet.3.nimi": {
+   "fi": "Sydän herää",
+   "en": ""
+  },
+  "vaiheet.4.nimi": {
+   "fi": "Joulun ihme",
+   "en": ""
+  },
+  "kyltit.2.rivit.0.teksti": {
+   "fi": "JOULUPIZZAA EI VOIDA VALMISTAA.",
+   "en": ""
+  },
+  "paikkamerkit.TOIVEPIZZA_tyhja_iso": {
+   "fi": "Pelkkä pohja! Sekin on rohkea valinta",
+   "en": ""
+  },
+  "paikkamerkit.TOIVEPIZZA_tyhja_pieni": {
+   "fi": "pelkkä rapea pohja",
+   "en": ""
+  },
+  "paikkamerkit.LAPSEN_LAUSEKE_oletus": {
+   "fi": "VIISI PLUS KAKSI PLUS KOLME",
+   "en": ""
+  },
+  "luukut.1.0.ohje": {
+   "fi": "Etsi valokivet kuvasta ja napauta ne lyhtyyn.",
+   "en": ""
+  },
+  "luukut.1.0.piilossa.0.vihje": {
+   "fi": "Jotain kimaltaa herkkusienisäkin vierellä.",
+   "en": ""
+  },
+  "luukut.1.0.piilossa.1.vihje": {
+   "fi": "Jotain kimaltaa kinkun luona.",
+   "en": ""
+  },
+  "luukut.1.0.piilossa.2.vihje": {
+   "fi": "Jotain kimaltaa kalasäiliön alla.",
+   "en": ""
+  },
+  "luukut.1.0.kuittaus": {
+   "fi": "Löysit kolme valokiveä.",
+   "en": ""
+  },
+  "luukut.1.0.kuittausApu": {
+   "fi": "Poksi löysi loput kivet.",
+   "en": ""
+  },
+  "luukut.2.0.ohje": {
+   "fi": "Kokoa oma toivepizzasi. Ei rajoja eikä oikeaa vastausta.",
+   "en": ""
+  },
+  "luukut.2.0.kuittaus": {
+   "fi": "Basso kirjoitti toiveesi muistiin.",
+   "en": ""
+  },
+  "luukut.2.1.ohje": {
+   "fi": "Valitse ennusteesi ja nosta sitten pahvinpala.",
+   "en": ""
+  },
+  "luukut.2.1.napautus.teksti": {
+   "fi": "Nosta pahvinpala",
+   "en": ""
+  },
+  "luukut.2.1.vastaukset.7": {
+   "fi": "– Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.",
+   "en": ""
+  },
+  "luukut.2.1.vastaukset.muu": {
+   "fi": "– Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla.",
+   "en": ""
+  },
+  "luukut.2.1.kuittaus": {
+   "fi": "Pahvinpala on nostettu.",
+   "en": ""
+  },
+  "luukut.3.0.ohje": {
+   "fi": "Valitse vastaus.",
+   "en": ""
+  },
+  "luukut.3.0.valinnat.0.teksti": {
+   "fi": "Kolme",
+   "en": ""
+  },
+  "luukut.3.0.valinnat.1.teksti": {
+   "fi": "Neljä",
+   "en": ""
+  },
+  "luukut.3.0.valinnat.2.teksti": {
+   "fi": "Seitsemän",
+   "en": ""
+  },
+  "luukut.3.0.valinnat.3.teksti": {
+   "fi": "Neljätoista",
+   "en": ""
+  },
+  "luukut.3.0.valinnat.4.teksti": {
+   "fi": "Ei voi tietää",
+   "en": ""
+  },
+  "luukut.3.0.vastaukset.ei": {
+   "fi": "– Niin minäkin ajattelin, Poksi sanoi.",
+   "en": ""
+  },
+  "luukut.3.0.vastaukset.muu": {
+   "fi": "– Mistä sen tietäisi? Poksi kysyi.",
+   "en": ""
+  },
+  "luukut.3.0.kuittaus": {
+   "fi": "Poksi jäi miettimään.",
+   "en": ""
+  },
+  "luukut.3.0.kuittausApu": {
+   "fi": "Poksi jäi miettimään.",
+   "en": ""
+  },
+  "luukut.4.0.ohje": {
+   "fi": "Kokoa palat takaisin pizzoiksi.",
+   "en": ""
+  },
+  "luukut.4.0.kuittaus": {
+   "fi": "Kolme pizzaa koossa.",
+   "en": ""
+  },
+  "luukut.4.0.kuittausApu": {
+   "fi": "Poksi kokosi pizzat.",
+   "en": ""
+  },
+  "luukut.5.0.ohje": {
+   "fi": "Muodosta täytteistä arvo kymmenen.",
+   "en": ""
+  },
+  "luukut.5.0.poksinTapa": {
+   "fi": "– Minä tein sen näin.",
+   "en": ""
+  },
+  "luukut.5.0.oliivikysymys": {
+   "fi": "– Entä oliivi? Löytyykö sille pari?",
+   "en": ""
+  },
+  "luukut.5.0.kuittaus": {
+   "fi": "Kympit tehty.",
+   "en": ""
+  },
+  "luukut.5.0.kuittausApu": {
+   "fi": "Poksi näytti, miten kymppejä tehdään.",
+   "en": ""
+  },
+  "luukut.6.0.ohje": {
+   "fi": "Katso, mitä imurit tekevät.",
+   "en": ""
+  },
+  "luukut.6.0.kuittaus": {
+   "fi": "Apina kuuli vastauksen.",
+   "en": ""
+  },
+  "luukut.6.0.kuittausApu": {
+   "fi": "Apina kertoi vastauksen itse.",
+   "en": ""
+  },
+  "luukut.7.0.ohje": {
+   "fi": "Valitse, montako päivää puuttuu, ja etsi sitten paperin toinen puolikas.",
+   "en": ""
+  },
+  "luukut.7.0.nakyvat.0": {
+   "fi": "maanantai",
+   "en": ""
+  },
+  "luukut.7.0.nakyvat.1": {
+   "fi": "tiistai",
+   "en": ""
+  },
+  "luukut.7.0.nakyvat.2": {
+   "fi": "keskiviikko",
+   "en": ""
+  },
+  "luukut.7.0.kaikki.0": {
+   "fi": "maanantai",
+   "en": ""
+  },
+  "luukut.7.0.kaikki.1": {
+   "fi": "tiistai",
+   "en": ""
+  },
+  "luukut.7.0.kaikki.2": {
+   "fi": "keskiviikko",
+   "en": ""
+  },
+  "luukut.7.0.kaikki.3": {
+   "fi": "torstai",
+   "en": ""
+  },
+  "luukut.7.0.kaikki.4": {
+   "fi": "perjantai",
+   "en": ""
+  },
+  "luukut.7.0.kaikki.5": {
+   "fi": "lauantai",
+   "en": ""
+  },
+  "luukut.7.0.kaikki.6": {
+   "fi": "sunnuntai",
+   "en": ""
+  },
+  "luukut.7.0.puolikas.teksti": {
+   "fi": "Lautasen alta pilkistävä paperinkulma",
+   "en": ""
+  },
+  "luukut.7.0.kuittaus": {
+   "fi": "Paperin palat yhdistetty.",
+   "en": ""
+  },
+  "luukut.7.0.kuittausApu": {
+   "fi": "Poksi löysi paperin toisen puolikkaan.",
+   "en": ""
+  },
+  "luukut.8.0.ohje": {
+   "fi": "Vedä viivaa tai napauta palaa: mistä kohdasta leikkaat?",
+   "en": ""
+  },
+  "luukut.8.0.kuittaus": {
+   "fi": "Jaoit palan tasan.",
+   "en": ""
+  },
+  "luukut.8.0.kuittausApu": {
+   "fi": "Poksi jakoi palan.",
+   "en": ""
+  },
+  "luukut.9.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.10.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.11.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.12.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.13.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.14.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.15.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.16.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.17.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.18.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.19.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.20.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.21.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.22.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.23.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.24.0.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  },
+  "luukut.24.1.kuittaus": {
+   "fi": "Tarina jatkuu.",
+   "en": ""
+  }
+ }
+}
