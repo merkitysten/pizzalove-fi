@@ -327,11 +327,22 @@ body{
 .koukku{margin-top:18px;padding-top:16px;border-top:1px solid var(--viiva,#e4d8c6)}
 .koukku p{font-size:15.5px;line-height:1.85;margin-bottom:10px;
   color:var(--musta);text-wrap:pretty}
-/* Kehotus («Naihin etsitaan vastauksia huomenna.») on pienempi ja
-   himmeampi viimeinen rivi. */
+/* ⚠️ KEHOTUS ON KERTOJAN VIIMEINEN LAUSE, EI LINKKI (Marko 1.12.2026:
+   «Nyt avaa huominen luukku on erilaisella fontilla kuin muut. Se näyttää
+   melkein kuin napilta tai linkiltä»).
+
+   📐 Syy oli kolmen asian summa, ei yksikaan niista yksin: rivi oli
+   PIENEMPI kuin ymparoiva teksti (13,5 px vs. 15,5), HIMMEAMPI kayttoliit-
+   tymaharmaa (#8a8178, sama savy kuin toissijaisilla saatimilla) ja se
+   istui yksin heti tumman «Sulje luukku» -napin ylapuolella. Lyhyt
+   irrallinen rivi toista savya napin vieressa luetaan kontrolliksi.
+
+   Nyt se on tarinan kokoinen ja tarinan varinen (sama `#5c5349` kuin
+   `.tarina em`), ja sen ja napin valiin jaa ilmaa. Kursiivi jaa: se on
+   kertojan oma aani muuallakin. */
 .koukku p:last-child{margin-bottom:0}
-.koukku em{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;
-  color:#8a8178;font-style:italic}
+.koukku em{display:block;margin-top:16px;font-size:15.5px;line-height:1.7;
+  color:#5c5349;font-style:italic}
 
 /* ---------- muutoshetki (E5) ---------- */
 /* ⚠️ `position: fixed` DIALOGIN SISÄLLÄ. Hetki lisätään `#arkki`-dialogiin,
