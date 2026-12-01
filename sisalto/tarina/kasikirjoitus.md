@@ -136,7 +136,7 @@ Ne muodostivat kummallisia joukkoja, ja vähän matkan päässä niistä lojui r
 
 – Hetkinen, nyt taidan hoksata! Basso sanoi. – Ensin on yksi, sitten kaksi ja sitten neljä, joten seuraavana täytyy olla…
 
-[[LAPSEN VUORO: Lapsi ennustaa, montako jälkeä seuraavassa ryhmässä on. Sitten lapsi napauttaa pahvinpalaa, ja avautuu lähikuva, jossa pahvinpala on nostettu ja sen alta paljastuu kahdeksan jäljen ryhmä. Sarjaa 1, 2, 4 voi jatkaa monella järkevällä säännöllä. Jos lapsi ennusti seitsemän, Poksi sanoo: ”Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.” Jos lapsi ennusti kahdeksan: ”Sinä hoksasit jälkien säännön! Jälkiä tuli joka kerta kaksi kertaa enemmän.” Muu luku: ”Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla.” Ei koskaan väärin-palautetta.]]
+[[LAPSEN VUORO: Lapsi ennustaa, montako jälkeä seuraavassa ryhmässä on. Sitten lapsi napauttaa pahvinpalaa, ja avautuu lähikuva, jossa pahvinpala on nostettu ja sen alta paljastuu kahdeksan jäljen ryhmä. Sarjaa 1, 2, 4 voi jatkaa monella järkevällä säännöllä. Jos lapsi ennusti seitsemän, Poksi sanoo: ”Seitsemänkin on järkevä! Poksi sanoi. – Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.” Jos lapsi ennusti kahdeksan: ”Sinä hoksasit jälkien säännön! Poksi sanoi. – Jälkiä tuli joka kerta kaksi kertaa enemmän.” Muu luku: ”Mielenkiintoista! Poksi sanoi. – Jälkien tekijällä oli ehkä eri sääntö kuin sinulla.” Ei koskaan väärin-palautetta.]]
 
 Loota nosti pahvinpalan. Sen alla oli kahdeksan jälkeä. Ne osoittivat kohti vintille vieviä portaita.
 
