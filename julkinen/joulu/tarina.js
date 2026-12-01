@@ -350,7 +350,7 @@ window.TARINA = {
   },
   {
    "paiva": 2,
-   "otsikko": "Joulu on peruttu!",
+   "otsikko": "Onko joulu peruttu?",
    "osa": "OSA I – AHNEUDEN VARJO",
    "kuva": "luukku-02.webp",
    "kuvaJalkeen": "luukku-02-jalkeen.webp",

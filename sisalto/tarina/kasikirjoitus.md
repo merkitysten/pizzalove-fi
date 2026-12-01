@@ -62,7 +62,7 @@ Ja mikä tehtaan ylimmässä kerroksessa oikein narahtaa?
 
 *Näihin etsitään vastauksia huomenna.*
 
-## 2. joulukuuta – Joulu on peruttu!
+## 2. joulukuuta – Onko joulu peruttu?
 
 Aamulla tehtaan ilmoitustaululle oli ilmestynyt suuri kyltti.
 

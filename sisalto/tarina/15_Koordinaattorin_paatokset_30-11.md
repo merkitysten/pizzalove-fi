@@ -279,6 +279,10 @@ Pahvia epäillään vain siksi, että huhujen mukaan Pahvi on paha. P26:n replii
 - Luukku 7: "– Kuka?" / "– Sinä." vaihdettiin muotoon "– Eikö se ollut Pahvi? Basso kysyi." / "– Pahvi on epäilty numero yksi. Epäilty numero kaksi olet sinä."
 Päivitetty samat paikat kuin P26:ssa (tarina.js v=20261201d).
 
+**P27. Luukun 2 nimi on "Onko joulu peruttu?" (Marko 1.12. klo 7.26).**
+Aiemmin "Joulu on peruttu!". Nimi on lähes Kannen repliikki ("Onko joulukin siis peruttu?"): huhu syntyy kysymyksestä, ja luukussa 18 Kansi sanoo "Minä vain kysyin." Vaihdettu: käsikirjoitus (molemmat), `tarina.js` otsikko (julkinen ja docs, v=20261201e), lukukäsikirjoitus, äänitysohje, somekuva `luukku-02_some.jpg`, englanninkielinen käännös ("Is Christmas Cancelled?") ja nimitaulukko (https://claude.ai/artifact/YMZE9d7ipawFUcZvWPNXok). Äänitysohjeessa osan `luukku-02-c` loppu on nyt Lootan repliikki (P26b).
+Luukkujen 6, 11 ja 18 nimiehdotukset odottavat Markon päätöstä (nimitaulukko).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
