@@ -311,6 +311,15 @@ Toiminta:
 4. Tehtäväteksti pysyy: "Etsi valokivet kuvasta ja napauta ne lyhtyyn." Saavutettavuus: lyhdyllä `alt`, joka kertoo montako kiveä on paikallaan (esim. "Lyhty, 8 kiveä kymmenestä paikallaan").
 Luukku 1 on jo auki, joten tämä on kiireellinen: tee heti, kun ehdit.
 
+**P32. Luukku 1: lisätehtävä "Etsi kaikki kymmenen valokiveä" (Marko 1.12. klo 11.16). Coden työ, P31:n jälkeen.**
+Tarina (lukukäsikirjoitus, viedään käsikirjoitukseen kun Marko hyväksyy luukun 1): lyhdyn kaikki kymmenen koloa olivat aluksi tyhjinä, ja Basso on etsinyt kiviä koko aamun ja löytänyt seitsemän. Päätehtävä pysyy ennallaan: lapsi päättelee, että puuttuu kolme, ja etsii ne (P31).
+Lisätehtävä lapselle, joka haluaa etsiä lisää:
+1. Näytetään luukun 1 lopussa koukun jälkeen napilla "Lisätehtävä: Etsi kaikki kymmenen valokiveä". Vapaaehtoinen, ei vaikuta mihinkään muuhun.
+2. Lyhtynä `kuvat/lyhty-tehtava/lyhty-tyhja.webp` (kaikki kymmenen koloa tyhjiä, sama rajaus ja kivien paikat kuin P31:ssä).
+3. Päivän kuvan päälle piilotetaan kymmenen kivielementtiä (`kivi-NN-sammunut.webp`), kukin oman täytteensä lähelle: musta oliivien, punainen tomaattien, keltainen ananaksen, sininen sinihomejuuston, oranssi katkarapujen, violetti munakoisojen, vihreä rucolan, ruskea herkkusienten, pinkki kinkun ja turkoosi kalojen luo. Osittain piilossa mutta löydettävissä; ei hahmojen kasvoille. Koko noin 28 px puhelimessa.
+4. Napautettu kivi lentää koloonsa kuten P31:ssä. Kun kaikki kymmenen ovat paikallaan, lyhty vaihtuu palavaksi (`lyhty-tehtava-palava.webp`) ja näytetään "Löysit kaikki kymmenen valokiveä!".
+5. Edistyminen tallennetaan laitteelle samaan tapaan kuin muut tehtävät; uudelleen avattuna lisätehtävä alkaa alusta tai jatkuu, kumpi on Coden rakenteessa luontevampi.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
