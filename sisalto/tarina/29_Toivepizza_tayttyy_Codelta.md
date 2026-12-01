@@ -68,3 +68,57 @@ konsolissa.
 Samalla löytyi vanhempi vika: luukun 1 lyhtyväitteen mutaatioankkuri osui
 **kahteen** paikkaan sen jälkeen, kun lisätehtävä (P32) toi samanlaisen
 rivin. Ankkuri, joka osuu kahdesti, ei vartioi kumpaakaan. Korjattu.
+
+---
+
+# Jatko samana iltana: leveämmälle, ja luukun 2 kyltti
+
+## 1 · Täytteet eivät ulottuneet tarpeeksi laajalle
+
+Marko: *«täytteet pitäisi täyttää koko pizza reunoille saakka … Nyt ne on
+liian läjässä.»*
+
+📐 **Pohjakuva mitattiin renkaittain uudelleen**, ja se paljasti, että kaksi
+eri asiaa oli niputettu yhdeksi luvuksi:
+
+| säde | mitä siinä on |
+|---|---|
+| 0–73 % | juusto |
+| 75–81 % | punainen kastinreuna |
+| 81–95 % | **kuori** |
+
+Vanha raja oli **72 %** — eli *juuston* reuna. Väite kuitenkin sanoo *«täyte
+ei saa maata kuorella»*, ja kuori alkaa vasta 81 %:stä. Koko kastinreuna jäi
+käyttämättä, ja siitä syntyi se läjä keskellä. Raja on nyt **80 %**, ja
+täytteet ulottuvat mitatusti 78 %:iin.
+
+⛔ **Älä lue tätä luvan löystymisenä.** Vanha luku ei ollut varmuusvara vaan
+väärän asian mitta: se mittasi juustoa ja väite puhui kuoresta.
+
+## 2 · Luukun 2 kyltti
+
+Marko: *«kyltin teksti saisi olla vähän vinossa, jotta se menisi
+perspektiiviin paremmin. Se voi myös olla vähän isompana ja katso myös
+rivitys.»*
+
+Kolme muutosta:
+
+- **Kallistus** tulee nyt datasta (`kyltit.2.kallistus: -6`), ei
+  tyylitiedostosta — se on **kuvan ominaisuus kuten `ala`**, ja seuraavan
+  luukun kyltti on toisessa kulmassa. 📐 Mitattu kuvasta: paneelin ylä- ja
+  alareuna nousevat oikealle noin 7°; tekstille valittiin 6°, jottei
+  kulma leikkaudu.
+- **Kirjasin** `leveys/13` → `leveys/11` (+18 %).
+- **Rivitys** `text-wrap: balance`. ⚠️ **En katkaissut riviä käsin**, koska
+  `tarina.py` tarkistaa kyltin rivin merkki merkiltä käsikirjoitusta vasten —
+  kahdeksi riviksi kirjoitettuna se ajautuisi erilleen tarinasta. Selain
+  jakaa sen tasan: «JOULUPIZZAA EI / VOIDA VALMISTAA.» eikä
+  «… EI VOIDA / VALMISTAA.».
+
+**Vartija**: itsetesti mittaa jokaisesta näkyvästä kyltistä, että teksti
+mahtuu paneelille leveys- ja korkeussuunnassa (kallistus mukaan laskettuna)
+ja että annettu kallistus tosiaan näkyy tyylissä.
+
+➜ **Koordinaattorille:** jos lisäät kyltin toiseen luukkuun, anna sille
+`ala` **ja** `kallistus`. Jos kyltti on kuvassa suorassa, `kallistus` saa
+puuttua. Pidä rivi yhtenä lauseena — selain rivittää sen itse.

@@ -149,6 +149,10 @@
       "kallein yksittainen asia. Siksi kuvassa nakyva teksti kirjoitetaan",
       "KOODILLA kuvan paalle, ei kuvaan.",
       "ala = [vasen, ylä, oikea, ala] osuuksina KUVAN piirtoalueesta.",
+      "kallistus = asteina, koska kyltti EI ole kuvassa suorassa. Luukun 2",
+      "kyltti nousee oikealle; vaakasuora teksti sen päällä näyttää",
+      "liimatulta. Mitattu kuvasta 1.12.2026: paneelin ylä- ja alareuna",
+      "noin -7°, ja tekstille valittiin -6° jotta kulmat eivät leikkaudu.",
       "Mitattu luukku-02.webp:sta 30.11.2026 (900x1350).",
       "rivit[0] on kasikirjoituksen oma lihavoitu rivi, ja tarina.py",
       "TARKISTAA etta se esiintyy saman paivan tekstissa — kopio ilman",
@@ -156,6 +160,7 @@
     ],
     "2": {
       "ala": [0.54, 0.105, 0.935, 0.2],
+      "kallistus": -6,
       "rivit": [
         { "teksti": "JOULUPIZZAA EI VOIDA VALMISTAA.", "tyyli": "painettu" }
       ]

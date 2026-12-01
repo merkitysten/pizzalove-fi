@@ -578,8 +578,19 @@ function lisaaKyltti(kaari, kuva, kyltti) {
     laatikko.style.top    = (a.y + v[1] * a.korkeus) + 'px';
     laatikko.style.width  = ((v[2] - v[0]) * a.leveys) + 'px';
     laatikko.style.height = ((v[3] - v[1]) * a.korkeus) + 'px';
+    /* ⚠️ KYLTTI EI OLE KUVASSA SUORASSA, JOTEN TEKSTIKAAN EI SAA OLLA.
+       Marko 1.12.2026: «kyltin teksti saisi olla vähän vinossa, jotta se
+       menisi perspektiiviin paremmin». 📐 Mitattu luukun 2 kuvasta: paneelin
+       ylä- ja alareuna nousevat oikealle noin 7°. Kulma tulee datasta eikä
+       tyylitiedostosta, koska se on KUVAN ominaisuus kuten `ala` — toisen
+       luukun kyltti on toisessa kulmassa. */
+    laatikko.style.transform = kyltti.kallistus
+      ? 'rotate(' + kyltti.kallistus + 'deg)' : '';
+    // Itsetesti lukee kulman tasta: `transform`in matriisista se pitaisi
+    // purkaa takaisin asteiksi, ja purku on oma virhelahteensa.
+    laatikko.dataset.kallistus = kyltti.kallistus || 0;
     // Kirjasinkoko seuraa kylttia, jottei teksti valu reunojen yli.
-    laatikko.style.fontSize = Math.max(7, (v[2] - v[0]) * a.leveys / 13) + 'px';
+    laatikko.style.fontSize = Math.max(7, (v[2] - v[0]) * a.leveys / 11) + 'px';
   }
   if (kuva.complete) aseta();
   kuva.addEventListener('load', aseta);
@@ -1672,6 +1683,7 @@ function koeAjo() {
     vaite(sulkuMitattu, 'sulkunapin kosketusaluetta ei mitattu kertaakaan');
     vaite(kymppiMitattu, 'kymppipizzan palamäärää ei mitattu kertaakaan');
     vaite(pohjaMitattu, 'pizzapohjan kuvaa ja täytteiden paikkaa ei mitattu kertaakaan');
+    vaite(kylttiMitattu, 'kyltin tekstin mahtumista ei mitattu kertaakaan');
     vaite(repliikkiMitattu, 'hahmon vastauksen säilymistä ei mitattu kertaakaan');
     vaite(tuotosMitattu, 'lapsen tuotoksen säilymistä ei mitattu kertaakaan');
     vaite(linkkiMitattu, 'luukkujen linkittömyyttä ei mitattu kertaakaan');
@@ -1856,6 +1868,48 @@ function koeAjo() {
      Kaksi väitettä samassa: palan reuna juustolla, ja oikea pohjakuva
      (tyhjä taikina vs. paistettu). Jälkimmäinen myös paljastaa rikkoutuneen
      polun — CSS:n taustakuva ei kerro puuttumisestaan mitään. */
+  /* ⚠️ KYLTIN TEKSTIN ON MAHDUTTAVA PANEELILLE. Teksti kirjoitetaan koodilla
+     kuvan päälle (E6), ja sen koko seuraa kyltin leveyttä. Kirjasinta
+     suurennettiin 1.12.2026 (`/13` → `/11`) ja laatikko kallistettiin, joten
+     pidempi lause valuisi puulle — eikä se kaada mitään: teksti vain menee
+     reunan yli ja näyttää siltä kuin kyltti olisi väärän kokoinen.
+     Kallistus kasvattaa korkeutta `leveys · sin(kulma)` verran, ja se
+     lasketaan mukaan — muuten väite läpäisisi juuri sen muutoksen takia,
+     jota varten se kirjoitettiin. */
+  var kylttiMitattu = false;
+  function kylttiMahtuu(paiva) {
+    Array.prototype.slice.call(sisus.querySelectorAll('.kyltti'))
+      .forEach(function (k) {
+        if (k.style.visibility === 'hidden') return;
+        var kr = k.getBoundingClientRect();
+        // Kuvan latautuessa laatikolla ei ole kokoa: silloin mitattaisiin latausta.
+        if (kr.width < 20) return;
+        var kulma = Math.abs(parseFloat(k.dataset.kallistus || '0')) * Math.PI / 180;
+        var korkein = 0, levein = 0;
+        Array.prototype.slice.call(k.querySelectorAll('.kyltti__rivi'))
+          .forEach(function (r) {
+            var rr = r.getBoundingClientRect();
+            levein = Math.max(levein, rr.width);
+            korkein += rr.height;
+          });
+        if (!levein) return;
+        kylttiMitattu = true;
+        /* Data sanoo kulman, ja tyylin on noudatettava sita. Ilman tata
+           `kallistus` voisi lakata vaikuttamasta hiljaa — teksti olisi vain
+           taas suorassa vinolla kyltilla. */
+        vaite(!kulma || getComputedStyle(k).transform !== 'none',
+              'luukku ' + paiva + ': kyltille on annettu kallistus, mutta '
+              + 'teksti on suorassa');
+        vaite(levein <= kr.width + 1,
+              'luukku ' + paiva + ': kyltin teksti on leveämpi kuin kyltti ('
+              + Math.round(levein) + ' px / ' + Math.round(kr.width) + ' px)');
+        var tarve = korkein + levein * Math.sin(kulma);
+        vaite(tarve <= kr.height + 1,
+              'luukku ' + paiva + ': kyltin teksti ei mahdu korkeussuunnassa ('
+              + Math.round(tarve) + ' px / ' + Math.round(kr.height) + ' px)');
+      });
+  }
+
   var pohjaMitattu = false;
   function pohjakuvaOikein(paiva) {
     Array.prototype.slice.call(sisus.querySelectorAll('.pohja'))
@@ -1875,10 +1929,17 @@ function koeAjo() {
           var q = pala.getBoundingClientRect();
           var dx = q.left + q.width / 2 - kx, dy = q.top + q.height / 2 - ky;
           var etaisyys = Math.sqrt(dx * dx + dy * dy) + Math.max(q.width, q.height) / 2;
-          vaite(etaisyys <= sade * 0.72 + 1,
+          /* ⚠️ RAJA ON KUORI, EI JUUSTO — JA NE OVAT ERI LUKU. Tässä luki
+             1.12.2026 asti 72 %, joka on mitattu JUUSTON reuna; väite taas
+             sanoo «täyte makaa kuorella». Kaksi eri asiaa oli niputettu
+             yhdeksi luvuksi, ja seuraus oli näkyvä: täytteet jäivät läjään
+             keskelle, koska kastinreuna 75–81 % jäi käyttämättä.
+             📐 Mitattu renkaittain `pizzapohja.webp`:stä 1.12.2026:
+             juusto 0–73 % · punainen kastinreuna 75–81 % · kuori 81–95 %. */
+          vaite(etaisyys <= sade * 0.80 + 1,
                 'luukku ' + paiva + ': täyte makaa kuorella ('
-                + Math.round(100 * etaisyys / sade) + ' % säteestä, juusto '
-                + 'loppuu 72 %:iin)');
+                + Math.round(100 * etaisyys / sade) + ' % säteestä, kuori '
+                + 'alkaa 81 %:stä)');
         });
       });
   }
@@ -1999,6 +2060,7 @@ function koeAjo() {
     if (koettu(paiva) || askel > 60) { setTimeout(valmis, 120); return; }
     kymppikuva(paiva);
     pohjakuvaOikein(paiva);
+    kylttiMahtuu(paiva);
     var iloinen = sisus.querySelector('.vuoro:not(.vuoro--tehty) .palaute--iloinen');
     if (iloinen && iloinen.textContent.trim().length > 3) {
       viimeRepliikki = iloinen.textContent.trim();

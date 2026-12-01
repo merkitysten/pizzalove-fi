@@ -168,7 +168,7 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
      monta, että uloin osuu käytännössä tasan `maxSade`lle — ja mitattuna
      1.12.2026 yksi pala ylitti juuston rajan (72 % säteestä). `luku`-tila
      pitää mitatun kaavansa: siellä paloja on vähemmän eikä uloin yllä reunaan. */
-  var maxSade = Math.max(10, luku ? 35 - koko / 2 : 36.5 - koko * 0.68);
+  var maxSade = Math.max(10, luku ? 35 - koko / 2 : 40 - koko * 0.70);
   var kulta = Math.PI * (3 - Math.sqrt(5));
 
   palat.forEach(function (t, i) {

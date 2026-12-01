@@ -429,6 +429,7 @@ window.TARINA = {
      0.935,
      0.2
     ],
+    "kallistus": -6,
     "rivit": [
      {
       "teksti": "JOULUPIZZAA EI VOIDA VALMISTAA.",

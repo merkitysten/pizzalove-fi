@@ -328,8 +328,23 @@ MUTAATIOT = [
     # vanha liukuvari: vanha kaava jatti suurimmat palat kuorelle.
     ('taytteet makaavat pohjan kuorella',
      'tehtavat.js',
-     'var maxSade = Math.max(10, luku ? 35 - koko / 2 : 36.5 - koko * 0.68);',
-     'var maxSade = Math.max(10, luku ? 48 - koko / 2 : 48 - koko * 0.68);'),
+     'var maxSade = Math.max(10, luku ? 35 - koko / 2 : 40 - koko * 0.70);',
+     'var maxSade = Math.max(10, luku ? 48 - koko / 2 : 48 - koko * 0.70);'),
+
+    # Kyltin teksti kirjoitetaan koodilla kuvan paalle, ja sen koko seuraa
+    # kyltin leveytta. Liian suuri kirjasin valuu paneelilta puulle — se ei
+    # kaada mitaan, vaan nayttaa silta kuin kyltti olisi vaaran kokoinen.
+    ('kyltin teksti valuu paneelin yli',
+     'kalenteri.js',
+     "(v[2] - v[0]) * a.leveys / 11) + 'px';",
+     "(v[2] - v[0]) * a.leveys / 5) + 'px';"),
+
+    # Kyltti ei ole kuvassa suorassa (mitattu luukusta 2: noin 7 astetta),
+    # joten vaakasuora teksti sen paalla nayttaa liimatulta.
+    ('kyltin teksti jaa suoraan vinolle kyltille',
+     'kalenteri.js',
+     "    laatikko.style.transform = kyltti.kallistus\n      ? 'rotate(' + kyltti.kallistus + 'deg)' : '';",
+     "    laatikko.style.transform = '';"),
 
     # Tyhja taikina ei saa nayttaa paistetulta eika paistettu tyhjalta.
     ('pohjakuva ei vaihdu taytteiden mukana',
