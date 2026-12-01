@@ -361,6 +361,9 @@ Codelle:
 3. Jos äänitiedostoa ei ole, näytä vain teksti.
 4. Luukku 1 alkaa edelleen kertojalla; tervehdys ei muuta tarinaa.
 
+**P39. Codelle, kiireellinen (luukku 2 aukeaa 2.12.): kyltin teksti jää lähikuvan päälle (koordinaattori 1.12. klo 18.50, Markon puhelinkuvakaappaus).**
+Kun luukun 2 päiväkuva vaihtuu `kuvaJalkeen`-lähikuvaan (`kalenteri.js` noin rivi 960, `kuva.src = 'kuvat/' + l.kuvaJalkeen`), `lisaaKyltti`-funktion lisäämä `.kyltti`-laatikko ("JOULUPIZZAA EI VOIDA VALMISTAA.") jää näkyviin lähikuvan päälle, jossa kylttiä ei ole. Korjaus: poista tai piilota kaaren `.kyltti`, kun kuva vaihdetaan jälkeen-kuvaksi (myös muutoshetken `jalkeen`-kuvassa, jos kyltti näkyy siellä). Kyltti kuuluu vain alkuperäiseen päiväkuvaan. Tarkista samalla muut luukut, joilla on sekä `kyltti` että `kuvaJalkeen`.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
