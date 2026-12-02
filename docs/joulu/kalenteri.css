@@ -1249,3 +1249,17 @@ button,input,select,textarea{font-family:inherit}
 @media (display-mode: standalone) {
   .muutos{top:env(safe-area-inset-top,0px);height:auto;bottom:0}
 }
+
+/* ---------- TILAPAINEN MITTAUS (poistetaan, kun vastaus on saatu) ----------
+   ⚠️ KYSYMYS JOTA EI VOI MITATA SILMALLA ILMAN TATA: onko iOS:n sumennus
+   yha ylareunassa? Omaa sumennettua taustakuvaa vasten sita ei erota —
+   «sumennusta sumennuksen paalla», kuten Marko sanoi.
+
+   Terava raitakuvio on mittari: jos iOS sumentaa, raidat ovat ylhaalla
+   harmaata puuroa ja muuttuvat teraviksi siina kohtaa missa tehoste
+   loppuu. Jos sumennusta ei ole, raidat ovat teravia ylos asti.
+
+   ⛔ VAIN `?oma=1`-kuvakkeessa. Lapsen kalenteri ei muutu. */
+.oma.asennettu body::before{
+  height:calc(env(safe-area-inset-top,0px) + 56px);
+  background:repeating-linear-gradient(90deg,#fff 0 3px,#111 3px 6px)}

@@ -62,6 +62,10 @@ var KEHITYS = par.get('kaikki') === '1' || par.get('paiva') !== null;
   var muu = window.matchMedia
     && window.matchMedia('(display-mode: standalone)').matches;
   if (ios || muu) document.documentElement.classList.add('asennettu');
+  /* ⚠️ VAIN OMASSA KUVAKKEESSA (`?oma=1`): tilapainen mittausraita,
+     jolla nahdaan sumentaako iOS ylareunaa vai ei. Lapset eivat nae
+     tata koskaan. Poistetaan heti kun vastaus on saatu. */
+  if (omaLiikenne()) document.documentElement.classList.add('oma');
 })();
 
 /* Testijäänne pois kerran. ⚠️ Poistaa VAIN nimetyt vanhat avaimet: pelkkä
