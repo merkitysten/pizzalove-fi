@@ -1250,16 +1250,17 @@ button,input,select,textarea{font-family:inherit}
   .muutos{top:env(safe-area-inset-top,0px);height:auto;bottom:0}
 }
 
-/* ---------- TILAPAINEN MITTAUS (poistetaan, kun vastaus on saatu) ----------
-   ⚠️ KYSYMYS JOTA EI VOI MITATA SILMALLA ILMAN TATA: onko iOS:n sumennus
-   yha ylareunassa? Omaa sumennettua taustakuvaa vasten sita ei erota —
-   «sumennusta sumennuksen paalla», kuten Marko sanoi.
+/* ---------- iOS 26:n sumennus: MITATTU LOPPUTULOS (2.12.2026) ----------
+   📐 Mitattu teravalla pystyraidalla Markon puhelimessa: raita oli
+   harmaata puuroa noin 50 px:iin asti ja terava siita alaspain. Eli
+   iOS sumentaa TASAN statuspalkin alueen, riippumatta siita mita sen
+   alla on — eika sita saa pois.
 
-   Terava raitakuvio on mittari: jos iOS sumentaa, raidat ovat ylhaalla
-   harmaata puuroa ja muuttuvat teraviksi siina kohtaa missa tehoste
-   loppuu. Jos sumennusta ei ole, raidat ovat teravia ylos asti.
+   ⚠️ SE EI KUITENKAAN HAITTAA, KUN ALLA ON TASAINEN VARI: sumennettu
+   yksivarinen pinta nayttaa samalta yksivariselta pinnalta. Vika ei
+   siis ollut sumennus vaan se, etta sen alla oli YKSITYISKOHTIA —
+   ensin kalenterikuva, sitten oma sumennettu taustamme.
 
-   ⛔ VAIN `?oma=1`-kuvakkeessa. Lapsen kalenteri ei muutu. */
-.oma.asennettu body::before{
-  height:calc(env(safe-area-inset-top,0px) + 56px);
-  background:repeating-linear-gradient(90deg,#fff 0 3px,#111 3px 6px)}
+   Siksi kaksi saantoa yhdessa: sivu alkaa statuspalkin alapuolelta
+   (`padding-top`) ja sen alue varitetaan tasaisella palkin varilla
+   (`body::before`). Kumpikaan yksin ei riita. */
