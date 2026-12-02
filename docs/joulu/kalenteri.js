@@ -149,8 +149,12 @@ var LASKURI = 'https://norsu.merkitysten.fi/laskuri.php';
    peruste koskee poissulkulippua: se olisi yha mittausta varten
    talletettu tieto. Parametri ei jata jalkea.
 
-   Kaytto: avaa `pizzalove.fi/joulu/?oma=1` ja lisaa SE kotivalikkoon,
-   niin kuvake kantaa parametrin mukanaan joka avauksella.
+   Kaytto: avaa `pizzalove.fi/joulu/?oma=1` ja tee siita KIRJANMERKKI.
+
+   ⚠️ KOTIVALIKON KUVAKE EI KANNA PARAMETRIA. Tassa luki niin, ja se oli
+   vaarin: `manifest.webmanifest` maarittelee `start_url: "."`, ja
+   asennettu kuvake kaynnistyy siita eika siita osoitteesta, josta se
+   lisattiin. Kuvakkeesta avattu kalenteri siis LASKETAAN mukaan.
 
    ⚠️ FUNKTIO EIKA VAKIO, toisin kuin `KEHITYS`. Se luetaan URLista
    joka kutsulla, jotta itsetesti voi vaihtaa `par.get`in ja MITATA etta
