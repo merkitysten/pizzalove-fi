@@ -1184,3 +1184,26 @@ button,input,select,textarea{font-family:inherit}
 
 /* Valikkorivi pienena: se on aikuisen tieto, ei lapsen tehtava. */
 .opastus .opastus__pikku{font-size:13px;color:#a2947c;margin-bottom:0}
+
+/* ---------- iOS 26: ylareunan sumennus (Marko 2.12.2026) ----------
+   ⚠️ TATA EI VOI KYTKEA POIS. iOS 26 piirtaa asennettuun verkkosovellukseen
+   oman «scroll edge» -tehosteensa: sivun ylaosa sumenee statuspalkin alla.
+   Mikaan meta tai CSS ei sammuta sita; `apple-mobile-web-app-status-bar-style`
+   ja `viewport-fit=cover` ovat sen SYOTTEITA eivat katkaisija.
+
+   ⚠️ TAMA ON YHTEISON HAVAINTO, EI APPLEN DOKUMENTAATIOTA, enka voi
+   todentaa sita talla koneella: tehoste ei toistu paattomassa selaimessa
+   eika tyopoydan WebKitissa. Vain Markon puhelin kertoo toimiiko tama.
+
+   Kiertotie: kiinteä LApinakymaton kaistale ylareunassa. WebKit jattaa
+   sumennuksen tekematta, kun kiinteä laatikko koskettaa ylareunaa, ja
+   kayttaa sen varia. Kaistale on turva-alueen korkuinen ja samaa varia
+   kuin palkki, joten se ei nay missaan.
+
+   ⛔ Vain asennettuna: selaimessa statuspalkkia ei ole, eika kaistaletta
+   tarvita. ⛔ `pointer-events:none`, jottei se nappaa napautuksia lyhdylta. */
+@media (display-mode: standalone) {
+  body::before{content:'';position:fixed;top:0;left:0;right:0;
+    height:env(safe-area-inset-top,0px);background:#1a1030;
+    z-index:4;pointer-events:none}
+}
