@@ -45,7 +45,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `14px` | 3 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 7 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
 | `15px` | 9 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
-| `15.5px` | 2 | `.koukku p`, `.koukku em` |
+| `15.5px` | 3 | `.koukku p`, `.koukku em`, `.tilaus__kuka` |
 | `16px` | 6 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
 | `17px` | 1 | `.tarina h3` |
 | `17.5px` | 1 | `.valikko h2` |

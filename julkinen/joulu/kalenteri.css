@@ -1015,6 +1015,10 @@ body{
 .lukko__repliikki{margin-top:10px;font-size:15px;line-height:1.5;
   font-weight:600;text-align:center}
 
+/* ---------- luukku 20: kolme tilausta ---------- */
+.tilaus__kuka{margin:0 0 9px;font-weight:800;font-size:15.5px;line-height:1.4}
+.tilaus__kuka:empty{margin:0}
+
 /* ---------- luukku 24: reki ei tyhjene ---------- */
 .reki{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
 /* ⚠️ HIMMEÄN ON OLTAVA NÄKYVÄ. Ensimmäinen versio oli `opacity: .42`

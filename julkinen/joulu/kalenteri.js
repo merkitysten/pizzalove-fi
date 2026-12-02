@@ -2168,6 +2168,7 @@ function koeAjo() {
     vaite(lukkoMitattu, 'luukun 4 kassakaapin lukkoa ei mitattu kertaakaan');
     vaite(valintaMitattu, 'valinnan jatkonappia ei mitattu kertaakaan');
     vaite(rekiMitattu, 'luukun 24 reen pizzoja ei laskettu kertaakaan');
+    vaite(tilausMitattu, 'luukun 20 kolmea tilausta ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
@@ -2526,6 +2527,7 @@ function koeAjo() {
   var lukkoMitattu = false;
   var valintaMitattu = false;
   var rekiMitattu = false;
+  var tilausMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -2992,6 +2994,87 @@ function koeAjo() {
           return k === '' || parseInt(k, 10) === maara;
         })[0];
         if (kohde) { kohde.click(); tehty = true; }
+      }
+    }
+    else if (sisus.querySelector('.tilaus__kuka')) {
+      /* Luukku 20: kolme erilaista pizzaa, kaikkien arvo sama.
+
+         ⚠️ OMA HAARA ENNEN LUUKKUA 10. Tässä luukussa on myös
+         `.toive__arvo`, joten ilman tätä kävely putoaisi luukun 10
+         haaraan, joka etsii `toivotut`-kenttää — sitä ei täällä ole.
+         ⚠️ KAKSI KIELTÄYTYMISTÄ MITATAAN ERIKSEEN: oikea arvo väärällä
+         täytteellä ja oikea täyte väärällä arvolla. Kumpikaan ei saa
+         kelvata, ja kumpikaan ei saa sanoa «väärin». */
+      var arvoRivi20 = function () {
+        var r = sisus.querySelector('.toive__arvo');
+        return parseInt(((r && r.textContent.match(/\d+/)) || [0])[0], 10);
+      };
+      var tayteArvolla20 = function (a) {
+        return taytteet.filter(function (t) {
+          return (t.getAttribute('aria-label') || '').indexOf('arvo ' + a) > 0;
+        })[0];
+      };
+      var tData = null;
+      nyky.luukku.osat.forEach(function (x) { if (x.tehtava === 'tilaukset') tData = x; });
+      vaite(!!tData && !!tData.tilaukset && tData.tilaukset.length > 0,
+            'luukku ' + paiva + ': tilauksia ei ole datassa — tehtävää ei voi ratkaista');
+      var tavoite20 = (tData && tData.tavoite) || 10;
+      var tehdyt20 = sisus.querySelectorAll('.vertailu .valmispizza').length;
+      var nytTilaus = tData && tData.tilaukset ? tData.tilaukset[tehdyt20] : null;
+
+      if (!nytTilaus) {
+        /* Kaikki tilaukset tehty — odotetaan kuittausta. */
+        tehty = true;
+      }
+      else if (!nyky.tilausVaara) {
+        nyky.tilausVaara = true;
+        tilausMitattu = true;
+        var kymppi20 = tayteArvolla20(tavoite20);
+        vaite(!!kymppi20, 'luukku ' + paiva + ': täytettä arvolla ' + tavoite20
+              + ' ei ole — oikeaa arvoa väärällä täytteellä ei voi kokeilla');
+        if (kymppi20) {
+          kymppi20.click();
+          var palT = sisus.querySelector('.palaute');
+          vaite(arvoRivi20() === tavoite20,
+                'luukku ' + paiva + ': arvorivillä lukee ' + arvoRivi20()
+                + ', pitäisi olla ' + tavoite20);
+          vaite(palT && palT.textContent.length > 3,
+                'luukku ' + paiva + ': oikea arvo väärällä täytteellä ei sano mitään');
+          vaite(!palT || palT.textContent.toLowerCase().indexOf('väärin') < 0,
+                'luukku ' + paiva + ': väärästä täytteestä sanotaan «väärin»: '
+                + (palT || {}).textContent);
+          /* ⚠️ TÄMÄN HAARAN TÄRKEIN VÄITE: jos mikä tahansa oikean arvoinen
+             pizza kelpaisi, luukun koko oivallus katoaisi — ja kävely menisi
+             silti läpi, koska tehtävä valmistuisi. */
+          vaite(sisus.querySelectorAll('.vertailu .valmispizza').length === tehdyt20,
+                'luukku ' + paiva + ': mikä tahansa oikean arvoinen pizza kelpasi');
+          kymppi20.click();
+          vaite(arvoRivi20() === 0,
+                'luukku ' + paiva + ': täytteen poisto ei pienentänyt arvoa ('
+                + arvoRivi20() + ')');
+        }
+        tehty = true;
+      }
+      else {
+        var tarve = nytTilaus.tayte;
+        var pari = tavoite20 - tarve;
+        var nTarve = tayteArvolla20(tarve);
+        var nPari = pari === tarve ? null : tayteArvolla20(pari);
+        vaite(!!nTarve && !!nPari,
+              'luukku ' + paiva + ': tilausta «' + nytTilaus.nimi
+              + '» ei voi ratkaista kahdella täytteellä (' + tarve + ' + ' + pari + ')');
+        if (nTarve && nTarve.getAttribute('aria-pressed') !== 'true') nTarve.click();
+        else if (nPari && nPari.getAttribute('aria-pressed') !== 'true') {
+          /* ⚠️ Oikea täyte yksin ei riitä: arvon on oltava oikea. */
+          vaite(sisus.querySelectorAll('.vertailu .valmispizza').length === tehdyt20,
+                'luukku ' + paiva + ': pelkkä oikea täyte kelpasi — arvoa ei tarvittu');
+          var palT2 = sisus.querySelector('.palaute');
+          vaite(!palT2 || palT2.textContent.toLowerCase().indexOf('väärin') < 0,
+                'luukku ' + paiva + ': väärästä arvosta sanotaan «väärin»: '
+                + (palT2 || {}).textContent);
+          nPari.click();
+        }
+        tehty = true;
       }
     }
     else if (sisus.querySelector('.toive__arvo')) {

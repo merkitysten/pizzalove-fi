@@ -580,8 +580,52 @@
    "fi": "Tarina jatkuu.",
    "en": ""
   },
+  "luukut.20.0.ohje": {
+   "fi": "Tee jokaiselle laatikolle sen toivoma pizza.",
+   "en": ""
+  },
+  "luukut.20.0.tilaukset.0.nimi": {
+   "fi": "Poksin pizza",
+   "en": ""
+  },
+  "luukut.20.0.tilaukset.0.kuittaus": {
+   "fi": "Poksi sai pizzansa.",
+   "en": ""
+  },
+  "luukut.20.0.tilaukset.1.nimi": {
+   "fi": "Lootan pizza",
+   "en": ""
+  },
+  "luukut.20.0.tilaukset.1.kuittaus": {
+   "fi": "Loota sai pizzansa.",
+   "en": ""
+  },
+  "luukut.20.0.tilaukset.2.nimi": {
+   "fi": "Kannen pizza",
+   "en": ""
+  },
+  "luukut.20.0.tilaukset.2.kuittaus": {
+   "fi": "Kansi sai pizzansa.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.arvo": {
+   "fi": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, PIZZ-0 ilmoitti.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.tayte": {
+   "fi": "– Oikea täyte. Arvo ei ole vielä kymmenen, PIZZ-0 ilmoitti.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.valmis": {
+   "fi": "Kolme laatikkoa sai juuri sen, mitä toivoi.",
+   "en": ""
+  },
   "luukut.20.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Teit kolme erilaista pizzaa, joilla on sama arvo.",
+   "en": ""
+  },
+  "luukut.20.0.kuittausApu": {
+   "fi": "PIZZ-0 teki pizzat Poksin neuvolla.",
    "en": ""
   },
   "luukut.21.0.kuittaus": {

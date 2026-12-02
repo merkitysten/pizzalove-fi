@@ -1910,5 +1910,118 @@ TEHTAVAT.toive = function (paikka, o, luukku, valmis, apu) {
   paivita();
 };
 
+/* ------------------------------- 20 · kolme tilausta, sama arvo */
+/* ⚠️ PUTKI, EI LISTAA. Kolme tilausta tulee yksi kerrallaan: ruudulla
+   on aina vain se, jonka pizzaa lapsi juuri tekee. Kolme pohjaa rinnakkain
+   olisi vaatinut kolme täytevalikkoa, ja jo yksi on mitattuna noin 700 px
+   korkea (ks. TEHTAVAT.toive).
+   ⚠️ TÄYTTEEN ARVO NÄKYY, ja se on P2:n mukaan luvallista vain
+   laskuluukuissa 5, 10, 11, 19 ja 20 — tämä on niistä viimeinen.
+   ⛔ Ei ehdotuksia siitä, mitä pitäisi vielä lisätä: se on vastaus.
+   Ratkaisuja on monta, ja juuri se on tämän luukun väite. */
+TEHTAVAT.tilaukset = function (paikka, o, luukku, valmis, apu) {
+  var TAVOITE = o.tavoite || 10;
+  var tilaukset = (o.tilaukset || []).slice();
+  var kohta = 0;
+  var valitut = [];
+  var ohi = false;
+  /* ⚠️ TILAUS ENNEN PALAUTETTA. Palautekenttä syntyy ensin, joten
+     ilman omaa paikkaansa tilausrivi jäi ohjaavan lauseen ALLE — ja se
+     on tämän vuoron tavoite, ei sen kommentti. */
+  var kuka = e('p', 'tilaus__kuka');
+  paikka.appendChild(kuka);
+  var palaute = palauteKentta(paikka);
+
+  function summa(arvot) {
+    return arvot.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function valmisPizza(arvot, nimi) {
+    var k = e('div', 'valmispizza');
+    var pp = pizzaPohja('pohja--mini');
+    levitaPohjalle(pp, apu.taytteet, arvot, summa(arvot) * 7 + 3);
+    k.appendChild(pp);
+    k.appendChild(e('span', 'valmispizza__lasku', nimi + ' · arvo ' + summa(arvot)));
+    return k;
+  }
+
+  var taytteet = e('div', 'taytteet');
+  var napit = {};
+  apu.taytteet.forEach(function (t) {
+    var n = tayteNappi(t, true);
+    n.addEventListener('click', function () {
+      if (ohi) return;
+      var i = valitut.indexOf(t.arvo);
+      if (i >= 0) valitut.splice(i, 1); else valitut.push(t.arvo);
+      paivita();
+    });
+    napit[t.arvo] = n;
+    taytteet.appendChild(n);
+  });
+  paikka.appendChild(taytteet);
+
+  var pohja = pizzaPohja('pohja--pieni');
+  paikka.appendChild(pohja);
+  var arvorivi = e('p', 'toive__arvo');
+  paikka.appendChild(arvorivi);
+
+  /* `sailyta`: kolme valmista pizzaa jäävät näkyviin kuittaukseen — ne
+     ovat tämän luukun koko todiste. Oman pohjan ALLE, kuten luukussa 10. */
+  var valmiit = e('div', 'kympit vertailu sailyta');
+  paikka.appendChild(valmiit);
+
+  function tayttyy() {
+    var t = tilaukset[kohta];
+    return !!t && valitut.indexOf(t.tayte) >= 0 && summa(valitut) === TAVOITE;
+  }
+
+  function paivita() {
+    apu.taytteet.forEach(function (t) {
+      var v = valitut.indexOf(t.arvo) >= 0;
+      napit[t.arvo].classList.toggle('tayte--valittu', v);
+      napit[t.arvo].setAttribute('aria-pressed', v ? 'true' : 'false');
+    });
+    levitaPohjalle(pohja, apu.taytteet, valitut, 17);
+    var s = summa(valitut);
+    arvorivi.textContent = 'Arvo: ' + s;
+    var t = tilaukset[kohta];
+    kuka.textContent = t ? t.toive : '';
+
+    if (tayttyy()) {
+      valmiit.appendChild(valmisPizza(valitut.slice(), t.nimi));
+      kohta += 1;
+      valitut = [];
+      if (kohta >= tilaukset.length) {
+        ohi = true;
+        levitaPohjalle(pohja, apu.taytteet, [], 17);
+        arvorivi.textContent = '';
+        kuka.textContent = '';
+        taytteet.remove();
+        pohja.remove();
+        kerro(palaute, o.vastaukset.valmis, true);
+        setTimeout(valmis, 1800);
+        return;
+      }
+      kerro(palaute, t.kuittaus || '', true);
+      /* ⚠️ Seuraava tilaus vasta hetken päästä: muuten valmistunut
+         pizza ja uusi pyyntö ilmestyvät samalla ruudunpiirrolla, eikä
+         lapsi näe kumpaa varten hän teki täytteet. */
+      setTimeout(function () { if (!ohi) paivita(); }, 900);
+      return;
+    }
+    if (t && valitut.indexOf(t.tayte) >= 0) {
+      kerro(palaute, o.vastaukset.tayte);
+      return;
+    }
+    if (s === TAVOITE) {
+      kerro(palaute, o.vastaukset.arvo);
+      return;
+    }
+    kerro(palaute, valitut.length
+      ? 'Napauta täytettä uudelleen, jos haluat ottaa sen pois.'
+      : 'Napauta täytteitä pizzapohjalle.');
+  }
+  paivita();
+};
+
 window.TEHTAVAT = TEHTAVAT;
 })();

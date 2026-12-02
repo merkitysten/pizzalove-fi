@@ -534,8 +534,36 @@
     ],
     "20": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "tilaukset",
+        "ohje": "Tee jokaiselle laatikolle sen toivoma pizza.",
+        "tavoite": 10,
+        "tilaukset": [
+          {
+            "nimi": "Poksin pizza",
+            "tayte": 3,
+            "toive": "Poksi toivoo ananasta.",
+            "kuittaus": "Poksi sai pizzansa."
+          },
+          {
+            "nimi": "Lootan pizza",
+            "tayte": 8,
+            "toive": "Loota toivoo herkkusientä.",
+            "kuittaus": "Loota sai pizzansa."
+          },
+          {
+            "nimi": "Kannen pizza",
+            "tayte": 4,
+            "toive": "Kansi toivoo sinihomejuustoa.",
+            "kuittaus": "Kansi sai pizzansa."
+          }
+        ],
+        "vastaukset": {
+          "arvo": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, PIZZ-0 ilmoitti.",
+          "tayte": "– Oikea täyte. Arvo ei ole vielä kymmenen, PIZZ-0 ilmoitti.",
+          "valmis": "Kolme laatikkoa sai juuri sen, mitä toivoi."
+        },
+        "kuittaus": "Teit kolme erilaista pizzaa, joilla on sama arvo.",
+        "kuittausApu": "PIZZ-0 teki pizzat Poksin neuvolla."
       }
     ],
     "21": [

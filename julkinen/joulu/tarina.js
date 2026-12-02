@@ -1148,8 +1148,36 @@ window.TARINA = {
      "html": "<p>PIZZ-0 oli edelleen sitä mieltä, että kaikkien pitäisi saada samanlainen pizza.</p><p>– YKSI RESEPTI. YKSI PIZZA. YKSI TÄYDELLINEN LOPPUTULOS.</p><p>Basso asetti robotin eteen kolme pizzatilausta.</p><p>Poksi halusi arvoltaan kymmenen olevan pizzan, jossa oli ananasta.</p><p>Loota halusi arvoltaan kymmenen olevan pizzan, jossa oli herkkusientä.</p><p>Kansi puolestaan halusi arvoltaan kymmenen olevan pizzan, jossa oli sinihomejuustoa.</p><p>– SAMANARVOISET TILAUKSET. VALMISTAN KOLME KALAPIZZAA.</p><p>– EI! kaikki huusivat.</p><p>Robotti sai uuden tehtävän: sen piti valmistaa kolmelle laatikolle erilaiset pizzat, jotka kaikki olivat arvoltaan kymmenen ja vastasivat jokaisen omaa toivetta.</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Tee jokaiselle laatikolle sen toivoma pizza.",
+     "tavoite": 10,
+     "tilaukset": [
+      {
+       "nimi": "Poksin pizza",
+       "tayte": 3,
+       "toive": "Poksi toivoo ananasta.",
+       "kuittaus": "Poksi sai pizzansa."
+      },
+      {
+       "nimi": "Lootan pizza",
+       "tayte": 8,
+       "toive": "Loota toivoo herkkusientä.",
+       "kuittaus": "Loota sai pizzansa."
+      },
+      {
+       "nimi": "Kannen pizza",
+       "tayte": 4,
+       "toive": "Kansi toivoo sinihomejuustoa.",
+       "kuittaus": "Kansi sai pizzansa."
+      }
+     ],
+     "vastaukset": {
+      "arvo": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, PIZZ-0 ilmoitti.",
+      "tayte": "– Oikea täyte. Arvo ei ole vielä kymmenen, PIZZ-0 ilmoitti.",
+      "valmis": "Kolme laatikkoa sai juuri sen, mitä toivoi."
+     },
+     "kuittaus": "Teit kolme erilaista pizzaa, joilla on sama arvo.",
+     "kuittausApu": "PIZZ-0 teki pizzat Poksin neuvolla.",
+     "tehtava": "tilaukset",
      "laji": "vuoro"
     },
     {
