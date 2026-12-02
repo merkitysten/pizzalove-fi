@@ -332,8 +332,8 @@
         "kuittausApu": "Poksi kokosi pizzat.",
         "lisatehtava": {
           "laji": "lukko",
-          "nappi": "Lisätehtävä: Avaa kassakaappi",
-          "ohje": "Pizzamiljonääri on unohtanut kassakaapin yhdistelmän. Käännä nuppia ja avaa kaappi.",
+          "nappi": "Lisätehtävä: Avaa pizzaholvi",
+          "ohje": "Pizzamiljonääri on unohtanut holvin avauskoodin. Käännä nuppia ja avaa holvi.",
           "nuppikuva": "door_04_lisatehtava_nuppi",
           "aukikuva": "door_04_lisatehtava_kaappi_auki",
           "lovia": 16,
@@ -347,7 +347,7 @@
             "– Miljoona palaa! Olen rikas! pizzamiljonääri huokaisi onnellisena.",
             "– Miljoona murua, Basso kuiskasi Poksille."
           ],
-          "kuittaus": "Avasit kassakaapin."
+          "kuittaus": "Avasit pizzaholvin."
         }
       }
     ],

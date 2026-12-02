@@ -419,7 +419,8 @@ Lähde on lukukäsikirjoitus (Claude Docs); `kasikirjoitus.md` päivitetty sen m
 - Luukku 3: Basso, Poksi ja Loota portaiden juurella; Basso kysyy lapselta (ei Poksi). Tehtävä: ohje "Mitä vastaat Bassolle?", "Ei voi tietää" → "– Jep, pelkkiä huhupuheita! Basso sanoi." (tarina jatkuu itsestään), luku → "– Hmm. Kolme ja neljä on yhdessä seitsemän. Kasvavatko huhut aina, kun niitä kerrotaan? Basso pohti." ja nappi "Jatka tarinaa". Kuittaus "Basso jäi miettimään." Sanaleikki kertoa (kertoa tarina / kertolasku) on tahallinen.
 - Luukku 4: portaat jäätyivät yöllä liukkaiksi (ei violettia huurretta), Poksi helpottuu, apina ei raaski syödä pizzojaan ja yrittää lukita ne holviinsa, savu tulee holvin saranoista, lopussa täytevarastosta huuto "– Minä olen kuningas!" (pohjustaa luukun 5).
 - Koordinaattorin oikolukukorjaukset lukitessa: "Niimpä" → "Niinpä", ".." → "…", "vatsaan kuunnellen" → "vatsaansa kuunnellen".
-- Äänitysohje ja äänitiedostot: luukut 3 ja 4 äänitetään dokumentin mukaan.
+- Äänitetty 2.12. (00071 ja 00073), pilkottu ja käsitelty: `luukku-03-a/-b/-koukku.m4a` ja `luukku-04-a/-b/-koukku.m4a` kalenterikansion `aanet/`issa. Code liittää ne kuten luukkujen 1 ja 2 äänet.
+- Marko muokkasi tekstiä äänittäessään (klo 14–15.30); `kasikirjoitus.md` päivitetty dokumentin mukaan: mm. "Huhu kertoi, että Pahvi asui…", "Kukaan tehtaassa ei tiennyt Pahvista oikeasti yhtään mitään.", apina leikkasi pizzoja neljäs-, kahdeksas- ja kuudestoistaosiin, "Kaksikymmentäkahdeksan pizzaa!", apina on unohtanut holvin oven avauskoodin. "Pizzakassakaappi" on nyt "pizzaholvi" (Marko luki niin); luukun 4 lisätehtävän nappi "Lisätehtävä: Avaa pizzaholvi", ohje "Pizzamiljonääri on unohtanut holvin avauskoodin. Käännä nuppia ja avaa holvi.", kuittaus "Avasit pizzaholvin."
 
 ## Odottaa Markon päätöstä
 

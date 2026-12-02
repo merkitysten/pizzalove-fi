@@ -510,7 +510,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Basso, Poksi ja Loota seisoivat yläkertaan vievien portaiden juurella ja tuijottivat ylös pimeään.</p><p>Pahvi asui aivan vintin perällä, pienessä huoneessa, jonka ikkunassa hämähäkinseitit kiilsivät täysikuun valossa.</p><p>Kukaan ei oikein tiennyt, kuinka vanha Pahvi oli.</p><p>– Sen kannessa on kuulemma paikkoja, kyljet ovat ryppyiset ja yksi neljästä kulmasta on painunut sisään, Loota kuiskasi.</p><p>Pian portaiden juurelle kerääntyi muitakin apinoita ja laatikoita. Jokainen tiesi Pahvista jonkin tarinan.</p><p>– Se on kuulemma niin vanha, että se muistaa ajan ennen tomaattikastiketta!</p><p>– Minä kuulin, että se syö pizzalaatikoita, jos niiden sisään on jäänyt reunapaloja!</p><p>– Minä kuulin, että sen sisällä asuu kolme kummitusta!</p><p>– Minä kuulin neljä!</p><p>– Minä kuulin seitsemän!</p><p>Basso alkoi laskea.</p><p>– Kolme, neljä vai seitsemän? Montako kummitusta Pahvin sisällä siis ihan oikeasti asuu? Basso kysyi lyhdyn suuntaan.</p>"
+     "html": "<p>Basso, Poksi ja Loota seisoivat yläkertaan vievien portaiden juurella ja tuijottivat ylös pimeään.</p><p>Huhu kertoi, että Pahvi asui aivan vintin perällä, pienessä huoneessa, jonka ikkunassa hämähäkinseitit kiilsivät täysikuun valossa.</p><p>Kukaan tehtaassa ei tiennyt Pahvista oikeasti yhtään mitään.</p><p>– Sen kannessa on kuulemma paikkoja, kyljet ovat ryppyiset ja yksi neljästä kulmasta on painunut sisään, Loota kuiskasi.</p><p>Pian portaiden juurelle kerääntyi muitakin apinoita ja laatikoita. Jokainen tiesi Pahvista jonkin tarinan.</p><p>– Se on kuulemma niin vanha, että se muistaa ajan ennen tomaattikastiketta!</p><p>– Minä kuulin, että se syö pizzalaatikoita, jos niiden sisään on jäänyt reunapaloja!</p><p>– Minä kuulin, että sen sisällä asuu kolme kummitusta!</p><p>– Minä kuulin neljä!</p><p>– Minä kuulin seitsemän!</p><p>Basso alkoi laskea.</p><p>– Kolme, neljä vai seitsemän? Montako kummitusta Pahvin sisällä siis ihan oikeasti asuu? Basso kysyi lyhdyn suuntaan.</p>"
     },
     {
      "ohje": "Mitä vastaat Bassolle?",
@@ -550,7 +550,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>– Huhuista ei siis voi laskea tarkkaan kummituksia, Basso sanoi.</p><p>– Mutta kun kerran kaikki sanovat, että Pahvi on paha! Totta kai se vei reseptin! Loota sanoi.</p><p>– Kuuntelitko, mitä Basso sanoi? Oletko koskaan jutellut Pahvin kanssa? Poksi kysyi.</p><p>– En tietenkään! Oletko muka itse?</p><p>– No en sillai kunnolla, Poksi vastasi vähän nolona.</p><p>– Mistä te sitten tiedätte, millainen Pahvi on? Basso kysyi.</p><p>– Koska kaikki sanovat, että se on paha! Poksi ja Loota vastasivat yhteen ääneen.</p><p>Basso tuijotti laatikoita.</p><p>Loota ja Poksi vetivät kantensa sisään ja pyrkivät olemaan mahdollisimman littanoita, jottei Basso näkisi heitä. Syntyi hetken hiljaisuus.</p><p>– Tuota… kuulostipa tuo nyt noin niin kuin ääneen sanottuna aika höpsöltä, Poksi myönsi.</p><p>Juuri silloin ylhäältä kuului jälleen se sama narahdus.</p><p>NAAAAARSK!</p><p>Kaikki kolme hyppäsivät piiloon sinisen kaapin taakse.</p><p>– Tutkitaan asiaa lisää huomenna! Basso sanoi.</p>"
+     "html": "<p>– Huhuista ei siis voi laskea tarkkaan kummituksia, Basso sanoi.</p><p>– Mutta kun kerran kaikki sanovat, että Pahvi on paha! Totta kai se vei reseptin! Loota sanoi.</p><p>– Kuuntelitko, mitä Basso sanoi? Oletko koskaan jutellut Pahvin kanssa? Poksi kysyi.</p><p>– En tietenkään! Oletko muka itse?</p><p>– No en sillai kunnolla, Poksi vastasi vähän nolona.</p><p>– Mistä te sitten tiedätte, millainen Pahvi on? Basso kysyi.</p><p>– Koska kaikki sanovat, että se on paha! Poksi ja Loota vastasivat yhteen ääneen.</p><p>Basso tuijotti laatikoita samalla, kun Loota ja Poksi vetivät kantensa sisään ja pyrkivät olemaan mahdollisimman littanoita, jottei Basso olisi nähnyt heitä. Syntyi hetken hiljaisuus.</p><p>– Tuota… kuulostipa tuo nyt noin niin kuin ääneen sanottuna aika höpsöltä, Poksi myönsi.</p><p>Juuri silloin ylhäältä kuului jälleen se sama narahdus.</p><p>NAAAAARSK!</p><p>Kaikki kolme hyppäsivät piiloon sinisen kaapin taakse.</p><p>– Tutkitaan asiaa lisää huomenna! Basso sanoi.</p>"
     },
     {
      "laji": "koukku",
@@ -570,7 +570,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Seuraavana aamuna Basso ja Poksi tapasivat portaiden alapäässä ja olivat aikeissa kavuta yläkertaan. Mutta mitä ihmettä! Yön aikana portaat olivat jäätyneet niin liukkaiksi, ettei niitä pitkin päässyt ylös. Paksu huurre peitti jokaisen askelman.</p><p>– Voi ei, emme pääse ylös! Basso harmistui.</p><p>– Niinpä! Tosi harmi. No eipä siinä… Täytyy mennä yläkertaan joku toinen päivä, Poksi sanoi vähän liian helpottuneena.</p><p>Kauaa he eivät ehtineet tätä miettiä, kun he huomasivat suurieleisen apinan, joka oli rakentanut itselleen valtavan pizzakassakaapin aivan portaiden juureen.</p><p>– Tsajajajajajaja-jai! Minulla on enemmän pizzaa kuin kenelläkään! apina ilmoitti ylpeänä.</p><p>Se oli leikannut yhden pizzan neljään osaan, toisen kahdeksaan ja kolmannen kuuteentoista.</p><p>– Katsokaa! Kaksikymmentäkahdeksan pizzapalaa! Olen pizzamiljonääri!</p><p>Basso katseli kolmea pizzapohjaa.</p><p>– Öö… Eli meinaatko, että jos leikkaat yhden pizzan sataan palaan, niin saat siten enemmän pizzaa?</p><p>Apina pöyristyi.</p><p>– Tietenkin! Hehehe! Sata on enemmän kuin kuusitoista!</p><p>– Kootaanpa palat takaisin pizzoiksi, Poksi ehdotti.</p>"
+     "html": "<p>Seuraavana aamuna Basso ja Poksi tapasivat portaiden alapäässä ja olivat aikeissa kavuta yläkertaan. Mutta mitä ihmettä! Yön aikana portaat olivat jäätyneet niin liukkaiksi, ettei niitä pitkin päässyt ylös. Paksu huurre peitti jokaisen askelman.</p><p>– Voi ei, emme pääse ylös! Basso harmistui.</p><p>– Niinpä! Tosi harmi. No eipä siinä… Täytyy mennä yläkertaan joku toinen päivä, Poksi sanoi vähän liian helpottuneena.</p><p>Kauaa he eivät ehtineet tätä miettiä, kun he huomasivat suurieleisen apinan, joka oli rakentanut itselleen valtavan pizzaholvin aivan portaiden juureen.</p><p>– Tsajajajajajaja-jai! Minulla on enemmän pizzaa kuin kenelläkään muulla! apina ilmoitti ylpeänä.</p><p>Se oli leikannut pizzoja neljäsosiin, kahdeksasosiin ja kuudestoistaosiin.</p><p>– Katsokaa! Kaksikymmentäkahdeksan pizzaa! Olen pizzamiljonääri!</p><p>Basso katseli pizzan paloja.</p><p>– Öö… Eli meinaatko, että jos leikkaat pizzan sataan palaan, niin saat siten enemmän pizzaa?</p><p>Apina pöyristyi.</p><p>– Tietenkin! Hehehe! Sata on enemmän kuin… öö… kuin vaikka… no… vähemmän kuin sata palaa!</p><p>– No mitäpä jos kootaan paloistasi kokonaisia pizzoja, Poksi ehdotti.</p>"
     },
     {
      "ohje": "Kokoa palat takaisin pizzoiksi.",
@@ -583,8 +583,8 @@ window.TARINA = {
      "kuittausApu": "Poksi kokosi pizzat.",
      "lisatehtava": {
       "laji": "lukko",
-      "nappi": "Lisätehtävä: Avaa kassakaappi",
-      "ohje": "Pizzamiljonääri on unohtanut kassakaapin yhdistelmän. Käännä nuppia ja avaa kaappi.",
+      "nappi": "Lisätehtävä: Avaa pizzaholvi",
+      "ohje": "Pizzamiljonääri on unohtanut holvin avauskoodin. Käännä nuppia ja avaa holvi.",
       "nuppikuva": "luukku-04-nuppi.webp",
       "aukikuva": "luukku-04-auki.webp",
       "lovia": 16,
@@ -607,14 +607,14 @@ window.TARINA = {
        "– Miljoona palaa! Olen rikas! pizzamiljonääri huokaisi onnellisena.",
        "– Miljoona murua, Basso kuiskasi Poksille."
       ],
-      "kuittaus": "Avasit kassakaapin."
+      "kuittaus": "Avasit pizzaholvin."
      },
      "tehtava": "palat",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Apina tuijotti lopputulosta hämmentyneenä.</p><p>– Tsaij-jaij-jai. VAIN KOLME?!</p><p>Muuuuurrr. Hämmennyksen katkaisi vatsan murina.</p><p>Apina katsoi kolmea pizzaansa pitkään kieltään lipoen ja vatsaansa kuunnellen, mutta pudisti päätään.</p><p>– Ei! En voi syödä niitä! Silloin en olisi enää pizzamiljonääri.</p><p>Se päätti lukita pizzat suureen pizzaholviinsa, mutta oli unohtanut lukon numeroyhdistelmän.</p><p>– Nyt minulla on nälkä ja kolme pizzaa, mutta en raaski syödä yhtäkään!</p><p>Paksu violetti savupilvi pöllähti holvin saranoiden välistä.</p><p>– Mitä tässä tehtaassa oikein tapahtuu? Basso huudahti.</p><p>Samassa täytevarastosta kuului kova huuto.</p><p>– Minä olen kuningas!</p>"
+     "html": "<p>Apina tuijotti lopputulosta hämmentyneenä.</p><p>– Tsaij-jaij-jai. VAIN KOLME?!</p><p>Muuuuurrr. Hämmennyksen katkaisi vatsan murina.</p><p>Apina katsoi kolmea pizzaansa pitkään kieltään lipoen ja vatsaansa kuunnellen, mutta pudisti päätään.</p><p>– Ei! En voi syödä niitä! Silloin en olisi enää pizzamiljonääri.</p><p>Se päätti lukita pizzat suureen pizzaholviinsa, mutta oli unohtanut holvin oven avauskoodin.</p><p>– Nyt minulla on nälkä ja kolme pizzaa, mutta en raaski syödä yhtäkään!</p><p>Paksu violetti savupilvi pöllähti holvin saranoiden välistä.</p><p>– Mitä tässä tehtaassa oikein tapahtuu? Basso huudahti.</p><p>Samassa täytevarastosta kuului kova huuto.</p><p>– Minä olen kuningas!</p>"
     },
     {
      "laji": "koukku",

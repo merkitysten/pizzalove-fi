@@ -174,9 +174,9 @@ Uskaltaako Pahvi edes pestä hampaitaan peilin edessä?
 
 Basso, Poksi ja Loota seisoivat yläkertaan vievien portaiden juurella ja tuijottivat ylös pimeään.
 
-Pahvi asui aivan vintin perällä, pienessä huoneessa, jonka ikkunassa hämähäkinseitit kiilsivät täysikuun valossa.
+Huhu kertoi, että Pahvi asui aivan vintin perällä, pienessä huoneessa, jonka ikkunassa hämähäkinseitit kiilsivät täysikuun valossa.
 
-Kukaan ei oikein tiennyt, kuinka vanha Pahvi oli.
+Kukaan tehtaassa ei tiennyt Pahvista oikeasti yhtään mitään.
 
 – Sen kannessa on kuulemma paikkoja, kyljet ovat ryppyiset ja yksi neljästä kulmasta on painunut sisään, Loota kuiskasi.
 
@@ -212,9 +212,7 @@ Basso alkoi laskea.
 
 – Koska kaikki sanovat, että se on paha! Poksi ja Loota vastasivat yhteen ääneen.
 
-Basso tuijotti laatikoita.
-
-Loota ja Poksi vetivät kantensa sisään ja pyrkivät olemaan mahdollisimman littanoita, jottei Basso näkisi heitä. Syntyi hetken hiljaisuus.
+Basso tuijotti laatikoita samalla, kun Loota ja Poksi vetivät kantensa sisään ja pyrkivät olemaan mahdollisimman littanoita, jottei Basso olisi nähnyt heitä. Syntyi hetken hiljaisuus.
 
 – Tuota… kuulostipa tuo nyt noin niin kuin ääneen sanottuna aika höpsöltä, Poksi myönsi.
 
@@ -244,23 +242,23 @@ Seuraavana aamuna Basso ja Poksi tapasivat portaiden alapäässä ja olivat aike
 
 – Niinpä! Tosi harmi. No eipä siinä… Täytyy mennä yläkertaan joku toinen päivä, Poksi sanoi vähän liian helpottuneena.
 
-Kauaa he eivät ehtineet tätä miettiä, kun he huomasivat suurieleisen apinan, joka oli rakentanut itselleen valtavan pizzakassakaapin aivan portaiden juureen.
+Kauaa he eivät ehtineet tätä miettiä, kun he huomasivat suurieleisen apinan, joka oli rakentanut itselleen valtavan pizzaholvin aivan portaiden juureen.
 
-– Tsajajajajajaja-jai! Minulla on enemmän pizzaa kuin kenelläkään! apina ilmoitti ylpeänä.
+– Tsajajajajajaja-jai! Minulla on enemmän pizzaa kuin kenelläkään muulla! apina ilmoitti ylpeänä.
 
-Se oli leikannut yhden pizzan neljään osaan, toisen kahdeksaan ja kolmannen kuuteentoista.
+Se oli leikannut pizzoja neljäsosiin, kahdeksasosiin ja kuudestoistaosiin.
 
-– Katsokaa! Kaksikymmentäkahdeksan pizzapalaa! Olen pizzamiljonääri!
+– Katsokaa! Kaksikymmentäkahdeksan pizzaa! Olen pizzamiljonääri!
 
-Basso katseli kolmea pizzapohjaa.
+Basso katseli pizzan paloja.
 
-– Öö… Eli meinaatko, että jos leikkaat yhden pizzan sataan palaan, niin saat siten enemmän pizzaa?
+– Öö… Eli meinaatko, että jos leikkaat pizzan sataan palaan, niin saat siten enemmän pizzaa?
 
 Apina pöyristyi.
 
-– Tietenkin! Hehehe! Sata on enemmän kuin kuusitoista!
+– Tietenkin! Hehehe! Sata on enemmän kuin… öö… kuin vaikka… no… vähemmän kuin sata palaa!
 
-– Kootaanpa palat takaisin pizzoiksi, Poksi ehdotti.
+– No mitäpä jos kootaan paloistasi kokonaisia pizzoja, Poksi ehdotti.
 
 [[LAPSEN VUORO: Lapsi kokoaa neljä, kahdeksan ja kuusitoista palaa takaisin kokonaisiksi pizzoiksi.]]
 
@@ -274,7 +272,7 @@ Apina katsoi kolmea pizzaansa pitkään kieltään lipoen ja vatsaansa kuunnelle
 
 – Ei! En voi syödä niitä! Silloin en olisi enää pizzamiljonääri.
 
-Se päätti lukita pizzat suureen pizzaholviinsa, mutta oli unohtanut lukon numeroyhdistelmän.
+Se päätti lukita pizzat suureen pizzaholviinsa, mutta oli unohtanut holvin oven avauskoodin.
 
 – Nyt minulla on nälkä ja kolme pizzaa, mutta en raaski syödä yhtäkään!
 
