@@ -52,18 +52,24 @@ var NorsuAani = (function () {
       try { a = new Audio(osoite(nimi)); } catch (e) { valmis(); return; }
       nyt = a;
       var ohi = false;
-      function lopeta() {
+      /* ⚠️ LUPAUS KERTOO, LOPPUIKO RAITA VAI EI. Kaikki polut tasta
+         paattyvat yha `valmis()`iin — puuttuva tiedosto on hiljaisuus,
+         ei virhe — mutta kutsuja saa tietaa eron. Ilman sita
+         «kuunteli loppuun» ja «tiedostoa ei ollut» nayttaisivat
+         kutsujalle samalta, ja mittaus laskisi puuttuvan aanen
+         loppuun kuunnelluksi. */
+      function lopeta(loppuun) {
         if (ohi) return;
         ohi = true;
         if (nyt === a) nyt = null;
-        valmis();
+        valmis(loppuun === true);
       }
-      a.addEventListener('ended', lopeta);
-      a.addEventListener('error', lopeta);
+      a.addEventListener('ended', function () { lopeta(true); });
+      a.addEventListener('error', function () { lopeta(false); });
       try {
         var p = a.play();
-        if (p && p.catch) p.catch(lopeta);
-      } catch (e) { lopeta(); }
+        if (p && p.catch) p.catch(function () { lopeta(false); });
+      } catch (e) { lopeta(false); }
     });
   }
 

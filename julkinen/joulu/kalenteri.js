@@ -138,8 +138,28 @@ function varastoKuva() {
    porttia se kirjoittaisi lukuihin satoja olemattomia lapsia. */
 var LASKURI = 'https://norsu.merkitysten.fi/laskuri.php';
 
+/* ⚠️ OMA LIIKENNE POIS LASKURISTA ILMAN TALLENNUSTA (Marko 2.12.2026).
+   `?kaikki=1` ja `?paiva=N` vaikenivat jo, mutta niissa luukut ovat auki
+   eika edistyminen tallennu — ne eivat kelpaa tavalliseen testaamiseen.
+   `?oma=1` vaientaa VAIN laskurin; kalenteri toimii muuten normaalisti.
+
+   ⛔ EI LAITTEELLE TALLENNETTUA LIPPUA. P12 kieltaa laskuria lukemasta
+   ja kirjoittamasta laitteelle, koska mittausta varten talletettu tieto
+   voidaan katsoa «evasteen kaltaiseksi tekniikaksi» (SVPL 205 §). Sama
+   peruste koskee poissulkulippua: se olisi yha mittausta varten
+   talletettu tieto. Parametri ei jata jalkea.
+
+   Kaytto: avaa `pizzalove.fi/joulu/?oma=1` ja lisaa SE kotivalikkoon,
+   niin kuvake kantaa parametrin mukanaan joka avauksella.
+
+   ⚠️ FUNKTIO EIKA VAKIO, toisin kuin `KEHITYS`. Se luetaan URLista
+   joka kutsulla, jotta itsetesti voi vaihtaa `par.get`in ja MITATA etta
+   laskuri todella vaikenee. Vakiona vaite olisi voinut vain lukea
+   lahdekoodia, ja se ei ole mittaus. */
+function omaLiikenne() { return par.get('oma') === '1'; }
+
 function laske(tapahtuma) {
-  if (KOE || KEHITYS) return;
+  if (KOE || KEHITYS || omaLiikenne()) return;
   try {
     var kuva = new Image();
     // Satunnaisluku vain välimuistin ohittamiseen — ei tunniste, ei kello.
@@ -863,6 +883,9 @@ function saatimetOsa() {
   a.addEventListener('click', function () {
     tila.aani = !tila.aani;
     talleta('-aani', tila.aani);
+    /* Tykataanko aanesta? `aani` kertoo kokeilusta, `aanipois` siita
+       etta se sammutettiin — jalkimmainen on selvin «ei toiminut». */
+    if (nyky) laske((tila.aani ? 'aani-' : 'aanipois-') + nro(nyky.luukku.paiva));
     /* Sääntö: ääni päälle piilottaa tekstin, pois tuo sen takaisin.
        Jos lapsi on itse avannut tekstit äänen ollessa päällä, valinta
        jää voimaan — `tekstiValittu` muistaa sen luukun ajan. */
@@ -1014,7 +1037,16 @@ function lisaaKoukku(html) {
   /* Koukku on kertojan osa siinä missä muutkin: kuunnellessa kuva esiin. */
   if (kuunnellaan()) naytaKuvaKuunnellessa();
   else if (!kuvanHetki()) vierita(d);
-  if (tila.aani && nyky) NorsuAani.soita(NorsuAani.koukunAani(nyky.luukku.paiva));
+  if (tila.aani && nyky) {
+    /* ⚠️ KOUKKU ON LUUKUN VIIMEINEN KERTOJAOSA (P18), joten sen
+       loppuunkuuntelu on se hetki, jossa tarina on kuultu kokonaan.
+       `soita` kertoo paluuarvossa, LOPPUIKO raita vai keskeytyikö se —
+       ilman sita puuttuva tiedosto nayttaisi loppuun kuunnellulta. */
+    var paivaNyt = nyky.luukku.paiva;
+    NorsuAani.soita(NorsuAani.koukunAani(paivaNyt)).then(function (loppuun) {
+      if (loppuun) laske('kuultu-' + nro(paivaNyt));
+    });
+  }
 }
 
 function lisaaVuoro(o) {
@@ -1372,6 +1404,11 @@ function paata() {
     talleta('-koetut', tila.koetut);
   }
   laske('koettu-' + nro(paiva));   // P12: joka kerta
+  /* ⚠️ TAMA ON SE RIVI, JOKA VASTAA LISAARVOKYSYMYKSEEN. `koettu-aani`
+     suhteessa `aani`in kertoo, paaseeko kuunteleva lapsi luukun lapi
+     useammin vai harvemmin kuin lukeva — eika sita voi paatella muista
+     luvuista, koska laskuri ei yhdista tapahtumia toisiinsa. */
+  if (kuunnellaan()) laske('koettu-aani-' + nro(paiva));
   /* ⚠️ AINOA PAIKKA, JOSSA KALENTERI PUHUU KAUPASTA. Luukkujen sisällä ei
      ole linkkejä eikä mainoksia; jouluaaton loppukortti on se poikkeus, ja
      se tulee vasta kun koko tarina on luettu. EI 1.12. ehtoa — kortti seuraa
@@ -1787,6 +1824,36 @@ function koeAjo() {
        1.12. pelanneet eivät olisi nähneet Basson tervehdystä koskaan —
        uusi sisältö olisi jäänyt vain uusille laitteille. Päivämäärä
        teeskennellään `?paiva=N`:lla, ei kelloa siirtämällä. */
+    /* ⚠️ OMA LIIKENNE EI SAA PAATYA LASKURIIN (Marko 2.12.2026).
+       Mitataan ajamalla `laske()` oikeasti: kaapataan `Image`, pyydetaan
+       kirjausta kahdesti — kerran ilman `?oma=1`:ta ja kerran sen
+       kanssa — ja verrataan. ⛔ Ei lueta lahdekoodia: se kertoisi vain
+       etta ehto on kirjoitettu, ei etta se toimii. */
+    var kuvaEnnen = window.Image;
+    var hakuOma = par.get;
+    var pyynnot = [];
+    window.Image = function () {
+      var o = new kuvaEnnen();
+      Object.defineProperty(o, 'src', { set: function (v) { pyynnot.push(v); } });
+      return o;
+    };
+    var koeEnnen = KOE, kehitysEnnen = KEHITYS;
+    try {
+      KOE = false; KEHITYS = false;
+      par.get = function (k) { return k === 'oma' ? null : hakuOma.call(par, k); };
+      laske('avaus');
+      var ilman = pyynnot.length;
+      par.get = function (k) { return k === 'oma' ? '1' : hakuOma.call(par, k); };
+      laske('avaus');
+      vaite(ilman === 1, 'laskuri ei kirjaa edes ilman ?oma=1 (' + ilman + ')');
+      vaite(pyynnot.length === ilman,
+            'oma liikenne (?oma=1) paatyi laskuriin');
+    } finally {
+      window.Image = kuvaEnnen;
+      par.get = hakuOma;
+      KOE = koeEnnen; KEHITYS = kehitysEnnen;
+    }
+
     var haku5c = par.get;
     function paivana(n, mita) {
       par.get = function (k) { return k === 'paiva' ? String(n) : haku5c.call(par, k); };
