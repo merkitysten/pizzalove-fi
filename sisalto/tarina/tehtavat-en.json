@@ -568,8 +568,16 @@
    "fi": "Tarina jatkuu.",
    "en": ""
   },
+  "luukut.17.0.ohje": {
+   "fi": "Kokeile, millaisia kahden täytteen pizzoja saat.",
+   "en": ""
+  },
   "luukut.17.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Kokeilit, millaisia kahden täytteen pizzoja syntyy.",
+   "en": ""
+  },
+  "luukut.17.0.kuittausApu": {
+   "fi": "Poksi kokeili pareja.",
    "en": ""
   },
   "luukut.18.0.kuittaus": {

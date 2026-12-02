@@ -516,8 +516,15 @@
     ],
     "17": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "parit",
+        "ohje": "Kokeile, millaisia kahden täytteen pizzoja saat.",
+        "ohjeEnsin": "Valitse kaksi erilaista täytettä.",
+        "ohjeToinen": "Valitse toinen täyte.",
+        "uusi": "Uusi pari valmis. Kokeile seuraavaa.",
+        "jo": "Tämä pari on jo tehty. Kokeile toista.",
+        "teko": "Kokeilit erilaisia pareja.",
+        "kuittaus": "Kokeilit, millaisia kahden täytteen pizzoja syntyy.",
+        "kuittausApu": "Poksi kokeili pareja."
       }
     ],
     "18": [

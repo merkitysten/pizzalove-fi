@@ -2169,6 +2169,7 @@ function koeAjo() {
     vaite(valintaMitattu, 'valinnan jatkonappia ei mitattu kertaakaan');
     vaite(rekiMitattu, 'luukun 24 reen pizzoja ei laskettu kertaakaan');
     vaite(tilausMitattu, 'luukun 20 kolmea tilausta ei mitattu kertaakaan');
+    vaite(paritMitattu, 'luukun 17 pareja ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
@@ -2528,6 +2529,7 @@ function koeAjo() {
   var valintaMitattu = false;
   var rekiMitattu = false;
   var tilausMitattu = false;
+  var paritMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -2994,6 +2996,74 @@ function koeAjo() {
           return k === '' || parseInt(k, 10) === maara;
         })[0];
         if (kohde) { kohde.click(); tehty = true; }
+      }
+    }
+    else if (sisus.querySelector('.parit')) {
+      /* Luukku 17: kaksi täytettä, monta pizzaa.
+
+         ⚠️ OMA HAARA ENNEN TÄYTEHAAROJA. Täällä on `.tayte`-nappeja
+         muttei pohjaa, jolle niitä napautetaan — yleinen toivepizzahaara
+         napauttaisi oliivia eikä mikään kaatuisi.
+         ⚠️ TÄMÄN LUUKUN VÄITE ON SE, MITÄ RUUDULLA EI OLE: vastaus (45)
+         tulee vasta luukussa 18, joten vuoro ei saa kertoa lukua eikä
+         pitää laskuria. */
+      var paritLaatikko = sisus.querySelector('.parit');
+      var pareja = function () { return paritLaatikko.querySelectorAll('.pohja').length; };
+      var jatka17 = uudet('.vuoro button').filter(function (b) {
+        return b.textContent.indexOf('Jatka tarinaa') >= 0;
+      })[0];
+      var vaihe17 = nyky.paritVaihe || 0;
+
+      if (vaihe17 === 0) {
+        paritMitattu = true;
+        /* ⚠️ ARVO EI SAA NÄKYÄ (P2): luukku 17 ei ole laskuluukku, ja
+           täällä täytteet ovat erilaisia eivätkä eriarvoisia. */
+        vaite(sisus.querySelectorAll('.tayte .tayte__arvo').length === 0,
+              'luukku ' + paiva + ': täytteissä näkyy arvo, vaikka tämä ei ole laskuluukku');
+        vaite(!jatka17,
+              'luukku ' + paiva + ': «Jatka tarinaa» näkyy ennen yhtäkään paria');
+        vaite(pareja() === 0,
+              'luukku ' + paiva + ': pareja on ruudulla ennen kuin lapsi teki yhtäkään');
+        nyky.paritVaihe = 1;
+        taytteet[0].click();
+        taytteet[1].click();
+        tehty = true;
+      }
+      else if (vaihe17 === 1) {
+        vaite(pareja() === 1,
+              'luukku ' + paiva + ': ensimmäinen pari ei ilmestynyt (' + pareja() + ')');
+        vaite(!!jatka17,
+              'luukku ' + paiva + ': «Jatka tarinaa» ei ilmesty ensimmäisen parin jälkeen');
+        nyky.paritVaihe = 2;
+        /* Sama pari uudelleen: toisto on havainto, ei virhe. */
+        taytteet[0].click();
+        taytteet[1].click();
+        tehty = true;
+      }
+      else if (vaihe17 === 2) {
+        var palP = sisus.querySelector('.palaute');
+        vaite(pareja() === 1,
+              'luukku ' + paiva + ': sama pari kelpasi toiseen kertaan (' + pareja() + ')');
+        vaite(palP && palP.textContent.length > 3,
+              'luukku ' + paiva + ': jo tehdystä parista ei sanota mitään');
+        vaite(!palP || palP.textContent.toLowerCase().indexOf('väärin') < 0,
+              'luukku ' + paiva + ': jo tehdystä parista sanotaan «väärin»: '
+              + (palP || {}).textContent);
+        nyky.paritVaihe = 3;
+        taytteet[0].click();
+        taytteet[2].click();
+        tehty = true;
+      }
+      else {
+        vaite(pareja() === 2,
+              'luukku ' + paiva + ': toinen pari ei ilmestynyt (' + pareja() + ')');
+        /* ⚠️ Vastaus on luukussa 18, ei täällä. */
+        var teksti17 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '')
+          .toLowerCase();
+        vaite(teksti17.indexOf('45') < 0 && teksti17.indexOf('neljäkymmentäviisi') < 0,
+              'luukku ' + paiva + ': vuoro kertoo vastauksen, joka kuuluu luukkuun 18');
+        if (jatka17) jatka17.click();
+        tehty = true;
       }
     }
     else if (sisus.querySelector('.tilaus__kuka')) {

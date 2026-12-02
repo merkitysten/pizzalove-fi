@@ -1015,6 +1015,13 @@ body{
 .lukko__repliikki{margin-top:10px;font-size:15px;line-height:1.5;
   font-weight:600;text-align:center}
 
+/* ---------- luukku 17: kahden tayteen parit ---------- */
+/* ⚠️ Vain tehdyt parit, ei tyhjiä paikkoja: tyhjät paikat kertoisivat
+   luvun, jonka luukku 18 paljastaa. */
+.parit{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:10px}
+.parit .pohja--mini{width:52px}
+.parit:empty{margin:0}
+
 /* ---------- luukku 20: kolme tilausta ---------- */
 .tilaus__kuka{margin:0 0 9px;font-weight:800;font-size:15.5px;line-height:1.4}
 .tilaus__kuka:empty{margin:0}

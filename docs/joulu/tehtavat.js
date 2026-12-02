@@ -1910,6 +1910,97 @@ TEHTAVAT.toive = function (paikka, o, luukku, valmis, apu) {
   paivita();
 };
 
+/* ------------------------------- 17 · kaksi täytettä, monta pizzaa */
+/* ⚠️ TÄMÄ VUORO EI TIEDÄ VASTAUSTA EIKÄ SAA TIETÄÄ. Käsikirjoitus sanoo
+   sen itse: «Vastausta ei paljasteta tässä luukussa. Tarinan oma vastaus
+   tulee luukun 18 alussa.» Lapsi siis TUTKII, eikä häntä arvostella.
+   ⛔ EI LASKURIA JA EI RUUDUKKOA, JOSSA ON KAIKKI PAIKAT. Kumpikin kertoisi
+   luvun: laskuri suoraan, tyhjiä paikkoja sisältävä ruudukko laskemalla.
+   Ruudulla on vain se, minkä lapsi on itse tehnyt.
+   ⛔ EI TÄYTTEEN ARVOA (P2): luukku 17 ei ole laskuluukku. Täällä
+   täytteet ovat erilaisia, eivät eriarvoisia.
+   ⚠️ LOPETTAMINEN ON LAPSEN OMA: «Jatka tarinaa» ilmestyy ensimmäisen
+   parin jälkeen, koska tehtävällä ei ole oikeaa määrää. */
+TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
+  var valitut = [];
+  var tehdyt = [];           // ['3-7', ...] pienempi ensin
+  var palaute = palauteKentta(paikka);
+
+  var tehdytLaatikko = e('div', 'parit sailyta');
+  var jatka = e('button', 'nappi', 'Jatka tarinaa');
+  jatka.type = 'button';
+  jatka.style.display = 'none';
+  jatka.addEventListener('click', function () {
+    valmis(o.teko || 'Kokeilit erilaisia pareja.');
+  });
+
+  function avain(a, b) {
+    return Math.min(a, b) + '-' + Math.max(a, b);
+  }
+
+  var napit = {};
+  var taytteet = e('div', 'taytteet');
+  apu.taytteet.forEach(function (t) {
+    var n = tayteNappi(t, false);
+    n.addEventListener('click', function () {
+      var i = valitut.indexOf(t.arvo);
+      if (i >= 0) { valitut.splice(i, 1); paivita(); return; }
+      if (valitut.length >= 2) return;
+      valitut.push(t.arvo);
+      paivita();
+    });
+    napit[t.arvo] = n;
+    taytteet.appendChild(n);
+  });
+  paikka.appendChild(taytteet);
+  paikka.appendChild(tehdytLaatikko);
+  var rivi = e('div', 'vuoro__apu');
+  rivi.appendChild(jatka);
+  paikka.appendChild(rivi);
+
+  function paivita() {
+    apu.taytteet.forEach(function (t) {
+      var v = valitut.indexOf(t.arvo) >= 0;
+      napit[t.arvo].classList.toggle('tayte--valittu', v);
+      napit[t.arvo].setAttribute('aria-pressed', v ? 'true' : 'false');
+    });
+    if (valitut.length < 2) {
+      kerro(palaute, valitut.length
+        ? (o.ohjeToinen || 'Valitse toinen täyte.')
+        : (o.ohjeEnsin || 'Valitse kaksi erilaista täytettä.'));
+      return;
+    }
+    var k = avain(valitut[0], valitut[1]);
+    if (tehdyt.indexOf(k) >= 0) {
+      /* ⚠️ Toisto ei ole virhe vaan havainto: tämä pari on jo tehtä. */
+      kerro(palaute, o.jo || 'Tämä pari on jo tehtyä. Kokeile toista.');
+      valitut = [];
+      setTimeout(function () {
+        apu.taytteet.forEach(function (t) {
+          napit[t.arvo].classList.remove('tayte--valittu');
+          napit[t.arvo].setAttribute('aria-pressed', 'false');
+        });
+      }, 10);
+      return;
+    }
+    tehdyt.push(k);
+    var pari = valitut.slice();
+    var pp = pizzaPohja('pohja--mini');
+    levitaPohjalle(pp, apu.taytteet, pari, pari[0] * 11 + pari[1], 'tiheys');
+    var nimet = pari.map(function (a) {
+      var t = apu.taytteet.filter(function (x) { return x.arvo === a; })[0];
+      return t ? t.nimi : '';
+    });
+    pp.setAttribute('aria-label', nimet.join(' ja '));
+    tehdytLaatikko.appendChild(pp);
+    valitut = [];
+    paivita();
+    kerro(palaute, o.uusi || 'Uusi pari valmis. Kokeile seuraavaa.', true);
+    jatka.style.display = '';
+  }
+  paivita();
+};
+
 /* ------------------------------- 20 · kolme tilausta, sama arvo */
 /* ⚠️ PUTKI, EI LISTAA. Kolme tilausta tulee yksi kerrallaan: ruudulla
    on aina vain se, jonka pizzaa lapsi juuri tekee. Kolme pohjaa rinnakkain
