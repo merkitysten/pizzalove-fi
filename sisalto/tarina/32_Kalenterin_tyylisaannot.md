@@ -59,6 +59,7 @@ Kuvakkeiden tyyli: lyhdyn tyyli, eli kultainen viiva, pyöreät päät ja tarvit
 - Ei sanoja, jotka sekoittuvat tarinan esineisiin (esim. "valo" muussa kuin lyhdyn merkityksessä).
 - Napin teksti on verbi tai lyhyt kutsu: "Aloita", "Valmis".
 - Hahmojen palautteet ovat repliikkejä ja puhuja nimetään: "– Seitsemänkin on järkevä! Poksi sanoi. – …"
+- **Palaute on lisä** (Marko 2.12.2026): tarinan pitää toimia, vaikka lapsi ei lukisi tehtävän palautetekstiä lainkaan. Tarinan seuraava osa ei saa nojata palautteeseen, eikä palaute saa olla ainoa paikka, jossa jotain tärkeää kerrotaan.
 - Kalenteri ei arvioi lasta: ei "väärin", ei rastia. Oikean vastauksen saa tunnustaa ("Sinä hoksasit…").
 - Ei ajatusviivoja (–, —) ruudun ohjeteksteissä; repliikkiviiva on sallittu.
 - Kaikki tekstit positiivisia.
