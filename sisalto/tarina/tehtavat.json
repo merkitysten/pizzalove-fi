@@ -596,9 +596,10 @@
     ],
     "12": [
       {
-        "laji": "venttiilit",
+        "laji": "avaa",
+        "tyyli": "venttiili",
         "ohje": "Avaa lämpöventtiilejä.",
-        "venttiileja": 12,
+        "montaKaikki": 12,
         "tarve": 9,
         "aukiAlussa": [
           1,
@@ -659,8 +660,24 @@
     ],
     "15": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "lautaset",
+        "ohje": "Jaa palat ystäville.",
+        "pizzoja": 3,
+        "osiin": 4,
+        "ystavia": 6,
+        "sanat": {
+          "poydalla": "Pöydällä on paloja",
+          "poytaTyhja": "Pöytä on tyhjä",
+          "lautanen": "Lautasella {N} palaa"
+        },
+        "vastaukset": {
+          "alku": "Napauta lautasta, niin se saa palan.",
+          "kesken": "Napauta lautasta uudelleen, jos haluat ottaa palan pois.",
+          "eriSuuret": "Joku sai enemmän kuin toinen.",
+          "valmis": ""
+        },
+        "kuittaus": "Jaoit palat ystäville.",
+        "kuittausApu": "Pahvi jakoi palat ystäville."
       }
     ],
     "16": [
@@ -684,14 +701,55 @@
     ],
     "18": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "avaa",
+        "tyyli": "sakki",
+        "ohje": "Avaa loput lukot.",
+        "montaKaikki": 10,
+        "tarve": 10,
+        "aukiAlussa": [
+          0,
+          3,
+          6
+        ],
+        "itsestaan": [
+          1,
+          8
+        ],
+        "itseViive": 900,
+        "itseVali": 800,
+        "runkokuva": "door_18_sakki",
+        "aukikuva": "door_18_sakki_auki",
+        "sanat": {
+          "kiinni": "Täytesäkki, lukossa",
+          "auki": "Täytesäkki, auki"
+        },
+        "vastaukset": {
+          "alku": "Napauta lukkoa, niin säkki avautuu.",
+          "kesken": "",
+          "valmis": ""
+        },
+        "kuittaus": "Avasit täytesäkit.",
+        "kuittausApu": "Apinat avasivat täytesäkit."
       }
     ],
     "19": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "sydan",
+        "ohje": "Tee Pahville se pizza, jota se toivoi.",
+        "toivotut": [
+          1,
+          2
+        ],
+        "pohjakuva": "door_19_sydanpohja",
+        "summaSana": "Summa",
+        "vastaukset": {
+          "alku": "Napauta täytteitä sydämelle.",
+          "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
+          "muuTayte": "Pahvi toivoi vain kahta täytettä.",
+          "valmis": ""
+        },
+        "kuittaus": "Teit Pahvin toivoman pizzan.",
+        "kuittausApu": "Basso teki Pahvin toivoman pizzan."
       }
     ],
     "20": [
@@ -730,8 +788,23 @@
     ],
     "21": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "hyllyt",
+        "ohje": "Täytä reen hyllyjä.",
+        "hyllyja": 8,
+        "paikkoja": 3,
+        "tayte": 2,
+        "jatko": "Jatka tarinaa",
+        "sanat": {
+          "tyhja": "Tyhjä paikka hyllyllä",
+          "pizza": "Pizzalaatikko hyllyllä"
+        },
+        "vastaukset": {
+          "alku": "Napauta hyllypaikkaa, niin siihen tulee pizza.",
+          "kesken": "",
+          "hyllyTaysi": ""
+        },
+        "kuittaus": "Tutkit, montako pizzaa rekeen mahtuu.",
+        "kuittausApu": "Poksi tutki, montako pizzaa rekeen mahtuu."
       }
     ],
     "22": [
@@ -742,8 +815,65 @@
     ],
     "23": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "todisteet",
+        "ohje": "Aseta todistekortit kysymysten alle.",
+        "kysymykset": [
+          "Kuka tietää, mitä muut toivovat?",
+          "Kuka osaa valmistaa pizzoja?",
+          "Ketkä haluavat jakaa niitä toisille?"
+        ],
+        "kortit": [
+          {
+            "paiva": 9,
+            "teksti": "Herkkusieni avasi varastonsa."
+          },
+          {
+            "paiva": 11,
+            "teksti": "Laatikko pyysi yhtä oliivia."
+          },
+          {
+            "paiva": 15,
+            "teksti": "Laatikot jakoivat paloja apinoille."
+          },
+          {
+            "paiva": 16,
+            "teksti": "Pahvi vei reseptin turvaan."
+          },
+          {
+            "paiva": 18,
+            "teksti": "Kokki lähti kysymään toiveita."
+          },
+          {
+            "paiva": 19,
+            "teksti": "Basso kysyi, mitä Pahvi haluaisi."
+          }
+        ],
+        "vaihtoehdot": [
+          {
+            "teksti": "Basso"
+          },
+          {
+            "teksti": "Poksi"
+          },
+          {
+            "teksti": "Basso ja Poksi yhdessä"
+          },
+          {
+            "teksti": "Lyhdyn kantaja"
+          }
+        ],
+        "sanat": {
+          "lokero": "Kysymys {N}: aseta kortti tähän"
+        },
+        "vastaukset": {
+          "alku": "Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.",
+          "korttiValittu": "Napauta nyt kysymystä.",
+          "valitseEnsin": "Napauta ensin korttia.",
+          "kesken": "Napauta seuraavaa korttia.",
+          "kaikkiSijoitettu": "Tee valintasi."
+        },
+        "kuittaus": "Päätit, kuka on tänä vuonna joulupukki.",
+        "kuittausApu": "Basso päätti, kuka on tänä vuonna joulupukki."
       }
     ],
     "24": [

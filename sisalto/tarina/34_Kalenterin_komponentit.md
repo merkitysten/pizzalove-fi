@@ -32,7 +32,9 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | koko | sääntöjä | esimerkkejä |
 |---|---|---|
 | `0` | 1 | `.arkki__sulku button` |
-| `.78rem` | 1 | `.vaaka__kuppi .tayte__arvo` |
+| `.54rem` | 1 | `.todisteet__lokero .todiste` |
+| `.62rem` | 1 | `.todiste` |
+| `.78rem` | 2 | `.vaaka__kuppi .tayte__arvo`, `.todisteet__teksti` |
 | `1em` | 1 | `.kyltti__rivi--painettu` |
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
 | `9px` | 1 | `.luukku--lukossa .luukku__nro` |

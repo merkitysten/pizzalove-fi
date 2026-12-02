@@ -1187,9 +1187,33 @@ function tiivistaVuoro(kaari, kuittaus, teko) {
     laatikko.className = 'vuoro__tuotos';
     tuotos.forEach(function (x) {
       x.classList.remove('sailyta');
-      // Napit eivät saa jäädä elämään kuittaukseen.
-      Array.prototype.slice.call(x.querySelectorAll('button'))
-        .forEach(function (b) { b.disabled = true; });
+      /* ⚠️ NAPPI EI JÄÄ KUITTAUKSEEN NAPIKSI — EIKÄ RIITÄ, ETTÄ SE ON
+         POISSA KÄYTÖSTÄ. Tässä luki aiemmin `b.disabled = true`, ja
+         kävelijän oma väite sanoo silti «tehdyssä vuorossa on vielä
+         nappeja»: pois käytöstä oleva nappi näyttää yhä napilta ja
+         kutsuu napauttamaan. Ristiriita ei näkynyt ennen, koska yksikään
+         säilytetty tuotos ei sisältänyt nappeja; luukut 15, 21 ja 23
+         paljastivat sen.
+
+         Nappi vaihdetaan `span`iksi, joka kantaa samat luokat — ilme
+         tulee luokista, joten kuva ei muutu — ja `:where(.vuoro__inertti)`
+         antaa sille `display`in NOLLATARKKUUDELLA, jotta komponentin oma
+         sääntö voittaa aina. */
+      /* ⚠️ SISÄKKÄINEN NAPPI VAATII KIERROKSEN KERRALLAAN. Jos nappi on
+         toisen napin sisällä, ulommaisen `innerHTML`-kopio tuo sisältä
+         UUDET nappielementit, eivätkä etukäteen kerätyt viittaukset osu
+         niihin. Siksi vaihdetaan yksi kerrallaan, kunnes nappeja ei ole. */
+      for (var kierros = 0; kierros < 200 && x.querySelector('button'); kierros++) {
+        (function (b) {
+          var tilalle = document.createElement('span');
+          tilalle.className = b.className + ' vuoro__inertti';
+          tilalle.innerHTML = b.innerHTML;
+          var nimi = b.getAttribute('aria-label');
+          if (nimi) { tilalle.setAttribute('role', 'img'); tilalle.setAttribute('aria-label', nimi); }
+          else tilalle.setAttribute('aria-hidden', 'true');
+          b.parentNode.replaceChild(tilalle, b);
+        })(x.querySelector('button'));
+      }
       laatikko.appendChild(x);
     });
     kaari.appendChild(laatikko);
@@ -2172,7 +2196,11 @@ function koeAjo() {
     vaite(paritMitattu, 'luukun 17 pareja ei mitattu kertaakaan');
     vaite(sienetMitattu, 'luukun 9 sieniä ei mitattu kertaakaan');
     vaite(vaakaMitattu, 'luukun 11 vaakaa ei mitattu kertaakaan');
-    vaite(venttiiliMitattu, 'luukun 12 venttiileitä ei mitattu kertaakaan');
+    vaite(avausMitattu, 'luukkujen 12 ja 18 avaamista ei mitattu kertaakaan');
+    vaite(lautasMitattu, 'luukun 15 lautasia ei mitattu kertaakaan');
+    vaite(sydanMitattu, 'luukun 19 sydänpizzaa ei mitattu kertaakaan');
+    vaite(hyllyMitattu, 'luukun 21 hyllyjä ei mitattu kertaakaan');
+    vaite(todisteMitattu, 'luukun 23 todisteita ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
@@ -2391,6 +2419,30 @@ function koeAjo() {
       .filter(function (x) { return !x.disabled && x.offsetParent !== null; });
   }
 
+  /* Täytenappi arvon perusteella.
+
+     ⚠️ NAPIN `textContent` EI OLE ARVO: siinä on myös täytteen nimi
+     («oliivi1»). Luukun 19 haara haki ensin nappia ehdolla
+     `textContent.trim() === '1'`, ei löytänyt mitään, kutsui `.click()`
+     olemattomalle — ja koko itsetesti kuoli kesken kävelyn niin, ettei
+     `#koetulos` syntynyt lainkaan. Siksi arvo luetaan SIITÄ elementistä,
+     joka sen näyttää, ja varalta aria-labelista.
+
+     ⚠️ JA NIMI ON `arvonTayte` EIKÄ `tayteArvolla`: `toimi`in sisällä on
+     jo paikallinen `var tayteArvolla = function …`, ja `var` nostetaan koko
+     funktion alkuun `undefined`ina — jolloin se VARJOSTAA tämän ulommassa
+     näkyvyysalueessa olevan funktion kaikkialla `toimi`issa. Oire oli
+     «tayteArvolla is not a function» sellaisessa kohdassa, jossa funktio on
+     selvästi näkyvissä — eikä yksikään syntaksitarkistin näe sitä. */
+  function arvonTayte(arvo) {
+    var haluttu = String(arvo);
+    return uudet('.tayte').filter(function (n) {
+      var merkki = n.querySelector('.tayte__arvo');
+      if (merkki) return merkki.textContent.trim() === haluttu;
+      return (n.getAttribute('aria-label') || '').indexOf(', arvo ' + haluttu) >= 0;
+    })[0];
+  }
+
   /* ⚠️ «En löydä — näytä mistä etsiä» ON LUPAUS NÄYTTÄMISESTÄ. Kuva on
      kaksi kertaa kehyksen levyinen, joten merkitty kohta voi olla ruudun
      ulkopuolella — silloin nappi ei lapsen silmissä tee mitään. Mitattu
@@ -2489,6 +2541,12 @@ function koeAjo() {
         if (r.width < 20) return;
         var palat = pohja.querySelectorAll('.pohja__tayte');
         var tausta = getComputedStyle(pohja).backgroundImage || '';
+        /* ⚠️ OMAN KUVANSA KANTAVA POHJA EI OLE TÄMÄN SÄÄNNÖN ALAINEN.
+           Luukun 19 sydänpohja on taikinasta muotoiltu sydän, ei pyöreä
+           pizza, ja sen kuva tulee datasta (`pohjakuva`). Tyhjä/paistettu
+           -pari koskee jaettua pizzapohjaa; täällä se vaatisi kaksi
+           sydänkuvaa, mikä ei ole päätetty. */
+        if (pohja.classList.contains('pohja--sydan')) return;
         var odotus = palat.length ? 'pizzapohja.webp' : 'pizzapohja-tyhja.webp';
         pohjaMitattu = true;
         vaite(tausta.indexOf(odotus) >= 0,
@@ -2535,7 +2593,11 @@ function koeAjo() {
   var paritMitattu = false;
   var sienetMitattu = false;
   var vaakaMitattu = false;
-  var venttiiliMitattu = false;
+  var avausMitattu = false;
+  var lautasMitattu = false;
+  var sydanMitattu = false;
+  var hyllyMitattu = false;
+  var todisteMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -3072,6 +3134,216 @@ function koeAjo() {
         tehty = true;
       }
     }
+    else if (sisus.querySelector('.lautanen')) {
+      /* Luukku 15: kolme pizzaa neljään osaan, kuusi ystävää.
+         Kävelijä käy myös EPÄTASAISEN jaon läpi, koska se on tämän luukun
+         ainoa kieltäytyminen — ja siksi ainoa paikka, jossa «väärin» voisi
+         livahtaa tekstiin. */
+      var lautaset15 = Array.prototype.slice.call(sisus.querySelectorAll('.lautanen'));
+      var poydalla15 = function () { return sisus.querySelectorAll('.poyta .kiila').length; };
+      var lautasella15 = function (i) {
+        return lautaset15[i].querySelectorAll('.kiila').length;
+      };
+      var pal15 = sisus.querySelector('.palaute');
+      var vaihe15 = nyky.lautasVaihe || 0;
+
+      if (vaihe15 === 0) {
+        lautasMitattu = true;
+        vaite(lautaset15.length === 6,
+              'luukku ' + paiva + ': lautasia ei ole kuusi (' + lautaset15.length + ')');
+        vaite(poydalla15() === 12,
+              'luukku ' + paiva + ': p\u00f6yd\u00e4ll\u00e4 ei ole kaksitoista palaa (' + poydalla15() + ')');
+        /* \u26a0\ufe0f EI LUKUA: \u00abkuinka monta palaa jokaiselle\u00bb on lapsen vastaus. */
+        var t15 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '');
+        vaite(!/\d/.test(t15),
+              'luukku ' + paiva + ': vuorossa n\u00e4kyy luku, jonka lapsi laskee itse: ' + t15);
+        nyky.lautasVaihe = 1;
+        lautaset15[0].click();
+        tehty = true;
+      }
+      else if (vaihe15 === 1) {
+        vaite(lautasella15(0) === 1 && poydalla15() === 11,
+              'luukku ' + paiva + ': pala ei siirtynyt lautaselle ('
+              + lautasella15(0) + ' / ' + poydalla15() + ')');
+        /* \u26a0\ufe0f T\u00c4M\u00c4 V\u00c4ITE L\u00d6YSI OIKEAN VIAN: kun poisto oli lautasen
+           napautus, lautanen ei voinut koskaan saada KAHTA palaa, eli
+           teht\u00e4v\u00e4\u00e4 ei voinut ratkaista. */
+        lautaset15[0].click();
+        vaite(lautasella15(0) === 2,
+              'luukku ' + paiva + ': lautanen ei voi saada kahta palaa ('
+              + lautasella15(0) + ')');
+        nyky.lautasVaihe = 2;
+        for (var i15 = 0; i15 < 10; i15++) lautaset15[0].click();   // tahallaan ep\u00e4tasan
+        tehty = true;
+      }
+      else if (vaihe15 === 2) {
+        vaite(poydalla15() === 0 && lautasella15(0) === 12,
+              'luukku ' + paiva + ': kaikki palat eiv\u00e4t menneet yhdelle lautaselle ('
+              + lautasella15(0) + ' / p\u00f6yd\u00e4ll\u00e4 ' + poydalla15() + ')');
+        vaite(!sisus.querySelector('.vuoro--tehty'),
+              'luukku ' + paiva + ': vuoro valmistui, vaikka jako oli ep\u00e4tasainen');
+        vaite(pal15 && pal15.textContent.length > 3,
+              'luukku ' + paiva + ': ep\u00e4tasaisesta jaosta ei sanota mit\u00e4\u00e4n');
+        vaite(!pal15 || pal15.textContent.toLowerCase().indexOf('v\u00e4\u00e4rin') < 0,
+              'luukku ' + paiva + ': ep\u00e4tasaisesta jaosta sanotaan \u00abv\u00e4\u00e4rin\u00bb: '
+              + (pal15 || {}).textContent);
+        nyky.lautasVaihe = 3;
+        /* Palat takaisin p\u00f6yd\u00e4lle: PALAN napautus ottaa sen pois. */
+        for (var p15 = 0; p15 < 12; p15++) {
+          var kiila = lautaset15[0].querySelector('.kiila');
+          if (!kiila) break;
+          kiila.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }
+        tehty = true;
+      }
+      else if (vaihe15 === 3) {
+        vaite(poydalla15() === 12,
+              'luukku ' + paiva + ': palat eiv\u00e4t palanneet p\u00f6yd\u00e4lle (' + poydalla15() + ')');
+        nyky.lautasVaihe = 4;
+        lautaset15.forEach(function (n) { n.click(); n.click(); });
+        tehty = true;
+      }
+      else {
+        vaite(lautaset15.every(function (n) { return n.querySelectorAll('.kiila').length === 2; }),
+              'luukku ' + paiva + ': tasainen jako ei antanut jokaiselle kahta palaa ('
+              + lautaset15.map(function (n) {
+                  return n.querySelectorAll('.kiila').length;
+                }).join(',') + ')');
+        tehty = true;
+      }
+    }
+    else if (sisus.querySelector('.pohja--sydan')) {
+      /* Luukku 19: Pahvin toive. Arvot NÄKYVÄT, koska oivallus on arvon
+         pienuus — ja ylimääräinen täyte ei ole virhe vaan toiveen vastainen. */
+      var pal19 = sisus.querySelector('.palaute');
+      var summa19 = sisus.querySelector('.summa');
+      var vaihe19 = nyky.sydanVaihe || 0;
+
+      if (vaihe19 === 0) {
+        sydanMitattu = true;
+        vaite(sisus.querySelectorAll('.tayte__arvo').length > 0,
+              'luukku ' + paiva + ': täytteiden arvot eivät näy, vaikka tämä on laskuluukku');
+        vaite(sisus.querySelectorAll('.pohja--sydan .pohja__tayte').length === 0,
+              'luukku ' + paiva + ': sydämellä on täytteitä ennen lapsen valintaa');
+        nyky.sydanVaihe = 1;
+        arvonTayte(10).click();
+        tehty = true;
+      }
+      else if (vaihe19 === 1) {
+        vaite(!sisus.querySelector('.vuoro--tehty'),
+              'luukku ' + paiva + ': vuoro valmistui väärällä täytteellä');
+        vaite(pal19 && pal19.textContent.length > 3,
+              'luukku ' + paiva + ': toiveen vastaisesta täytteestä ei sanota mitään');
+        vaite(!pal19 || pal19.textContent.toLowerCase().indexOf('väärin') < 0,
+              'luukku ' + paiva + ': toiveen vastaisesta sanotaan «väärin»: '
+              + (pal19 || {}).textContent);
+        nyky.sydanVaihe = 2;
+        arvonTayte(10).click();        // pois
+        arvonTayte(1).click();
+        arvonTayte(2).click();
+        tehty = true;
+      }
+      else {
+        vaite(summa19 && /\b3\b/.test(summa19.textContent),
+              'luukku ' + paiva + ': toivotun pizzan summa ei ole kolme: '
+              + (summa19 || {}).textContent);
+        tehty = true;
+      }
+    }
+    else if (sisus.querySelector('.hyllyt__paikka')) {
+      /* Luukku 21: sama sopimus kuin luukussa 17 — vastaus on luukussa 22. */
+      var paikat21 = Array.prototype.slice.call(sisus.querySelectorAll('.hyllyt__paikka'));
+      var hyllyt21 = sisus.querySelectorAll('.hyllyt__hylly');
+      var jatka21 = uudet('.vuoro button').filter(function (b) {
+        return b.textContent.indexOf('Jatka tarinaa') >= 0;
+      })[0];
+      var vaihe21 = nyky.hyllyVaihe || 0;
+
+      if (vaihe21 === 0) {
+        hyllyMitattu = true;
+        vaite(hyllyt21.length === 8,
+              'luukku ' + paiva + ': hyllyjä ei ole kahdeksan (' + hyllyt21.length + ')');
+        vaite(paikat21.length === 24,
+              'luukku ' + paiva + ': paikkoja ei ole 24 (' + paikat21.length + ')');
+        vaite(sisus.querySelectorAll('.hyllyt__paikka--taynna').length === 0,
+              'luukku ' + paiva + ': hyllyillä on pizzoja ennen lapsen napautusta');
+        vaite(!jatka21,
+              'luukku ' + paiva + ': «Jatka tarinaa» näkyy ennen yhtäkään täyttä hyllyä');
+        nyky.hyllyVaihe = 1;
+        paikat21[0].click(); paikat21[1].click(); paikat21[2].click();
+        tehty = true;
+      }
+      else if (vaihe21 === 1) {
+        vaite(!!jatka21,
+              'luukku ' + paiva + ': \u00abJatka tarinaa\u00bb ei ilmesty t\u00e4ydest\u00e4 hyllyst\u00e4'
+              + ' (t\u00e4ysi\u00e4 paikkoja '
+              + sisus.querySelectorAll('.hyllyt__paikka--taynna').length + ')');
+        /* \u26a0\ufe0f Vastaus on luukussa 22, ei t\u00e4\u00e4ll\u00e4. */
+        var t21 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '')
+          .toLowerCase();
+        vaite(t21.indexOf('24') < 0 && t21.indexOf('kaksikymment\u00e4nelj\u00e4') < 0,
+              'luukku ' + paiva + ': vuoro kertoo vastauksen, joka kuuluu luukkuun 22');
+        /* \u26a0\ufe0f OMA VAIHE NAPAUTUKSEN J\u00c4LKEEN. Ilman sit\u00e4 t\u00e4m\u00e4 haara ajautuisi
+           uudelleen ennen kuin vuoro valmistuu (700 ms vs. askeleen 420 ms),
+           ja oma napautus n\u00e4ytt\u00e4isi vialta: nappi on silloin jo poissa
+           k\u00e4yt\u00f6st\u00e4, joten \u00abei ilmesty\u00bb laukeaisi juuri siksi, ett\u00e4 se
+           ilmestyi ja sit\u00e4 painettiin. */
+        nyky.hyllyVaihe = 2;
+        if (jatka21) jatka21.click();
+        tehty = true;
+      }
+      else { tehty = true; }           // odotetaan vuoron valmistumista
+    }
+    else if (sisus.querySelector('.todiste')) {
+      /* Luukku 23: ei oikeaa vastausta, joten ei yhtään kieltäytymistä. */
+      var kortit23 = uudet('.todisteet__pakka .todiste');
+      var lokerot23 = Array.prototype.slice.call(sisus.querySelectorAll('.todisteet__lokero'));
+      var valinnat23 = sisus.querySelector('.todisteet__valinnat');
+      var vaihe23 = nyky.todisteVaihe || 0;
+
+      if (vaihe23 === 0) {
+        todisteMitattu = true;
+        vaite(sisus.querySelectorAll('.todisteet__pakka .todiste').length === 6,
+              'luukku ' + paiva + ': todistekortteja ei ole kuusi');
+        vaite(lokerot23.length === 3,
+              'luukku ' + paiva + ': kysymyksiä ei ole kolme (' + lokerot23.length + ')');
+        vaite(valinnat23 && valinnat23.style.display === 'none',
+              'luukku ' + paiva + ': joulupukkivalinta näkyy ennen kuin kortit on sijoitettu');
+        nyky.todisteVaihe = 1;
+        kortit23[0].click();
+        lokerot23[0].click();
+        tehty = true;
+      }
+      else if (vaihe23 === 1) {
+        vaite(lokerot23[0].querySelectorAll('.todiste').length === 1,
+              'luukku ' + paiva + ': kortti ei siirtynyt kysymyksen alle');
+        vaite(valinnat23.style.display === 'none',
+              'luukku ' + paiva + ': valinta näkyy, vaikka kortteja on sijoittamatta');
+        nyky.todisteVaihe = 2;
+        kortit23.forEach(function (k, j) {
+          k.click();
+          lokerot23[j % 3].click();
+        });
+        tehty = true;
+      }
+      else if (vaihe23 === 2) {
+        vaite(valinnat23.style.display !== 'none',
+              'luukku ' + paiva + ': valinta ei ilmesty, kun kaikki kortit on sijoitettu');
+        var t23 = (sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '';
+        vaite(t23.toLowerCase().indexOf('väärin') < 0 && t23.toLowerCase().indexOf('oikein') < 0,
+              'luukku ' + paiva + ': tehtävässä ilman oikeaa vastausta arvioidaan: ' + t23);
+        nyky.todisteVaihe = 3;
+        /* Lyhdyn kantaja: lapsi itse. Script sanoo sen olevan valittavissa. */
+        var omaValinta = uudet('.todisteet__valinnat .valinta').filter(function (b) {
+          return b.textContent.indexOf('Lyhdyn') >= 0;
+        })[0];
+        vaite(!!omaValinta,
+              'luukku ' + paiva + ': lyhdyn kantajaa ei voi valita');
+        (omaValinta || uudet('.todisteet__valinnat .valinta')[0]).click();
+        tehty = true;
+      }
+      else { tehty = true; }
+    }
     else if (sisus.querySelector('.vaaka')) {
       /* Luukku 11: vaaka tasapainoon. Vaa'an ASENTO on ainoa palaute, joten
          koe mittaa sitä — ei tekstejä. */
@@ -3091,7 +3363,7 @@ function koeAjo() {
               'luukku ' + paiva + ': täytteiden arvot eivät näy, vaikka tämä on laskuluukku');
         nyky.vaakaKulma = kulma11();
         nyky.vaakaVaihe = 1;
-        taytteet.filter(function (n) { return n.textContent.indexOf('3') >= 0; })[0].click();
+        arvonTayte(3).click();
         tehty = true;
       }
       else if (vaihe11 === 1) {
@@ -3101,7 +3373,7 @@ function koeAjo() {
               'luukku ' + paiva + ': vaaka ei liikkunut täytteen lisäämisestä ('
               + nyky.vaakaKulma + ' → ' + kulma11() + ')');
         nyky.vaakaVaihe = 2;
-        taytteet.filter(function (n) { return n.textContent.indexOf('7') >= 0; })[0].click();
+        arvonTayte(7).click();
         tehty = true;
       }
       else {
@@ -3114,47 +3386,89 @@ function koeAjo() {
         tehty = true;
       }
     }
-    else if (sisus.querySelector('.venttiili')) {
-      /* Luukku 12: kaksitoista venttiiliä, neljä auki, yhdeksän tarvitaan. */
-      var kaikki12 = sisus.querySelectorAll('.venttiili');
-      var auki12 = function () { return sisus.querySelectorAll('.venttiili--auki').length; };
-      var kiinni12 = uudet('.venttiili').filter(function (n) {
-        return !n.classList.contains('venttiili--auki');
-      });
-      var vaihe12 = nyky.venttiiliVaihe || 0;
+    else if (sisus.querySelector('.avaus__osa')) {
+      /* Luukut 12 ja 18: avaaminen yksi kerrallaan (sama koneisto).
 
-      if (vaihe12 === 0) {
-        venttiiliMitattu = true;
-        vaite(kaikki12.length === 12,
-              'luukku ' + paiva + ': venttiilejä ei ole kaksitoista (' + kaikki12.length + ')');
-        vaite(auki12() === 4,
-              'luukku ' + paiva + ': auki ei ole neljä (' + auki12() + ')');
-        /* ⚠️ EI LASKURIA: tarinan kysymys «montako pitäisi vielä avata» on
-           lapsen laskettava, joten vuoro ei saa kertoa lukua. */
-        var teksti12 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '')
+         ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN, EIKÄ LUETTU `tehtavat.json`ista.
+         Koe, joka lukee odotuksensa samasta taulukosta jota se tarkistaa,
+         on sokea juuri sille muutokselle jota vastaan se on (sama oppi kuin
+         `kiintiokoe`ssa). Jos luvut muuttuvat tarkoituksella, tämän on
+         tarkoitus mennä punaiseksi. */
+      var ODOTUS = { 12: { kaikki: 12, alussa: 4, itse: 0, tarve: 9 },
+                     18: { kaikki: 10, alussa: 3, itse: 2, tarve: 10 } };
+      var odotus = ODOTUS[paiva];
+      var kaikkiA = sisus.querySelectorAll('.avaus__osa');
+      var aukiA = function () { return sisus.querySelectorAll('.avaus__osa--auki').length; };
+      var kiinniA = uudet('.avaus__osa').filter(function (n) {
+        return !n.classList.contains('avaus__osa--auki');
+      });
+      var vaiheA = nyky.avausVaihe || 0;
+
+      if (vaiheA === 0) {
+        avausMitattu = true;
+        vaite(!!odotus,
+              'luukku ' + paiva + ': avaustehtava ilman odotusta kokeessa — lisää se ODOTUS-taulukkoon');
+        if (odotus) {
+          vaite(kaikkiA.length === odotus.kaikki,
+                'luukku ' + paiva + ': avattavia ei ole ' + odotus.kaikki
+                + ' vaan ' + kaikkiA.length);
+          vaite(aukiA() >= odotus.alussa,
+                'luukku ' + paiva + ': alussa auki on ' + aukiA()
+                + ', pitäisi olla vähintään ' + odotus.alussa);
+        }
+        /* ⚠️ EI LASKURIA: määrä on tarinan kysymys ja lapsen vastaus. */
+        var tekstiA = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '')
           .toLowerCase();
-        vaite(!/\d/.test(teksti12),
-              'luukku ' + paiva + ': vuorossa näkyy luku, jonka lapsi laskee itse: ' + teksti12);
-        vaite(teksti12.indexOf('viisi') < 0 && teksti12.indexOf('yhdeksän') < 0,
-              'luukku ' + paiva + ': vuoro kertoo vastauksen sanoina: ' + teksti12);
-        nyky.venttiiliVaihe = 1;
-        kiinni12[0].click();
-        tehty = true;
+        vaite(!/\d/.test(tekstiA),
+              'luukku ' + paiva + ': vuorossa näkyy luku, jonka lapsi laskee itse: ' + tekstiA);
+        nyky.avausVaihe = 1;
+        nyky.avausOdotuksia = 0;
+        tehty = true;                 // ei napautusta: tarinan omat saavat avautua
       }
-      else if (vaihe12 === 1) {
-        vaite(auki12() === 5,
-              'luukku ' + paiva + ': napautettu venttiili ei avautunut (' + auki12() + ')');
-        var vipu12 = sisus.querySelector('.venttiili--auki .venttiili__vipu');
-        vaite(vipu12 && getComputedStyle(vipu12).transform !== 'none',
-              'luukku ' + paiva + ': avatun venttiilin vipu ei käänny');
-        nyky.venttiiliVaihe = 2;
-        kiinni12.forEach(function (n) { n.click(); });
+      else if (vaiheA === 1) {
+        /* Tarinan omat avautumiset tulevat ajastimella, joten odotetaan niitä
+           — mutta rajallisesti, jotta puuttuminen näkyy eikä jumita. */
+        if (odotus && odotus.itse && aukiA() < odotus.alussa + odotus.itse
+            && nyky.avausOdotuksia < 7) {
+          nyky.avausOdotuksia = (nyky.avausOdotuksia || 0) + 1;
+          tehty = true;
+        } else {
+          if (odotus && odotus.itse) {
+            vaite(aukiA() >= odotus.alussa + odotus.itse,
+                  'luukku ' + paiva + ': tarinan omat avautumiset eivät tapahtuneet itsestään ('
+                  + aukiA() + ' auki, odotettiin ' + (odotus.alussa + odotus.itse) + ')');
+          }
+          nyky.avausEnnen = aukiA();
+          nyky.avausSuljettuSrc = (kiinniA[0].querySelector('.avaus__runko') || {}).src || '';
+          nyky.avausVaihe = 2;
+          kiinniA[0].click();
+          tehty = true;
+        }
+      }
+      else if (vaiheA === 2) {
+        vaite(aukiA() === nyky.avausEnnen + 1,
+              'luukku ' + paiva + ': napautettu ei avautunut (' + nyky.avausEnnen
+              + ' → ' + aukiA() + ')');
+        var vipuA = sisus.querySelector('.avaus__osa--auki .avaus__vipu');
+        if (vipuA) {
+          vaite(getComputedStyle(vipuA).transform !== 'none',
+                'luukku ' + paiva + ': avatun vipu ei käänny');
+        } else {
+          /* Runko vaihtuu toiseen kuvaan: avatun ja suljetun on erotettava. */
+          var aukiSrc = (sisus.querySelector('.avaus__osa--auki .avaus__runko') || {}).src || '';
+          vaite(aukiSrc && aukiSrc !== nyky.avausSuljettuSrc,
+                'luukku ' + paiva + ': avatun kuva on sama kuin suljetun — tilaa ei näe');
+        }
+        nyky.avausVaihe = 3;
+        kiinniA.forEach(function (n) { n.click(); });
         tehty = true;
       }
       else {
-        vaite(auki12() === 9,
-              'luukku ' + paiva + ': auki ei ole yhdeksän vaan ' + auki12()
-              + ' — uuni käynnistyi väärällä määrällä tai liian moni avautui');
+        if (odotus) {
+          vaite(aukiA() === odotus.tarve,
+                'luukku ' + paiva + ': auki on ' + aukiA() + ' eikä ' + odotus.tarve
+                + ' — maailma vastasi väärällä määrällä tai liian moni avautui');
+        }
         tehty = true;
       }
     }

@@ -16,6 +16,13 @@
 
    Polku on `../fontit/`, koska `url()` ratkeaa TYYLITIEDOSTOON nahden:
    tama tiedosto on `/joulu/`issa ja fontit sivuston juuressa. */
+
+/* ------------------------- kuittauksen inertti tuotos (ks. tiivistaVuoro) */
+/* ⚠️ NOLLATARKKUUS ON TARKOITUS. `:where()` ei tuo lainkaan tarkkuutta, joten
+   jokainen komponentin oma sääntö (.lautanen, .reki__pizza, .todiste …) voittaa
+   tämän ilman järjestysansaa — sama ongelma, josta CSS-järjestyssääntö
+   varoittaa, ratkaistaan tarkkuudella eikä sijainnilla. */
+:where(.vuoro__inertti) { display: inline-block; }
 @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url("../fontit/poppins-400.woff2") format("woff2")}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url("../fontit/poppins-600.woff2") format("woff2")}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url("../fontit/poppins-700.woff2") format("woff2")}
@@ -1439,17 +1446,18 @@ button,input,select,textarea{font-family:inherit}
 }
 .vaaka--tasapainossa .vaaka__vipukuva { filter: drop-shadow(0 0 7px #ffd98a); }
 
-/* --------------------------------------------- luukku 12 · lämpöventtiilit */
-/* ⚠️ RUNKO JA VIPU OVAT ERI KUVAT: vipu kiertyy neljänneskäännöksen, ja
-   vaakasuora vipu on kiinni. Väri ei kerro tilaa — asento kertoo. */
-.venttiilit {
+/* ------------------------------- luukut 12 ja 18 · avaaminen yksi kerrallaan */
+/* ⚠️ YKSI TYYLI KAHDELLE LUUKULLE, ja ero on vain ruudukon leveys ja se,
+   kiertyykö vipu (venttiili) vai vaihtuuko runko (säkki). Väri ei kerro
+   tilaa. */
+.avaus {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  width: min(320px, 92%);
   margin: 10px auto 6px;
 }
-.venttiili {
+.avaus--venttiili { grid-template-columns: repeat(4, 1fr); width: min(320px, 92%); }
+.avaus--sakki     { grid-template-columns: repeat(5, 1fr); width: min(340px, 94%); }
+.avaus__osa {
   position: relative;
   aspect-ratio: 1 / 1;
   padding: 0;
@@ -1457,23 +1465,168 @@ button,input,select,textarea{font-family:inherit}
   background: none;
   cursor: pointer;
 }
-.venttiili:disabled { cursor: default; }
-.venttiili__runko,
-.venttiili__vipu {
+.avaus__osa:disabled { cursor: default; }
+.avaus__runko,
+.avaus__vipu {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.venttiili__vipu {
+.avaus__vipu {
   transform-origin: 50% 50%;
   transition: transform .4s cubic-bezier(.34, 1.3, .64, 1);
 }
-.venttiili--auki .venttiili__vipu { transform: rotate(-90deg); }
-.venttiilit--uuni { animation: venttiiliUuni .9s ease-out; }
-@keyframes venttiiliUuni {
+.avaus__osa--auki .avaus__vipu { transform: rotate(-90deg); }
+.avaus--valmis { animation: avausValmis .9s ease-out; }
+@keyframes avausValmis {
   0%   { filter: none; }
   40%  { filter: drop-shadow(0 0 10px #ffb45e) brightness(1.12); }
   100% { filter: none; }
+}
+
+/* --------------------------------------------- luukku 15 · palat ystäville */
+/* ⚠️ Kiilat ovat samaa geometriaa kuin luukun 8 jakotehtävässä: pizzan pala
+   on muoto, ei esine, joten se piirretään. */
+.poyta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  min-height: 46px;
+  margin: 8px auto 10px;
+  width: min(330px, 94%);
+}
+.kiila { width: 38px; height: 38px; }
+.lautaset {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: min(330px, 94%);
+  margin: 0 auto 6px;
+}
+.lautanen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 4px;
+  border: 2px dashed var(--reuna, #c9a06a);
+  border-radius: 50%;
+  background: #fffaf1;
+  cursor: pointer;
+}
+.lautanen:disabled { cursor: default; border-style: solid; }
+.lautanen .kiila { width: 30px; height: 30px; }
+
+/* ----------------------------------------------- luukku 19 · sydänpizza */
+/* ⚠️ Pohjan MUOTO tulee kuvasta, ei CSS:stä: taikinasta muotoiltu sydän ei
+   ole pyöreä pizza. */
+.pohja--sydan {
+  width: min(250px, 76%);
+  aspect-ratio: 1 / 1;
+  margin: 8px auto 2px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* ------------------------------------------------- luukku 21 · reen hyllyt */
+.hyllyt {
+  display: grid;
+  gap: 5px;
+  width: min(300px, 90%);
+  margin: 10px auto 6px;
+}
+.hyllyt__hylly {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 3px;
+  border-bottom: 3px solid #a4582c;
+  border-radius: 3px;
+  background: #d8894a;
+}
+.hyllyt__paikka {
+  aspect-ratio: 1 / 1;
+  padding: 2px;
+  border: 1px dashed #fbe3c7;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .14);
+  cursor: pointer;
+}
+.hyllyt__paikka:disabled { cursor: default; }
+.hyllyt__paikka--taynna { border-style: solid; background: rgba(255, 255, 255, .3); }
+.hyllyt__paikka .pohja--mini { width: 100%; height: 100%; margin: 0; }
+
+/* ------------------------------------------------ luukku 23 · todistekortit */
+/* ⚠️ Korttien kuvat ovat joulukuun omia päiväkuvia, eivät uusia kuvia. */
+.todisteet__pakka {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: min(330px, 94%);
+  margin: 8px auto 12px;
+}
+.todiste {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px;
+  border: 2px solid var(--reuna, #c9a06a);
+  border-radius: 8px;
+  background: #fffaf1;
+  cursor: pointer;
+  font: inherit;
+  font-size: .62rem;
+  line-height: 1.15;
+  text-align: center;
+  color: inherit;
+}
+.todiste:disabled { cursor: default; }
+.todiste__kuva {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.todiste--valittu {
+  border-color: #d8392b;
+  box-shadow: 0 0 0 3px rgba(216, 57, 43, .28);
+}
+.todisteet__kysymykset {
+  display: grid;
+  gap: 8px;
+  width: min(340px, 94%);
+  margin: 0 auto 10px;
+}
+.todisteet__kysymys {
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .55);
+}
+.todisteet__teksti { margin: 0 0 5px; font-size: .78rem; font-weight: 600; }
+.todisteet__lokero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  min-height: 42px;
+  padding: 4px;
+  border: 2px dashed var(--reuna, #c9a06a);
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+.todisteet__lokero .todiste { width: 62px; padding: 2px; font-size: .54rem; }
+.todisteet__valinnat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  width: min(340px, 94%);
+  margin: 0 auto 6px;
 }
