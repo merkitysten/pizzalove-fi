@@ -434,11 +434,10 @@ body{
 .muutos__jatka{position:static;flex:0 0 auto;margin:12px auto 0;
   border:0;background:linear-gradient(180deg,#ffd36b,#e9a72a);
   color:#2a1a08;border-radius:999px;padding:14px 30px;
-  font-weight:800;font-size:16.5px;line-height:1.2;min-height:48px;
-  cursor:pointer;box-shadow:0 2px 0 rgba(168,112,26,.55)}
+  font-weight:700;font-size:16px;line-height:1.2;min-height:50px;
+  cursor:pointer;box-shadow:none}
 .muutos__jatka:hover{background:linear-gradient(180deg,#ffdc85,#f0b23a)}
-.muutos__jatka:active{transform:translateY(1px);
-  box-shadow:0 1px 0 rgba(168,112,26,.55)}
+.muutos__jatka:active{transform:translateY(1px)}
 .muutos__jatka:focus-visible{outline:3px solid var(--kulta);outline-offset:3px}
 
 /* ---------- ensikäynnin opastus (P16 + P20) ---------- */
@@ -463,11 +462,7 @@ body{
 .opastus p{font-size:15px;line-height:1.6;color:#eadcc4;margin-bottom:10px;
   text-wrap:pretty}
 .opastus form{margin-top:18px}
-.opastus .nappi{width:100%;border-radius:999px;border:0;
-  background:linear-gradient(180deg,#ffd36b,#e9a72a);color:#2a1a08;
-  font-weight:700;font-size:17px;line-height:1.2;padding:14px 18px;cursor:pointer;
-  box-shadow:0 4px 0 #a8701a}
-.opastus .nappi:active{transform:translateY(2px);box-shadow:0 2px 0 #a8701a}
+/* ⛔ Oma kopio poistettu: perusnappi `.nappi` on jo kultainen pilleri. */
 .opastus .nappi:focus-visible{outline:3px solid #f6c862;outline-offset:3px}
 
 /* ---------- valikko: tumma teema (P20) ---------- */
@@ -530,22 +525,29 @@ body{
   flex-wrap:wrap}
 .valikko__osta,.valikko__pelit,.valikko__jaanappi{
   display:flex;align-items:center;justify-content:center;gap:10px;
-  width:100%;border-radius:999px;padding:14px 18px;
+  width:100%;border-radius:999px;padding:12px 18px;min-height:50px;
   font-weight:700;font-size:16px;line-height:1.2;text-align:center;text-decoration:none;
-  cursor:pointer;border:0}
+  cursor:pointer;border:0;box-shadow:none}
 /* ⚠️ OSTO ENSIMMAISENA JA AINOANA TAYTENA NAPPINA: valikossa on yksi
    teko joka maksaa, ja sen pitaa erottua muista. */
-.valikko__osta{background:linear-gradient(180deg,#ffa53d,#ef7a1a);color:#fff;
-  box-shadow:0 4px 0 #b8540c, 0 8px 18px rgba(239,122,26,.35)}
-.valikko__osta:active{transform:translateY(2px);box-shadow:0 2px 0 #b8540c}
+/* ⚠️ «Osta Pizza Love» ON PÄÄNAPPI, EI OMA ORANSSI MUOTONSA (P43).
+   📐 Valikossa oli kuusi eri napin tyyliä: läpikuultava suorakulmio,
+   oranssi 3D-pilleri, kultareunainen pilleri, harmaareunainen pilleri,
+   kermanvärinen suorakulmio ja musta suorakulmio. Oranssi on
+   päivämäärälapun väri, ei napin. */
+.valikko__osta{background:linear-gradient(180deg,#ffd36b,#e9a72a);
+  color:#2a1a08;box-shadow:none}
+.valikko__osta:active{transform:translateY(1px)}
 .valikko .valikko__tilaus{font-size:13.5px;line-height:1.5;color:#f6c862;
   font-weight:700;margin:16px 0 4px;text-align:center}
 .valikko__tilaus[hidden]{display:none}
 .valikko__pelit{margin-top:14px;background:transparent;color:#f6c862;
   border:2px solid #d9a441}
-.valikko__jaanappi{margin-top:22px;background:rgba(255,255,255,.08);
-  color:#eadcc4;border:2px solid rgba(243,231,209,.55)}
-.valikko__jaanappi img{width:34px;height:27px;object-fit:contain;display:block}
+/* Toissijaiset: sama kultareunainen pilleri, sama koko. */
+.valikko__jaanappi{margin-top:22px;background:transparent;
+  color:#f6c862;border:2px solid #d9a441}
+.valikko__pelit:hover,.valikko__jaanappi:hover{background:rgba(246,200,98,.14)}
+.valikko__jaanappi svg{width:21px;height:21px;flex:0 0 auto;display:block}
 .valikko__osta:focus-visible,.valikko__pelit:focus-visible,
 .valikko__jaanappi:focus-visible{outline:3px solid #f6c862;outline-offset:3px}
 .valikko__jaaviesti{font-size:13px;font-weight:700;color:#8fe0a6;
@@ -572,17 +574,25 @@ body{
 .valikko__tiiviste{font-weight:400;font-size:13px;color:#b9a98f}
 .valikko__laatikko > *:not(summary){margin-left:16px;margin-right:16px}
 .valikko__laatikko > *:first-of-type:not(summary){margin-top:4px}
-.valikko__laatikko > *:last-child{margin-bottom:16px}
+/* ⚠️ SISÄVÄLI MYÖS ALAS (P43), JA SYY OLI MARGINAALIN VALUMINEN.
+   📐 Mitattu 2.12.2026: `margin-bottom:16px` viimeisellä lapsella antoi
+   laatikon alavaliksi **1 px**. Lohkon alin marginaali valuu ulos
+   laatikosta (margin collapse), kun alareunassa ei ole pehmustetta eikä
+   reunusta — sääntö oli siis olemassa eikä tehnyt mitään. Pehmuste
+   laatikkoon ei valu. */
+.valikko__laatikko[open]{padding-bottom:18px}
+.valikko__laatikko > *:last-child{margin-bottom:0}
 .valikko__laatikko--vakava{border-color:rgba(237,170,150,.3);
   background:rgba(255,160,120,.07)}
 
 /* ---------- valikon lapsen kohdat (E1) ---------- */
 .valikko__lapsi:empty{display:none}
 .valikko__lapsi{margin:2px 0 18px}
-.valikko__lapsinappi{display:block;width:100%;
-  border:2px solid rgba(243,231,209,.4);
-  background:rgba(255,255,255,.06);color:#eadcc4;border-radius:13px;
-  padding:14px 16px;font-weight:700;font-size:15px;line-height:1.25;cursor:pointer;text-align:left}
+.valikko__lapsinappi{display:flex;align-items:center;justify-content:center;
+  width:100%;border:2px solid #d9a441;background:transparent;color:#f6c862;
+  border-radius:999px;min-height:50px;
+  padding:12px 18px;font-weight:700;font-size:16px;line-height:1.2;
+  cursor:pointer;text-align:center}
 .valikko__lapsinappi:hover,.valikko__lapsinappi:focus-visible{
   background:rgba(246,200,98,.16);border-color:#f6c862}
 
@@ -740,14 +750,33 @@ body{
    se jäi mustaksi. Yksi tyyli yhdessä paikassa on juuri se, mitä
    komponenttilista on varten: kun perusnappi on oikea, poikkeuksia ei
    tarvitse etsiä luukku kerrallaan. */
+/* ⚠️ KAIKKI PILLERIT OVAT SAMANKOKOISIA (tyylisäännöt kohta 2, P43):
+   48–52 px, Poppins 16 px lihava, EI kolmiulotteista alavarjoa. Varjo
+   teki napeista kolme eri painoista samalla ruudulla, vaikka ne tekevät
+   saman asian. */
 .nappi{border:0;border-radius:999px;
   background:linear-gradient(180deg,#ffd36b,#e9a72a);color:#2a1a08;
-  font-weight:800;font-size:16.5px;line-height:1.2;padding:14px 22px;
-  min-height:48px;cursor:pointer;box-shadow:0 2px 0 rgba(168,112,26,.55)}
+  font-weight:700;font-size:16px;line-height:1.2;padding:14px 22px;
+  min-height:50px;cursor:pointer;box-shadow:none}
 .nappi:hover{background:linear-gradient(180deg,#ffdc85,#f0b23a)}
-.nappi:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(168,112,26,.55)}
-.nappi--kevyt{background:#efeae1;color:#5b5349}
-.nappi--kevyt:hover{background:#e3ddd2}
+.nappi:active{transform:translateY(1px)}
+
+/* --- 2 · TOISSIJAINEN NAPPI: kultareunainen pilleri, läpinäkyvä tausta.
+   Sama runko kuin päänapilla, jotta ne ovat samankokoisia riippumatta
+   siitä kumpaa käytetään. */
+.nappi--toinen{background:transparent;color:#f6c862;
+  border:2px solid #d9a441;box-shadow:none}
+.nappi--toinen:hover{background:rgba(246,200,98,.14)}
+/* --- 3 · TEKSTILINKKI: pieni ja hillitty, EI laatikkoa (P43).
+   ⚠️ Tässä luki «background:#efeae1», eli harmaa laatikko — ja se oli
+   `.vuoro`n ulkopuolella se nappi, jota säännöt kieltävät. Nyt sama
+   tyyli joka paikassa, eikä kahta eri «kevyttä». */
+.nappi--kevyt{background:none;box-shadow:none;color:#6b6257;
+  font-weight:600;font-size:13.5px;line-height:1.3;padding:12px 4px;
+  min-height:44px;border-radius:8px;
+  text-decoration:underline;text-underline-offset:3px}
+.nappi--kevyt:hover{background:none;color:#3f3930}
+.nappi--kevyt:active{transform:none}
 .nappi[disabled]{opacity:.45;cursor:not-allowed}
 
 /* ---------- täytteet (yhteinen monessa tehtävässä) ---------- */
@@ -1078,9 +1107,9 @@ body{
 /* Poikkeus nappisääntöön (kohta 2): kultareunainen pilleri kuvakkeineen,
    koska tässä ruudussa lapsi ei vielä tiedä mitä kuvake tarkoittaa. */
 .kuuntele{display:inline-flex;align-items:center;gap:9px;margin:14px auto 0;
-  min-height:44px;padding:10px 20px;border-radius:999px;cursor:pointer;
-  background:rgba(246,200,98,.08);border:1.5px solid rgba(217,164,65,.85);
-  color:#f6c862;font-weight:700;font-size:15px;line-height:1.2}
+  min-height:50px;padding:12px 22px;border-radius:999px;cursor:pointer;
+  background:transparent;border:2px solid #d9a441;
+  color:#f6c862;font-weight:700;font-size:16px;line-height:1.2}
 .kuuntele svg{width:20px;height:20px;flex:0 0 auto;display:block}
 .kuuntele .saadin__yli{display:none}
 .kuuntele:hover{background:rgba(246,200,98,.16)}
@@ -1089,10 +1118,10 @@ body{
 /* ⚠️ PÄÄNAPPI KEVYEMMÄKSI (P41b): matala pilleri, ohut varjo. Aiempi
    «isompi ja lihavoitu» teki siitä ruudun painavimman esineen, vaikka
    Basson tervehdys on se, jota ruudussa luetaan. */
-.opastus .nappi--iso{font-weight:700;font-size:16.5px;line-height:1.2;
-  min-height:52px;padding:14px 20px;box-shadow:0 2px 0 rgba(168,112,26,.55)}
-.opastus .nappi--iso:active{transform:translateY(1px);
-  box-shadow:0 1px 0 rgba(168,112,26,.55)}
+/* ⛔ `.nappi--iso` on nyt sama kuin perusnappi (P43: kaikki pillerit
+   samankokoisia). Jäljellä vain koko leveys, koska aloitusruudussa
+   nappi on ruudun ainoa teko. */
+.opastus .nappi--iso{width:100%}
 
 /* ---------- yhtenaiset napit tehtavissa (P41.3-4, Marko 1.12.2026) ----------
    ⚠️ YKSI PAANAPPI, YKSI MALLI. Tehtavien napit olivat mustia suorakaiteita,
@@ -1104,13 +1133,8 @@ body{
    kuin perusnappi, vain eri varjolla — kaksi lähes samaa sääntöä, jotka
    ajautuvat erilleen ensimmäisessä muutoksessa. Perusnappi riittää. */
 .nappi:focus-visible{outline:3px solid var(--oranssi);outline-offset:3px}
-/* Varanappi on ulospaasy, ei vaihtoehto: pieni ja hillitty tekstilinkki.
-   44 px:n kosketusalue tulee pehmusteesta. */
-.vuoro .nappi--kevyt{background:none;box-shadow:none;color:#6b6257;
-  font-weight:600;font-size:13.5px;line-height:1.3;padding:12px 4px;min-height:44px;
-  text-decoration:underline;text-underline-offset:3px;border-radius:8px}
-.vuoro .nappi--kevyt:hover{background:none;color:#3f3930}
-.vuoro .nappi--kevyt:active{transform:none;box-shadow:none}
+/* ⛔ `.vuoro .nappi--kevyt` POISTETTU 2.12.2026: perustyyli on nyt sama,
+   eikä kahta lähes identtistä sääntöä tarvita. */
 
 /* ⚠️ SULKUNAPPI EI SAA PEITTAA TEHTAVAN OTSIKKOA (P41.4). Ruksi on
    `position:sticky` ruudun ylareunassa, joten se leijuu minka tahansa

@@ -168,6 +168,25 @@ def poikkeamat(css, kaikki):
         if re.search(r'var\(--musta\)|#000|#111|#222|#333', tausta):
             ulos.append('`%s` käyttää mustaa tai harmaata taustaa (`%s`) '
                         '— tyylisäännöt kohta 1' % (val, tausta))
+    # 1b. Pillerit ovat samankokoisia eika niissa ole 3D-varjoa (P43).
+    #     ⚠️ Juuri tama ajautuu: uusi nappi tehdaan kopioimalla vanha ja
+    #     saadetaan «vahan isommaksi», eika mikaan kaadu.
+    for val, omin, media in kaikki:
+        if media or omin.get('border-radius') != '999px':
+            continue
+        if 'padding' not in omin and 'min-height' not in omin:
+            continue          # muoto, ei nappi (esim. merkkipallo)
+        varjo = omin.get('box-shadow', 'none')
+        if varjo != 'none' and not varjo.startswith('0 0 0'):
+            ulos.append('`%s` on pilleri, jolla on alavarjo (`%s`) '
+                        '— tyylisaannot kohta 2' % (val, varjo))
+        kork = omin.get('min-height')
+        if kork:
+            m = re.match(r'(\d+)px', kork)
+            if m and not (48 <= int(m.group(1)) <= 52):
+                ulos.append('`%s` on pilleri, jonka korkeus on %s '
+                            '(saanto: 48-52 px)' % (val, kork))
+
     # 2. Sama valitsin maaritelty kahdesti ilman media-ehtoa.
     # ⛔ @keyframes-askeleet (`0%`, `from`) EIVAT ole kahdennuksia: ne ovat
     #    eri animaatioissa, ja `media` kantaa sen tiedon. Tarkistin joka

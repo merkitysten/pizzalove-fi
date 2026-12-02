@@ -44,7 +44,7 @@
 <meta name="apple-mobile-web-app-title" content="Joulukalenteri">
 <link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261201b">
 <link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261201b">
-<link rel="stylesheet" href="kalenteri.css?v=2026120207">
+<link rel="stylesheet" href="kalenteri.css?v=2026120211">
 </head>
 <body>
 
@@ -240,7 +240,16 @@
     </p>
     <p class="valikko__napit">
       <button type="button" class="valikko__jaanappi" id="jaaNappi">
-        <img src="kuvat/jaa-ystava.webp?v=20261201b" alt="" width="141" height="112">
+        <!-- ⚠️ OMA KULTAINEN VIIVAKUVAKE, EI KUVAA (P42 + P43). Valmis
+             kuva napin sisällä teki siitä kuudennen napin tyylin, ja
+             kuvakkeen kuuluu olla samaa viivaa kuin muutkin. -->
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="21" height="21">
+          <path d="M8.4 13.6l7.2 3.6M15.6 6.8L8.4 10.4" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="18" cy="5.4" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="5.6" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="18" cy="18.6" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
         <span>Jaa kalenteri kaverille</span>
       </button>
       <span class="valikko__jaaviesti" id="jaaViesti" role="status"></span>
@@ -272,7 +281,7 @@
     <p class="valikko__valiotsikko">Mitä palvelimelle kerrotaan</p>
     <p>Jotta tietäisimme, onko kalenterista iloa, kalenteri kertoo
       Merkitysten omalle palvelimelle, kun se avataan ja kun jokin luukku
-      avataan — pelkän <strong>luukun numeron</strong>.</p>
+      avataan: pelkän <strong>luukun numeron</strong>.</p>
     <p>Palvelimelle kertyy siis vain päiväkohtainen lukumäärä, kuten
       «luukku 5 avattiin 312 kertaa». Lukuja ei jaeta eteenpäin.</p>
 
@@ -294,7 +303,7 @@
       tämän laitteen</span></summary>
     <p class="valikko__pieni">Tyhjentää avatut luukut ja toivepizzan tältä
       laitteelta. Kätevä, kun sisarus aloittaa samalla puhelimella.</p>
-    <button type="button" class="nappi nappi--kevyt" id="alustaNappi">Aloita alusta</button>
+    <button type="button" class="nappi nappi--toinen" id="alustaNappi">Aloita alusta</button>
     <p class="valikko__vahvistus" id="alustaVahvistus" hidden>
       <span>Varmasti? Tätä ei voi perua.</span>
       <button type="button" class="nappi" id="alustaKylla">Kyllä, tyhjennä</button>

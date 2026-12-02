@@ -44,11 +44,10 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `13.5px` | 5 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.vihjenappi` |
 | `14px` | 3 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 7 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
-| `15px` | 8 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
+| `15px` | 6 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 2 | `.koukku p`, `.koukku em` |
-| `16px` | 2 | `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.tarina` |
-| `16.5px` | 3 | `.muutos__jatka`, `.nappi`, `.opastus .nappi--iso` |
-| `17px` | 2 | `.opastus .nappi`, `.tarina h3` |
+| `16px` | 6 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
+| `17px` | 1 | `.tarina h3` |
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
@@ -59,21 +58,22 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 | luokka | tyyli | mistä syntyy |
 |---|---|---|
-| `.kuuntele` | `background: rgba(246,200,98,.08)` · `color: #f6c862` · `border: 1.5px solid rgba(217,164,65,.85)` · `border-radius: 999px` · `font-size: 15px` · `font-weight: 700` · `line-height: 1.2` · `padding: 10px 20px` · `min-height: 44px` | kalenteri.js |
+| `.kuuntele` | `background: transparent` · `color: #f6c862` · `border: 2px solid #d9a441` · `border-radius: 999px` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 12px 22px` · `min-height: 50px` | kalenteri.js |
 | `.kuuntele--soi` | `background: rgba(246,200,98,.22)` · `border-color: #f6c862` | — |
 | `.lista__nappi` | `background: rgba(255,255,255,.07)` · `color: #fff` · `border: 1px solid rgba(255,255,255,.22)` · `border-radius: 9px` · `font-size: 13px` · `font-weight: 700` · `line-height: 1` · `padding: 6px 10px` | kalenteri.js |
 | `.lista__nappi--koettu` | `background: rgba(255,197,61,.2)` · `border-color: rgba(255,197,61,.5)` | — |
-| `.nappi` | `background: linear-gradient(180deg,#ffd36b,#e9a72a)` · `color: #2a1a08` · `border: 0` · `border-radius: 999px` · `box-shadow: 0 2px 0 rgba(168,112,26,.55)` · `font-size: 16.5px` · `font-weight: 800` · `line-height: 1.2` · `padding: 14px 22px` · `min-height: 48px` | index.html, kalenteri.js, tehtavat.js |
+| `.nappi` | `background: linear-gradient(180deg,#ffd36b,#e9a72a)` · `color: #2a1a08` · `border: 0` · `border-radius: 999px` · `box-shadow: none` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 14px 22px` · `min-height: 50px` | index.html, kalenteri.js, tehtavat.js |
 | `.nappi--iso` | — | index.html |
-| `.nappi--kevyt` | `background: #efeae1` · `color: #5b5349` | index.html, kalenteri.js, tehtavat.js |
+| `.nappi--kevyt` | `background: none` · `color: #6b6257` · `border-radius: 8px` · `box-shadow: none` · `font-size: 13.5px` · `font-weight: 600` · `line-height: 1.3` · `padding: 12px 4px` · `min-height: 44px` | index.html, kalenteri.js, tehtavat.js |
+| `.nappi--toinen` | `background: transparent` · `color: #f6c862` · `border: 2px solid #d9a441` · `box-shadow: none` | index.html |
 | `.saadin` | `background: none` · `color: #f6c862` · `border: 0` · `box-shadow: none` · `padding: 0` · `width: 44px` · `height: 44px` | kalenteri.js |
 | `.saadin--pois` | `color: #8d7a52` | — |
 | `.saadin__aalto` | — | — |
 | `.saadin__sana` | `width: 1px` · `height: 1px` | — |
 | `.saadin__yli` | — | — |
 | `.tayte` | `background: #fff` · `color: var(--musta)` · `border: 2px solid #e6ded2` · `border-radius: 11px` · `font-size: 14px` · `font-weight: 700` · `line-height: 1` · `padding: 6px 11px 6px 7px` | tehtavat.js |
-| `.valikko__jaanappi` | `background: rgba(255,255,255,.08)` · `color: #eadcc4` · `border: 2px solid rgba(243,231,209,.55)` · `border-radius: 999px` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 14px 18px` · `width: 100%` | index.html |
-| `.valikko__lapsinappi` | `background: rgba(255,255,255,.06)` · `color: #eadcc4` · `border: 2px solid rgba(243,231,209,.4)` · `border-radius: 13px` · `font-size: 15px` · `font-weight: 700` · `line-height: 1.25` · `padding: 14px 16px` · `width: 100%` | kalenteri.js |
+| `.valikko__jaanappi` | `background: transparent` · `color: #f6c862` · `border: 2px solid #d9a441` · `border-radius: 999px` · `box-shadow: none` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 12px 18px` · `min-height: 50px` · `width: 100%` | index.html |
+| `.valikko__lapsinappi` | `background: transparent` · `color: #f6c862` · `border: 2px solid #d9a441` · `border-radius: 999px` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 12px 18px` · `min-height: 50px` · `width: 100%` | kalenteri.js |
 | `.valinta` | `background: #fff` · `color: var(--musta)` · `border: 2px solid #e6ded2` · `border-radius: 11px` · `font-size: 15px` · `font-weight: 800` · `line-height: 1` · `padding: 11px 16px` | tehtavat.js |
 | `.vihjenappi` | `background: rgba(255,255,255,.06)` · `color: #fff` · `border: 1px solid rgba(255,255,255,.2)` · `border-radius: 11px` · `font-size: 13.5px` · `font-weight: 700` · `line-height: 1` · `padding: 9px 16px` · `opacity: .75` | — |
 | `.zoomnappi` | `background: #fff` · `color: #5b5349` · `border: 2px solid #e6ded2` · `border-radius: 10px` · `font-size: 18px` · `font-weight: 800` · `line-height: 1` · `width: 40px` · `height: 36px` | tehtavat.js |
