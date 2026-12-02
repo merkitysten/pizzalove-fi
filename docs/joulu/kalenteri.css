@@ -1304,3 +1304,10 @@ button,input,select,textarea{font-family:inherit}
    Siksi kaksi saantoa yhdessa: sivu alkaa statuspalkin alapuolelta
    (`padding-top`) ja sen alue varitetaan tasaisella palkin varilla
    (`body::before`). Kumpikaan yksin ei riita. */
+
+/* Tekijanmerkinta ruudun alalaidassa (Marko 2.12.2026). Toissijaista
+   tietoa: pienempana ja himmeampana, kuten valikkorivi (tyylisaannot
+   kohta 5). Asennettuna se istuu turva-alueen kaistaleella, selaimessa
+   kuvan alla. */
+.tekijanoikeus{margin:6px 0 0;text-align:center;
+  font-size:11.5px;line-height:1.4;letter-spacing:.02em;color:#8a7f6d}

@@ -37,7 +37,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `9px` | 1 | `.luukku--lukossa .luukku__nro` |
 | `10px` | 1 | `.luukku` |
 | `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
-| `11.5px` | 1 | `.osamerkki` |
+| `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
 | `12px` | 2 | `.tayte__arvo`, `.valmispizza__lasku` |
 | `12.5px` | 5 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 6 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
