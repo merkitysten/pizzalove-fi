@@ -1252,7 +1252,7 @@ button,input,select,textarea{font-family:inherit}
 .asennettu body{min-height:100svh;display:flex;flex-direction:column}
 .asennettu .palkki__tausta,.asennettu .palkki::after{display:none}
 .asennettu .palkki{padding-top:calc(18px + env(safe-area-inset-top,0px))}
-.asennettu body::after{filter:blur(12px) brightness(.68) saturate(1.15);
+.asennettu body::after{filter:blur(6px) brightness(.72) saturate(1.15);
   transform:scale(1.06)}
 @media (display-mode: standalone) {
   .tehdas{flex:1 1 auto;align-items:center}
@@ -1277,8 +1277,18 @@ button,input,select,textarea{font-family:inherit}
      Marko haluaa nahda: «koko ruudun mitalla blurrattua meidan kalenteri
      kuvaa». Arvot ovat lahella palkin vanhaa omaa kasittelya
      (`blur(3px) brightness(.78)`), mutta sumeampana, jotta se ei kilpaile
-     terävan kalenterikuvan kanssa. */
-  body::after{filter:blur(12px) brightness(.68) saturate(1.15);
+     terävan kalenterikuvan kanssa.
+
+     ⚠️ 12 px OLI LIIKAA (Marko 2.12.2026: «Taustamme on muuten tosi
+     blurri. Se oli aiemmin vahan selkeampi.»). Palkin vanha oma
+     kasittely oli `blur(3px)`, ja se naytti hyvalta; 6 px on sen ja
+     sivun oman 28 px:n valissa — tausta erottuu kalenterikuvasta, mutta
+     siita nakee mika kuva se on.
+
+     ⛔ Taustaa EI tarvitse toistaa kahdesti: `background-size:cover`
+     tayttaa koko ruudun jo nyt (mitattu), joten ylos ja alas riittaa
+     sama kuva rajattuna. */
+  body::after{filter:blur(6px) brightness(.72) saturate(1.15);
     transform:scale(1.06)}
 }
 
