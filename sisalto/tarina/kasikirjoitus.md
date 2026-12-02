@@ -172,17 +172,19 @@ Uskaltaako Pahvi edes pestä hampaitaan peilin edessä?
 
 ## 3. joulukuuta – Pahvi on paha!
 
-Pahvi asui tehtaan ylimmässä kerroksessa, pimeässä huoneessa, jonka ikkunassa roikkui hämähäkinseittejä.
+Basso, Poksi ja Loota seisoivat yläkertaan vievien portaiden juurella ja tuijottivat ylös pimeään.
+
+Pahvi asui aivan vintin perällä, pienessä huoneessa, jonka ikkunassa hämähäkinseitit kiilsivät täysikuun valossa.
 
 Kukaan ei oikein tiennyt, kuinka vanha Pahvi oli.
 
-Sen kannessa oli paikkoja, kyljet olivat ryppyiset ja sen toinen kulma oli painunut sisään.
+– Sen kannessa on kuulemma paikkoja, kyljet ovat ryppyiset ja yksi neljästä kulmasta on painunut sisään, Loota kuiskasi.
 
-Tehtaalla kerrottiin Pahvista mitä kummallisimpia tarinoita.
+Pian portaiden juurelle kerääntyi muitakin apinoita ja laatikoita. Jokainen tiesi Pahvista jonkin tarinan.
 
 – Se on kuulemma niin vanha, että se muistaa ajan ennen tomaattikastiketta!
 
-– Minä kuulin, että se syö kokonaisia pizzalaatikoita!
+– Minä kuulin, että se syö pizzalaatikoita, jos niiden sisään on jäänyt reunapaloja!
 
 – Minä kuulin, että sen sisällä asuu kolme kummitusta!
 
@@ -192,55 +194,59 @@ Tehtaalla kerrottiin Pahvista mitä kummallisimpia tarinoita.
 
 Basso alkoi laskea.
 
-Jos ensimmäisen kertojan mukaan kummituksia oli kolme, toisen mukaan neljä ja kolmannen mukaan seitsemän, kuinka monta kummitusta Pahvin sisällä oikeasti asui?
+– Kolme, neljä vai seitsemän? Montako kummitusta Pahvin sisällä siis ihan oikeasti asuu? Basso kysyi lyhdyn suuntaan.
 
-[[LAPSEN VUORO: Lapsi valitsee: 3, 4, 7, 14 tai ”ei voi tietää”. Jos lapsi valitsee luvun, Poksi kysyy: ”Mistä sen tietäisi?” ja lapsi voi valita uudelleen. Jos lapsi valitsee ”ei voi tietää”, Poksi sanoo: ”Niin minäkin ajattelin.”]]
+[[LAPSEN VUORO: Lapsi vastaa Bassolle: kolme, neljä, seitsemän, neljätoista tai ”ei voi tietää”. Jos lapsi valitsee ”ei voi tietää”, Basso sanoo: ”Jep, pelkkiä huhupuheita!” ja tarina jatkuu itsestään. Jos lapsi valitsee luvun, Basso pohtii: ”Hmm. Kolme ja neljä on yhdessä seitsemän. Kasvavatko huhut aina, kun niitä kerrotaan?” ja lapsi voi valita uudelleen tai jatkaa tarinaa. Ei koskaan väärin-palautetta.]]
 
-– Huhuista ei voi laskea kummituksia, Poksi sanoi.
+– Huhuista ei siis voi laskea tarkkaan kummituksia, Basso sanoi.
 
-– Mutta kaikki sanovat, että Pahvi on paha! Totta kai se vei reseptin!
+– Mutta kun kerran kaikki sanovat, että Pahvi on paha! Totta kai se vei reseptin! Loota sanoi.
 
-– Oletko koskaan jutellut sen kanssa?
+– Kuuntelitko, mitä Basso sanoi? Oletko koskaan jutellut Pahvin kanssa? Poksi kysyi.
 
-– En tietenkään!
+– En tietenkään! Oletko muka itse?
 
-– Miksi et?
+– No en sillai kunnolla, Poksi vastasi vähän nolona.
 
-– Koska kaikki sanovat, että se on paha!
+– Mistä te sitten tiedätte, millainen Pahvi on? Basso kysyi.
 
-Poksi tuijotti Bassoa.
+– Koska kaikki sanovat, että se on paha! Poksi ja Loota vastasivat yhteen ääneen.
 
-Basso raapi päätään.
+Basso tuijotti laatikoita.
 
-– Tuota... kuulostipa tuo ääneen sanottuna aika hassulta.
+Loota ja Poksi vetivät kantensa sisään ja pyrkivät olemaan mahdollisimman littanoita, jottei Basso näkisi heitä. Syntyi hetken hiljaisuus.
 
-Juuri silloin ylhäältä kuului jälleen tuttu narahdus.
+– Tuota… kuulostipa tuo nyt noin niin kuin ääneen sanottuna aika höpsöltä, Poksi myönsi.
+
+Juuri silloin ylhäältä kuului jälleen se sama narahdus.
 
 NAAAAARSK!
 
-Basso hyppäsi Poksin taakse.
+Kaikki kolme hyppäsivät piiloon sinisen kaapin taakse.
 
-– Tutkitaan asiaa huomenna.
+– Tutkitaan asiaa lisää huomenna! Basso sanoi.
 
 [[KOUKKU]]
 
 Kuka keksi, että Pahvi on paha?
 
-Montako kummitusta pahvilaatikkoon mahtuu?
+Kuinka monta kummitusta pahvilaatikkoon mahtuu?
 
-Ja missä ne kaikki nukkuvat?
+Voiko mozzarellaa ja fetaa luulla kummitukseksi?
 
 *Avaa huominen luukku.*
 
 ## 4. joulukuuta – Pizzamiljonääri
 
-Seuraavana aamuna Basso ja Poksi aikoivat kiivetä vanhoille portaille. Portaat olivat kuitenkin jäätyneet umpeen, ja violetti huurre peitti jokaisen askelman.
+Seuraavana aamuna Basso ja Poksi tapasivat portaiden alapäässä ja olivat aikeissa kavuta yläkertaan. Mutta mitä ihmettä! Yön aikana portaat olivat jäätyneet niin liukkaiksi, ettei niitä pitkin päässyt ylös. Paksu huurre peitti jokaisen askelman.
 
-– No, ainakaan Pahvi ei pääse alas, Basso sanoi vähän liian helpottuneena.
+– Voi ei, emme pääse ylös! Basso harmistui.
 
-Portaiden juurella he tapasivat apinan, joka oli rakentanut itselleen valtavan pizzakassakaapin.
+– Niinpä! Tosi harmi. No eipä siinä… Täytyy mennä yläkertaan joku toinen päivä, Poksi sanoi vähän liian helpottuneena.
 
-– Minulla on enemmän pizzaa kuin kenelläkään! apina ilmoitti ylpeänä.
+Kauaa he eivät ehtineet tätä miettiä, kun he huomasivat suurieleisen apinan, joka oli rakentanut itselleen valtavan pizzakassakaapin aivan portaiden juureen.
+
+– Tsajajajajajaja-jai! Minulla on enemmän pizzaa kuin kenelläkään! apina ilmoitti ylpeänä.
 
 Se oli leikannut yhden pizzan neljään osaan, toisen kahdeksaan ja kolmannen kuuteentoista.
 
@@ -248,37 +254,43 @@ Se oli leikannut yhden pizzan neljään osaan, toisen kahdeksaan ja kolmannen ku
 
 Basso katseli kolmea pizzapohjaa.
 
-– Hetkinen. Jos leikkaat yhden pizzan sataan palaan, saatko enemmän pizzaa?
+– Öö… Eli meinaatko, että jos leikkaat yhden pizzan sataan palaan, niin saat siten enemmän pizzaa?
 
-Apina pysähtyi.
+Apina pöyristyi.
 
-– Tietenkin! Sata on enemmän kuin kuusitoista!
+– Tietenkin! Hehehe! Sata on enemmän kuin kuusitoista!
 
 – Kootaanpa palat takaisin pizzoiksi, Poksi ehdotti.
 
 [[LAPSEN VUORO: Lapsi kokoaa neljä, kahdeksan ja kuusitoista palaa takaisin kokonaisiksi pizzoiksi.]]
 
-Apina tuijotti lopputulosta.
+Apina tuijotti lopputulosta hämmentyneenä.
 
-– VAIN KOLME?!
+– Tsaij-jaij-jai. VAIN KOLME?!
 
-Juuri silloin sen vatsa murisi.
+Muuuuurrr. Hämmennyksen katkaisi vatsan murina.
 
-Se yritti avata kassakaapin, mutta oli unohtanut lukon numeroyhdistelmän.
+Apina katsoi kolmea pizzaansa pitkään kieltään lipoen ja vatsaansa kuunnellen, mutta pudisti päätään.
 
-– Nyt minulla on kolme pizzaa, enkä saa yhtäkään!
+– Ei! En voi syödä niitä! Silloin en olisi enää pizzamiljonääri.
 
-Paksu violetti savupilvi pöllähti kassakaapin takaa.
+Se päätti lukita pizzat suureen pizzaholviinsa, mutta oli unohtanut lukon numeroyhdistelmän.
 
-Basso nosti lyhtynsä.
+– Nyt minulla on nälkä ja kolme pizzaa, mutta en raaski syödä yhtäkään!
 
-– Poksi, mistä tuo savu oikein tulee?
+Paksu violetti savupilvi pöllähti holvin saranoiden välistä.
+
+– Mitä tässä tehtaassa oikein tapahtuu? Basso huudahti.
+
+Samassa täytevarastosta kuului kova huuto.
+
+– Minä olen kuningas!
 
 [[KOUKKU]]
 
-Mistä violetti savu tulee?
+Mitä violetti savu on?
 
-Miksi täytevarastosta kuuluu huutoa?
+Miksi kuningas on täytevarastossa?
 
 Jääkö pizzamiljonääri ikuisesti nälkäiseksi?
 

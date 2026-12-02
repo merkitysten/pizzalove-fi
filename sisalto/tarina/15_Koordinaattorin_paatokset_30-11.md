@@ -400,10 +400,18 @@ Lisätehtävä (vapaaehtoinen, luukun lopussa kuten luukun 1 valokivet, nappi es
 - Oikein: kaappi aukeaa (kuva `luukku-04-kassakaappi-auki`). Kaappi on täynnä pieniä pizzanmuruja, ja keskellä on lasikuvun alla ensimmäinen pizzapala, jonka apina on koskaan saanut. Teksti ruudulle: "– Miljoona palaa! Olen rikas! pizzamiljonääri huokaisi onnellisena." ja "– Miljoona murua, Basso kuiskasi Poksille." (2.12. muutettu, koska kuvassa murukasa on valtava; Marko voi vielä vaihtaa.) Kuittaus: "Avasit kassakaapin."
 - Tyylisäännöt kohta 7b: nuppi ja avattu kaappi ovat kuvituskuvia (ChatGPT, Marko tilaa), ei koodilla piirrettyjä. Kuvatilaukset alla.
 Kuvat tehty 2.12. ChatGPT:n kalenteriketjussa ("Pizza Love Joulukalenteri"): kalenterikansion `kuvitukset/door_04_lisatehtava_nuppi.png` (1254×1254, läpinäkyvä tausta, kehällä tasan 16 lovea, EI osoitinta nupissa; Coden pyynnöstä) ja `kuvitukset/door_04_lisatehtava_kaappi_auki.png` (1024×1536, Poksilla jalat; Markon korjaus). Edelliset versiot `kuvitukset/vanhat_versiot/`issa (`…_nuppi_osoittimella.png`, `…_kaappi_auki_poksi_ilman_jalkoja.png`). Osoitin tulee kaapin runkoon nupin yläpuolelle, pieni kultainen kärki kuten nupin kehä (ei koodilla piirretyn näköinen).
-Tehtävädata 2.12.: `sisalto/tarina/tehtavat.json` → `luukut.4[0].lisatehtava` (laji "lukko", nappi, ohje, nuppikuva, aukikuva, lovia 16, yhdistelma, vihje, auki-repliikit, kuittaus). Code tekee `TEHTAVAT.lukko`n ja lisää kentät käännöspohjaan (`kaannos.py --pohja en`). Muunna kalenteriin webp-muotoon kuten muut kuvat. Alkuperäiset tilaukset:
+Tehtävädata 2.12.: `sisalto/tarina/tehtavat.json` → `luukut.4[0].lisatehtava` (laji "lukko", nappi, ohje, nuppikuva, aukikuva, lovia 16, yhdistelma, vihje, auki-repliikit, kuittaus). Code tekee `TEHTAVAT.lukko`n ja lisää kentät käännöspohjaan (`kaannos.py --pohja en`).
+⚠️ Kentän nimi on toistaiseksi `lisatehtavaTulossa` (2.12. klo 14), koska `avaaLisatehtava` kutsuu nyt aina `kaikkiKivet`iä ja lukko-data olisi rikkonut luukun 4. Code nimeää sen `lisatehtava`ksi samassa commitissa, jossa `TEHTAVAT.lukko` ja lajin mukainen haara `avaaLisatehtava`ssa ovat valmiit. Muunna kalenteriin webp-muotoon kuten muut kuvat. Alkuperäiset tilaukset:
 1. `luukku-04-lukko-nuppi.png`: kassakaapin pyöreä numeronuppi suoraan edestä, läpinäkyvä tausta, sama kuvitustyyli ja värit kuin luukku-04.webp:n kassakaapissa. Ei numeroita eikä tekstiä; kehällä tasaväliset lovet ja yläreunassa selvä osoitinmerkki nupissa.
 2. `luukku-04-kassakaappi-auki.webp`: sama kassakaappi auki, sisällä valtava kasa pieniä pizzanmuruja ja keskellä lasikupu, jonka alla yksi pizzapala. Pizzamiljonääri sukeltaa onnellisena murukasaan. Basso ja Poksi katsovat vieressä. Ei tekstiä.
 Huom. vitsi on oma: ei Roope Ankan tunnusmerkkejä (silinterihattu, säärystimet, ankkahahmo) eikä nimeä missään.
+
+**P45. Luukut 3 ja 4 lukittu (Marko 2.12. klo 14.00).**
+Lähde on lukukäsikirjoitus (Claude Docs); `kasikirjoitus.md` päivitetty sen mukaan ja `tarina.js` rakennettu `tarina.py`:llä (v=20261202a).
+- Luukku 3: Basso, Poksi ja Loota portaiden juurella; Basso kysyy lapselta (ei Poksi). Tehtävä: ohje "Mitä vastaat Bassolle?", "Ei voi tietää" → "– Jep, pelkkiä huhupuheita! Basso sanoi." (tarina jatkuu itsestään), luku → "– Hmm. Kolme ja neljä on yhdessä seitsemän. Kasvavatko huhut aina, kun niitä kerrotaan? Basso pohti." ja nappi "Jatka tarinaa". Kuittaus "Basso jäi miettimään." Sanaleikki kertoa (kertoa tarina / kertolasku) on tahallinen.
+- Luukku 4: portaat jäätyivät yöllä liukkaiksi (ei violettia huurretta), Poksi helpottuu, apina ei raaski syödä pizzojaan ja yrittää lukita ne holviinsa, savu tulee holvin saranoista, lopussa täytevarastosta huuto "– Minä olen kuningas!" (pohjustaa luukun 5).
+- Koordinaattorin oikolukukorjaukset lukitessa: "Niimpä" → "Niinpä", ".." → "…", "vatsaan kuunnellen" → "vatsaansa kuunnellen".
+- Äänitysohje ja äänitiedostot: luukut 3 ja 4 äänitetään dokumentin mukaan.
 
 ## Odottaa Markon päätöstä
 

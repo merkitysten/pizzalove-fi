@@ -283,7 +283,7 @@
     "3": [
       {
         "laji": "valinta",
-        "ohje": "Valitse vastaus.",
+        "ohje": "Mitä vastaat Bassolle?",
         "valinnat": [
           {
             "tunnus": "3",
@@ -307,14 +307,14 @@
           }
         ],
         "vastaukset": {
-          "ei": "– Niin minäkin ajattelin, Poksi sanoi.",
-          "muu": "– Mistä sen tietäisi? Poksi kysyi."
+          "ei": "– Jep, pelkkiä huhupuheita! Basso sanoi.",
+          "muu": "– Hmm. Kolme ja neljä on yhdessä seitsemän. Kasvavatko huhut aina, kun niitä kerrotaan? Basso pohti."
         },
         "paattaa": [
           "ei"
         ],
-        "kuittaus": "Poksi jäi miettimään.",
-        "kuittausApu": "Poksi jäi miettimään."
+        "kuittaus": "Basso jäi miettimään.",
+        "kuittausApu": "Basso jäi miettimään."
       }
     ],
     "4": [
@@ -328,7 +328,7 @@
         ],
         "kuittaus": "Kolme pizzaa koossa.",
         "kuittausApu": "Poksi kokosi pizzat.",
-        "lisatehtava": {
+        "lisatehtavaTulossa": {
           "laji": "lukko",
           "nappi": "Lisätehtävä: Avaa kassakaappi",
           "ohje": "Pizzamiljonääri on unohtanut kassakaapin yhdistelmän. Käännä nuppia ja avaa kaappi.",
