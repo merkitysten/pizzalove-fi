@@ -63,5 +63,28 @@
       koskee vain tästä eteenpäin avattuja kertoja.</p>
   </div>
 </main>
+<script>
+/* ⚠️ OHJAUS VAIN ASENNETTUNA, EI SELAIMESSA.
+
+   Selaimessa sivun ON jaatava nakyviin, jotta «Lisaa Koti-valikkoon»
+   lukee TAMAN sivun manifestin (`start_url: "./?oma=1"`). Jos sivu
+   hyppaisi heti kalenteriin, iOS lukisi kalenterin oman manifestin
+   (`start_url: "."`) ja kuvakkeesta tulisi tavallinen — juuri se mita
+   talla valtetaan.
+
+   Kotivalikon kuvakkeesta avattuna tilanne on painvastainen: silloin
+   lapsi... tassa tapauksessa Marko, ei halua napata nappia joka kerta.
+   Siksi ohjaus tehdaan VAIN kun sivu ajetaan asennettuna sovelluksena.
+
+   ⚠️ KAKSI ERI TAPAA, KOSKA IOS JA MUUT EROAVAT: iOS kertoo sen
+   `navigator.standalone`issa, muut `display-mode: standalone`
+   -mediaehdolla. Kumpikin tarkistetaan erikseen. */
+(function () {
+  var ios = window.navigator.standalone === true;
+  var muu = window.matchMedia
+    && window.matchMedia('(display-mode: standalone)').matches;
+  if (ios || muu) location.replace('./?oma=1');
+})();
+</script>
 </body>
 </html>
