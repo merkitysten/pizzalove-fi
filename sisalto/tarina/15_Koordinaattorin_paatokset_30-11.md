@@ -383,6 +383,14 @@ Kalenterikansion `aanet/`-kansiossa valmiina, käsitelty (P37): `luukku-01-a`, `
 
 **P42. Tyylisäännöt (Marko 1.12. klo 23.20).** Kalenterin kaikki ruudut, napit, kuvakkeet ja ruututekstit tehdään tiedoston `sisalto/tarina/32_Kalenterin_tyylisaannot.md` mukaan. Code käy sen kohdan 9 tarkistuslistan läpi ennen kuin näyttää uuden ruudun Markolle. Lisäksi vastaukset Coden kysymyksiin (31_P39_P41_tehty_Codelta.md): täyteäänet ja {TOIVEPIZZA} **arvojärjestyksessä** (P36 pätee; P41.5:n "valintajärjestys" oli koordinaattorin lipsahdus). Ison kuvan rajaus: Markon päätös.
 
+**P43. Valikon napit ja avattavat osiot (Marko 2.12. klo 6.56; koordinaattori tarkisti pizzalove.fi/joulu/ 390 × 844).**
+Valikossa on nyt kuusi eri napin tyyliä (suorakulmainen läpikuultava, oranssi 3D-pilleri, kultareunainen pilleri, harmaareunainen pilleri, kermanvärinen suorakulmio, musta suorakulmio). Tyylisääntöjen kohta 2 päivitetty neljään nappityyppiin. Tee valikko sen mukaan:
+- "Osta Pizza Love" → päänappi (kultainen täytetty pilleri, ei 3D-varjoa).
+- "Missä tämän päivän luukku on?", "Tutustu Pizza Love -peleihin", "Jaa kalenteri kaverille", "Aloita alusta" → toissijainen kultareunainen pilleri, kaikki samankokoisia. Jaa-napin kuva korvataan omalla kultaisella viivakuvakkeella tai jätetään pois.
+- Aloita alusta -vahvistus: "Kyllä, tyhjennä" päänappi, "Peruuta" tekstilinkki (ei mustaa nappia).
+- Avattavat osiot (Tietosuoja, Aloita alusta, Tekijät): sisävälit samat joka reunalle, myös alas noin 18–20 px (nyt viimeinen kappale on kiinni alareunassa).
+- Tietosuojan tekstissä ajatusviiva "— pelkän luukun numeron" → kaksoispiste: "…kun jokin luukku avataan: pelkän luukun numeron."
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

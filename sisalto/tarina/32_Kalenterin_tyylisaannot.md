@@ -14,13 +14,20 @@ Koordinaattori 1.12.2026 Markon pyynnöstä. Nämä säännöt koskevat jokaista
 
 Ei mustia, harmaita tai sinisiä nappeja. Ei uusia värejä ilman kysymistä.
 
-## 2. Napit (vain nämä kolme)
+## 2. Napit (vain nämä neljä)
 
-1. **Päänappi:** kultainen pilleri, tumma teksti, Poppins lihava. Matala (noin 48–52 px), ohut tai ei alavarjoa. Yksi päänappi ruudussa.
-2. **Varanappi:** pieni, hillitty tekstilinkki (esim. "Näytä, miten tarina jatkuu", "Aloita alusta"). Ei koskaan kilpaile päänapin kanssa.
-3. **Pyöreä kuvakenappi:** tummanvioletti, kultainen reunus, kultainen SVG-kuvake, vähintään 44 × 44 px. Sulkemisnappi, ääni- ja tekstikytkin. Pois-tila: himmeä kuvake ja vinoviiva. Teksti vain aria-labelissa.
+Kaikki pillerit ovat samankokoisia: korkeus noin 48–52 px, Poppins 16 px lihava, ei kolmiulotteista alavarjoa.
 
-Poikkeus: kuuntelunappi aloitusruudussa on kultareunainen pilleri, jossa on kuvake ja teksti "Kuuntele Bassoa".
+1. **Päänappi:** kultainen täytetty pilleri, tumma teksti. Yksi päänappi ruudussa tai valikon osiossa. Esim. "Aloita", "Valmis", "Osta Pizza Love", "Kyllä, tyhjennä".
+2. **Toissijainen nappi:** kultareunainen pilleri, läpinäkyvä tausta, kultainen teksti, tarvittaessa oma kultainen kuvake vasemmalla. Esim. "Kuuntele Bassoa", "Missä tämän päivän luukku on?", "Tutustu Pizza Love -peleihin", "Jaa kalenteri kaverille", "Aloita alusta".
+3. **Tekstilinkki:** pieni ja hillitty, ei laatikkoa. Esim. "Näytä, miten tarina jatkuu", "Peruuta".
+4. **Pyöreä kuvakenappi:** tummanvioletti, kultainen reunus, kultainen SVG-kuvake, vähintään 44 × 44 px. Sulkemisnappi, ääni- ja tekstikytkin. Pois-tila: himmeä kuvake ja vinoviiva. Teksti vain aria-labelissa.
+
+Ei mustia, harmaita, kermanvärisiä, oransseja tai suorakulmaisia nappeja.
+
+## 2b. Laatikot ja avattavat osiot
+
+Avattavan osion (details) sisältö saa saman sisävälin joka reunalle, myös alas (noin 18–20 px). Viimeinen kappale ei saa olla kiinni laatikon alareunassa.
 
 ## 3. Kuvakkeet ja kaikki kuvat: ei mitään valmista
 
@@ -69,7 +76,7 @@ Kuvakkeiden tyyli: lyhdyn tyyli, eli kultainen viiva, pyöreät päät ja tarvit
 
 ## 9. Tarkistus ennen kuin näytät Markolle
 
-1. Onko jokainen nappi jokin kohdan 2 kolmesta?
+1. Onko jokainen nappi jokin kohdan 2 neljästä, ja ovatko pillerit samankokoisia?
 2. Onko jokainen kuva ja kuvake omaa työtä (kohta 3), ei emojeita, kirjastoja tai symbolimerkkejä?
 3. Onko tasaus yhtenäinen?
 4. Peittääkö mikään ohjain otsikkoa, tekstiä tai tehtävän kohdetta kuvassa?
