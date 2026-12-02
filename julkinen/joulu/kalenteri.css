@@ -1207,3 +1207,11 @@ button,input,select,textarea{font-family:inherit}
     height:env(safe-area-inset-top,0px);background:#1a1030;
     z-index:4;pointer-events:none}
 }
+/* ⚠️ SAMA SAANTO MYOS LUOKASTA. `kalenteri.js` merkitsee juureen
+   `asennettu`, jos joko `navigator.standalone` tai mediaehto on tosi.
+   Ilman tata kaistale olisi yhden tunnistustavan varassa, ja jos se
+   tunnistus ei osu, «kiertotie ei toiminut» ja «kiertotieta ei koskaan
+   ajettu» nayttavat samalta. */
+.asennettu body::before{content:'';position:fixed;top:0;left:0;right:0;
+  height:env(safe-area-inset-top,0px);background:#1a1030;
+  z-index:4;pointer-events:none}

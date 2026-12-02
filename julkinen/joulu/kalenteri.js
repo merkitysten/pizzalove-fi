@@ -46,6 +46,24 @@ var KOE = par.get('koe') === '1';
    olla aitoa edistymistä jota hän haluaa katsoa. */
 var KEHITYS = par.get('kaikki') === '1' || par.get('paiva') !== null;
 
+/* ⚠️ «ASENNETTU» MERKITAAN JUUREEN, EI PELKKAAN MEDIAEHTOON.
+   Lisasin 2.12.2026 kiinteän kaistaleen `@media (display-mode:
+   standalone)`in taakse iOS 26:n ylareunan sumennusta vastaan, ja Marko
+   kertoi sumennuksen olevan yha siina. Ennen seuraavaa keinoa on
+   suljettava pois se, ETTEI SAANTO KOSKAAN OSUNUT: iOS tunnisti
+   asennuksen vuosia vain `navigator.standalone`issa, ja mediaehto tuli
+   mukaan vasta myohemmin.
+
+   Nyt molemmat tarkistetaan, ja tulos on luokkana — silloin CSS ei ole
+   yhden tunnistustavan varassa. ⛔ Ei poista mediaehtoa: kumpikin saa
+   jaada, koska ne eivat sulje toisiaan pois. */
+(function () {
+  var ios = window.navigator.standalone === true;
+  var muu = window.matchMedia
+    && window.matchMedia('(display-mode: standalone)').matches;
+  if (ios || muu) document.documentElement.classList.add('asennettu');
+})();
+
 /* Testijäänne pois kerran. ⚠️ Poistaa VAIN nimetyt vanhat avaimet: pelkkä
    `pl-joulu`-etuliite veisi myös tulevat versiot ja arkistoidun
    pulmakalenterin tallenteet. */
