@@ -739,7 +739,7 @@ function otsikkoOsa(l) {
   palkki.className = 'ylapalkki';
   palkki.appendChild(merkki);
   palkki.appendChild(saatimetOsa());
-  s.appendChild(palkki); s.appendChild(h);
+  s.appendChild(palkki); s.appendChild(soitinOsa()); s.appendChild(h);
   kaari.appendChild(s);
   return kaari;
 }
@@ -886,7 +886,11 @@ function paivitaSaatimet() {
   arkki.classList.toggle('arkki--ei-tekstia', aaniKaytossa === true && !tila.teksti);
   /* Kuuntelutilassa tehtava on ruudun paaasia, ei tarinan alaviite. */
   arkki.classList.toggle('arkki--kuuntelu', kuuntelee);
-  var napit = sisus.querySelectorAll('.saadin');
+  /* Vain kaksi kytkinta, ei jokainen .saadin: soittimen nappi kayttaa
+     samaa tyylia, ja yleinen valitsin antoi sille aanisaatimen nimen
+     (mitattu 3.12.2026: taukonappi ilmoitti itsensa nimella
+     «Tekstit: paalla») seka saadin--pois-luokan. */
+  var napit = sisus.querySelectorAll('.saadin--aani, .saadin--teksti');
   Array.prototype.forEach.call(napit, function (n) {
     var aani = n.classList.contains('saadin--aani');
     var paalla = aani ? tila.aani : tila.teksti;
@@ -895,6 +899,7 @@ function paivitaSaatimet() {
     n.setAttribute('aria-label', (aani ? 'Ääni' : 'Tekstit') + ': '
       + (paalla ? 'päällä' : 'pois'));
   });
+  paivitaSoitin();
 }
 
 function saatimetOsa() {
@@ -930,6 +935,145 @@ function saatimetOsa() {
   return rivi;
 }
 
+/* ⏸ KERTOJAN SOITIN: tauko, jatko ja kelaus (Marko 3.12.2026).
+
+   ⚠️ TÄMÄ EI OLE SAMA ASIA KUIN ÄÄNINAPPI. Yläpalkin 🔊 on TILA — se
+   päättää, kertooko kertoja tarinan lainkaan. Tämä on SOITIN: se koskee
+   sitä raitaa, joka juuri nyt soi. Kaksi eri asiaa samassa napissa
+   tarkoittaisi, että «tauko» sammuttaisi kertojan koko luukun ajaksi.
+
+   📐 Miksi: luukun 1 ensimmäinen osa on 2 min 59 s, ja ennen tätä ainoa
+   tapa keskeyttää oli sammuttaa ääni — mikä aloitti osan alusta.
+
+   ⚠️ PALKKI ON NYKYISEN OSAN YLI, EI KOKO TARINAN. Tarina on ketju
+   (3 osaa, luukussa 2 viisi), ja luukun 2 keskiosa vaihtuu lapsen oman
+   vastauksen mukaan — koko tarinan palkki vaatisi kaikkien osien kestot
+   etukäteen ja näkymän seuraamaan kelausta. Osat ovat 1–3 min, joten
+   osan sisäinen palkki kattaa tarpeen. */
+function soitinOsa() {
+  var rivi = document.createElement('div');
+  rivi.className = 'soitin';
+
+  var nappi = document.createElement('button');
+  nappi.type = 'button';
+  nappi.className = 'saadin soitin__kytkin';
+  nappi.setAttribute('aria-label', 'Tauko');
+  nappi.addEventListener('click', function () {
+    if (NorsuAani.tauolla()) NorsuAani.jatka(); else NorsuAani.tauko();
+    paivitaSoitin();
+  });
+
+  var ura = document.createElement('div');
+  ura.className = 'soitin__ura';
+  ura.setAttribute('role', 'slider');
+  ura.setAttribute('tabindex', '0');
+  ura.setAttribute('aria-label', 'Kelaa tarinaa');
+  var tay = document.createElement('div');
+  tay.className = 'soitin__tay';
+  ura.appendChild(tay);
+
+  var aika = document.createElement('span');
+  aika.className = 'soitin__aika';
+
+  /* Kelaus: sama laskenta napautukselle ja raahaukselle. */
+  function kelaaTapahtumasta(ev) {
+    var r = ura.getBoundingClientRect();
+    var x = (ev.clientX !== undefined ? ev.clientX
+             : (ev.touches && ev.touches[0] ? ev.touches[0].clientX : 0));
+    if (NorsuAani.kelaa(soitinOsuus(r.width, x - r.left))) paivitaSoitin();
+  }
+  var raahaa = false;
+  ura.addEventListener('pointerdown', function (ev) {
+    raahaa = true;
+    if (ura.setPointerCapture) { try { ura.setPointerCapture(ev.pointerId); } catch (e) {} }
+    kelaaTapahtumasta(ev);
+    ev.preventDefault();
+  });
+  ura.addEventListener('pointermove', function (ev) {
+    if (raahaa) kelaaTapahtumasta(ev);
+  });
+  ura.addEventListener('pointerup', function () { raahaa = false; });
+  ura.addEventListener('pointercancel', function () { raahaa = false; });
+  /* Näppäimistöllä 5 s kerrallaan — sama ele kuin nuolinäppäimet
+     missä tahansa soittimessa. */
+  ura.addEventListener('keydown', function (ev) {
+    var k = NorsuAani.kohta();
+    if (!k || !k.kesto || !isFinite(k.kesto)) return;
+    var askel = 0;
+    if (ev.key === 'ArrowRight') askel = 5;
+    else if (ev.key === 'ArrowLeft') askel = -5;
+    else return;
+    ev.preventDefault();
+    NorsuAani.kelaa((k.sijainti + askel) / k.kesto);
+    paivitaSoitin();
+  });
+
+  rivi.appendChild(nappi);
+  rivi.appendChild(ura);
+  rivi.appendChild(aika);
+  return rivi;
+}
+
+/* Napautuksen tai raahauksen kohta osuutena (0–1).
+
+   ⚠️ Oma funktio, koska tämä on ainoa osa soittimesta jonka voi mitata
+   ilman ääntä: päätön selain ei soita mitään, joten kävelijä vartioi
+   tätä laskentaa eikä toistoa. */
+function soitinOsuus(leveys, x) {
+  if (!leveys || leveys <= 0) return 0;
+  var o = x / leveys;
+  return o < 0 ? 0 : (o > 1 ? 1 : o);
+}
+
+function kello(sek) {
+  if (!isFinite(sek) || sek < 0) sek = 0;
+  var m = Math.floor(sek / 60), s2 = Math.floor(sek % 60);
+  return m + ':' + (s2 < 10 ? '0' : '') + s2;
+}
+
+/* Soittimen ulkoasu yhdestä paikasta. Kutsutaan sekä napista että
+   `NorsuAani`n ilmoituksesta (timeupdate), joten tämä on ainoa kohta
+   joka tietää miltä soitin näyttää. */
+function paivitaSoitin() {
+  var rivi = sisus && sisus.querySelector('.soitin');
+  if (!rivi) return;
+  var k = NorsuAani.kohta();
+  /* ⚠️ Soitin näkyy vain kun on jotain soitettavaa. «Ääni päällä» ei
+     riitä: luukun alussa ja tehtävän aikana mitään ei soi, ja tyhjä
+     palkki näyttäisi rikkinäiseltä. */
+  var nakyy = kuunnellaan() && !!k;
+  rivi.classList.toggle('soitin--piilossa', !nakyy);
+  if (!nakyy) return;
+  var tauolla = NorsuAani.tauolla();
+  var nappi = rivi.querySelector('.soitin__kytkin');
+  nappi.innerHTML = (tauolla ? kuvakeJatka() : kuvakeTauko())
+    + '<span class="saadin__sana">' + (tauolla ? 'Jatka' : 'Tauko') + '</span>';
+  nappi.setAttribute('aria-label', tauolla ? 'Jatka' : 'Tauko');
+  var kesto = (k.kesto && isFinite(k.kesto)) ? k.kesto : 0;
+  var osuus = kesto ? (k.sijainti / kesto) : 0;
+  rivi.querySelector('.soitin__tay').style.width = (osuus * 100) + '%';
+  var ura = rivi.querySelector('.soitin__ura');
+  ura.setAttribute('aria-valuemin', '0');
+  ura.setAttribute('aria-valuemax', String(Math.round(kesto)));
+  ura.setAttribute('aria-valuenow', String(Math.round(k.sijainti)));
+  ura.setAttribute('aria-valuetext', kello(k.sijainti) + ' / ' + kello(kesto));
+  rivi.querySelector('.soitin__aika').textContent =
+    kesto ? (kello(k.sijainti) + ' / ' + kello(kesto)) : '';
+}
+
+function kuvakeTauko() {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    + '<rect x="7.5" y="5.5" width="3.4" height="13" rx="1.1"'
+    + ' fill="currentColor"/><rect x="13.1" y="5.5" width="3.4" height="13"'
+    + ' rx="1.1" fill="currentColor"/></svg>';
+}
+function kuvakeJatka() {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    + '<path d="M8.4 5.6 18 12l-9.6 6.4z" fill="currentColor"'
+    + ' stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+    + '</svg>';
+}
+
 /* Onko tällä luukulla äänitys? Vastaus ratkaisee, näkyvätkö kytkimet.
 
    ⚠️ KERTOJA KÄYNNISTYY VASTA TÄSTÄ, EI `lisaaTarina`STA. Niin kilpailua
@@ -938,6 +1082,9 @@ function saatimetOsa() {
    silloin vastaus on jo tiedossa. */
 function kysyAani(paiva) {
   var oma = nyky;
+  /* Uusi luukku, uusi kuuntelukerta: edellisen luukun kelaukset eivät
+     saa mitätöidä tämän «kuunneltu loppuun» -merkintää. */
+  NorsuAani.nollaaKelaus();
   NorsuAani.onko('luukku-' + nro(paiva) + '-a').then(function (on) {
     if (nyky !== oma) return;   // luukku vaihtui kyselyn aikana
     aaniKaytossa = on;
@@ -1066,7 +1213,12 @@ function lisaaKoukku(html) {
        ilman sita puuttuva tiedosto nayttaisi loppuun kuunnellulta. */
     var paivaNyt = nyky.luukku.paiva;
     NorsuAani.soita(NorsuAani.koukunAani(paivaNyt)).then(function (loppuun) {
-      if (loppuun) laske('kuultu-' + nro(paivaNyt));
+      /* ⚠️ KELATTU KUUNTELU EI OLE «KUUNNELTU LOPPUUN» (Marko 3.12.2026).
+         Palkin vetäminen loppuun täyttäisi muuten saman ehdon kuin
+         tarinan kuunteleminen, ja mittari tarkoittaisi kahta eri asiaa.
+         Laskuri nollataan luukkua avatessa (`kysyAani`), joten tämä
+         koskee vain tämän luukun kelauksia. */
+      if (loppuun && !NorsuAani.kelattu()) laske('kuultu-' + nro(paivaNyt));
     });
   }
 }
@@ -2071,6 +2223,7 @@ function koeAjo() {
      jälkeen — siellä alustus nollasi oman mittauksensa, ja koe sanoi
      «ei mitattu kertaakaan» vaikka mittaus oli juuri ajettu. */
   var taustaMitattu = false;
+  var soitinMitattu = false;
   /* ⚠️ SIVU EI SAA VIERITTYA VAAKASUUNNASSA. Mitattu 30.11.2026: P21:n
      taysleveassa palkissa taustan 4 %:n ylivenytys teki 1 440 px:n
      ruudulla 1 498 px:n levyisen kerroksen, ja koko sivu sai
@@ -2160,7 +2313,60 @@ function koeAjo() {
     });
   }
 
+  /* ⏸ SOITIN: kävelijä mittaa sen osan, jonka se VOI mitata.
+     ⚠️ Päätön selain ei soita ääntä eikä sillä ole äänilaitetta, joten
+     toistoa, taukoa ja kelausta EI voi todentaa täällä — ne jäävät
+     Markon laitetestiin. Tässä vartioidaan kolme asiaa jotka eivät
+     tarvitse ääntä: kelauslaskenta on oikein, soitin on piilossa kun
+     mitään ei soi, ja tauko/jatko eivät kaadu tyhjänä. */
+  function mittaaSoitin() {
+    var o = window.JOULU.osuus;
+    vaite(o(200, 0) === 0, 'soittimen vasen reuna ei ole 0');
+    vaite(o(200, 200) === 1, 'soittimen oikea reuna ei ole 1');
+    vaite(o(200, 100) === 0.5, 'soittimen keskikohta ei ole 0.5');
+    vaite(o(200, -50) === 0 && o(200, 999) === 1,
+          'soittimen kelaus ei rajaudu uran sisään');
+    vaite(o(0, 50) === 0, 'nollan levyinen ura ei palauta nollaa (jako nollalla)');
+    vaite(window.JOULU.kello(0) === '0:00' && window.JOULU.kello(95) === '1:35',
+          'soittimen kellonaika muotoillaan väärin');
+    /* Tyhjänä kutsuminen on se tilanne, joka sivulla on ensin: nappi
+       on ruudulla ennen kuin raita on latautunut. */
+    var kaatui = false;
+    try { NorsuAani.tauko(); NorsuAani.jatka(); } catch (e) { kaatui = true; }
+    vaite(!kaatui, 'tauko/jatko kaatuu kun mitään ei soi');
+    vaite(NorsuAani.kohta() === null,
+          'soitin väittää tietävänsä kohdan vaikka mitään ei soi');
+    vaite(NorsuAani.kelaa(0.5) === false,
+          'kelaus onnistui vaikka raitaa ei ole');
+    vaite(NorsuAani.kelattu() === false,
+          'kelauslaskuri kasvoi epäonnistuneesta kelauksesta');
+    var rivi = sisus && sisus.querySelector('.soitin');
+    vaite(!!rivi, 'soitinriviä ei ole luukun arkissa');
+    if (rivi) {
+      vaite(rivi.classList.contains('soitin--piilossa'),
+            'soitin näkyy vaikka mitään ei soi');
+      vaite(!!rivi.querySelector('.soitin__ura'),
+            'soittimelta puuttuu kelausura');
+      /* 📐 Mitattu 3.12.2026: paivitaSaatimet kavi lapi jokaisen
+         .saadin-napin, joten taukonappi ilmoitti itsensa nimella
+         «Tekstit: paalla» ja himmeni tekstien mukana. */
+      var kytkin = rivi.querySelector('.soitin__kytkin');
+      vaite(!!kytkin, 'soittimelta puuttuu tauko/jatka-nappi');
+      if (kytkin) {
+        var nimi = kytkin.getAttribute('aria-label') || '';
+        vaite(nimi === 'Tauko' || nimi === 'Jatka',
+              'taukonapin nimi on «' + nimi + '», ei Tauko tai Jatka');
+        vaite(!kytkin.classList.contains('saadin--pois'),
+              'taukonappi himmeni aani- tai tekstisaatimen mukana');
+        vaite(!kytkin.hasAttribute('aria-pressed'),
+              'taukonappi esittaytyy kytkimena (aria-pressed)');
+      }
+    }
+    soitinMitattu = true;
+  }
+
   function lopeta() {
+    mittaaSoitin();
     tila.koetut = pKoetut; tila.avatut = pAvatut; tila.toive = pToive;
     talleta('-koetut', pKoetut); talleta('-avatut', pAvatut); talleta('-toivepizza', pToive);
     vaite(varastoKuva() === varastoAlussa,
@@ -2168,6 +2374,7 @@ function koeAjo() {
     // ⚠️ MITTAAMATON VIHJE NÄYTTÄÄ LÄPIMENOLTA. Jos kehys ei ehtinyt saada
     //    kokoaan kertaakaan, vihjeväite ei ajautunut — ja hiljaisuus luettaisiin
     //    vihreäksi.
+    vaite(soitinMitattu, 'kertojan soitinta ei mitattu kertaakaan');
     vaite(vihjeMitattu, 'vihjeen näkyvyyttä ei mitattu kertaakaan');
     vaite(raahausMitattu, 'etsintakuvan raahausta ei mitattu kertaakaan');
     vaite(lyhtyMitattu, 'lyhdyn kuvaa ja sytytysta ei mitattu kertaakaan');
@@ -4280,9 +4487,15 @@ if (par.get('avaa')) {
   setTimeout(function () { avaaLuukku(p); }, 30);
 }
 
+/* Soitin piirtyy aina kun ääni etenee tai tila muuttuu. Yksi
+   rekisteröinti koko sivun ajaksi — soitinrivi luodaan jokaiselle
+   luukulle uudestaan, mutta `paivitaSoitin` etsii sen joka kerta. */
+NorsuAani.katso(paivitaSoitin);
+
 window.JOULU = {               // testiajuria varten, ei sivun omaa käyttöä
   avaa: avaaLuukku, tila: tila, vaihe: vaihe,
-  korvaa: korvaaPaikkamerkit, avautunut: avautunut
+  korvaa: korvaaPaikkamerkit, avautunut: avautunut,
+  osuus: soitinOsuus, kello: kello
 };
 
 })();

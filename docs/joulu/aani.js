@@ -19,6 +19,20 @@ var NorsuAani = (function () {
   var PAATE = '.m4a';
   var nyt = null;      // soiva Audio tai null
   var tiedot = {};     // nimi -> onko tiedosto olemassa (välimuisti)
+  var tauolla = false; // onko `nyt` pysäytetty (eikä lopetettu)
+  var kelauksia = 0;   // montako kertaa tätä luukkua on kelattu
+  var katsojat = [];   // UI:t jotka haluavat tietää tilan muuttuneen
+
+  /* ⚠️ TAUKO JA LOPETUS OVAT ERI ASIA, JA SE ON KOKO LISÄYKSEN YDIN
+     (Marko 3.12.2026). Tässä luki aiemmin yksi `seis()`, joka kutsui
+     `pause()`a ja heitti soittimen heti pois (`nyt = null`) — eli kohta
+     katosi, ja napin painaminen uudelleen aloitti osan alusta.
+
+     📐 Mitattu 3.12.2026 äänitiedostoista: luukun 1 ensimmäinen osa on
+     2 min 59 s. Keskeytys kohdassa 2.30 maksoi siis kolme minuuttia.
+
+     `tauko()` säilyttää soittimen, `seis()` hävittää sen. Molempia
+     tarvitaan: jonon katkaisu on yhä lopetus. */
 
   function osoite(nimi) { return KANSIO + nimi + PAATE; }
 
@@ -39,14 +53,76 @@ var NorsuAani = (function () {
     if (!nyt) return;
     try { nyt.pause(); } catch (e) {}
     nyt = null;
+    tauolla = false;
+    ilmoita();
   }
 
   function soiko() { return !!nyt; }
+
+  /* Tauko ja jatko. Kumpikin on turvallinen myös silloin kun mitään ei
+     soi — nappi voi olla ruudulla ennen kuin raita on latautunut. */
+  function tauko() {
+    if (!nyt || tauolla) return;
+    try { nyt.pause(); } catch (e) {}
+    tauolla = true;
+    ilmoita();
+  }
+
+  function jatka() {
+    if (!nyt || !tauolla) return;
+    tauolla = false;
+    try {
+      var p = nyt.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+    ilmoita();
+  }
+
+  function onkoTauolla() { return tauolla; }
+
+  /* Missä kohtaa nykyistä raitaa ollaan? `null` kun mitään ei ole
+     ladattu. ⚠️ `kesto` voi olla NaN tai Infinity ennen kuin selain on
+     lukenut metatiedot — kutsuja saa sen sellaisenaan eikä nollana,
+     koska «ei vielä tiedossa» ja «nollan mittainen» eivät ole sama. */
+  function kohta() {
+    if (!nyt) return null;
+    return { sijainti: nyt.currentTime || 0, kesto: nyt.duration,
+             tauolla: tauolla };
+  }
+
+  /* Kelaus osuutena (0–1) nykyisestä raidasta.
+
+     ⚠️ KELAUS KIRJATAAN, KOSKA SE MUUTTAA MITTARIN MERKITYSTÄ. `kuultu-NN`
+     tarkoittaa «kuunneltu loppuun», ja palkin vetäminen loppuun näyttäisi
+     siltä ilman tätä laskuria. Kalenteri nollaa sen luukkua avatessa. */
+  function kelaa(osuus) {
+    if (!nyt) return false;
+    var k = nyt.duration;
+    if (!k || !isFinite(k)) return false;
+    var o = osuus < 0 ? 0 : (osuus > 1 ? 1 : osuus);
+    try { nyt.currentTime = o * k; } catch (e) { return false; }
+    kelauksia++;
+    ilmoita();
+    return true;
+  }
+
+  function kelattu() { return kelauksia > 0; }
+  function nollaaKelaus() { kelauksia = 0; }
+
+  /* Tilan muutoksista kertominen. Yksi lista, ei tapahtumaoliota —
+     kuuntelijoita on käytännössä yksi (soitinpalkki). */
+  function katso(fn) { if (typeof fn === 'function') katsojat.push(fn); }
+  function ilmoita() {
+    for (var i = 0; i < katsojat.length; i++) {
+      try { katsojat[i](); } catch (e) {}
+    }
+  }
 
   /* Soittaa yhden raidan. Lupaus täyttyy kun raita loppuu — tai heti,
      jos sitä ei voitu soittaa. */
   function soita(nimi) {
     seis();
+    tauolla = false;
     return new Promise(function (valmis) {
       var a;
       try { a = new Audio(osoite(nimi)); } catch (e) { valmis(); return; }
@@ -66,6 +142,12 @@ var NorsuAani = (function () {
       }
       a.addEventListener('ended', function () { lopeta(true); });
       a.addEventListener('error', function () { lopeta(false); });
+      /* Palkki piirretään näistä. `loadedmetadata` on se hetki, jossa
+         kesto on ensimmäisen kerran tiedossa. */
+      a.addEventListener('timeupdate', ilmoita);
+      a.addEventListener('loadedmetadata', ilmoita);
+      a.addEventListener('play', ilmoita);
+      a.addEventListener('pause', ilmoita);
       try {
         var p = a.play();
         if (p && p.catch) p.catch(function () { lopeta(false); });
@@ -122,6 +204,9 @@ var NorsuAani = (function () {
   return {
     osoite: osoite, onko: onko, soita: soita, jono: jono,
     seis: seis, katkaise: katkaise, soiko: soiko,
+    tauko: tauko, jatka: jatka, tauolla: onkoTauolla,
+    kohta: kohta, kelaa: kelaa, kelattu: kelattu,
+    nollaaKelaus: nollaaKelaus, katso: katso,
     palanAanet: palanAanet, koukunAani: koukunAani
   };
 })();

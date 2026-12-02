@@ -1147,6 +1147,35 @@ body{
    sulkunapissa kosketus ja ympyrä on eroteltu. */
 .ylapalkki{display:flex;align-items:center;justify-content:space-between;
   gap:10px}
+/* ⏸ KERTOJAN SOITIN (Marko 3.12.2026): tauko, jatko ja kelaus.
+   Oma rivinsä yläpalkin alla — ei kuvan päälle, koska kuvan alakulmissa
+   on tehtävien kohteita, eikä tarinan sekaan, koska se on luukun
+   hallintaa eikä kerrontaa. Piilossa kun mitään ei soi. */
+.soitin{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.soitin--piilossa{display:none}
+.soitin__kytkin{flex:0 0 auto}
+/* Ura on 44 px korkea kosketusalue, jonka sisällä viiva on ohut —
+   lapsen sormi osuu, mutta ruudulla ei ole paksua palkkia. */
+.soitin__ura{position:relative;flex:1 1 auto;height:44px;cursor:pointer;
+  touch-action:none}
+.soitin__ura::before{content:'';position:absolute;left:0;right:0;top:50%;
+  height:8px;transform:translateY(-50%);border-radius:4px;
+  background:rgba(246,200,98,.22)}
+.soitin__tay{position:absolute;left:0;top:50%;height:8px;width:0;
+  transform:translateY(-50%);border-radius:4px;background:#f6c862;
+  pointer-events:none}
+/* Nuppi kertoo, että urasta voi tarttua. Se seuraa täytön reunaa. */
+.soitin__tay::after{content:'';position:absolute;right:-7px;top:50%;
+  width:14px;height:14px;transform:translateY(-50%);border-radius:4px;
+  background:#f6c862;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.soitin__ura:focus-visible{outline:3px solid #f6c862;outline-offset:2px;
+  border-radius:6px}
+.soitin__aika{flex:0 0 auto;min-width:76px;text-align:right;
+  font-variant-numeric:tabular-nums;font-size:.78rem;
+  color:rgba(246,200,98,.85)}
+@media (max-width:360px){
+  .soitin__aika{min-width:0;font-size:.72rem}
+}
 .saatimet{display:flex;gap:6px;flex:0 0 auto}
 .saadin{display:inline-flex;align-items:center;justify-content:center;
   width:44px;height:44px;border:0;padding:0;background:none;box-shadow:none;
@@ -1740,11 +1769,11 @@ button,input,select,textarea{font-family:inherit}
   background-color: rgba(255, 252, 244, .5);
   background-size: 100% 100%;
   background-repeat: no-repeat;
+  /* ⚠️ REUNAVIIVA ON `drop-shadow`, EI `border`: `clip-path` leikkaa reunan
+     pois, joten tavallinen viiva nakyisi vain siella, missa muoto osuu
+     laatikon reunaan. Varjo seuraa rajattua muotoa. */
+  filter: drop-shadow(0 0 2px rgba(90, 60, 30, .85));
 }
-/* ⚠️ REUNAVIIVA ON `drop-shadow`, EI `border`: `clip-path` leikkaa reunan
-   pois, joten tavallinen viiva nakyisi vain siella, missa muoto osuu
-   laatikon reunaan. Varjo seuraa rajattua muotoa. */
-.resepti__aukko { filter: drop-shadow(0 0 2px rgba(90, 60, 30, .85)); }
 .resepti__aukko--taytetty { background-color: transparent; filter: none; }
 .resepti__aukko--ei { animation: reseptiEi .45s ease; }
 @keyframes reseptiEi {
@@ -1797,6 +1826,9 @@ button,input,select,textarea{font-family:inherit}
   background-size: 100% 100%;
   background-repeat: no-repeat;
   filter: drop-shadow(0 1px 1px rgba(60, 40, 20, .45));
+  /* Reseptin pala nakyy muotona myos ilman kuvaa: silloin se on tyhjaa
+     paperia, ja kokoaminen on silti mitattavissa. */
+  background-color: rgba(255, 252, 244, .92);
 }
 .resepti__pala--valittu .resepti__palakuva {
   filter: drop-shadow(0 0 2px rgba(255, 197, 61, 1))
@@ -1822,6 +1854,3 @@ button,input,select,textarea{font-family:inherit}
   line-height: 1.2;
   text-align: center;
 }
-/* Reseptin pala nakyy muotona myos ilman kuvaa: silloin se on tyhjaa
-   paperia, ja kokoaminen on silti mitattavissa. */
-.resepti__palakuva { background-color: rgba(255, 252, 244, .92); }
