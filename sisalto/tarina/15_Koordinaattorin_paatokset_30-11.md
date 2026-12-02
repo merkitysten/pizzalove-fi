@@ -391,6 +391,19 @@ Valikossa on nyt kuusi eri napin tyyliä (suorakulmainen läpikuultava, oranssi 
 - Avattavat osiot (Tietosuoja, Aloita alusta, Tekijät): sisävälit samat joka reunalle, myös alas noin 18–20 px (nyt viimeinen kappale on kiinni alareunassa).
 - Tietosuojan tekstissä ajatusviiva "— pelkän luukun numeron" → kaksoispiste: "…kun jokin luukku avataan: pelkän luukun numeron."
 
+**P44. Luukku 4: lisätehtävä "Kassakaapin lukko" (Marko 2.12. klo 13.31–13.35). Codelle, ei kiireellinen: luukun 4 päätehtävä ja luukkujen 9–24 päätehtävät ensin.**
+Tarina: pizzamiljonääri ei raaski syödä kolmea pizzaansa ("En voi syödä niitä! Silloin en olisi enää pizzamiljonääri.") ja yrittää lukita ne kassakaappiin, mutta on unohtanut numeroyhdistelmän.
+Lisätehtävä (vapaaehtoinen, luukun lopussa kuten luukun 1 valokivet, nappi esim. "Lisätehtävä: Avaa kassakaappi"):
+- Näkymä: kassakaapin lukko lähikuvana. Nuppi on oma kuvituskuvansa (`luukku-04-lukko-nuppi`), jota lapsi kääntää sormella tai nuolilla. Jokainen askel naksahtaa (nupin kehällä 16+ merkkiä).
+- Oikea yhdistelmä yläasennosta: **4 naksausta vastapäivään (vasemmalle), sitten 8 myötäpäivään (oikealle), sitten 16 vastapäivään.** Samat luvut, joihin apina leikkasi pizzansa.
+- Väärä suunta tai määrä: ei virheilmoitusta; lukko ei aukea ja nuppi palaa yläasentoon pehmeästi. Vihjeen voi pyytää: "Muistatko, mihin paloihin apina leikkasi pizzansa?"
+- Oikein: kaappi aukeaa (kuva `luukku-04-kassakaappi-auki`). Kaappi on täynnä pieniä pizzanmuruja, ja keskellä on lasikuvun alla ensimmäinen pizzapala, jonka apina on koskaan saanut. Teksti ruudulle: "– Miljoona palaa! Olen rikas! pizzamiljonääri huokaisi onnellisena." ja "– Tuosta saisi ehkä… yhden pizzan, Basso kuiskasi Poksille." Kuittaus: "Avasit kassakaapin."
+- Tyylisäännöt kohta 7b: nuppi ja avattu kaappi ovat kuvituskuvia (ChatGPT, Marko tilaa), ei koodilla piirrettyjä. Kuvatilaukset alla.
+Kuvatilaukset (koordinaattori kirjoittaa Markolle ChatGPT-kehotteet):
+1. `luukku-04-lukko-nuppi.png`: kassakaapin pyöreä numeronuppi suoraan edestä, läpinäkyvä tausta, sama kuvitustyyli ja värit kuin luukku-04.webp:n kassakaapissa. Ei numeroita eikä tekstiä; kehällä tasaväliset lovet ja yläreunassa selvä osoitinmerkki nupissa.
+2. `luukku-04-kassakaappi-auki.webp`: sama kassakaappi auki, sisällä valtava kasa pieniä pizzanmuruja ja keskellä lasikupu, jonka alla yksi pizzapala. Pizzamiljonääri sukeltaa onnellisena murukasaan. Basso ja Poksi katsovat vieressä. Ei tekstiä.
+Huom. vitsi on oma: ei Roope Ankan tunnusmerkkejä (silinterihattu, säärystimet, ankkahahmo) eikä nimeä missään.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
