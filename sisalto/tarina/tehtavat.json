@@ -327,7 +327,26 @@
           16
         ],
         "kuittaus": "Kolme pizzaa koossa.",
-        "kuittausApu": "Poksi kokosi pizzat."
+        "kuittausApu": "Poksi kokosi pizzat.",
+        "lisatehtava": {
+          "laji": "lukko",
+          "nappi": "Lisätehtävä: Avaa kassakaappi",
+          "ohje": "Pizzamiljonääri on unohtanut kassakaapin yhdistelmän. Käännä nuppia ja avaa kaappi.",
+          "nuppikuva": "door_04_lisatehtava_nuppi",
+          "aukikuva": "door_04_lisatehtava_kaappi_auki",
+          "lovia": 16,
+          "yhdistelma": [
+            { "suunta": "vasen", "naksauksia": 4 },
+            { "suunta": "oikea", "naksauksia": 8 },
+            { "suunta": "vasen", "naksauksia": 16 }
+          ],
+          "vihje": "Muistatko, mihin paloihin apina leikkasi pizzansa?",
+          "auki": [
+            "– Miljoona palaa! Olen rikas! pizzamiljonääri huokaisi onnellisena.",
+            "– Miljoona murua, Basso kuiskasi Poksille."
+          ],
+          "kuittaus": "Avasit kassakaapin."
+        }
       }
     ],
     "5": [
