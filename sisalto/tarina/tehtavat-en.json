@@ -520,8 +520,40 @@
    "fi": "Tarina jatkuu.",
    "en": ""
   },
+  "luukut.13.0.ohje": {
+   "fi": "Valitse reitti.",
+   "en": ""
+  },
+  "luukut.13.0.valinnat.0.teksti": {
+   "fi": "Kolme, neljä ja viisi ruutua",
+   "en": ""
+  },
+  "luukut.13.0.valinnat.1.teksti": {
+   "fi": "Kuusi ja kolme ruutua",
+   "en": ""
+  },
+  "luukut.13.0.valinnat.2.teksti": {
+   "fi": "Yhtä pitkiä",
+   "en": ""
+  },
+  "luukut.13.0.vastaukset.63": {
+   "fi": "– Kolme, neljä ja viisi on kaksitoista. Kuusi ja kolme on yhdeksän, Poksi laski. – Mennään tätä!",
+   "en": ""
+  },
+  "luukut.13.0.vastaukset.345": {
+   "fi": "– Kolme, neljä ja viisi on kaksitoista, Poksi laski. – Kuusi ja kolme on vain yhdeksän.",
+   "en": ""
+  },
+  "luukut.13.0.vastaukset.sama": {
+   "fi": "– Ne päättyvät samaan paikkaan, mutta eivät ole yhtä pitkiä, Poksi sanoi. – Kaksitoista ruutua ja yhdeksän ruutua.",
+   "en": ""
+  },
   "luukut.13.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Valitsit lyhyemmän reitin.",
+   "en": ""
+  },
+  "luukut.13.0.kuittausApu": {
+   "fi": "Poksi valitsi reitin.",
    "en": ""
   },
   "luukut.14.0.kuittaus": {
@@ -564,12 +596,60 @@
    "fi": "Tarina jatkuu.",
    "en": ""
   },
+  "luukut.24.0.ohje": {
+   "fi": "Valitse luku.",
+   "en": ""
+  },
+  "luukut.24.0.valinnat.0.teksti": {
+   "fi": "5",
+   "en": ""
+  },
+  "luukut.24.0.valinnat.1.teksti": {
+   "fi": "10",
+   "en": ""
+  },
+  "luukut.24.0.valinnat.2.teksti": {
+   "fi": "20",
+   "en": ""
+  },
+  "luukut.24.0.valinnat.3.teksti": {
+   "fi": "30",
+   "en": ""
+  },
+  "luukut.24.0.vastaukset.10": {
+   "fi": "– Kaksikymmentä toivetta ja kymmenen pizzaa, Basso laski. – Kymmenen puuttuu.",
+   "en": ""
+  },
+  "luukut.24.0.vastaukset.muu": {
+   "fi": "– Kaksikymmentä miinus kymmenen, Basso laski ääneen. – Kymmenen puuttuu.",
+   "en": ""
+  },
   "luukut.24.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Laskit, montako pizzaa puuttuu.",
+   "en": ""
+  },
+  "luukut.24.0.kuittausApu": {
+   "fi": "Basso laski puuttuvat itse.",
+   "en": ""
+  },
+  "luukut.24.1.ohje": {
+   "fi": "Ennusta ensin, laske sitten.",
+   "en": ""
+  },
+  "luukut.24.1.vastaukset.9": {
+   "fi": "Ennustit yhdeksän. Laskit pizzat yksi kerrallaan.",
+   "en": ""
+  },
+  "luukut.24.1.vastaukset.muu": {
+   "fi": "Laskit pizzat yksi kerrallaan.",
    "en": ""
   },
   "luukut.24.1.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Laskit reen pizzat.",
+   "en": ""
+  },
+  "luukut.24.1.kuittausApu": {
+   "fi": "Poksi laski pizzat.",
    "en": ""
   }
  }

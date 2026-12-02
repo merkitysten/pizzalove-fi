@@ -468,8 +468,32 @@
     ],
     "13": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "valinta",
+        "ohje": "Valitse reitti.",
+        "valinnat": [
+          {
+            "tunnus": "345",
+            "teksti": "Kolme, neljä ja viisi ruutua"
+          },
+          {
+            "tunnus": "63",
+            "teksti": "Kuusi ja kolme ruutua"
+          },
+          {
+            "tunnus": "sama",
+            "teksti": "Yhtä pitkiä"
+          }
+        ],
+        "vastaukset": {
+          "63": "– Kolme, neljä ja viisi on kaksitoista. Kuusi ja kolme on yhdeksän, Poksi laski. – Mennään tätä!",
+          "345": "– Kolme, neljä ja viisi on kaksitoista, Poksi laski. – Kuusi ja kolme on vain yhdeksän.",
+          "sama": "– Ne päättyvät samaan paikkaan, mutta eivät ole yhtä pitkiä, Poksi sanoi. – Kaksitoista ruutua ja yhdeksän ruutua."
+        },
+        "paattaa": [
+          "63"
+        ],
+        "kuittaus": "Valitsit lyhyemmän reitin.",
+        "kuittausApu": "Poksi valitsi reitin."
       }
     ],
     "14": [
@@ -534,12 +558,58 @@
     ],
     "24": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "valinta",
+        "ohje": "Valitse luku.",
+        "valinnat": [
+          {
+            "tunnus": "5",
+            "teksti": "5"
+          },
+          {
+            "tunnus": "10",
+            "teksti": "10"
+          },
+          {
+            "tunnus": "20",
+            "teksti": "20"
+          },
+          {
+            "tunnus": "30",
+            "teksti": "30"
+          }
+        ],
+        "vastaukset": {
+          "10": "– Kaksikymmentä toivetta ja kymmenen pizzaa, Basso laski. – Kymmenen puuttuu.",
+          "muu": "– Kaksikymmentä miinus kymmenen, Basso laski ääneen. – Kymmenen puuttuu."
+        },
+        "paattaa": [
+          "10"
+        ],
+        "kuittaus": "Laskit, montako pizzaa puuttuu.",
+        "kuittausApu": "Basso laski puuttuvat itse."
       },
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "reki",
+        "ohje": "Ennusta ensin, laske sitten.",
+        "valinnat": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "laskuohje": "Laske nyt pizzat. Napauta jokainen.",
+        "maara": 10,
+        "pizza": [
+          3,
+          7
+        ],
+        "vastaukset": {
+          "9": "Ennustit yhdeksän. Laskit pizzat yksi kerrallaan.",
+          "muu": "Laskit pizzat yksi kerrallaan."
+        },
+        "teko": "Ennustit {N} ja laskit pizzat.",
+        "kuittaus": "Laskit reen pizzat.",
+        "kuittausApu": "Poksi laski pizzat."
       }
     ]
   },

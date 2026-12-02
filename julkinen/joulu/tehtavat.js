@@ -1748,6 +1748,76 @@ TEHTAVAT.lukko = function (paikka, o, luukku, valmis, apu) {
    kymppitehtävän `.summa`-rivistä, ja sama rivi täällä olisi vienyt
    kävelyn väärään haaraan — vihreänä, koska kumpikin tehtävä käyttää
    samoja täytenappeja. */
+/* ------------------------------------------- 24 · reki ei tyhjene */
+/* ⚠️ TÄMÄN VUORON KOKO IDEA ON, ETTÄ ENNUSTE MENEE PIELEEN. Lapsi
+   ennustaa yhdeksän ja laskee kymmenen — ja kymmenen on oikein.
+   ⛔ Ei siis palautetta «väärin» eikä oikeaa lukua ennustenapeissa: luku
+   selviää vain laskemalla, kuten luukun 2b jauhojäljissä.
+   ⚠️ PIZZOJA EI LASKETA LAPSEN PUOLESTA. Ruudulla ei ole lukua eikä
+   laskuria: pizza kirkastuu napautuksesta, ja vuoro päättyy vasta, kun
+   himmeät ovat loppuneet. Lapsi siis laskee itse, ja se on tämän luukun
+   ainoa tapa saada vastaus. */
+TEHTAVAT.reki = function (paikka, o, luukku, valmis, apu) {
+  var palaute = palauteKentta(paikka);
+  var maara = o.maara || 10;
+  var ennuste = null;
+  var laskettu = 0;
+  var ohi = false;
+
+  var valinnat = e('div', 'valinnat');
+  var reki = e('div', 'reki sailyta');
+  reki.style.display = 'none';
+
+  o.valinnat.forEach(function (luku) {
+    var n = e('button', 'valinta', String(luku));
+    n.type = 'button';
+    n.setAttribute('aria-pressed', 'false');
+    n.addEventListener('click', function () {
+      if (ennuste !== null) return;
+      n.classList.add('valinta--valittu');
+      n.setAttribute('aria-pressed', 'true');
+      ennuste = luku;
+      /* ⚠️ Ei arviota ennusteesta: se selviää laskemalla. */
+      kerro(palaute, o.laskuohje || 'Laske nyt pizzat. Napauta jokainen.');
+      valinnat.remove();
+      reki.style.display = '';
+      reki.scrollIntoView({ block: 'center' });
+    });
+    valinnat.appendChild(n);
+  });
+
+  for (var i = 0; i < maara; i++) {
+    (function (nro) {
+      var n = e('button', 'reki__pizza');
+      n.type = 'button';
+      n.setAttribute('aria-label', 'Pizza');
+      var pohja = pizzaPohja('pohja--mini');
+      /* `tiheys`: näiden pizzojen täytteillä ei ole arvoa, joten palojen
+         määrä ei saa väittää lukua (ks. levitaPohjalle). */
+      levitaPohjalle(pohja, apu.taytteet, o.pizza || [3, 7], nro * 13 + 5, 'tiheys');
+      n.appendChild(pohja);
+      n.addEventListener('click', function () {
+        if (ohi || n.classList.contains('reki__pizza--laskettu')) return;
+        n.classList.add('reki__pizza--laskettu');
+        n.setAttribute('aria-label', 'Pizza, laskettu');
+        laskettu += 1;
+        if (laskettu < maara) return;
+        ohi = true;
+        apu.naytaJalkeen(function () {
+          kerro(palaute, o.vastaukset[String(ennuste)] || o.vastaukset.muu, true);
+          setTimeout(function () {
+            valmis(o.teko ? o.teko.replace('{N}', String(ennuste)) : null);
+          }, 1200);
+        });
+      });
+      reki.appendChild(n);
+    })(i);
+  }
+
+  paikka.appendChild(valinnat);
+  paikka.appendChild(reki);
+};
+
 TEHTAVAT.toive = function (paikka, o, luukku, valmis, apu) {
   var TAVOITE = o.tavoite || 10;
   var toivotut = (o.toivotut || []).slice();

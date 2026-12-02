@@ -1015,6 +1015,28 @@ body{
 .lukko__repliikki{margin-top:10px;font-size:15px;line-height:1.5;
   font-weight:600;text-align:center}
 
+/* ---------- luukku 24: reki ei tyhjene ---------- */
+.reki{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+/* ⚠️ HIMMEÄN ON OLTAVA NÄKYVÄ. Ensimmäinen versio oli `opacity: .42`
+   ja `grayscale(.7)`, ja mitattuna 390 x 844 pizzat olivat vaaleita
+   kiekkoja, joiden täytteitä ei erottanut — laskettavaa ei siis näkynyt.
+   Nyt ero on kirkkaus ja oranssi kehys, ei häivytys. */
+.reki__pizza{border:0;background:none;padding:3px;cursor:pointer;line-height:0;
+  border-radius:14px;opacity:.72;
+  transition:opacity .2s ease,transform .2s ease}
+/* ⚠️ KEHYS PIZZAAN EIKÄ NAPPIIN: nappi on neliö, pizza ympyrä, ja
+   neliön muotoinen rengas pyöreän pizzan ympärillä näytti virheeltä.
+   ⚠️ PERUS ENNEN MUUNNOSTA, ei toisin päin: nämä kaksi ovat samaa
+   tarkkuutta, ja väärin päin kehys ei olisi näkynyt koskaan. */
+.reki__pizza .pohja{width:100%;height:auto;aspect-ratio:1/1;
+  transition:box-shadow .2s ease}
+.reki__pizza--laskettu{opacity:1;transform:scale(1.04)}
+.reki__pizza--laskettu .pohja{box-shadow:0 0 0 3px var(--oranssi)}
+@media (prefers-reduced-motion: reduce){
+  .reki__pizza{transition:none}
+  .reki__pizza--laskettu{transform:none}
+}
+
 /* ---------- luukku 10: toive vai arvo ---------- */
 /* ⚠️ VERTAILURIVIN TEKSTI EI SAA OLLA VIHREÄ. `.valmispizza__lasku` on
    kymppitehtävässä vihreä, koska siellä valmis kymppi on onnistuminen.

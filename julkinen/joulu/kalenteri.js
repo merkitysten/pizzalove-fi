@@ -2166,6 +2166,8 @@ function koeAjo() {
     vaite(toiveMitattu, 'luukun 10 saman arvon eri pizzaa ei mitattu kertaakaan');
     vaite(toiveKuvaMitattu, 'luukun 10 kahta pizzaa rinnakkain ei mitattu kertaakaan');
     vaite(lukkoMitattu, 'luukun 4 kassakaapin lukkoa ei mitattu kertaakaan');
+    vaite(valintaMitattu, 'valinnan jatkonappia ei mitattu kertaakaan');
+    vaite(rekiMitattu, 'luukun 24 reen pizzoja ei laskettu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
@@ -2522,6 +2524,8 @@ function koeAjo() {
   var toiveMitattu = false;
   var toiveKuvaMitattu = false;
   var lukkoMitattu = false;
+  var valintaMitattu = false;
+  var rekiMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -2902,6 +2906,7 @@ function koeAjo() {
     var valinnat = uudet('.valinta');
     var palat = uudet('.pala');
     var kymppeja = sisus.querySelectorAll('.valmispizza').length;
+    var rekiOsa = sisus.querySelector('.reki');
     var valittuja = sisus.querySelectorAll('.tayte--valittu').length;
 
     if (pisteet.length) {
@@ -3133,10 +3138,96 @@ function koeAjo() {
       else if (nappi('Valmis')) nappi('Valmis').click();
       tehty = true;
     }
+    /* ⚠️ LUUKKU 24: ENNUSTE MENEE TAHALLAAN PIELEEN. Kävelijä ennustaa
+       yhdeksän ja laskee kymmenen — juuri se on tämän vuoron koko idea.
+       ⚠️ HAARA ON KETJUSSA (`else if`) JA ENNEN `valinnat`-HAARAA.
+       Ennustenapit ovat samaa `.valinta`-luokkaa, joten yleinen haara
+       napauttaisi ensimmäistä lukua ja jäisi pizzojen eteen jumiin.
+       ⚠️ Ensimmäinen versio aloitti tästä oman `if`-lauseen, ja se
+       KATKAISI ketjun: edellinen haara ja tämä ajoivat samassa askeleessa,
+       väitteiden määrä nousi 1 724 → 5 978, ja luukku 24 näytti siis
+       rikkinaiselta aivan muusta syystä kuin miksi se oli.
+       ⚠️ `sailyta` JÄTTÄÄ REEN DOMIIN KUITTAUKSEN JÄLKEEN, joten ehto
+       tarvitsee myös merkin ja tehdyn vuoron rajauksen — muuten haara
+       napsahtaa joka askeleella luukun loppuun asti.
+       ⚠️ MERKKI ON ELEMENTISSÄ, EI GLOBAALISSA LIPUSSA. Varapolkukoe
+       kävelee luukun 24 TOISEEN KERTAAN, ja globaali lippu jätti sen
+       kierroksen tämän haaran ulkopuolelle: yleinen `valinnat`-haara
+       napautti ennustenappeja askelrajaan asti, eikä varapolku ehtinyt
+       koskaan näkyviin. */
+    else if (rekiOsa && !rekiOsa.getAttribute('data-koe-laskettu')
+             && !rekiOsa.closest('.vuoro--tehty')) {
+      if (rekiOsa.style.display === 'none') {
+        var yhdeksan = valinnat.filter(function (v) { return v.textContent === '9'; })[0];
+        vaite(!!yhdeksan, 'luukku ' + paiva + ': ennustenapeissa ei ole yhdeksää');
+        (yhdeksan || valinnat[0]).click();
+      } else {
+        var rekiData = null;
+        nyky.luukku.osat.forEach(function (x) { if (x.tehtava === 'reki') rekiData = x; });
+        var odotus = (rekiData && rekiData.maara) || 10;
+        var pizzat = uudet('.reki__pizza');
+        /* ⚠️ KAKSI ERI VIKAA, JOTKA NÄYTTÄVÄT SAMALTA: pizzoja ei ole, tai
+           ne ovat olemassa mutta piilossa. Viesti kertoo kummasta on kyse. */
+        var kaikkiPizzat = sisus.querySelectorAll('.reki__pizza').length;
+        vaite(pizzat.length === odotus,
+              'luukku ' + paiva + ': reessä on ' + pizzat.length
+              + ' napautettavaa pizzaa, datassa ' + odotus
+              + ' (DOMissa ' + kaikkiPizzat + ', .reki näkyvyys '
+              + getComputedStyle(rekiOsa).display + '/' + rekiOsa.style.display
+              + ', estettyja '
+              + Array.prototype.slice.call(sisus.querySelectorAll('.reki__pizza'))
+                  .filter(function (x) { return x.disabled; }).length + ')');
+        /* ⚠️ LUKUA EI SAA OLLA RUUDULLA ENNEN KUIN LAPSI ON LASKENUT.
+           Jos laskuohje sanoo luvun, tehtävää ei tarvitse tehdä — ja se
+           on tämän luukun ainoa tapa saada vastaus. */
+        var ohjeEnnen = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '')
+          .toLowerCase();
+        vaite(ohjeEnnen.indexOf('kymmen') < 0,
+              'luukku ' + paiva + ': vuoro kertoo luvun ennen kuin lapsi on laskenut');
+        pizzat.forEach(function (x) { x.click(); });
+        rekiOsa.setAttribute('data-koe-laskettu', '1');
+        rekiMitattu = true;
+        var palR = sisus.querySelector('.palaute');
+        vaite(palR && palR.textContent.length > 3,
+              'luukku ' + paiva + ': laskemisesta ei sanota mitään');
+        vaite(!palR || palR.textContent.toLowerCase().indexOf('väärin') < 0,
+              'luukku ' + paiva + ': väärästä ennusteesta sanotaan «väärin»: '
+              + (palR || {}).textContent);
+      }
+      setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 420);
+      return;
+    }
     else if (valinnat.length) {
-      // «Ei voi tietää» jos se on tarjolla, muuten ensimmäinen.
-      var ei = valinnat.filter(function (v) { return v.textContent.indexOf('Ei voi') >= 0; })[0];
-      (ei || valinnat[0]).click(); tehty = true;
+      /* ⚠️ VASTAUS ENSIN, SITTEN «Jatka tarinaa» — TÄSSÄ JÄRJESTYKSESSÄ.
+         Valinnat jäävät näkyviin vastauksen jälkeen (lapsi saa jatkaa
+         myös omalla luvullaan), joten ilman jatkonapin etusijaa kävelijä
+         napauttaisi samaa valintaa askelrajaan asti. Luukku 3 ei
+         paljastanut tätä, koska sen «Ei voi tietää» päättää vuoron itse;
+         luukku 13 jäi tasan tähän.
+         ⚠️ Ensimmäinen valinta on tahallaan se, joka EI päätä vuoroa:
+         se on valinnan ainoa kieltäytyminen, ja siksi ainoa paikka, jossa
+         «väärin» voisi livahtaa tekstiin. Päättävän vastauksen koneisto
+         mitataan luukussa 3. */
+      /* ⚠️ `nappi()` EI SUODATA NÄKYVYYTTÄ, ja jatkonappi on olemassa
+         `display: none` -tilassa heti alusta. Ensimmäinen versio löysi
+         sen ennen yhtäkään vastausta ja luki tyhjän palautteen. */
+      var jatkaValinta = uudet('.vuoro button').filter(function (b) {
+        return b.textContent.indexOf('Jatka tarinaa') >= 0;
+      })[0];
+      if (jatkaValinta) {
+        valintaMitattu = true;
+        var palV = sisus.querySelector('.palaute');
+        vaite(palV && palV.textContent.length > 3,
+              'luukku ' + paiva + ': valinta ei sano vastauksesta mitään');
+        vaite(!palV || palV.textContent.toLowerCase().indexOf('väärin') < 0,
+              'luukku ' + paiva + ': valinnan vastauksessa lukee «väärin»: '
+              + (palV || {}).textContent);
+        jatkaValinta.click();
+      } else {
+        var ei = valinnat.filter(function (v) { return v.textContent.indexOf('Ei voi') >= 0; })[0];
+        (ei || valinnat[0]).click();
+      }
+      tehty = true;
     }
     else if (nappi('Valmis')) { nappi('Valmis').click(); tehty = true; }
     else if (uudet('.vuoro button').length === 1 && nappi('Näytä, miten')) {

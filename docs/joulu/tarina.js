@@ -941,8 +941,32 @@ window.TARINA = {
      "html": "<p>Valokuvassa näkyi myös vanha kuljetushihna, joka johti tehtaan sydämenmuotoiselle ovelle.</p><p>Sellaista ovea ei Basso ollut koskaan nähnyt.</p><p>Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.</p><p>Ystävykset löysivät vanhan tehdaskartan.</p><p>Kartassa oli kaksi mahdollista reittiä. Toinen kulki kolmen, neljän ja viiden ruudun pituisia käytäviä pitkin. Toinen kulki kuusi ruutua suoraan ja kolme sivulle.</p><p>Kumpi reitti olisi lyhyempi?</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Valitse reitti.",
+     "valinnat": [
+      {
+       "tunnus": "345",
+       "teksti": "Kolme, neljä ja viisi ruutua"
+      },
+      {
+       "tunnus": "63",
+       "teksti": "Kuusi ja kolme ruutua"
+      },
+      {
+       "tunnus": "sama",
+       "teksti": "Yhtä pitkiä"
+      }
+     ],
+     "vastaukset": {
+      "63": "– Kolme, neljä ja viisi on kaksitoista. Kuusi ja kolme on yhdeksän, Poksi laski. – Mennään tätä!",
+      "345": "– Kolme, neljä ja viisi on kaksitoista, Poksi laski. – Kuusi ja kolme on vain yhdeksän.",
+      "sama": "– Ne päättyvät samaan paikkaan, mutta eivät ole yhtä pitkiä, Poksi sanoi. – Kaksitoista ruutua ja yhdeksän ruutua."
+     },
+     "paattaa": [
+      "63"
+     ],
+     "kuittaus": "Valitsit lyhyemmän reitin.",
+     "kuittausApu": "Poksi valitsi reitin.",
+     "tehtava": "valinta",
      "laji": "vuoro"
     },
     {
@@ -1224,8 +1248,35 @@ window.TARINA = {
      "html": "<p>Jouluaatto oli saapunut.</p><p>Basso oli pukeutunut joulupukiksi. Punaisen takin alta näkyivät edelleen hänen turkoosivalkoiset housunsa ja jalassa olivat tutut pinkit saappaat.</p><p>Poksi istui hänen vieressään lentävässä pizzareessä.</p><p>Tehtaan kaikki valot loistivat.</p><p>Apinat ja pizzalaatikot vilkuttivat.</p><p>Pahvi seisoi ylimmällä parvekkeella ja hymyili.</p><p>Mutta Basso oli edelleen huolissaan.</p><p>– Poksi, meillä on reessä vain kymmenen pizzaa, ja tehtaan ulkopuolelta on tullut kaksikymmentä joulutoivetta. Montako meiltä puuttuu?</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Valitse luku.",
+     "valinnat": [
+      {
+       "tunnus": "5",
+       "teksti": "5"
+      },
+      {
+       "tunnus": "10",
+       "teksti": "10"
+      },
+      {
+       "tunnus": "20",
+       "teksti": "20"
+      },
+      {
+       "tunnus": "30",
+       "teksti": "30"
+      }
+     ],
+     "vastaukset": {
+      "10": "– Kaksikymmentä toivetta ja kymmenen pizzaa, Basso laski. – Kymmenen puuttuu.",
+      "muu": "– Kaksikymmentä miinus kymmenen, Basso laski ääneen. – Kymmenen puuttuu."
+     },
+     "paattaa": [
+      "10"
+     ],
+     "kuittaus": "Laskit, montako pizzaa puuttuu.",
+     "kuittausApu": "Basso laski puuttuvat itse.",
+     "tehtava": "valinta",
      "laji": "vuoro"
     },
     {
@@ -1233,8 +1284,27 @@ window.TARINA = {
      "html": "<p>– Liian monta, Poksi totesi.</p><p>Basso katsoi tilausten osoitteita.</p><p>Jokainen oli kirjoittanut oman toiveensa.</p><p>Hän ei halunnut jättää ketään ilman.</p><p>– Lähdetään silti, Basso sanoi. – Annetaan ainakin se, mitä meillä on.</p><p>Hän ripusti lyhtynsä reen keulaan. Lyhty oli kerännyt valoa koko joulukuun, ja nyt se näytti tietä.</p><p>PIZZ-0 käynnisti palkeet.</p><p>PUH! PUH! PUH!</p><p>Reki nousi ilmaan ja lensi tähtitaivaalle.</p><p>Ensimmäisen talon ikkunassa odotti sama pieni apina, jonka kanssa Basso oli jakanut sydäntomaattipalansa portailla. Basso ojensi sille pizzalaatikon.</p><p>Apina avasi laatikon.</p><p>Siellä oli juuri sen toivoma pizza.</p><p>Sen kasvot kirkastuivat.</p><p>– Hyvää joulua! Basso ja Poksi huusivat.</p><p>Basso palasi rekeen.</p><p>– Yksi annettu. Montako on jäljellä?</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Ennusta ensin, laske sitten.",
+     "valinnat": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "laskuohje": "Laske nyt pizzat. Napauta jokainen.",
+     "maara": 10,
+     "pizza": [
+      3,
+      7
+     ],
+     "vastaukset": {
+      "9": "Ennustit yhdeksän. Laskit pizzat yksi kerrallaan.",
+      "muu": "Laskit pizzat yksi kerrallaan."
+     },
+     "teko": "Ennustit {N} ja laskit pizzat.",
+     "kuittaus": "Laskit reen pizzat.",
+     "kuittausApu": "Poksi laski pizzat.",
+     "tehtava": "reki",
      "laji": "vuoro"
     },
     {
