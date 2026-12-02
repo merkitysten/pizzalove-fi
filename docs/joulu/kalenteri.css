@@ -1,3 +1,26 @@
+/* ⚠️ KALENTERI EI LADANNUT POPPINSIA LAINKAAN (mitattu 2.12.2026).
+   `font-family:'Poppins'` oli tyylipinon ensimmainen nimi, mutta sivu ei
+   hakenut fonttia mistaan: `kalenteri.css` on sivun ainoa tyylitiedosto,
+   eika siina ollut yhtaan `@font-face`-saantoa (`document.fonts` tyhja,
+   nolla woff2-pyyntoa). Sivuston muut sivut lataavat sen `tyyli.css`:sta,
+   jota kalenteri EI lataa.
+
+   📐 Todennettu leveysmittauksella: `Poppins` yksin latoi tekstin tasan
+   samalle leveydelle kuin keksitty fonttinimi (227,8 px) — eli selain ei
+   tuntenut sita. Vertailukohtana `Helvetica` 255,7 px.
+
+   ⚠️ Ja ensimmainen mittaukseni EI erottanut fontteja lainkaan: kaikki
+   arvot olivat 240,1 px, myos `serif`. Se oli mittarin vika eika tulos,
+   ja jatin johtopaatoksen tekematta kunnes mittaus osasi erottaa
+   `serif`in ja `monospace`n toisistaan.
+
+   Polku on `../fontit/`, koska `url()` ratkeaa TYYLITIEDOSTOON nahden:
+   tama tiedosto on `/joulu/`issa ja fontit sivuston juuressa. */
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url("../fontit/poppins-400.woff2") format("woff2")}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url("../fontit/poppins-600.woff2") format("woff2")}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url("../fontit/poppins-700.woff2") format("woff2")}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url("../fontit/poppins-800.woff2") format("woff2")}
+
 /* Joulupizzan salaisuus (nimi vaihtui P14, 30.11.2026). Värit ovat pelin omat (#EE7203 brändioranssi).
    ⚠️ TÄSSÄ EI OLE SANAA «VÄÄRIN» EIKÄ SEN TYYLIÄ. Kalenteri ei arvioi lapsen
    tekoa: maailma joko reagoi tai ei. Siksi palautteella on vain kaksi sävyä,
