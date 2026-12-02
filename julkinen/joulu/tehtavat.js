@@ -1558,6 +1558,172 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
   piirra();
 };
 
+/* ------------------------------------- 4b · lisätehtävä: kassakaapin lukko */
+/* ⚠️ NUPPI ON KUVITUSTA, EI KOODILLA PIIRRETTY (tyylisääntö 7b). Nuppi ja
+   avattu kaappi ovat ChatGPT:n kuvia (`luukku-04-nuppi.webp`,
+   `luukku-04-auki.webp`); koodi vain kiertää nuppia ja vaihtaa kuvan.
+
+   ⚠️ OSOITINTA EI OLE, EIKÄ SITÄ PIIRRETÄ. Kuvassa on 16 tasavälistä
+   lovea, eli nuppi on 22,5 asteen välein itsensä näköinen — kiinteä
+   osoitin osoittaisi joka kerta samannäköistä lovea eikä kertoisi mitään.
+   Sen sijaan lapsi näkee kaksi asiaa, jotka kumpikin ovat hänen omia:
+   nupin liike (hopeapinnan harjaus ja kullan kiillot kiertyvät mukana) ja
+   rivi siitä, montako kertaa hän on kääntänyt tähän suuntaan.
+
+   ⚠️ RIVI EI OLE VASTAUS. Se kertoo lapsen oman teon, ei yhdistelmää.
+   Yhdistelmä on tarinassa (neljä, kahdeksan, kuusitoista palaa), ja vihje
+   kysyy sitä muistiinpanona — ei lukuina.
+
+   ⚠️ EI VIRHEILMOITUSTA. Väärä suunta tai liian monta naksausta palauttaa
+   nupin yläasentoon pehmeästi, eikä mitään sanota. Se on tämän tehtävän
+   ainoa kieltäytyminen, ja siksi ainoa paikka, jossa «väärin» voisi
+   livahtaa tekstiin. */
+TEHTAVAT.lukko = function (paikka, o, luukku, valmis, apu) {
+  var LOVIA = o.lovia || 16;
+  var ASKEL = 360 / LOVIA;
+  var sarja = o.yhdistelma || [];
+  var vaihe = 0, suunta = null, naksauksia = 0, kulma = 0, auki = false;
+
+  var palaute = palauteKentta(paikka);
+
+  var kehys = e('div', 'lukko');
+  var nuppi = e('img', 'lukko__nuppi');
+  nuppi.src = 'kuvat/' + o.nuppikuva;
+  nuppi.alt = '';
+  nuppi.draggable = false;
+  kehys.appendChild(nuppi);
+  paikka.appendChild(kehys);
+
+  var laskuri = e('p', 'lukko__laskuri');
+  laskuri.setAttribute('role', 'status');
+  paikka.appendChild(laskuri);
+
+  /* Nuolinappi on tyylisääntöjen tyyppi 4: pyöreä kuvakenappi, teksti vain
+     aria-labelissa. Kuvake on sama kahden viivan nuoli kuin avattavissa
+     osioissa (P42), vain käännettynä — ei uutta kuvaketta. */
+  function nuoliNappi(d, nimi) {
+    var n = e('button', 'saadin lukko__nuoli lukko__nuoli--' + d);
+    n.type = 'button';
+    n.setAttribute('aria-label', nimi);
+    n.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"'
+      + ' aria-hidden="true" focusable="false">'
+      + '<path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor"'
+      + ' stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '</svg>';
+    n.addEventListener('click', function () { naksaa(d); });
+    return n;
+  }
+  var nuolet = e('div', 'lukko__nuolet');
+  nuolet.appendChild(nuoliNappi('vasen', 'Käännä vasemmalle'));
+  nuolet.appendChild(nuoliNappi('oikea', 'Käännä oikealle'));
+  paikka.appendChild(nuolet);
+
+  var rivi = e('div', 'vuoro__apu');
+  var vihje = e('button', 'nappi nappi--kevyt', 'Vihje');
+  vihje.type = 'button';
+  vihje.addEventListener('click', function () { kerro(palaute, o.vihje); });
+  rivi.appendChild(vihje);
+  paikka.appendChild(rivi);
+
+  function piirra() {
+    nuppi.style.transform = 'rotate(' + kulma + 'deg)';
+    laskuri.textContent = suunta === null ? ''
+      : (suunta === 'vasen' ? 'Vasemmalle: ' : 'Oikealle: ') + naksauksia;
+    nuppi.setAttribute('aria-valuetext', laskuri.textContent);
+  }
+
+  function tasmaa() {
+    var v = sarja[vaihe];
+    return !!v && v.suunta === suunta && v.naksauksia === naksauksia;
+  }
+
+  /* ⚠️ PALAUTUS ON PEHMEÄ JA HILJAINEN. Kulma nollataan, jolloin CSS:n
+     siirtymä kelaa nupin takaisin yläasentoon koko matkan — myös silloin
+     kun käännöksiä oli kuusitoista. Lapsi näkee, että lukko nollautui. */
+  function palauta() {
+    vaihe = 0; suunta = null; naksauksia = 0; kulma = 0;
+    piirra();
+  }
+
+  function avaa() {
+    auki = true;
+    kehys.classList.add('lukko--auki');
+    var kuva = e('img', 'lukko__kaappi');
+    kuva.src = 'kuvat/' + o.aukikuva;
+    kuva.alt = '';
+    kehys.appendChild(kuva);
+    (o.auki || []).forEach(function (teksti) {
+      var p = e('p', 'lukko__repliikki sailyta', teksti);
+      paikka.appendChild(p);
+    });
+    nuolet.remove();
+    vihje.remove();
+    laskuri.remove();
+    kerro(palaute, '', true);
+    setTimeout(valmis, 2200);
+  }
+
+  function naksaa(d) {
+    if (auki) return;
+    if (suunta !== null && d !== suunta) {
+      if (!tasmaa()) return palauta();
+      vaihe += 1; suunta = null; naksauksia = 0;
+    }
+    if (vaihe >= sarja.length || sarja[vaihe].suunta !== d) return palauta();
+    suunta = d;
+    naksauksia += 1;
+    kulma += (d === 'vasen' ? -ASKEL : ASKEL);
+    piirra();
+    if (naksauksia > sarja[vaihe].naksauksia) return palauta();
+    if (vaihe === sarja.length - 1 && naksauksia === sarja[vaihe].naksauksia) avaa();
+  }
+
+  /* ⚠️ SORMELLA KÄÄNTÄMINEN ON LISÄ, EI AINOA REITTI (tiedoston sääntö:
+     napautus riittää aina). Veto mittaa kulmaa nupin keskipisteen
+     ympäri ja laukaisee naksauksen aina kun koko loven verran on
+     kierretty — eli sama tapahtuma kuin nuolinapista. */
+  var vetoKulma = null, kertyma = 0;
+  function kulmaPisteesta(ev) {
+    var r = nuppi.getBoundingClientRect();
+    return Math.atan2(ev.clientY - (r.top + r.height / 2),
+                      ev.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  }
+  nuppi.addEventListener('pointerdown', function (ev) {
+    if (auki) return;
+    vetoKulma = kulmaPisteesta(ev); kertyma = 0;
+    nuppi.setPointerCapture(ev.pointerId);
+  });
+  nuppi.addEventListener('pointermove', function (ev) {
+    if (auki || vetoKulma === null) return;
+    var nyt = kulmaPisteesta(ev);
+    var ero = nyt - vetoKulma;
+    while (ero > 180) ero -= 360;
+    while (ero < -180) ero += 360;
+    vetoKulma = nyt;
+    kertyma += ero;
+    while (Math.abs(kertyma) >= ASKEL) {
+      var d = kertyma < 0 ? 'vasen' : 'oikea';
+      kertyma -= (kertyma < 0 ? -ASKEL : ASKEL);
+      naksaa(d);
+      if (auki) return;
+    }
+  });
+  function vetoLoppu() { vetoKulma = null; kertyma = 0; }
+  nuppi.addEventListener('pointerup', vetoLoppu);
+  nuppi.addEventListener('pointercancel', vetoLoppu);
+
+  nuppi.setAttribute('role', 'slider');
+  nuppi.setAttribute('tabindex', '0');
+  nuppi.setAttribute('aria-label',
+    'Kassakaapin nuppi. Käännä nuolinäppäimillä tai sormella.');
+  nuppi.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') { ev.preventDefault(); naksaa('vasen'); }
+    else if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') { ev.preventDefault(); naksaa('oikea'); }
+  });
+
+  piirra();
+};
+
 /* ---------------------------------------------- 10 · toive vai arvo */
 /* ⚠️ SAMA ARVO EI OLE SAMA PIZZA — JA SEN ON OLTAVA LAPSEN OMA HAVAINTO.
    Luukku 10 on ainoa paikka, jossa robotin virheen voi TEHDÄ eikä vain

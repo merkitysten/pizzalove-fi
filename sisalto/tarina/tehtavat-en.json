@@ -189,7 +189,15 @@
    "en": ""
   },
   "kyltit.2.rivit.0.teksti": {
-   "fi": "JOULUPIZZAA EI VOIDA VALMISTAA.",
+   "fi": "JOULUPIZZAA",
+   "en": ""
+  },
+  "kyltit.2.rivit.1.teksti": {
+   "fi": "EI VOIDA",
+   "en": ""
+  },
+  "kyltit.2.rivit.2.teksti": {
+   "fi": "VALMISTAA.",
    "en": ""
   },
   "paikkamerkit.TOIVEPIZZA_tyhja_iso": {
@@ -228,6 +236,58 @@
    "fi": "Poksi löysi loput kivet.",
    "en": ""
   },
+  "luukut.1.0.lisatehtava.nappi": {
+   "fi": "Lisätehtävä: Etsi kaikki kymmenen valokiveä",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.ohje": {
+   "fi": "Lyhdyn kaikki kymmenen koloa ovat tyhjiä. Etsi kivet kuvasta ja napauta ne lyhtyyn.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.kuittaus": {
+   "fi": "Löysit kaikki kymmenen valokiveä!",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.0.vihje": {
+   "fi": "Jotain kimaltaa oliivilaatikossa.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.1.vihje": {
+   "fi": "Jotain kimaltaa tomaattisäkkien välissä.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.2.vihje": {
+   "fi": "Jotain kimaltaa ananaspalojen päällä.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.3.vihje": {
+   "fi": "Jotain kimaltaa sinihomejuuston laatikossa.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.4.vihje": {
+   "fi": "Jotain kimaltaa putkessa katkarapujen luona.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.5.vihje": {
+   "fi": "Jotain kimaltaa munakoisojen vieressä.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.6.vihje": {
+   "fi": "Jotain kimaltaa rucolan lehdissä.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.7.vihje": {
+   "fi": "Jotain kimaltaa herkkusienisäkin reunalla.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.8.vihje": {
+   "fi": "Jotain kimaltaa kinkkusäkin kulmassa.",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.piilossa.9.vihje": {
+   "fi": "Jotain kimaltaa kalalaatikossa.",
+   "en": ""
+  },
   "luukut.2.0.ohje": {
    "fi": "Kerro Bassolle toivetäytteesi.",
    "en": ""
@@ -245,11 +305,15 @@
    "en": ""
   },
   "luukut.2.1.vastaukset.7": {
-   "fi": "– Seitsemänkin on järkevä! Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.",
+   "fi": "– Seitsemänkin on järkevä! Poksi sanoi. – Sinun sääntösi kasvaa yhdellä, kahdella ja kolmella. Jälkien tekijällä taisi olla toinen sääntö.",
+   "en": ""
+  },
+  "luukut.2.1.vastaukset.8": {
+   "fi": "– Sinä hoksasit jälkien säännön! Poksi sanoi. – Jälkiä tuli joka kerta kaksi kertaa enemmän.",
    "en": ""
   },
   "luukut.2.1.vastaukset.muu": {
-   "fi": "– Mielenkiintoista! Jälkien tekijällä oli ehkä eri sääntö kuin sinulla.",
+   "fi": "– Mielenkiintoista! Poksi sanoi. – Jälkien tekijällä oli ehkä eri sääntö kuin sinulla.",
    "en": ""
   },
   "luukut.2.1.kuittaus": {
@@ -257,7 +321,7 @@
    "en": ""
   },
   "luukut.3.0.ohje": {
-   "fi": "Valitse vastaus.",
+   "fi": "Mitä vastaat Bassolle?",
    "en": ""
   },
   "luukut.3.0.valinnat.0.teksti": {
@@ -281,19 +345,19 @@
    "en": ""
   },
   "luukut.3.0.vastaukset.ei": {
-   "fi": "– Niin minäkin ajattelin, Poksi sanoi.",
+   "fi": "– Jep, pelkkiä huhupuheita! Basso sanoi.",
    "en": ""
   },
   "luukut.3.0.vastaukset.muu": {
-   "fi": "– Mistä sen tietäisi? Poksi kysyi.",
+   "fi": "– Hmm. Kolme ja neljä on yhdessä seitsemän. Kasvavatko huhut aina, kun niitä kerrotaan? Basso pohti.",
    "en": ""
   },
   "luukut.3.0.kuittaus": {
-   "fi": "Poksi jäi miettimään.",
+   "fi": "Basso jäi miettimään.",
    "en": ""
   },
   "luukut.3.0.kuittausApu": {
-   "fi": "Poksi jäi miettimään.",
+   "fi": "Basso jäi miettimään.",
    "en": ""
   },
   "luukut.4.0.ohje": {
@@ -306,6 +370,22 @@
   },
   "luukut.4.0.kuittausApu": {
    "fi": "Poksi kokosi pizzat.",
+   "en": ""
+  },
+  "luukut.4.0.lisatehtava.nappi": {
+   "fi": "Lisätehtävä: Avaa kassakaappi",
+   "en": ""
+  },
+  "luukut.4.0.lisatehtava.ohje": {
+   "fi": "Pizzamiljonääri on unohtanut kassakaapin yhdistelmän. Käännä nuppia ja avaa kaappi.",
+   "en": ""
+  },
+  "luukut.4.0.lisatehtava.vihje": {
+   "fi": "Muistatko, mihin paloihin apina leikkasi pizzansa?",
+   "en": ""
+  },
+  "luukut.4.0.lisatehtava.kuittaus": {
+   "fi": "Avasit kassakaapin.",
    "en": ""
   },
   "luukut.5.0.ohje": {
@@ -412,8 +492,24 @@
    "fi": "Tarina jatkuu.",
    "en": ""
   },
+  "luukut.10.0.ohje": {
+   "fi": "Tee laatikolle se pizza, jota se toivoi.",
+   "en": ""
+  },
+  "luukut.10.0.vastaukset.arvo": {
+   "fi": "– MATEMAATTISESTI SAMA, PIZZ-0 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään.",
+   "en": ""
+  },
+  "luukut.10.0.vastaukset.toive": {
+   "fi": "Laatikko katsoi pizzaansa pitkään.",
+   "en": ""
+  },
   "luukut.10.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Teit laatikon toivoman pizzan.",
+   "en": ""
+  },
+  "luukut.10.0.kuittausApu": {
+   "fi": "Poksi teki laatikon toivoman pizzan.",
    "en": ""
   },
   "luukut.11.0.kuittaus": {

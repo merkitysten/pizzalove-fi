@@ -336,7 +336,9 @@ window.TARINA = {
      "kuittaus": "Löysit kolme valokiveä.",
      "kuittausApu": "Poksi löysi loput kivet.",
      "lisatehtava": {
+      "laji": "kaikkiKivet",
       "nappi": "Lisätehtävä: Etsi kaikki kymmenen valokiveä",
+      "tehty": "Olet löytänyt kaikki kymmenen.",
       "ohje": "Lyhdyn kaikki kymmenen koloa ovat tyhjiä. Etsi kivet kuvasta ja napauta ne lyhtyyn.",
       "kuittaus": "Löysit kaikki kymmenen valokiveä!",
       "lyhty": "lyhty-tyhja.webp",
@@ -579,12 +581,12 @@ window.TARINA = {
      ],
      "kuittaus": "Kolme pizzaa koossa.",
      "kuittausApu": "Poksi kokosi pizzat.",
-     "lisatehtavaTulossa": {
+     "lisatehtava": {
       "laji": "lukko",
       "nappi": "Lisätehtävä: Avaa kassakaappi",
       "ohje": "Pizzamiljonääri on unohtanut kassakaapin yhdistelmän. Käännä nuppia ja avaa kaappi.",
-      "nuppikuva": "door_04_lisatehtava_nuppi",
-      "aukikuva": "door_04_lisatehtava_kaappi_auki",
+      "nuppikuva": "luukku-04-nuppi.webp",
+      "aukikuva": "luukku-04-auki.webp",
       "lovia": 16,
       "yhdistelma": [
        {

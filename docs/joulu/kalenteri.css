@@ -992,6 +992,29 @@ body{
 .valmispizza{display:flex;flex-direction:column;align-items:center;gap:4px}
 .valmispizza__lasku{font-size:12px;font-weight:800;color:#17893f}
 
+/* ---------- luukku 4: lisätehtävä, kassakaapin lukko ---------- */
+/* ⚠️ NUPPI ON KUVA. Kierto on `transform: rotate`, ja siirtymä tekee sekä
+   naksauksen että pehmeän palautuksen yläasentoon — sama ominaisuus
+   molempiin, joten palautus ei tarvitse omaa animaatiota. */
+.lukko{position:relative;margin:14px auto 0;width:min(260px,72vw);
+  aspect-ratio:1/1}
+.lukko__nuppi{width:100%;height:100%;display:block;cursor:grab;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  transition:transform .32s cubic-bezier(.3,.8,.4,1)}
+.lukko__nuppi:active{cursor:grabbing}
+/* Avattu kaappi tulee nupin tilalle: nuppi häivytetään, kuva nousee. */
+.lukko--auki{width:min(320px,86vw);aspect-ratio:auto}
+.lukko--auki .lukko__nuppi{display:none}
+.lukko__kaappi{width:100%;display:block;border-radius:14px}
+.lukko__laskuri{text-align:center;margin-top:9px;font-weight:800;
+  font-size:15px;min-height:1.3em}
+.lukko__nuolet{display:flex;gap:18px;justify-content:center;margin-top:4px}
+/* Sama kahden viivan nuoli kuin avattavissa osioissa (P42), käännettynä. */
+.lukko__nuoli--vasen svg{transform:rotate(90deg)}
+.lukko__nuoli--oikea svg{transform:rotate(-90deg)}
+.lukko__repliikki{margin-top:10px;font-size:15px;line-height:1.5;
+  font-weight:600;text-align:center}
+
 /* ---------- luukku 10: toive vai arvo ---------- */
 /* ⚠️ VERTAILURIVIN TEKSTI EI SAA OLLA VIHREÄ. `.valmispizza__lasku` on
    kymppitehtävässä vihreä, koska siellä valmis kymppi on onnistuminen.

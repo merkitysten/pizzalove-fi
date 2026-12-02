@@ -388,6 +388,62 @@ def pohjakuvat(tehtavat, lahde, pakota):
     return kuvat, virheet, valmiina
 
 
+def lisakuvat(tehtavat, lahde, pakota):
+    """Lisatehtavan omat kuvat (luukku 4: kassakaapin nuppi ja avattu kaappi).
+
+    ⚠️ ARVO KORVATAAN PAIKALLAAN. `rakenna` kopioi tehtavarivin
+    sellaisenaan, joten muunnettu tiedostonimi kulkee selaimeen asti ilman
+    omaa kenttaa — ja lahdenimi (`door_04_lisatehtava_nuppi`) ei paady
+    selaimeen, jossa sita nimea ei ole olemassa.
+
+    ⚠️ KOLME TILAA kuten taytteilla: muunna / valmis webp / puuttuu.
+    Koordinaattorin koneella lahdekansiota ei ole, eika generointi saa
+    pyyhkia valmista kuvaa pois datasta.
+
+    ⚠️ AVAIMEN LOPPU RATKAISEE, EI LUETTELO. Mika tahansa `...kuva`-avain
+    lisatehtavassa muunnetaan, joten seuraava lisatehtava ei tarvitse
+    omaa haaraa tanne — ja unohtunut haara olisi juuri se vika, joka ei
+    kaada mitaan vaan jattaa kuvan puuttumaan hiljaa.
+    """
+    kuvat, virheet, valmiina = [], [], 0
+    for paiva, rivit in sorted(tehtavat['luukut'].items(),
+                               key=lambda x: int(x[0])):
+        for rivi in rivit:
+            lisa = rivi.get('lisatehtava')
+            if not isinstance(lisa, dict):
+                continue
+            for avain in sorted(lisa):
+                arvo = lisa[avain]
+                if not avain.endswith('kuva') or not isinstance(arvo, str):
+                    continue
+                if arvo.endswith('.webp'):
+                    continue
+                nimi = 'luukku-%02d-%s.webp' % (int(paiva), avain[:-4] or 'lisa')
+                ulos = os.path.join(KUVAKOHDE, nimi)
+                sisaan = os.path.join(lahde, arvo + '.png') if lahde else None
+                tila = kuvan_tila(sisaan, ulos, pakota)
+                if tila == 'puuttuu':
+                    virheet.append('luukku %s lisatehtava.%s: kuva puuttuu: %s'
+                                   % (paiva, avain, sisaan or ulos))
+                    continue
+                if tila == 'valmis':
+                    lisa[avain] = nimi
+                    kuvat.append(nimi)
+                    if not (sisaan and os.path.isfile(sisaan)):
+                        valmiina += 1
+                    continue
+                aja = ['cwebp', '-quiet', '-q', '90', '-exact',
+                       '-resize', str(PAIVALEVEYS), '0', sisaan, '-o', ulos]
+                try:
+                    subprocess.run(aja, check=True)
+                    lisa[avain] = nimi
+                    kuvat.append(nimi)
+                except (OSError, subprocess.CalledProcessError) as e:
+                    virheet.append('luukku %s lisatehtava.%s: cwebp epaonnistui: %s'
+                                   % (paiva, avain, e))
+    return kuvat, virheet, valmiina
+
+
 def kuvat_kuntoon(paivat, tehtavat, lahde, pakota):
     os.makedirs(KUVAKOHDE, exist_ok=True)
     virheet, tehty, ohi = [], 0, 0
@@ -651,6 +707,8 @@ def main():
     kuvavirheet += tvirheet
     pkuvat, pvirheet, pvalmiina = pohjakuvat(tehtavat, lahdekansio, pakota)
     kuvavirheet += pvirheet
+    lkuvat, lvirheet, lvalmiina = lisakuvat(tehtavat, lahdekansio, pakota)
+    kuvavirheet += lvirheet
     for x in kuvavirheet:
         print('🔴 ' + x)
     puuttuu = [p['paiva'] for p in paivat if p['paiva'] not in paivakuvat]
@@ -658,6 +716,8 @@ def main():
           '%d pizzapohjaa · %d muunnettu, %d ennallaan'
           % (len(vaihekuvat), len(paivakuvat), len(jalkeenkuvat), len(tkuvat),
              len(pkuvat), tehty, ohi))
+    if lkuvat:
+        print('       lisatehtavien kuvat: %s' % ', '.join(lkuvat))
     if tvalmiina or pvalmiina:
         print('       ilman lahdekuvaa, valmiista webpista: %d taytetta, '
               '%d pizzapohjaa' % (tvalmiina, pvalmiina))

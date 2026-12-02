@@ -1487,6 +1487,11 @@ function lisatehtavanTarjous() {
   var lisa = null;
   nyky.luukku.osat.forEach(function (o) { if (o.lisatehtava) lisa = o.lisatehtava; });
   if (!lisa || nyky.lisaAvattu) return;
+  /* ⚠️ ALA TARJOA TEHTAVAA JOTA EI OLE. Lisatehtavia on nyt kaksi lajia
+     (luukku 1: valokivet, luukku 4: kassakaapin lukko), ja tuntematon
+     `laji` tarkoittaisi nappia joka avaa tyhjan paneelin. Hiljainen
+     puuttuminen on parempi kuin nappi joka ei tee mitaan. */
+  if (!window.TEHTAVAT[lisa.laji]) return;
 
   var paiva = nyky.luukku.paiva;
   var rivi = document.createElement('div');
@@ -1507,7 +1512,10 @@ function lisatehtavanTarjous() {
   if (tila.lisat.indexOf(paiva) >= 0) {
     var t = document.createElement('p');
     t.className = 'lisatehtava__tehty';
-    t.textContent = 'Olet löytänyt kaikki kymmenen.';
+    /* ⚠️ TEKSTI DATASTA. Tassa luki «Olet löytänyt kaikki kymmenen.»,
+       mika on luukun 1 valokivitehtava — ja sama rivi olisi luvannut
+       luukun 4 kassakaapista, etta lapsi on loytanyt kymmenen kivea. */
+    t.textContent = lisa.tehty || lisa.kuittaus || 'Tehty.';
     rivi.appendChild(t);
   }
   virta().appendChild(rivi);
@@ -1529,7 +1537,11 @@ function avaaLisatehtava(lisa, paiva, kohta) {
   else virta().appendChild(kaari);
   vierita(kaari);
 
-  window.TEHTAVAT.kaikkiKivet(paikkaTeholle, lisa, nyky.luukku, function () {
+  /* ⚠️ LAJI RATKAISEE, EI KIINTEA NIMI. Tassa kutsuttiin `kaikkiKivet`ia
+     nimella, joten luukun 4 kassakaapille olisi avautunut luukun 1
+     valokivitehtava — ja koska molemmat ovat lisatehtavia, mikaan ei
+     olisi kaatunut. Sama kuvio kuin paatehtavissa (`o.tehtava || o.laji`). */
+  window.TEHTAVAT[lisa.laji](paikkaTeholle, lisa, nyky.luukku, function () {
     /* ⚠️ EI `vuoroValmis`: se jatkaisi tarinaa, joka on jo luettu
        loppuun. Paneeli tiivistyy samalla tavalla, mutta siihen se jaa. */
     if (!nyky) return;
@@ -2153,6 +2165,7 @@ function koeAjo() {
     vaite(jakoMitattu, 'luukun 8 kolmea syöttötapaa ei mitattu kertaakaan');
     vaite(toiveMitattu, 'luukun 10 saman arvon eri pizzaa ei mitattu kertaakaan');
     vaite(toiveKuvaMitattu, 'luukun 10 kahta pizzaa rinnakkain ei mitattu kertaakaan');
+    vaite(lukkoMitattu, 'luukun 4 kassakaapin lukkoa ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
@@ -2201,7 +2214,7 @@ function koeAjo() {
       /* ⚠️ VAPAAEHTOINEN TEHTAVA KATOAA HILJAA (P32). Se on luukun lopussa
          eika kavelija koskaan tarvitse sita, joten rikkoutunut tarjous ei
          nayttaisi missaan — lapselle vain ei tarjota sita. */
-      var lisaOsa = null;
+      var lisaOsa = null, lukkoTarjous = null;
       nyky.luukku.osat.forEach(function (x) { if (x.lisatehtava) lisaOsa = x.lisatehtava; });
       if (lisaOsa) {
         lisaMitattu = true;
@@ -2209,6 +2222,11 @@ function koeAjo() {
         vaite(!!tarjous, 'luukku ' + paiva + ': lisätehtävää ei tarjota lopussa');
         vaite(!tarjous || tarjous.textContent === lisaOsa.nappi,
               'luukku ' + paiva + ': lisätehtävän napissa on eri teksti kuin datassa');
+        /* ⚠️ LUKKO AVATAAN JA RATKAISTAAN, EI VAIN TARJOTA. Kavelija ei
+           tarvitse vapaaehtoista tehtavaa mihinkaan, joten ilman tata se
+           jaisi kokonaan ajamatta — ja luukun 4 lisatehtava on ainoa
+           paikka koko kalenterissa, jossa yhdistelma voi menna vaarin. */
+        if (tarjous && lisaOsa.laji === 'lukko' && !lukkoMitattu) lukkoTarjous = tarjous;
       }
       /* ⚠️ KOUKKU ON LUUKUN VIIMEINEN ASIA (P18). Jos se renderöityy
          tavallisena tarinana, se sulautuu kohtaukseen eikä erotu
@@ -2280,9 +2298,81 @@ function koeAjo() {
         vaite(tehty.querySelectorAll('button').length === 0,
               'luukku ' + paiva + ': tehdyssä vuorossa on vielä nappeja');
       }
+      /* ⚠️ VAPAAEHTOINEN TEHTÄVÄ AJETAAN VASTA TÄSSÄ, kun luukun omat
+         väitteet on luettu — se avaa arkkiin uutta sisältöä, ja sitä ennen
+         luettu «väärin»-tarkistus koskee luukkua itseään. */
+      if (lukkoTarjous) {
+        lukkoTarjous.click();
+        setTimeout(function () {
+          ajaLukko(paiva);
+          if (arkki.open) arkki.close();
+          kavele(paiva + 1, lopuksi);
+        }, 160);
+        return;
+      }
       if (arkki.open) arkki.close();
       kavele(paiva + 1, lopuksi);
     });
+  }
+
+  /* ⚠️ OMA FUNKTIO EIKÄ toimi():N HAARA, KOSKA LUKKO AJETAAN KAHDESTA
+     PAIKASTA: ketjusta (jos kaappi on jo auki arkissa) ja luukun lopusta,
+     jossa kävelijä napauttaa vapaaehtoisen tehtävän itse auki.
+     ⚠️ toimi() EI KÄY lopusta: sen ensimmäinen rivi palaa heti, kun luukku
+     on merkitty koetuksi — ja luukun lopussa se jo on. Ensimmäinen yritys
+     kutsui sitä silti, ja koko itsetesti kuoli äänettömästi. */
+  function ajaLukko(paiva) {
+    var nuoliVasen = sisus.querySelector('.lukko__nuoli--vasen');
+    if (!nuoliVasen || lukkoMitattu) return;
+    lukkoMitattu = true;
+    var nuoliOikea = sisus.querySelector('.lukko__nuoli--oikea');
+    var laskuriRivi = sisus.querySelector('.lukko__laskuri');
+    var nuppiKuva = sisus.querySelector('.lukko__nuppi');
+    var sarjaNyt = [];
+    nyky.luukku.osat.forEach(function (x) {
+      if (x.lisatehtava && x.lisatehtava.yhdistelma) sarjaNyt = x.lisatehtava.yhdistelma;
+    });
+    vaite(sarjaNyt.length > 0,
+          'luukku 4: lukon yhdistelmää ei ole datassa — tehtävää ei voi ratkaista');
+    var naksauta = function (d) {
+      (d === 'vasen' ? nuoliVasen : nuoliOikea).click();
+    };
+    var kulmaNyt = function () {
+      var m = (nuppiKuva.style.transform || '').match(/-?[\d.]+/);
+      return m ? parseFloat(m[0]) : 0;
+    };
+    /* ⚠️ ENSIN TAHALLAAN VÄÄRÄ SUUNTA. Se on tämän tehtävän ainoa
+       kieltäytyminen, ja siksi ainoa paikka, jossa «väärin» voisi
+       livahtaa tekstiin. */
+    var vaaraSuunta = sarjaNyt[0].suunta === 'vasen' ? 'oikea' : 'vasen';
+    naksauta(vaaraSuunta);
+    var pal4 = sisus.querySelector('.palaute');
+    vaite(kulmaNyt() === 0,
+          'luukku 4: väärä suunta ei palauttanut nuppia yläasentoon ('
+          + kulmaNyt() + ' astetta)');
+    vaite(!laskuriRivi || laskuriRivi.textContent === '',
+          'luukku 4: väärän suunnan jälkeen laskurissa lukee «'
+          + (laskuriRivi || {}).textContent + '»');
+    vaite(!pal4 || pal4.textContent.toLowerCase().indexOf('väärin') < 0,
+          'luukku 4: väärästä suunnasta sanotaan «väärin»: '
+          + (pal4 || {}).textContent);
+    vaite(!sisus.querySelector('.lukko__kaappi'),
+          'luukku 4: kaappi aukesi väärällä suunnalla');
+    /* ⚠️ JA LIIKAA KÄÄNNETTY ON YHTÄ LAILLA VÄÄRIN. Ilman tätä väitettä
+       ylikäännös menisi läpi, ja lukko aukeaisi millä tahansa
+       vähintään oikean mittaisella käännöksellä. */
+    for (var yli = 0; yli <= sarjaNyt[0].naksauksia; yli++) naksauta(sarjaNyt[0].suunta);
+    vaite(kulmaNyt() === 0,
+          'luukku 4: liian monta naksausta ei palauttanut nuppia ('
+          + kulmaNyt() + ' astetta)');
+    // Ja sitten oikea yhdistelmä.
+    sarjaNyt.forEach(function (v) {
+      for (var i = 0; i < v.naksauksia; i++) naksauta(v.suunta);
+    });
+    vaite(!!sisus.querySelector('.lukko__kaappi'),
+          'luukku 4: oikea yhdistelmä ei avannut kassakaappia');
+    vaite(!sisus.querySelector('.lukko__nuolet'),
+          'luukku 4: nuolinapit jäivät näkyviin kaapin auettua');
   }
 
   function nappi(teksti) {
@@ -2431,6 +2521,7 @@ function koeAjo() {
   var sulkuMitattu = false;
   var toiveMitattu = false;
   var toiveKuvaMitattu = false;
+  var lukkoMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -2799,6 +2890,12 @@ function koeAjo() {
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 420);
         return;
       }
+    }
+    /* Luukku 4:n lisatehtava: kassakaapin lukko (ks. ajaLukko). */
+    if (sisus.querySelector('.lukko__nuoli--vasen') && !lukkoMitattu) {
+      ajaLukko(paiva);
+      setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
+      return;
     }
     var pisteet = uudet('.loytopiste');
     var taytteet = uudet('.tayte');
