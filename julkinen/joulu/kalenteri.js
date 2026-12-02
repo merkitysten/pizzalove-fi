@@ -2151,6 +2151,8 @@ function koeAjo() {
     vaite(hetkiMitattu, 'muutoshetkea ei mitattu kertaakaan — onko ajastin palannut?');
     vaite(koukkuMitattu, 'kertojan koukkua ei mitattu kertaakaan');
     vaite(jakoMitattu, 'luukun 8 kolmea syöttötapaa ei mitattu kertaakaan');
+    vaite(toiveMitattu, 'luukun 10 saman arvon eri pizzaa ei mitattu kertaakaan');
+    vaite(toiveKuvaMitattu, 'luukun 10 kahta pizzaa rinnakkain ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
@@ -2427,6 +2429,8 @@ function koeAjo() {
   var topsyMitattu = false;
   var kylttiJalkeenMitattu = false;
   var sulkuMitattu = false;
+  var toiveMitattu = false;
+  var toiveKuvaMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -2886,6 +2890,83 @@ function koeAjo() {
           return k === '' || parseInt(k, 10) === maara;
         })[0];
         if (kohde) { kohde.click(); tehty = true; }
+      }
+    }
+    else if (sisus.querySelector('.toive__arvo')) {
+      /* Luukku 10: sama arvo ei ole sama pizza.
+
+         ⚠️ OMA HAARA ENNEN LUUKKUA 5. Ilman tätä kävely putoaisi
+         toivepizzan haaraan (`taytteet.length`), joka etsii
+         `.pohja--toive`a — sitä ei tässä luukussa ole, joten kävelijä
+         napauttaisi oliivia ikuisesti eikä mikään kaatuisi.
+
+         ⚠️ ENSIN TAHALLAAN OIKEA ARVO VÄÄRÄLLÄ PIZZALLA. Se on tämän
+         luukun ainoa kohta, jossa maailma reagoi kielteisesti — ja siksi
+         ainoa paikka, jossa «väärin» voisi livahtaa tekstiin. Sama kuvio
+         kuin luukuissa 4 ja 8. */
+      var arvoRivi = function () {
+        return parseInt((sisus.querySelector('.toive__arvo')
+                         .textContent.match(/\d+/) || [0])[0], 10);
+      };
+      var tayteArvolla = function (a) {
+        return taytteet.filter(function (t) {
+          return (t.getAttribute('aria-label') || '').indexOf('arvo ' + a) > 0;
+        })[0];
+      };
+      var toivotut = [];
+      nyky.luukku.osat.forEach(function (x) {
+        if (x.toivotut) toivotut = x.toivotut;
+      });
+      vaite(toivotut.length > 0,
+            'luukku 10: toivottuja täytteitä ei ole datassa — tehtävää ei voi ratkaista');
+      if (!nyky.toiveVaara) {
+        nyky.toiveVaara = true;
+        toiveMitattu = true;
+        var kymppiNappi = tayteArvolla(10);
+        if (kymppiNappi) {
+          kymppiNappi.click();
+          var pal10 = sisus.querySelector('.palaute');
+          vaite(arvoRivi() === 10,
+                'luukku 10: kympin jälkeen arvorivillä lukee ' + arvoRivi());
+          vaite(pal10 && pal10.textContent.length > 3,
+                'luukku 10: sama arvo väärällä pizzalla ei sano mitään');
+          vaite(pal10 && pal10.textContent.toLowerCase().indexOf('väärin') < 0,
+                'luukku 10: samasta arvosta sanotaan «väärin»: '
+                + (pal10 || {}).textContent);
+          /* ⚠️ TÄMÄ ON HAARAN TÄRKEIN VÄITE. Jos tehtävä hyväksyisi minkä
+             tahansa kympin, luukun koko oivallus katoaisi — ja kävely
+             menisi silti läpi, koska tehtävä valmistuisi. */
+          vaite(sisus.querySelectorAll('.vuoro:not(.vuoro--tehty)').length > 0,
+                'luukku 10: mikä tahansa kymppi kelpasi — toivetta ei tarvittu');
+          kymppiNappi.click();
+          vaite(arvoRivi() === 0,
+                'luukku 10: täytteen poisto ei pienentänyt arvoa (' + arvoRivi() + ')');
+        }
+        tehty = true;
+      } else {
+        var seuraava = null;
+        toivotut.forEach(function (a) {
+          if (seuraava) return;
+          var n = tayteArvolla(a);
+          if (n && n.getAttribute('aria-pressed') !== 'true') seuraava = n;
+        });
+        if (seuraava) { seuraava.click(); tehty = true; }
+        else if (!toiveKuvaMitattu) {
+          toiveKuvaMitattu = true;
+          /* ⚠️ PALOJEN MÄÄRÄ = ARVO, myös tässä luukussa. Sama mitattu
+             sääntö kuin kymppipizzassa; ilman omaa väitettä se eläisi
+             täällä ilman vartijaa. */
+          var omaPohja = sisus.querySelector('.pohja--pieni');
+          var omatPalat = omaPohja
+            ? omaPohja.querySelectorAll('.pohja__tayte').length : -1;
+          vaite(omatPalat === arvoRivi(),
+                'luukku 10: lapsen pizzassa ' + omatPalat + ' palaa, arvo '
+                + arvoRivi());
+          var kuvat = sisus.querySelectorAll('.vertailu .valmispizza');
+          vaite(kuvat.length === 2,
+                'luukku 10: robotin ja laatikon pizzat eivät ole rinnakkain ('
+                + kuvat.length + ')');
+        }
       }
     }
     else if (sisus.querySelector('.summa')) {

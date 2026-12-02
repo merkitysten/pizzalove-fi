@@ -437,8 +437,19 @@
     ],
     "10": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "toive",
+        "ohje": "Tee laatikolle se pizza, jota se toivoi.",
+        "toivotut": [3, 7],
+        "tavoite": 10,
+        "robotti": [10],
+        "robotinNimi": "Robotin pizza",
+        "laatikonNimi": "Laatikon pizza",
+        "vastaukset": {
+          "arvo": "– MATEMAATTISESTI SAMA, PIZZ-0 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään.",
+          "toive": "Laatikko katsoi pizzaansa pitkään."
+        },
+        "kuittaus": "Teit laatikon toivoman pizzan.",
+        "kuittausApu": "Poksi teki laatikon toivoman pizzan."
       }
     ],
     "11": [

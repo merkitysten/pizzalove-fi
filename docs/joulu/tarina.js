@@ -836,8 +836,24 @@ window.TARINA = {
      "html": "<p>Varaston perältä kuului kolinaa.</p><p>KLONK! KLONK! PIIP!</p><p>Vanha pizzarobotti PIZZ-0 oli herännyt vuosien unestaan.</p><p>– TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA.</p><p>– Hienoa! Basso huudahti.</p><p>Robotti tutki täytteitä.</p><p>– KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA!</p><p>Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkästään korkeimman lukuarvon täytteitä.</p><p>Yksi laatikko yritti tilata tomaattipizzan.</p><p>– TOMAATTI: KAKSI. LIIAN PIENI.</p><p>– Mutta se on lempitäytteeni!</p><p>– MIELIPIDE HYLÄTTY.</p><p>Tehtaan kokki nyökkäsi hyväksyvästi.</p><p>– Ohjeen mukaan!</p><p>Toinen laatikko toivoi ananasta ja rucolaa. Niiden yhteinen arvo oli kymmenen.</p><p>Robotti tarjosi tilalle kalaa, sillä senkin arvo oli kymmenen.</p><p>Laatikko katsoi kalaa. Kala katsoi laatikkoa. Kumpikaan ei näyttänyt tyytyväiseltä.</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Tee laatikolle se pizza, jota se toivoi.",
+     "toivotut": [
+      3,
+      7
+     ],
+     "tavoite": 10,
+     "robotti": [
+      10
+     ],
+     "robotinNimi": "Robotin pizza",
+     "laatikonNimi": "Laatikon pizza",
+     "vastaukset": {
+      "arvo": "– MATEMAATTISESTI SAMA, PIZZ-0 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään.",
+      "toive": "Laatikko katsoi pizzaansa pitkään."
+     },
+     "kuittaus": "Teit laatikon toivoman pizzan.",
+     "kuittausApu": "Poksi teki laatikon toivoman pizzan.",
+     "tehtava": "toive",
      "laji": "vuoro"
     },
     {

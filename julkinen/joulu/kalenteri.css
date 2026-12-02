@@ -992,6 +992,14 @@ body{
 .valmispizza{display:flex;flex-direction:column;align-items:center;gap:4px}
 .valmispizza__lasku{font-size:12px;font-weight:800;color:#17893f}
 
+/* ---------- luukku 10: toive vai arvo ---------- */
+/* ⚠️ VERTAILURIVIN TEKSTI EI SAA OLLA VIHREÄ. `.valmispizza__lasku` on
+   kymppitehtävässä vihreä, koska siellä valmis kymppi on onnistuminen.
+   Täällä toinen pizzoista on robotin virhe — vihreä lukisi hyväksynnäksi
+   juuri siitä, mitä tarina moittii. Neutraali on tässä se oikea väri. */
+.vertailu .valmispizza__lasku{color:#6d6358}
+.toive__arvo{text-align:center;margin-top:9px;font-weight:800;font-size:15px}
+
 /* ---------- luukku 6: imurit ---------- */
 .sailio{position:relative;margin-top:12px;border:2px solid #cfc6b6;border-radius:12px;
   background:#f7f2e8;padding:12px;min-height:84px;overflow:hidden}

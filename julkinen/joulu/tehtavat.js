@@ -1558,5 +1558,121 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
   piirra();
 };
 
+/* ---------------------------------------------- 10 · toive vai arvo */
+/* ⚠️ SAMA ARVO EI OLE SAMA PIZZA — JA SEN ON OLTAVA LAPSEN OMA HAVAINTO.
+   Luukku 10 on ainoa paikka, jossa robotin virheen voi TEHDÄ eikä vain
+   lukea: kympin voi koota monella tavalla, mutta laatikko on tyytyväinen
+   vasta siihen, jota se toivoi. Siksi tehtävä ei estä muita kymppejä —
+   se näyttää, mitä niistä seuraa.
+
+   ⚠️ MIKÄÄN EI KIELTÄYDY. Valmistumisen ehto on vain se, että toivotut
+   täytteet ovat pizzassa; ylimääräinen täyte ei estä mitään. Robotin
+   repliikki on maailman reaktio samaan arvoon, ei tuomio lapsen pizzasta
+   (tiedoston kolme sääntöä, kohta 3).
+
+   ⚠️ ARVO NÄKYY TÄSSÄ LUUKUSSA (P2, päätösloki): 5, 10, 11, 19 ja 20 ovat
+   ne luukut, joissa täytteen arvo on tehtävän sisältö. Muualla se ei näy,
+   ja tämän luukun koko oivallus katoaisi ilman sitä.
+
+   ⚠️ PALOJEN MÄÄRÄ = ARVO (`levitaPohjalle` ilman 'tiheys'-tapaa), jotta
+   arvon voi laskea kuvasta eikä vain lukea rivistä. Sama mitattu sääntö
+   kuin kymppitehtävässä.
+
+   ⚠️ OMA LUOKKA `.toive`, EI `.summa`. Luukun 5 kävelijähaara tunnistaa
+   kymppitehtävän `.summa`-rivistä, ja sama rivi täällä olisi vienyt
+   kävelyn väärään haaraan — vihreänä, koska kumpikin tehtävä käyttää
+   samoja täytenappeja. */
+TEHTAVAT.toive = function (paikka, o, luukku, valmis, apu) {
+  var TAVOITE = o.tavoite || 10;
+  var toivotut = (o.toivotut || []).slice();
+  var valitut = [];
+  var ohi = false;
+  var palaute = palauteKentta(paikka);
+
+  function summa(arvot) {
+    return arvot.reduce(function (a, b) { return a + b; }, 0);
+  }
+  /* Valmis pizza vertailuriville. Robotin pizza on muuttumaton: se on
+     vertailukohta eikä tehtävä. */
+  function valmisPizza(arvot, nimi) {
+    var k = e('div', 'valmispizza');
+    var p = pizzaPohja('pohja--mini');
+    levitaPohjalle(p, apu.taytteet, arvot, summa(arvot) * 7 + 3);
+    k.appendChild(p);
+    k.appendChild(e('span', 'valmispizza__lasku',
+                    nimi + ' · arvo ' + summa(arvot)));
+    return k;
+  }
+
+  /* `sailyta`: molemmat pizzat jäävät näkyviin kuittaukseen. Lapsen oma
+     työ katosi tiivistykseen 29.11.2026 asti, ja vertailu on tämän
+     luukun koko sisältö. */
+  var vertailu = e('div', 'kympit vertailu sailyta');
+  vertailu.appendChild(valmisPizza(o.robotti || [10],
+                                   o.robotinNimi || 'Robotin pizza'));
+
+  var taytteet = e('div', 'taytteet');
+  var napit = {};
+  apu.taytteet.forEach(function (t) {
+    var n = tayteNappi(t, true);
+    n.addEventListener('click', function () {
+      if (ohi) return;
+      var i = valitut.indexOf(t.arvo);
+      if (i >= 0) valitut.splice(i, 1); else valitut.push(t.arvo);
+      paivita();
+    });
+    napit[t.arvo] = n;
+    taytteet.appendChild(n);
+  });
+  paikka.appendChild(taytteet);
+
+  var pohja = pizzaPohja('pohja--pieni');
+  paikka.appendChild(pohja);
+  var arvorivi = e('p', 'toive__arvo');
+  paikka.appendChild(arvorivi);
+  /* ⚠️ VERTAILU TULEE OMAN POHJAN ALLE, EI YLÄPUOLELLE. 📐 Mitattu
+     390 x 844: kymmenen täytenappia on noin 700 px korkea, joten
+     yläpäässä ollut vertailurivi ja lapsen oma pohja olivat eri
+     näkymissä — ja laatikon pizzan ilmestyminen tapahtui ruudun
+     ulkopuolella juuri sillä hetkellä, jolla se on luukun koko sisältö. */
+  paikka.appendChild(vertailu);
+
+  function onToive() {
+    return toivotut.length > 0 && toivotut.every(function (a) {
+      return valitut.indexOf(a) >= 0;
+    });
+  }
+
+  function paivita() {
+    apu.taytteet.forEach(function (t) {
+      var v = valitut.indexOf(t.arvo) >= 0;
+      napit[t.arvo].classList.toggle('tayte--valittu', v);
+      napit[t.arvo].setAttribute('aria-pressed', v ? 'true' : 'false');
+    });
+    levitaPohjalle(pohja, apu.taytteet, valitut, 17);
+    var s = summa(valitut);
+    arvorivi.textContent = 'Arvo: ' + s;
+
+    if (onToive()) {
+      ohi = true;
+      vertailu.appendChild(valmisPizza(valitut.slice(),
+                                       o.laatikonNimi || 'Laatikon pizza'));
+      kerro(palaute, o.vastaukset.toive, true);
+      setTimeout(valmis, 1800);
+      return;
+    }
+    if (s === TAVOITE) {
+      // Sama arvo, eri pizza: robotin repliikki, ei arviota.
+      kerro(palaute, o.vastaukset.arvo, true);
+      return;
+    }
+    // ⚠️ EI «puuttuu vielä X» — se on vastaus. Arvo riittää.
+    kerro(palaute, valitut.length
+      ? 'Napauta täytettä uudelleen, jos haluat ottaa sen pois.'
+      : 'Napauta täytteitä pizzapohjalle.');
+  }
+  paivita();
+};
+
 window.TEHTAVAT = TEHTAVAT;
 })();
