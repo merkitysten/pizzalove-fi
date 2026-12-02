@@ -1250,9 +1250,36 @@ button,input,select,textarea{font-family:inherit}
    eika katkaisuna. */
 .asennettu .tehdas{flex:1 1 auto;align-items:center}
 .asennettu body{min-height:100svh;display:flex;flex-direction:column}
+.asennettu .palkki__tausta,.asennettu .palkki::after{display:none}
+.asennettu .palkki{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.asennettu body::after{filter:blur(12px) brightness(.68) saturate(1.15);
+  transform:scale(1.06)}
 @media (display-mode: standalone) {
   .tehdas{flex:1 1 auto;align-items:center}
   body{min-height:100svh;display:flex;flex-direction:column}
+  /* ⚠️ YKSI SUMENNUS KOKO RUUDULLE, EI KAHTA (Marko 2.12.2026):
+     «Haluaisin, etta siella taustalla on koko ruudun mitalla
+     blurrattua meidan kalenteri kuvaa ja siina sen kuvan keskella on
+     tarkkana tama meidan kalenteri.»
+     📐 Raja palkin ja kalenterikuvan valilla syntyi siita, etta
+     palkilla on OMA kasittelynsa (peilattu, `blur(3px) brightness(.78)`)
+     ja sivun taustalla toinen (`blur(28px) brightness(.35)`). Kaksi eri
+     sumennusta kohtaavat viivassa, ja viiva nakyy.
+     Asennettuna palkin oma kerros jaa pois, jolloin `body::after` on
+     ainoa tausta — yhtenainen koko ruudun mitalta. */
+  .palkki__tausta,.palkki::after{display:none}
+  /* Terava sisalto selvasti sumennusvyohykkeen (~50 px) alapuolelle:
+     pelkka turva-alue jatti logon ylareunan sen rajalle. */
+  .palkki{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+  /* ⚠️ TAUSTA SAA NAKYA. Sivun oma taustakerros on `brightness(.35)`,
+     mika tekee siita lahes mustan — leveilla ruuduilla se on tarkoitus,
+     koska siella se on vain kehys. Asennettuna se ON se tausta, jonka
+     Marko haluaa nahda: «koko ruudun mitalla blurrattua meidan kalenteri
+     kuvaa». Arvot ovat lahella palkin vanhaa omaa kasittelya
+     (`blur(3px) brightness(.78)`), mutta sumeampana, jotta se ei kilpaile
+     terävan kalenterikuvan kanssa. */
+  body::after{filter:blur(12px) brightness(.68) saturate(1.15);
+    transform:scale(1.06)}
 }
 
 /* ⚠️ KOKO RUUDUN KERROKSET EIVAT PERI RUNGON PEHMUSTETTA, koska ne ovat
