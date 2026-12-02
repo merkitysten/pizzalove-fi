@@ -1202,16 +1202,41 @@ button,input,select,textarea{font-family:inherit}
 
    ⛔ Vain asennettuna: selaimessa statuspalkkia ei ole, eika kaistaletta
    tarvita. ⛔ `pointer-events:none`, jottei se nappaa napautuksia lyhdylta. */
+/* ⚠️ KIINTEÄ KAISTALE EI RIITTANYT, JA SYY ON RAKENTEELLINEN.
+   📐 Mitattu Markon puhelimella kahdesti: kaistale ei poistanut
+   sumennusta. Tehoste ei reagoi siihen, mita ylareunassa on PAALLA, vaan
+   siihen, etta sisaltoa VIERII statuspalkin alitse — ja kiinteä laatikko
+   ei estä vierimista, se vain peittaa sen hetkeksi.
+
+   Marko 2.12.2026: «Pitaisiko vain laskea niita elementteja vahan
+   alaspain? Selaimessa ongelmaa ei ole vain WPA:ssa.» Juuri niin, ja
+   jalkimmainen havainto on syy: ASENNETTUNA `safe-area-inset-top` on
+   loven korkuinen, selaimessa 0, koska siella Safarin oma palkki vie sen
+   tilan. Sivu siis ulottuu statuspalkin alle vain asennettuna.
+
+   Nyt sivu alkaa statuspalkin ALAPUOLELTA, eikä sen alle jaa mitaan
+   sumennettavaa. Kaistale jaa varittamaan sen alueen palkin varilla,
+   jottei ylos tule eri savyista raitaa. */
 @media (display-mode: standalone) {
+  body{padding-top:env(safe-area-inset-top,0px)}
   body::before{content:'';position:fixed;top:0;left:0;right:0;
     height:env(safe-area-inset-top,0px);background:#1a1030;
     z-index:4;pointer-events:none}
 }
 /* ⚠️ SAMA SAANTO MYOS LUOKASTA. `kalenteri.js` merkitsee juureen
    `asennettu`, jos joko `navigator.standalone` tai mediaehto on tosi.
-   Ilman tata kaistale olisi yhden tunnistustavan varassa, ja jos se
-   tunnistus ei osu, «kiertotie ei toiminut» ja «kiertotieta ei koskaan
-   ajettu» nayttavat samalta. */
+   Ilman tata se olisi yhden tunnistustavan varassa, ja jos se tunnistus
+   ei osu, «kiertotie ei toiminut» ja «kiertotieta ei koskaan ajettu»
+   nayttavat samalta. */
+.asennettu body{padding-top:env(safe-area-inset-top,0px)}
 .asennettu body::before{content:'';position:fixed;top:0;left:0;right:0;
   height:env(safe-area-inset-top,0px);background:#1a1030;
   z-index:4;pointer-events:none}
+
+/* ⚠️ KOKO RUUDUN KERROKSET EIVAT PERI RUNGON PEHMUSTETTA, koska ne ovat
+   `position:fixed`. Muutoshetki ja luukun arkki on siirrettava erikseen,
+   tai niiden ylareuna menisi yha statuspalkin alle. */
+.asennettu .muutos{top:env(safe-area-inset-top,0px);height:auto;bottom:0}
+@media (display-mode: standalone) {
+  .muutos{top:env(safe-area-inset-top,0px);height:auto;bottom:0}
+}
