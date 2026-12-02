@@ -1217,30 +1217,43 @@ button,input,select,textarea{font-family:inherit}
    Nyt sivu alkaa statuspalkin ALAPUOLELTA, eikä sen alle jaa mitaan
    sumennettavaa. Kaistale jaa varittamaan sen alueen palkin varilla,
    jottei ylos tule eri savyista raitaa. */
-@media (display-mode: standalone) {
-  body{padding-top:env(safe-area-inset-top,0px)}
-  body::after{top:env(safe-area-inset-top,0px)}
-  body::before{content:'';position:fixed;top:0;left:0;right:0;
-    height:env(safe-area-inset-top,0px);background:#1a1030;
-    z-index:4;pointer-events:none}
-}
+/* ⛔ OMA `body`-PEHMUSTE POISTETTU: se laski turva-alueen TOISEEN
+   KERTAAN. 📐 Mitattu: `.palkki`illa on jo
+   `padding-top:calc(6px + env(safe-area-inset-top))` kaikilla alle
+   520 px:n ruuduilla — siis jokaisella puhelimella. Oma pehmusteeni
+   tuli sen paalle, ja siita syntyi se iso sumea kaista, jota kolme
+   kierrosta yritettiin selittaa iOS:n tehosteella.
+
+   ⚠️ Sama asia kahdessa paikassa, ja molemmat olivat «oikein»: kumpikin
+   sailoi turva-alueen, eika kumpikaan tiennyt toisesta. */
 /* ⚠️ SAMA SAANTO MYOS LUOKASTA. `kalenteri.js` merkitsee juureen
    `asennettu`, jos joko `navigator.standalone` tai mediaehto on tosi.
    Ilman tata se olisi yhden tunnistustavan varassa, ja jos se tunnistus
    ei osu, «kiertotie ei toiminut» ja «kiertotieta ei koskaan ajettu»
    nayttavat samalta. */
-.asennettu body{padding-top:env(safe-area-inset-top,0px)}
-/* ⚠️ SUMEA TAUSTAKUVA ALKAA VASTA SISALLON KOHDALTA.
-   📐 Mitattu Markon puhelimella: pehmuste poisti sumennuksen
-   statuspalkin alta, mutta rakoon jai nakyviin `body::after` — sivun
-   oma sumennettu vaihekuva. Lopputulos naytti samalta vialta vaikka syy
-   oli eri: ensin iOS sumensi, nyt me itse.
-   ⛔ Ei riita, etta kaistale on sen paalla: kaistale on yhden
-   tunnistustavan varassa, ja jos se ei piirry, rako paljastaa kuvan. */
-.asennettu body::after{top:env(safe-area-inset-top,0px)}
-.asennettu body::before{content:'';position:fixed;top:0;left:0;right:0;
-  height:env(safe-area-inset-top,0px);background:#1a1030;
-  z-index:4;pointer-events:none}
+/* ⛔ TASSA OLI `.palkki__pl{top:env(safe-area-inset-top)}`, JA SE OLI
+   KOLMAS KERTA SAMASTA TURVA-ALUEESTA. 📐 Mitattu: viiri on
+   `.palkki__sisus`in sisalla, ja se on `position:relative` — absoluuttisen
+   lapsen sijainti lasketaan siis SEN laatikosta, joka on jo palkin
+   pehmusteen alapuolella. Viiri oli siis valmiiksi noin 65 px:ssa eli
+   sumennusvyohykkeen (~50 px) alapuolella, ja lisaykseni tyonsi sen
+   124 px:iin.
+
+   ⚠️ Kolme kertaa perakkain lisasin turva-alueen johonkin, joka jo
+   sisalsi sen. Jokainen lisays nautti koodissa oikealta erikseen
+   luettuna. Mittaus oli ainoa joka naki summan. */
+
+/* ⚠️ RUUTU KOKONAISUUTENA, EI VAIN YLAREUNASTA (Marko 2.12.2026):
+   «nyt se nayttaa silta kuin kuva loppuisi ja ruutua ei olisi mietitty
+   kokonaisuutena». Kalenterikuva keskitetaan jaljelle jaavaan tilaan,
+   jolloin sumea tausta nakyy kaistana seka ylla etta alla — kehyksena
+   eika katkaisuna. */
+.asennettu .tehdas{flex:1 1 auto;align-items:center}
+.asennettu body{min-height:100svh;display:flex;flex-direction:column}
+@media (display-mode: standalone) {
+  .tehdas{flex:1 1 auto;align-items:center}
+  body{min-height:100svh;display:flex;flex-direction:column}
+}
 
 /* ⚠️ KOKO RUUDUN KERROKSET EIVAT PERI RUNGON PEHMUSTETTA, koska ne ovat
    `position:fixed`. Muutoshetki ja luukun arkki on siirrettava erikseen,
