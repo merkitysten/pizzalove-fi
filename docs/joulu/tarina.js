@@ -821,7 +821,7 @@ window.TARINA = {
      "pizzoja": 5,
      "perPizza": 3,
      "tayte": 8,
-     "kuivunutkuva": "door_09_sieni_kuivunut",
+     "kuivunutkuva": "luukku-09-kuivunut.webp",
      "vastaukset": {
       "alku": "Napauta sientä, niin se menee odottavalle pizzalle.",
       "kuivunut": "Tämä sieni on kuivunut. Sitä ei voi käyttää.",
@@ -906,16 +906,16 @@ window.TARINA = {
      "ohje": "Aseta täytteitä vaa'an toiselle puolelle.",
      "tavoite": 10,
      "robotinTayte": 10,
-     "jalustakuva": "door_11_vaaka",
-     "vipukuva": "door_11_vipu",
+     "jalustakuva": "luukku-11-jalusta.webp",
+     "vipukuva": "luukku-11-vipu.webp",
      "kupit": {
       "vasen": [
        18,
-       70
+       80
       ],
       "oikea": [
        82,
-       70
+       80
       ]
      },
      "summaSana": "Summa",
@@ -978,8 +978,8 @@ window.TARINA = {
       7,
       10
      ],
-     "runkokuva": "door_12_venttiili",
-     "vipukuva": "door_12_vipu",
+     "runkokuva": "luukku-12-runko.webp",
+     "vipukuva": "luukku-12-vipu.webp",
      "sanat": {
       "kiinni": "Lämpöventtiili, kiinni",
       "auki": "Lämpöventtiili, auki"
@@ -1072,8 +1072,68 @@ window.TARINA = {
      "html": "<p>Pahvi istui vanhassa keinutuolissa.</p><p>Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.</p><p>Se ei näyttänytkään aivan niin pelottavalta kuin Basso oli kuvitellut.</p><p>Lähinnä se näytti väsyneeltä.</p><p>– Tulitteko tekin kysymään, olenko syönyt jonkun pizzan? Pahvi kysyi.</p><p>Basso vilkaisi Poksia.</p><p>– Me tulimme kysymään reseptistä.</p><p>Poksi näytti löytämänsä valokuvan.</p><p>– Tunnetko tämän laatikon?</p><p>Pahvi katsoi kuvaa pitkään.</p><p>Sitten se osoitti vanhaa sydäntä kyljessään.</p><p>Sydämestä oli jäljellä vain pieniä punaisia kohtia.</p><p>Poksi löysi pöydältä useita vanhoja valokuvia. Niissä sama laatikko oli kuvattu eri aikoina.</p><p>– Missä järjestyksessä nämä on otettu? Poksi mietti. – Ja huomaatko kuvissa jotain samaa?</p>"
     },
     {
+     "ohje": "Järjestä kuvat vanhimmasta uusimpaan.",
+     "ohjeLoyda": "Etsi jokaisesta kuvasta sama pieni yksityiskohta.",
+     "aika1kuva": "door_14_kuva_1",
+     "aika2kuva": "door_14_kuva_2",
+     "aika3kuva": "door_14_kuva_3",
+     "aika4kuva": "door_14_kuva_4",
+     "paat": {
+      "vanhin": "vanhin",
+      "uusin": "uusin"
+     },
+     "kuvat": [
+      {
+       "ika": 1,
+       "teksti": "Laatikko, jonka sydän on kirkkaan punainen",
+       "kulma": {
+        "x": 0.78,
+        "y": 0.22
+       }
+      },
+      {
+       "ika": 2,
+       "teksti": "Laatikko, jonka sydän on hieman kulunut",
+       "kulma": {
+        "x": 0.24,
+        "y": 0.3
+       }
+      },
+      {
+       "ika": 3,
+       "teksti": "Laatikko, jonka sydämestä on jäljellä puolet",
+       "kulma": {
+        "x": 0.7,
+        "y": 0.74
+       }
+      },
+      {
+       "ika": 4,
+       "teksti": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
+       "kulma": {
+        "x": 0.3,
+        "y": 0.8
+       }
+      }
+     ],
+     "sanat": {
+      "kulma": "Pieni vino pahvikulma",
+      "tulossa": "kuva tulossa"
+     },
+     "apu": "Mistä järjestyksen näkee?",
+     "apuTeksti": "Katso sydäntä ja pahvin reunoja. Mitä kuluneempi laatikko on, sitä myöhemmin kuva on otettu.",
+     "apuLoyda": "Mitä etsin?",
+     "apuLoydaTeksti": "Jokaisessa kuvassa on pieni pahvikulma, joka on taittunut vinoon. Se on eri paikassa joka kuvassa.",
+     "vastaukset": {
+      "alku": "Poksi levitti kuvat pöydälle.",
+      "paikalleen": "Kuva jäi paikalleen.",
+      "palasi": "Kuva palasi takaisin.",
+      "jarjestyksessa": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet.",
+      "kulmaLoytyi": "Sama kulma tässäkin.",
+      "kaikkiLoytyi": "Joka kuvassa sama vino kulma."
+     },
      "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "tehtava": "valokuvat",
      "laji": "vuoro"
     },
     {
@@ -1142,8 +1202,40 @@ window.TARINA = {
      "html": "<p>Pahvi nousi keinutuolistaan ja avasi pienen laatikon.</p><p>Sen sisältä se otti esiin tutun paperikäärön.</p><p>Basso tunnisti sen heti.</p><p>– JOULUPIZZAN RESEPTI!</p><p>Pahvi nyökkäsi.</p><p>– Sinä siis veit sen! Basso huudahti.</p><p>– Pelastin sen.</p><p>Pahvi kertoi nähneensä, kuinka tehtaan väki oli alkanut riidellä reseptistä. Joku halusi myydä sen. Toinen halusi lukita sen kassakaappiin. Kolmas oli jo repäissyt sen kulmasta palan tehdäkseen itselleen täytevaraston omistuslapun.</p><p>Pahvi oli vienyt reseptin turvaan.</p><p>– Yritin kertoa muille, mitä oli tapahtumassa. Kukaan ei kuunnellut. Lopulta he alkoivat pelätä minua.</p><p>– Entä ne jäljet? Basso kysyi. – Miksi niitä tuli aina kaksi kertaa enemmän?</p><p>– Halusin, että minut löytää joku, joka ajattelee eikä vain usko huhuja, Pahvi sanoi.</p><p>Pahvi levitti käärön pöydälle.</p><p>Se oli revennyt useasta kohdasta.</p><p>– Autatko? Basso kysyi. – Minun käpäläni ovat liian jauhoiset.</p>"
     },
     {
+     "ohje": "Kokoa resepti.",
+     "reseptikuva": "door_16_resepti",
+     "palat": [
+      {
+       "nimi": "yläreuna",
+       "muoto": "polygon(0% 0%, 62% 0%, 58% 34%, 0% 44%)"
+      },
+      {
+       "nimi": "revitty kulma",
+       "muoto": "polygon(62% 0%, 100% 0%, 100% 38%, 58% 34%)"
+      },
+      {
+       "nimi": "vasen alareuna",
+       "muoto": "polygon(0% 44%, 58% 34%, 52% 100%, 0% 100%)"
+      },
+      {
+       "nimi": "oikea alareuna",
+       "muoto": "polygon(58% 34%, 100% 38%, 100% 100%, 52% 100%)"
+      }
+     ],
+     "sanat": {
+      "kaaro": "Revennyt paperikäärö",
+      "pala": "Reseptin pala: {N}",
+      "paikka": "Paikka käärössä: {N}"
+     },
+     "vastaukset": {
+      "alku": "Pahvi levitti käärön pöydälle.",
+      "valitseEnsin": "Valitse ensin pala.",
+      "eiIstunut": "Pala ei istunut tähän.",
+      "istui": "Pala istui paikalleen.",
+      "kaikki": "Käärö on kokonainen."
+     },
      "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "tehtava": "resepti",
      "laji": "vuoro"
     },
     {
@@ -1479,7 +1571,7 @@ window.TARINA = {
    "paiva": 24,
    "otsikko": "Maailman mahdottomin laskutoimitus",
    "osa": "OSA V – JOULUN IHME",
-   "kuva": null,
+   "kuva": "luukku-24.webp",
    "kuvaJalkeen": null,
    "kyltti": null,
    "muutos": "haivytys",

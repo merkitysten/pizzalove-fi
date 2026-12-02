@@ -1428,21 +1428,31 @@ button,input,select,textarea{font-family:inherit}
   transform-origin: 50% 50%;
   transition: transform .45s cubic-bezier(.34, 1.3, .64, 1);
 }
+/* ⚠️ PAIKKA JA KOKO ON MITATTU VIPUKUVASTA, EI ARVATTU (2.12.2026).
+   Kupin keskikohta on kuvassa 17,8 % / 82,0 % leveydesta ja noin 80 %
+   korkeudesta — ensimmainen arvaus (70 %) jatti kalan roikkumaan ketjuun
+   kupin ylapuolelle, ja arvomerkki valui ketjun paalle. Leveys on
+   kaventunut 30 %:sta 24 %:iin samasta syysta: kuppi on kuvassa noin 30 %
+   levea, ja sisalto ei saa yltaa sen reunalle. */
 .vaaka__kuppi {
   position: absolute;
   display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
+  flex-wrap: nowrap;
+  gap: 1px;
   align-items: center;
   justify-content: center;
-  width: 30%;
-  min-height: 34px;
+  width: 24%;
+  min-height: 30px;
   transform: translate(-50%, -50%);
   transition: transform .45s cubic-bezier(.34, 1.3, .64, 1);
 }
+.vaaka__kuppi img { width: 34px; height: 34px; }
 .vaaka__kuppi .tayte__arvo {
   position: static;
-  font-size: .78rem;
+  font-size: .72rem;
+  padding: 0 3px;
+  border-radius: 6px;
+  background: rgba(255, 252, 244, .9);
 }
 .vaaka--tasapainossa .vaaka__vipukuva { filter: drop-shadow(0 0 7px #ffd98a); }
 
@@ -1630,3 +1640,188 @@ button,input,select,textarea{font-family:inherit}
   width: min(340px, 94%);
   margin: 0 auto 6px;
 }
+
+/* ---------- luukku 14 · nelja valokuvaa samasta laatikosta ----------
+   ⚠️ KAKSI RIVIA, JOISTA TOINEN TYHJENEE. Pakka on ylhaalla ja aikajana
+   alla; valittu kuva ei katoa vaan siirtyy, joten rivien yhteiskorkeus ei
+   kasva kesken tehtavan. 390 px:n ruudulla nelja kuvaa mahtuu riviin, kun
+   leveys on prosenttia eika pikseleita. */
+.aikajana { width: min(360px, 96%); margin: 0 auto 10px; }
+.aikajana__paat {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 2px 4px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+.aikajana__rivi { display: flex; gap: 5px; }
+.aikajana__paikka {
+  position: relative;
+  flex: 1 1 0;
+  aspect-ratio: 3 / 4;
+  border: 2px dashed var(--reuna, #c9a06a);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .28);
+}
+.aikajana__paikka--taynna { border-style: solid; background: none; }
+.aikajana__kuva { display: block; width: 100%; height: 100%; }
+.aikajana__kuva img,
+.valokuva__kuva {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.valokuvat__pakka {
+  display: flex;
+  gap: 6px;
+  width: min(360px, 96%);
+  margin: 0 auto 8px;
+}
+.valokuva {
+  flex: 1 1 0;
+  aspect-ratio: 3 / 4;
+  padding: 3px;
+  border: 0;
+  border-radius: 9px;
+  background: #fffaf0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .22);
+  cursor: pointer;
+}
+.valokuva:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* Kieltaytyminen on liike, ei vari: kuva nykii takaisin. */
+.valokuva--palasi { animation: valokuvaPalasi .5s ease; }
+@keyframes valokuvaPalasi {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-7px) rotate(-3deg); }
+  60% { transform: translateY(0) rotate(2deg); }
+}
+/* ⚠️ Oma luokka eika `.loytopiste`: kavelijan ensimmainen haara nappaa
+   jokaisen `.loytopiste`en luukkujen 1 ja 2 vaitteilla. */
+.kulmapiste {
+  position: absolute;
+  width: clamp(30px, 42%, 46px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  cursor: pointer;
+}
+.kulmapiste:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.kulmapiste--loydetty {
+  pointer-events: none;
+  background: none;
+  box-shadow: 0 0 0 3px rgba(255, 197, 61, .95), 0 0 14px 5px rgba(255, 197, 61, .55);
+}
+
+/* ---------- luukku 16 · revennyt resepti ----------
+   ⚠️ KOKO PALA ON `clip-path`-RAJAUS SAMASTA KUVASTA, ja prosentit
+   lasketaan elementin omasta koosta — siksi sama muoto kelpaa
+   pikkukuvassa (`.resepti__palakuva`) ja taydessa koossa (`.resepti__aukko`).
+   ⛔ Ala anna aukolle reunaviivaa: `clip-path` leikkaa reunan pois, joten
+   viiva nakyisi vain siella missa muoto osuu laatikon reunaan. Tyhjan palan
+   paikka nakyy taustasta, ei viivasta. */
+.resepti {
+  position: relative;
+  width: min(230px, 66%);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 10px;
+  border-radius: 6px;
+  background: rgba(120, 85, 50, .18);
+}
+.resepti__aukko {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 252, 244, .5);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+/* ⚠️ REUNAVIIVA ON `drop-shadow`, EI `border`: `clip-path` leikkaa reunan
+   pois, joten tavallinen viiva nakyisi vain siella, missa muoto osuu
+   laatikon reunaan. Varjo seuraa rajattua muotoa. */
+.resepti__aukko { filter: drop-shadow(0 0 2px rgba(90, 60, 30, .85)); }
+.resepti__aukko--taytetty { background-color: transparent; filter: none; }
+.resepti__aukko--ei { animation: reseptiEi .45s ease; }
+@keyframes reseptiEi {
+  0%, 100% { opacity: 1; }
+  40% { opacity: .35; }
+}
+.resepti__paikka {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.resepti__paikka[disabled] { cursor: default; pointer-events: none; }
+.resepti--kokonainen { animation: reseptiValmis .9s ease; }
+@keyframes reseptiValmis {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+.resepti__palat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  width: min(340px, 94%);
+  margin: 0 auto 6px;
+}
+/* Leveys ja korkeus tulevat koodista: ne ovat palan oman muodon mitat
+   yhteisessa mittakaavassa.
+   ⛔ EI OMAA TAUSTAA: napin suorakaide peittaisi juuri sen, mista lapsi
+   paattelee paikan — palan MUODON. Nakyva osa on rajattu kuva, ja valinta
+   nakyy sen reunassa eika laatikossa. */
+.resepti__pala {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.resepti__palakuva {
+  display: block;
+  position: absolute;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(60, 40, 20, .45));
+}
+.resepti__pala--valittu .resepti__palakuva {
+  filter: drop-shadow(0 0 2px rgba(255, 197, 61, 1))
+          drop-shadow(0 0 7px rgba(255, 197, 61, .85));
+}
+.resepti__pala:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Tilattu mutta saapumaton kuva: paikanpitaja, joka kertoo itse mika
+   puuttuu. ⛔ Ei kuvitusta eika emojia — merkki puutteesta. */
+.kuvapuuttuu {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(45deg,
+    rgba(201, 160, 106, .18) 0 6px, rgba(201, 160, 106, .07) 6px 12px);
+  color: #7a6a52;
+  font-size: .58rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+/* Reseptin pala nakyy muotona myos ilman kuvaa: silloin se on tyhjaa
+   paperia, ja kokoaminen on silti mitattavissa. */
+.resepti__palakuva { background-color: rgba(255, 252, 244, .92); }

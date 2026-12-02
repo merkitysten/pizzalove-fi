@@ -608,6 +608,25 @@ TEHTAVAT.kaikkiKivet = function (paikka, o, luukku, valmis, apu) {
   paikka.appendChild(rivi);
 };
 
+/* ⚠️ TILATTU MUTTA SAAPUMATON KUVA NAKYY SANOINA, EI SELAIMEN RIKKINAISEN
+   KUVAN MERKKINA. Mitattu 2.12.2026: luukut 14 ja 16 osoittavat nimeen, jota
+   ei viela ole, ja selaimen oma merkki nayttaa koodivialta — juuri silta,
+   mita se EI ole. Teksti kertoo mika puuttuu, ja haviaa itsestaan sina
+   hetkena kun kuva saapuu.
+   ⛔ Ala korvaa puuttuvaa kuvaa piirroksella (tyylisaanto 7b): paikanpitaja
+   on merkki puutteesta eika kuvitusta. */
+function tilattuKuva(polku, luokka, teksti) {
+  var kuva = e('img', luokka);
+  kuva.alt = '';
+  kuva.addEventListener('error', function () {
+    if (!kuva.parentNode) return;
+    var merkki = e('span', 'kuvapuuttuu', teksti || 'kuva tulossa');
+    kuva.parentNode.replaceChild(merkki, kuva);
+  });
+  kuva.src = polku;
+  return kuva;
+}
+
 /* ---------------------------------------------- 2a · toivepizza (ja 24 varapolku) */
 TEHTAVAT.toivepizza = function (paikka, o, luukku, valmis, apu) {
   /* ⚠️ LAPSI TÖPSYTTELEE TÄYTTEET ITSE (P41.5, Marko 1.12.2026).
@@ -2833,5 +2852,313 @@ TEHTAVAT.tilaukset = function (paikka, o, luukku, valmis, apu) {
   paivita();
 };
 
+/* ------------------------------- 14 · neljä valokuvaa samasta laatikosta
+
+   ⚠️ KAKSI VAIHETTA, EI KAHTA TEHTÄVÄÄ (tyylisääntö 6: putki). Käsikirjoitus
+   kysyy kaksi asiaa samassa vuorossa — järjestyksen ja sen, mikä toistuu —
+   ja ne ovat sama oivallus eri suunnasta: vasta järjestetyistä kuvista näkee,
+   että yksi pieni asia ei muuttunut. Ruudulla on silti aina yksi tavoite ja
+   yksi tapa toimia.
+
+   ⚠️ JÄRJESTYS LUETAAN KULUMISESTA, EI NUMEROSTA. Kuvissa ei ole
+   vuosilukuja eikä tekstiä (ks. 37_Kuvatilaukset): numero kertoisi
+   järjestyksen katsomatta, ja silloin tehtävä ei olisi havainto vaan
+   lukujono — ja se on luukun 7 tehtävä.
+
+   ⛔ EI KELLOA EIKÄ LASKURIA: väärä sijoitus ei vie yritystä, koska
+   neljästä kuvasta kokeileminen ON tapa katsoa tarkemmin.
+
+   ⚠️ KIELTÄYTYMINEN ON «KUVA PALASI TAKAISIN», EI «VÄÄRIN». Sama sopimus
+   kuin luukuissa 4 ja 15: maailma kieltäytyy, lapsi ei. */
+TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
+  var kuvat = o.kuvat || [];
+  var N = kuvat.length;
+  var seuraava = 0;                  // montako on jo aikajanalla
+  var loydetty = 0;
+  var vaihe = 1;                     // 1 = järjestä, 2 = etsi
+  var ohi = false;
+  var palaute = palauteKentta(paikka);
+
+  /* ⚠️ YKSI OHJERIVI, EI KAHTA. Kehys luo `.vuoro__ohje`n `o.ohje`sta
+     (`lisaaVuoro`), joten oma kappale naytti saman tekstin kahdesti —
+     mitattu ruudulta 2.12.2026. Toisen vaiheen ohje VAIHTAA saman rivin
+     tekstin, koska ruudulla saa olla yksi tavoite kerrallaan. */
+  var ohje = (paikka.parentNode || paikka).querySelector('.vuoro__ohje');
+
+  /* Aikajana: `sailyta`, koska lapsen järjestämä rivi on se, josta tarina
+     jatkaa («Sehän olet sinä!») — ja koska löydetyt kulmat näkyvät siinä. */
+  var jana = e('div', 'aikajana sailyta');
+  var paat = e('div', 'aikajana__paat');
+  paat.appendChild(e('span', 'aikajana__pää', (o.paat || {}).vanhin || 'vanhin'));
+  paat.appendChild(e('span', 'aikajana__pää', (o.paat || {}).uusin || 'uusin'));
+  var janaRivi = e('div', 'aikajana__rivi');
+  var paikat = [];
+  for (var i = 0; i < N; i++) {
+    var p = e('div', 'aikajana__paikka');
+    p.setAttribute('data-nro', String(i + 1));
+    janaRivi.appendChild(p);
+    paikat.push(p);
+  }
+  jana.appendChild(paat);
+  jana.appendChild(janaRivi);
+  paikka.appendChild(jana);
+
+  var pakka = e('div', 'valokuvat__pakka');
+
+  function kuvanOsoite(ika) {
+    /* ⚠️ Osoitetaan SIIHEN nimeen, jonka kuva saa, vaikka kuvaa ei vielä
+       olisi: tehtävä toimii sinä hetkenä kun kuva saapuu (sama kuvio kuin
+       luukussa 9). Varakuva on tahallaan väärän näköinen, jotta puuttuva
+       kuva ei näytä rikkinäiseltä koneistolta. */
+    var kentta = o['aika' + ika + 'kuva'] || '';
+    return 'kuvat/' + (/\.webp$/.test(kentta) ? kentta
+                       : 'luukku-14-aika' + ika + '.webp');
+  }
+
+  var napit = kuvat.map(function (k) {
+    var n = e('button', 'valokuva');
+    n.type = 'button';
+    n.setAttribute('data-ika', String(k.ika));
+    n.appendChild(tilattuKuva(kuvanOsoite(k.ika), 'valokuva__kuva', o.sanat.tulossa));
+    n.setAttribute('aria-label', k.teksti || '');
+    n.addEventListener('click', function () {
+      if (ohi || vaihe !== 1 || n.disabled) return;
+      if (k.ika !== seuraava + 1) {
+        /* ⚠️ Ei kerrota, mikä olisi oikein — vain että tämä ei jäänyt. */
+        n.classList.add('valokuva--palasi');
+        setTimeout(function () { n.classList.remove('valokuva--palasi'); }, 500);
+        kerro(palaute, o.vastaukset.palasi);
+        return;
+      }
+      siirra(n, k);
+    });
+    pakka.appendChild(n);
+    return n;
+  });
+  paikka.appendChild(pakka);
+
+  function siirra(n, k) {
+    var kohta = paikat[seuraava];
+    seuraava += 1;
+    n.disabled = true;
+    n.style.visibility = 'hidden';
+    var kuoret = e('div', 'aikajana__kuva');
+    kuoret.appendChild(tilattuKuva(kuvanOsoite(k.ika), 'valokuva__kuva', o.sanat.tulossa));
+    kuoret.setAttribute('role', 'img');
+    kuoret.setAttribute('aria-label', k.teksti || '');
+    kohta.appendChild(kuoret);
+    kohta.classList.add('aikajana__paikka--taynna');
+    if (seuraava < N) { kerro(palaute, o.vastaukset.paikalleen); return; }
+    pakka.remove();
+    vaihe = 2;
+    if (ohje) ohje.textContent = o.ohjeLoyda || '';
+    kerro(palaute, o.vastaukset.jarjestyksessa);
+    kuvat.forEach(function (x) { lisaaKulma(paikat[x.ika - 1], x); });
+    apunappi.textContent = o.apuLoyda || o.apu || '';
+  }
+
+  function lisaaKulma(kohta, k) {
+    var piste = e('button', 'kulmapiste');
+    piste.type = 'button';
+    piste.style.left = ((k.kulma || {}).x * 100 || 50) + '%';
+    piste.style.top = ((k.kulma || {}).y * 100 || 50) + '%';
+    piste.setAttribute('aria-label', o.sanat.kulma);
+    piste.addEventListener('click', function () {
+      if (ohi || piste.disabled) return;
+      piste.disabled = true;
+      piste.classList.add('kulmapiste--loydetty');
+      loydetty += 1;
+      if (loydetty < N) { kerro(palaute, o.vastaukset.kulmaLoytyi); return; }
+      ohi = true;
+      kerro(palaute, o.vastaukset.kaikkiLoytyi, true);
+      setTimeout(valmis, 1600);
+    });
+    kohta.appendChild(piste);
+  }
+
+  /* ⚠️ APU KERTOO MISTÄ KATSOA, EI MITÄ VASTATA. Luukussa 7 sama nappi
+     näyttää kohdan; tässä se ei voi, koska kohta on eri joka kuvassa —
+     ja jos se näyttäisi ne, tehtävästä ei jäisi mitään. */
+  var apurivi = e('div', 'vuoro__apu');
+  var apunappi = e('button', 'nappi nappi--kevyt', o.apu || '');
+  apunappi.type = 'button';
+  apunappi.addEventListener('click', function () {
+    kerro(palaute, vaihe === 1 ? o.apuTeksti : o.apuLoydaTeksti);
+  });
+  apurivi.appendChild(apunappi);
+  paikka.appendChild(apurivi);
+
+  kerro(palaute, o.vastaukset.alku || '');
+};
+
+/* ----------------------------------- 16 · revennyt resepti
+
+   ⚠️ YKSI KUVA, JONKA KOODI REPII — EI NELJÄ PALAKUVAA. Erillisinä kuvina
+   repeämien reunat eivät osuisi yhteen pikselilleen, ja kokoamisesta tulisi
+   sovittamista jota ei voi voittaa. Nyt palat ovat saman kuvan rajauksia
+   (`clip-path`), joten ne osuvat aina — ja repeämän muoto on silti se,
+   mistä lapsi päättelee, mihin pala kuuluu.
+
+   ⚠️ MUODOT OVAT DATAA (prosenttia palasta), joten paloja voi lisätä tai
+   vähentää ilman koodimuutosta. Ja koska `clip-path`in prosentit lasketaan
+   elementin omasta koosta, SAMA muoto toimii pikkukuvassa ja täydessä
+   koossa: palakuvake on pienoiskoossa oleva resepti, jossa näkyy vain se
+   yksi pala. Siitä lapsi näkee sekä muodon että kuvion.
+
+   ⛔ EI RAAHAUSTA TÄSSÄ: valitse pala, napauta paikkaa (sama koneisto kuin
+   luukussa 23). Raahaus vaatisi osumatarkkuutta, jota repeämän kärki ei
+   anna sormelle.
+
+   ⚠️ TEKSTI EI SAA OLLA LUETTAVISSA. Tarinan oma käänne on se, ettei
+   reseptissä lue yhtäkään täytettä — jos kuvasta voi lukea sanat, luukku 17
+   kertoo asian, joka on jo nähty. */
+TEHTAVAT.resepti = function (paikka, o, luukku, valmis, apu) {
+  var palat = o.palat || [];
+  var valittu = null;
+  var paikallaan = 0;
+  var ohi = false;
+  var palaute = palauteKentta(paikka);
+
+  function osoite() {
+    return 'kuvat/' + (/\.webp$/.test(o.reseptikuva || '') ? o.reseptikuva
+                       : 'luukku-16-resepti.webp');
+  }
+
+  /* Ohjerivin luo kehys (`lisaaVuoro`) — ks. luukku 14. */
+
+  /* ⚠️ REPEAMA ON NAHTAVA MYOS TYHJANA. Datan muodot peittavat kaaron
+     tasan, joten vierekkaiset palat eivat eroa toisistaan ennen kuin
+     kuvaa on asetettu — mitattu ruudulta 2.12.2026: tyhja kaaro oli yksi
+     harmaa suorakaide, eika lapsi nahnyt montako palaa siihen kuuluu.
+     Jokaista muotoa kutistetaan hieman sen OMAA keskipistetta kohti,
+     jolloin vaheen jaa sauma. Sama kutistettu muoto kelpaa myos palalle,
+     joten palan ja paikan reunat vastaavat yha toisiaan. */
+  function kutista(muoto, kerroin) {
+    var luvut = (muoto.match(/-?[\d.]+%/g) || []).map(parseFloat);
+    if (luvut.length < 6 || luvut.length % 2) return muoto;
+    var n = luvut.length / 2, kx = 0, ky = 0, j;
+    for (j = 0; j < n; j++) { kx += luvut[j * 2]; ky += luvut[j * 2 + 1]; }
+    kx /= n; ky /= n;
+    var osat = [];
+    for (j = 0; j < n; j++) {
+      osat.push((kx + (luvut[j * 2] - kx) * kerroin).toFixed(2) + '% '
+                + (ky + (luvut[j * 2 + 1] - ky) * kerroin).toFixed(2) + '%');
+    }
+    return 'polygon(' + osat.join(', ') + ')';
+  }
+  palat = palat.map(function (pala) {
+    var k = {};
+    for (var avain in pala) if (pala.hasOwnProperty(avain)) k[avain] = pala[avain];
+    k.muoto = kutista(pala.muoto || '', o.sauma || .97);
+    return k;
+  });
+
+  /* `sailyta`: koottu resepti jää kuittaukseen, koska tarina jatkaa siitä
+     («Vähitellen teksti alkoi hahmottua»). */
+  var pohja = e('div', 'resepti sailyta');
+  pohja.setAttribute('role', 'img');
+  pohja.setAttribute('aria-label', o.sanat.kaaro);
+  var aukot = palat.map(function (pala, i) {
+    var aukko = e('div', 'resepti__aukko');
+    aukko.style.clipPath = pala.muoto;
+    aukko.setAttribute('data-pala', String(i));
+    var nappi = e('button', 'resepti__paikka');
+    nappi.type = 'button';
+    nappi.style.clipPath = pala.muoto;
+    nappi.setAttribute('aria-label', o.sanat.paikka.replace('{N}', pala.nimi || String(i + 1)));
+    nappi.addEventListener('click', function () {
+      if (ohi) return;
+      if (valittu === null) { kerro(palaute, o.vastaukset.valitseEnsin); return; }
+      if (valittu !== i) {
+        /* ⚠️ Pala ei kadonnut eikä valinta nollaudu: lapsi voi kokeilla
+           seuraavaa paikkaa napauttamatta palaa uudelleen. */
+        aukko.classList.add('resepti__aukko--ei');
+        setTimeout(function () { aukko.classList.remove('resepti__aukko--ei'); }, 450);
+        kerro(palaute, o.vastaukset.eiIstunut);
+        return;
+      }
+      aseta(i);
+    });
+    aukko.appendChild(nappi);
+    pohja.appendChild(aukko);
+    return aukko;
+  });
+  paikka.appendChild(pohja);
+
+  /* ⚠️ PALA EI SAA NAYTTAA PAIKKAANSA. Ensimmainen versio oli pikkukuva
+     KOKO kaarosta, jossa nakyi vain yksi pala — ja silloin pala kertoi itse,
+     mihin kohtaan se kuuluu: tehtavaa ei ollut. Nyt jokaisesta palasta
+     rajataan sen oma laatikko (`muodonRaja`), ja laatikko siirretaan
+     nollaan. Mittakaava on KAIKILLA SAMA (`YKSIKKO`), joten palojen
+     kokoerot sailyvat — ne ovat osa muotoa — mutta paikka ei.
+
+     ⚠️ Tama on mahdollista vain koska `clip-path`in prosentit lasketaan
+     elementin omasta koosta: sama muoto kelpaa isona ja pienena. */
+  var YKSIKKO = 150;                 // paloja kantavan rivin mittakaava, px
+  function muodonRaja(muoto) {
+    var luvut = (muoto.match(/-?[\d.]+%/g) || []).map(parseFloat);
+    var xs = luvut.filter(function (_, j) { return j % 2 === 0; });
+    var ys = luvut.filter(function (_, j) { return j % 2 === 1; });
+    if (!xs.length || !ys.length) return { x: 0, y: 0, w: 1, h: 1 };
+    var x0 = Math.min.apply(null, xs) / 100, x1 = Math.max.apply(null, xs) / 100;
+    var y0 = Math.min.apply(null, ys) / 100, y1 = Math.max.apply(null, ys) / 100;
+    return { x: x0, y: y0, w: Math.max(x1 - x0, .02), h: Math.max(y1 - y0, .02) };
+  }
+
+  var pakka = e('div', 'resepti__palat');
+  var palanapit = palat.map(function (pala, i) {
+    var n = e('button', 'resepti__pala');
+    n.type = 'button';
+    n.setAttribute('data-pala', String(i));
+    var raja = muodonRaja(pala.muoto);
+    n.style.width = Math.round(YKSIKKO * raja.w) + 'px';
+    n.style.height = Math.round(YKSIKKO * (4 / 3) * raja.h) + 'px';
+    var kuva = e('span', 'resepti__palakuva');
+    kuva.style.clipPath = pala.muoto;
+    kuva.style.backgroundImage = 'url("' + osoite() + '")';
+    kuva.style.width = (100 / raja.w) + '%';
+    kuva.style.height = (100 / raja.h) + '%';
+    kuva.style.left = (-raja.x / raja.w * 100) + '%';
+    kuva.style.top = (-raja.y / raja.h * 100) + '%';
+    n.appendChild(kuva);
+    n.setAttribute('aria-label', o.sanat.pala.replace('{N}', pala.nimi || String(i + 1)));
+    n.addEventListener('click', function () {
+      if (ohi || n.disabled) return;
+      palanapit.forEach(function (x) { x.classList.remove('resepti__pala--valittu'); });
+      valittu = i;
+      n.classList.add('resepti__pala--valittu');
+      kerro(palaute, o.vastaukset.palaValittu);
+    });
+    return n;
+  });
+  /* ⛔ Palat eivat saa olla jarjestyksessa: silloin ensimmainen pala olisi
+     aina ensimmainen paikka. Sekoitus on nakyma, ei dataa — `data-pala`
+     kertoo yha, mihin kukin kuuluu. */
+  palanapit.slice().sort(function () { return Math.random() - .5; })
+    .forEach(function (n) { pakka.appendChild(n); });
+  paikka.appendChild(pakka);
+
+  function aseta(i) {
+    var aukko = aukot[i];
+    aukko.classList.add('resepti__aukko--taytetty');
+    aukko.style.backgroundImage = 'url("' + osoite() + '")';
+    var nappi = aukko.querySelector('button');
+    if (nappi) nappi.disabled = true;
+    palanapit[i].disabled = true;
+    palanapit[i].classList.remove('resepti__pala--valittu');
+    palanapit[i].style.visibility = 'hidden';
+    valittu = null;
+    paikallaan += 1;
+    if (paikallaan < palat.length) { kerro(palaute, o.vastaukset.istui); return; }
+    ohi = true;
+    pakka.remove();
+    pohja.classList.add('resepti--kokonainen');
+    /* ⛔ Palaute ei kerro, mitä reseptissä lukee: se on luukun 17 käänne. */
+    kerro(palaute, o.vastaukset.kaikki, true);
+    setTimeout(valmis, 1800);
+  }
+
+  kerro(palaute, o.vastaukset.alku || '');
+};
 window.TEHTAVAT = TEHTAVAT;
 })();

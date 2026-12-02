@@ -563,11 +563,11 @@
         "kupit": {
           "vasen": [
             18,
-            70
+            80
           ],
           "oikea": [
             82,
-            70
+            80
           ]
         },
         "summaSana": "Summa",
@@ -654,7 +654,67 @@
     ],
     "14": [
       {
-        "laji": "kertomus",
+        "laji": "valokuvat",
+        "ohje": "Järjestä kuvat vanhimmasta uusimpaan.",
+        "ohjeLoyda": "Etsi jokaisesta kuvasta sama pieni yksityiskohta.",
+        "aika1kuva": "door_14_kuva_1",
+        "aika2kuva": "door_14_kuva_2",
+        "aika3kuva": "door_14_kuva_3",
+        "aika4kuva": "door_14_kuva_4",
+        "paat": {
+          "vanhin": "vanhin",
+          "uusin": "uusin"
+        },
+        "kuvat": [
+          {
+            "ika": 1,
+            "teksti": "Laatikko, jonka sydän on kirkkaan punainen",
+            "kulma": {
+              "x": 0.78,
+              "y": 0.22
+            }
+          },
+          {
+            "ika": 2,
+            "teksti": "Laatikko, jonka sydän on hieman kulunut",
+            "kulma": {
+              "x": 0.24,
+              "y": 0.3
+            }
+          },
+          {
+            "ika": 3,
+            "teksti": "Laatikko, jonka sydämestä on jäljellä puolet",
+            "kulma": {
+              "x": 0.7,
+              "y": 0.74
+            }
+          },
+          {
+            "ika": 4,
+            "teksti": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
+            "kulma": {
+              "x": 0.3,
+              "y": 0.8
+            }
+          }
+        ],
+        "sanat": {
+          "kulma": "Pieni vino pahvikulma",
+          "tulossa": "kuva tulossa"
+        },
+        "apu": "Mistä järjestyksen näkee?",
+        "apuTeksti": "Katso sydäntä ja pahvin reunoja. Mitä kuluneempi laatikko on, sitä myöhemmin kuva on otettu.",
+        "apuLoyda": "Mitä etsin?",
+        "apuLoydaTeksti": "Jokaisessa kuvassa on pieni pahvikulma, joka on taittunut vinoon. Se on eri paikassa joka kuvassa.",
+        "vastaukset": {
+          "alku": "Poksi levitti kuvat pöydälle.",
+          "paikalleen": "Kuva jäi paikalleen.",
+          "palasi": "Kuva palasi takaisin.",
+          "jarjestyksessa": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet.",
+          "kulmaLoytyi": "Sama kulma tässäkin.",
+          "kaikkiLoytyi": "Joka kuvassa sama vino kulma."
+        },
         "kuittaus": "Tarina jatkuu."
       }
     ],
@@ -682,7 +742,39 @@
     ],
     "16": [
       {
-        "laji": "kertomus",
+        "laji": "resepti",
+        "ohje": "Kokoa resepti.",
+        "reseptikuva": "door_16_resepti",
+        "palat": [
+          {
+            "nimi": "yläreuna",
+            "muoto": "polygon(0% 0%, 62% 0%, 58% 34%, 0% 44%)"
+          },
+          {
+            "nimi": "revitty kulma",
+            "muoto": "polygon(62% 0%, 100% 0%, 100% 38%, 58% 34%)"
+          },
+          {
+            "nimi": "vasen alareuna",
+            "muoto": "polygon(0% 44%, 58% 34%, 52% 100%, 0% 100%)"
+          },
+          {
+            "nimi": "oikea alareuna",
+            "muoto": "polygon(58% 34%, 100% 38%, 100% 100%, 52% 100%)"
+          }
+        ],
+        "sanat": {
+          "kaaro": "Revennyt paperikäärö",
+          "pala": "Reseptin pala: {N}",
+          "paikka": "Paikka käärössä: {N}"
+        },
+        "vastaukset": {
+          "alku": "Pahvi levitti käärön pöydälle.",
+          "valitseEnsin": "Valitse ensin pala.",
+          "eiIstunut": "Pala ei istunut tähän.",
+          "istui": "Pala istui paikalleen.",
+          "kaikki": "Käärö on kokonainen."
+        },
         "kuittaus": "Tarina jatkuu."
       }
     ],

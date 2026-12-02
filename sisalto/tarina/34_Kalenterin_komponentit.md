@@ -33,8 +33,11 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 |---|---|---|
 | `0` | 1 | `.arkki__sulku button` |
 | `.54rem` | 1 | `.todisteet__lokero .todiste` |
+| `.58rem` | 1 | `.kuvapuuttuu` |
 | `.62rem` | 1 | `.todiste` |
-| `.78rem` | 2 | `.vaaka__kuppi .tayte__arvo`, `.todisteet__teksti` |
+| `.68rem` | 1 | `.aikajana__paat` |
+| `.72rem` | 1 | `.vaaka__kuppi .tayte__arvo` |
+| `.78rem` | 1 | `.todisteet__teksti` |
 | `1em` | 1 | `.kyltti__rivi--painettu` |
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
 | `9px` | 1 | `.luukku--lukossa .luukku__nro` |
@@ -120,5 +123,8 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ## 6 · Poikkeamat säännöistä
 
-Ei poikkeamia.
+⚠️ 2 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
+
+- `.resepti__aukko` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.resepti__palakuva` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 

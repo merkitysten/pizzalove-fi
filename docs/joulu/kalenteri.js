@@ -2201,6 +2201,8 @@ function koeAjo() {
     vaite(sydanMitattu, 'luukun 19 sydänpizzaa ei mitattu kertaakaan');
     vaite(hyllyMitattu, 'luukun 21 hyllyjä ei mitattu kertaakaan');
     vaite(todisteMitattu, 'luukun 23 todisteita ei mitattu kertaakaan');
+    vaite(valokuvaMitattu, 'luukun 14 valokuvia ei mitattu kertaakaan');
+    vaite(reseptiMitattu, 'luukun 16 reseptia ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
@@ -2598,6 +2600,8 @@ function koeAjo() {
   var sydanMitattu = false;
   var hyllyMitattu = false;
   var todisteMitattu = false;
+  var valokuvaMitattu = false;
+  var reseptiMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -3340,6 +3344,141 @@ function koeAjo() {
         vaite(!!omaValinta,
               'luukku ' + paiva + ': lyhdyn kantajaa ei voi valita');
         (omaValinta || uudet('.todisteet__valinnat .valinta')[0]).click();
+        tehty = true;
+      }
+      else { tehty = true; }
+    }
+    else if (sisus.querySelector('.aikajana__paikka')) {
+      /* Luukku 14: jarjesta nelja kuvaa, sitten etsi sama kulma jokaisesta.
+         Kaksi vaihetta, joten kaksi eri mittausta samassa haarassa. */
+      var kuvat14 = uudet('.valokuvat__pakka .valokuva');
+      var paikat14 = Array.prototype.slice.call(sisus.querySelectorAll('.aikajana__paikka'));
+      var pisteet14 = uudet('.kulmapiste');
+      var vaihe14 = nyky.valokuvaVaihe || 0;
+      var ika = function (n) { return parseInt(n.getAttribute('data-ika'), 10); };
+
+      if (vaihe14 === 0) {
+        valokuvaMitattu = true;
+        vaite(kuvat14.length === 4,
+              'luukku ' + paiva + ': valokuvia ei ole nelja (' + kuvat14.length + ')');
+        vaite(paikat14.length === 4,
+              'luukku ' + paiva + ': aikajanalla ei ole nelja paikkaa (' + paikat14.length + ')');
+        vaite(sisus.querySelectorAll('.aikajana__paikka--taynna').length === 0,
+              'luukku ' + paiva + ': aikajanalla on kuvia ennen lapsen napautusta');
+        /* Kulmaa ei saa voida etsia ennen kuin kuvat ovat jarjestyksessa:
+           jarjestys on se, joka tekee toistuvasta kulmasta havainnon. */
+        vaite(pisteet14.length === 0,
+              'luukku ' + paiva + ': kulmia voi etsia ennen jarjestamista');
+        /* ⚠️ TAHALLAAN VAARA KUVA ENSIN: ainoa kohta, jossa maailma
+           kieltaytyy — ja siksi ainoa paikka, jossa «vaarin» voisi livahtaa. */
+        var vaara14 = kuvat14.filter(function (n) { return ika(n) !== 1; })[0];
+        vaara14.click();
+        var pal14 = sisus.querySelector('.palaute');
+        vaite(pal14 && pal14.textContent.length > 3,
+              'luukku ' + paiva + ': vaara kuva ei sano mitaan');
+        vaite(pal14 && pal14.textContent.toLowerCase().indexOf('vaarin') < 0
+              && pal14.textContent.toLowerCase().indexOf('v\u00e4\u00e4rin') < 0,
+              'luukku ' + paiva + ': vaarasta kuvasta sanotaan «vaarin»: '
+              + (pal14 || {}).textContent);
+        vaite(sisus.querySelectorAll('.aikajana__paikka--taynna').length === 0,
+              'luukku ' + paiva + ': vaara kuva jai aikajanalle');
+        nyky.valokuvaVaihe = 1;
+        tehty = true;
+      }
+      else if (vaihe14 === 1) {
+        for (var i14 = 1; i14 <= 4; i14++) {
+          var oikea14 = uudet('.valokuvat__pakka .valokuva').filter(function (n) {
+            return ika(n) === i14;
+          })[0];
+          if (oikea14) oikea14.click();
+        }
+        vaite(sisus.querySelectorAll('.aikajana__paikka--taynna').length === 4,
+              'luukku ' + paiva + ': oikea jarjestys ei tayttanyt aikajanaa ('
+              + sisus.querySelectorAll('.aikajana__paikka--taynna').length + ')');
+        /* Jarjestys luetaan DOMista: paikka 1 on vanhin. */
+        var jarjestys14 = Array.prototype.slice
+          .call(sisus.querySelectorAll('.aikajana__paikka'))
+          .map(function (x) { return x.classList.contains('aikajana__paikka--taynna'); });
+        vaite(jarjestys14.every(function (x) { return x; }),
+              'luukku ' + paiva + ': aikajanalle jai tyhja paikka');
+        vaite(uudet('.kulmapiste').length === 4,
+              'luukku ' + paiva + ': kulmaa ei voi etsia jarjestamisen jalkeen ('
+              + uudet('.kulmapiste').length + ')');
+        nyky.valokuvaVaihe = 2;
+        tehty = true;
+      }
+      else if (vaihe14 === 2) {
+        var p14 = uudet('.kulmapiste');
+        p14.forEach(function (x) { x.click(); });
+        vaite(sisus.querySelectorAll('.kulmapiste--loydetty').length === 4,
+              'luukku ' + paiva + ': kaikki kulmat eivat merkity loydetyiksi ('
+              + sisus.querySelectorAll('.kulmapiste--loydetty').length + ')');
+        nyky.valokuvaVaihe = 3;
+        tehty = true;
+      }
+      else { tehty = true; }
+    }
+    else if (sisus.querySelector('.resepti__pala')) {
+      /* Luukku 16: valitse pala, napauta paikkaa. Sama koneisto kuin 23,
+         mutta tassa on oikea paikka — joten tassa on myos kieltaytyminen. */
+      var palat16 = uudet('.resepti__palat .resepti__pala');
+      var aukot16 = Array.prototype.slice.call(sisus.querySelectorAll('.resepti__aukko'));
+      var vaihe16 = nyky.reseptiVaihe || 0;
+      var nro16 = function (n) { return parseInt(n.getAttribute('data-pala'), 10); };
+
+      if (vaihe16 === 0) {
+        reseptiMitattu = true;
+        vaite(palat16.length >= 3,
+              'luukku ' + paiva + ': reseptin paloja on alle kolme (' + palat16.length + ')');
+        vaite(aukot16.length === palat16.length,
+              'luukku ' + paiva + ': paikkoja ja paloja ei ole yhta monta ('
+              + aukot16.length + ' vs. ' + palat16.length + ')');
+        vaite(sisus.querySelectorAll('.resepti__aukko--taytetty').length === 0,
+              'luukku ' + paiva + ': kaarossa on paloja ennen lapsen napautusta');
+        /* Jokaisella palalla on oma muoto: ilman sita kokoaminen olisi arvausta. */
+        var muodot16 = aukot16.map(function (x) { return x.style.clipPath; });
+        vaite(muodot16.every(function (m) { return m && m.indexOf('polygon') === 0; }),
+              'luukku ' + paiva + ': paikalla ei ole omaa muotoa');
+        vaite(muodot16.filter(function (m, j) { return muodot16.indexOf(m) === j; }).length
+              === muodot16.length,
+              'luukku ' + paiva + ': kahdella paikalla on sama muoto');
+        /* ⚠️ Paikka ilman valintaa: kertooko se mita tehda? */
+        aukot16[0].querySelector('button').click();
+        var pa16 = sisus.querySelector('.palaute');
+        vaite(pa16 && pa16.textContent.length > 3,
+              'luukku ' + paiva + ': paikan napautus ilman palaa ei sano mitaan');
+        /* ⚠️ TAHALLAAN VAARA PAIKKA. */
+        palat16[0].click();
+        var vaaraAukko = aukot16.filter(function (x) { return nro16(x) !== nro16(palat16[0]); })[0];
+        vaaraAukko.querySelector('button').click();
+        var pb16 = sisus.querySelector('.palaute');
+        vaite(pb16 && pb16.textContent.toLowerCase().indexOf('v\u00e4\u00e4rin') < 0,
+              'luukku ' + paiva + ': vaarasta palasta sanotaan «vaarin»: '
+              + (pb16 || {}).textContent);
+        vaite(sisus.querySelectorAll('.resepti__aukko--taytetty').length === 0,
+              'luukku ' + paiva + ': vaara pala jai kaaroon');
+        /* ⚠️ Valinta ei nollaudu kieltaytymisesta: lapsi saa kokeilla
+           seuraavaa paikkaa napauttamatta palaa uudelleen. */
+        vaite(!!sisus.querySelector('.resepti__pala--valittu'),
+              'luukku ' + paiva + ': valinta nollautui vaarasta paikasta');
+        nyky.reseptiVaihe = 1;
+        tehty = true;
+      }
+      else if (vaihe16 === 1) {
+        palat16.forEach(function (n) {
+          n.click();
+          var oma = aukot16.filter(function (x) { return nro16(x) === nro16(n); })[0];
+          if (oma) oma.querySelector('button').click();
+        });
+        vaite(sisus.querySelectorAll('.resepti__aukko--taytetty').length === palat16.length,
+              'luukku ' + paiva + ': kaaro ei tayttynyt oikeista paloista ('
+              + sisus.querySelectorAll('.resepti__aukko--taytetty').length + ')');
+        /* ⛔ Resepti ei saa kertoa luukun 17 kaannetta. */
+        var t16 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '')
+          .toLowerCase();
+        vaite(t16.indexOf('t\u00e4ytett\u00e4') < 0 && t16.indexOf('ananas') < 0,
+              'luukku ' + paiva + ': vuoro kertoo sen, minka luukku 17 paljastaa');
+        nyky.reseptiVaihe = 2;
         tehty = true;
       }
       else { tehty = true; }
