@@ -422,6 +422,17 @@ Lähde on lukukäsikirjoitus (Claude Docs); `kasikirjoitus.md` päivitetty sen m
 - Äänitetty 2.12. (00071 ja 00073), pilkottu ja käsitelty: `luukku-03-a/-b/-koukku.m4a` ja `luukku-04-a/-b/-koukku.m4a` kalenterikansion `aanet/`issa. Code liittää ne kuten luukkujen 1 ja 2 äänet.
 - Marko muokkasi tekstiä äänittäessään (klo 14–15.30); `kasikirjoitus.md` päivitetty dokumentin mukaan: mm. "Huhu kertoi, että Pahvi asui…", "Kukaan tehtaassa ei tiennyt Pahvista oikeasti yhtään mitään.", apina leikkasi pizzoja neljäs-, kahdeksas- ja kuudestoistaosiin, "Kaksikymmentäkahdeksan pizzaa!", apina on unohtanut holvin oven avauskoodin. "Pizzakassakaappi" on nyt "pizzaholvi" (Marko luki niin); luukun 4 lisätehtävän nappi "Lisätehtävä: Avaa pizzaholvi", ohje "Pizzamiljonääri on unohtanut holvin avauskoodin. Käännä nuppia ja avaa holvi.", kuittaus "Avasit pizzaholvin."
 
+**P46. Kuvat tilattu ja tehty 2.12. (koordinaattori, ChatGPT:n kalenteriketju). Codelle: aja `tarina.py`, niin webp-muunnokset syntyvät.**
+Kaikki kalenterikansion `kuvitukset/`issa. Raakaversiot `kuvitukset/_raakaosat/`, hylätyt `kuvitukset/vanhat_versiot/`.
+- **Vaihekuvat 20–24:** `door_20.png` … `door_24.png` (1024×1536). Tarkistettu tarinaa vasten: reessä 8 hyllyä (4+4), jouluaattona reessä 10 laatikkoa (5+5), lyhty roikkuu keulassa, luukussa 23 ei violettia savua.
+- **Luukku 9:** `door_09_sieni_kuivunut.png` 512², läpinäkyvä, sama koko ja kuvakulma kuin `tayte_08_herkkusieni`. Sieni-murut-kuvaa ei tehty, koska koodi ei käytä sitä.
+- **Luukku 11:** `door_11_vaaka.png` (jalusta) ja `door_11_vipu.png` (palkki + vadit), molemmat 1000×800 = 5:4, läpinäkyvä. Kiertopiste on molemmissa tasan keskellä (500, 400): jalustan akseli ja palkin sydänmedaljonki osuvat siihen. Mitatut vatien keskikohdat vipukuvassa: vasen (178, 640) ja oikea (822, 640) eli **kupit: vasen [18, 79], oikea [82, 79]** (nyt datassa [18, 70], joka osuu ketjuihin). Vadit ovat vipukuvassa, joten ne kallistuvat palkin mukana; kuppien vastakierto pitää täytteet pystyssä.
+- **Luukku 12:** `door_12_venttiili.png` (runko: kultainen laippa, 8 pulttia, puolat) ja `door_12_vipu.png` (punainen vipu vaakasuorassa), 512², läpinäkyvä, napa tasan keskellä. Vaakasuora = kiinni, pysty = auki, kuten Coden CSS. Ei sulamista eikä värimuutosta (Coden ratkaisu jää).
+- **Luukku 8 (sääntö 7b):** `door_08_pala.png` 1024², läpinäkyvä: kuvituksen tyylinen pizzapala, kärki alhaalla keskellä, rapea reuna ylhäällä, sydäntomaatti keskellä, symmetrinen. Korvaa SVG-kiilan täytön (`jako__pala`): kuva kahtena puolikkaana leikkausviivan mukaan (clipPath), viiva ja kahva voivat jäädä koodiksi. Alfa-rajat 1024-kuvassa: x 79–942, y 31–993.
+- **Luukku 7 (sääntö 7b):** `door_07_paperi.png` (1086×1448, läpinäkyvä): kellastunut viivoitettu paperinpuolikas, oikea reuna revitty, viisi vaakaviivaa, ei tekstiä. Koodi kirjoittaa päivät viivoille nykyisen laatikon tilalle.
+- Ruututekstien viivat (Coden tehtäväksi, koska tiedosto oli Coden työn alla): "En löydä — näytä mistä etsiä" → "En löydä, näytä mistä etsiä"; "Vedä pala pizzaan — tai napauta palaa ja sitten pizzaa." → "Vedä pala pizzaan tai napauta ensin palaa ja sitten pizzaa."
+- Vielä tilaamatta (35_-listan mukaan): luukku 14 valokuvat + pahvinkulma, 15 lautanen, 18 lukot/säkit, 19 sydänpohja, 21 hylly/paketti.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
