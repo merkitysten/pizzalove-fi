@@ -163,12 +163,26 @@
       "kerrallaan tehty tarkistus hyvaksyisi myos vaaran jarjestyksen."
     ],
     "2": {
-      "ala": [0.555, 0.1, 0.885, 0.205],
+      "ala": [
+        0.555,
+        0.1,
+        0.885,
+        0.205
+      ],
       "kallistus": -8,
       "rivit": [
-        { "teksti": "JOULUPIZZAA", "tyyli": "painettu" },
-        { "teksti": "EI VOIDA", "tyyli": "painettu" },
-        { "teksti": "VALMISTAA.", "tyyli": "painettu" }
+        {
+          "teksti": "JOULUPIZZAA",
+          "tyyli": "painettu"
+        },
+        {
+          "teksti": "EI VOIDA",
+          "tyyli": "painettu"
+        },
+        {
+          "teksti": "VALMISTAA.",
+          "tyyli": "painettu"
+        }
       ]
     }
   },
@@ -238,16 +252,66 @@
           "kuittaus": "Löysit kaikki kymmenen valokiveä!",
           "lyhty": "lyhty-tyhja.webp",
           "piilossa": [
-            { "arvo": 1, "x": 0.105, "y": 0.868, "vihje": "Jotain kimaltaa oliivilaatikossa." },
-            { "arvo": 2, "x": 0.215, "y": 0.285, "vihje": "Jotain kimaltaa tomaattisäkkien välissä." },
-            { "arvo": 3, "x": 0.115, "y": 0.625, "vihje": "Jotain kimaltaa ananaspalojen päällä." },
-            { "arvo": 4, "x": 0.365, "y": 0.873, "vihje": "Jotain kimaltaa sinihomejuuston laatikossa." },
-            { "arvo": 5, "x": 0.515, "y": 0.245, "vihje": "Jotain kimaltaa putkessa katkarapujen luona." },
-            { "arvo": 6, "x": 0.8, "y": 0.465, "vihje": "Jotain kimaltaa munakoisojen vieressä." },
-            { "arvo": 7, "x": 0.93, "y": 0.45, "vihje": "Jotain kimaltaa rucolan lehdissä." },
-            { "arvo": 8, "x": 0.795, "y": 0.525, "vihje": "Jotain kimaltaa herkkusienisäkin reunalla." },
-            { "arvo": 9, "x": 0.8, "y": 0.7, "vihje": "Jotain kimaltaa kinkkusäkin kulmassa." },
-            { "arvo": 10, "x": 0.915, "y": 0.862, "vihje": "Jotain kimaltaa kalalaatikossa." }
+            {
+              "arvo": 1,
+              "x": 0.105,
+              "y": 0.868,
+              "vihje": "Jotain kimaltaa oliivilaatikossa."
+            },
+            {
+              "arvo": 2,
+              "x": 0.215,
+              "y": 0.285,
+              "vihje": "Jotain kimaltaa tomaattisäkkien välissä."
+            },
+            {
+              "arvo": 3,
+              "x": 0.115,
+              "y": 0.625,
+              "vihje": "Jotain kimaltaa ananaspalojen päällä."
+            },
+            {
+              "arvo": 4,
+              "x": 0.365,
+              "y": 0.873,
+              "vihje": "Jotain kimaltaa sinihomejuuston laatikossa."
+            },
+            {
+              "arvo": 5,
+              "x": 0.515,
+              "y": 0.245,
+              "vihje": "Jotain kimaltaa putkessa katkarapujen luona."
+            },
+            {
+              "arvo": 6,
+              "x": 0.8,
+              "y": 0.465,
+              "vihje": "Jotain kimaltaa munakoisojen vieressä."
+            },
+            {
+              "arvo": 7,
+              "x": 0.93,
+              "y": 0.45,
+              "vihje": "Jotain kimaltaa rucolan lehdissä."
+            },
+            {
+              "arvo": 8,
+              "x": 0.795,
+              "y": 0.525,
+              "vihje": "Jotain kimaltaa herkkusienisäkin reunalla."
+            },
+            {
+              "arvo": 9,
+              "x": 0.8,
+              "y": 0.7,
+              "vihje": "Jotain kimaltaa kinkkusäkin kulmassa."
+            },
+            {
+              "arvo": 10,
+              "x": 0.915,
+              "y": 0.862,
+              "vihje": "Jotain kimaltaa kalalaatikossa."
+            }
           ]
         }
       }
@@ -338,9 +402,18 @@
           "aukikuva": "door_04_lisatehtava_kaappi_auki",
           "lovia": 16,
           "yhdistelma": [
-            { "suunta": "vasen", "naksauksia": 4 },
-            { "suunta": "oikea", "naksauksia": 8 },
-            { "suunta": "vasen", "naksauksia": 16 }
+            {
+              "suunta": "vasen",
+              "naksauksia": 4
+            },
+            {
+              "suunta": "oikea",
+              "naksauksia": 8
+            },
+            {
+              "suunta": "vasen",
+              "naksauksia": 16
+            }
           ],
           "vihje": "Muistatko, mihin paloihin apina leikkasi pizzansa?",
           "auki": [
@@ -433,17 +506,42 @@
     ],
     "9": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "sienet",
+        "ohje": "Anna sienet pizzoille.",
+        "sienia": 20,
+        "kuivuneet": [
+          2,
+          6,
+          11,
+          15,
+          18
+        ],
+        "pizzoja": 5,
+        "perPizza": 3,
+        "tayte": 8,
+        "kuivunutkuva": "door_09_sieni_kuivunut",
+        "vastaukset": {
+          "alku": "Napauta sientä, niin se menee odottavalle pizzalle.",
+          "kuivunut": "Tämä sieni on kuivunut. Sitä ei voi käyttää.",
+          "kesken": "Napauta seuraavaa sientä.",
+          "valmis": "Ne riittivät! Jokainen pizza sai sienensä."
+        },
+        "kuittaus": "Jaoit sienet odottaville pizzoille.",
+        "kuittausApu": "Kokki jakoi sienet."
       }
     ],
     "10": [
       {
         "laji": "toive",
         "ohje": "Tee laatikolle se pizza, jota se toivoi.",
-        "toivotut": [3, 7],
+        "toivotut": [
+          3,
+          7
+        ],
         "tavoite": 10,
-        "robotti": [10],
+        "robotti": [
+          10
+        ],
         "robotinNimi": "Robotin pizza",
         "laatikonNimi": "Laatikon pizza",
         "vastaukset": {
@@ -456,14 +554,71 @@
     ],
     "11": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "vaaka",
+        "ohje": "Aseta täytteitä vaa'an toiselle puolelle.",
+        "tavoite": 10,
+        "robotinTayte": 10,
+        "jalustakuva": "door_11_vaaka",
+        "vipukuva": "door_11_vipu",
+        "kupit": {
+          "vasen": [
+            18,
+            70
+          ],
+          "oikea": [
+            82,
+            70
+          ]
+        },
+        "summaSana": "Summa",
+        "luvut": [
+          "YKSI",
+          "KAKSI",
+          "KOLME",
+          "NELJÄ",
+          "VIISI",
+          "KUUSI",
+          "SEITSEMÄN",
+          "KAHDEKSAN",
+          "YHDEKSÄN",
+          "KYMMENEN"
+        ],
+        "plus": "PLUS",
+        "vastaukset": {
+          "alku": "Napauta täytteitä vaa'an tyhjälle puolelle.",
+          "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
+          "yli": "Vaaka painui toiselle puolelle.",
+          "tasapaino": ""
+        },
+        "kuittaus": "Sait vaa'an tasapainoon.",
+        "kuittausApu": "Poksi sai vaa'an tasapainoon."
       }
     ],
     "12": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "venttiilit",
+        "ohje": "Avaa lämpöventtiilejä.",
+        "venttiileja": 12,
+        "tarve": 9,
+        "aukiAlussa": [
+          1,
+          4,
+          7,
+          10
+        ],
+        "runkokuva": "door_12_venttiili",
+        "vipukuva": "door_12_vipu",
+        "sanat": {
+          "kiinni": "Lämpöventtiili, kiinni",
+          "auki": "Lämpöventtiili, auki"
+        },
+        "vastaukset": {
+          "alku": "Napauta venttiiliä, niin sen vipu kääntyy.",
+          "kesken": "",
+          "valmis": ""
+        },
+        "kuittaus": "Avasit lämpöventtiilit.",
+        "kuittausApu": "Basso avasi lämpöventtiilit."
       }
     ],
     "13": [

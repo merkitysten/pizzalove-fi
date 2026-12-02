@@ -1015,6 +1015,22 @@ body{
 .lukko__repliikki{margin-top:10px;font-size:15px;line-height:1.5;
   font-weight:600;text-align:center}
 
+/* ---------- luukku 9: riittavatko sienet ---------- */
+/* ⚠️ Kuivunut sieni ei ole himmennetty tuore vaan oma kuvansa: ero on
+   muodossa eikä sävyssä, kuten kuvituksessakin. */
+.hylly{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;
+  padding:9px 7px;border-radius:14px;background:#f6efe2}
+.sieni{border:0;background:none;padding:3px;line-height:0;cursor:pointer;
+  border-radius:10px;transition:opacity .2s ease,transform .2s ease}
+.sieni__kuva{width:30px;height:30px;object-fit:contain;display:block}
+.sieni--annettu{opacity:.2;transform:scale(.8);cursor:default}
+.sieni--kuivunut{cursor:default}
+.sieni--huomattu{box-shadow:inset 0 0 0 2px var(--oranssi)}
+.odottajat{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:12px}
+.odottajat .pohja--mini{width:58px}
+.pohja--vuorossa{box-shadow:0 0 0 3px var(--oranssi)}
+.odottajat-sailo:empty{display:none}
+
 /* ---------- luukku 17: kahden tayteen parit ---------- */
 /* ⚠️ Vain tehdyt parit, ei tyhjiä paikkoja: tyhjät paikat kertoisivat
    luvun, jonka luukku 18 paljastaa. */
@@ -1385,3 +1401,79 @@ button,input,select,textarea{font-family:inherit}
    kuvan alla. */
 .tekijanoikeus{margin:6px 0 0;text-align:center;
   font-size:11.5px;line-height:1.4;letter-spacing:.02em;color:#8a7f6d}
+
+/* ------------------------------------------------- luukku 11 · pizzavaaka */
+/* ⚠️ VIPU KIERTYY, JALUSTA EI. Molemmat ovat kuvitusta; koodi asettaa vain
+   kiertokulman ja kuppien sisällön. Kuppien paikat tulevat datasta
+   (`kupit`), koska ne mitataan vipukuvasta. */
+.vaaka {
+  position: relative;
+  width: min(300px, 86%);
+  margin: 10px auto 4px;
+  aspect-ratio: 5 / 4;
+}
+.vaaka__jalusta,
+.vaaka__vipukuva { width: 100%; display: block; }
+.vaaka__jalusta { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+.vaaka__vipu {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transition: transform .45s cubic-bezier(.34, 1.3, .64, 1);
+}
+.vaaka__kuppi {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  width: 30%;
+  min-height: 34px;
+  transform: translate(-50%, -50%);
+  transition: transform .45s cubic-bezier(.34, 1.3, .64, 1);
+}
+.vaaka__kuppi .tayte__arvo {
+  position: static;
+  font-size: .78rem;
+}
+.vaaka--tasapainossa .vaaka__vipukuva { filter: drop-shadow(0 0 7px #ffd98a); }
+
+/* --------------------------------------------- luukku 12 · lämpöventtiilit */
+/* ⚠️ RUNKO JA VIPU OVAT ERI KUVAT: vipu kiertyy neljänneskäännöksen, ja
+   vaakasuora vipu on kiinni. Väri ei kerro tilaa — asento kertoo. */
+.venttiilit {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: min(320px, 92%);
+  margin: 10px auto 6px;
+}
+.venttiili {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.venttiili:disabled { cursor: default; }
+.venttiili__runko,
+.venttiili__vipu {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.venttiili__vipu {
+  transform-origin: 50% 50%;
+  transition: transform .4s cubic-bezier(.34, 1.3, .64, 1);
+}
+.venttiili--auki .venttiili__vipu { transform: rotate(-90deg); }
+.venttiilit--uuni { animation: venttiiliUuni .9s ease-out; }
+@keyframes venttiiliUuni {
+  0%   { filter: none; }
+  40%  { filter: drop-shadow(0 0 10px #ffb45e) brightness(1.12); }
+  100% { filter: none; }
+}

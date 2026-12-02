@@ -127,6 +127,14 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
     return;
   }
   var luku = tapa !== 'tiheys';
+  /* ⚠️ KOLMAS TAPA `'kappale'`: YKSI PALA PER RIVIÄ — pizza, jonka
+     täytteet voi LASKEA (luukku 9: kolme herkkusientä). Kumpikaan muu tapa
+     ei kelpaa siihen: `'luku'` piirtäisi täytteen ARVON verran paloja
+     (herkkusieni 8 → 24 palaa kolmesta sienestä) ja `'tiheys'` täyttää
+     pizzan runsaaksi (3 → 36 palaa). Kummassakin lapsi näkisi pizzan,
+     jonka sieniä ei voi laskea — ja juuri se laskeminen on luukun tehtävä.
+     Koon kaava on `luku`-tilan, koska määrä on täällä nimenomaan väite. */
+  var kappale = tapa === 'kappale';
   /* ⚠️ TIHEYSTILASSA PIZZAN ON TÄYTYTTÄVÄ, KUN TÄYTTEITÄ LISÄTÄÄN (Marko
      1.12.2026: «saisi tulla vielä runsaamman näköiseksi … ei sotkuinen,
      mutta täydempi»).
@@ -150,7 +158,7 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
   arvot.forEach(function (arvo) {
     var t = taytteet.filter(function (x) { return x.arvo === arvo; })[0];
     if (!t) return;
-    var maara = luku ? t.arvo : perTayte;
+    var maara = kappale ? 1 : (luku ? t.arvo : perTayte);
     for (var i = 0; i < maara; i++) palat.push(t);
   });
   if (!palat.length) return;
@@ -205,8 +213,9 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
     pohja.appendChild(pala);
   });
 
-  pohja.setAttribute('aria-label', 'Pizzassa on ' + arvot.length + ' täytettä ('
-    + palat.length + ' palaa)');
+  pohja.setAttribute('aria-label', kappale
+    ? 'Pizzassa on ' + palat.length + ' täytettä'
+    : 'Pizzassa on ' + arvot.length + ' täytettä (' + palat.length + ' palaa)');
 }
 
 /* Vieritettävä etsintäkuva. ⚠️ Tietokoneella myös hiirellä raahaamalla:
@@ -1910,6 +1919,126 @@ TEHTAVAT.toive = function (paikka, o, luukku, valmis, apu) {
   paivita();
 };
 
+/* ----------------------------------- 9 · riittävätkö sienet */
+/* ⚠️ VASTAUS SYNTYY SIITÄ, ETTÄ HYLLY TYHJENEE JUURI JA JUURI. Viisitoista
+   käyttökelpoista sientä ja viisi pizzaa, joista jokainen tarvitsee kolme —
+   se riittää tasan. ⛔ Siksi ruudulla ei ole laskuria eikä «jäljellä N»:
+   lapsi näkee hyllyn tyhjenevän samalla kun viimeinen pizza täyttyy.
+   ⚠️ KUIVUNUT SIENI JÄÄ HYLLYYN. Jos se katoaisi napautuksesta, hylly
+   tyhjenisi kokonaan eikä ero käyttökelpoisen ja kuivuneen välillä näkyisi
+   lopussa. Nyt viisi kuivunutta jää paikalleen — ne ovat se, mikä ei
+   riittänyt.
+   ⚠️ ERO ON MUODOSSA EIKÄ SÄVYSSÄ (mitattu kuvituksesta): tuore on sileä
+   kupu, kuivunut ryppyinen. Siksi kuivunut on oma kuvansa eikä himmennetty
+   tuore — himmennys olisi koodilla piirretty ero. */
+TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
+  var PER = o.perPizza || 3;
+  var kuivuneet = o.kuivuneet || [];
+  var maara = o.sienia || 20;
+  var pizzoja = o.pizzoja || 5;
+  var kaytetty = [];                 // indeksit, jotka on annettu pizzalle
+  var tayttyneet = 0;
+  var ohi = false;
+  var palaute = palauteKentta(paikka);
+
+  var tuore = apu.taytteet.filter(function (t) { return t.arvo === (o.tayte || 8); })[0];
+
+  var hylly = e('div', 'hylly');
+  var sienet = [];
+  for (var i = 0; i < maara; i++) {
+    (function (nro) {
+      var kuivunut = kuivuneet.indexOf(nro) >= 0;
+      var n = e('button', 'sieni' + (kuivunut ? ' sieni--kuivunut' : ''));
+      n.type = 'button';
+      n.setAttribute('aria-label', kuivunut ? 'Kuivunut herkkusieni' : 'Herkkusieni');
+      if (kuivunut) {
+        /* ⚠️ TILATTU MUTTA SAAPUMATON KUVA: `tarina.py` korvaa arvon
+           webp-nimellä vasta kun lähdekuva on olemassa, ja huutaa siihen
+           asti. Siihen asti osoitetaan silti SIIHEN nimeen, jonka kuva saa
+           — jolloin tehtävä toimii sinä hetkenä kun kuva saapuu, eikä
+           kukaan joudu muistamaan tätä kohtaa. */
+        var kuva = e('img', 'sieni__kuva');
+        kuva.src = 'kuvat/' + (/\.webp$/.test(o.kuivunutkuva || '')
+                               ? o.kuivunutkuva : 'luukku-09-kuivunut.webp');
+        kuva.alt = '';
+        n.appendChild(kuva);
+      } else if (tuore) {
+        n.appendChild(tayteKuva(tuore, 30));
+      }
+      n.addEventListener('click', function () {
+        if (ohi) return;
+        if (kuivunut) {
+          n.classList.add('sieni--huomattu');
+          kerro(palaute, o.vastaukset.kuivunut);
+          return;
+        }
+        if (n.classList.contains('sieni--annettu')) return;
+        anna(n, nro);
+      });
+      sienet.push(n);
+      hylly.appendChild(n);
+    })(i);
+  }
+  paikka.appendChild(hylly);
+
+  var pizzat = [];
+  var rivi = e('div', 'odottajat');
+  for (var j = 0; j < pizzoja; j++) {
+    var p = pizzaPohja('pohja--mini');
+    p.setAttribute('aria-label', 'Pizza odottaa sieniä');
+    rivi.appendChild(p);
+    pizzat.push({ pohja: p, maara: 0 });
+  }
+  paikka.appendChild(rivi);
+  var sailo = e('div', 'odottajat-sailo sailyta');
+  paikka.appendChild(sailo);
+
+  function aktiivinen() {
+    for (var k = 0; k < pizzat.length; k++) {
+      if (pizzat[k].maara < PER) return pizzat[k];
+    }
+    return null;
+  }
+
+  function merkitse() {
+    var a = aktiivinen();
+    pizzat.forEach(function (x) {
+      x.pohja.classList.toggle('pohja--vuorossa', x === a && !ohi);
+    });
+  }
+
+  function anna(nappi, nro) {
+    var a = aktiivinen();
+    if (!a) return;
+    nappi.classList.add('sieni--annettu');
+    nappi.disabled = true;
+    kaytetty.push(nro);
+    a.maara += 1;
+    /* Palojen määrä = annettujen sienten määrä: pizzan voi laskea kuvasta. */
+    var arvot = [];
+    for (var m = 0; m < a.maara; m++) arvot.push(o.tayte || 8);
+    levitaPohjalle(a.pohja, apu.taytteet, arvot, 23 + pizzat.indexOf(a) * 9, 'kappale');
+    if (a.maara === PER) tayttyneet += 1;
+    merkitse();
+    if (tayttyneet < pizzoja) {
+      kerro(palaute, o.vastaukset.kesken || '');
+      return;
+    }
+    ohi = true;
+    merkitse();
+    /* ⚠️ VALMIIT PIZZAT JÄÄVÄT KUITTAUKSEEN, HYLLY EI. Viisi täyttä pizzaa
+       on se, mitä lapsi sai aikaan; kaksikymmentä nappia kuittauksessa olisi
+       vain melua. (`tiivistaVuoro` siirtää `.sailyta`-osat kuittaukseen ja
+       poistaa niiden nappien toiminnan.) */
+    sailo.appendChild(rivi);
+    kerro(palaute, o.vastaukset.valmis, true);
+    setTimeout(valmis, 1600);
+  }
+
+  merkitse();
+  kerro(palaute, o.vastaukset.alku || '');
+};
+
 /* ------------------------------- 17 · kaksi täytettä, monta pizzaa */
 /* ⚠️ TÄMÄ VUORO EI TIEDÄ VASTAUSTA EIKÄ SAA TIETÄÄ. Käsikirjoitus sanoo
    sen itse: «Vastausta ei paljasteta tässä luukussa. Tarinan oma vastaus
@@ -1921,6 +2050,203 @@ TEHTAVAT.toive = function (paikka, o, luukku, valmis, apu) {
    täytteet ovat erilaisia, eivät eriarvoisia.
    ⚠️ LOPETTAMINEN ON LAPSEN OMA: «Jatka tarinaa» ilmestyy ensimmäisen
    parin jälkeen, koska tehtävällä ei ole oikeaa määrää. */
+/* ------------------------------------------------- 11 · pizzavaaka
+
+   ⚠️ VAAKA ON KUVITUSTA KAHDESSA OSASSA (tyylisääntö 7b), kuten luukun 4
+   kassakaappi: jalusta on paikallaan ja VIPU kiertyy. Yksi kuva ei kelpaisi
+   — koko vaa'an kiertäminen kallistaisi myös jalustan, ja silloin kuva
+   näyttäisi kaatuvalta eikä punnitsevalta.
+
+   ⚠️ KUPPIEN PAIKAT OVAT DATAA, EI KOODIA (`kupit`). Ne mitataan vipukuvasta
+   sinä päivänä kun kuva saapuu; koodiin kirjoitettu arvaus olisi arvaus.
+
+   ⚠️ TÄYTTEET PIDETÄÄN PYSTYSSÄ vastakierrolla. Kallistuvan kupin mukana
+   kiertyvä kala näyttäisi putoavalta.
+
+   ⚠️ EI «PUUTTUU VIELÄ KOLME». Vaa'an asento ON se palaute: lapsi näkee
+   kummalla puolella on enemmän. Summa näkyy, koska 11 on laskuluukku (P2). */
+TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
+  var TAVOITE = o.tavoite || 10;
+  var valitut = [];
+  var ohi = false;
+  var palaute = palauteKentta(paikka);
+  var kupit = o.kupit || { vasen: [18, 70], oikea: [82, 70] };
+
+  var kehys = e('div', 'vaaka');
+  var jalusta = e('img', 'vaaka__jalusta');
+  jalusta.src = 'kuvat/' + (/\.webp$/.test(o.jalustakuva || '')
+                            ? o.jalustakuva : 'luukku-11-vaaka.webp');
+  jalusta.alt = '';
+  kehys.appendChild(jalusta);
+
+  var vipu = e('div', 'vaaka__vipu');
+  var vipukuva = e('img', 'vaaka__vipukuva');
+  vipukuva.src = 'kuvat/' + (/\.webp$/.test(o.vipukuva || '')
+                             ? o.vipukuva : 'luukku-11-vipu.webp');
+  vipukuva.alt = '';
+  vipu.appendChild(vipukuva);
+
+  function kuppi(nimi, paikkaProsentit) {
+    var k = e('div', 'vaaka__kuppi vaaka__kuppi--' + nimi);
+    k.style.left = paikkaProsentit[0] + '%';
+    k.style.top = paikkaProsentit[1] + '%';
+    vipu.appendChild(k);
+    return k;
+  }
+  var vasen = kuppi('vasen', kupit.vasen);
+  var oikea = kuppi('oikea', kupit.oikea);
+  kehys.appendChild(vipu);
+  paikka.appendChild(kehys);
+
+  /* Robotin oma puoli: kala, arvo kymmenen. Se on tarinan antama, ei lapsen. */
+  var robotti = apu.taytteet.filter(function (t) { return t.arvo === (o.robotinTayte || 10); })[0];
+  if (robotti) {
+    vasen.appendChild(tayteKuva(robotti, 44));
+    vasen.appendChild(e('span', 'tayte__arvo', String(robotti.arvo)));
+    vasen.setAttribute('aria-label', robotti.nimi + ', arvo ' + robotti.arvo);
+  }
+
+  var summa = e('p', 'summa');
+  paikka.appendChild(summa);
+
+  var taytteet = e('div', 'taytteet');
+  var napit = {};
+  apu.taytteet.forEach(function (t) {
+    var n = tayteNappi(t, true);
+    n.addEventListener('click', function () {
+      if (ohi) return;
+      var i = valitut.indexOf(t.arvo);
+      if (i >= 0) valitut.splice(i, 1); else valitut.push(t.arvo);
+      paivita();
+    });
+    napit[t.arvo] = n;
+    taytteet.appendChild(n);
+  });
+  paikka.appendChild(taytteet);
+
+  function lausekkeeksi(arvot) {
+    var luvut = o.luvut || [];
+    return arvot.map(function (a) { return luvut[a - 1] || String(a); })
+                .join(' ' + (o.plus || 'PLUS') + ' ');
+  }
+
+  function paivita() {
+    var s = valitut.reduce(function (a, b) { return a + b; }, 0);
+    apu.taytteet.forEach(function (t) {
+      var on = valitut.indexOf(t.arvo) >= 0;
+      napit[t.arvo].classList.toggle('tayte--valittu', on);
+      napit[t.arvo].setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    oikea.innerHTML = '';
+    valitut.forEach(function (arvo) {
+      var t = apu.taytteet.filter(function (x) { return x.arvo === arvo; })[0];
+      if (t) oikea.appendChild(tayteKuva(t, 30));
+    });
+    oikea.setAttribute('aria-label', s
+      ? 'Vaa’an toisella puolella arvo ' + s
+      : 'Vaa’an toinen puoli on tyhjä');
+    summa.textContent = (o.summaSana || 'Summa') + ': ' + s;
+
+    /* Kallistus: ero asteina, rajattu. Tasapaino on tasan nolla.
+
+       ⚠️ KULMA ON SUHTEELLINEN, EI KERROIN. Ensimmäinen versioni oli
+       `(s - TAVOITE) * 2,2` rajattuna 11 asteeseen — ja silloin kaikki
+       summat nollasta viiteen antoivat saman −11 asteen: lapsi lisäsi
+       täytteen eikä vaaka liikahtanut. Vaa'an asento on tämän tehtävän
+       ainoa palaute, joten sen on liikuttava joka napautuksesta. */
+    var kulma = Math.max(-11, Math.min(11, (s - TAVOITE) / TAVOITE * 11));
+    vipu.style.transform = 'rotate(' + kulma + 'deg)';
+    vasen.style.transform = 'translate(-50%,-50%) rotate(' + (-kulma) + 'deg)';
+    oikea.style.transform = 'translate(-50%,-50%) rotate(' + (-kulma) + 'deg)';
+    kehys.classList.toggle('vaaka--tasapainossa', s === TAVOITE);
+
+    if (s === TAVOITE) {
+      ohi = true;
+      apu.taytteet.forEach(function (t) { napit[t.arvo].disabled = true; });
+      /* Lausekkeen muoto on PIZZ-0:n: isoin kirjaimin ja sanoina. */
+      if (apu.tallennaLauseke) {
+        apu.tallennaLauseke(lausekkeeksi(valitut.slice()
+          .sort(function (a, b) { return a - b; })));
+      }
+      kerro(palaute, o.vastaukset.tasapaino, true);
+      setTimeout(valmis, 1500);
+      return;
+    }
+    /* ⚠️ KUMPIKAAN VIESTI EI KERRO EROA: vaaka näyttää sen itse. */
+    kerro(palaute, s > TAVOITE ? o.vastaukset.yli
+          : (valitut.length ? o.vastaukset.kesken : o.vastaukset.alku));
+  }
+
+  paivita();
+};
+
+/* --------------------------------------------- 12 · lämpöventtiilit
+
+   ⚠️ EI LASKURIA EIKÄ «VIELÄ KOLME». Tarina kysyy «montako pitäisi vielä
+   avata», ja vastaus on se, minkä lapsi näkee itse: kun yhdeksäs venttiili
+   avautuu, uuni yskäisee. Kalenteri ei laske lapsen puolesta.
+
+   ⚠️ VENTTIILI ON KUVITUSTA KAHDESSA OSASSA: runko paikallaan, VIPU kiertyy
+   neljänneskäännöksen. Vaakasuora vipu on kiinni, pystysuora auki — ero
+   näkyy yhdellä silmäyksellä eikä vaadi väriä selitykseksi. */
+TEHTAVAT.venttiilit = function (paikka, o, luukku, valmis, apu) {
+  var MONTA = o.venttiileja || 12;
+  var TARVE = o.tarve || 9;
+  var auki = (o.aukiAlussa || []).slice();
+  var ohi = false;
+  var palaute = palauteKentta(paikka);
+
+  var ruudukko = e('div', 'venttiilit');
+  var osat = [];
+  for (var i = 0; i < MONTA; i++) {
+    (function (nro) {
+      var alussa = auki.indexOf(nro) >= 0;
+      var n = e('button', 'venttiili' + (alussa ? ' venttiili--auki' : ''));
+      n.type = 'button';
+      var runko = e('img', 'venttiili__runko');
+      runko.src = 'kuvat/' + (/\.webp$/.test(o.runkokuva || '')
+                              ? o.runkokuva : 'luukku-12-venttiili.webp');
+      runko.alt = '';
+      n.appendChild(runko);
+      var vipu = e('img', 'venttiili__vipu');
+      vipu.src = 'kuvat/' + (/\.webp$/.test(o.vipukuva || '')
+                             ? o.vipukuva : 'luukku-12-vipu.webp');
+      vipu.alt = '';
+      n.appendChild(vipu);
+      n.setAttribute('aria-label', alussa ? o.sanat.auki : o.sanat.kiinni);
+      n.setAttribute('aria-pressed', alussa ? 'true' : 'false');
+      /* ⚠️ ALUSSA AUKI OLEVAA EI SULJETA. Tarinassa ne ovat jo auki, eivätkä
+         ne ole lapsen teko — niiden sulkeminen antaisi mahdollisuuden tehdä
+         tehtävästä ratkeamaton. */
+      n.disabled = alussa;
+      n.addEventListener('click', function () {
+        if (ohi || n.classList.contains('venttiili--auki')) return;
+        n.classList.add('venttiili--auki');
+        n.setAttribute('aria-pressed', 'true');
+        n.setAttribute('aria-label', o.sanat.auki);
+        n.disabled = true;
+        auki.push(nro);
+        if (auki.length < TARVE) {
+          /* ⚠️ VAIN JOS ON SANOTTAVAA: tyhjä teksti pyyhkisi alkuohjeen
+             ensimmäisestä napautuksesta, ja «napauta seuraavaa» viisi kertaa
+             olisi melua. */
+          if (o.vastaukset.kesken) kerro(palaute, o.vastaukset.kesken);
+          return;
+        }
+        ohi = true;
+        osat.forEach(function (x) { x.disabled = true; });
+        ruudukko.classList.add('venttiilit--uuni');
+        kerro(palaute, o.vastaukset.valmis, true);
+        setTimeout(valmis, 1600);
+      });
+      osat.push(n);
+      ruudukko.appendChild(n);
+    })(i);
+  }
+  paikka.appendChild(ruudukko);
+  kerro(palaute, o.vastaukset.alku || '');
+};
+
 TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
   var valitut = [];
   var tehdyt = [];           // ['3-7', ...] pienempi ensin

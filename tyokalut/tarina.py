@@ -53,6 +53,7 @@ KUVALAHTEET = [
 
 VAIHELEVEYS = 1100     # tausta taytetaan ruudulle, joten se tarvitsee enemman
 PAIVALEVEYS = 900      # paivakuva nakyy arkissa, enintaan noin 640 px
+ESINELEVEYS = 384      # tehtavan esine (sieni, venttiili, lukko): nakyy 48-160 px
 LAATU = 80
 
 PAIVA = re.compile(r'^##\s+(\d+)\.\s*joulukuuta\s*[–—-]\s*(.+?)\s*$', re.M)
@@ -389,7 +390,7 @@ def pohjakuvat(tehtavat, lahde, pakota):
 
 
 def lisakuvat(tehtavat, lahde, pakota):
-    """Lisatehtavan omat kuvat (luukku 4: kassakaapin nuppi ja avattu kaappi).
+    """Tehtavan ja lisatehtavan omat kuvat (sieni, venttiili, lukko, nuppi...).
 
     ⚠️ ARVO KORVATAAN PAIKALLAAN. `rakenna` kopioi tehtavarivin
     sellaisenaan, joten muunnettu tiedostonimi kulkee selaimeen asti ilman
@@ -401,47 +402,58 @@ def lisakuvat(tehtavat, lahde, pakota):
     pyyhkia valmista kuvaa pois datasta.
 
     ⚠️ AVAIMEN LOPPU RATKAISEE, EI LUETTELO. Mika tahansa `...kuva`-avain
-    lisatehtavassa muunnetaan, joten seuraava lisatehtava ei tarvitse
-    omaa haaraa tanne — ja unohtunut haara olisi juuri se vika, joka ei
-    kaada mitaan vaan jattaa kuvan puuttumaan hiljaa.
+    tehtavarivissa tai sen lisatehtavassa muunnetaan, joten uusi tehtava ei
+    tarvitse omaa haaraa tanne — ja unohtunut haara olisi juuri se vika, joka
+    ei kaada mitaan vaan jattaa kuvan puuttumaan hiljaa.
+
+    ⚠️ KAKSI LEVEYTTA: lisatehtavan kuva on nakyma (nuppi, kaappi) ja saa
+    PAIVALEVEYDEN; tehtavarivin kuva on ESINE (sieni, venttiili, lukko) ja
+    nakyy 48-160 px levyisena, joten ESINELEVEYS riittaa ja saastaa tavut.
     """
-    kuvat, virheet, valmiina = [], [], 0
+    kuvat, virheet = [], []
+    valmiina = [0]
+
+    def kasittele(paiva, lohko, mista, leveys):
+        """Yksi lohko (tehtavarivi tai sen lisatehtava) avain kerrallaan."""
+        for avain in sorted(lohko):
+            arvo = lohko[avain]
+            if not avain.endswith('kuva') or not isinstance(arvo, str):
+                continue
+            if arvo.endswith('.webp'):
+                continue
+            nimi = 'luukku-%02d-%s.webp' % (int(paiva), avain[:-4] or mista)
+            ulos = os.path.join(KUVAKOHDE, nimi)
+            sisaan = os.path.join(lahde, arvo + '.png') if lahde else None
+            tila = kuvan_tila(sisaan, ulos, pakota)
+            if tila == 'puuttuu':
+                virheet.append('luukku %s %s.%s: kuva puuttuu: %s'
+                               % (paiva, mista, avain, sisaan or ulos))
+                continue
+            if tila == 'valmis':
+                lohko[avain] = nimi
+                kuvat.append(nimi)
+                if not (sisaan and os.path.isfile(sisaan)):
+                    valmiina[0] += 1
+                continue
+            aja = ['cwebp', '-quiet', '-q', '90', '-exact',
+                   '-resize', str(leveys), '0', sisaan, '-o', ulos]
+            try:
+                subprocess.run(aja, check=True)
+                lohko[avain] = nimi
+                kuvat.append(nimi)
+            except (OSError, subprocess.CalledProcessError) as e:
+                virheet.append('luukku %s %s.%s: cwebp epaonnistui: %s'
+                               % (paiva, mista, avain, e))
+
     for paiva, rivit in sorted(tehtavat['luukut'].items(),
                                key=lambda x: int(x[0])):
         for rivi in rivit:
+            # Tehtavarivin omat esineet: sieni, venttiili, lukko, lautanen...
+            kasittele(paiva, rivi, 'tehtava', ESINELEVEYS)
             lisa = rivi.get('lisatehtava')
-            if not isinstance(lisa, dict):
-                continue
-            for avain in sorted(lisa):
-                arvo = lisa[avain]
-                if not avain.endswith('kuva') or not isinstance(arvo, str):
-                    continue
-                if arvo.endswith('.webp'):
-                    continue
-                nimi = 'luukku-%02d-%s.webp' % (int(paiva), avain[:-4] or 'lisa')
-                ulos = os.path.join(KUVAKOHDE, nimi)
-                sisaan = os.path.join(lahde, arvo + '.png') if lahde else None
-                tila = kuvan_tila(sisaan, ulos, pakota)
-                if tila == 'puuttuu':
-                    virheet.append('luukku %s lisatehtava.%s: kuva puuttuu: %s'
-                                   % (paiva, avain, sisaan or ulos))
-                    continue
-                if tila == 'valmis':
-                    lisa[avain] = nimi
-                    kuvat.append(nimi)
-                    if not (sisaan and os.path.isfile(sisaan)):
-                        valmiina += 1
-                    continue
-                aja = ['cwebp', '-quiet', '-q', '90', '-exact',
-                       '-resize', str(PAIVALEVEYS), '0', sisaan, '-o', ulos]
-                try:
-                    subprocess.run(aja, check=True)
-                    lisa[avain] = nimi
-                    kuvat.append(nimi)
-                except (OSError, subprocess.CalledProcessError) as e:
-                    virheet.append('luukku %s lisatehtava.%s: cwebp epaonnistui: %s'
-                                   % (paiva, avain, e))
-    return kuvat, virheet, valmiina
+            if isinstance(lisa, dict):
+                kasittele(paiva, lisa, 'lisatehtava', PAIVALEVEYS)
+    return kuvat, virheet, valmiina[0]
 
 
 def kuvat_kuntoon(paivat, tehtavat, lahde, pakota):

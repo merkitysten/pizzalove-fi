@@ -809,8 +809,28 @@ window.TARINA = {
      "html": "<p>Kinkku oli perustanut yhdessä herkkusienen kanssa täytepankin.</p><p>Pankissa oli valtavia täytevarastoja, mutta kukaan ei saanut ottaa niistä mitään.</p><p>– Täytteet ovat täällä turvassa, kinkku selitti.</p><p>– Miltä? Poksi kysyi.</p><p>– Käyttämiseltä!</p><p>Pankin hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.</p><p>Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa.</p><p>– Ohjeen mukaan jokaiseen tarvitaan kolme herkkusientä, tehtaan kokki sanoi.</p><p>Yksi laatikko kysyi, saisiko sen pizzaan vähän lisää juustoa.</p><p>– Ohjeen mukaan! kokki tiuskaisi.</p><p>Riittäisivätkö jäljellä olevat sienet?</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Anna sienet pizzoille.",
+     "sienia": 20,
+     "kuivuneet": [
+      2,
+      6,
+      11,
+      15,
+      18
+     ],
+     "pizzoja": 5,
+     "perPizza": 3,
+     "tayte": 8,
+     "kuivunutkuva": "door_09_sieni_kuivunut",
+     "vastaukset": {
+      "alku": "Napauta sientä, niin se menee odottavalle pizzalle.",
+      "kuivunut": "Tämä sieni on kuivunut. Sitä ei voi käyttää.",
+      "kesken": "Napauta seuraavaa sientä.",
+      "valmis": "Ne riittivät! Jokainen pizza sai sienensä."
+     },
+     "kuittaus": "Jaoit sienet odottaville pizzoille.",
+     "kuittausApu": "Kokki jakoi sienet.",
+     "tehtava": "sienet",
      "laji": "vuoro"
     },
     {
@@ -883,8 +903,44 @@ window.TARINA = {
      "html": "<p>PIZZ-0 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.</p><p>Se rakensi valtavan pizzavaa'an.</p><p>Toiselle puolelle se asetti kalan, jonka arvo oli kymmenen.</p><p>– Saisitko vaa'an tasapainoon? Basso kysyi.</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Aseta täytteitä vaa'an toiselle puolelle.",
+     "tavoite": 10,
+     "robotinTayte": 10,
+     "jalustakuva": "door_11_vaaka",
+     "vipukuva": "door_11_vipu",
+     "kupit": {
+      "vasen": [
+       18,
+       70
+      ],
+      "oikea": [
+       82,
+       70
+      ]
+     },
+     "summaSana": "Summa",
+     "luvut": [
+      "YKSI",
+      "KAKSI",
+      "KOLME",
+      "NELJÄ",
+      "VIISI",
+      "KUUSI",
+      "SEITSEMÄN",
+      "KAHDEKSAN",
+      "YHDEKSÄN",
+      "KYMMENEN"
+     ],
+     "plus": "PLUS",
+     "vastaukset": {
+      "alku": "Napauta täytteitä vaa'an tyhjälle puolelle.",
+      "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
+      "yli": "Vaaka painui toiselle puolelle.",
+      "tasapaino": ""
+     },
+     "kuittaus": "Sait vaa'an tasapainoon.",
+     "kuittausApu": "Poksi sai vaa'an tasapainoon.",
+     "tehtava": "vaaka",
      "laji": "vuoro"
     },
     {
@@ -912,8 +968,29 @@ window.TARINA = {
      "html": "<p>Yön aikana ahneuden savu oli levinnyt lähes kaikkialle.</p><p>Tehtaan lämpötila oli laskenut.</p><p>Kuljetushihnat jäätyivät. Katkaravut olivat joutuneet jääkuutioiden sisään. Sinihomejuuston ympärille oli kasvanut niin paljon huurretta, että sitä luultiin lumimieheksi.</p><p>Eräs apina yritti syödä pizzaa.</p><p>PIZZZZ-KRAKS!</p><p>Sen pizza katkesi kuin jääpuikko.</p><p>Pääuuni tarvitsi käynnistyäkseen kahdestatoista lämpöventtiilistä vähintään yhdeksän auki. Vain neljä oli auki.</p><p>Montako pitäisi vielä avata?</p><p>Basso, Poksi ja Kansi kiipesivät putkien päälle.</p><p>– Mitkä avataan? Basso huusi alas.</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Avaa lämpöventtiilejä.",
+     "venttiileja": 12,
+     "tarve": 9,
+     "aukiAlussa": [
+      1,
+      4,
+      7,
+      10
+     ],
+     "runkokuva": "door_12_venttiili",
+     "vipukuva": "door_12_vipu",
+     "sanat": {
+      "kiinni": "Lämpöventtiili, kiinni",
+      "auki": "Lämpöventtiili, auki"
+     },
+     "vastaukset": {
+      "alku": "Napauta venttiiliä, niin sen vipu kääntyy.",
+      "kesken": "",
+      "valmis": ""
+     },
+     "kuittaus": "Avasit lämpöventtiilit.",
+     "kuittausApu": "Basso avasi lämpöventtiilit.",
+     "tehtava": "venttiilit",
      "laji": "vuoro"
     },
     {

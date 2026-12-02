@@ -2170,6 +2170,9 @@ function koeAjo() {
     vaite(rekiMitattu, 'luukun 24 reen pizzoja ei laskettu kertaakaan');
     vaite(tilausMitattu, 'luukun 20 kolmea tilausta ei mitattu kertaakaan');
     vaite(paritMitattu, 'luukun 17 pareja ei mitattu kertaakaan');
+    vaite(sienetMitattu, 'luukun 9 sieniä ei mitattu kertaakaan');
+    vaite(vaakaMitattu, 'luukun 11 vaakaa ei mitattu kertaakaan');
+    vaite(venttiiliMitattu, 'luukun 12 venttiileitä ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     var pre = document.createElement('pre');
@@ -2530,6 +2533,9 @@ function koeAjo() {
   var rekiMitattu = false;
   var tilausMitattu = false;
   var paritMitattu = false;
+  var sienetMitattu = false;
+  var vaakaMitattu = false;
+  var venttiiliMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -3063,6 +3069,169 @@ function koeAjo() {
         vaite(teksti17.indexOf('45') < 0 && teksti17.indexOf('neljäkymmentäviisi') < 0,
               'luukku ' + paiva + ': vuoro kertoo vastauksen, joka kuuluu luukkuun 18');
         if (jatka17) jatka17.click();
+        tehty = true;
+      }
+    }
+    else if (sisus.querySelector('.vaaka')) {
+      /* Luukku 11: vaaka tasapainoon. Vaa'an ASENTO on ainoa palaute, joten
+         koe mittaa sitä — ei tekstejä. */
+      var vipu11 = sisus.querySelector('.vaaka__vipu');
+      var kulma11 = function () {
+        var m = /rotate\(([-\d.]+)deg\)/.exec(vipu11.style.transform || '');
+        return m ? parseFloat(m[1]) : null;
+      };
+      var vaihe11 = nyky.vaakaVaihe || 0;
+
+      if (vaihe11 === 0) {
+        vaakaMitattu = true;
+        vaite(kulma11() !== null && kulma11() < -3,
+              'luukku ' + paiva + ': vaaka ei ole kallellaan, vaikka toinen puoli on tyhjä ('
+              + kulma11() + ')');
+        vaite(sisus.querySelectorAll('.tayte__arvo').length > 0,
+              'luukku ' + paiva + ': täytteiden arvot eivät näy, vaikka tämä on laskuluukku');
+        nyky.vaakaKulma = kulma11();
+        nyky.vaakaVaihe = 1;
+        taytteet.filter(function (n) { return n.textContent.indexOf('3') >= 0; })[0].click();
+        tehty = true;
+      }
+      else if (vaihe11 === 1) {
+        /* ⚠️ TÄMÄ ON SE VIKA, JOKA OLI KOODISSA: rajattu kerroin antoi saman
+           kulman kaikille pienille summille, eli vaaka ei liikahtanut. */
+        vaite(kulma11() > nyky.vaakaKulma + 0.5,
+              'luukku ' + paiva + ': vaaka ei liikkunut täytteen lisäämisestä ('
+              + nyky.vaakaKulma + ' → ' + kulma11() + ')');
+        nyky.vaakaVaihe = 2;
+        taytteet.filter(function (n) { return n.textContent.indexOf('7') >= 0; })[0].click();
+        tehty = true;
+      }
+      else {
+        vaite(kulma11() === 0,
+              'luukku ' + paiva + ': vaaka ei asettunut suoraan, vaikka summa on kymmenen ('
+              + kulma11() + ')');
+        vaite(/\.vaaka--tasapainossa|vaaka--tasapainossa/.test(
+                sisus.querySelector('.vaaka').className),
+              'luukku ' + paiva + ': tasapainoa ei merkitä mitenkään');
+        tehty = true;
+      }
+    }
+    else if (sisus.querySelector('.venttiili')) {
+      /* Luukku 12: kaksitoista venttiiliä, neljä auki, yhdeksän tarvitaan. */
+      var kaikki12 = sisus.querySelectorAll('.venttiili');
+      var auki12 = function () { return sisus.querySelectorAll('.venttiili--auki').length; };
+      var kiinni12 = uudet('.venttiili').filter(function (n) {
+        return !n.classList.contains('venttiili--auki');
+      });
+      var vaihe12 = nyky.venttiiliVaihe || 0;
+
+      if (vaihe12 === 0) {
+        venttiiliMitattu = true;
+        vaite(kaikki12.length === 12,
+              'luukku ' + paiva + ': venttiilejä ei ole kaksitoista (' + kaikki12.length + ')');
+        vaite(auki12() === 4,
+              'luukku ' + paiva + ': auki ei ole neljä (' + auki12() + ')');
+        /* ⚠️ EI LASKURIA: tarinan kysymys «montako pitäisi vielä avata» on
+           lapsen laskettava, joten vuoro ei saa kertoa lukua. */
+        var teksti12 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '')
+          .toLowerCase();
+        vaite(!/\d/.test(teksti12),
+              'luukku ' + paiva + ': vuorossa näkyy luku, jonka lapsi laskee itse: ' + teksti12);
+        vaite(teksti12.indexOf('viisi') < 0 && teksti12.indexOf('yhdeksän') < 0,
+              'luukku ' + paiva + ': vuoro kertoo vastauksen sanoina: ' + teksti12);
+        nyky.venttiiliVaihe = 1;
+        kiinni12[0].click();
+        tehty = true;
+      }
+      else if (vaihe12 === 1) {
+        vaite(auki12() === 5,
+              'luukku ' + paiva + ': napautettu venttiili ei avautunut (' + auki12() + ')');
+        var vipu12 = sisus.querySelector('.venttiili--auki .venttiili__vipu');
+        vaite(vipu12 && getComputedStyle(vipu12).transform !== 'none',
+              'luukku ' + paiva + ': avatun venttiilin vipu ei käänny');
+        nyky.venttiiliVaihe = 2;
+        kiinni12.forEach(function (n) { n.click(); });
+        tehty = true;
+      }
+      else {
+        vaite(auki12() === 9,
+              'luukku ' + paiva + ': auki ei ole yhdeksän vaan ' + auki12()
+              + ' — uuni käynnistyi väärällä määrällä tai liian moni avautui');
+        tehty = true;
+      }
+    }
+    else if (sisus.querySelector('.hylly')) {
+      /* Luukku 9: kaksikymmentä sientä, viisi kuivunutta, viisi pizzaa.
+
+         ⚠️ OMA HAARA: hyllyn napit ovat `.sieni` eivätkä `.tayte`, joten
+         yksikään yleinen haara ei osuisi niihin — kävelijä kävelisi luukun
+         ohi ja raportoisi vihreää. Siksi tällä on oma lippunsa. */
+      var hylly9 = sisus.querySelector('.hylly');
+      var tuoreet9 = Array.prototype.slice
+        .call(hylly9.querySelectorAll('.sieni:not(.sieni--kuivunut)'))
+        .filter(function (n) { return !n.disabled; });
+      var kuivat9 = hylly9.querySelectorAll('.sieni--kuivunut');
+      var paloja9 = function () {
+        return sisus.querySelectorAll('.odottajat .pohja__tayte').length;
+      };
+      var taydet9 = function () {
+        return Array.prototype.slice.call(sisus.querySelectorAll('.odottajat .pohja'))
+          .filter(function (x) { return x.querySelectorAll('.pohja__tayte').length === 3; })
+          .length;
+      };
+      var pal9 = sisus.querySelector('.palaute');
+      var vaihe9 = nyky.sienetVaihe || 0;
+
+      if (vaihe9 === 0) {
+        sienetMitattu = true;
+        /* P2: luukku 9 ei ole laskuluukku — täällä lasketaan SIENIÄ, ei arvoa. */
+        vaite(sisus.querySelectorAll('.tayte__arvo').length === 0,
+              'luukku ' + paiva + ': täytteen arvo näkyy, vaikka tämä ei ole laskuluukku');
+        vaite(kuivat9.length === 5,
+              'luukku ' + paiva + ': kuivuneita sieniä ei ole viisi (' + kuivat9.length + ')');
+        vaite(tuoreet9.length === 15,
+              'luukku ' + paiva + ': käyttökelpoisia sieniä ei ole viisitoista ('
+              + tuoreet9.length + ')');
+        vaite(paloja9() === 0,
+              'luukku ' + paiva + ': pizzoissa on täytteitä ennen kuin lapsi antoi yhtään');
+        nyky.sienetVaihe = 1;
+        kuivat9[0].click();          // tahallaan kuivunut: ainoa kieltäytyminen
+        tehty = true;
+      }
+      else if (vaihe9 === 1) {
+        vaite(paloja9() === 0,
+              'luukku ' + paiva + ': kuivunut sieni meni pizzaan');
+        vaite(!kuivat9[0].disabled && !kuivat9[0].classList.contains('sieni--annettu'),
+              'luukku ' + paiva + ': kuivunut sieni lähti hyllystä, vaikka se ei kelpaa');
+        vaite(pal9 && pal9.textContent.length > 3,
+              'luukku ' + paiva + ': kuivuneesta sienestä ei sanota mitään');
+        vaite(!pal9 || pal9.textContent.toLowerCase().indexOf('väärin') < 0,
+              'luukku ' + paiva + ': kuivuneesta sienestä sanotaan «väärin»: '
+              + (pal9 || {}).textContent);
+        nyky.sienetVaihe = 2;
+        tuoreet9[0].click();
+        tehty = true;
+      }
+      else if (vaihe9 === 2) {
+        /* ⚠️ TÄMÄ ON LUUKUN KOKO IDEA: yksi sieni on pizzassa YKSI täyte,
+           joten kolme voi laskea. `'luku'`-tila olisi piirtänyt kahdeksan ja
+           `'tiheys'` kaksitoista — molemmissa laskeminen olisi mahdotonta. */
+        vaite(paloja9() === 1,
+              'luukku ' + paiva + ': yksi sieni ei näy pizzassa yhtenä täytteenä ('
+              + paloja9() + ')');
+        nyky.sienetVaihe = 3;
+        tuoreet9.forEach(function (n) { n.click(); });
+        tehty = true;
+      }
+      else {
+        vaite(taydet9() === 5,
+              'luukku ' + paiva + ': viisi pizzaa ei saanut kolmea sientä (' + taydet9() + ')');
+        vaite(hylly9.querySelectorAll(
+                '.sieni:not(.sieni--kuivunut):not(.sieni--annettu)').length === 0,
+              'luukku ' + paiva + ': käyttökelpoisia sieniä jäi yli');
+        /* ⚠️ Luku 15 kuuluu tarinaan («viidellätoista herkkusienellä yksin»),
+           ei tehtävän palautteeseen. */
+        var teksti9 = ((sisus.querySelector('.vuoro') || {}).innerText || '').toLowerCase();
+        vaite(teksti9.indexOf('15') < 0 && teksti9.indexOf('viisitoista') < 0,
+              'luukku ' + paiva + ': vuoro kertoo luvun, joka kuuluu tarinaan');
         tehty = true;
       }
     }
