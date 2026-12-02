@@ -69,6 +69,13 @@ Kuvakkeiden tyyli: lyhdyn tyyli, eli kultainen viiva, pyöreät päät ja tarvit
 - Kuvat ovat tekstittömiä, paitsi otsikkokirjaimet ja somekuvat. Kylttien tekstit tulevat koodista.
 - Pizzoilla ei ole kasvoja.
 
+## 7b. Tehtävien näkyvät osat ovat kuvitusta (Marko 2.12.2026)
+
+Kaikki, mitä lapsi näkee ja liikuttaa tehtävässä, näyttää kuvitukselta eikä koodilla piirretyltä matemaattiselta kaaviolta: ei geometrisia ympyröitä, viivoja, pisteruudukkoja tai kaaviomaisia osia. Esimerkiksi kassakaapin lukko on kuvituksen tyylinen nuppi, jota käännetään, ei koodilla piirretty kellotaulu.
+- Liikkuvat ja vaihtuvat osat tehdään ChatGPT:llä samaan kuvitustyyliin omina kuvinaan (esim. nuppi omana kuvanaan, avautunut kaappi omana kuvanaan) tai rajataan valmiista kuvituksesta.
+- Animaatio liikuttaa näitä kuvia (kääntö, liu'utus, häivytys), se ei piirrä uutta grafiikkaa.
+- Kun tarvitset uuden kuvan, kirjoita kuvatilaus koordinaattorille. Älä korvaa puuttuvaa kuvaa piirroksella.
+
 ## 8. Liike ja ajoitus
 
 - Päivän luukun kimallus alkaa 8 sekunnin päästä (lapsi saa etsiä ensin).
@@ -78,7 +85,7 @@ Kuvakkeiden tyyli: lyhdyn tyyli, eli kultainen viiva, pyöreät päät ja tarvit
 ## 9. Tarkistus ennen kuin näytät Markolle
 
 1. Onko jokainen nappi jokin kohdan 2 neljästä, ja ovatko pillerit samankokoisia?
-2. Onko jokainen kuva ja kuvake omaa työtä (kohta 3), ei emojeita, kirjastoja tai symbolimerkkejä?
+2. Onko jokainen kuva ja kuvake omaa työtä (kohta 3), ei emojeita, kirjastoja tai symbolimerkkejä? Näyttääkö tehtävän jokainen näkyvä osa kuvitukselta (kohta 7b)?
 3. Onko tasaus yhtenäinen?
 4. Peittääkö mikään ohjain otsikkoa, tekstiä tai tehtävän kohdetta kuvassa?
 5. Läpäiseekö jokainen ruudun teksti kohdan 6?
