@@ -1219,6 +1219,7 @@ button,input,select,textarea{font-family:inherit}
    jottei ylos tule eri savyista raitaa. */
 @media (display-mode: standalone) {
   body{padding-top:env(safe-area-inset-top,0px)}
+  body::after{top:env(safe-area-inset-top,0px)}
   body::before{content:'';position:fixed;top:0;left:0;right:0;
     height:env(safe-area-inset-top,0px);background:#1a1030;
     z-index:4;pointer-events:none}
@@ -1229,6 +1230,14 @@ button,input,select,textarea{font-family:inherit}
    ei osu, «kiertotie ei toiminut» ja «kiertotieta ei koskaan ajettu»
    nayttavat samalta. */
 .asennettu body{padding-top:env(safe-area-inset-top,0px)}
+/* ⚠️ SUMEA TAUSTAKUVA ALKAA VASTA SISALLON KOHDALTA.
+   📐 Mitattu Markon puhelimella: pehmuste poisti sumennuksen
+   statuspalkin alta, mutta rakoon jai nakyviin `body::after` — sivun
+   oma sumennettu vaihekuva. Lopputulos naytti samalta vialta vaikka syy
+   oli eri: ensin iOS sumensi, nyt me itse.
+   ⛔ Ei riita, etta kaistale on sen paalla: kaistale on yhden
+   tunnistustavan varassa, ja jos se ei piirry, rako paljastaa kuvan. */
+.asennettu body::after{top:env(safe-area-inset-top,0px)}
 .asennettu body::before{content:'';position:fixed;top:0;left:0;right:0;
   height:env(safe-area-inset-top,0px);background:#1a1030;
   z-index:4;pointer-events:none}
