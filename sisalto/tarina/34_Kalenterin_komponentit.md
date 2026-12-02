@@ -1,0 +1,121 @@
+# Kalenterin komponentit ja tyylit
+
+> ⚠️ **GENEROITU TIEDOSTO — älä muokkaa käsin.**
+> `python3 tyokalut/komponentit.py` kirjoittaa tämän uudelleen
+> `kalenteri.css`:stä, `index.html`:stä ja JS-tiedostoista.
+> `--tarkista` kertoo, jos lista on jäljessä koodista.
+
+Säännöt, joita vasten tätä luetaan: [32_Kalenterin_tyylisaannot.md](32_Kalenterin_tyylisaannot.md).
+
+## 1 · Värit ja mitat (tokenit)
+
+| tokeni | arvo |
+|---|---|
+| `--oranssi` | `#EE7203` |
+| `--musta` | `#1A1A1A` |
+| `--kulta` | `#FFC53D` |
+| `--luukku` | `clamp(30px, 4.4vmin, 46px)` |
+| `--tausta` | `#140f1c` |
+| `--kuva-korkeus` | `min(80vh, calc((100vw - 14px) * 1.5), 900px)` |
+| `--kuva-leveys` | `calc(var(--kuva-korkeus) / 1.5)` |
+| `--vaihekuva` | `none` |
+| `--nuoli-alas` | `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9.5l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")` |
+
+## 2 · Kirjasimet
+
+- `"Bradley Hand","Segoe Script","Comic Sans MS",cursive`
+- `'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif`
+- `inherit`
+
+Käytössä olevat koot (montako sääntöä käyttää kutakin):
+
+| koko | sääntöjä | esimerkkejä |
+|---|---|---|
+| `0` | 1 | `.arkki__sulku button` |
+| `1em` | 1 | `.kyltti__rivi--painettu` |
+| `1.05em` | 1 | `.kyltti__rivi--kasiala` |
+| `9px` | 1 | `.luukku--lukossa .luukku__nro` |
+| `10px` | 1 | `.luukku` |
+| `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
+| `11.5px` | 1 | `.osamerkki` |
+| `12px` | 2 | `.tayte__arvo`, `.valmispizza__lasku` |
+| `12.5px` | 5 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
+| `13px` | 6 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
+| `13.5px` | 5 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.vihjenappi` |
+| `14px` | 3 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
+| `14.5px` | 7 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
+| `15px` | 8 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
+| `15.5px` | 2 | `.koukku p`, `.koukku em` |
+| `16px` | 2 | `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.tarina` |
+| `16.5px` | 3 | `.muutos__jatka`, `.nappi`, `.opastus .nappi--iso` |
+| `17px` | 2 | `.opastus .nappi`, `.tarina h3` |
+| `17.5px` | 1 | `.valikko h2` |
+| `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
+| `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
+| `22px` | 1 | `.opastus h2` |
+| `clamp(19px,2.6vw,25px)` | 1 | `.otsikko` |
+
+## 3 · Napit ja kytkimet
+
+| luokka | tyyli | mistä syntyy |
+|---|---|---|
+| `.kuuntele` | `background: rgba(246,200,98,.08)` · `color: #f6c862` · `border: 1.5px solid rgba(217,164,65,.85)` · `border-radius: 999px` · `font-size: 15px` · `font-weight: 700` · `line-height: 1.2` · `padding: 10px 20px` · `min-height: 44px` | kalenteri.js |
+| `.kuuntele--soi` | `background: rgba(246,200,98,.22)` · `border-color: #f6c862` | — |
+| `.lista__nappi` | `background: rgba(255,255,255,.07)` · `color: #fff` · `border: 1px solid rgba(255,255,255,.22)` · `border-radius: 9px` · `font-size: 13px` · `font-weight: 700` · `line-height: 1` · `padding: 6px 10px` | kalenteri.js |
+| `.lista__nappi--koettu` | `background: rgba(255,197,61,.2)` · `border-color: rgba(255,197,61,.5)` | — |
+| `.nappi` | `background: linear-gradient(180deg,#ffd36b,#e9a72a)` · `color: #2a1a08` · `border: 0` · `border-radius: 999px` · `box-shadow: 0 2px 0 rgba(168,112,26,.55)` · `font-size: 16.5px` · `font-weight: 800` · `line-height: 1.2` · `padding: 14px 22px` · `min-height: 48px` | index.html, kalenteri.js, tehtavat.js |
+| `.nappi--iso` | — | index.html |
+| `.nappi--kevyt` | `background: #efeae1` · `color: #5b5349` | index.html, kalenteri.js, tehtavat.js |
+| `.saadin` | `background: none` · `color: #f6c862` · `border: 0` · `box-shadow: none` · `padding: 0` · `width: 44px` · `height: 44px` | kalenteri.js |
+| `.saadin--pois` | `color: #8d7a52` | — |
+| `.saadin__aalto` | — | — |
+| `.saadin__sana` | `width: 1px` · `height: 1px` | — |
+| `.saadin__yli` | — | — |
+| `.tayte` | `background: #fff` · `color: var(--musta)` · `border: 2px solid #e6ded2` · `border-radius: 11px` · `font-size: 14px` · `font-weight: 700` · `line-height: 1` · `padding: 6px 11px 6px 7px` | tehtavat.js |
+| `.valikko__jaanappi` | `background: rgba(255,255,255,.08)` · `color: #eadcc4` · `border: 2px solid rgba(243,231,209,.55)` · `border-radius: 999px` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 14px 18px` · `width: 100%` | index.html |
+| `.valikko__lapsinappi` | `background: rgba(255,255,255,.06)` · `color: #eadcc4` · `border: 2px solid rgba(243,231,209,.4)` · `border-radius: 13px` · `font-size: 15px` · `font-weight: 700` · `line-height: 1.25` · `padding: 14px 16px` · `width: 100%` | kalenteri.js |
+| `.valinta` | `background: #fff` · `color: var(--musta)` · `border: 2px solid #e6ded2` · `border-radius: 11px` · `font-size: 15px` · `font-weight: 800` · `line-height: 1` · `padding: 11px 16px` | tehtavat.js |
+| `.vihjenappi` | `background: rgba(255,255,255,.06)` · `color: #fff` · `border: 1px solid rgba(255,255,255,.2)` · `border-radius: 11px` · `font-size: 13.5px` · `font-weight: 700` · `line-height: 1` · `padding: 9px 16px` · `opacity: .75` | — |
+| `.zoomnappi` | `background: #fff` · `color: #5b5349` · `border: 2px solid #e6ded2` · `border-radius: 10px` · `font-size: 18px` · `font-weight: 800` · `line-height: 1` · `width: 40px` · `height: 36px` | tehtavat.js |
+
+## 4 · Pinnat, kehykset ja ruudut
+
+| valitsin | tyyli |
+|---|---|
+| `.arkki` | `background: #fffdf8` · `color: var(--musta)` · `border: 0` · `border-radius: 18px` · `box-shadow: 0 30px 80px rgba(0,0,0,.65)` · `padding: 0` · `width: calc(100vw - 24px)` |
+| `.arkki__sisus` | `padding: 0 0 26px` |
+| `.opastus__sisus` | `background: linear-gradient(180deg,#2b1d42,#1a1030)` · `border: 1.5px solid rgba(246,200,98,.55)` · `border-radius: 18px` · `box-shadow: 0 0 40px rgba(255,190,80,.25)` · `padding: 0 22px 20px` |
+| `.valikko__sisus` | `background: linear-gradient(180deg,#2b1d42 0%,#1a1030 55%,#140b24 100%)` · `border-radius: 22px 22px 0 0` · `box-shadow: inset 0 1px 0 rgba(255,214,140,.35)` · `padding: 0 22px calc(26px + env(safe-area-inset-bottom))` |
+| `.muutos` | `background: #0b0712` · `padding: calc(6px + env(safe-area-inset-top,0px)) 0 calc(28px + env(safe-area-inset-bottom,0px))` · `height: 100svh` |
+| `.muutos__kuvat` | `min-height: 0` · `width: 100%` · `height: min(100%, 150vw)` |
+| `.vuoro` | `background: #fff7ef` · `border: 1px solid #ffe0c4` · `border-radius: 14px` · `padding: 15px 16px` |
+| `.tarina` | `font-size: 16px` · `line-height: 1.6` |
+| `.koukku` | — |
+| `.pohja` | `background: url(kuvat/pizzapohja-tyhja.webp) center/contain no-repeat` · `border-radius: 50%` · `box-shadow: 0 4px 12px rgba(0,0,0,.13)` · `width: min(240px,74%)` |
+| `.kyltti` | `color: #3a2a16` · `line-height: 1.15` |
+| `.paivamerkki` | `background: var(--oranssi)` · `color: #fff` · `border-radius: 9px` · `font-size: 12.5px` · `font-weight: 800` · `padding: 3px 11px` · `letter-spacing: .02em` |
+| `.otsikko` | `font-size: clamp(19px,2.6vw,25px)` · `line-height: 1.18` |
+| `.tehdas__kuva` | `background: #241a30` · `border-radius: 14px` · `box-shadow: 0 16px 46px rgba(0,0,0,.6)` · `width: 100%` · `height: 100%` |
+| `.luukku` | `background: transparent` · `color: #fff` · `border: 0` · `border-radius: 50%` · `font-size: 10px` · `font-weight: 700` · `line-height: 1` · `padding: 0` · `width: var(--luukku)` · `height: var(--luukku)` |
+| `.lyhty` | `background: none` · `color: #caa64a` · `border: 0` · `padding: 0` · `width: 36px` · `height: 58px` |
+
+### Ponnahdusruudut (dialogit)
+
+| id | luokka |
+|---|---|
+| `#arkki` | `arkki` |
+| `#opastus` | `opastus` |
+| `#valikko` | `valikko` |
+
+## 5 · Kuvakkeet
+
+⚠️ Kalenterissa ei käytetä valmiita kuvia eikä fontin symbolimerkkejä (tyylisäännöt kohta 3). Vartija: `tyokalut/kuvakekoe.py`.
+
+- `kuvakeAani()` — SVG koodissa
+- `kuvakeTeksti()` — SVG koodissa
+- `--nuoli-alas` — SVG CSS-maskina
+
+## 6 · Poikkeamat säännöistä
+
+Ei poikkeamia.
+

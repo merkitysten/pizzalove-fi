@@ -138,6 +138,13 @@ def osa1():
         if l.returncode != 0:
             virheet.append('lyhtykoe%s punainen:\n%s'
                            % (' ' + lippu if lippu else '', l.stdout.strip()))
+    # ⚠️ Komponenttilista vanhenee aanettomasti: se on generoitu, joten
+    # jokainen tyylimuutos jattaa sen jalkeen ellei sita aja. Lista joka
+    # on jaljessa koodista on pahempi kuin ei listaa — sita luetaan.
+    kl = subprocess.run([sys.executable, os.path.join(TANNE, 'komponentit.py'),
+                         '--tarkista'], capture_output=True, text=True)
+    if kl.returncode != 0:
+        virheet.append(kl.stdout.strip())
     # ⚠️ Kuvakesaanto (P42) on juuri sellainen, joka unohtuu hiljaa: emoji
     # tai ✕ on yhden merkin korjaus kiireessa, eika mikaan kaadu.
     for lippu in ('--itsetesti', None):

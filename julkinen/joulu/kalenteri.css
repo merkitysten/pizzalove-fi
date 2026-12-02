@@ -704,7 +704,7 @@ body{
    kuittaukseksi ja tarinan jatko tulee sen ALLE — muuten lapsi katsoo
    paneelia eikä huomaa, että tarina jatkui sen yläpuolella. */
 .vuoro{margin:20px 0 0;background:#fff7ef;border:1px solid #ffe0c4;
-  border-radius:14px;padding:15px 16px}
+  border-radius:14px;padding:15px 16px;scroll-margin-top:62px}
 .vuoro__apu--loppu{margin-top:22px}
 /* ⚠️ RIVISTÄ TULI RUUTU. Tiivistetty vuoro oli yksi rivi, ja siihen mahtui
    vain tilateksti — hahmon vastaus lapsen omaan valintaan katosi. Nyt se on
@@ -723,16 +723,29 @@ body{
 .vuoro__tuotos .kympit{gap:7px}
 .vuoro__tuotos .valmispizza__lasku{font-size:11px}
 .vuoro__tuotos .pohja--mini{width:56px}
-.vuoro__ohje{font-size:15px;line-height:1.45;font-weight:700}
+/* `padding-right`: sulkunappi on sticky ja leijuu vieritetyn sisallon
+   paalla, joten otsikko jattaa sille tilaa (P41.4). */
+.vuoro__ohje{font-size:15px;line-height:1.45;font-weight:700;
+  padding-right:52px}
 .vuoro__apu{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .palaute{margin-top:11px;font-size:14.5px;line-height:1.45;min-height:1.3em;font-weight:600}
 .palaute--ohje{color:#8a8178}
 .palaute--iloinen{color:#17893f}
 
-.nappi{border:0;border-radius:11px;background:var(--musta);color:#fff;
-  font-weight:800;font-size:14.5px;line-height:1;padding:12px 18px;cursor:pointer}
-.nappi:hover{background:#333}
-.nappi:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
+/* ⚠️ PERUSNAPPI ON KULTAINEN PILLERI, EI MUSTA SUORAKAIDE (tyylisäännöt
+   kohta 1 ja 2, Marko 2.12.2026: «sinne tuli sellainen jatka tms. nappi,
+   joka ei ollut kalenterin tyylillä»).
+   📐 Syy oli rajaus: P41.3 kultasi `.vuoro .nappi`t, mutta luukun lopun
+   «Sulje luukku» on `.vuoro__apu--loppu`issa eikä `.vuoro`n sisällä, joten
+   se jäi mustaksi. Yksi tyyli yhdessä paikassa on juuri se, mitä
+   komponenttilista on varten: kun perusnappi on oikea, poikkeuksia ei
+   tarvitse etsiä luukku kerrallaan. */
+.nappi{border:0;border-radius:999px;
+  background:linear-gradient(180deg,#ffd36b,#e9a72a);color:#2a1a08;
+  font-weight:800;font-size:16.5px;line-height:1.2;padding:14px 22px;
+  min-height:48px;cursor:pointer;box-shadow:0 2px 0 rgba(168,112,26,.55)}
+.nappi:hover{background:linear-gradient(180deg,#ffdc85,#f0b23a)}
+.nappi:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(168,112,26,.55)}
 .nappi--kevyt{background:#efeae1;color:#5b5349}
 .nappi--kevyt:hover{background:#e3ddd2}
 .nappi[disabled]{opacity:.45;cursor:not-allowed}
@@ -751,7 +764,9 @@ body{
    kulmat ja reunaviiva piirtäisi renkaan tyhjän ympärille. */
 .tayte__kuva{width:26px;height:26px;flex:0 0 auto;object-fit:contain}
 .tayte__arvo{font-size:12px;color:#8a8178;font-weight:800}
-.tayte--valittu{border-color:var(--oranssi);background:#fff2e4}
+/* Valittu tayte: napin oma vari tulee JS:sta (P41.5), tassa vain muoto. */
+.tayte--valittu{border-color:var(--oranssi);background:#fff2e4;
+  border-width:2px;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
 /* Valinta ei saa näkyä vain värinä. */
 /* ⛔ Ei merkkiä «●» (P42). Valinnan kertoo napin oma väri ja reunus;
    erillinen piste oli kolmas tapa sanoa sama asia. */
@@ -893,7 +908,8 @@ body{
   margin:14px 0 4px;max-height:250px;overflow-y:auto;padding:4px 4px 10px;
   scroll-snap-type:y proximity;
   background:#fffaf2;border:1px solid #f0e4d2;border-radius:12px}
-.pizzat{position:sticky;top:0;z-index:2;background:#fff7ef;padding:6px 0 8px}
+.pizzat{position:sticky;top:0;z-index:2;background:#fff7ef;padding:6px 0 8px;
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .pala{border:0;background:none;padding:3px;cursor:pointer;line-height:0;
   scroll-snap-align:start;
   border-radius:12px;transition:transform .15s ease, box-shadow .15s ease}
@@ -911,7 +927,6 @@ body{
 /* Kohde kertoo mihin pala on menossa — ilman sita veto on arvausta. */
 .pizza--kohde{transform:scale(1.1)}
 .pizza--kohde circle:first-child{stroke:var(--oranssi);stroke-width:4}
-.pizzat{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .pizza{cursor:pointer;border:0;background:none;padding:2px;line-height:0;
   border-radius:50%;transition:transform .18s ease}
 .pizza:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
@@ -1030,7 +1045,7 @@ body{
    alempana. Vieritys tekee sen näkyväksi, nämä säännöt tekevät siitä
    ruudun pääasian. */
 .arkki--kuuntelu .vuoro{border:2px solid #e0c383;border-radius:14px;
-  padding:16px 14px;background:#fffdf8;
+  padding:16px 14px;background:#fffdf8;scroll-margin-top:62px;
   box-shadow:0 6px 18px rgba(80,55,10,.10)}
 .arkki--kuuntelu .vuoro__ohje{font-size:19px;line-height:1.45;
   font-weight:700;color:#3a2a16;margin-bottom:12px}
@@ -1047,7 +1062,6 @@ body{
    (✕) alle ja sanoja katoaa sen taakse. `scroll-margin-top` siirtää vain
    vierityksen pysähdyskohtaa — asettelu ei muutu, eikä sääntö koske
    lukutilaa, jossa lapsi vierittää itse. */
-.arkki--kuuntelu .vuoro{scroll-margin-top:62px}
 
 /* Ilman aanitysta ei kytkimia: nappi jonka painaminen vie tekstin eika
    anna tilalle aanta on rikkinainen nappi. 📐 Mitattu 1.12.2026 luukulla 5. */
@@ -1086,12 +1100,10 @@ body{
    Lapsi oppii yhden muodon: kultainen pilleri = tasta eteenpain.
    ⛔ Rajattu `.vuoro`on: «Sulje luukku» on luukun lopetus eika tehtavan
    paanappi, ja se saa pysya omana mustana nappinaan. */
-.vuoro .nappi{border-radius:999px;border:0;
-  background:linear-gradient(180deg,#ffd36b,#e9a72a);color:#2a1a08;
-  font-weight:800;font-size:17px;line-height:1.2;padding:14px 22px;box-shadow:0 4px 0 #a8701a}
-.vuoro .nappi:hover{background:linear-gradient(180deg,#ffdc85,#f0b23a)}
-.vuoro .nappi:active{transform:translateY(2px);box-shadow:0 2px 0 #a8701a}
-.vuoro .nappi:focus-visible{outline:3px solid var(--oranssi);outline-offset:3px}
+/* ⛔ `.vuoro .nappi` POISTETTU 2.12.2026: se oli sama kultainen pilleri
+   kuin perusnappi, vain eri varjolla — kaksi lähes samaa sääntöä, jotka
+   ajautuvat erilleen ensimmäisessä muutoksessa. Perusnappi riittää. */
+.nappi:focus-visible{outline:3px solid var(--oranssi);outline-offset:3px}
 /* Varanappi on ulospaasy, ei vaihtoehto: pieni ja hillitty tekstilinkki.
    44 px:n kosketusalue tulee pehmusteesta. */
 .vuoro .nappi--kevyt{background:none;box-shadow:none;color:#6b6257;
@@ -1103,8 +1115,6 @@ body{
 /* ⚠️ SULKUNAPPI EI SAA PEITTAA TEHTAVAN OTSIKKOA (P41.4). Ruksi on
    `position:sticky` ruudun ylareunassa, joten se leijuu minka tahansa
    vieritetyn sisallon paalla. Otsikko jattaa sille tilan oikealle. */
-.vuoro__ohje{padding-right:52px}
-.vuoro{scroll-margin-top:62px}
 
 /* ⚠️ NAPIT EIVAT PERI SIVUN FONTTIA ITSESTAAN (mitattu 1.12.2026).
    CSS:ssa oli 15 kertaa `font:700 14px/1 inherit`, ja se on VIRHEELLINEN
@@ -1124,7 +1134,6 @@ button,input,select,textarea{font-family:inherit}
 /* «Aloita alusta» on pieni ulospaasy, ei toinen paanappi. */
 .toive__alusta{display:block;margin:10px auto 0}
 /* Valittu taytenappi tayttyy omalla varillaan; teksti pysyy luettavana. */
-.tayte--valittu{border-width:2px;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
 
 /* Valikkorivi pienena: se on aikuisen tieto, ei lapsen tehtava. */
 .opastus .opastus__pikku{font-size:13px;color:#a2947c;margin-bottom:0}
