@@ -165,3 +165,68 @@ venyttivät korttia eri tavoin. `margin-top:auto` sitoo napin pohjaan.
 Mitattu 375 px:llä: rivin molemmat napit samalla `y`:llä (564 ja 950).
 Ruudukko tihennettiin 130 px:iin, jotta 320 px:n puhelimella on kaksi
 saraketta eikä yksi jättiläinen.
+
+---
+
+## 11. Kuva on oletuksena luukun lopussa — nappi poistui (Marko 3.12.2026 illalla)
+
+> *«Tämä nappien kokonaisuus ei ole nyt hyvä. Lisäksi tuntuu, että tuo
+> värityskuvan nappi ei minusta ole nyt brändin tai tekemämme ohjeen
+> mukainen. Onko siinä järkeä, että Kalenteri tarjoaisi värityskuvaa
+> oletuksena tarinan jälkeen?»*
+
+### 11.1 Miksi nappi näytti väärältä — kahden säännön törmäys
+
+📐 Mitattu: nappi sai luokat `.lisatehtava .nappi` **ja** `.nappi--kevyt`,
+ja selain poimi niistä eri ominaisuudet tarkkuuden mukaan:
+
+| ominaisuus | mistä tuli |
+|---|---|
+| tausta `#fff3d2`, kehys, `font-weight:800` | `.lisatehtava .nappi` (0,2,0) |
+| **`text-decoration:underline`** | `.nappi--kevyt` (0,1,0) — ei asetettu toisessa |
+| **`font-size:13.5px`, `border-radius:8px`** | sama |
+
+Lopputulos oli **neljäs nappityyli**, jota kukaan ei suunnitellut: linkiltä
+näyttävä alleviivattu laatikko. Se ei ollut tyylivalinta vaan cascade —
+tasan se vikaluokka, jonka CLAUDE.md nimeää *«CSS-järjestys: milloin sääntö
+häviää ilman että sitä näkee»*.
+
+⚠️ **Sama törmäys on yhä lisätehtävän napissa** (`lisatehtavanTarjous`,
+luukut 1, 4, 9, 11, 12): se käyttää samaa luokkaparia. En muuttanut sitä,
+koska siitä ei pyydetty — mutta se näyttää samalta syystä.
+
+### 11.2 Mitä tilalle
+
+**Kuva on siinä, ei napin takana.** Luukun lopussa on nyt kuva ja sen alla
+**yksi rivi, kaksi samanmuotoista nappia**: `Tulosta` (vaalea) ja
+`Sulje luukku` (kultainen). Mitattu 375 px:llä: 110 × 51 @28 ja 144 × 50 @147,
+molemmat `border-radius: 999px`, `font-size: 16px`, **alleviivaus `none`**.
+
+Kolme seurausta, joista kaksi on parannuksia ja yksi on hinta:
+
+| | |
+|---|---|
+| ✅ | luukkuun ei jää mitään linkiltä näyttävää — 29.11. sääntö pitää ilman poikkeusta |
+| ✅ | esikatselu **55–69 kt**, tulostusarkki 218–273 kt. Luukku kantaa kevyen, arkki haetaan vasta `Tulosta`sta |
+| ⛔ | **`varitys-NN` lakkasi olemasta mittari.** Kun kuva näkyy aina, se mittaisi samaa kuin `avaus`. Avain on yhä palvelimen valkolistassa, mutta sitä ei lähetetä. Teon mittaa `tulostus-NN` |
+
+### 11.3 Mitä EI tehty, ja miksi
+
+- **Ei erillistä «Sulje kuva» -nappia.** `Sulje luukku` sulkee kuvan
+  mukanaan. Kolmas nappi olisi palauttanut sen rimpsun, josta valitettiin.
+- **`.nappi--vaalea` ei ole uusi tyyli** vaan nimi sille, joka oli jo
+  olemassa: sama deklaraatiolohko palvelee nyt `.lisatehtava .nappi`ia ja
+  tulostusnappia. Toinen kopio samoista arvoista olisi ollut CLAUDE.md:n
+  kerros 1.
+- **Vieritystä ei muutettu** (`vierita(loppu)`). Kuva on heti napparivin
+  yläpuolella, joten se jää näkyviin — mutta sitä, miltä se tuntuu oikealla
+  puhelimella, ei ole mitattu.
+
+### 11.4 Vartijat
+
+`kalenteri.js`:n kävelijä (`?koe=1`) väittää jokaisesta 24 luukusta:
+kuva näkyy · osoite on **oman** luukun esikatselu · laatikossa ei ole
+linkkiä **eikä nappia** · loppurivissä on **tasan kaksi** nappia ·
+tulostusnapin `data-arkki` on oikea · `JOULUTULOSTUS.kuvaPolku` osoittaa
+isoon arkkiin · **«Avaa värityskuva» ei ole palannut**.
+Mitattu 3.12.2026: 5 825 väitettä, kaikki vihreitä.

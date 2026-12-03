@@ -1629,10 +1629,10 @@ function paata() {
   }
 
   lisatehtavanTarjous();
-  varityskuvanTarjous();
 
   var loppu = document.createElement('div');
   loppu.className = 'vuoro__apu vuoro__apu--loppu';
+  varityskuva(loppu);
   var n = document.createElement('button');
   n.className = 'nappi';
   n.textContent = 'Sulje luukku';
@@ -1646,74 +1646,67 @@ function paata() {
 /* P46 · paivan varityskuva luukun lopussa (Marko 3.12.2026:
    «Tamahan on lasta osallistava asia, eika mainos»).
 
-   ⚠️ NAPPI AVAA KUVAN TAHAN, EI UUTTA SIVUA. Ensimmainen versioni oli
-   linkki PDF:aan, ja kavelija kaatoi sen 24 kertaa: luukun sisalla ei
-   ole linkkeja (Marko 29.11.). Marko ratkaisi ristiriidan — kuva
-   avautuu ruudulle, ja vasta sielta sen voi tulostaa.
+   ⚠️ KUVA ON SIINA, EI NAPIN TAKANA (Marko 3.12.2026 illalla:
+   «onko siina jarkea, etta Kalenteri tarjoaisi varityskuvaa oletuksena
+   tarinan jalkeen»). 📐 Syy on mitattu: nappi «Avaa varityskuva» sai
+   luokat `.lisatehtava .nappi` JA `.nappi--kevyt`, ja selain poimi
+   niista eri ominaisuudet — laatikon ja kehyksen edellisesta,
+   ALLEVIIVAUKSEN, 13,5 px:n ja 8 px:n kulman jalkimmaisesta. Se nayttaa
+   linkilta laatikossa, eli silta minka Marko kielsi luukun sisalta
+   29.11. Oletuksena nakyva kuva poistaa koko napin.
+   ⛔ Ala lisaa tanne «Avaa»- tai «Sulje kuva» -nappia: juuri
+   nappirimpsusta valitettiin («tama nappien kokonaisuus ei ole nyt
+   hyva»), ja kolmas nappi palauttaisi sen.
 
-   ⚠️ RUUDULLE KUVA, TULOSTUKSEEN PDF. Nayttokokoinen webp on A4:lla
-   noin 130 dpi eli rakeinen; arkki itse on 300 dpi. Siksi «Tulosta»
-   avaa PDF:n eika kutsu `window.print()`ia tasta kuvasta.
+   ⚠️ RUUDULLE ESIKATSELU, TULOSTUKSEEN ISO. 📐 Mitattu 3.12.2026:
+   esikatselu 55–69 kt, tulostusarkki 218–273 kt. Arkki haetaan vasta
+   kun joku painaa Tulosta, joten luukku ei kanna sita turhaan — ja
+   nayttokokoinen kuva olisi A4:lla rakeinen.
+
+   ⛔ `varitys-NN` EI OLE ENAA MITTARI. Kun kuva nakyy aina, se mittaisi
+   samaa kuin `avaus`. Teon mittaa `tulostus-NN`. Avain on yha palvelimen
+   valkolistassa, mutta sita ei laheteta.
 
    ⚠️ Kuva on jokaiselle luukulle (24/24), joten ehtoa «onko kuvaa» ei
    ole. Jos kuvia joskus puuttuu, ehto on lisattava tahan — muuten lapsi
    saa tyhjan laatikon. Vartija: `joulukoe.py` osa 1. */
-function varityskuvanTarjous() {
-  var paiva = nyky.luukku.paiva;
-  var n = nro(paiva);
-  var rivi = document.createElement('div');
-  rivi.className = 'lisatehtava';
-  var nappi = document.createElement('button');
-  nappi.type = 'button';
-  nappi.className = 'nappi nappi--kevyt';
-  nappi.textContent = 'Avaa värityskuva';
-  nappi.addEventListener('click', function () {
-    laske('varitys-' + n);
-    var kohta = rivi.nextSibling;
-    rivi.remove();
-    avaaVarityskuva(n, nyky.luukku.otsikko, kohta);
-  });
-  rivi.appendChild(nappi);
-  virta().appendChild(rivi);
-}
-
-/* ⚠️ PANEELI TARJOUKSEN PAIKALLE, EI VIRRAN LOPPUUN — sama syy kuin
-   lisatehtavalla: appendilla se putoaisi «Sulje luukku» -napin alle. */
-function avaaVarityskuva(n, otsikko, kohta) {
+function varityskuva(rivi) {
+  var n = nro(nyky.luukku.paiva);
+  var otsikko = nyky.luukku.otsikko;
   var laatikko = document.createElement('section');
   laatikko.className = 'varitys';
   laatikko.setAttribute('aria-label', 'Värityskuva');
   var kuva = document.createElement('img');
   kuva.className = 'varitys__kuva';
-  kuva.src = 'varityskuvat/iso-' + n + '.webp';
-  kuva.width = 1100; kuva.height = 1556;
+  kuva.src = 'varityskuvat/esikatselu-' + n + '.webp';
+  kuva.width = 560; kuva.height = 792;
+  kuva.loading = 'lazy';
   kuva.alt = 'Värityskuva: ' + (otsikko || '');
   var ohje = document.createElement('p');
   ohje.className = 'varitys__ohje';
   ohje.textContent = 'Tulosta kuva A4-paperille ja väritä se.';
-  /* ⚠️ NAPPI, EI LINKKI — eika siis poikkeusta luukun linkittomyyteen.
-     📐 Ensimmainen versio oli linkki PDF:aan, ja kotivalikosta avatussa
-     sovelluksessa se vei umpikujaan (Marko 3.12.2026): tiedostosta ei
-     paassyt takaisin eika siita voinut tulostaa. Nyt selain tulostaa
-     kuvan, ja luukku jaa auki siihen mihin se jai. */
+  laatikko.appendChild(kuva);
+  laatikko.appendChild(ohje);
+  virta().appendChild(laatikko);
+
+  /* ⚠️ TULOSTUSNAPPI SAMAAN RIVIIN «Sulje luukku» -napin kanssa, ei
+     omaan laatikkoonsa. `.vuoro__apu` on jo flex-rivi, joten luukun
+     loppuun jaa yksi rivi ja kaksi samanmuotoista nappia.
+     ⚠️ NAPPI, EI LINKKI: tiedostolinkki vei kotivalikon sovelluksessa
+     umpikujaan (Marko 3.12.2026). */
   var tulosta = document.createElement('button');
   tulosta.type = 'button';
-  tulosta.className = 'nappi';
+  tulosta.className = 'nappi nappi--vaalea';
   tulosta.setAttribute('data-arkki', n);
   tulosta.textContent = 'Tulosta';
   tulosta.addEventListener('click', function () {
     /* Marko 3.12.2026: «Tahan pitaa sitten myos tehda laskuri, etta
-       kuinka moni sita kayttaa.» ⚠️ Kaksi eri tekoa, kaksi riviä:
-       `varitys-NN` = kuva avattiin, `tulostus-NN` = tulostus avattiin.
-       ⛔ Kumpikaan ei kerro, tuliko paperia — sita selain ei kerro. */
+       kuinka moni sita kayttaa.» ⛔ Ei kerro, tuliko paperia — sita
+       selain ei kerro. */
     laske('tulostus-' + n);
     JOULUTULOSTUS.tulosta(n, otsikko);
   });
-  laatikko.appendChild(kuva);
-  laatikko.appendChild(ohje);
-  laatikko.appendChild(tulosta);
-  virta().insertBefore(laatikko, kohta);
-  if (!kuvanHetki()) vierita(laatikko);
+  rivi.appendChild(tulosta);
 }
 
 /* P32 · vapaaehtoinen lisatehtava luukun lopussa, koukun jalkeen.
@@ -2458,7 +2451,7 @@ function koeAjo() {
     vaite(repliikkiMitattu, 'hahmon vastauksen säilymistä ei mitattu kertaakaan');
     vaite(tuotosMitattu, 'lapsen tuotoksen säilymistä ei mitattu kertaakaan');
     vaite(linkkiMitattu, 'luukkujen linkittömyyttä ei mitattu kertaakaan');
-    vaite(varitysMitattu, 'värityskuvan avaamista ei mitattu kertaakaan');
+    vaite(varitysMitattu, 'värityskuvaa ei mitattu kertaakaan');
     vaite(korttiMitattu, 'jouluaaton loppukorttia ei mitattu kertaakaan');
     vaite(hetkiMitattu, 'muutoshetkea ei mitattu kertaakaan — onko ajastin palannut?');
     vaite(koukkuMitattu, 'kertojan koukkua ei mitattu kertaakaan');
@@ -2509,41 +2502,39 @@ function koeAjo() {
         + 'napautuksin (jäljellä: ' + (jaljella || 'ei nappeja') + '; palaute: '
         + ((sisus.querySelector('.palaute') || {}).textContent || '—').slice(0, 60) + ')');
       vaite(koettu(paiva), 'luukku ' + paiva + ': luukku ei merkitty koetuksi');
-      /* P46 · värityskuva. ⚠️ Väite on NAPIN PAINAMISESTA ja syntyneen
-         kuvan osoitteesta: väärä numero avaisi toisen luukun kuvan, ja
-         ruudulla se näyttäisi täysin oikealta. */
+      /* P46 · värityskuva. ⚠️ Väite on KUVAN OSOITTEESTA: väärä numero
+         näyttäisi toisen luukun kuvan, ja ruudulla se näyttäisi täysin
+         oikealta. ⚠️ Nappia «Avaa värityskuva» ei enää ole (Marko
+         3.12.2026), joten yksi väite on siitä ettei se palaa. */
       var vn = nro(paiva);
-      var vnappi = Array.prototype.slice.call(sisus.querySelectorAll('.lisatehtava button'))
-        .filter(function (b) { return b.textContent === 'Avaa värityskuva'; })[0];
-      vaite(!!vnappi, 'luukku ' + paiva + ': värityskuvaa ei tarjota lopussa');
-      if (vnappi) {
+      var vlaatikko = sisus.querySelector('.varitys');
+      vaite(!!vlaatikko, 'luukku ' + paiva + ': värityskuva ei näy luukun lopussa');
+      if (vlaatikko) {
         varitysMitattu = true;
-        vnappi.click();
-        var laatikko = sisus.querySelector('.varitys');
-        vaite(!!laatikko, 'luukku ' + paiva + ': värityskuva ei auennut nappia painamalla');
-        if (laatikko) {
-          var vkuva = laatikko.querySelector('img');
-          vaite(vkuva && vkuva.getAttribute('src') === 'varityskuvat/iso-' + vn + '.webp',
-                'luukku ' + paiva + ': värityskuva on väärästä luukusta ('
-                + (vkuva ? vkuva.getAttribute('src') : 'ei kuvaa') + ')');
-          /* ⚠️ Nappi eika linkki: tiedostolinkki vei kotivalikon
-             sovelluksessa umpikujaan (Marko 3.12.2026). Painallusta EI
-             naputeta — se avaisi tulostusikkunan ja jumittaisi kokeen. */
-          var vtulosta = laatikko.querySelector('button[data-arkki]');
-          vaite(!!vtulosta && vtulosta.getAttribute('data-arkki') === vn,
-                'luukku ' + paiva + ': tulostusnappi tulostaisi väärän arkin ('
-                + (vtulosta ? vtulosta.getAttribute('data-arkki') : 'ei nappia') + ')');
-          vaite(!laatikko.querySelector('a'),
-                'luukku ' + paiva + ': värityskuvassa on linkki, joka vie pois luukusta');
-          vaite(JOULUTULOSTUS.kuvaPolku(vn) === 'varityskuvat/iso-' + vn + '.webp',
-                'luukku ' + paiva + ': tulostus hakisi kuvan väärästä osoitteesta');
-          /* ⚠️ Tarjous katoaa paneelin tieltä, jottei ruudulla ole
-             kahta samaa — sama kuvio kuin lisätehtävällä. */
-          vaite(!sisus.querySelector('.lisatehtava button[class]:not([disabled])')
-                || !Array.prototype.slice.call(sisus.querySelectorAll('.lisatehtava button'))
-                     .some(function (b) { return b.textContent === 'Avaa värityskuva'; }),
-                'luukku ' + paiva + ': värityskuvan tarjous jäi näkyviin kuvan viereen');
-        }
+        var vkuva = vlaatikko.querySelector('img');
+        vaite(vkuva && vkuva.getAttribute('src') === 'varityskuvat/esikatselu-' + vn + '.webp',
+              'luukku ' + paiva + ': värityskuva on väärästä luukusta ('
+              + (vkuva ? vkuva.getAttribute('src') : 'ei kuvaa') + ')');
+        vaite(!vlaatikko.querySelector('a'),
+              'luukku ' + paiva + ': värityskuvassa on linkki, joka vie pois luukusta');
+        vaite(!vlaatikko.querySelector('button'),
+              'luukku ' + paiva + ': värityskuvan laatikossa on nappi — napit kuuluvat loppuriviin');
+        /* ⚠️ Napit yhteen riviin: juuri rimpsusta valitettiin. Kaksi on
+           luukun loppu — Tulosta ja Sulje luukku. ⚠️ Tulostusta EI
+           naputeta: se avaisi tulostusikkunan ja jumittaisi kokeen. */
+        var vrivi = sisus.querySelector('.vuoro__apu--loppu');
+        var vnapit = vrivi ? vrivi.querySelectorAll('button').length : 0;
+        vaite(vnapit === 2, 'luukku ' + paiva + ': luukun loppurivissä on '
+              + vnapit + ' nappia, ei kahta (Tulosta + Sulje luukku)');
+        var vtulosta = vrivi && vrivi.querySelector('button[data-arkki]');
+        vaite(!!vtulosta && vtulosta.getAttribute('data-arkki') === vn,
+              'luukku ' + paiva + ': tulostusnappi ei ole loppurivissä tai tulostaisi '
+              + 'väärän arkin (' + (vtulosta ? vtulosta.getAttribute('data-arkki') : 'ei nappia') + ')');
+        vaite(JOULUTULOSTUS.kuvaPolku(vn) === 'varityskuvat/iso-' + vn + '.webp',
+              'luukku ' + paiva + ': tulostus hakisi arkin väärästä osoitteesta');
+        vaite(!Array.prototype.slice.call(sisus.querySelectorAll('button'))
+               .some(function (b) { return b.textContent === 'Avaa värityskuva'; }),
+              'luukku ' + paiva + ': «Avaa värityskuva» -nappi on palannut');
       }
       /* ⚠️ SULKUNAPIN KOSKETUSALUE ON 44 PX, PIIRRETTY YMPYRA PIENEMPI
          (P21 30.11. + Marko 1.12.: «ruksi on aika iso»). Nama kaksi

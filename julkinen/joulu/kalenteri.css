@@ -949,10 +949,17 @@ body{
    yhta painava kuin musta «Sulje luukku», joten se saa lyhdyn oman
    varin — kulta kehyksena ja lampimana tayttona. */
 .lisatehtava{margin-top:14px;text-align:center}
-.lisatehtava .nappi{background:#fff3d2;color:#6d4300;border:2px solid #d9a441;
+/* ⚠️ VAALEAN KORTIN TOISSIJAINEN NAPPI — YKSI LOHKO, KAKSI OVEA.
+   `.nappi--toinen` on tummalle taustalle (kultainen teksti lapinakyvalla),
+   joten vaalean luukun sisalla se olisi lukukelvoton. Tama on sen pari.
+   📐 3.12.2026: tulostusnappi tarvitsi taman, ja toinen kopio samoista
+   arvoista olisi ollut se vika jota CLAUDE.md sanoo kerrokseksi 1. */
+.lisatehtava .nappi, .nappi--vaalea{background:#fff3d2;color:#6d4300;
+  border:2px solid #d9a441;
   font-weight:800;box-shadow:0 2px 0 rgba(217,164,65,.45)}
-.lisatehtava .nappi:hover{background:#ffe9b0}
-.lisatehtava .nappi:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
+.lisatehtava .nappi:hover, .nappi--vaalea:hover{background:#ffe9b0}
+.lisatehtava .nappi:focus-visible, .nappi--vaalea:focus-visible{
+  outline:3px solid var(--oranssi);outline-offset:2px}
 .lisatehtava__tehty{margin:6px 0 0;font-weight:700;font-size:13.5px;line-height:1.4;color:#17893f}
 
 /* P46 · varityskuva luukun lopussa (Marko 3.12.2026). Arkki on valkoista
@@ -961,7 +968,6 @@ body{
 .varitys__kuva{display:block;width:100%;height:auto;background:#fff;
   border-radius:12px;border:1px solid rgba(0,0,0,.12)}
 .varitys__ohje{margin:10px 0 10px;font-size:14px;line-height:1.5;color:#6b6257}
-.varitys .nappi{display:inline-block;text-decoration:none}
 
 /* ⚠️ TULOSTUSKERROS ON NAKYMATON RUUDULLA JA AINOA NAKYVA PAPERILLA.
    📐 Marko 3.12.2026: PDF-linkki vei kotivalikon sovelluksessa
