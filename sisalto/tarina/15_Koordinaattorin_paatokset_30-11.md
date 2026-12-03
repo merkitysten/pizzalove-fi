@@ -487,6 +487,14 @@ Ongelma: lapsi ei näe, montako tapaa on, joten tehtävän loppu jää hämärä
 - Äänet vaihdettu repoon (julkinen/ ja docs/): `luukku-03-b`, `luukku-04-a`, `luukku-04-b` (uusinnat, luukun 4 b-osan tasopudotus korjattu) ja uudet `luukku-05-a`, `luukku-05-b`, `luukku-05-koukku`. Jaot ja otot: kalenterikansion `aanet/00_Aanitysohje_ja_jaot.md`.
 - `sisalto/tarina/kasikirjoitus.md` päivitetty lukukäsikirjoituksen mukaiseksi: luukku 3 hiljainen kohta (neljä uutta riviä), luukku 4 (pizzapalat-lause, Poksin laskurepliikki, "Hah! Minä olen kuningas!"), luukku 5 koko teksti ja koukku Markon äänittämässä muodossa. Koodi ei muuttunut.
 
+**P50. Luukku 4: valittu pala nousee ilman neliötä, palojen saumat näkyvät pizzassa (Marko 3.12. klo 21.49, kuvakaappaus puhelimesta). Tee ennen 4.12. klo 00.**
+1. **Neliö pois valitun palan alta.** `.pala--valittu` saa nyt `background:#fff4e2` ja `box-shadow`, jotka piirtävät napin muotoisen kerman neliön. Poista molemmat. Valittu pala **nousee pöydästä**: `transform: translateY(-8px) scale(1.18)` ja varjo palan omasta muodosta `filter: drop-shadow(0 10px 8px rgba(60,30,5,.35))` (sama tapa kuin `.pala-haamu`ssa). Siirtymä ~150 ms. `prefers-reduced-motion`: ei siirtoa eikä skaalausta, pelkkä varjo. Fokusrengas (`:focus-visible`) jää näppäimistölle.
+2. **Palojen saumat näkyvät valmiissa pizzassa,** jotta lapsi näkee, mistä paloista pizza on koottu. Kaksi keinoa yhdessä, molemmat kuvan omaa muotoa seuraavia tehosteita (ei piirrettyjä viivoja):
+   - jokainen pohjalla oleva pala hiukan sisäänpäin (esim. kiilan kärki 1,5 % keskeltä ulos tai pala `scale(.98)` oman keskikohtansa suhteen), jolloin palojen väliin jää ohut rako, josta raaka pohja näkyy;
+   - kapea tumma reuna palan alfan mukaan: `filter: drop-shadow(0 0 .6px rgba(90,45,10,.85)) drop-shadow(0 0 .6px rgba(90,45,10,.85))`.
+   Sama reuna palariviin ja haamuun, jotta pala näyttää samalta kaikkialla. **Tämä on Markon erillinen lupa P47:n mukaiseen tehosteeseen** (lisää P47:n lupalistaan: luukun 4 palojen sauma ja nostovarjo).
+3. Valmiiksi täyttyneen pizzan hehku säilyy.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
