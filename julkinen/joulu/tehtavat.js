@@ -3490,5 +3490,11 @@ TEHTAVAT.resepti = function (paikka, o, luukku, valmis, apu) {
 
   kerro(palaute, o.vastaukset.alku || '');
 };
+/* ⚠️ VAIN KOETTA VARTEN, ei sivun oman koodin kutsuttavaksi — sama
+   kuvio kuin `window.JOULU`. Täyttösääntö (pizza täyttyy kun täytteitä
+   lisätään) on väite, ja väite on mitattava siitä funktiosta jota se
+   koskee. Ennen 3.12.2026 koe mittasi `TEHTAVAT.toivepizza`a, joka ei
+   enää levitä paloja itse — ja väite oli vihreä rakenteesta. */
+TEHTAVAT.__levita = levitaPohjalle;
 window.TEHTAVAT = TEHTAVAT;
 })();

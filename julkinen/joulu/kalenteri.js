@@ -1981,10 +1981,18 @@ function koeAjo() {
      pohjasta, joten irrallinen solmu riittää eikä mittaus jää odottamaan
      asettelua — ruudulta mitattuna tämä olisi 0 × 0 ja väite läpäisisi
      tyhjästä (sama ansa kuin «olikohan mitattavaa olemassa»). */
+  /* ⚠️ MITATAAN SITÄ KOODIA, JOTA VÄITE KOSKEE — EI SEN NAAPURIA
+     (3.12.2026). Tämä kutsui `TEHTAVAT.toivepizza`a, mutta toivepizza
+     lakkasi 1.12. (P41.5) levittämästä paloja itse: lapsi töpsyttelee ne,
+     koko on kiinteä `PALA_KOKO = 11` eikä kaavaa ole. Silloin väite oli
+     vihreä RAKENTEESTA: yksi pala per tallennettu täyte, 1 → 10 kpl ja
+     vakiokoko, eli kasvu 10× riippumatta siitä mitä kaavalle tehdään.
+     📐 Mitattu mutaatiolla: vanha rikkinäinen kaava `46/√N` meni läpi.
+     Täyttösääntö asuu nyt `levitaPohjalle`n tiheystilassa (luukut 11 ja
+     22), joten väite mittaa sitä. */
   function pizzanVari(arvot) {
     var laatikko = document.createElement('div');
-    tila.toive = arvot.slice();
-    TEHTAVAT.toivepizza(laatikko, {}, {}, function () {}, apuvalineet());
+    TEHTAVAT.__levita(laatikko, T.taytteet, arvot, 23, 'tiheys');
     var palat = laatikko.querySelectorAll('.pohja__tayte');
     var summa = 0;
     Array.prototype.forEach.call(palat, function (x) {

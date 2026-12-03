@@ -532,9 +532,15 @@ MUTAATIOT = [
      "    if (o.laji === 'koukku') { lisaaKoukku(o.html); nyky.kohta++; continue; }",
      "    if (o.laji === 'koukku') { lisaaTarina(o.html); nyky.kohta++; continue; }"),
 
+    # ⚠️ LIPPUJA ON KAKSI, JA VAIN TOINEN PITAA OPASTUKSEN KIINNI
+    #    (3.12.2026). Ankkuri oli `merkitseOpastus('tervetuloa')` eli VANHA
+    #    lippu, jonka ainoa lukija on `opastusNahty`in toinen haara. Sen
+    #    poistaminen ei avaa opastusta uudelleen, koska `tervetuloa2` on yha
+    #    kirjattu — mutaatio meni lapi ilman etta mikaan oli rikki.
+    #    📐 Mitattu koko 44:n sarjassa: 2 lapimenoa 44:sta, tama toinen.
     ('opastus aukeaa joka kerta',
      'kalenteri.js',
-     "  merkitseOpastus('tervetuloa');",
+     '  merkitseOpastus(TERVEHDYS_LIPPU);',
      '  /* merkinta pois */;'),
 
     ('paivan luukku sykkii avaamisen jalkeenkin',
