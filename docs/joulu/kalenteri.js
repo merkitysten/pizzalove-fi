@@ -3440,6 +3440,43 @@ function koeAjo() {
          ⚠️ TAYSI POHJA EIKA ERI KOKO (P47 kohta 4): kokolukko poistui,
          joten eri koko ei enaa ole esteena. Taysi pohja on, ja se on
          myos VARMA — kavelija tayttaa pohjat jarjestyksessa. */
+      /* ⚠️ P50: VALITTU PALA NOUSEE POYDASTA, EI ISTU NELIOLLA. Kaksi
+         asiaa, jotka molemmat mitattiin rikki 3.12.2026: napin kerman
+         nelio palan alla, ja kierto joka KATOSI valinnassa, koska
+         `transform` on yksi ominaisuus ja `!important` voitti
+         sisatyylin. */
+      if (!nyky.nostoMitattu && palat.length) {
+        nyky.nostoMitattu = true;
+        palat[0].click();
+        var val4 = sisus.querySelector('.pala--valittu');
+        var vcs4 = val4 ? getComputedStyle(val4) : null;
+        vaite(!!val4, 'luukku 4: napautettu pala ei tullut valituksi');
+        vaite(!vcs4 || vcs4.backgroundColor === 'rgba(0, 0, 0, 0)'
+              || vcs4.backgroundColor === 'transparent',
+              'luukku 4: valitulla palalla on taustavari ('
+              + (vcs4 || {}).backgroundColor + ')');
+        vaite(!vcs4 || vcs4.boxShadow === 'none',
+              'luukku 4: valitun palan alla on nelion muotoinen varjo');
+        vaite(!vcs4 || vcs4.filter.indexOf('drop-shadow') >= 0,
+              'luukku 4: valittu pala ei nosta omaa varjoaan');
+        /* Kierto luetaan matriisista: se on ainoa paikka, jossa nakyy
+           mita selain OIKEASTI teki. */
+        var m4 = vcs4 && vcs4.transform.match(/matrix\(([^)]+)\)/);
+        var a4 = m4 ? m4[1].split(',').map(parseFloat) : null;
+        var kulma4 = a4 ? Math.round(Math.atan2(a4[1], a4[0]) * 180 / Math.PI) : 0;
+        var toive4 = parseInt(val4 ? val4.style.getPropertyValue('--pala-kierto') : '0', 10) || 0;
+        if (toive4 > 180) toive4 -= 360;
+        vaite(!a4 || Math.abs(kulma4 - toive4) <= 2,
+              'luukku 4: valinta pyyhki palan kierron (' + kulma4 + ' vs. ' + toive4 + ')');
+        palat[0].click();        // vapauta valinta
+        /* ⚠️ VUORO PAATTYY TAHAN. Napautus ajaa `piirra()`n, joka
+           korvaa koko palarivin — `palat` osoittaa sen jalkeen DOMista
+           IRROTETTUIHIN nappeihin, joiden `getBoundingClientRect` on
+           pelkkia nollia. Ilman tata kaksi myohempaa vaitetta kaatui
+           mittaamalla poistettua elementtia. */
+        tehty = true;
+      }
+
       var tayttyneet = pizzoja().filter(function (x) { return tilaa(x) === 0; });
       if (!nyky.vaaraTehty && tayttyneet.length) {
         nyky.vaaraTehty = true;

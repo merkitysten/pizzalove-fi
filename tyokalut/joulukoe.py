@@ -485,6 +485,22 @@ MUTAATIOT = [
     # ⚠️ PEILAUS PALAISI SIINA HETKESSA, kun joku yhdistaa kaksi
     #    `.paperi__pinta`-saantoa yhdeksi — ja se nayttaisi oikealta, koska
     #    paperi on yha kuva. Vain vaakarepeama erottaa ne (P53).
+    # P50 (Marko 3.12.2026, kuvakaappaus puhelimesta): valitun palan alla
+    # oli NAPIN muotoinen kerman nelio, vaikka pala on kolmio.
+    ('luukun 4 valittu pala istuu taas neliolla',
+     'kalenteri.css',
+     '.pala--valittu{transform:translateY(-8px) scale(1.18) rotate(var(--pala-kierto, 0deg));\n'
+     '  filter:drop-shadow(0 10px 8px rgba(60,30,5,.35))}',
+     '.pala--valittu{transform:scale(1.22) !important;\n'
+     '  box-shadow:0 8px 18px rgba(0,0,0,.3);background:#fff4e2}'),
+
+    # Sama vika toisesta suunnasta: kierto katoaa, jos se kirjoitetaan
+    # sisatyyliin ja valinta ylikirjoittaa koko `transform`-ominaisuuden.
+    ('luukun 4 valinta pyyhkii palan kierron',
+     'kalenteri.css',
+     '.pala--valittu{transform:translateY(-8px) scale(1.18) rotate(var(--pala-kierto, 0deg));',
+     '.pala--valittu{transform:translateY(-8px) scale(1.18);'),
+
     # P54 (3.12.2026): koordinaattori mittasi ruudulta «iso harmaanbeige
     # suorakulmio ohuin vaalein viivoin». Se oli `.resepti`n oma taustavari.
     ('luukun 16 kaaro on taas koodilla piirretty laatikko',

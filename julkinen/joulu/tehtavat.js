@@ -1107,7 +1107,15 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
       if (pala.asetettu) return;
       var nappi = e('button', 'pala');
       nappi.type = 'button';
-      nappi.style.transform = 'rotate(' + pala.kierto + 'deg)';
+      /* ⚠️ KIERTO MUUTTUJAAN, EI SISATYYLIIN (P50, 3.12.2026). `transform`
+         on yksi ominaisuus, joten sisatyylina kirjoitettu kierto ja
+         valinnan nosto eivat mahdu siihen yhta aikaa: vanha
+         `.pala--valittu{transform:scale(1.22) !important}` voitti
+         sisatyylin ja PYYHKI KIERRON. Mitattu ruudulta 3.12.2026 —
+         valitun palan laskettu muunnos oli `matrix(1.22,0,0,1.22,0,0)`
+         vaikka sisatyylissa luki `rotate(333deg)`, eli valinta suoristi
+         palan. Muuttujana kierto kulkee molempien saantojen mukana. */
+      nappi.style.setProperty('--pala-kierto', pala.kierto + 'deg');
       // ⚠️ PALA OLI PUOLET POHJAN KOOSTA, ja pohjalle asetettuna se kasvoi —
       //    lapsi ihmetteli, miksi. 46 -> 62 kaventaa eron (pohja on 98).
       nappi.appendChild(palanKuva(pala.maara, 62, 0));

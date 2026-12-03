@@ -1026,18 +1026,34 @@ body{
 
 /* ---------- luukku 4: pizzan palat ---------- */
 .palarivi{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
-  margin:14px 0 4px;max-height:250px;overflow-y:auto;padding:4px 4px 10px;
+  /* ⚠️ YLAPEHMUSTE ON NOSTON TILA (P50). Rivi vierittaa, joten se myos
+     LEIKKAA: valittu pala nousee 8 px ja kasvaa 1,18-kertaiseksi, ja
+     mitattuna 3.12.2026 sen ylareuna oli 23 px rivin ylapuolella — karki
+     leikkautui pois. Kierretty pala ylittaa rivin 9 px jo levossa, joten
+     pehmuste on niiden erotus. */
+  margin:14px 0 4px;max-height:250px;overflow-y:auto;padding:18px 4px 10px;
   scroll-snap-type:y proximity;
   background:#fffaf2;border:1px solid #f0e4d2;border-radius:12px}
 .pizzat{position:sticky;top:0;z-index:2;background:#fff7ef;padding:6px 0 8px;
   display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .pala{border:0;background:none;padding:3px;cursor:pointer;line-height:0;
   scroll-snap-align:start;
-  border-radius:12px;transition:transform .15s ease, box-shadow .15s ease}
+  border-radius:12px;transition:transform .15s ease, filter .15s ease;
+  transform:rotate(var(--pala-kierto, 0deg))}
 .pala:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
-/* Valittu pala nousee selvästi: aiemmin eroa ei juuri nähnyt. */
-.pala--valittu{transform:scale(1.22) !important;
-  box-shadow:0 8px 18px rgba(0,0,0,.3);background:#fff4e2}
+/* ⚠️ VALITTU PALA NOUSEE POYDASTA, EI ISTU NELIOLLA (P50, Marko 3.12.2026).
+   Tassa oli `background:#fff4e2` ja `box-shadow`, ja ne piirsivat NAPIN
+   muotoisen kerman neliON palan alle — pala on kolmio, joten nelio nakyi
+   sen ymparilla korttina. Varjo tulee nyt palan OMASTA muodosta
+   (`drop-shadow` napin lapinakyvyyden mukaan, sama tapa kuin
+   `.pala-haamu`ssa), ja nosto on siirto eika pelkka suurennos.
+   ⛔ Ala palauta taustavaria eika `box-shadow`ia: molemmat piirtavat
+   laatikon, jota palassa ei ole. */
+.pala--valittu{transform:translateY(-8px) scale(1.18) rotate(var(--pala-kierto, 0deg));
+  filter:drop-shadow(0 10px 8px rgba(60,30,5,.35))}
+@media (prefers-reduced-motion: reduce){
+  .pala--valittu{transform:rotate(var(--pala-kierto, 0deg))}
+}
 /* ⚠️ RAAHAUS NAPAUTUKSEN RINNALLA (Marko 30.11.2026). Haamu on <body>:n
    lapsi eika arkin, koska arkki on <dialog> ja sen sisalla oleva
    `position:fixed` rajautuisi arkin omaan vieritykseen. */
