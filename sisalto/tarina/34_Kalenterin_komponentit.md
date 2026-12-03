@@ -46,11 +46,11 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
 | `12px` | 2 | `.tayte__arvo`, `.valmispizza__lasku` |
-| `12.5px` | 5 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
+| `12.5px` | 6 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 6 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
-| `14px` | 4 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
-| `14.5px` | 7 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
+| `14px` | 5 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
+| `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
 | `15px` | 10 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 3 | `.koukku p`, `.koukku em`, `.tilaus__kuka` |
 | `16px` | 6 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |

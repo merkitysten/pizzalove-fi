@@ -751,6 +751,7 @@ window.TARINA = {
       "y": 0.785,
       "teksti": "Lautasen alta pilkistävä paperinkulma"
      },
+     "paperikuva": "luukku-07-paperi.webp",
      "kuittaus": "Paperin palat yhdistetty.",
      "kuittausApu": "Poksi löysi paperin toisen puolikkaan.",
      "tehtava": "paivat",
@@ -783,6 +784,7 @@ window.TARINA = {
     {
      "ohje": "Vedä viivaa tai napauta palaa: mistä kohdasta leikkaat?",
      "poikkeama": 0.055,
+     "palakuva": "luukku-08-pala.webp",
      "kuittaus": "Jaoit palan tasan.",
      "kuittausApu": "Poksi jakoi palan.",
      "tehtava": "jako",

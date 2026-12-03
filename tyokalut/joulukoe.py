@@ -259,8 +259,8 @@ MUTAATIOT = [
      '  nyky = null;'),
 
     ('lukossa oleva luukku avautuu liian aikaisin',
-     'kalenteri.js',
-     '  return n.getMonth() === 11 && n.getDate() >= paiva;',
+     'paivat.js',
+     '    return n.getMonth() === 11 && n.getDate() >= paiva;',
      '  return true;'),
 
     ('toivepizzan paikkamerkkia ei korvata',
@@ -288,8 +288,8 @@ MUTAATIOT = [
 
     ('kalenteri sanoo lapselle «vaarin»',
      'tehtavat.js',
-     "      kerro(palaute, 'Pala liukui takaisin.');",
-     "      kerro(palaute, 'Väärin!');"),
+     "        ? 'Pala liukui takaisin.'",
+     "        ? 'Väärin!'"),
 
     ('luukku 1 ei paase loppuun: lyhty vaatii yhden kiven liikaa',
      'tehtavat.js',
@@ -336,9 +336,9 @@ MUTAATIOT = [
     # kirjoittaisi lukuihin satoja olemattomia lapsia: koe kavelee kaikki
     # 24 luukkua lapi joka ajolla.
     ('laskuri laukeaa kehittajatilassa',
-     'kalenteri.js',
-     '  if (KOE || KEHITYS) return;\n  try {\n    var kuva = new Image();',
-     '  try {\n    var kuva = new Image();',
+     'laskuri.js',
+     '    if (vaiti()) return;\n    try {\n      var kuva = new Image();',
+     '    try {\n      var kuva = new Image();',
      OSA3_KYSELY),
 
     # Lupaus valikossa sanoo, ettei mukana ole tunnistetta eika kellonaikaa.
@@ -346,17 +346,17 @@ MUTAATIOT = [
     # mitaan. Mittausta varten tallennettu tieto voidaan katsoa
     # «evasteen kaltaiseksi tekniikaksi» (SVPL 205 §).
     ('laskuri tallentaa laitteelle',
-     'kalenteri.js',
-     "function laske(tapahtuma) {\n  if (KOE || KEHITYS) return;",
-     "function laske(tapahtuma) {\n"
-     "  try { localStorage.setItem(AVAIN + '-laskuPvm', '1'); } catch (e) {}\n"
-     "  if (KOE || KEHITYS) return;",
+     'laskuri.js',
+     "  function laske(tapahtuma) {\n    if (vaiti()) return;",
+     "  function laske(tapahtuma) {\n"
+     "    try { localStorage.setItem('pl-joulu-laskuPvm', '1'); } catch (e) {}\n"
+     "    if (vaiti()) return;",
      OSA3_KYSELY),
 
     ('laskuri lahettaa ylimaaraisen kentan',
-     'kalenteri.js',
-     "      + '&c=' + Math.floor(Math.random() * 1e9);",
-     "      + '&c=' + Math.floor(Math.random() * 1e9) + '&aika=' + Date.now();",
+     'laskuri.js',
+     "        + '&c=' + Math.floor(Math.random() * 1e9);",
+     "        + '&c=' + Math.floor(Math.random() * 1e9) + '&aika=' + Date.now();",
      OSA3_KYSELY),
 
     # Jouluaaton loppukortti on ainoa paikka, jossa kalenteri puhuu kaupasta,
@@ -405,14 +405,14 @@ MUTAATIOT = [
     # Lapsen oma toivepizza ja kympit katosivat kuittaukseen.
     ('lapsen tuotos katoaa kuittaukseen',
      'tehtavat.js',
-     "  var pohja = pizzaPohja('sailyta');",
+     "  var pohja = pizzaPohja('sailyta pohja--toive');",
      "  var pohja = pizzaPohja();"),
 
     # Kuva sanoi eri luvun kuin lasku: «1 + 9 = 10» piirtyi kuutena palana,
     # koska jokaisesta taytteesta piirrettiin kolme (mitattu 29.11.2026).
     ('kymppipizzan palat eivat vastaa laskua',
      'tehtavat.js',
-     '    var maara = luku ? t.arvo : perTayte;',
+     '    var maara = kappale ? 1 : (luku ? t.arvo : perTayte);',
      '    var maara = 3;'),
 
     # «En loyda — nayta mista etsia» merkitsi kohdan, joka oli kehyksen
@@ -473,6 +473,20 @@ MUTAATIOT = [
      '      if (!veto.hiiri) {\n        veto.ajastin = setTimeout(',
      '      aloitaVeto();\n      if (!veto.hiiri) {\n        veto.ajastin = setTimeout('),
 
+    # P47 (3.12.2026): luukkujen 7 ja 8 kuvat kytkettiin, ja ilman naita
+    # mutaatioita uudet vaitteet olisivat vaitteita joita ei ole koeteltu.
+    # ⚠️ Kaksi suuntaa: kuva katoaa, ja piirros palaa sen tilalle.
+    ('luukussa 8 pala piirretaan taas koodilla',
+     'tehtavat.js',
+     "    lava.appendChild(palakuva(null, null));",
+     "    lava.appendChild(svg('path', { d: kiilanPolku(ALKU, LOPPU, SADE),\n"
+     "                                   fill: '#f0c069' }));"),
+
+    ('luukussa 7 paperi on taas CSS-laatikko',
+     'tehtavat.js',
+     "    pinta.style.backgroundImage = 'url(\"' + PAPERI_KUVA + '\")';",
+     "    pinta.style.background = '#fdf8ec';"),
+
     ('luukussa 8 ei voi raahata',
      'tehtavat.js',
      "  lava.addEventListener('pointermove', function (ev) { if (raahaa) aseta(ev); });",
@@ -531,7 +545,7 @@ MUTAATIOT = [
     # Paivan luukun syke on apu sille joka ei loyda — ei vastaus kaikille.
     ('paivan luukku paljastaa itsensa heti',
      'kalenteri.css',
-     '.luukku--tanaan::before{animation:kimalla 2.5s ease-in-out 4s infinite}',
+     '.luukku--tanaan::before{animation:kimalla 2.5s ease-in-out 8s infinite}',
      '.luukku--tanaan::before{animation:kimalla 2.5s ease-in-out infinite}'),
 
     ('Aloita alusta on suoraan napautettavissa',
@@ -550,8 +564,24 @@ def mutaatiot():
     if not os.path.exists(CHROME):
         print('Mutaatiot: EI MITATTAVISSA (Chromea ei loydy)')
         return []
+    # `--vain=teksti` ajaa vain ne mutaatiot joiden nimessa teksti esiintyy.
+    # ⚠️ TYHJA RAJAUS ON VIRHE EIKA TAYSI SARJA. Norsu-projektissa mitattu
+    #    3.12.2026: suodatin joka ei osunut mihinkaan tulosti «jokainen
+    #    mutaatio huomattiin» — nolla ajoa nayttaa talta kuin 44 vihreaa.
+    #    Siksi osumien maara tulostetaan ja nolla palauttaa virheen.
+    rajaus = None
+    for a in sys.argv:
+        if a.startswith('--vain='):
+            rajaus = a.split('=', 1)[1]
+    sarja = MUTAATIOT
+    if rajaus is not None:
+        sarja = [r for r in MUTAATIOT if rajaus in r[0]]
+        print('Mutaatiot: rajaus %r osuu %d/%d'
+              % (rajaus, len(sarja), len(MUTAATIOT)))
+        if not sarja:
+            return ['mutaatiorajaus %r ei osu yhteenkaan nimeen' % rajaus]
     virheet = []
-    for rivi in MUTAATIOT:
+    for rivi in sarja:
         nimi, tiedosto, vanha, uusi = rivi[:4]
         kysely = rivi[4] if len(rivi) > 4 else 'koe=1'
         kansio, kohde = hiekka()
@@ -579,7 +609,7 @@ def mutaatiot():
         finally:
             shutil.rmtree(kansio, ignore_errors=True)
     print('Mutaatiot: %s (%d)'
-          % ('🔴 %d' % len(virheet) if virheet else 'OK', len(MUTAATIOT)))
+          % ('🔴 %d' % len(virheet) if virheet else 'OK', len(sarja)))
     return virheet
 
 

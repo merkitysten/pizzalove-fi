@@ -1211,13 +1211,27 @@ body{
 @media (prefers-reduced-motion: reduce){ .sailio__kansi{transition:none} }
 
 /* ---------- luukku 7: paperi ---------- */
-.paperi{margin:14px auto 0;background:#fdf8ec;border:1px solid #e3d9c2;
-  border-radius:8px;padding:12px 16px;width:min(260px,80%);
-  box-shadow:0 3px 10px rgba(0,0,0,.1)}
-.paperi--puolikas{border-right:3px dashed #cbbf9f;border-radius:8px 0 0 8px}
-.paperi__rivi{display:block;font-size:14.5px;line-height:1.7;color:#5b5349}
+/* ⚠️ ARKKI ON KUVA (P47): ei taustavaria, ei kehysta, ei katkoviivaa.
+   Mittasuhde tulee lahdekuvasta (1086 x 1448), jotta viivojen mitatut
+   prosentit osuvat. Peilatun arkin negatiivinen marginaali on laskettu
+   kuvan alfasta: sisalto paattyy 92,8 %:iin ja alkaa 6,9 %:sta, joten
+   revityt reunat kohtaavat noin 15 %:n limityksella. */
+.paperi{margin:14px auto 0;display:flex;justify-content:center;align-items:flex-start}
+.paperi__arkki{position:relative;width:148px;aspect-ratio:1086/1448;
+  flex:0 0 auto;filter:drop-shadow(0 3px 9px rgba(0,0,0,.18))}
+.paperi--puolikas .paperi__arkki{width:170px}
+.paperi__arkki--peili{margin-left:-15%}
+.paperi__pinta{position:absolute;inset:0;background-size:100% 100%;
+  background-repeat:no-repeat}
+.paperi__arkki--peili .paperi__pinta{transform:scaleX(-1)}
+/* Nimi istuu viivalla: `top` on viivan paikka, ja rivi nostetaan sen ylle. */
+.paperi__rivi{position:absolute;left:13%;right:11%;transform:translateY(-108%);
+  font-size:12.5px;line-height:1.15;color:#4a4034}
+.paperi--puolikas .paperi__rivi{font-size:14px}
+.paperi__arkki--peili .paperi__rivi{left:15%;right:9%}
 .paperi__rivi--uusi{animation:ilmesty .6s ease;font-weight:700;color:var(--musta)}
-@keyframes ilmesty{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes ilmesty{from{opacity:0;transform:translateY(-108%) translateX(14px)}
+  to{opacity:1;transform:translateY(-108%)}}
 @media (prefers-reduced-motion: reduce){ .paperi__rivi--uusi{animation:none} }
 
 /* ---------- jouluaaton loppukortti ----------

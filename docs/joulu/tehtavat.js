@@ -1599,8 +1599,47 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
   // ⚠️ EI «Viikossa niitä on 7» EIKÄ ?-ruutuja: molemmat kertovat vastauksen.
   kerro(palaute, 'Tässä on Basson taskusta löytynyt puolikas.');
 
+  /* ⚠️ PAPERI ON KUVA, EI CSS-LAATIKKO (P47 / tyylisaanto 7b). Tassa oli
+     3.12.2026 asti `background:#fdf8ec` + katkoviivareunus; nyt arkki on
+     `door_07_paperi.png`, jonka oikea reuna on REVITTY (mitattu: rosoisuus
+     1,05 px/rivi oikealla, 0,73 vasemmalla). Siksi loytynyt puolikas on
+     sama kuva PEILATTUNA — revitty reuna kaantyy saumaa kohti, ja palat
+     sopivat yhteen. ⚠️ Vain kuvakerros peilataan, ei teksti.
+
+     ⚠️ VIIVOJEN PAIKAT ON MITATTU KUVASTA, EI VALITTU: sinisen kanavan
+     rivisummista (b > 90 ja b > r+25) viisi ryhmaa, keskikohdat
+     prosentteina korkeudesta. Arkille mahtuu siis VIISI nimea, ja tehtava
+     jakaa seitseman nimea 3 + 4. Jos data joskus muuttuu, nimet jaetaan
+     tasavalein viivojen valille — silloin ne eivat ole viivoilla, mutta
+     ne pysyvat paperilla eivatka valu reunan yli. */
+  var PAPERI_KUVA = 'kuvat/' + (/\.webp$/.test(o.paperikuva || '')
+                                ? o.paperikuva : 'luukku-07-paperi.webp');
+  var PAPERI_VIIVAT = [26.69, 38.85, 50.93, 63.47, 76.04];
+
+  function viivanPaikka(i, n) {
+    if (n <= PAPERI_VIIVAT.length) return PAPERI_VIIVAT[i];
+    var a = PAPERI_VIIVAT[0], b = PAPERI_VIIVAT[PAPERI_VIIVAT.length - 1];
+    return a + (b - a) * i / (n - 1);
+  }
+
+  function arkki(nimet, uusiaAlkaen, peili) {
+    var a = e('div', 'paperi__arkki' + (peili ? ' paperi__arkki--peili' : ''));
+    var pinta = e('div', 'paperi__pinta');
+    pinta.style.backgroundImage = 'url("' + PAPERI_KUVA + '")';
+    a.appendChild(pinta);
+    nimet.forEach(function (nimi, i) {
+      var r = e('span', 'paperi__rivi', nimi);
+      r.style.top = viivanPaikka(i, nimet.length) + '%';
+      if (uusiaAlkaen !== null && i >= uusiaAlkaen) {
+        r.classList.add('paperi__rivi--uusi');
+      }
+      a.appendChild(r);
+    });
+    return a;
+  }
+
   var paperi = e('div', 'paperi paperi--puolikas');
-  o.nakyvat.forEach(function (p) { paperi.appendChild(e('span', 'paperi__rivi', p)); });
+  paperi.appendChild(arkki(o.nakyvat, null, false));
   paikka.appendChild(paperi);
 
   var vaihe = 1;
@@ -1641,11 +1680,8 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     paperi.classList.remove('paperi--puolikas');
     paperi.classList.add('paperi--kokonainen');
     paperi.innerHTML = '';
-    o.kaikki.forEach(function (p, i) {
-      var r = e('span', 'paperi__rivi', p);
-      if (i >= o.nakyvat.length) r.classList.add('paperi__rivi--uusi');
-      paperi.appendChild(r);
-    });
+    paperi.appendChild(arkki(o.kaikki.slice(0, o.nakyvat.length), null, false));
+    paperi.appendChild(arkki(o.kaikki.slice(o.nakyvat.length), 0, true));
     kerro(palaute, 'Palat sopivat yhteen.', true);
     setTimeout(valmis, 1400);
   });
@@ -1694,10 +1730,27 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
    kolme geometrista ehtoa: `sisalto/tarina/19_Kuvatilaukset_luukku8_Codelta.md`.
    Kuvan vaihtaminen ei vaadi muuta kuin tiedoston: leikkausviiva, kahva ja
    palojen jako lasketaan erikseen kuvan päälle. */
+/* ⚠️ GEOMETRIA ON MITATTU KUVASTA, EI VALITTU (P47, 3.12.2026).
+   `door_08_pala.png` (1024 x 1024) luettiin alfakanavasta: kiilan reunat
+   sovitettiin pienimman nelionsumman suoriksi riveilla 440-900, kolmella eri
+   ikkunalla, ja karki on niiden leikkauspiste.
+
+     karki        (488,5 px, 952,0 px) = viewBox (47,71 · 92,97)
+     aukeama      62,8° · 63,3° · 62,4°  ->  63° (puolikulma 31,5°)
+     suurin sade  922 px = 90,1 viewBox-yksikkoa (kuoren laki)
+
+   Vanhat luvut olivat 76° ja karki (50 · 97) — ne oli valittu koodilla
+   piirretylle kiilalle, eivatka ne osu tahan kuvaan. Jos kuva vaihtuu,
+   mittaa uudelleen: suora sovitus ei ole arvaus, mutta se koskee vain
+   sita kuvaa josta se on tehty. */
+var JAKO_KUVA_OLETUS = 'luukku-08-pala.webp';
 TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
-  var ALKU = -128, LOPPU = -52;            // kiilan reunat asteina
-  var KESKI = (ALKU + LOPPU) / 2;
-  var KARKI_X = 50, KARKI_Y = 97, SADE = 92;
+  var ALKU = -121.5, LOPPU = -58.5;        // kiilan reunat asteina
+  var KARKI_X = 47.71, KARKI_Y = 92.97, SADE = 90.1;
+  var LEIKKUUSADE = 160;                   // reilusti kuvan yli: alfa rajaa
+  var KUVA = 'kuvat/' + (/\.webp$/.test(o.palakuva || '')
+                         ? o.palakuva : JAKO_KUVA_OLETUS);
+  var leikkuriN = 0;
   // Aloituskulma EI ole keskellä: muuten tehtävä olisi valmiina.
   var kulma = ALKU + (LOPPU - ALKU) * 0.78;
   var leikattu = false;
@@ -1717,33 +1770,45 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
     var a = aste * Math.PI / 180;
     return [KARKI_X + r * Math.cos(a), KARKI_Y + r * Math.sin(a)];
   }
-  function kiila(a1, a2, tayte) {
-    var p1 = piste(a1, SADE), p2 = piste(a2, SADE);
-    var d = 'M' + KARKI_X + ' ' + KARKI_Y + ' L' + p1[0] + ' ' + p1[1]
-      + ' A' + SADE + ' ' + SADE + ' 0 0 1 ' + p2[0] + ' ' + p2[1] + ' Z';
-    return svg('path', { d: d, fill: tayte, stroke: '#c67f31', 'stroke-width': 1.6,
-                         'stroke-linejoin': 'round' });
+  function kiilanPolku(a1, a2, r) {
+    var p1 = piste(a1, r), p2 = piste(a2, r);
+    return 'M' + KARKI_X + ' ' + KARKI_Y + ' L' + p1[0] + ' ' + p1[1]
+      + ' A' + r + ' ' + r + ' 0 0 1 ' + p2[0] + ' ' + p2[1] + ' Z';
+  }
+
+  /* Pala tai sen puolikas: AINA sama kuva, leikattuna kiilaan.
+     ⚠️ Leikkuusade on reilusti kuvan ulkopuolella, joten ulkoreunan muodon
+     antaa kuvan oma alfa eika meidan laskemamme kaari — muuten rapea reuna
+     tasoittuisi ympyrankaareksi juuri siina kohdassa, jossa lapsi katsoo. */
+  function palakuva(a1, a2) {
+    var g = svg('g', {});
+    var kiila = (a1 === null);
+    if (!kiila) {
+      var tunnus = 'pl-jako-' + (++leikkuriN);
+      var defs = svg('defs', {});
+      var leikkuri = svg('clipPath', { id: tunnus });
+      leikkuri.appendChild(svg('path', { d: kiilanPolku(a1, a2, LEIKKUUSADE) }));
+      defs.appendChild(leikkuri);
+      g.appendChild(defs);
+    }
+    var kuva = svg('image', { x: 0, y: 0, width: 100, height: 100 });
+    if (!kiila) kuva.setAttribute('clip-path', 'url(#' + tunnus + ')');
+    kuva.setAttribute('href', KUVA);
+    kuva.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', KUVA);
+    g.appendChild(kuva);
+    return g;
   }
 
   function piirra() {
     lava.innerHTML = '';
-    lava.appendChild(kiila(ALKU, kulma, '#f0c069'));
-    lava.appendChild(kiila(kulma, LOPPU, '#f0c069'));
-    // Rapea reuna: kaari ulkoreunassa.
-    var k1 = piste(ALKU, SADE - 7), k2 = piste(LOPPU, SADE - 7);
-    lava.appendChild(svg('path', {
-      d: 'M' + k1[0] + ' ' + k1[1] + ' A' + (SADE - 7) + ' ' + (SADE - 7)
-         + ' 0 0 1 ' + k2[0] + ' ' + k2[1],
-      fill: 'none', stroke: '#dba65a', 'stroke-width': 9, 'stroke-linecap': 'round'
-    }));
-    // Sydämenmuotoinen tomaatti keskellä, kuten tarinassa.
-    var sy = piste(KESKI, SADE * 0.52);
-    lava.appendChild(svg('path', {
-      d: 'M' + sy[0] + ' ' + (sy[1] + 5)
-         + ' c -7 -6 -11 -10 -11 -14 a 5.5 5.5 0 0 1 11 -3'
-         + ' a 5.5 5.5 0 0 1 11 3 c 0 4 -4 8 -11 14 z',
-      fill: '#d8392b', opacity: '.92'
-    }));
+    /* ⚠️ PALA ON KUVA, EI PIIRROS (P47 / tyylisaanto 7b). Tassa oli
+       3.12.2026 asti koodilla piirretty kiila: kaksi `path`ia taytevarilla
+       `#f0c069`, kuoren kaari ja sydamenmuotoinen tomaatti. Kaikki kolme
+       ovat `door_08_pala.png`:ssa, ja ne poistettiin koodista — paallekkain
+       ne olisivat olleet kaksi eri pizzaa samassa kohdassa.
+       ⚠️ Leikkausviiva ja kahva EIVAT ole grafiikkaa vaan lapsen tyokalu
+       (liukusaatimen osoitin), joten ne piirretaan yha. */
+    lava.appendChild(palakuva(null, null));
     // Leikkausviiva ja sen kahva.
     var lp = piste(kulma, SADE);
     lava.appendChild(svg('line', {
@@ -1826,7 +1891,7 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
     [[ALKU, kulma], [kulma, LOPPU]].forEach(function (pari) {
       var lautanen = e('div', 'jako__lautanen');
       var s = svg('svg', { viewBox: '0 0 100 100' });
-      s.appendChild(kiila(pari[0], pari[1], '#f0c069'));
+      s.appendChild(palakuva(pari[0], pari[1]));
       lautanen.appendChild(s);
       lautaset.appendChild(lautanen);
     });

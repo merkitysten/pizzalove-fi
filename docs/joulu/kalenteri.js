@@ -3259,6 +3259,22 @@ function koeAjo() {
         }));
       };
       var leikkaa = nappi('Leikkaa');
+      /* ⚠️ EI PIIRRETTYA GRAFIIKKAA (P47, 100 % saanto). Pala on kuva,
+         ja ainoat koodilla piirretyt muodot ovat lapsen tyokalu:
+         leikkausviiva (`line`) ja sen kahva (`circle`). Jos joku piirtaa
+         pizzan takaisin, `path`eja ilmestyy — ja silloin ruudulla on
+         kaksi eri pizzaa paallekkain. */
+      if (!nyky.jakoKuvaMitattu) {
+        nyky.jakoKuvaMitattu = true;
+        var jkuva = jakoPala.querySelector('image');
+        vaite(!!jkuva && /luukku-08|door_08/.test(jkuva.getAttribute('href') || ''),
+              'luukku 8: pala ei ole kuva (P47)');
+        vaite(jakoPala.querySelectorAll('path').length === 0,
+              'luukku 8: palassa on koodilla piirretty muoto (P47)');
+        vaite(jakoPala.querySelectorAll('line').length === 1
+              && jakoPala.querySelectorAll('circle').length === 1,
+              'luukku 8: leikkausviiva tai kahva katosi');
+      }
       if (jr.width > 20 && leikkaa) {
         if (!nyky.jakoVaara) {
           nyky.jakoVaara = true;
@@ -3325,6 +3341,20 @@ function koeAjo() {
     var kymppeja = sisus.querySelectorAll('.valmispizza').length;
     var rekiOsa = sisus.querySelector('.reki');
     var valittuja = sisus.querySelectorAll('.tayte--valittu').length;
+
+    /* ⚠️ EI PIIRRETTYA GRAFIIKKAA (P47, 100 % saanto). Luukun 7 paperi oli
+       3.12.2026 asti CSS-laatikko (`background:#fdf8ec` + katkoviivareunus);
+       nyt se on `door_07_paperi.webp` kahtena arkkina. Vaite mittaa BOTH:
+       arkkeja on, ja niilla on taustakuva — pelkka arkkien lukumaara olisi
+       mennyt lapi myos tyhjilla laatikoilla. */
+    var paperiArkki = sisus.querySelector('.paperi__arkki .paperi__pinta');
+    if (paperiArkki && !nyky.paperiMitattu) {
+      nyky.paperiMitattu = true;
+      vaite(/luukku-07|door_07/.test(getComputedStyle(paperiArkki).backgroundImage),
+            'luukku ' + paiva + ': paperi ei ole kuva (P47)');
+      vaite(getComputedStyle(paperiArkki.parentNode).backgroundImage === 'none',
+            'luukku ' + paiva + ': arkilla on koodilla piirretty tausta (P47)');
+    }
 
     if (pisteet.length) {
       vihjeNakyy(paiva);
@@ -4488,10 +4518,19 @@ function kirjoitusKoe() {
       var SALLITUT = ['-avatut', '-koetut', '-toivepizza', '-lauseke',
                       '-kympit', '-opastus', '-lisat', '-aani', '-teksti'];
       var ylimaaraiset = [];
+      /* ⚠️ JOKAINEN AVAIN, EI VAIN `AVAIN`-ALKUISET (mitattu 3.12.2026).
+         Yla oleva lupaus «loytaa myos seuraavan avaimen, jota kukaan ei
+         ole viela keksinyt» ei pitanyt: silmukka hyppasi `continue`lla
+         yli kaiken, mika ei alkanut tunnisteella `pl-joulu-2026-v3`.
+         Mutaatio joka tallensi avaimen `pl-joulu-laskuPvm` meni lapi
+         huomaamatta — ja juuri sen nimen laskuri itse olisi valinnut.
+         Hiekkalaatikon selainprofiili on tyhja, joten vieras avain on
+         aina taman sivun kirjoittama. */
       try {
         for (var i = 0; i < localStorage.length; i++) {
           var avain = localStorage.key(i);
-          if (!avain || avain.indexOf(AVAIN) !== 0) continue;
+          if (!avain) continue;
+          if (avain.indexOf(AVAIN) !== 0) { ylimaaraiset.push(avain); continue; }
           var loppu = avain.slice(AVAIN.length);
           if (SALLITUT.indexOf(loppu) < 0) ylimaaraiset.push(loppu);
         }

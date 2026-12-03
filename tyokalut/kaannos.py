@@ -121,6 +121,15 @@ def luokittele(data):
                 teksti.append((nimi, o))
             elif periytyva == 'ei':
                 eiteksti.append((nimi, o))
+            elif avain.endswith('kuva'):
+                # ⚠️ SAANTO EIKA LUETTELO (3.12.2026). `...kuva` on aina
+                # tiedostonimi (`door_08_pala`, `luukku-09-kuivunut.webp`),
+                # eika tiedostonimea kaanneta. Luettelo vanhenisi joka
+                # kerta kun uusi tehtava saa kuvan — ja koska `--pohja en`
+                # pudottaa tuntemattomat avaimet SANOMATTA MITAAN, se
+                # vanhentuminen ei nay mitenkaan.
+                # 📐 Mitattu: 17 tuntematonta 78:sta oli tata lajia.
+                eiteksti.append((nimi, o))
             else:
                 tuntematon.append((nimi, o))
         # numerot, boolit ja None eivat ole kaannettavia
