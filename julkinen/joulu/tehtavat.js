@@ -918,6 +918,9 @@ var PALAN_KUVA = 'kuvat/pizzapohja.webp';
    sama ympyra kahdella kielella, ja erilleen ajautuessaan osuma-ala ei enaa
    vastaa sita mita ruudulla nakyy. */
 var PALAN_SADE = 49.5;
+/* Sauman puolikas sadan yksikon laatikossa: naapurien valiin jaa 2 x tama.
+   Pizza piirtyy 98 px:n levyisena, joten yksikko on noin pikseli. */
+var PALOJEN_RAKO = 0.55;
 TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(paikka);
   kerro(palaute, 'Vedä pala pizzaan — tai napauta palaa ja sitten pizzaa.');
@@ -942,13 +945,14 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
      eli jokainen pala nayttaisi samalta. */
   var kiilaN = 0;
 
-  function palanKuva(maara, koko, alku) {
+  function palanKuva(maara, koko, alku, rako) {
     var kulma = 360 / maara;
     var tunnus = 'pl-kiila-' + (++kiilaN);
     var s = svg('svg', { viewBox: '0 0 100 100', width: koko, height: koko });
     var defs = svg('defs', {});
     var leikkuri = svg('clipPath', { id: tunnus });
-    leikkuri.appendChild(svg('path', { d: palanPolku(50, 50, PALAN_SADE, alku || 0, kulma) }));
+    leikkuri.appendChild(svg('path', {
+      d: palanPolku(50, 50, PALAN_SADE, alku || 0, kulma, rako || 0) }));
     defs.appendChild(leikkuri);
     s.appendChild(defs);
     var kuva = svg('image', {
@@ -1159,7 +1163,9 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
       var nappi = e('button', 'pizza__pala');
       nappi.type = 'button';
       nappi.style.clipPath = kiilaRajaus(pala.maara, kulmaNyt);
-      nappi.appendChild(palanKuva(pala.maara, 98, kulmaNyt));
+      /* ⚠️ RAKO VAIN TASSA. Palarivin ja haamun palalla ei ole
+         naapuria, joten kavennus vain pienentaisi niita. */
+      nappi.appendChild(palanKuva(pala.maara, 98, kulmaNyt, PALOJEN_RAKO));
       nappi.setAttribute('data-maara', pala.maara);
       nappi.setAttribute('aria-label', 'Pala pizzassa — napauta ja pala palaa riviin');
       /* ⚠️ EI VETOSALPAA TASSA. Rivinapilla `vedettiin`-salpa on oikea:
@@ -1243,11 +1249,27 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
 };
 
 /* Pizzan pala: kaikilla SAMA säde, vain kärjen kulma muuttuu. Muuten
-   koottu pizza olisi eri kokoinen ja luukun 4 koko ajatus kumoutuisi. */
-function palanPolku(keskiX, keskiY, sade, alku, kulma) {
-  var a1 = (alku - 90) * Math.PI / 180, a2 = (alku + kulma - 90) * Math.PI / 180;
-  var iso = kulma > 180 ? 1 : 0;
-  return 'M' + keskiX + ' ' + keskiY
+   koottu pizza olisi eri kokoinen ja luukun 4 koko ajatus kumoutuisi.
+
+   ⚠️ `rako` KAVENTAA PALAA, JOTTA SAUMA NAKYY (P50 kohta 2, Marko
+   3.12.2026). Valmis pizza oli yhtenainen kuva, eika lapsi nahnyt mista
+   paloista han sen kokosi. Rako on palan SUORIEN REUNOJEN siirto
+   sisaanpain, ja se tehdaan kahdella liikkeella, jotta vali on yhta
+   levea karjesta kehalle:
+     - karki ulos puolittajaa pitkin `rako / sin(kulma/2)`
+     - kumpikin reuna sisaan `atan(rako / sade)` astetta
+   ⛔ Ei piirrettya viivaa: vali on TYHJAA, josta paljas pohja nakyy.
+   ⛔ Kokonainen pala (360°) ei saa rakoa: silla ei ole naapuria. */
+function palanPolku(keskiX, keskiY, sade, alku, kulma, rako) {
+  var d = (rako > 0 && kulma < 359.9) ? rako : 0;
+  var karki = d ? d / Math.sin(kulma / 2 * Math.PI / 180) : 0;
+  var kavennus = d ? Math.atan(d / sade) * 180 / Math.PI : 0;
+  var a1 = (alku + kavennus - 90) * Math.PI / 180;
+  var a2 = (alku + kulma - kavennus - 90) * Math.PI / 180;
+  var ab = (alku + kulma / 2 - 90) * Math.PI / 180;
+  var kx = keskiX + karki * Math.cos(ab), ky = keskiY + karki * Math.sin(ab);
+  var iso = (kulma - 2 * kavennus) > 180 ? 1 : 0;
+  return 'M' + kx + ' ' + ky
     + ' L' + (keskiX + sade * Math.cos(a1)) + ' ' + (keskiY + sade * Math.sin(a1))
     + ' A' + sade + ' ' + sade + ' 0 ' + iso + ' 1 '
     + (keskiX + sade * Math.cos(a2)) + ' ' + (keskiY + sade * Math.sin(a2)) + ' Z';

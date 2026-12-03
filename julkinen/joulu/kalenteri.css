@@ -34,6 +34,15 @@
    ohjaava ja iloinen — ei punaista virhettä. Vartija: tyokalut/joulukoe.py */
 :root{
   --oranssi:#EE7203; --musta:#1A1A1A; --kulta:#FFC53D;
+  /* ⚠️ PIZZAN PALAN REUNA ON TOKEN, EI KOLME KOPIOTA (P50 kohta 2,
+     Marko 3.12.2026 antoi tahan erillisen luvan P47:aan nahden). Sama
+     kapea tumma reuna kuuluu kolmeen paikkaan — pizzaan koottu pala,
+     palarivin pala ja raahauksen haamu — jotta pala nayttaa samalta
+     kaikkialla. Reuna seuraa kuvan omaa LAPINAKYVYYTTA (`drop-shadow`),
+     eika se siksi ole piirretty viiva. Kahdesti, koska yksi .6 px:n
+     varjo on liian vaalea nakyakseen vaalealla pohjalla. */
+  --pala-reuna:drop-shadow(0 0 .6px rgba(90,45,10,.85))
+               drop-shadow(0 0 .6px rgba(90,45,10,.85));
   --luukku: clamp(30px, 4.4vmin, 46px);
   --tausta:#140f1c;
   /* ⚠️ KALENTERIKUVAN MITAT OVAT TOKENEITA, EIVAT KAHDESSA PAIKASSA.
@@ -1039,7 +1048,7 @@ body{
 .pala{border:0;background:none;padding:3px;cursor:pointer;line-height:0;
   scroll-snap-align:start;
   border-radius:12px;transition:transform .15s ease, filter .15s ease;
-  transform:rotate(var(--pala-kierto, 0deg))}
+  transform:rotate(var(--pala-kierto, 0deg));filter:var(--pala-reuna)}
 .pala:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
 /* ⚠️ VALITTU PALA NOUSEE POYDASTA, EI ISTU NELIOLLA (P50, Marko 3.12.2026).
    Tassa oli `background:#fff4e2` ja `box-shadow`, ja ne piirsivat NAPIN
@@ -1050,7 +1059,7 @@ body{
    ⛔ Ala palauta taustavaria eika `box-shadow`ia: molemmat piirtavat
    laatikon, jota palassa ei ole. */
 .pala--valittu{transform:translateY(-8px) scale(1.18) rotate(var(--pala-kierto, 0deg));
-  filter:drop-shadow(0 10px 8px rgba(60,30,5,.35))}
+  filter:drop-shadow(0 10px 8px rgba(60,30,5,.35)) var(--pala-reuna)}
 @media (prefers-reduced-motion: reduce){
   .pala--valittu{transform:rotate(var(--pala-kierto, 0deg))}
 }
@@ -1060,7 +1069,7 @@ body{
 .pala--vedossa{opacity:.3}
 .pala-haamu{position:fixed;z-index:60;pointer-events:none;
   transform:translate(-50%,-50%) scale(1.15);line-height:0;
-  filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.4)) var(--pala-reuna)}
 /* Kohde kertoo mihin pala on menossa — ilman sita veto on arvausta. */
 .pizza--kohde{transform:scale(1.1)}
 /* ⚠️ RENGAS ALUSTAAN, EI `circle`iin (P47, 3.12.2026). Tassa luki
@@ -1080,7 +1089,7 @@ body{
    napautukset, eika yksittaista palaa saisi pois. Monikulmio tulee
    `kiilaRajaus`ista (tehtavat.js). */
 .pizza__pala{position:absolute;inset:0;border:0;padding:0;background:none;
-  line-height:0;cursor:pointer}
+  line-height:0;cursor:pointer;filter:var(--pala-reuna)}
 .pizza__pala svg{display:block;width:100%;height:100%}
 /* ⚠️ KOHDISTUS KIRKASTAMALLA, EI `outline`illa: rajaus leikkaisi reunuksen
    pois, joten nappaimistolla palaa ei nakisi valituksi. */

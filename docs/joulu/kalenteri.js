@@ -3477,6 +3477,35 @@ function koeAjo() {
         tehty = true;
       }
 
+      /* ⚠️ P50 KOHTA 2: SAUMAT NAKYVAT VALMIISSA PIZZASSA. Koottu pizza
+         oli yhtenainen kuva, eika lapsi nahnyt mista paloista han sen
+         kokosi. Kaksi keinoa yhdessa, ja molemmat ovat oma vaitteensa:
+         pala on kavennettu (karki ei ole enaa keskipisteessa) ja sen
+         reunaa seuraa kapea tumma varjo. Tama lohko ei napauta mitaan,
+         joten se ei katkaise vuoroa. */
+      if (!nyky.saumaMitattu) {
+        var saumaPala = sisus.querySelector('.pizza__pala');
+        if (saumaPala) {
+          nyky.saumaMitattu = true;
+          var polku = saumaPala.querySelector('clipPath path');
+          var alkuM = polku && polku.getAttribute('d').match(/^M([\d.]+) ([\d.]+)/);
+          var dx = alkuM ? parseFloat(alkuM[1]) - 50 : 0;
+          var dy = alkuM ? parseFloat(alkuM[2]) - 50 : 0;
+          vaite(!!alkuM, 'luukku 4: pizzan palalla ei ole rajauspolkua');
+          vaite(!alkuM || Math.sqrt(dx * dx + dy * dy) > 0.3,
+                'luukku 4: pizzan palaa ei ole kavennettu — saumaa ei synny');
+          var scs = getComputedStyle(saumaPala);
+          vaite((scs.filter.match(/drop-shadow/g) || []).length >= 2,
+                'luukku 4: pizzan palalla ei ole omaa reunaa (' + scs.filter + ')');
+          /* Sama reuna kuuluu palariviin ja haamuun: pala nayttaa
+             samalta kaikkialla, tai lapsi luulee niita eri asioiksi. */
+          var rivinPala = sisus.querySelector('.palarivi .pala');
+          var rcs = rivinPala ? getComputedStyle(rivinPala) : null;
+          vaite(!rcs || (rcs.filter.match(/drop-shadow/g) || []).length >= 2,
+                'luukku 4: palarivin palalla ei ole samaa reunaa');
+        }
+      }
+
       var tayttyneet = pizzoja().filter(function (x) { return tilaa(x) === 0; });
       if (!nyky.vaaraTehty && tayttyneet.length) {
         nyky.vaaraTehty = true;

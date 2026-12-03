@@ -14,6 +14,7 @@ Säännöt, joita vasten tätä luetaan: [32_Kalenterin_tyylisaannot.md](32_Kale
 | `--oranssi` | `#EE7203` |
 | `--musta` | `#1A1A1A` |
 | `--kulta` | `#FFC53D` |
+| `--pala-reuna` | `drop-shadow(0 0 .6px rgba(90,45,10,.85)) drop-shadow(0 0 .6px rgba(90,45,10,.85))` |
 | `--luukku` | `clamp(30px, 4.4vmin, 46px)` |
 | `--tausta` | `#140f1c` |
 | `--kuva-korkeus` | `min(80vh, calc((100vw - 14px) * 1.5), 900px)` |
