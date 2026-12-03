@@ -191,9 +191,9 @@ näyttävä alleviivattu laatikko. Se ei ollut tyylivalinta vaan cascade —
 tasan se vikaluokka, jonka CLAUDE.md nimeää *«CSS-järjestys: milloin sääntö
 häviää ilman että sitä näkee»*.
 
-⚠️ **Sama törmäys on yhä lisätehtävän napissa** (`lisatehtavanTarjous`,
-luukut 1, 4, 9, 11, 12): se käyttää samaa luokkaparia. En muuttanut sitä,
-koska siitä ei pyydetty — mutta se näyttää samalta syystä.
+✅ **Sama törmäys oli lisätehtävän napissa** (`lisatehtavanTarjous`, luukut 1, 4,
+9, 11, 12) — **korjattu samana päivänä** Markon pyynnöstä («korjaa se
+lisätehtävän nappi»). Ks. §11.5.
 
 ### 11.2 Mitä tilalle
 
@@ -230,3 +230,31 @@ linkkiä **eikä nappia** · loppurivissä on **tasan kaksi** nappia ·
 tulostusnapin `data-arkki` on oikea · `JOULUTULOSTUS.kuvaPolku` osoittaa
 isoon arkkiin · **«Avaa värityskuva» ei ole palannut**.
 Mitattu 3.12.2026: 5 825 väitettä, kaikki vihreitä.
+
+### 11.5 Lisätehtävän nappi — ja miksi korjaus on valitsimessa eikä arvoissa
+
+Nappi sai nyt nimetyn luokan `nappi--vaalea`, ja **jälanjälkivalitsin
+`.lisatehtava .nappi` poistettiin kokonaan**. Se on tärkeämpi puoli korjausta:
+arvojen vaihtaminen olisi siistinyt yhden napin, mutta valitsimen poisto estaa
+koko vikaluokan — tyyli ei voi enää tulla ympäröivästä laatikosta nappiin, jota
+kukaan ei nimennyt.
+
+📐 Mitattu selaimessa samalla sivulla, molemmat `.lisatehtava`n sisällä:
+
+| | vanha luokkapari | uusi nimetty |
+|---|---|---|
+| kulma | 8 px | **999 px** |
+| alleviivaus | **underline** | none |
+| fontti | 13,5 px / 600 | 16 px / 800 |
+| tausta | läpinäkyvä | `#fff3d2` |
+| kehys | — | 2 px `#d9a441` |
+
+⚠️ Huomaa mitä vasen sarake kertoo: valitsimen poiston jälkeen **vanha
+luokkapari on puhdas tekstilinkki**, ei enää hybridi. Törmäystä ei siis ole
+enää olemassa — sitä ei vain vältetä.
+
+**Vartija koko vikaluokalle:** kävelijä väittää **jokaisessa 24 luukussa**, ettei
+yksikään näkyvä nappi ole yhtä aikaa alleviivattu **ja** laatikko (tausta,
+taustakuva tai kehys). Se ei vartioi sitä yhtä nappia vaan sitä tapaa, jolla
+linkki ja nappi sekoittuvat. Mitattu 3.12.2026: **5 849 väitettä** (oli 5 825;
++24 = yksi per luukku), kaikki vihreitä.

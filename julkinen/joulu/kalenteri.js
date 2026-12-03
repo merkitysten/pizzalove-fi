@@ -1734,7 +1734,12 @@ function lisatehtavanTarjous() {
   var rivi = document.createElement('div');
   rivi.className = 'lisatehtava';
   var n = document.createElement('button');
-  n.className = 'nappi nappi--kevyt';
+  /* ⚠️ `nappi--vaalea`, EI `nappi--kevyt`. 📐 Mitattu 3.12.2026:
+     `.lisatehtava .nappi` antoi laatikon ja kehyksen, `.nappi--kevyt`
+     alleviivauksen, 13,5 px:n ja 8 px:n kulman — nappi nayttii
+     linkilta laatikossa. Nyt tyyli on yksi nimetty luokka, eika sita
+     voi enaa saada vahingossa kahdesta eri saannosta. */
+  n.className = 'nappi nappi--vaalea';
   n.textContent = lisa.nappi || 'Lisätehtävä';
   n.addEventListener('click', function () {
     nyky.lisaAvattu = true;
@@ -2536,6 +2541,24 @@ function koeAjo() {
                .some(function (b) { return b.textContent === 'Avaa värityskuva'; }),
               'luukku ' + paiva + ': «Avaa värityskuva» -nappi on palannut');
       }
+      /* ⚠️ ALLEVIIVAUS JA LAATIKKO EIVÄT SAA OSUA SAMAAN NAPPIIN.
+         📐 3.12.2026: «Avaa värityskuva» sai kaksi luokkaa, ja selain
+         poimi laatikon toisesta ja alleviivauksen toisesta. Tämä väite
+         ei vartioi sitä yhtä nappia vaan koko vikaluokkaa: linkiltä
+         näyttävä nappi löytyy mistä tahansa luukusta. */
+      var sekava = Array.prototype.slice.call(sisus.querySelectorAll('button'))
+        .filter(function (b) {
+          var r = b.getBoundingClientRect();
+          if (!r.width || !r.height) return false;
+          var st = getComputedStyle(b);
+          var laatikko = st.backgroundColor !== 'rgba(0, 0, 0, 0)'
+                      || st.backgroundImage !== 'none'
+                      || st.borderTopWidth !== '0px';
+          return laatikko && /underline/.test(st.textDecorationLine);
+        })
+        .map(function (b) { return (b.textContent || '').trim().slice(0, 20) || b.className; });
+      vaite(sekava.length === 0, 'luukku ' + paiva + ': alleviivattu laatikkonappi ('
+            + sekava.join(' / ') + ') — linkki ja nappi samassa');
       /* ⚠️ SULKUNAPIN KOSKETUSALUE ON 44 PX, PIIRRETTY YMPYRA PIENEMPI
          (P21 30.11. + Marko 1.12.: «ruksi on aika iso»). Nama kaksi
          vetavat eri suuntiin, ja ilman mittausta seuraava pienennys

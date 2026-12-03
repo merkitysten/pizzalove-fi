@@ -949,17 +949,22 @@ body{
    yhta painava kuin musta «Sulje luukku», joten se saa lyhdyn oman
    varin — kulta kehyksena ja lampimana tayttona. */
 .lisatehtava{margin-top:14px;text-align:center}
-/* ⚠️ VAALEAN KORTIN TOISSIJAINEN NAPPI — YKSI LOHKO, KAKSI OVEA.
+/* ⚠️ VAALEAN KORTIN TOISSIJAINEN NAPPI — YKSI NIMI, EI JALANJALKEA.
    `.nappi--toinen` on tummalle taustalle (kultainen teksti lapinakyvalla),
-   joten vaalean luukun sisalla se olisi lukukelvoton. Tama on sen pari.
-   📐 3.12.2026: tulostusnappi tarvitsi taman, ja toinen kopio samoista
-   arvoista olisi ollut se vika jota CLAUDE.md sanoo kerrokseksi 1. */
-.lisatehtava .nappi, .nappi--vaalea{background:#fff3d2;color:#6d4300;
+   joten vaalean luukun sisalla se olisi lukukelvoton. Tama on sen pari:
+   lisatehtävan tarjous ja varityskuvan `Tulosta`.
+
+   ⛔ ÄLÄ PALAUTA `.lisatehtava .nappi` -VALITSINTA. 📐 Mitattu 3.12.2026:
+   kun tyyli tuli ymparoivasta laatikosta, nappi sai kehyksen siita ja
+   `nappi--kevyt`in alleviivauksen, 13,5 px:n ja 8 px:n kulman — ja
+   nayttii linkilta laatikossa. Jalanjalkivalitsin antaa tyylin nappiin
+   jota kukaan ei nimennyt; nimetty luokka ei voi tormata toiseen.
+   Vartija: kavelijan vaite «alleviivattu laatikkonappi» joka luukussa. */
+.nappi--vaalea{background:#fff3d2;color:#6d4300;
   border:2px solid #d9a441;
   font-weight:800;box-shadow:0 2px 0 rgba(217,164,65,.45)}
-.lisatehtava .nappi:hover, .nappi--vaalea:hover{background:#ffe9b0}
-.lisatehtava .nappi:focus-visible, .nappi--vaalea:focus-visible{
-  outline:3px solid var(--oranssi);outline-offset:2px}
+.nappi--vaalea:hover{background:#ffe9b0}
+.nappi--vaalea:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
 .lisatehtava__tehty{margin:6px 0 0;font-weight:700;font-size:13.5px;line-height:1.4;color:#17893f}
 
 /* P46 · varityskuva luukun lopussa (Marko 3.12.2026). Arkki on valkoista
