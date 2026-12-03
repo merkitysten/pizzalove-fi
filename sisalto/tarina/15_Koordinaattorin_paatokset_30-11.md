@@ -508,6 +508,8 @@ Ongelma: lapsi ei näe, montako tapaa on, joten tehtävän loppu jää hämärä
 - Ei varoitusvärejä, ei punaista, ei huutomerkkejä. Ääni ei soi. `prefers-reduced-motion`: kortti ilman liukua.
 - Laskuri: kirjaa erikseen, kuinka moni avasi kortin ja palasi tehtävään (`ohitus-peruttu-NN`), jotta nähdään, pysäyttääkö varmistus vahinkopainalluksia.
 
+- **Hahmojen tuntomerkit kuvissa (Marko 3.12. klo 22.09–22.11, korjattu samana iltana):** **Poksi** = pystysuora suljettu pahvilaatikko, kaikki kulmat suorat, vaaleanpunainen sydän edessä, keltaiset kädet ja jalat, punaiset hanskat, **punaiset lenkkarit** valkoisin pohjin. **Loota** = pizzapalamerkki, siniset hanskat (luukut 2–3; Pizza Loven virallinen laatikkohahmo). **Kansi** = salapoliisi: ruskearuudullinen metsästäjänhattu, punainen kaulaliina, ei sydäntä (luukku 7). **Pahvi** = ainoa, jolla on painunut kulma ja paikkoja. Korjatut kuvat (vanhat `vanhat_versiot/`issa): door_06 (Poksille jalat ja punaiset kengät, putkessa Kansi hatulla ilman sydäntä), door_10 (paperinpala pois Basson leuasta), door_11 (Lootan ja Poksin sekoitus → Poksi), door_12 (toinen Poksi → Kansi kiipeämässä), door_13 ja door_14 (Poksin painunut kulma suoraksi). Webp:t päivitetty julkinen/ ja docs/. Varmistusikkunan `poksi-kysyy.webp` piirretty uudelleen samaan tyyliin (v1 oli eri tyyliä: kansi auki, nenä, siniset kengät). Värityskuvat 6 ja 10–14 tehty vanhoista kuvista; päivitetään erikseen.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
