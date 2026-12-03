@@ -526,7 +526,7 @@ Ongelma: tehtävän paperi (keltainen, 5 viivaa, oikea reuna revitty, toinen puo
 - Ääni- ja tekstinapit pysyvät samalla rivillä oikealla.
 - Sama muoto kaikkialla, missä päivämäärälappu tai «N. joulukuuta» näkyy luukun tunnisteena (luukun avausnäkymä, Lue tarina -tila, värityskuvasivun luukkulista). Päivämäärä saa jäädä aria-labeliin ja kalenterin luukkulistaan, jossa se kertoo milloin luukku aukeaa.
 - Tyylisäännöt (32_, kohta 1) päivitetty: oranssia ei enää käytetä päivämäärälappuun.
-- Värityskuvien alarivi vaihdetaan samaan muotoon («Luukku 1: Viimeinen valo» nykyisen «#1 Viimeinen valo» tilalle); koordinaattori tekee.
+- Värityskuvien alarivi vaihdettu samaan muotoon («Luukku 1: Viimeinen valo»), koordinaattori 4.12.: kaikki 24 `julkinen/` ja `docs/joulu/varityskuvat/` (iso, esikatselu, pdf) sekä kalenterikansion PDF:t; vanhat `_tyotiedostot/varityskuvat/vanhat_risuaita/`. Luukkujen 6 ja 10–14 viivapiirrokset ovat vielä vanhoista jaksokuvista (Poksin jalat, Kansi); päivitetään ennen kunkin luukun avautumista.
 
 ## Odottaa Markon päätöstä
 
