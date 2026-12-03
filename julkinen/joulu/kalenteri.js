@@ -3323,25 +3323,76 @@ function koeAjo() {
     else if (nappi('Työnnä kaappia')) { nappi('Työnnä kaappia').click(); tehty = true; }
     else if (palat.length) {
       var maara = parseInt(palat[0].getAttribute('data-maara'), 10);
-      // ⚠️ TAHALLAAN VÄÄRÄ SIIRTO, kun jokin pohja on jo aloitettu. Se on
-      //    ainoa kohta, jossa maailma kieltäytyy — ja siksi ainoa paikka,
-      //    jossa «väärin» voisi livahtaa tekstiin.
-      var aloitettu = uudet('.pizza').filter(function (x) {
-        var k = x.getAttribute('data-kulma');
-        return k && parseInt(k, 10) !== maara;
-      })[0];
-      if (!nyky.vaaraTehty && aloitettu) {
+      var tarvitsee = Math.round(16 / maara);   // pala kuudestoistaosina
+      var pizzoja = function () { return uudet('.pizza'); };
+      var tilaa = function (x) { return parseInt(x.getAttribute('data-tilaa'), 10); };
+      var mahtuu = function (x) { return tilaa(x) >= tarvitsee; };
+
+      /* ⚠️ EI PIIRRETTYA GRAFIIKKAA (P47, 100 % saanto). Pala ja pohja
+         ovat kuvia, eika kumpikaan ole koodilla piirretty. Tama on
+         SIVUN oma vaite eika tiedostohaku: lahdekoodista nakisi vain
+         sen mita siella lukee, ei sita mita selain piirtaa. */
+      if (!nyky.kuvatMitattu) {
+        nyky.kuvatMitattu = true;
+        vaite(!!palat[0].querySelector('svg image'),
+              'luukku 4: pala ei ole kuva (P47)');
+        vaite(!palat[0].querySelector('circle, ellipse'),
+              'luukku 4: palassa on koodilla piirretty muoto (P47)');
+        var alusta0 = sisus.querySelector('.pizza__alusta');
+        vaite(!!alusta0 && /pizzapohja/.test(getComputedStyle(alusta0).backgroundImage),
+              'luukku 4: pohja ei ole kuva (P47)');
+        vaite(!sisus.querySelector('.pizza circle, .pizza ellipse'),
+              'luukku 4: pohjassa on koodilla piirretty muoto (P47)');
+      }
+
+      /* ⚠️ TAHALLAAN VAARA SIIRTO TAYTEEN POHJAAN. Se on ainoa kohta,
+         jossa maailma kieltaytyy — ja siksi ainoa paikka, jossa «vaarin»
+         voisi livahtaa tekstiin.
+         ⚠️ TAYSI POHJA EIKA ERI KOKO (P47 kohta 4): kokolukko poistui,
+         joten eri koko ei enaa ole esteena. Taysi pohja on, ja se on
+         myos VARMA — kavelija tayttaa pohjat jarjestyksessa. */
+      var tayttyneet = pizzoja().filter(function (x) { return tilaa(x) === 0; });
+      if (!nyky.vaaraTehty && tayttyneet.length) {
         nyky.vaaraTehty = true;
         palat[0].click();
-        aloitettu.click();
+        tayttyneet[0].querySelector('.pizza__alusta').click();
         var pal = sisus.querySelector('.palaute');
         vaite(pal && pal.textContent.length > 3,
-              'luukku 4: väärä siirto ei sano mitään');
-        vaite(pal && pal.textContent.toLowerCase().indexOf('väärin') < 0,
-              'luukku 4: väärästä siirrosta sanotaan «väärin»: ' + (pal || {}).textContent);
+              'luukku 4: vaara siirto ei sano mitaan');
+        vaite(pal && pal.textContent.toLowerCase().indexOf('vaarin') < 0
+              && pal.textContent.toLowerCase().indexOf('väärin') < 0,
+              'luukku 4: vaarasta siirrosta sanotaan «vaarin»: ' + (pal || {}).textContent);
+        vaite(uudet('.pala').length === palat.length,
+              'luukku 4: torjuttu pala katosi rivista');
         palat[0].click();        // vapauta valinta
         tehty = true;
       }
+
+      /* ⚠️ PALA ON SAATAVA POIS (P47 kohta 3). Ilman tata vaitetta
+         vapaa yhdistely olisi ansa: umpikuja on mahdollinen, ja sen
+         ainoa purku on palan nostaminen pois pohjalta. */
+      if (!tehty && !nyky.poistoMitattu) {
+        var taysi = pizzoja().filter(function (x) {
+          return parseInt(x.getAttribute('data-paloja'), 10) > 0;
+        })[0];
+        if (taysi) {
+          nyky.poistoMitattu = true;
+          var ennen = uudet('.pala').length;
+          var paloja = parseInt(taysi.getAttribute('data-paloja'), 10);
+          var kiila = taysi.querySelector('.pizza__pala');
+          vaite(!!kiila, 'luukku 4: pohjalla olevalla palalla ei ole omaa nappia');
+          kiila.click();
+          vaite(uudet('.pala').length === ennen + 1,
+                'luukku 4: napautettu pala ei palannut riviin (P47 kohta 3)');
+          var nytPizza = pizzoja().filter(function (x) {
+            return x.getAttribute('data-paloja') !== null;
+          });
+          vaite(parseInt(nytPizza[0].getAttribute('data-paloja'), 10) >= 0
+                && paloja > 0, 'luukku 4: pohjan palamaaraa ei voi lukea');
+          tehty = true;
+        }
+      }
+
       /* ⚠️ RAAHAUS ON MITATTAVA ERIKSEEN (Marko 30.11.2026: «molempi
          parempi», ja nimenomaan tasta luukusta). Kavelija napauttaa,
          joten lapimeno ei kerro raahauksesta mitaan — ja jos se lakkaa
@@ -3349,10 +3400,7 @@ function koeAjo() {
       if (!tehty && !nyky.vetoMitattu) {
         nyky.vetoMitattu = true;
         vetoMitattu = true;
-        var vetoKohde = uudet('.pizza').filter(function (x) {
-          var k = x.getAttribute('data-kulma');
-          return k === '' || parseInt(k, 10) === maara;
-        })[0];
+        var vetoKohde = pizzoja().filter(mahtuu)[0];
         if (vetoKohde) {
           /* ⚠️ RAAHAUS ON MAHDOTONTA, JOS KOHDE EI OLE RUUDULLA.
              `elementFromPoint` palauttaa ruudun ulkopuolelta `null`, ja
@@ -3392,11 +3440,8 @@ function koeAjo() {
       }
       if (!tehty) {
         palat[0].click();
-        var kohde = uudet('.pizza').filter(function (x) {
-          var k = x.getAttribute('data-kulma');
-          return k === '' || parseInt(k, 10) === maara;
-        })[0];
-        if (kohde) { kohde.click(); tehty = true; }
+        var kohde = pizzoja().filter(mahtuu)[0];
+        if (kohde) { kohde.querySelector('.pizza__alusta').click(); tehty = true; }
       }
     }
     else if (sisus.querySelector('.parit')) {

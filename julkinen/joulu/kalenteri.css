@@ -1047,10 +1047,29 @@ body{
   filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
 /* Kohde kertoo mihin pala on menossa — ilman sita veto on arvausta. */
 .pizza--kohde{transform:scale(1.1)}
-.pizza--kohde circle:first-child{stroke:var(--oranssi);stroke-width:4}
-.pizza{cursor:pointer;border:0;background:none;padding:2px;line-height:0;
+/* ⚠️ RENGAS ALUSTAAN, EI `circle`iin (P47, 3.12.2026). Tassa luki
+   `.pizza--kohde circle:first-child`, ja se osoitti katkoviivaympyraan
+   jonka P47 poisti — korostus olisi kadonnut hiljaa veto-kohteesta. */
+.pizza--kohde .pizza__alusta{box-shadow:0 0 0 4px var(--oranssi)}
+/* ⚠️ POHJA ON KUVA (P47): `kuvat/pizzapohja-tyhja.webp` alustan taustana.
+   `.pizza` on nyt SAILIO eika nappi, koska sen sisalla on nappi per pala. */
+.pizza{position:relative;width:98px;height:98px;flex:0 0 auto;
   border-radius:50%;transition:transform .18s ease}
-.pizza:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
+.pizza__alusta{position:absolute;inset:0;border:0;padding:0;cursor:pointer;
+  border-radius:50%;box-shadow:0 3px 9px rgba(0,0,0,.13);
+  background:url(kuvat/pizzapohja-tyhja.webp) center/contain no-repeat}
+.pizza__alusta:focus-visible{outline:3px solid var(--oranssi);outline-offset:3px}
+/* ⚠️ `clip-path` RAJAA MYOS OSUMA-ALAN. Palat ovat paallekkain koko pohjan
+   kokoisina nappeina; ilman rajausta paallimmainen nappaisi kaikki
+   napautukset, eika yksittaista palaa saisi pois. Monikulmio tulee
+   `kiilaRajaus`ista (tehtavat.js). */
+.pizza__pala{position:absolute;inset:0;border:0;padding:0;background:none;
+  line-height:0;cursor:pointer}
+.pizza__pala svg{display:block;width:100%;height:100%}
+/* ⚠️ KOHDISTUS KIRKASTAMALLA, EI `outline`illa: rajaus leikkaisi reunuksen
+   pois, joten nappaimistolla palaa ei nakisi valituksi. */
+.pizza__pala:focus-visible{outline:none}
+.pizza__pala:focus-visible svg{filter:brightness(1.28) saturate(1.35)}
 .pizza--valmis{filter:drop-shadow(0 0 7px rgba(255,197,61,.85))}
 .pizza--torjuu{animation:torju .4s ease}
 @keyframes torju{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}

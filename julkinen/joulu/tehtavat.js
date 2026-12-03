@@ -884,53 +884,114 @@ TEHTAVAT.valinta = function (paikka, o, luukku, valmis, apu) {
 };
 
 /* ---------------------------------------------- 4 · palat takaisin pizzoiksi */
-/* ⚠️ EI LASKUREITA EIKÄ ENNALTA MÄÄRÄTTYJÄ POHJIA. Pohjat ovat kolme
-   nimetöntä pizzaa; ensimmäinen pala ratkaisee, minkä kokoisista paloista
-   pizza kootaan. Jos pala ei sovi, se liukuu takaisin — ei virheilmoitusta. */
+/* ⚠️ EI PIIRRETTYA GRAFIIKKAA (P47, Marko 3.12.2026 — 100 % saanto).
+   Tassa oli 3.12. asti koodilla piirretty pizza: SVG-kiila tayttopalloineen
+   ja katkoviivaympyra pohjana. Nyt pohja on `kuvat/pizzapohja-tyhja.webp` ja
+   pala on RAJAUS valmiista kuvituksesta — `kuvat/pizzapohja.webp` leikattuna
+   kiilaksi `clipPath`illa. Siita seuraa se mita piirros ei antanut:
+   KOOTTU PIZZA ON YKSI EHJA JUUSTOPIZZA, koska jokainen pala on sen oma
+   sektori samasta kuvasta eika oma pieni piirros.
+
+   ⚠️ KIILA LEIKATAAN SIITA KULMASTA JOHON SE MENEE. Jos kaikki palat
+   leikattaisiin kulmasta 0, koottu pizza toistaisi saman sektorin n kertaa
+   eivatka saumat tasmaisi. Palarivissa kulma on 0 (pala on irrallinen),
+   pohjalla se on palan oma paikka.
+
+   ⚠️ EI KOKOLUKKOA (P47 kohta 4). Tassa luki «ensimmainen pala ratkaisee,
+   minka kokoisista paloista pizza kootaan», ja se oli vika: neljäsosat
+   kahdelle pohjalle laitettuina estivat kahdeksas- ja kuudestoistaosat
+   niihin. Pohja pitaa kirjaa paloistaan listana ja tayttyy kun osuuksien
+   summa on 1 — mika tahansa pala kay mihin tahansa pohjaan, kunhan mahtuu.
+
+   ⚠️ JA KOHDAT 3 JA 4 OVAT SAMA PAATOS. Vapaa yhdistely voi johtaa
+   umpikujaan, ja se on konstruoitu eika arvattu: A ja B kummassakin 1/16
+   vapaana, C täynnä, kadessa yksi 1/8 — se ei mahdu mihinkaan. Palan saa
+   nostaa pois (kohta 3), joten umpikuja on peruttavissa. Jos kohta 3
+   joskus poistetaan, KOHTA 4 ON POISTETTAVA SEN MUKANA. */
+var PALAN_KUVA = 'kuvat/pizzapohja.webp';
+/* ⚠️ SADE ON MITATTU KUVASTA, EI VALITTU. `pizzapohja.webp` tayttaa 640 px:n
+   ruudustaan 99,2 % ja tyhja pohja 99,5 % (mitattu 3.12.2026 alfakanavasta),
+   joten kumpikin on kaytannossa koko laatikon levyinen ympyra. Piirretyn
+   version sade 46 jatti siksi pohjan nakyviin renkaana taydenkin pizzan
+   ympari — ja P47 sanoo etta taysi pizza peittaa pohjan kokonaan.
+   ⛔ Ala kirjoita lukua kahteen paikkaan: `clipPath` ja `clip-path` ovat
+   sama ympyra kahdella kielella, ja erilleen ajautuessaan osuma-ala ei enaa
+   vastaa sita mita ruudulla nakyy. */
+var PALAN_SADE = 49.5;
 TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(paikka);
   kerro(palaute, 'Vedä pala pizzaan — tai napauta palaa ja sitten pizzaa.');
 
-  var pohjat = o.pizzat.map(function () { return { kulma: null, maara: 0 }; });
+  /* Pohja pitaa kirjaa paloistaan, ei kulmasta: koot saa yhdistella. */
+  var pohjat = o.pizzat.map(function () { return { palat: [] }; });
   var valittuPala = null;
 
   var palat = [];
-  o.pizzat.forEach(function (maara, i) {
+  o.pizzat.forEach(function (maara) {
     for (var k = 0; k < maara; k++) palat.push({ maara: maara, asetettu: false, id: palat.length });
   });
-  // Sekoitus ja kierto: siistit rivit tyypeittäin tekisivät tehtävästä lajittelua.
+  // Sekoitus ja kierto: siistit rivit tyypeittain tekisivat tehtavasta lajittelua.
   palat.sort(function (a, b) { return arpa(a.id * 17 + 5) - arpa(b.id * 17 + 5); });
-  palat.forEach(function (p, i) { p.kierto = Math.round(arpa(p.id * 29 + 3) * 360); });
+  palat.forEach(function (p) { p.kierto = Math.round(arpa(p.id * 29 + 3) * 360); });
 
   var rivi = e('div', 'palarivi');
   var pizzat = e('div', 'pizzat');
 
-  function palanKuva(maara, koko, tayta) {
+  /* ⚠️ `clipPath` TARVITSEE OMAN TUNNUKSEN. Naita on ruudulla kymmenia yhta
+     aikaa, ja sama tunnus kahdesti leikkaisi molemmat ensimmaisen mukaan —
+     eli jokainen pala nayttaisi samalta. */
+  var kiilaN = 0;
+
+  function palanKuva(maara, koko, alku) {
     var kulma = 360 / maara;
+    var tunnus = 'pl-kiila-' + (++kiilaN);
     var s = svg('svg', { viewBox: '0 0 100 100', width: koko, height: koko });
-    var d = palanPolku(50, 50, 46, 0, kulma);
-    s.appendChild(svg('path', { d: d, fill: '#f0c069', stroke: '#c67f31', 'stroke-width': 2.5 }));
-    // Reuna ja pari täytettä: pala saa näyttää pizzalta.
-    var kaari = svg('path', {
-      d: kaaripolku(50, 50, 41, 0, kulma), fill: 'none',
-      stroke: '#dba65a', 'stroke-width': 5, 'stroke-linecap': 'round'
+    var defs = svg('defs', {});
+    var leikkuri = svg('clipPath', { id: tunnus });
+    leikkuri.appendChild(svg('path', { d: palanPolku(50, 50, PALAN_SADE, alku || 0, kulma) }));
+    defs.appendChild(leikkuri);
+    s.appendChild(defs);
+    var kuva = svg('image', {
+      x: 0, y: 0, width: 100, height: 100,
+      'clip-path': 'url(#' + tunnus + ')'
     });
-    s.appendChild(kaari);
-    for (var i = 0; i < 2; i++) {
-      var a = (kulma * (0.3 + i * 0.4) - 90) * Math.PI / 180;
-      var r = 20 + i * 12;
-      s.appendChild(svg('circle', {
-        cx: 50 + r * Math.cos(a), cy: 50 + r * Math.sin(a), r: 4.4,
-        fill: i ? '#c0392b' : '#2f7d3a', opacity: .9
-      }));
-    }
+    /* ⚠️ `href` JA `xlink:href`: SVG 2:n `href` riittaa nykyselaimille,
+       mutta vanhempi iOS lukee vain `xlink`in, ja molempien antaminen ei
+       haittaa kumpaakaan. */
+    kuva.setAttribute('href', PALAN_KUVA);
+    kuva.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', PALAN_KUVA);
+    s.appendChild(kuva);
     return s;
   }
-  function kaaripolku(cx, cy, r, alku, kulma) {
-    var a1 = (alku - 90) * Math.PI / 180, a2 = (alku + kulma - 90) * Math.PI / 180;
-    return 'M' + (cx + r * Math.cos(a1)) + ' ' + (cy + r * Math.sin(a1))
-      + ' A' + r + ' ' + r + ' 0 ' + (kulma > 180 ? 1 : 0) + ' 1 '
-      + (cx + r * Math.cos(a2)) + ' ' + (cy + r * Math.sin(a2));
+
+  /* ⚠️ NAPIN OSUMA-ALA ON RAJATTAVA KIILAKSI. Pohjalla olevat palat ovat
+     paallekkain koko pohjan kokoisina nappeina, joten ilman `clip-path`ia
+     paallimmainen nappaisi jokaisen napautuksen — eika yksittaista palaa
+     saisi pois. Monikulmio riittaa: osuma-ala ei vaadi pikselintarkkuutta.
+     Prosentti neliossa on sama vaaka- ja pystysuunnassa, joten `PALAN_SADE`
+     prosentteina on sama ympyra kuin SVG:n `PALAN_SADE`/100. */
+  function kiilaRajaus(maara, alku) {
+    var kulma = 360 / maara;
+    var askeleet = Math.max(4, Math.ceil(kulma / 6));
+    var p = ['50% 50%'];
+    for (var i = 0; i <= askeleet; i++) {
+      var a = (alku + kulma * i / askeleet - 90) * Math.PI / 180;
+      p.push((50 + PALAN_SADE * Math.cos(a)).toFixed(2) + '% '
+             + (50 + PALAN_SADE * Math.sin(a)).toFixed(2) + '%');
+    }
+    return 'polygon(' + p.join(',') + ')';
+  }
+
+  /* Pohjan tila osuutena kokonaisesta. Liukuluku: 1/16 ei ole tarkka. */
+  function tila(p) {
+    var osuus = 0;
+    p.palat.forEach(function (x) { osuus += 1 / x.maara; });
+    return osuus;
+  }
+  function taynna(p) { return tila(p) > 0.9999; }
+  function mahtuu(p, maara) { return tila(p) + 1 / maara <= 1.0001; }
+  function mahtuuJohonkin(maara) {
+    return pohjat.some(function (p) { return mahtuu(p, maara); });
   }
 
   /* ⚠️ MOLEMPI PAREMPI: RAAHAUS JA NAPAUTUS (Marko 30.11.2026).
@@ -979,7 +1040,7 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
     valittuPala = veto.j;
     veto.nappi.classList.add('pala--vedossa');
     var haamu = e('div', 'pala-haamu');
-    haamu.appendChild(palanKuva(palat[veto.j].maara, 62));
+    haamu.appendChild(palanKuva(palat[veto.j].maara, 62, 0));
     document.body.appendChild(haamu);
     veto.haamu = haamu;
     siirraHaamu(veto.x, veto.y);
@@ -1049,7 +1110,7 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
       nappi.style.transform = 'rotate(' + pala.kierto + 'deg)';
       // ⚠️ PALA OLI PUOLET POHJAN KOOSTA, ja pohjalle asetettuna se kasvoi —
       //    lapsi ihmetteli, miksi. 46 -> 62 kaventaa eron (pohja on 98).
-      nappi.appendChild(palanKuva(pala.maara, 62));
+      nappi.appendChild(palanKuva(pala.maara, 62, 0));
       nappi.setAttribute('data-maara', pala.maara);
       if (valittuPala === j) nappi.classList.add('pala--valittu');
       nappi.setAttribute('aria-label', 'Pizzan pala');
@@ -1068,70 +1129,106 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
 
   function piirraPizza(i) {
     var p = pohjat[i];
-    var nappi = e('button', 'pizza');
-    nappi.type = 'button';
-    var s = svg('svg', { viewBox: '0 0 100 100', width: 98, height: 98 });
-    s.appendChild(svg('circle', {
-      cx: 50, cy: 50, r: 46, fill: '#f6efe2',
-      stroke: '#ded0b6', 'stroke-width': 2, 'stroke-dasharray': '5 4'
-    }));
-    if (p.kulma) {
-      for (var k = 0; k < p.maara; k++) {
-        s.appendChild(svg('path', {
-          d: palanPolku(50, 50, 46, k * p.kulma, p.kulma),
-          fill: '#f0c069', stroke: '#c67f31', 'stroke-width': 1.6
-        }));
-        var a = (k * p.kulma + p.kulma / 2 - 90) * Math.PI / 180;
-        s.appendChild(svg('circle', {
-          cx: 50 + 27 * Math.cos(a), cy: 50 + 27 * Math.sin(a), r: 3.6,
-          fill: k % 2 ? '#c0392b' : '#2f7d3a', opacity: .88
-        }));
-      }
-    }
-    nappi.appendChild(s);
-    nappi.setAttribute('data-kulma', p.kulma === null ? '' : Math.round(360 / p.kulma));
-    var taynna = p.kulma && p.maara === Math.round(360 / p.kulma);
-    if (taynna) nappi.classList.add('pizza--valmis');
-    nappi.setAttribute('aria-label', p.kulma
-      ? (taynna ? 'Valmis pizza' : 'Pizza, jota kootaan')
-      : 'Tyhjä pizzapohja');
-    nappi.addEventListener('click', function () { aseta(i); });
-    return nappi;
+    var solmu = e('div', 'pizza');
+
+    /* ⚠️ ALUSTA ON NAPPI JA POHJAKUVA SEN TAUSTA. Nappi tarvitsee kuvan
+       koko alalleen, ja tausta pitaa sen osoitintapahtumien alla ilman
+       yhtaan lisaelementtia. Alusta on palojen ALLA, joten taydella
+       pizzalla sita ei enaa tarvita. */
+    var alusta = e('button', 'pizza__alusta');
+    alusta.type = 'button';
+    alusta.setAttribute('aria-label', p.palat.length
+      ? 'Pizza, jota kootaan' : 'Tyhjä pizzapohja');
+    alusta.addEventListener('click', function () { aseta(i); });
+    solmu.appendChild(alusta);
+
+    /* ⚠️ SUURIN ENSIN JA MYOTAPAIVAAN KELLO 12:STA (P47 kohta 4). Jarjestys
+       lasketaan joka piirrossa, joten poiston jalkeen palat pakataan
+       uudelleen ilman aukkoja. */
+    var jarjestys = p.palat.slice().sort(function (a, b) { return a.maara - b.maara; });
+    var kulmaNyt = 0;
+    jarjestys.forEach(function (pala) {
+      var nappi = e('button', 'pizza__pala');
+      nappi.type = 'button';
+      nappi.style.clipPath = kiilaRajaus(pala.maara, kulmaNyt);
+      nappi.appendChild(palanKuva(pala.maara, 98, kulmaNyt));
+      nappi.setAttribute('data-maara', pala.maara);
+      nappi.setAttribute('aria-label', 'Pala pizzassa — napauta ja pala palaa riviin');
+      /* ⚠️ EI VETOSALPAA TASSA. Rivinapilla `vedettiin`-salpa on oikea:
+         veto paattyy napsautukseen samaan nappiin, ja ilman salpaa
+         valinta kumoutuisi heti. Pohjan pala ei koskaan aloita vetoa, ja
+         osoitin on kaapattu rivinapille, joten veto ei lahetä tanne
+         napsautusta lainkaan. 📐 Mitattu 3.12.2026: salpa tassa SYO
+         napautuksen, koska kavelijan askelviive on 260 ms ja salpa 400 ms
+         — ja sama osuu lapseen, joka raahaa palan ja nostaa heti toisen
+         pois. Vika nakyi vain siksi, etta poistolle on oma vaitteensa. */
+      nappi.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        // Kasissa oleva pala voittaa: napautus pizzaan on asettaminen.
+        if (valittuPala !== null) { aseta(i); return; }
+        poista(i, pala);
+      });
+      solmu.appendChild(nappi);
+      kulmaNyt += 360 / pala.maara;
+    });
+
+    /* ⚠️ VAPAA TILA KUUDESTOISTAOSINA, EI KULMA. Tassa oli `data-kulma`,
+       joka kertoi mista koosta pizza kootaan — kokolukon mukana sekin
+       lahti. Kavelija tarvitsee tiedon siita mihin pala mahtuu, ja
+       kokonaisluku on se mita se voi verrata. */
+    solmu.setAttribute('data-tilaa', Math.round((1 - tila(p)) * 16));
+    solmu.setAttribute('data-paloja', p.palat.length);
+    if (taynna(p)) solmu.classList.add('pizza--valmis');
+    return solmu;
   }
 
   function aseta(i) {
     if (valittuPala === null) { kerro(palaute, 'Valitse ensin pala.'); return; }
     var pala = palat[valittuPala];
     var p = pohjat[i];
-    var kulma = 360 / pala.maara;
-    var mahtuu = (p.kulma === null) || (p.kulma === kulma && p.maara < pala.maara);
-    if (!mahtuu) {
+    if (!mahtuu(p, pala.maara)) {
       // ⚠️ Ei virheilmoitusta: pala vain palaa takaisin.
       var solmu = pizzat.children[i];
       solmu.classList.add('pizza--torjuu');
       setTimeout(function () { solmu.classList.remove('pizza--torjuu'); }, 420);
-      kerro(palaute, 'Pala liukui takaisin.');
+      /* ⚠️ VIHJE VAIN UMPIKUJASSA. Vapaa yhdistely voi jattaa palan jolle
+         ei ole paikkaa, ja silloin lapsi tarvitsee tiedon jota ruudulla ei
+         nay: palan saa nostaa pois. Muulloin riittaa se minka han nakee. */
+      kerro(palaute, mahtuuJohonkin(pala.maara)
+        ? 'Pala liukui takaisin.'
+        : 'Pala ei mahdu mihinkään. Napauta jotakin palaa pizzassa, niin se palaa riviin ja saat tilaa.');
       return;
     }
-    if (p.kulma === null) p.kulma = kulma;
-    p.maara++;
+    p.palat.push(pala);
     pala.asetettu = true;
     valittuPala = null;
     piirra();
-    var valmiita = pohjat.filter(function (x) {
-      return x.kulma && x.maara === Math.round(360 / x.kulma);
-    }).length;
-    if (valmiita === pohjat.length) {
+    if (pohjat.every(taynna)) {
       kerro(palaute, '', true);
       setTimeout(valmis, 700);
     } else {
-      // ⚠️ Ei arviota («Hyvä.»): lapsi näkee itse, mitä tapahtui.
+      // ⚠️ Ei arviota («Hyva.»): lapsi nakee itse, mita tapahtui.
       kerro(palaute, '');
     }
   }
 
+  /* ⚠️ PALA ON SAATAVA POIS (P47 kohta 3, Marko 3.12.2026). Ilman tata
+     vapaa yhdistely olisi ansa, ja ilman sita myos vaarin laitettu pala
+     jaisi paikalleen lopullisesti. */
+  function poista(i, pala) {
+    var p = pohjat[i];
+    var k = p.palat.indexOf(pala);
+    if (k < 0) return;
+    p.palat.splice(k, 1);
+    pala.asetettu = false;
+    valittuPala = null;
+    piirra();
+    // Palarivi voi olla vieritetty, joten palan paluuta ei nay — sanotaan.
+    kerro(palaute, 'Pala palasi riviin.');
+  }
+
   // ⚠️ POHJAT ENSIN. 28 palaa vie puhelimessa koko ruudun, ja jos pohjat
-  // ovat niiden alla, lapsi ei näe mihin palat ovat menossa.
+  // ovat niiden alla, lapsi ei nae mihin palat ovat menossa.
   paikka.appendChild(pizzat);
   paikka.appendChild(rivi);
   piirra();
