@@ -86,3 +86,82 @@ tiedosto olisi **täysin hiljainen**: linkki näyttäisi oikealta ja antaisi
   käsikirjoituksen otsikko muuttuu, sivu päivittyy ja arkki ei.
 - **Käyttö.** Sivulla ei ole laskuria (ks. luku 3), joten emme tiedä
   käykö siellä kukaan.
+
+---
+
+# Jatko 3.12.2026 — tulostus tehtiin oikeasti, ja laskuri sille
+
+📐 **Markon havainto WPA:sta:** *«en pääse tästä kuvasta pois. Pitäisi olla
+ruksi ylhäällä tai sulje nappi. Pitäisikö olla myös erikseen tulosta-nappi,
+joka avaisi tulostuksen vai miten se tulostus käytännössä nyt menee.»*
+
+Hän oli oikeassa kahdesti. **«Tulosta» ei tulostanut mitään** — se avasi
+PDF-tiedoston, ja kotivalikosta avatussa sovelluksessa ei ole selaimen
+palkkia eikä jakovalikkoa. Siitä ei päässyt takaisin eikä siitä voinut
+tulostaa. Umpikuja.
+
+## 7. Selain tulostaa kuvan, ei tiedostoa
+
+| ennen | nyt |
+|---|---|
+| `<a href="…pdf" target="_blank">` | `<button>` → `window.print()` |
+| sivu vaihtui tiedostoon | sivu pysyy auki, luukku jää auki |
+| iOS: tulostus jakovalikon takana | selaimen oma tulostusikkuna |
+
+Ja koska linkki poistui, **luukun linkittömyys ei enää tarvitse poikkeusta
+lainkaan** — 29.11.:n sääntö pätee sellaisenaan. Kävelijä vaatii nyt, että
+värityskuvalaatikossa on **nolla linkkiä**.
+
+⚠️ **Ruudulle kuva, tulostukseen sama kuva — 2 000 px.** Mitattu: 1 100 px
+olisi A4:lla 147 dpi eli näkyvästi pehmeä, 2 480 px (332 dpi) maksaisi
+306 kt eikä viiva parane silmälle. **2 000 px = 267 dpi, 250 kt.**
+
+⚠️ **PDF jäi, mutta vain selaimeen.** Arkki on 300 dpi ja siksi paras
+tuloste, joten värityskuvasivulla on «Lataa PDF» — **piilotettuna
+kotivalikon sovelluksessa** (`JOULUTULOSTUS.omanaSovelluksena`), jossa se
+olisi sama umpikuja.
+
+## 8. Mitä paperille oikeasti tulee — mitattu, ei luettu
+
+Tulostustyyliä **ei näe ruudulta**: jos sääntö katoaa, nappi tulostaa
+kalenterin näkymän eikä mikään kaadu. Siksi `joulukoe.py` osa 4 ajaa
+selaimen oman tulostuksen PDF:ksi ja vaatii: **yksi sivu, kuva upotettuna**.
+
+📐 Ensimmäinen ajo löysi aidon vian: **sivun tumma tausta tulostui kaistana
+arkin alle.** Korjaus on `@media print`in `html,body{background:#fff}`.
+
+Koesivu on `_tulostuskoe.html` (`noindex`, ei sivukartassa). ⛔ Älä poista —
+ilman sitä osa 4 on punainen.
+
+## 9. Laskuri (Marko: *«kuinka moni sitä käyttää»*)
+
+Kolme riviä, kolme eri tekoa:
+
+| rivi | mitä |
+|---|---|
+| `varitys-NN` | kuva avattiin luukussa |
+| `tulostus-NN` | tulostus avattiin (luukusta tai sivulta) |
+| `varityssivu` | värityskuvien oma sivu avattiin |
+
+⛔ Yksikään ei kerro, **tuliko paperia** — sitä selain ei kerro.
+
+Portti ja lähetys siirtyivät `laskuri.js`:ään, koska molemmat sivut
+laskevat samoilla säännöillä (P12 ja `?oma=1` mukaan lukien).
+
+⚠️ **Ja siirto katkaisi saman sauman kuin päiväsääntö aamulla**, nyt
+toisesta päästä: vartija asettaa `KEHITYS = false` ja vaatii, että laskuri
+**lähettää** — vaikka osoiterivillä on `?kaikki=1`. Jaettu oletusehto olisi
+vaientanut sen ikuisesti. Siksi **sivun oma ehto korvaa oletuksen eikä
+täydennä sitä**, ja se on kirjoitettu tiedostoon perusteluineen.
+
+> Kaksi kertaa samana päivänä: **yhteiseen tiedostoon siirretty sääntö vie
+> mukanaan sen sauman, josta koe pääsi sisään.** Se ei näy koodia lukemalla,
+> koska mikään ei katoa — vain testin kahva jää toiselle puolelle seinää.
+
+## 10. Korjattu samalla
+
+**Värityskuvasivun napit eivät olleet tasassa:** yksi- ja kaksirivinen nimi
+venyttivät korttia eri tavoin. `margin-top:auto` sitoo napin pohjaan.
+Mitattu 375 px:llä: rivin molemmat napit samalla `y`:llä (564 ja 950).
+Ruudukko tihennettiin 130 px:iin, jotta 320 px:n puhelimella on kaksi
+saraketta eikä yksi jättiläinen.

@@ -963,6 +963,21 @@ body{
 .varitys__ohje{margin:10px 0 10px;font-size:14px;line-height:1.5;color:#6b6257}
 .varitys .nappi{display:inline-block;text-decoration:none}
 
+/* ⚠️ TULOSTUSKERROS ON NAKYMATON RUUDULLA JA AINOA NAKYVA PAPERILLA.
+   📐 Marko 3.12.2026: PDF-linkki vei kotivalikon sovelluksessa
+   umpikujaan, joten tulostus tehdaan selaimen omalla tulostuksella.
+   `body > *` kattaa myos arkin (<dialog>), joka on bodyn lapsi. */
+#tulostusarkki{display:none}
+@media print{
+  /* ⚠️ VALKOINEN POHJA. 📐 Mitattu tulostamalla PDF:ksi: ilman tata
+     sivun oma tumma tausta tulostui kaistana arkin alle. */
+  html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+  body > *{display:none !important}
+  #tulostusarkki{display:block !important}
+  #tulostusarkki img{display:block;width:100%;height:auto}
+  @page{size:A4 portrait;margin:8mm}
+}
+
 /* ---------- luukku 2b, 3, 6, 7: valinnat ---------- */
 .valinnat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .valinta{border:2px solid #e6ded2;background:#fff;border-radius:11px;

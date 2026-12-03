@@ -647,6 +647,62 @@ def ankkurit():
     return virheet
 
 
+# ---------------------------------------------------------------- osa 4
+
+def osa4():
+    """Mita varityskuvan tulostuksesta tulee PAPERILLE? (P46, 3.12.2026)
+
+    ⚠️ TAMA ON SE OSA, JOTA RUUDULTA EI NAE. Tulostustyyli piilottaa
+    koko sivun ja jattaa nakyviin vain arkin; jos saanto katoaa, nappi
+    tulostaa kalenterin nakyman eika varityskuvaa — eika mikaan kaadu.
+    📐 Ensimmainen mittaus loysi aidon vian: sivun tumma tausta tulostui
+    kaistana arkin alle.
+
+    Mitataan ajamalla selaimen OMA tulostus PDF:ksi."""
+    virheet = []
+    if not os.path.exists(CHROME):
+        print('Osa 4 · tulostus: EI MITATTAVISSA (Chromea ei loydy)')
+        return virheet
+    koe = os.path.join(SIVU, '_tulostuskoe.html')
+    if not os.path.exists(koe):
+        print('Osa 4 · tulostus: 🔴 koesivu _tulostuskoe.html puuttuu')
+        return ['tulostuskokeen sivu puuttuu (_tulostuskoe.html)']
+    kansio, _ = hiekka()
+    portti, sulje = palvele(kansio)
+    ulos = os.path.join(kansio, 'tulostus.pdf')
+    try:
+        subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
+                        '--no-pdf-header-footer', '--print-to-pdf=%s' % ulos,
+                        '--virtual-time-budget=20000',
+                        'http://127.0.0.1:%d/joulu/_tulostuskoe.html' % portti],
+                       capture_output=True, text=True, timeout=180)
+    except Exception as e:
+        virheet.append('tulostus ei ajautunut: %s' % e)
+    finally:
+        sulje()
+    if not virheet:
+        if not os.path.exists(ulos):
+            virheet.append('tulostus ei tuottanut PDF:aa')
+        else:
+            raaka = open(ulos, 'rb').read()
+            sivut = len(re.findall(rb'/Type\s*/Page[^s]', raaka))
+            kuvia = len(re.findall(rb'/Subtype\s*/Image', raaka))
+            if sivut != 1:
+                virheet.append('varityskuva tulostuu %d sivulle, ei yhdelle' % sivut)
+            if kuvia < 1:
+                virheet.append('tulostetussa arkissa ei ole kuvaa lainkaan')
+            # Arkki on 2 000 px leveä webp; alle 300 kt tarkoittaisi, etta
+            # kuvaa ei upotettu vaan tulostui jotain muuta.
+            if len(raaka) < 300 * 1024:
+                virheet.append('tulostettu arkki on vain %d kt — kuva ei upottunut'
+                               % (len(raaka) // 1024))
+    shutil.rmtree(kansio, ignore_errors=True)
+    print('Osa 4 · tulostus: %s' % ('🔴' if virheet else 'OK'))
+    for v in virheet:
+        print('   ' + v)
+    return virheet
+
+
 def main():
     if '--nimet' in sys.argv:
         virheet = nimitormaykset()
@@ -663,6 +719,7 @@ def main():
     v2, _ = osa2()
     virheet += v2
     virheet += osa3()
+    virheet += osa4()
     if '--mutaatiot' in sys.argv:
         # Ankkurit ensin: sekunnin tarkistus ennen puolen tunnin ajoa.
         virheet += ankkurit()

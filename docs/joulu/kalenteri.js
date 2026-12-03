@@ -156,7 +156,7 @@ function varastoKuva() {
    ⚠️ EI KEHITTÄJÄTILASSA EIKÄ ITSETESTISSÄ. Sama sääntö kuin varastolla:
    joulukoe kävelee kaikki 24 luukkua läpi joka ajolla, ja ilman tätä
    porttia se kirjoittaisi lukuihin satoja olemattomia lapsia. */
-var LASKURI = 'https://norsu.merkitysten.fi/laskuri.php';
+var LASKURI = JOULULASKURI.OSOITE;
 
 /* ⚠️ OMA LIIKENNE POIS LASKURISTA ILMAN TALLENNUSTA (Marko 2.12.2026).
    `?kaikki=1` ja `?paiva=N` vaikenivat jo, mutta niissa luukut ovat auki
@@ -180,17 +180,16 @@ var LASKURI = 'https://norsu.merkitysten.fi/laskuri.php';
    joka kutsulla, jotta itsetesti voi vaihtaa `par.get`in ja MITATA etta
    laskuri todella vaikenee. Vakiona vaite olisi voinut vain lukea
    lahdekoodia, ja se ei ole mittaus. */
-function omaLiikenne() { return par.get('oma') === '1'; }
+/* ⚠️ Portti ja lahetys asuvat `laskuri.js`:ssa, koska varityskuvasivu
+   laskee kayttoa samoilla saannoilla. Nama ovat kaareita: nimet
+   pysyvat, jotta kalenterin oma koodi ja sen kavelija lukevat kuten
+   ennenkin. Itsetestitila on kalenterin oma ehto, ja se annetaan
+   portille funktiona — `KOE` vaihtuu ajossa. */
+JOULULASKURI.portti(function () { return KOE || KEHITYS; });
 
-function laske(tapahtuma) {
-  if (KOE || KEHITYS || omaLiikenne()) return;
-  try {
-    var kuva = new Image();
-    // Satunnaisluku vain välimuistin ohittamiseen — ei tunniste, ei kello.
-    kuva.src = LASKURI + '?t=' + encodeURIComponent(tapahtuma)
-      + '&c=' + Math.floor(Math.random() * 1e9);
-  } catch (e) {}
-}
+function omaLiikenne() { return JOULULASKURI.omaLiikenne(); }
+
+function laske(tapahtuma) { JOULULASKURI.laske(tapahtuma); }
 
 function nro(paiva) {
   return (paiva < 10 ? '0' : '') + paiva;
@@ -1692,15 +1691,24 @@ function avaaVarityskuva(n, otsikko, kohta) {
   var ohje = document.createElement('p');
   ohje.className = 'varitys__ohje';
   ohje.textContent = 'Tulosta kuva A4-paperille ja väritä se.';
-  /* ⚠️ LINKKI, JA SE ON TIETOINEN POIKKEUS luukun linkittomyyteen.
-     Kavelija tuntee poikkeuksen nimelta (`.varitys`), joten muita
-     linkkeja ei paase livahtamaan sisaan taman varjolla. */
-  var tulosta = document.createElement('a');
+  /* ⚠️ NAPPI, EI LINKKI — eika siis poikkeusta luukun linkittomyyteen.
+     📐 Ensimmainen versio oli linkki PDF:aan, ja kotivalikosta avatussa
+     sovelluksessa se vei umpikujaan (Marko 3.12.2026): tiedostosta ei
+     paassyt takaisin eika siita voinut tulostaa. Nyt selain tulostaa
+     kuvan, ja luukku jaa auki siihen mihin se jai. */
+  var tulosta = document.createElement('button');
+  tulosta.type = 'button';
   tulosta.className = 'nappi';
-  tulosta.href = 'varityskuvat/luukku-' + n + '.pdf';
-  tulosta.target = '_blank';
-  tulosta.rel = 'noopener';
+  tulosta.setAttribute('data-arkki', n);
   tulosta.textContent = 'Tulosta';
+  tulosta.addEventListener('click', function () {
+    /* Marko 3.12.2026: «Tahan pitaa sitten myos tehda laskuri, etta
+       kuinka moni sita kayttaa.» ⚠️ Kaksi eri tekoa, kaksi riviä:
+       `varitys-NN` = kuva avattiin, `tulostus-NN` = tulostus avattiin.
+       ⛔ Kumpikaan ei kerro, tuliko paperia — sita selain ei kerro. */
+    laske('tulostus-' + n);
+    JOULUTULOSTUS.tulosta(n, otsikko);
+  });
   laatikko.appendChild(kuva);
   laatikko.appendChild(ohje);
   laatikko.appendChild(tulosta);
@@ -2518,12 +2526,17 @@ function koeAjo() {
           vaite(vkuva && vkuva.getAttribute('src') === 'varityskuvat/iso-' + vn + '.webp',
                 'luukku ' + paiva + ': värityskuva on väärästä luukusta ('
                 + (vkuva ? vkuva.getAttribute('src') : 'ei kuvaa') + ')');
-          var vlinkki = laatikko.querySelector('a');
-          vaite(vlinkki && vlinkki.getAttribute('href') === 'varityskuvat/luukku-' + vn + '.pdf',
-                'luukku ' + paiva + ': tulostuslinkki osoittaa väärään arkkiin ('
-                + (vlinkki ? vlinkki.getAttribute('href') : 'ei linkkiä') + ')');
-          vaite(!!vlinkki && vlinkki.target === '_blank' && /noopener/.test(vlinkki.rel),
-                'luukku ' + paiva + ': arkki ei aukea omaan välilehteensä');
+          /* ⚠️ Nappi eika linkki: tiedostolinkki vei kotivalikon
+             sovelluksessa umpikujaan (Marko 3.12.2026). Painallusta EI
+             naputeta — se avaisi tulostusikkunan ja jumittaisi kokeen. */
+          var vtulosta = laatikko.querySelector('button[data-arkki]');
+          vaite(!!vtulosta && vtulosta.getAttribute('data-arkki') === vn,
+                'luukku ' + paiva + ': tulostusnappi tulostaisi väärän arkin ('
+                + (vtulosta ? vtulosta.getAttribute('data-arkki') : 'ei nappia') + ')');
+          vaite(!laatikko.querySelector('a'),
+                'luukku ' + paiva + ': värityskuvassa on linkki, joka vie pois luukusta');
+          vaite(JOULUTULOSTUS.kuvaPolku(vn) === 'varityskuvat/iso-' + vn + '.webp',
+                'luukku ' + paiva + ': tulostus hakisi kuvan väärästä osoitteesta');
           /* ⚠️ Tarjous katoaa paneelin tieltä, jottei ruudulla ole
              kahta samaa — sama kuvio kuin lisätehtävällä. */
           vaite(!sisus.querySelector('.lisatehtava button[class]:not([disabled])')
@@ -2583,15 +2596,12 @@ function koeAjo() {
         }
       }
       /* ⚠️ LUUKUN SISÄLLÄ EI OLE LINKKEJÄ EIKÄ MAINOKSIA (Marko 29.11.2026).
-         Poikkeuksia on kaksi, molemmat nimeltä: jouluaaton loppukortti,
-         joka tulee vasta koko tarinan jälkeen, ja värityskuvan «Tulosta»
-         (Marko 3.12.2026: «Tämähän on lasta osallistava asia, eikä
-         mainos»). ⚠️ Nimetty poikkeus on se, mikä estää muita linkkejä
-         livahtamasta sisään näiden varjolla. */
+         Ainoa poikkeus on jouluaaton loppukortti, joka tulee vasta koko
+         tarinan jälkeen. ⚠️ Värityskuva EI ole poikkeus: sen «Tulosta»
+         on nappi, joka tulostaa kuvan tässä sivussa — juuri siksi, että
+         tiedostolinkki vei kotivalikon sovelluksessa umpikujaan. */
       var linkit = Array.prototype.slice.call(sisus.querySelectorAll('a'))
-        .filter(function (a) {
-          return !a.closest('.loppukortti') && !a.closest('.varitys');
-        });
+        .filter(function (a) { return !a.closest('.loppukortti'); });
       linkkiMitattu = true;
       vaite(linkit.length === 0, 'luukku ' + paiva + ': arkissa on ' + linkit.length
             + ' linkkiä («' + ((linkit[0] || {}).textContent || '').slice(0, 30) + '»)');
