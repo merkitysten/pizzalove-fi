@@ -528,6 +528,8 @@ Ongelma: tehtävän paperi (keltainen, 5 viivaa, oikea reuna revitty, toinen puo
 - Tyylisäännöt (32_, kohta 1) päivitetty: oranssia ei enää käytetä päivämäärälappuun.
 - Värityskuvien alarivi vaihdettu samaan muotoon («Luukku 1: Viimeinen valo»), koordinaattori 4.12.: kaikki 24 `julkinen/` ja `docs/joulu/varityskuvat/` (iso, esikatselu, pdf) sekä kalenterikansion PDF:t; vanhat `_tyotiedostot/varityskuvat/vanhat_risuaita/`. Luukkujen 6 ja 10–14 viivapiirrokset ovat vielä vanhoista jaksokuvista (Poksin jalat, Kansi); päivitetään ennen kunkin luukun avautumista.
 
+- **Värityskuvat puhtaaksi mustavalkoiseksi (Marko 4.12. klo 0.21: tuloste suttuinen, erityisesti viirin «Every Pizza Counts»).** Syy: tulostuskuva `iso-NN.webp` oli häviöllinen webp (laatu 80), joka sotkee ohuet viivat ja pienen tekstin, ja harmaat reunapikselit harmaantuivat tulostimessa. Korjaus (koordinaattori): kaikki 24 arkkia kynnystetty puhtaaksi mustaksi ja valkoiseksi; `iso-NN.webp` nyt **häviötön** ja täysi 300 dpi (2480 × 3508, noin 60–80 kt, pienempi kuin ennen); PDF:t 1-bittisiä. Esikatselut ennallaan (ruutu). Codelle: ei muutoksia koodiin, jos tulostus käyttää `iso-NN.webp`:tä leveyden mukaan skaalattuna; tarkista, ettei koodi oleta 2000 px leveyttä. `varityskuva.py` tekee jatkossa saman kynnystyksen.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
