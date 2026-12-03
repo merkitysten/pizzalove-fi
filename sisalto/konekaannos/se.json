@@ -1,0 +1,228 @@
+{
+ "kieli": "se",
+ "tagi": "se",
+ "nimi": "davvisámegiella",
+ "nimi_en": "Northern Sami",
+ "kirjoitus": "Latn",
+ "alue": "NO",
+ "konekaannos": true,
+ "suunta": "ltr",
+ "tarkastettu": false,
+ "malli": "claude-opus-5-5",
+ "luotu": "2026-12-03T12:07:11Z",
+ "lataa_kielella": "davvisámegillii",
+ "ilmoita_virhe": "Dieđit jorgalusmeattáhusa",
+ "ui": {
+  "nav_etusivu": "Ruoktosiidu",
+  "nav_korttipeli": "Kártaspeallu",
+  "nav_lautapeli": "Beavdespeallu",
+  "nav_pelaa": "Speala neahtas",
+  "kielivalinta": "Giella",
+  "pyynto_avaa": "Bivdde iežat giela",
+  "pyynto_otsikko": "Buot gielat",
+  "pyynto_haku": "Oza giela",
+  "pyynto_pyyda": "Bivdde",
+  "pyynto_ei_tuettu": "Ii vel dorjojuvvo",
+  "pyynto_tekeilla_lyhyt": "Barggus",
+  "pyynto_omat": "Vállje, makkár gielat oidnojit du gielamenus.",
+  "pyynto_valikossa": "Čájet gielamenus",
+  "konekaannos_ryhma": "Mášenjorgalus · kártaspealu njuolggadusat",
+  "pyynto_sulje": "Gidde",
+  "pyynto_kysymys": "Háliidatgo Pizza Love kártaspealu njuolggadusaid gillii %s? Mii dahkat daid dál, mášenjorgalussan ja nuvttá.",
+  "pyynto_kylla": "Juo, giitu",
+  "pyynto_tekeilla": "Giitu! Njuolggadusat gillii %s leat gárvvis sullii golmma minuhtas, ja dalle ihtet gielamenui.",
+  "pyynto_valmis": "Du giella lea gárvvis!",
+  "pyynto_avaa_saannot": "Raba njuolggadusaid gillii %s",
+  "pyynto_konekaannos": "(mášenjorgalus – divvumat leat buresboahtin)",
+  "pyynto_ei_onnistunut": "Ii lihkostuvvan. Geahččal maŋŋelis ođđasit dahje čális info@merkitysten.fi.",
+  "kauppaan": "Gávpái",
+  "osta_peli": "Oastte spealu",
+  "katso_video": "Geahča videoa",
+  "apinakortti_nayta": "Čájet",
+  "apinakortti_piilota": "Čiega",
+  "video_kieli": {
+   "fi": "suomagillii",
+   "en": "eŋgelasgillii"
+  },
+  "lataa": "Viečča",
+  "edellinen": "Ovddit",
+  "seuraava": "Boahtte",
+  "alaosa_teksti": "Pizza Love® lea Merkitysten Oy speallu. Spealut leat hábmejuvvon Suomas, ja dat čohkkejuvvojit ja páhkkejuvvojit Suomas.",
+  "alaosa_yhteys": "Gažaldagat? Čális midjiide:",
+  "alaosa_tavaramerkki": "Pizza Love® ja Merkitysten® leat Merkitysten Oy registrerejuvvon gávpemearkkat.",
+  "alaosa_yritys": "Merkitysten Oy",
+  "alaosa_varainhankinta": "Ruhtačoaggin",
+  "ohita": "Njuikes sisdollui",
+  "kauppa_korttipeli": "Kártaspeallu gávppis",
+  "kauppa_lautapeli": "Beavdespeallu gávppis",
+  "kauppa_molemmat": "Goappašagat spealut",
+  "keittio_otsikko": "Geahččal: makkár rehkenastimiin pizza gárvána?",
+  "keittio_vaihda": "Lonut ávnnaskártta",
+  "keittio_merkki": "Lonut rehkenastima",
+  "keittio_valmis": "Pizza gárvána",
+  "keittio_ei": "Pizza ii gárvvá",
+  "keittio_eikorttia": "Ii kárta",
+  "keittio_tee": "Du vuorru.",
+  "keittio_taytteet": "Dát eai leat dán pizza ávnnasat.",
+  "keittio_maara": "Rehkenastin lea riekta, muhto ávnnasiid lohku lea boastut.",
+  "keittio_hienoa": "Buorre!",
+  "keittio_peli": "Speallu oahpaha eará"
+ },
+ "koko": {
+  "mb": "MB",
+  "kb": "kB",
+  "desimaalierotin": ","
+ },
+ "kielet": {
+  "alaotsikko": "Golbma speallu seamma kártapáhkain",
+  "iskulause": "JUOHKE PIZZA LOHKKOJUVVO",
+  "bruno_huomio": "*Jagi 2025 njuolggadusain Pizza Bruno.",
+  "hyva_tietaa": "Buorre diehtit",
+  "kaavio": [
+   "Speallá A",
+   "Speallá B",
+   "Pizzačoahkki",
+   "Vurká",
+   "Váldinčoahkki",
+   "Lonuhuspizza"
+  ],
+  "vaihto_luku": "Vurkákárttaid lonuheapmi",
+  "vaihto_otsikko": "Ovdamearka lonuhusas",
+  "vaihto": "Speallá B lonuha iežas 4-kártta spealli A 6- ja 2-kárttaiguin, danin go 4 = 6 – 2. Dál B sáhttá ráhkadit iežas pizza.",
+  "qr_teksti": "Njuolggadusat ja<br>videot neahtas",
+  "videot": "Eanet dieđut ja videot čujuhusas",
+  "oikeudet": "Pizza Love® ja Merkitysten® leat Merkitysten Oy registrerejuvvon gávpemearkkat. Buot vuoigatvuođat leat várrejuvvon.",
+  "tiedosto": "pizza-love-card-game-rules-se.pdf",
+  "osoite": "https://pizzalove.fi/se/card-game",
+  "konekaannos_merkinta": "Mášenjorgalus – eatnigielat ii leat vel dárkkistan."
+ },
+ "korttipeli": {
+  "title": "Pizza Love® kártaspeallu – njuolggadusat ja videot",
+  "kuvaus": "Pizza Love® kártaspealu njuolggadusat ja bagadusvideot: Pizza Party, Pizza Basso ja Pizza Love.",
+  "h1": "Pizza Love® kártaspeallu",
+  "ingressi": "Golbma speallu seamma kártapáhkain. Álgge Pizza Party-spealuin: dan lea jođáneamos oahppat.",
+  "tiedot": [
+   "2–5 spealli",
+   "6+",
+   "42 pizzakártta",
+   "58 ávnnaskártta",
+   "5–15 min"
+  ],
+  "hyppy": {
+   "perusteet": "Nu ráhkadat pizza",
+   "muodot": "Golbma vuogi speallat",
+   "lataa": "Njuolggadusat paberis"
+  },
+  "perusteet_otsikko": "Nu ráhkadat pizza",
+  "perusteet_ingressi": "Buot golbma speallu vuođđuduvvet seamma vuođđonjuolggadussii. Oahpa dán vuos.",
+  "pizzakortit_otsikko": "Pizzakárttat",
+  "pizzakortit": "Pizzakárttas lea pizza, mas leat okta gitta njeallje iešguđetge ávnnasa. Kártta čiegain lea pizza árvu (1–10). Spealus leat 10 váibmopizza, maid árvu lea 10.",
+  "taytekortit_otsikko": "Ávnnaskárttat",
+  "taytekortit": "Ávnnaskárttas lea okta ávnnas. Kártta čiegain lea ávnnasa árvu (1–10). 3 fantasiijaávnnasa (X) sáhttet leat makkár ávnnas beare.",
+  "perussaanto_otsikko": "Vuođđonjuolggadus",
+  "perussaanto": "Pizzakárttat leat álo beavddi alde. Dat ráhkaduvvojit ávnnaskárttaiguin mat leat gieđas.",
+  "arvo_otsikko": "Pizza árvu",
+  "arvo": "Ráhkat pizza iežat ávnnaskárttaiguin ja daja jitnosit rehkenastima, mii addá pizza árvvu. Buot rehkenastimat leat lobálaččat ja daid sáhttá ovttastit, go boađus lea pizza árvu. Ovdamearkka dihte <b>5 = 10 : 2</b>.",
+  "laskut": {
+   "otsikko": "Buot rehkenastimat dohkkejit",
+   "html": "Lasiheami, geahpedeami, máŋggedeami ja juogadeami lassin dohkkejit maiddái omd. potenssat, logaritmmat ja fakultehta, ovdamearkka dihte <b>5 = 2² + 1</b> dahje <b>5 = 3! – 1</b>. Juohkehaš rehkenastá iežas dásis.",
+   "paperi": "<p>Juohkehaš rehkenastá iežas dásis, ovdamearkka dihte nu:</p><ul class=\"laskulista\"><li>5 = 2 + 3</li><li>5 = 7 – 2</li><li>5 = 5 · 1</li><li>5 = 10 : 2</li><li>5 = 2² + 1</li><li>5 = √9 + 2</li><li>5 = log₂ 8 + 2</li><li>5 = 3! – 1</li></ul><p class=\"konstit\"><b>Giehtalaš vuogit:</b> máŋgge ovttain, dahje juoge logu iežainis, de oaččut ovtta (2 : 2 = 1).</p>"
+  },
+  "esimerkki_otsikko": "Ovdamearka: tomáhtta-ananáspizza",
+  "esimerkki_alt": "Pizzakárta, man árvu lea 5, ja ávnnaskárttat 10 ja 2: 10 : 2 = 5",
+  "esimerkki": "Pizza árvu lea 5. Dan sáhttá ráhkadit makkár ávnnaskárttaiguin beare, go rehkenastima boađus lea 5: ovdamearkka dihte 4 + 1, 6 – 1, 2 + 3 dahje 10 : 2.",
+  "tavat_otsikko": "Guokte vuogi ráhkadit pizza",
+  "helpompi_otsikko": "Álkit vuohki",
+  "helpompi": "Pizza sáhttá ráhkadit man galle ávnnaskárttain beare, maiddái ovttain. Geavat dán, go spealat Pizza Party vuosttaš geardde dahje unna mánáin.",
+  "basso_tapa_otsikko": "Ápa Basso vuohki",
+  "basso_tapa": "Geavat seamma ollu <b>iešguđetge ávnnasiid</b> go pizzas leat ávnnasat. Kárttat sáhttet leat eambbo: tomáhtta-ananáspizza (árvu 5) sáhttá ráhkadit omd. guovtti tomáhtain ja ovtta oliivvain, 2 + 2 + 1 = 5, go ávnnasat leat guovtti šlájas. Geavat dán Pizza Bassos dahje go háliidat lassehástalusa Pizza Party-spellui.<br><span class=\"pieni\">Prentejuvvon njuolggadusain čuožžu ain ”seamma ollu ávnnaskárttaid go pizzas leat ávnnasat”. Ođđa vuohki addá spellui eambbo vejolašvuođaid.</span>",
+  "huomio_bruno": "<b>Bruno vai Basso?</b> Spealu ápa namma lea dál Basso. Boarráset njuolggadusain ja videoin su namma lea Bruno, ja nubbi speallovuohki gohčoduvvo Pizza Bruno. Njuolggadusat leat seammát.",
+  "portaat_otsikko": "Golbma vuogi ráhkadit pizza",
+  "portaat_ingressi": "Vuogit earránit das, makkár ávnnaskárttaid don oaččut geavahit. Buot ovdamearkkain lea seamma pizza: tomáhtta-ananás, árvu 5.",
+  "portaat": [
+   {
+    "otsikko": "1. Makkár ávnnasat beare",
+    "pelit": "#1 Pizza Party",
+    "html": "<p>Geavat makkár ávnnaskárttaid beare, nu ollu go háliidat – <b>vaikko dušše ovtta</b>. Dušše árvu mearkkaša.</p>",
+    "esimerkit": [
+     "5 = 5",
+     "5 = 4 + 1",
+     "5 = 7 + 6 - 8"
+    ]
+   },
+   {
+    "otsikko": "2. Ápa Basso vuohki",
+    "pelit": "#1 Pizza Party (lassehástalus) · #2 Pizza Basso",
+    "html": "<p>Geavat seamma ollu <b>iešguđetge</b> ávnnasiid go pizzas leat. Dat eai dárbbaš leat pizza iežas ávnnasat. Kárttat sáhttet leat eambbo, omd. guokte seammalágan.</p><p>Geahččal dán maiddái <b>#1 Pizza Party</b>-spealus: speallu šaddá suohtaseabbo, vaikko veaháš váddáset.</p><p>Tomáhtta-ananáspizzas leat guokte ávnnasa, nu ahte okta kárta ii leat doarvái.</p>",
+    "esimerkit": [
+     "5 = 10 : 2",
+     "5 = 2 + 2 + 1"
+    ]
+   },
+   {
+    "otsikko": "3. Rievttes ávnnasat",
+    "pelit": "#3 Pizza Love",
+    "html": "<p>Ráhkat pizza <b>justa dan iežas ávnnasiiguin</b>.</p><p>Tomáhtta-ananáspizzii dárbbašuvvo tomáhtta ja ananás.</p>",
+    "esimerkit": [
+     "5 = 2 + 3"
+    ]
+   }
+  ],
+  "tieto": "<b>Bruno vai Basso?</b> Jagi 2025 prentejuvvon njuolggadusain ja videoin ápa namma lea Bruno (ja nubbi speallu Pizza Bruno). Basso vuogis hállat dál ávnnasiin ávnnaskárttaid sajis, mii addá spellui ollu eambbo vejolašvuođaid.",
+  "muodot_otsikko": "Golbma vuogi speallat",
+  "muodot_ingressi": "Raba speallovuogi, de oainnát njuolggadusaid ja videoid.",
+  "videot_otsikko": "Videot",
+  "muodot": [
+   {
+    "avain": "party",
+    "numero": "#1",
+    "nimi": "Pizza Party",
+    "kuvaus": "Álkimus álggahit, jođánis ja doaimmalaš · sullii 5 min",
+    "html": "<h3>Ulbmil</h3><p>Speallit gilvvohallet ráhkadit pizzaid. Vuoitá son, guhte ráhkada eanemus pizzaid ovdal go pizzakárttat dahje ávnnaskárttat nohket.</p><h3>Ráhkkaneamit</h3><ol class=\"lista\"><li>Seagut pizzakárttaid ja bija daid čoahkkin buohkaid olámuddui.</li><li>Seagut ávnnaskárttaid ja juoge juohke speallái 5 kártta. Eará ávnnaskárttat šaddet váldinčoahkkin. Speallit ožžot geahččat iežaset kárttaid.</li></ol><h3>Álggaheapmi</h3><p>Jorgal vuosttaš pizzakártta govva bajás čoahki bálddas. Buohkat geahččalit dakkaviđe ráhkadit dan iežaset ávnnaskárttaiguin.</p><h3>Spealu johtu</h3><ul class=\"lista\"><li>Speallu speallojuvvo vuoruid haga: buohkat geahččalit ráhkadit pizzaid seammás.</li><li>Pizza ráhkaduvvo nu ahte časkkát iežat ávnnaskárttaid beavddi alde lean pizza ala ja dadját rehkenastima jitnosit. Jođáneamos oažžu pizzakártta ja čohkke dan iežas ovdii.</li><li>Jos máŋggas časket seammás, pizza oažžu son, gean kárttat leat vuolimusas.</li><li>Geavahuvvon ávnnaskárttat váldojuvvojit eret spealus. Válde ođđa kárttaid dassážii go gieđas leat fas 5 kártta.</li><li>Jorgal dakkaviđe ođđa pizzakártta govva bajás. Joatke dassážii go pizzakárttat dahje ávnnaskárttat nohket iige oktage šat sáhte ráhkadit pizza.</li></ul><h3>Jos pizza ii sáhte ráhkaduvvot</h3><p>Jos oktage ii sáhte dahje ii hálit ráhkadit oinnolaš pizza, jorgal ođđa pizzakártta dan ala. Son, guhte ráhkada boahtte pizza, oažžu buot oinnolaš pizzaid.</p><h3>Čuoggát ja vuoitin</h3><p>Pizza addá seamma ollu čuoggáid go das leat ávnnasat. Váibmopizza addá ovtta lassečuoggá. Ovdamearkka dihte tomáhtta-ananáspizza = 2 čuoggá.</p><p>Gierddu vuoitá son, guhte lea ožžon eanemus čuoggáid. Šiehtadehket, man galle gierddu speallabehtet, omd. son, guhte vuosttažin vuoitá 3 dahje 5 gierddu, vuoitá olles spealu.</p><h3>Ráfáleabbo Pizza Party</h3><p>Dii sáhttibehtet maiddái speallat vuoruid mielde, nu ahte juohkehaš oažžu jurddašit ráfis iežas vuorus.</p><h3>Eaktodáhtolaš njuolggadusat</h3><p>Dii sáhttibehtet ráddjet rehkenastimiid, ovdamearkka dihte:</p><ul class=\"lista\"><li>speallat dušše lasiheami ja geahpedeami</li><li>juohke pizzas ferte geavahit máŋggedeami dahje juogadeami.</li></ul>",
+    "kotisaanto": {
+     "otsikko": "Eaktodáhtolaš njuolggadusat",
+     "html": "<p><b>Čuoggát:</b> šiehtadehket ovdal spealu, jos rehkenastibehtet earáláhkai.</p><ul class=\"lista\"><li><b>Álkit:</b> juohke pizza = 1 čuokkis, +1 váibmopizza ovddas.</li><li><b>Váddáset:</b> pizza = dan árvu (1–10), +1 váibmopizza ovddas.</li></ul>",
+     "siirra": "Eaktodáhtolaš njuolggadusat",
+     "siirra_alku": "<p><b>Rehkenastimat:</b> dii sáhttibehtet ráddjet daid, ovdamearkka dihte:</p>"
+    }
+   },
+   {
+    "avain": "basso",
+    "numero": "#2",
+    "nimi": "Pizza Basso",
+    "kuvaus": "Ráfálaš ja gelddolaš · sullii 7 min",
+    "html": "<h3>Ulbmil</h3><p>Speallit geahččalit speallat gieđaset guorusin, nappo beassat eret buot ávnnaskárttain mat leat sin gieđas. Son, guhte vuosttažin lihkostuvvá, vuoitá gierddu.</p><p><b>Fuomáš:</b> Pizzat ráhkaduvvojit ápa Basso vuogi mielde.</p><h3>Ráhkkaneamit</h3><ol class=\"lista\"><li>Seagut pizzakárttaid ja bija daid čoahkkin buohkaid olámuddui.</li><li>Seagut ávnnaskárttaid ja juoge juohke speallái 7 kártta. Eará ávnnaskárttat šaddet váldinčoahkkin. Speallit ožžot geahččat iežaset kárttaid.</li></ol><h3>Álggaheapmi</h3><p>Jorgal vuosttaš pizzakártta govva bajás čoahki bálddas. Speallá, guhte maŋimuččat borai pizza, álgá.</p><h3>Spealu johtu</h3><p>Speallit geahččalit vuorus vuoru ráhkadit oinnolaš pizza iežaset ávnnaskárttaiguin.</p><p><b>A) Jos lihkostuvat:</b> válde geavahuvvon ávnnaskárttaid eret spealus ja jorgal čoahkis ođđa pizzakártta boares pizza ala. Vuorru manná čuovvovaš speallái.</p><p><b>B) Jos it sáhte dahje it hálit ráhkadit pizza:</b> válde ovtta ávnnaskártta. Vuorru manná čuovvovaš speallái.</p><p><b>C) Okta kárta gieđas:</b> go dus lea dušše okta ávnnaskárta báhcán, láhtte dego nealgon ápa Basso ja čuorvvo: ”PIZZAAA!”</p><h3>Jos ávnnaskárttat nohket</h3><p>Seagut spealus eretváldon ávnnaskárttaid ođđa váldinčoahkkin ja joatke.</p><h3>Čuoggát ja vuoitin</h3><p>Gierddu vuoitá son, guhte vuosttažin beassá eret buot iežas ávnnaskárttain. Eará spelliid gieđas báhcán kárttaid árvvut lohkkojuvvojit oktii, ja submi lea vuoitti čuoggát. Dábálaš ávnnas lea iežas árvvu mielde (1–10), fantasiijaávnnas 20.</p><p>Son, guhte vuosttažin čoaggá 100 čuoggá, vuoitá ja oažžu námahusa <b>Pizza Basso – duohta pizzaápa</b>.</p><h3>Oanehet speallu</h3><p>Dii sáhttibehtet šiehtadit, ahte speallu nohká omd. 30 dahje 50 čuoggás, dahje ahte son, guhte vuosttažin vuoitá 3 dahje 5 gierddu, vuoitá olles spealu.</p>",
+    "kotisaanto": {
+     "otsikko": "Eaktodáhtolaš njuolggadusat",
+     "html": "<p><b>Buohkat ožžot čuoggáid:</b> juohkehaš doallá pizzaid maid lea ráhkadan ja lohká gierddu loahpas iežas čuoggáid: pizza = dan árvu (1–10), +1 váibmopizza ovddas. Heive bures speallat smávva mánáiguin.</p>",
+     "siirra": "Oanehet speallu",
+     "siirra_alku": "<p><b>Oanehet speallu:</b> dii sáhttibehtet šiehtadit, ahte speallu nohká omd. 30 dahje 50 čuoggás, dahje ahte son, guhte vuosttažin vuoitá 3 dahje 5 gierddu, vuoitá olles spealu.</p>"
+    }
+   },
+   {
+    "avain": "love",
+    "numero": "#3",
+    "nimi": "Pizza Love",
+    "kuvaus": "Taktihkalaččamus ja hástaleamos, 8+ · sullii 15 min",
+    "html": "<h3>Ulbmil</h3><p>Speallit geahččalit ráhkadit buot iežaset pizzaid ovdal earáid. Son, guhte vuosttažin lihkostuvvá, vuoitá.</p><p><b>Fuomáš:</b> Dál ávnnasat mearridit: pizza sáhttá ráhkadit dušše rievttes ávnnasiiguin.</p><h3>Ráhkkaneamit</h3><ol class=\"lista\"><li>Seagut ja juoge juohke speallái 8 pizzakártta. Speallit bidjet daid govva vulos čoahkkin iežaset ovdii ja jorgalit bajimuš kártta govva bajás.</li><li>Bija ovtta pizzakártta beavddi gaskii govva bajás. Dat lea lonuhuspizza. Eará pizzakárttat váldojuvvojit eret spealus.</li><li>Seagut ávnnaskárttaid váldinčoahkkin beavddi ala.</li></ol><h3>Vurká</h3><p>Juohkehaččas leat ovddas 4 vurkásaji. Vurkká ávnnaskárttat leat govva bajás. Daid sáhttá geavahit iežas pizzaide nugo gieđa kárttaid, ja earát sáhttet geavahit daid lonuhusaide.</p><h3>Álggaheapmi</h3><p>Speallá, guhte maŋimuččat borai pizza, álgá ja váldá 5 ávnnaskártta gihtii.</p><h3>Spealu johtu</h3><ol class=\"lista\"><li>Válde ávnnaskárttaid dassážii go dus leat 5 kártta gieđas.</li><li>Geahččal ráhkadit iežat čoahki bajimuš pizza gieđa ja vurkká kárttaiguin.</li><li>Don sáhtát lonuhit iežat vurkákárttaid nuppi spealli vurkákárttaiguin rehkenastimiid veahkkin.</li><li>Oktii vuorustat sáhtát lonuhit iežat čoahki bajimuš pizza ja lonuhuspizza: du iežat pizza báhcá gaskii ođđa lonuhuspizzan, ja lonuhuspizza boahtá du čoahki ala. Don sáhtát dakkaviđe ráhkadit pizza maid oaččut.</li><li>Loahpat vuoru nu ahte bijat ovtta ávnnaskártta gieđastat govva bajás iežat vurkkái.</li></ol><p><b>Fuomáš:</b> Jos spealat gieđat guorusin ovdal go bijat vurkákártta, válde 5 ođđa kártta ja joatke vuoru.</p><h3>Pizza ráhkadeapmi</h3><p>Go dus leat pizzii dárbbašlaš ávnnasat gieđas ja/dahje vurkkás, ráhkat pizza. Pizzakárta ja geavahuvvon ávnnaskárttat váldojuvvojit eret spealus. Jorgal iežat čoahkis ođđa pizza govva bajás: jos dus leat dasa ávnnasat, sáhtát ráhkadit dange dakkaviđe.</p><h3>Váibmopizza</h3><p>Go ráhkadat váibmopizza, atte boahtte pizzakárttat geahčakeahttá nuppi speallái. Son bidjá dan iežas čoahki vuolimužžan.</p><h3>Vurkákárttaid lonuheapmi</h3><p>Háhke váilevaš ávnnasiid lonuhemiin iežat vurkákárttaid nuppi spealli vurkákárttaiguin.</p><ul class=\"lista\"><li>Kárttain maid attát ja maid oaččut ferte rehkenastimiin oažžut seamma logu. Buot rehkenastimat dohkkejit.</li><li>Nubbi speallá ferte dohkkehit lonuhusa.</li><li>Bija kárttaid maid oaččut iežat vurkkái.</li><li>Don sáhtát dahkat máŋga lonuhusa vuorustat. Okta lonuhus dahkko álo ovttain nuppi spelliin.</li><li>Dušše bajimuš kárttaid sáhttá lonuhit.</li></ul><h3>Vurkká deavdin</h3><ul class=\"lista\"><li>Vurkásajiid sáhttá deavdit makkár ortnegis beare.</li><li>Kárttaid sáhttá bidjat nuppiid ala. Dušše bajimuš kártta sáhttá geavahit dahje lonuhit, nu ahte bidjamiin kárttaid nuppiid ala don sáhtát suddjet kártta lonuhusas. Dalle dat lea lohkkasis maiddái dutnje.</li><li>Vurkákárttaid ii oaččo sirdit.</li></ul><h3>Spealu vuoitin</h3><p>Speallu nohká, go muhtun lea ráhkadan buot pizzaid iežas čoahkis.</p>"
+   }
+  ],
+  "lataa_otsikko": "Njuolggadusat paberis",
+  "lataa_teksti": "Buot golbma speallovuogi davvisámegillii – guovttebeallásaš árka, mii heive máhccojuvvon spealu boksii.",
+  "lataa_tiedosto": "Kártaspealu njuolggadusat (davvisámegillii)",
+  "pelaa_otsikko": "Pizza Party ja Pizza Basso",
+  "pelaa_teksti": "Goappašagat doibmet maiddái neahttalohkkis. Geahččal daid ovdal vuosttaš spealu, dahje speala ustibiiguin iežat telefovnnaiguin.",
+  "videot": {
+   "party_en": "Pizza Party – nu speallat",
+   "party_fi": "Pizza Party – nu speallat",
+   "party_helpompi": "Álkit vuohki speallat",
+   "party_helpottaminen": "Spealu álkideapmi",
+   "party_ei_valmistu": "Go oktage ii sáhte ráhkadit pizza",
+   "party_basso_tapa": "Ápa Basso vuohki",
+   "basso_fi": "Pizza Basso – nu speallat"
+  },
+  "ristiin_otsikko": "Boahtte: Pizza Love® beavdespeallu",
+  "ristiin_teksti": "Seamma pizzamáilbmi speallofielas: ráhkat pizzaboksaid buoremus pizzaid ja čoagge vuosttažin 10 iešguđetlágan bihtá. Golbma vuogi speallat, maiddái ovttasbarggus.",
+  "ristiin_saannot": "Beavdespealu njuolggadusat"
+ }
+}
