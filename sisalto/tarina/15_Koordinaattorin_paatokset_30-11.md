@@ -450,6 +450,26 @@ Kaikki kalenterikansion `kuvitukset/`issa. Raakaversiot `kuvitukset/_raakaosat/`
 - 3.12. PÄÄTETTY (Marko): luukun 5 jälkeen-kuvassa ananaksella on vain YKSI kultainen kruunu, kalalta pudonnut (risti päällä, punaiset jalokivet), ja se istuu ananaksen oman lehtitupsun ympärillä. Aiemmassa versiossa oli kaksi kultaista kruunua vierekkäin. Uusi door_05_jalkeen.png kalenterikansiossa, vanha vanhat_versiot/door_05_jalkeen_kaksi_kultakruunua.png. luukku-05-jalkeen.webp päivitetty julkinen/ ja docs/ (900×1350, q80). Tarinateksti vastaa kuvaa: "oma lehtikruunu ja kalan kultainen".
 - Vielä tilaamatta (35_-listan mukaan): luukku 14 valokuvat + pahvinkulma, 15 lautanen, 18 lukot/säkit, 19 sydänpohja, 21 hylly/paketti.
 
+**P47. Luukuissa ei ole Coden piirtämää grafiikkaa ilman Markon erillistä lupaa. 100 % sääntö (Marko 3.12. klo 18.45). Luukku 4 korjataan ENNEN 4.12. klo 00.**
+
+Marko testasi luukun 4 puhelimella 3.12. klo 18.42: palat ja pohjat ovat koodilla piirrettyjä (SVG-kiilat täyttöpalloineen, katkoviivaympyrät). Se rikkoo tyylisääntöä 7b, jonka Marko on nimenomaan antanut. Lisäksi tehtävässä on kaksi toimintavikaa.
+
+*A. Luukku 4 «Kokoa palat takaisin pizzoiksi» (`TEHTAVAT.palat`, tehtavat.js), tee heti:*
+1. **Pohjat:** katkoviivaympyrät pois. Jokainen kolmesta pohjasta on kuva `kuvat/pizzapohja-tyhja.webp` (raaka pohja, jo repossa). Palat asettuvat sen päälle, ja täysi pizza peittää sen kokonaan.
+2. **Palat:** `palanKuva()`:n SVG-kiila, reunakaari ja täyttöpallot pois. Pala on **rajaus valmiista kuvituksesta** (7b sallii): kuva `kuvat/pizzapohja.webp` (juustopizza) leikattuna kiilaksi clipPathilla (SVG `<image>` + `<clipPath>` tai CSS `clip-path`). Neljäsosa, kahdeksasosa ja kuudestoistaosa ovat saman kuvan eri kokoisia kiiloja, joten kootusta pizzasta tulee yksi ehjä juustopizza. Ei omaa täyttöä, ääriviivaa eikä piirrettyjä täytteitä. Varjo saa olla CSS:n `drop-shadow`. Sama kuva palarivissä, haamussa (veto) ja pohjalla. Satunnainen kierto palarivissä säilyy.
+3. **Pala takaisin alas:** pohjalla olevaa palaa napauttamalla (tai vetämällä se pois pohjalta) pala palaa palariviin. Nyt palaa ei saa pois, ja se on Markon mukaan huono.
+4. **Eri kokoja saa yhdistellä vapaasti:** poista sääntö «ensimmäinen pala ratkaisee, minkä kokoisista paloista pizza kootaan». Mikä tahansa pala käy mihin tahansa pohjaan, kunhan se mahtuu (pohjan summa enintään yksi kokonainen). Nyt neljäsosat kahdelle pohjalle laitettuina estävät kahdeksas- ja kuudestoistaosat niihin; se on vika. Pohjan palat pakataan myötäpäivään kello 12:sta, ja poiston jälkeen ne pakataan uudelleen ilman aukkoja (suurin ensin). Jos pala ei mahdu, se liukuu takaisin ilman virheilmoitusta kuten nyt.
+5. **Valmis**, kun kaikki kolme pohjaa ovat täynnä (= kaikki 28 palaa paikallaan). Kuittaus ennallaan ("Kolme pizzaa koossa."; Poksin apu "Poksi kokosi pizzat.").
+6. Lisätehtävä (holvi) käyttää jo kuvia, se ei muutu.
+
+*B. Koko kalenterin tarkistus (kaikki luukut 1–24), raportti tiedostoon `sisalto/tarina/41_Coden_piirrokset_tarkistus_Codelta.md`:*
+- Taulukko luukuittain: jokainen tehtävän näkyvä osa, jonka lapsi näkee tai liikuttaa, ja sen lähde: **kuva** (tiedosto) vai **koodi** (SVG, CSS-muoto, katkoviiva, gradientti). Käyttöliittymä ei kuulu tähän: painikkeet, tekstit, palautekenttä ja dialogin kehys ovat komponentteja (34_).
+- Jokainen koodi-rivi korjataan ennen kyseisen luukun avautumista joko olemassa olevalla kuvalla tai rajauksella valmiista kuvituksesta. Jos kuvaa ei ole, kirjoita kuvatilaus koordinaattorille. **Älä piirrä tilalle mitään.**
+- Jo tiedossa olevat: luukku 7 paperi on CSS:ää (`.paperi`) → `door_07_paperi.png` (P46, kalenterikansio, tee ennen 7.12.); luukku 8 kiila on SVG:tä → `door_08_pala.png` (P46, ennen 8.12.); luukku 15 `kiilakuva()` on SVG:tä → käytä samaa `door_08_pala.png`:tä (ennen 15.12.); luukkujen 14 ja 21 katkoviivapaikat (`.aikajana__paikka`, `.hyllyt__paikka`) kirjataan raporttiin, koordinaattori päättää niistä Markon kanssa.
+- **Luvalla koodia (Marko tai P46):** luukun 8 leikkausviiva ja kahva; luukun 7 päivien teksti paperin viivoilla. Muulle koodigrafiikalle ei ole lupaa.
+
+*C. Sääntö jatkossa:* jos tehtävään tarvitaan kuva, jota ei ole, tehtävä tehdään valmiiksi ilman sitä osaa ja kuvatilaus menee koordinaattorille. Koodilla piirrettyä väliaikaisratkaisua ei julkaista luukkuun. Tyylisääntöihin (32_, kohta 7b) lisätty sama.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

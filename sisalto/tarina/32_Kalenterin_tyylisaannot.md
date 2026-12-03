@@ -75,6 +75,7 @@ Kaikki, mitä lapsi näkee ja liikuttaa tehtävässä, näyttää kuvitukselta e
 - Liikkuvat ja vaihtuvat osat tehdään ChatGPT:llä samaan kuvitustyyliin omina kuvinaan (esim. nuppi omana kuvanaan, avautunut kaappi omana kuvanaan) tai rajataan valmiista kuvituksesta.
 - Animaatio liikuttaa näitä kuvia (kääntö, liu'utus, häivytys), se ei piirrä uutta grafiikkaa.
 - Kun tarvitset uuden kuvan, kirjoita kuvatilaus koordinaattorille. Älä korvaa puuttuvaa kuvaa piirroksella.
+- **100 % sääntö (Marko 3.12.2026):** luukuissa ei ole lainkaan Coden piirtämää grafiikkaa, ellei Marko ole antanut siihen erillistä lupaa. Väliaikaista piirrosta ei julkaista luukkuun edes kuvaa odottaessa. Luvat on lueteltu päätöslokin kohdassa P47.
 
 ## 8. Liike ja ajoitus
 
