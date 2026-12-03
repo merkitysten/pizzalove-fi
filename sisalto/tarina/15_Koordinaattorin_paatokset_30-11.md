@@ -495,6 +495,11 @@ Ongelma: lapsi ei näe, montako tapaa on, joten tehtävän loppu jää hämärä
    Sama reuna palariviin ja haamuun, jotta pala näyttää samalta kaikkialla. **Tämä on Markon erillinen lupa P47:n mukaiseen tehosteeseen** (lisää P47:n lupalistaan: luukun 4 palojen sauma ja nostovarjo).
 3. Valmiiksi täyttyneen pizzan hehku säilyy.
 
+**P51. Varanappi «Ohita tehtävä» kultareunaisena nappina kaikissa tehtävissä (Marko 3.12. klo 21.59). Korvaa P41.3:n tekstilinkin. Saa tehdä heti.**
+- `kalenteri.js` (`vuoroValmis`-polun nappi, nyt «Näytä, miten tarina jatkuu», `nappi nappi--kevyt`): teksti **«Ohita tehtävä»**, tyyli tyylisääntöjen toissijainen nappi (kultareunainen pilleri, läpinäkyvä tausta, kultainen teksti, sama korkeus kuin päänappi). Ei nuolta eikä kuvaketta. Sijainti tehtävän alla kuten nyt, selvä väli tehtävään.
+- Toiminta ennallaan (kuittausApu, laskuri `apu-NN`). Päivitä myös vartija (`kalenteri.js` rivi ~2049 etsii vanhaa tekstiä) ja tehtävien ohjetekstit, joissa vanha nimi mainitaan.
+- **Varmistusikkuna tulossa, ei vielä:** koordinaattori ehdottaa Markolle, että napin jälkeen tulee brändin mukainen varmistus, jossa Poksi kysyy. Odottaa Markon vahvistusta ja Poksin kuvaa; ohje tulee omana kohtanaan.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

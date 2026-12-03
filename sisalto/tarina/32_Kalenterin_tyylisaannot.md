@@ -20,7 +20,7 @@ Kaikki pillerit ovat samankokoisia: korkeus noin 48–52 px, Poppins 16 px lihav
 
 1. **Päänappi:** kultainen täytetty pilleri, tumma teksti. Yksi päänappi ruudussa tai valikon osiossa. Esim. "Aloita", "Valmis", "Osta Pizza Love", "Kyllä, tyhjennä".
 2. **Toissijainen nappi:** kultareunainen pilleri, läpinäkyvä tausta, kultainen teksti, tarvittaessa oma kultainen kuvake vasemmalla. Esim. "Kuuntele Bassoa", "Missä tämän päivän luukku on?", "Tutustu Pizza Love -peleihin", "Jaa kalenteri kaverille", "Aloita alusta".
-3. **Tekstilinkki:** pieni ja hillitty, ei laatikkoa. Esim. "Näytä, miten tarina jatkuu", "Peruuta".
+3. **Tekstilinkki:** pieni ja hillitty, ei laatikkoa. Esim. "Peruuta". Tehtävän ohitus ei ole tekstilinkki vaan toissijainen nappi "Ohita tehtävä" (Marko 3.12.2026, P51).
 4. **Pyöreä kuvakenappi:** tummanvioletti, kultainen reunus, kultainen SVG-kuvake, vähintään 44 × 44 px. Sulkemisnappi, ääni- ja tekstikytkin. Pois-tila: himmeä kuvake ja vinoviiva. Teksti vain aria-labelissa.
 
 Ei mustia, harmaita, kermanvärisiä, oransseja tai suorakulmaisia nappeja.
