@@ -517,6 +517,10 @@ Ongelma: tehtävän paperi (keltainen, 5 viivaa, oikea reuna revitty, toinen puo
 - **Ennen löytöä** näkyy vain yläpala (maanantai, tiistai, keskiviikko). **Löydön jälkeen** alapala liukuu yläpalan alle niin, että repeämät kohtaavat (palat samassa x-kohdassa, rako 0–4 px) ja torstai–sunnuntai ilmestyvät sen riveille. Ei peilausta, ei rinnakkain asettelua.
 - Vanha `luukku-07-paperi.webp`/`door_07_paperi.png` jää käyttämättä (ei poisteta). Tehtävän tekstit ja valinnat 1–7 ennallaan.
 
+**P54. Coden P47-rajatapaukset luukut 9 ja 16 (koordinaattori katsoi livenä 3.12. klo 23, Markon puolesta).**
+- **Luukku 9 «hylly» jää kehykseksi.** Kermanvärinen pyöristetty alusta on samanlainen tehtäväpaneeli kuin muissa luukuissa (esim. luukun 4 palarivi). Se ei esitä esinettä, ja sienet ja pizzapohjat ovat kuvia. Ei kuvatilausta.
+- **Luukku 16 «reseptin aukko» korjataan ennen 16.12.** Nyt reseptin paikalla on iso harmaanbeige suorakulmio ohuin vaalein viivoin: se näyttää koodilla piirretyltä laatikolta eikä reseptiltä, ja palat ovat sen alla lähes näkymättömiä. Korjaus ilman uutta piirrosta: aukon pohjaksi **itse reseptikuva himmeänä** (sama kuva, josta palat on leikattu, `opacity` noin .18–.25 ja harmaasävy), jolloin lapsi näkee reseptin ääriviivat ja palojen paikat. Paikalleen osunut pala näkyy täysin värein. Paloille sama nostovarjo kuin P50:ssä luukussa 4. Jos reseptikuvaa ei vielä ole, kirjaa kuvatilaus koordinaattorille (P47 C), älä jätä harmaata laatikkoa.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
