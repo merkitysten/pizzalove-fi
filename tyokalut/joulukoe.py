@@ -164,7 +164,8 @@ def osa1():
     for i in range(1, 25):
         n = '%02d' % i
         for nimi, raja in (('luukku-%s.pdf' % n, 50000),
-                           ('esikatselu-%s.webp' % n, 3000)):
+                           ('esikatselu-%s.webp' % n, 3000),
+                           ('iso-%s.webp' % n, 20000)):
             t = os.path.join(vk, nimi)
             if not os.path.exists(t):
                 puuttuu.append(nimi + ' puuttuu')

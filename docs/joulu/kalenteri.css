@@ -955,6 +955,14 @@ body{
 .lisatehtava .nappi:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
 .lisatehtava__tehty{margin:6px 0 0;font-weight:700;font-size:13.5px;line-height:1.4;color:#17893f}
 
+/* P46 · varityskuva luukun lopussa (Marko 3.12.2026). Arkki on valkoista
+   paperia, joten se saa nayttaa paperilta myos arkin sisalla. */
+.varitys{margin-top:14px;text-align:center}
+.varitys__kuva{display:block;width:100%;height:auto;background:#fff;
+  border-radius:12px;border:1px solid rgba(0,0,0,.12)}
+.varitys__ohje{margin:10px 0 10px;font-size:14px;line-height:1.5;color:#6b6257}
+.varitys .nappi{display:inline-block;text-decoration:none}
+
 /* ---------- luukku 2b, 3, 6, 7: valinnat ---------- */
 .valinnat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .valinta{border:2px solid #e6ded2;background:#fff;border-radius:11px;

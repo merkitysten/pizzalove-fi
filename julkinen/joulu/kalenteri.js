@@ -1630,6 +1630,7 @@ function paata() {
   }
 
   lisatehtavanTarjous();
+  varityskuvanTarjous();
 
   var loppu = document.createElement('div');
   loppu.className = 'vuoro__apu vuoro__apu--loppu';
@@ -1641,6 +1642,70 @@ function paata() {
   virta().appendChild(loppu);
   if (!kuvanHetki()) vierita(loppu);
   piirraLauta();
+}
+
+/* P46 · paivan varityskuva luukun lopussa (Marko 3.12.2026:
+   «Tamahan on lasta osallistava asia, eika mainos»).
+
+   ⚠️ NAPPI AVAA KUVAN TAHAN, EI UUTTA SIVUA. Ensimmainen versioni oli
+   linkki PDF:aan, ja kavelija kaatoi sen 24 kertaa: luukun sisalla ei
+   ole linkkeja (Marko 29.11.). Marko ratkaisi ristiriidan — kuva
+   avautuu ruudulle, ja vasta sielta sen voi tulostaa.
+
+   ⚠️ RUUDULLE KUVA, TULOSTUKSEEN PDF. Nayttokokoinen webp on A4:lla
+   noin 130 dpi eli rakeinen; arkki itse on 300 dpi. Siksi «Tulosta»
+   avaa PDF:n eika kutsu `window.print()`ia tasta kuvasta.
+
+   ⚠️ Kuva on jokaiselle luukulle (24/24), joten ehtoa «onko kuvaa» ei
+   ole. Jos kuvia joskus puuttuu, ehto on lisattava tahan — muuten lapsi
+   saa tyhjan laatikon. Vartija: `joulukoe.py` osa 1. */
+function varityskuvanTarjous() {
+  var paiva = nyky.luukku.paiva;
+  var n = nro(paiva);
+  var rivi = document.createElement('div');
+  rivi.className = 'lisatehtava';
+  var nappi = document.createElement('button');
+  nappi.type = 'button';
+  nappi.className = 'nappi nappi--kevyt';
+  nappi.textContent = 'Avaa värityskuva';
+  nappi.addEventListener('click', function () {
+    laske('varitys-' + n);
+    var kohta = rivi.nextSibling;
+    rivi.remove();
+    avaaVarityskuva(n, nyky.luukku.otsikko, kohta);
+  });
+  rivi.appendChild(nappi);
+  virta().appendChild(rivi);
+}
+
+/* ⚠️ PANEELI TARJOUKSEN PAIKALLE, EI VIRRAN LOPPUUN — sama syy kuin
+   lisatehtavalla: appendilla se putoaisi «Sulje luukku» -napin alle. */
+function avaaVarityskuva(n, otsikko, kohta) {
+  var laatikko = document.createElement('section');
+  laatikko.className = 'varitys';
+  laatikko.setAttribute('aria-label', 'Värityskuva');
+  var kuva = document.createElement('img');
+  kuva.className = 'varitys__kuva';
+  kuva.src = 'varityskuvat/iso-' + n + '.webp';
+  kuva.width = 1100; kuva.height = 1556;
+  kuva.alt = 'Värityskuva: ' + (otsikko || '');
+  var ohje = document.createElement('p');
+  ohje.className = 'varitys__ohje';
+  ohje.textContent = 'Tulosta kuva A4-paperille ja väritä se.';
+  /* ⚠️ LINKKI, JA SE ON TIETOINEN POIKKEUS luukun linkittomyyteen.
+     Kavelija tuntee poikkeuksen nimelta (`.varitys`), joten muita
+     linkkeja ei paase livahtamaan sisaan taman varjolla. */
+  var tulosta = document.createElement('a');
+  tulosta.className = 'nappi';
+  tulosta.href = 'varityskuvat/luukku-' + n + '.pdf';
+  tulosta.target = '_blank';
+  tulosta.rel = 'noopener';
+  tulosta.textContent = 'Tulosta';
+  laatikko.appendChild(kuva);
+  laatikko.appendChild(ohje);
+  laatikko.appendChild(tulosta);
+  virta().insertBefore(laatikko, kohta);
+  if (!kuvanHetki()) vierita(laatikko);
 }
 
 /* P32 · vapaaehtoinen lisatehtava luukun lopussa, koukun jalkeen.
@@ -2385,6 +2450,7 @@ function koeAjo() {
     vaite(repliikkiMitattu, 'hahmon vastauksen säilymistä ei mitattu kertaakaan');
     vaite(tuotosMitattu, 'lapsen tuotoksen säilymistä ei mitattu kertaakaan');
     vaite(linkkiMitattu, 'luukkujen linkittömyyttä ei mitattu kertaakaan');
+    vaite(varitysMitattu, 'värityskuvan avaamista ei mitattu kertaakaan');
     vaite(korttiMitattu, 'jouluaaton loppukorttia ei mitattu kertaakaan');
     vaite(hetkiMitattu, 'muutoshetkea ei mitattu kertaakaan — onko ajastin palannut?');
     vaite(koukkuMitattu, 'kertojan koukkua ei mitattu kertaakaan');
@@ -2435,6 +2501,37 @@ function koeAjo() {
         + 'napautuksin (jäljellä: ' + (jaljella || 'ei nappeja') + '; palaute: '
         + ((sisus.querySelector('.palaute') || {}).textContent || '—').slice(0, 60) + ')');
       vaite(koettu(paiva), 'luukku ' + paiva + ': luukku ei merkitty koetuksi');
+      /* P46 · värityskuva. ⚠️ Väite on NAPIN PAINAMISESTA ja syntyneen
+         kuvan osoitteesta: väärä numero avaisi toisen luukun kuvan, ja
+         ruudulla se näyttäisi täysin oikealta. */
+      var vn = nro(paiva);
+      var vnappi = Array.prototype.slice.call(sisus.querySelectorAll('.lisatehtava button'))
+        .filter(function (b) { return b.textContent === 'Avaa värityskuva'; })[0];
+      vaite(!!vnappi, 'luukku ' + paiva + ': värityskuvaa ei tarjota lopussa');
+      if (vnappi) {
+        varitysMitattu = true;
+        vnappi.click();
+        var laatikko = sisus.querySelector('.varitys');
+        vaite(!!laatikko, 'luukku ' + paiva + ': värityskuva ei auennut nappia painamalla');
+        if (laatikko) {
+          var vkuva = laatikko.querySelector('img');
+          vaite(vkuva && vkuva.getAttribute('src') === 'varityskuvat/iso-' + vn + '.webp',
+                'luukku ' + paiva + ': värityskuva on väärästä luukusta ('
+                + (vkuva ? vkuva.getAttribute('src') : 'ei kuvaa') + ')');
+          var vlinkki = laatikko.querySelector('a');
+          vaite(vlinkki && vlinkki.getAttribute('href') === 'varityskuvat/luukku-' + vn + '.pdf',
+                'luukku ' + paiva + ': tulostuslinkki osoittaa väärään arkkiin ('
+                + (vlinkki ? vlinkki.getAttribute('href') : 'ei linkkiä') + ')');
+          vaite(!!vlinkki && vlinkki.target === '_blank' && /noopener/.test(vlinkki.rel),
+                'luukku ' + paiva + ': arkki ei aukea omaan välilehteensä');
+          /* ⚠️ Tarjous katoaa paneelin tieltä, jottei ruudulla ole
+             kahta samaa — sama kuvio kuin lisätehtävällä. */
+          vaite(!sisus.querySelector('.lisatehtava button[class]:not([disabled])')
+                || !Array.prototype.slice.call(sisus.querySelectorAll('.lisatehtava button'))
+                     .some(function (b) { return b.textContent === 'Avaa värityskuva'; }),
+                'luukku ' + paiva + ': värityskuvan tarjous jäi näkyviin kuvan viereen');
+        }
+      }
       /* ⚠️ SULKUNAPIN KOSKETUSALUE ON 44 PX, PIIRRETTY YMPYRA PIENEMPI
          (P21 30.11. + Marko 1.12.: «ruksi on aika iso»). Nama kaksi
          vetavat eri suuntiin, ja ilman mittausta seuraava pienennys
@@ -2486,10 +2583,15 @@ function koeAjo() {
         }
       }
       /* ⚠️ LUUKUN SISÄLLÄ EI OLE LINKKEJÄ EIKÄ MAINOKSIA (Marko 29.11.2026).
-         Ainoa poikkeus on jouluaaton loppukortti, joka tulee vasta koko
-         tarinan jälkeen. */
+         Poikkeuksia on kaksi, molemmat nimeltä: jouluaaton loppukortti,
+         joka tulee vasta koko tarinan jälkeen, ja värityskuvan «Tulosta»
+         (Marko 3.12.2026: «Tämähän on lasta osallistava asia, eikä
+         mainos»). ⚠️ Nimetty poikkeus on se, mikä estää muita linkkejä
+         livahtamasta sisään näiden varjolla. */
       var linkit = Array.prototype.slice.call(sisus.querySelectorAll('a'))
-        .filter(function (a) { return !a.closest('.loppukortti'); });
+        .filter(function (a) {
+          return !a.closest('.loppukortti') && !a.closest('.varitys');
+        });
       linkkiMitattu = true;
       vaite(linkit.length === 0, 'luukku ' + paiva + ': arkissa on ' + linkit.length
             + ' linkkiä («' + ((linkit[0] || {}).textContent || '').slice(0, 30) + '»)');
@@ -2657,6 +2759,7 @@ function koeAjo() {
      kävelyn: valmiit kymppipizzat ovat näkyvissä vain silloin. */
   var viimeRepliikki = null, repliikkiMitattu = false, tuotosMitattu = false;
   var linkkiMitattu = false, korttiMitattu = false, vetoMitattu = false;
+  var varitysMitattu = false;
   var kymppiMitattu = false;
   function kymppikuva(paiva) {
     Array.prototype.slice.call(sisus.querySelectorAll('.valmispizza'))

@@ -29,22 +29,32 @@ jonka koko kalenterin rakenne estää, ja jonka koordinaattori kielsi
 somessa (*«päivän värityskuva vasta luukun avauduttua»*). Se jää
 työtiedostoksi.
 
-## 3. ⚠️ LUUKUN SISÄÄN EI TULLUT NAPPIA — KAKSI PÄÄTÖSTÄ OSUI YHTEEN
+## 3. Luukun loppuun tuli nappi — Marko ratkaisi ristiriidan
 
-P46 ehdotti: *«luukun loppuun painike "Tulosta päivän värityskuva"»*.
-Rakensin sen — ja **kävelijä kaatoi sen 24 kertaa**:
+Ensimmäinen versioni oli **linkki** PDF:ään luukun lopussa, ja kävelijä
+kaatoi sen 24 kertaa:
 
-> *«⚠️ LUUKUN SISÄLLÄ EI OLE LINKKEJÄ EIKÄ MAINOKSIA (Marko 29.11.2026).
-> Ainoa poikkeus on jouluaaton loppukortti.»*
+> *«⚠️ LUUKUN SISÄLLÄ EI OLE LINKKEJÄ EIKÄ MAINOKSIA (Marko 29.11.2026).»*
 
-En riko vanhempaa päätöstä hiljaa uudemman ehdotuksen nojalla, joten
-luukku jäi koskemattomaksi ja värityskuviin pääsee **valikosta** (aikuisen
-paikka) ja etusivulta. ⬜ **Markon ratkaistavaksi:** tehdäänkö luukun
-loppuun poikkeus, vai riittääkö valikko?
+Marko 3.12.: *«Laita se myös siihen luukun loppuun. Tämähän on lasta
+osallistava asia, eikä mainos. Voisiko se olla avaa värityskuva, joka
+sitten avautuu ruudulle ja josta sen voisi sitten tulostaa?»*
 
-Samasta syystä laskurin `varitys-NN`-rivi **peruttiin**: tapahtumaa ei
-lähetetä mistään, ja avain jota ei käytetä näyttää samalta kuin mittari
-joka on rikki.
+Niin se tehtiin, ja se ratkaisee myös vanhan säännön hengen: **nappi ei
+vie lasta pois luukusta.** «Avaa värityskuva» avaa arkin tarinan perään
+samaan näkymään, ja vasta sen alla on «Tulosta».
+
+⚠️ **Ruudulle kuva, tulostukseen PDF.** Näyttökokoinen webp (1100 px) on
+A4:lla noin 130 dpi eli rakeinen; arkki itse on 300 dpi. Siksi «Tulosta»
+avaa PDF:n eikä kutsu `window.print()`ia ruudun kuvasta.
+
+⚠️ **Poikkeus on NIMETTY, ei aukko.** Kävelijä sallii linkin vain
+`.varitys`-laatikon sisällä (kuten `.loppukortti`issa) — muuten mikä
+tahansa uusi linkki pääsisi luukkuun tämän varjolla.
+
+Laskurin `varitys-NN` mittaa, montako kertaa päivän kuva avattiin.
+⛔ Se ei kerro, tulostettiinko se: avaaminen on ainoa teko, jonka
+kalenteri näkee.
 
 ## 4. 📐 Mitattu vika: testin sauma katkesi tiedostoa siirtäessä
 
