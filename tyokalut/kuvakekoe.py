@@ -18,6 +18,7 @@ Kaksi paikkaa, joista kuvake voi livahtaa ruudulle:
    opettaa ohittamaan halytykset. JS:n kuvakkeet ovat SVG-funktioita
    (`kuvakeAani`, `kuvakeTeksti`), ja ne tarkistetaan erikseen alla.
 """
+import html
 import io
 import os
 import re
@@ -51,7 +52,12 @@ def nakyva_html(s):
     s = re.sub(r'<!--.*?-->', ' ', s, flags=re.S)
     s = re.sub(r'<(script|style)\b.*?</\1>', ' ', s, flags=re.S | re.I)
     s = re.sub(r'<[^>]*>', ' ', s)
-    return s
+    # ⚠️ ENTITEETTI ON SAMA MERKKI RUUDULLA. 📐 Mitattu 3.12.2026:
+    # `varityskuvat.html` sai `&minus;`, `&larr;` ja `&rarr;` eika tarkistin
+    # nahnyt niita lainkaan — se luki lahdetta, ja lahteessa ne ovat ASCII:ta.
+    # Samaan aikaan se halytti SAMAN sivun kirjaimellisesta U+2212:sta, eli
+    # kirjoitustapa ratkaisi halytyksen eika merkki. Purku tekee niista yhden.
+    return html.unescape(s)
 
 
 def tarkista():
@@ -110,6 +116,14 @@ def itsetesti():
         huonot.append('html-kommentti tai skripti ei poistu')
     if 'y' not in nakyva_html('<p>y</p>'):
         huonot.append('nakyva teksti katosi')
+    # ⚠️ ENTITEETTIAUKKO (3.12.2026). Tarkistin luki lähdettä, ja
+    # lähteessä `&rarr;` on pelkkää ASCII:ta — ruudulla se on nuoli.
+    # Sama sivu sai siis halytyksen kirjaimellisesta U+2212:sta ja
+    # hiljaisuuden entiteetistä: kirjoitustapa ratkaisi, ei merkki.
+    if '→' not in nakyva_html('<p>&rarr;</p>'):
+        huonot.append('html-entiteetti ei purkaudu merkiksi')
+    if ' ' not in nakyva_html('<p>&nbsp;</p>'):
+        huonot.append('&nbsp; ei purkaudu')
     return huonot
 
 

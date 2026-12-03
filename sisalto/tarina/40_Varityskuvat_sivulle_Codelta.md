@@ -345,3 +345,81 @@ on luotava WooCommerceen, tai teksti lupaa alennuksen jota ei saa.
 (`margin-top:auto` ja erikseen `display:block …`). Ne eivät asettaneet samoja
 ominaisuuksia, joten mitään ei ollut rikki — mutta se on tasan se asetelma,
 jossa seuraava muutos häviää järjestykselle. Yhdistetty yhdeksi säännöksi.
+
+---
+
+## 13 · Koodi kärkeen, otsikot lyhyemmiksi — ja tulostuslaatu mitattuna (3.12.2026)
+
+Marko: *«Se alennuskoodikampanja kannattaisi olla näkyvissä jo heti valikossa.»* ·
+*«Ota pois otsikoista ne "kotiväelle" ja "opettajalle".»* ·
+*«Onko se värityskuva nyt sen laatuinen, että sen voi tulostaa kirkkaana?»*
+
+### 13.1 Kärkinosto
+
+Koodi oli lahjanoston sisällä sivun alalaidassa. Se oli oikein 3. joulukuuta,
+kun ruudukossa on kolme korttia — **24. joulukuuta ruudukko on 24 kortin
+mittainen**, ja silloin koodi on kahden ruudun takana. Nosto on nyt johdannon
+jälkeen, ennen ruudukkoa, ja se on linkki tuotelistaan
+(`merkitysten.fi/shop/`, mitattu 200; `/kauppa/` on **404** eikä sitä saa
+kirjoittaa muistista).
+
+Koodi on sivulla **kahdesti**, ja se on tarkoituksellista: kärjessä
+ilmoituksena, ostonapin vieressä muistutuksena.
+
+### 13.2 Otsikot
+
+`Kotiväelle: peli joululahjaksi` → **`Peli joululahjaksi`** ·
+`Opettajalle: rahaa luokan omaan kassaan` → **`Pizza Love® -varainhankinta`**.
+Yleisö luetaan leipätekstistä (*«Luokka tai joukkue myy…»*), ei otsikosta.
+
+### 13.3 Tulostuslaatu — mitattu, ei arvioitu
+
+Kaikki 24 arkkia purettiin (`dwebp`) ja laskettiin pikseleittäin:
+
+| | |
+|---|---|
+| PDF (`luukku-NN.pdf`) | 2480 × 3508 px = **tasan 300 dpi A4**, DeviceGray |
+| WebP (`iso-NN.webp`, jonka Tulosta-nappi näyttää) | 2000 × 2830 px = **242 dpi A4** |
+| paperi tyhjillä alueilla | **98,5–99,2 % tasan 255** (täysvalkoinen) |
+| tummin paperipikseli | 252–254 kaikissa paitsi luukussa 18 (**229**, yksi kohta) |
+| viivaa (≤ 40) | 8,1–10,7 % pinta-alasta |
+
+⚠️ **Ensimmäinen mittaukseni oli väärä, ja syy kannattaa muistaa:** `dwebp -pgm`
+kirjoittaa **YUV-tasot peräkkäin**, joten tiedoston korkeus on 2830 × 2,5 = 7075.
+Luin krominanssitasot harmaasävyinä ja sain tuloksen *«paperi on 235-harmaata,
+ei yhtään täysvalkoista»*. Oikea luku (`-ppm`) on 255. **Purkutyökalun
+tulostusmuoto on osa mittausta**, ei tekninen yksityiskohta.
+
+`iso-NN.webp` on **häviöllinen** VP8, ja häviöllinen pakkaus sotkee viivapiirroksen
+tyypillisesti juuri paperille (harmaa usva viivojen ympärillä). Siksi mitattiin
+erikseen *tyhjä paperi*: 13 × 13 ikkuna, jossa ei ole yhtään alle 200:n pikseliä.
+Siellä ei ollut yhtään alle 252:n. **Usvaa ei ole.**
+
+### 13.4 Varainhankinnasta EI ole tehty päätöstä
+
+Marko kysyi *«Mitä me siitä päätimme?»* — ja oikea vastaus on, ettemme mitään.
+3.12. päätettiin vain **järjestys** (joululahja ensin). Vaihtoehdot lohkon
+poistamisesta esitettiin puheessa eikä niitä kirjattu mihinkään, ja juuri siksi
+kysymys piti esittää uudelleen. Sama vikaluokka kuin muistiossa, joka vastaa
+viereiseen kysymykseen.
+
+### 13.5 Kuvakevartijassa oli aukko, ja se löytyi tämän muutoksen kautta
+
+`kuvakekoe.py` luki **lähdettä**. Lähteessä `&rarr;` on pelkkää ASCII:ta,
+ruudulla se on nuoli. Sama sivu sai siis hälytyksen kirjaimellisesta
+`−` (U+2212) -merkistä ja **täyden hiljaisuuden** entiteettimuodosta — eli
+kirjoitustapa ratkaisi hälytyksen, ei merkki.
+
+| | |
+|---|---|
+| ennen korjausta, sama sisältö | 🔴 **1** (vain kirjaimellinen U+2212) |
+| korjauksen jälkeen, sama sisältö | 🔴 **3** (+ `←` ja `→` entiteetteinä) |
+
+`nakyva_html` purkaa nyt entiteetit (`html.unescape`). Itsetestiin lisättiin
+kaksi väitettä, ja ne todistettiin mutaatiolla **kloonissa** (`$TMPDIR`, ei
+Driven peilaamaan tiedostoon): purun palautus → rc 1.
+
+Nuolet poistettiin näkyvästä tekstistä — sama päätös kuin `index.html`:n
+asennusohjeessa, jossa *«Jaa → Lisää»* kirjoitettiin jo kerran auki (P42).
+Kärkinoston kosketusvihje on siksi **sana** (*«Avaa kauppa»* alleviivattuna),
+ei nuoli: `:hover` ei laukea sormella.

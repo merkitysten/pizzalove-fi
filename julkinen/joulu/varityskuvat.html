@@ -63,6 +63,28 @@
      kayttokertakatto), ei taalla. */
   .vk__kuponki{font-size:15px;line-height:1.6;color:#f6c862;
     margin:-4px 0 12px}
+  /* ⚠️ KOODI HETI KARKEEN, EI VIERITYSTEN TAAKSE. 📐 Marko 3.12.2026:
+     «Se alennuskoodikampanja kannattaisi olla nakyvissa jo heti valikossa.»
+     Koodi oli lahjanoston sisalla sivun alalaidassa, ja 24. joulukuuta
+     ruudukko on 24 kortin mittainen — silloin se on kahden ruudun takana.
+     ⛔ Ei pilleria eika punaista ALE-latkaa: sama muotokieli kuin korteilla. */
+  .vk__koodi{display:flex;align-items:center;gap:14px;
+    background:linear-gradient(180deg,#2b1d42,#1a1030);
+    border:1px solid rgba(246,200,98,.45);border-radius:16px;
+    padding:14px 16px;margin-bottom:22px;text-decoration:none}
+  .vk__koodi:hover{border-color:#f6c862}
+  .vk__koodi-maara{flex:0 0 auto;font-size:22px;font-weight:800;
+    color:#f6c862;line-height:1.05}
+  .vk__koodi-teksti{font-size:14px;line-height:1.5;color:#eadcc4}
+  .vk__koodi-teksti strong{color:#f6c862}
+  /* ⚠️ VIHJE SANOIN, EI NUOLELLA (P42). `:hover` ei laukea sormella, joten
+     laatikon linkkiys on sanottava ääneen. Sama päätös kuin `index.html`:n
+     asennusohjeessa, jossa «Jaa -> Lisää» kirjoitettiin auki. */
+  .vk__koodi-avaa{text-decoration:underline;white-space:nowrap}
+  @media (min-width:620px){
+    .vk__koodi-maara{font-size:28px}
+    .vk__koodi-teksti{font-size:15px}
+  }
   .vk__nosto .nappi{display:inline-block;text-decoration:none}
   @media (min-width:620px){
     .vk{padding-top:calc(34px + env(safe-area-inset-top,0px))}
@@ -72,12 +94,20 @@
 </head>
 <body>
 <main class="vk">
-  <a class="vk__paluu" href="./">&larr; Takaisin joulukalenteriin</a>
+  <a class="vk__paluu" href="./">Takaisin joulukalenteriin</a>
   <h1>Joulukalenterin värityskuvat</h1>
   <p class="vk__johdanto">Jokaisesta avautuneesta luukusta on tulostettava
     A4-värityskuva. Kuvat ovat mustavalkoisia, joten ne tulostuvat myös
     tavallisella mustavalkotulostimella. Uusi kuva ilmestyy tähän aina, kun
     uusi luukku aukeaa.</p>
+
+  <a class="vk__koodi" href="https://merkitysten.fi/shop/">
+    <span class="vk__koodi-maara">-15&nbsp;%</span>
+    <span class="vk__koodi-teksti">Joulukalenterin lukijalle Pizza&nbsp;Love<sup>&reg;</sup>
+      -kaupassa. Koodi <strong>joulukalenteri15</strong> kassalla,
+      voimassa 31.&nbsp;joulukuuta asti.
+      <span class="vk__koodi-avaa">Avaa kauppa</span></span>
+  </a>
 
   <div class="vk__ruudukko" id="ruudukko"></div>
   <p class="vk__tulossa" id="tulossa" hidden></p>
@@ -85,17 +115,17 @@
     tähän, kun joulukalenterin ensimmäinen luukku aukeaa 1. joulukuuta.</p>
 
   <section class="vk__nosto">
-    <h2>Kotiväelle: peli joululahjaksi</h2>
+    <h2>Peli joululahjaksi</h2>
     <p>Kalenterin Basso ja Poksi asuvat myös Pizza&nbsp;Love<sup>®</sup>
       -korttipelissä. Pizzaa, apinoita ja päässälaskua, joka ei tunnu
       laskemiselta.</p>
-    <p class="vk__kuponki">Joulukalenterin lukijalle <strong>−15 %</strong>
+    <p class="vk__kuponki">Joulukalenterin lukijalle <strong>-15 %</strong>
       koodilla <strong>joulukalenteri15</strong>.</p>
     <a class="nappi" href="https://merkitysten.fi/tuote/pizza-love-korttipeli/">Katso peli</a>
   </section>
 
   <section class="vk__nosto">
-    <h2>Opettajalle: rahaa luokan omaan kassaan</h2>
+    <h2>Pizza&nbsp;Love<sup>&reg;</sup> -varainhankinta</h2>
     <p>Luokka tai joukkue myy Pizza&nbsp;Love<sup>®</sup> -korttipelejä ja
       pitää itse 9&nbsp;€ jokaisesta myydystä pelistä. Ei ennakkomaksua
       eikä riskiä.</p>
