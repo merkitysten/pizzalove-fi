@@ -521,6 +521,13 @@ Ongelma: tehtävän paperi (keltainen, 5 viivaa, oikea reuna revitty, toinen puo
 - **Luukku 9 «hylly» jää kehykseksi.** Kermanvärinen pyöristetty alusta on samanlainen tehtäväpaneeli kuin muissa luukuissa (esim. luukun 4 palarivi). Se ei esitä esinettä, ja sienet ja pizzapohjat ovat kuvia. Ei kuvatilausta.
 - **Luukku 16 «reseptin aukko» korjataan ennen 16.12.** Nyt reseptin paikalla on iso harmaanbeige suorakulmio ohuin vaalein viivoin: se näyttää koodilla piirretyltä laatikolta eikä reseptiltä, ja palat ovat sen alla lähes näkymättömiä. Korjaus ilman uutta piirrosta: aukon pohjaksi **itse reseptikuva himmeänä** (sama kuva, josta palat on leikattu, `opacity` noin .18–.25 ja harmaasävy), jolloin lapsi näkee reseptin ääriviivat ja palojen paikat. Paikalleen osunut pala näkyy täysin värein. Paloille sama nostovarjo kuin P50:ssä luukussa 4. Jos reseptikuvaa ei vielä ole, kirjaa kuvatilaus koordinaattorille (P47 C), älä jätä harmaata laatikkoa.
 
+**P55. Oranssi päivämäärälappu pois, tilalle «Luukku N: Nimi» (Marko 4.12. klo 0.14).**
+- Luukun yläosassa (tarina-arkki) nykyinen oranssi pylpyrä «4. joulukuuta» poistetaan. Tilalle otsikon yläpuolelle pieni kultainen rivi **«Luukku 4»** ja sen alle luukun nimi kuten nyt, tai yksi otsikkorivi **«Luukku 4: Pizzamiljonääri»**. Valitse se, joka on puhelimella siistimpi; kaksoispiste erottimena, ei ajatusviivaa. Ei uutta väriä: kulta (`--kulta`/otsikoiden #f6c862), ei taustalaatikkoa.
+- Ääni- ja tekstinapit pysyvät samalla rivillä oikealla.
+- Sama muoto kaikkialla, missä päivämäärälappu tai «N. joulukuuta» näkyy luukun tunnisteena (luukun avausnäkymä, Lue tarina -tila, värityskuvasivun luukkulista). Päivämäärä saa jäädä aria-labeliin ja kalenterin luukkulistaan, jossa se kertoo milloin luukku aukeaa.
+- Tyylisäännöt (32_, kohta 1) päivitetty: oranssia ei enää käytetä päivämäärälappuun.
+- Värityskuvien alarivi vaihdetaan samaan muotoon («Luukku 1: Viimeinen valo» nykyisen «#1 Viimeinen valo» tilalle); koordinaattori tekee.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

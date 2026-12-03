@@ -8,7 +8,7 @@ Koordinaattori 1.12.2026 Markon pyynnöstä. Nämä säännöt koskevat jokaista
 |---|---|
 | yö, tummat paneelit ja pyöreät napit | tummanvioletti (`--tausta` #140f1c ja aloitusruudun paneelin violetti) |
 | korostus, reunukset, kuvakkeet, päänappi | kulta (`--kulta` #FFC53D, otsikot #f6c862) |
-| päivämäärälappu | oranssi (`--oranssi` #EE7203) |
+| luukun tunniste «Luukku N: Nimi» | kulta, ei taustalaatikkoa (P55, 4.12.2026; oranssi päivämäärälappu poistettu) |
 | tarina-arkki | lämmin kerma, teksti `--musta` |
 | täytteet | aina täytteen oma valokiven väri (sama kuin lyhdyssä): oliivi musta, tomaatti punainen, ananas keltainen, sinihomejuusto sininen, katkarapu oranssi, munakoiso violetti, rucola vihreä, herkkusieni ruskea, kinkku pinkki, kala turkoosi |
 
