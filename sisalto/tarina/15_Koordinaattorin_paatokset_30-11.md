@@ -483,6 +483,10 @@ Ongelma: lapsi ei näe, montako tapaa on, joten tehtävän loppu jää hämärä
 7. **Kaikki kymmenen löytyy:** juhlahetki heti kymmenennen jälkeen, palaute «Kymmenen tapaa tehdä kymmenen!» (iloinen), ja tehtävä päättyy itsestään 1,5 s päästä. Poksi ei lisää mitään; hänen repliikkinsä on «– Sinä keksit kaikki kymmenen! Minulle ei jäänyt yhtään.» Oliivikysymystä ei esitetä (oliivi on väistämättä käytetty). Kuittaus «Kaikki kymmenen kymppiä löytyi.»
 8. Uudet tekstit tehtavat.json:iin luukun 5 alle (esim. `tuplaPalaute`, `kaikkiPalaute`, `poksiKaikki`, `kuittausKaikki`) ja vastaavasti tehtavat-en.json:iin. Koordinaattori päivittää lukukäsikirjoituksen 📱-laatikon.
 
+**P49. Uudet äänet ja tekstit luukuille 3–5 (koordinaattori 3.12. klo 20). Codelle: aja `tyokalut/tarina.py` ja `rakenna.py` ennen 4.12. klo 00, jotta tekstitila vastaa ääntä.**
+- Äänet vaihdettu repoon (julkinen/ ja docs/): `luukku-03-b`, `luukku-04-a`, `luukku-04-b` (uusinnat, luukun 4 b-osan tasopudotus korjattu) ja uudet `luukku-05-a`, `luukku-05-b`, `luukku-05-koukku`. Jaot ja otot: kalenterikansion `aanet/00_Aanitysohje_ja_jaot.md`.
+- `sisalto/tarina/kasikirjoitus.md` päivitetty lukukäsikirjoituksen mukaiseksi: luukku 3 hiljainen kohta (neljä uutta riviä), luukku 4 (pizzapalat-lause, Poksin laskurepliikki, "Hah! Minä olen kuningas!"), luukku 5 koko teksti ja koukku Markon äänittämässä muodossa. Koodi ei muuttunut.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

@@ -212,9 +212,13 @@ Basso alkoi laskea.
 
 – Koska kaikki sanovat, että se on paha! Poksi ja Loota vastasivat yhteen ääneen.
 
-Basso tuijotti laatikoita samalla, kun Loota ja Poksi vetivät kantensa sisään ja pyrkivät olemaan mahdollisimman littanoita, jottei Basso olisi nähnyt heitä. Syntyi hetken hiljaisuus.
+– Ai, koska kaikki sanovat, Basso toisti hiljaa.
 
-– Tuota… kuulostipa tuo nyt noin niin kuin ääneen sanottuna aika höpsöltä, Poksi myönsi.
+Poksi ja Loota painoivat kantensa tiukasti kiinni ja litistyivät niin littanoiksi kuin pizzalaatikko vain voi.
+
+Basso ei sanonut mitään. Hän katsoi kysyvästi laatikoita.
+
+– Tuota… ääneen sanottuna se kuulosti kyllä aika höpsöltä, Poksi myönsi kannen alta.
 
 Juuri silloin ylhäältä kuului jälleen se sama narahdus.
 
@@ -246,7 +250,7 @@ Kauaa he eivät ehtineet tätä miettiä, kun he huomasivat suurieleisen apinan,
 
 – Tsajajajajajaja-jai! Minulla on enemmän pizzaa kuin kenelläkään muulla! apina ilmoitti ylpeänä.
 
-Se oli leikannut pizzoja neljäsosiin, kahdeksasosiin ja kuudestoistaosiin.
+Sen ympärillä lojui kasoittain pizzapaloja: isoja, keskikokoisia ja ihan pikkuruisia.
 
 – Katsokaa! Kaksikymmentäkahdeksan pizzaa! Olen pizzamiljonääri!
 
@@ -263,6 +267,8 @@ Apina pöyristyi.
 [[LAPSEN VUORO: Lapsi kokoaa neljä, kahdeksan ja kuusitoista palaa takaisin kokonaisiksi pizzoiksi.]]
 
 Apina tuijotti lopputulosta hämmentyneenä.
+
+– Neljä neljäsosaa, kahdeksan kahdeksasosaa ja kuusitoista kuudestoistaosaa. Jokaisesta tuli yksi kokonainen pizza, Poksi laski.
 
 – Tsaij-jaij-jai. VAIN KOLME?!
 
@@ -282,7 +288,7 @@ Paksu violetti savupilvi pöllähti holvin saranoiden välistä.
 
 Samassa täytevarastosta kuului kova huuto.
 
-– Minä olen kuningas!
+– Hah! Minä olen kuningas!
 
 [[KOUKKU]]
 
@@ -296,31 +302,31 @@ Jääkö pizzamiljonääri ikuisesti nälkäiseksi?
 
 ## 5. joulukuuta – Täytteiden kuningas
 
-Täytevarastossa oli puhjennut valtava riita.
+Basso ja Poksi kiiruhtivat täytevarastoon. Siellä oli puhjennut valtava riita.
 
-Kala oli noussut korkeimmalle hyllylle ja laittanut päähänsä kruunun.
+Kala oli noussut ylimmälle, kymmenennelle hyllylle ja laittanut päähänsä kruunun.
 
-– Minun arvoni on kymmenen! Olen täytteiden kuningas!
+– Rakas ystävä. Maisk. Minun arvoni on kymmenen! Olen täysi kymppi – täytteiden kuningas! Hah!
 
 Kinkku seisoi yhdeksännen hyllyn kohdalla aurinkolasit päässään.
 
-– Minä olen lähes yhtä tärkeä!
+– Hei jäbäl on retee lätsä, mut tsiikaa meitsin blehoi. Pakko käyttää, ku meitsin pizzat on niin loistavii.
 
-Herkkusieni pullisti hattunsa ja vatsansa niin pyöreiksi, että se näytti itsekin kahdeksikolta.
+Herkkusieni päätti puheen sijaan pullistaa hattunsa ja vatsansa niin pyöreiksi, että se näytti aivan kahdeksikolta.
 
 Oliivi istui lattialla surullisena.
 
-– Minun arvoni on vain yksi.
+– Olen aina yksin. Minun arvoni on vain yksi.
 
 Basso poimi oliivin käteensä.
 
-– Entä jos pizzalaatikko toivoo juuri oliivia?
+– Oletko miettinyt, että jos pizzalaatikko toivoo juuri sinua pizzaansa, Oliivi?
 
-Kala räpytti eväänsä.
+Oliivi pyyhki kostuneita silmäkulmiaan, mutta kala heilautti vain eväänsä.
 
-– Mutta kymmenen on suurempi kuin yksi!
+– Hah! Mutta, ystävä, kymmenen on suurempi kuin yksi! Maisk.
 
-– On tietenkin. Mutta kuinka monella tavalla voimme muodostaa arvon kymmenen? Poksi kysyi.
+– On tietenkin. Mutta kavereissa on voimaa! Kuinka monella tavalla voimme yhdessä muodostaa arvon kymmenen? Poksi kysyi.
 
 – Kokeillaan! Basso sanoi.
 
@@ -328,25 +334,29 @@ Kala räpytti eväänsä.
 
 Yhtäkkiä oliivi ei näyttänytkään tarpeettomalta.
 
+– Minuahan tarvittiin monessa pizzassa! oliivi riemuitsi.
+
+– Niin tarvittiin, säesti Basso.
+
 Kala kuitenkin käänsi selkänsä muille.
 
-– Minä en tarvitse ketään!
+– Hah, niin rahvasta! Minä en tarvitse ketään ollakseni täysi kymppi!
 
-Sen kruunun alta pöllähti violettia savua.
-
-Sitten kruunu putosi.
+Sen kruunun alta pöllähti violettia savua, ja samalla kruunu putosi.
 
 Suoraan ananaksen päähän.
 
-Nyt ananaksella oli kaksi kruunua, ja se näytti siitä hyvin tyytyväiseltä.
+Nyt ananaksella oli kaksi kruunua: oma lehtikruunu, jota ympäröi kalan kultainen kruunu.
+
+Vihdoinkin muut sen näkee – olen täytteiden kuningas, se ajatteli.
 
 [[KOUKKU]]
 
-Mitä apinat rakentelevat yöllä?
+Mikä kumma on tuo violetti savu, joka tulla tupsahtaa?
 
-Onko kala yhä täytteiden kuningas?
+Miten kala kiipeää evillään?
 
-Ja mihin ananas tarvitsee kahta kruunua?
+Onko ananas täytteiden kuningas?
 
 *Avaa huominen luukku.*
 
