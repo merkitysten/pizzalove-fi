@@ -446,6 +446,7 @@ Kaikki kalenterikansion `kuvitukset/`issa. Raakaversiot `kuvitukset/_raakaosat/`
   - L13: "Ystävykset" → "Basso ja Poksi".
   - L14: "Poksi löysi pöydältä useita vanhoja valokuvia" → "Pöydällä oli lisää vanhoja valokuvia" (kaksi valokuvatoimintoa sekoittuivat).
   Hyväksynnän jälkeen: kasikirjoitus.md ja tarina.js päivitetään samoiksi, 🔁-merkit poistetaan äänitysten jälkeen.
+- 3.12. PÄÄTETTY (Marko): lukukäsikirjoituksessa näkyvät kaikki lapsen laitteella näkyvät tarinakuvat, jotta tarinan kulun näkee kuvineen. Jaksokuvan lisäksi jälkeen-kuva (`kuvaJalkeen` tarina.js:ssä) lisätään sille kohdalle, jossa laite näyttää sen: viimeisen tehtävän jälkeen ennen seuraavaa äänitiedostoa, saatteena kursiivirivi "🖼 Lapsen ruudulla…". Nyt mukana luukut 1, 2, 4, 5, 6 ja 7 sekä luukun 4 tehtävän aikana aukeava holvi (luukku-04-auki.webp). Tehtävien käyttöliittymäosia (nuppi, kuivunut sieni, jalusta, vipu, venttiilin runko) ei lisätä. Kun uusi jälkeen-kuva valmistuu, se lisätään käsikirjoitukseen samaan kohtaan.
 - Vielä tilaamatta (35_-listan mukaan): luukku 14 valokuvat + pahvinkulma, 15 lautanen, 18 lukot/säkit, 19 sydänpohja, 21 hylly/paketti.
 
 ## Odottaa Markon päätöstä
