@@ -470,6 +470,19 @@ Marko testasi luukun 4 puhelimella 3.12. klo 18.42: palat ja pohjat ovat koodill
 
 *C. Sääntö jatkossa:* jos tehtävään tarvitaan kuva, jota ei ole, tehtävä tehdään valmiiksi ilman sitä osaa ja kuvatilaus menee koordinaattorille. Koodilla piirrettyä väliaikaisratkaisua ei julkaista luukkuun. Tyylisääntöihin (32_, kohta 7b) lisätty sama.
 
+**P48. Luukku 5 «kymppi»: kymmenen tyhjää paikkaa ryhmiteltynä täytteiden määrän mukaan (Marko 3.12. klo 19.08). Tee ennen 5.12. klo 00.**
+
+Ongelma: lapsi ei näe, montako tapaa on, joten tehtävän loppu jää hämäräksi eikä mikään kannusta keksimään vielä yhtä. Samaa yhdistelmää voi myös tehdä kahdesti, ja se lisätään listaan uudelleen (vika). Täytteiden arvot ovat 1–10, kutakin kerran, joten kymmenen voi muodostaa tasan kymmenellä tavalla (`EHDOTUKSET` tehtavat.js:ssä).
+
+1. **Kymmenen paikkaa neljässä rivissä** pohjan alla (nykyisen `.kympit`-listan tilalla). Rivi = täytteiden määrä: 1 täyte (1 paikka), 2 täytettä (4 paikkaa), 3 täytettä (4 paikkaa), 4 täytettä (1 paikka). Ei rivien otsikoita eikä numeroita: rakenne puhuu itse.
+2. **Tyhjä paikka on kuva** `kuvat/pizzapohja-tyhja.webp` pienenä (P47 / tyylisääntö 7b: ei katkoviivaa, ei piirrettyä ympyrää). Täytetty paikka on nykyinen `valmisPizza()` laskuineen («3 + 7 = 10»), symbolikieli säilyy.
+3. **Löytynyt yhdistelmä menee oman rivinsä ensimmäiseen vapaaseen paikkaan** löytöjärjestyksessä (ei ennalta määrättyä paikkaa per yhdistelmä, se paljastaisi vastaukset). Lyhyt ilmestymisanimaatio, `prefers-reduced-motion` huomioiden.
+4. **Sama yhdistelmä uudelleen:** palaute «Tämä pizza on jo tehty.», valmis pizza välähtää rivissään, valinta tyhjenee, listaan ei lisätä mitään. Poista myös tallennetuista (`lueKympit`) mahdolliset tuplat latauksessa.
+5. **Valmis-nappi** toimii kuten nyt ensimmäisen kympin jälkeen. Avoimuus säilyy: lapsi saa lopettaa milloin haluaa.
+6. **Poksin lisäys** (Valmis-nappi, kun paikkoja on vapaana): Poksin yhdistelmä menee oikean rivinsä vapaaseen paikkaan, jotta lapsi näkee mihin se kuului. Repliikki ja oliivikysymys kuten nyt.
+7. **Kaikki kymmenen löytyy:** juhlahetki heti kymmenennen jälkeen, palaute «Kymmenen tapaa tehdä kymmenen!» (iloinen), ja tehtävä päättyy itsestään 1,5 s päästä. Poksi ei lisää mitään; hänen repliikkinsä on «– Sinä keksit kaikki kymmenen! Minulle ei jäänyt yhtään.» Oliivikysymystä ei esitetä (oliivi on väistämättä käytetty). Kuittaus «Kaikki kymmenen kymppiä löytyi.»
+8. Uudet tekstit tehtavat.json:iin luukun 5 alle (esim. `tuplaPalaute`, `kaikkiPalaute`, `poksiKaikki`, `kuittausKaikki`) ja vastaavasti tehtavat-en.json:iin. Koordinaattori päivittää lukukäsikirjoituksen 📱-laatikon.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
