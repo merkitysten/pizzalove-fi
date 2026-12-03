@@ -571,6 +571,11 @@ body{
 .valikko .valikko__tilaus{font-size:13.5px;line-height:1.5;color:#f6c862;
   font-weight:700;margin:16px 0 4px;text-align:center}
 .valikko__tilaus[hidden]{display:none}
+/* Koodirivi on hiljaisempi kuin `valikko__tilaus`: tarjous on jo sanottu
+   napissa, ja tama vain kertoo mita kassalla naputellaan. */
+.valikko .valikko__koodi{font-size:13.5px;line-height:1.5;color:#eadcc4;
+  margin:8px 0 0;text-align:center}
+.valikko .valikko__koodi strong{color:#f6c862}
 .valikko__pelit{margin-top:14px;background:transparent;color:#f6c862;
   border:2px solid #d9a441}
 /* Toissijaiset: sama kultareunainen pilleri, sama koko. */

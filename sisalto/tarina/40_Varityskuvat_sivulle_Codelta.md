@@ -423,3 +423,42 @@ Nuolet poistettiin näkyvästä tekstistä — sama päätös kuin `index.html`:
 asennusohjeessa, jossa *«Jaa → Lisää»* kirjoitettiin jo kerran auki (P42).
 Kärkinoston kosketusvihje on siksi **sana** (*«Avaa kauppa»* alleviivattuna),
 ei nuoli: `:hover` ei laukea sormella.
+
+---
+
+## 14 · Oikaisu: väärä valikko ja väärä muoto (3.12.2026)
+
+Marko: *«Nyt se -15 % lukee siellä värityskuvien valikossa jopa ennen värityskuvia
+isossa rumassa laatikossaan. Ei ole nyt brändin mukaista. Sen piti olla näkyvissä
+siinä päävalikossa.»* · *«"Katso peli" on huono napin nimi, jos kyseessä on kuitenkin
+ostaminen.»* · *«Se -15 % voisi olla vaikka siinä osta pizza love napissa jo sanottuna
+ja alla teksti alennuskoodista.»*
+
+**Luin «valikon» väärin.** Hän tarkoitti kalenterin **päävalikkoa** (lyhtyvalikko,
+`index.html`), ja minä tein noston värityskuvasivulle — sivulle, jota hän kuvasi
+sanalla «värityskuvien valikko» vain erotukseksi. §13.1:n perustelu (*24.12. ruudukko
+on 24 kortin mittainen*) oli oikea perustelu **väärälle sivulle**: päävalikko on
+kahden napautuksen päässä joka päivä, eikä se kasva.
+
+### Mitä tehtiin
+
+| | ennen | nyt |
+|---|---|---|
+| päävalikko, ostonappi | «Osta Pizza Love» | **«Osta Pizza Love -15 %»** |
+| päävalikko, napin alla | — | `Koodi joulukalenteri15 kassalla, voimassa 31. joulukuuta asti.` |
+| värityskuvasivu, kärki | oma laatikko (`.vk__koodi`) | **poistettu** |
+| värityskuvasivu, lahjanosto | nappi «Katso peli», koodi napin YLÄpuolella | **«Osta Pizza Love -15 %»**, koodi napin ALApuolella |
+
+⚠️ **Tarjous ei tarvinnut omaa laatikkoa — nappi oli jo olemassa.** Uusi laatikko oli
+kuudes tapa korostaa asia valikossa, jossa on jo päänappi juuri tätä varten. Sama
+vikaluokka kuin `valikko__osta`:n kommentissa: *«valikossa oli kuusi eri napin tyyliä»*.
+
+**Yksi kuvio molemmissa paikoissa:** prosentti nappiin, koodi hiljaisena rivinä sen
+alle (`.valikko__koodi` ja `.vk__kuponki`, molemmat 13,5 px kermanväristä, koodi
+kullalla). ⛔ Ei laatikkoa, ei ALE-lätkää.
+
+**Sivutuote:** värityskuvasivun ostolinkki sai `utm_medium=varityskuvat` (päävalikolla
+oli jo `utm_medium=valikko`). Nyt WooCommerce erottaa, kumpi paikka tuo ostajan —
+koodi yksin ei sitä kerro.
+
+Leima `kalenteri.css?v=2026120307` kolmessa sivussa.
