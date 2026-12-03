@@ -442,6 +442,7 @@
     "6": [
       {
         "laji": "imurit",
+        "kansikuva": "door_06_kansi",
         "ohje": "Katso, mitä imurit tekevät.",
         "alku": 8,
         "imut": [

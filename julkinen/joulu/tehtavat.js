@@ -1521,6 +1521,17 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
   rivi.setAttribute('role', 'img');
   sailio.appendChild(rivi);
   var kansi = e('div', 'sailio__kansi');
+  /* ⚠️ KANSI ON KUVA HETI KUN KUVA ON (P47 C). Siihen asti CSS:n harmaa
+     liukuväri jää voimaan — tehtävä toimii ilman kuvaa, mutta liukuväri ei
+     esitä olevansa esine. Kuva kiinnitetään ALAREUNASTAAN, koska kannen
+     alahuuli liikkuu edellä kun kansi laskeutuu; ylin osa jää piiloon
+     puoliksi suljettuna ja se on tarkoitus. */
+  if (/\.webp$/.test(o.kansikuva || '')) {
+    kansi.style.backgroundImage = 'url("kuvat/' + o.kansikuva + '")';
+    kansi.style.backgroundSize = '100% auto';
+    kansi.style.backgroundPosition = 'bottom center';
+    kansi.style.backgroundRepeat = 'no-repeat';
+  }
   kansi.setAttribute('aria-hidden', 'true');
   sailio.appendChild(kansi);
   paikka.appendChild(sailio);

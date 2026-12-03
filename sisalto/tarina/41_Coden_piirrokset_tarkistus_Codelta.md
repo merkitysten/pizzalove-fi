@@ -58,11 +58,11 @@ laatikko tai alusta, joka pitää kuvia sisällään; se ei esitä mitään esin
 | 3 | — (pelkkä valintatehtävä) | — | — |
 | 4 | pohjat, palat, holvin nuppi | `pizzapohja-tyhja.webp`, `pizzapohja.webp` (rajaus), `luukku-04-nuppi.webp` | **tehty 3.12.** |
 | 5 | täytteet, pohja | kuvat | — |
-| 6 | **säiliön kansi** (`.sailio__kansi`) | **piirros:** `linear-gradient(#b9ae9c,#8e8373)` | 🔴 **ennen 6.12.** |
+| 6 | **säiliön kansi** (`.sailio__kansi`) | odottaa kuvaa `door_06_kansi.png`; liukuväri siihen asti | 🟡 **tilattu 3.12., kytketty** |
 | 6 | säiliö (`.sailio`), tomaatit | kehys; `tayte-02.webp` | — |
-| 7 | **paperi ja sen rivit** (`.paperi`) | **piirros:** CSS-laatikko | 🔴 ennen 7.12. (P46) |
+| 7 | paperi ja sen rivit (`.paperi`) | `luukku-07-paperi.webp`, rivit mitatuilla viivoilla | ✅ 3.12.2026 |
 | 7 | kappalekuva, löytöpisteet | `luukku-07.webp`; piirros (harkittava) | — |
-| 8 | **pizza, leikkausviiva, kahva** (`.jako`) | **piirros:** SVG `circle`+`line`+`path` | 🔴 ennen 8.12. (P46) |
+| 8 | pizza ja sen palat (`.jako`) | `luukku-08-pala.webp`, alfa rajaa palan; viiva ja kahva jäävät | ✅ 3.12.2026 |
 | 9 | **hylly** (`.hylly`) | **piirros:** pyöristetty beige pinta | 🟡 ennen 9.12. |
 | 9 | sienet, kuivunut sieni, minipohjat | `tayte-08.webp`, `luukku-09-kuivunut.webp`, `pizzapohja-tyhja.webp` | — |
 | 10 | täytteet, pohjat, valmis pizza | kuvat | — |

@@ -675,6 +675,7 @@ window.TARINA = {
      "html": "<p>Apinat olivat rakentaneet täyteimureihinsa uusia putkia.</p><p>Ennen putket olivat kuljettaneet täytteitä yhteiselle pizzalinjastolle. Nyt jokainen yritti ohjata täytteitä omaan salaiseen varastoonsa.</p><p>Yksi apina imi kahdeksan tomaattia varastostaan.</p><p>Toinen apina imi niistä kolme itselleen.</p><p>Kolmas imi vielä kaksi.</p><p>Kuinka monta ensimmäiselle apinalle jäi?</p>"
     },
     {
+     "kansikuva": "door_06_kansi",
      "ohje": "Katso, mitä imurit tekevät.",
      "alku": 8,
      "imut": [

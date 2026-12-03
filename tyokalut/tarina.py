@@ -54,6 +54,20 @@ KUVALAHTEET = [
 VAIHELEVEYS = 1100     # tausta taytetaan ruudulle, joten se tarvitsee enemman
 PAIVALEVEYS = 900      # paivakuva nakyy arkissa, enintaan noin 640 px
 ESINELEVEYS = 384      # tehtavan esine (sieni, venttiili, lukko): nakyy 48-160 px
+
+# ⚠️ LEVEYS ON MITATTU NAYTTOKOOSTA, EI ARVATTU — eika tehtavarivin kuva ole
+#    enaa aina «48-160 px:n esine». 📐 Mitattu elavalta sivulta 3.12.2026,
+#    DPR 2 (eli laitepikselia = 2 x CSS-pikselia):
+#      luukku-07-paperi   170 CSS px → 340   (384 riittaa)
+#      luukku-08-pala     260        → 520   (384 EI riita, oli sumea)
+#      luukku-06-kansi    542        → 1084  (384 EI riita)
+#    Poikkeus kirjataan tanne nimella, jotta oletus pysyy pienena: iso kuva
+#    on paatos eika vahinko. Muutos ei muunna vanhaa kuvaa itsestaan — aja
+#    `--pakota` tai poista webp, muuten leveys jaa entiselleen.
+OMA_LEVEYS = {
+    'luukku-08-pala.webp': 560,
+    'luukku-06-kansi.webp': 1100,
+}
 LAATU = 80
 
 PAIVA = re.compile(r'^##\s+(\d+)\.\s*joulukuuta\s*[–—-]\s*(.+?)\s*$', re.M)
@@ -423,6 +437,7 @@ def lisakuvat(tehtavat, lahde, pakota):
                 continue
             nimi = 'luukku-%02d-%s.webp' % (int(paiva), avain[:-4] or mista)
             ulos = os.path.join(KUVAKOHDE, nimi)
+            oma = OMA_LEVEYS.get(nimi, leveys)
             sisaan = os.path.join(lahde, arvo + '.png') if lahde else None
             tila = kuvan_tila(sisaan, ulos, pakota)
             if tila == 'puuttuu':
@@ -436,7 +451,7 @@ def lisakuvat(tehtavat, lahde, pakota):
                     valmiina[0] += 1
                 continue
             aja = ['cwebp', '-quiet', '-q', '90', '-exact',
-                   '-resize', str(leveys), '0', sisaan, '-o', ulos]
+                   '-resize', str(oma), '0', sisaan, '-o', ulos]
             try:
                 subprocess.run(aja, check=True)
                 lohko[avain] = nimi

@@ -38,6 +38,50 @@ niistä mitattiin) ja ne toimivat.
 Luukku 22 odottaa **Markon päätöstä luvuista**, ei kuvaa
 (ks. `15_Koordinaattorin_paatokset_30-11.md`).
 
+### 🔴 YHDEKSÄS, JA SEN MÄÄRÄAIKA ON LÄHIN — luukku 6 (6.12.)
+
+| # | luukku | tiedostonimi | mitä kuvassa on oltava |
+|---|---|---|---|
+| 6 | 6 (**6.12.**) | `door_06_kansi.png` | **säiliön kansi, joka laskeutuu alas** |
+
+⚠️ **Tämä puuttui tästä tilauksesta kokonaan.** Se on `41_Coden_piirrokset_tarkistus_Codelta.md`:n
+§6-taulukossa merkitty 🔴:ksi, mutta sitä ei ollut koskaan kirjoitettu tilaukseksi — eli kuva,
+jonka määräaika on lähin, oli ainoa jota kukaan ei ollut pyytänyt. Kansi on tällä hetkellä
+`linear-gradient(#b9ae9c, #8e8373)`, eli Coden piirtämä harmaa liukuväri.
+
+**Mitä kansi tekee:** luukun 6 tehtävässä (`TEHTAVAT.imurit`) apinat imevät tomaatteja
+säiliöstä, ja **kansi laskeutuu peittämään lopputuloksen** — jos jäljelle jääneet jäisivät
+näkyviin, lapsen ei tarvitsisi päätellä mitään. Kansi siis liukuu **ylhäältä alas** ja peittää
+säiliön kokonaan.
+
+**Mitat mitattu elävältä sivulta 3.12.2026** (`?kaikki=1&avaa=6`):
+
+| | leveys × korkeus |
+|---|---|
+| puhelin (375 px) | 285 × 96 CSS-pikseliä |
+| työpöytä (1024 px) | 542 × 84 CSS-pikseliä |
+| **tarvittava lähdekuva** | **vähintään 1100 × 300 px** (DPR 2, ja korkeutta varalle) |
+
+**Kolme vaatimusta, jotka seuraavat liikkeestä — nämä ratkaisevat toimiiko kuva:**
+
+1. **Alareuna on se, joka johtaa.** Kuva kiinnitetään alareunastaan (`background-position:
+   bottom`), koska kannen alahuuli liikkuu edellä kun kansi laskeutuu. Piirrä siis **selvä
+   alareuna**: huuli, lista tai tiiviste.
+2. **Yläosa jää usein piiloon ja se on tarkoitus.** Kun kansi on puoliksi kiinni, vain
+   alaosa näkyy. Yläosan on siis jatkuttava neutraalina — **ei logoa, ei tekstiä, ei
+   kuviota joka katkeaa** kesken liikkeen.
+3. **Leveys venyy 285 → 542 px.** Kuva skaalataan leveyssuunnassa (`100% auto`), joten
+   **pystysuorat raidat tai saumat venyvät**. Vaakasuora rakenne (listat, poimutus) kestää
+   venytyksen, pystysuora ei.
+
+**Tyyli:** sama kuin tehtaan muissa osissa — ei fotorealismi vaan Pizza Loven piirrostyyli.
+Säiliö on tehtaan laite, joten metalli tai pahvi sopii; väri saa olla nykyistä harmaata
+lämpimämpi, kunhan **tomaatit eivät näy läpi** (kannen on peitettävä täysin).
+
+⚠️ **Tehtävä toimii ilman kuvaa**, kuten muutkin: liukuväri jää siihen asti. Kun
+`door_06_kansi.png` pudotetaan `kuvitukset/`-kansioon, `tarina.py` muuntaa sen ja kansi
+vaihtuu kuvaksi ilman koodimuutosta.
+
 ⚠️ **Kaikki viisi tehtävää TOIMIVAT jo ilman kuvaa.** Luukuissa 18 ja 19 on
 tahallaan väärän näköinen varakuva, luukuissa 14 ja 16 lukee *«kuva tulossa»*
 — puuttuva kuva ei siis näytä rikkinäiseltä koneistolta, eikä kuvan saapuminen
