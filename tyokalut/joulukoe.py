@@ -37,12 +37,64 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 TANNE = os.path.dirname(os.path.abspath(__file__))
 JUURI = os.path.dirname(TANNE)
 SIVU = os.path.join(JUURI, 'julkinen', 'joulu')
 CHROME = os.environ.get(
     'CHROME', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+
+
+# ⚠️ PAATON CHROME JATTAA PROFIILIN JOKA AJOSTA, EIKA MIKAAN SIIVOA SITA.
+# 📐 Mitattu 4.12.2026: `~/Library/Caches/Google/Chrome-headless/` oli
+# **19 Gt ja 1 697 hylattya `scoped_dir`ia** 30.11. alkaen, ja koko levy
+# tayttyi (264 Mt vapaana) kesken mutaatiosarjan — komennot eivat enaa
+# kaynnistyneet lainkaan. Joka `--dump-dom` jattaa noin 11 Mt, ja
+# mutaatiosarja ajaa Chromea kymmenia kertoja.
+# ⚠️ YLI 10 MIN VANHAT VAIN: tuore profiili voi olla toisen istunnon
+# kaynnissa oleva ajo. Sama raja ja sama syy kuin Norsun
+# `tools/chromeprofiilit.py`:ssa.
+# ⛔ Ala poista mitaan muuta kuin `scoped_dir`-alkuisia hakemistoja.
+PROFIILIT = os.path.expanduser('~/Library/Caches/Google/Chrome-headless')
+
+
+_siivottu = 0
+
+
+def siivoa_profiilit(ika=600):
+    """Poistaa hylatyt paattoman Chromen profiilit. Palauttaa (kpl, tavua)."""
+    if not os.path.isdir(PROFIILIT):
+        return 0, 0
+    nyt = time.time()
+    kpl = tavuja = 0
+    for n in os.listdir(PROFIILIT):
+        if not n.startswith('scoped_dir'):
+            continue
+        polku = os.path.join(PROFIILIT, n)
+        try:
+            if nyt - os.path.getmtime(polku) <= ika:
+                continue
+            for juuri, _, nimet in os.walk(polku):
+                for x in nimet:
+                    try:
+                        tavuja += os.path.getsize(os.path.join(juuri, x))
+                    except OSError:
+                        pass
+            shutil.rmtree(polku)
+            kpl += 1
+        except OSError:
+            pass
+    # ⚠️ HILJAINEN SIIVOUS ON HUONOMPI KUIN EI SIIVOUSTA: jos tama joskus
+    # poistaa jotain muuta kuin omia jalkiaan, sen on nayttava. Siksi
+    # yhteissumma kerrotaan kerran ajon aikana, kun se ylittaa gigatavun.
+    global _siivottu
+    _siivottu += tavuja
+    if _siivottu > 1e9 and not globals().get('_siivous_kerrottu'):
+        globals()['_siivous_kerrottu'] = True
+        print('Chrome-profiilit: siivottu %.1f Gt hylattyja paattoman '
+              'selaimen profiileja' % (_siivottu / 1e9))
+    return kpl, tavuja
 
 
 class Hiljainen(http.server.SimpleHTTPRequestHandler):
@@ -65,6 +117,7 @@ def aja_sivu(kansio, kysely='koe=1'):
     portti, sulje = palvele(kansio)
     try:
         url = 'http://127.0.0.1:%d/index.html?%s' % (portti, kysely)
+        siivoa_profiilit()
         komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
                    '--window-size=390,844',
                    '--virtual-time-budget=120000', '--dump-dom', url]
@@ -242,6 +295,55 @@ def osa1():
         elif 'color:#f6c862' not in saanto.group(1).replace(' ', ''):
             virheet.append('varityskuvasivu (P55): tunniste ei ole kultainen: '
                             + saanto.group(1).strip())
+
+    # ⚠️ P57 · KUVANVAIHTOA EI SAA SEURATA AJASTIN. Selainvaite nakee,
+    # etta «Jatka» on olemassa juuri sina hetkena; se EI nae ajastinta,
+    # joka laukeaa sekunnin myohemmin ja vie lopputuloksen silti. Siksi
+    # tama on lahdekoe. ⛔ Ala laajenna tata koko tiedostoon: 16 muuta
+    # `setTimeout(valmis…)`ia ovat oikein — niissa ajastinta edeltaa
+    # VIESTI, ja viesti siirtyy kuittauksena tarinaan. Vain nama kaksi
+    # vaihtavat kuvan, ja vain kuva katoaa tiivistyksessa.
+    th = os.path.join(SIVU, 'tehtavat.js')
+    if os.path.exists(th):
+        # ⚠️ KOMMENTIT POIS ENSIN. Ensimmainen versio taman kokeen
+        # ankkurista osui OMAAN SELITYKSEENI («Tassa luki
+        # `setTimeout(valmis, 2200)`»), ja koe oli punainen juuri siita
+        # koodista jonka se hyvaksyy. Sama ansa on kirjattu CLAUDE.md:hen
+        # kolmesti. Riisuja sailyttaa rivinumerot (valilyonnit tilalle),
+        # jotta sulkutase lasketaan samasta tekstista.
+        lahde = re.sub(r'/\*.*?\*/',
+                       lambda m: re.sub(r'[^\n]', ' ', m.group(0)),
+                       open(th, encoding='utf-8').read(), flags=re.S)
+        lahde = re.sub(r'(?m)//.*$', '', lahde)
+        for nimi, alkuhaku in (('lukko · holvin avautuminen', 'function avaa() {'),
+                               ('avaa · sakin avautuminen', 'function avaaOsa(')):
+            i = lahde.find(alkuhaku)
+            if i < 0:
+                virheet.append('lisatehtavat (P57): %s — funktiota ei loydy '
+                               '(%s)' % (nimi, alkuhaku))
+                continue
+            # Runko sulkeiden tasapainolla, ei rivimaaralla: rivit siirtyvat.
+            j = lahde.find('{', i)
+            syvyys, loppu = 0, None
+            for k in range(j, len(lahde)):
+                if lahde[k] == '{':
+                    syvyys += 1
+                elif lahde[k] == '}':
+                    syvyys -= 1
+                    if syvyys == 0:
+                        loppu = k
+                        break
+            runko = lahde[j:loppu] if loppu else ''
+            if not runko:
+                virheet.append('lisatehtavat (P57): %s — rungon loppua ei loydy' % nimi)
+                continue
+            if re.search(r'setTimeout\(\s*valmis', runko):
+                virheet.append('lisatehtavat (P57): %s jatkuu ajastimella — '
+                               'lapsi ehtii nahda oman tekonsa tuloksen vain '
+                               'vilaukselta' % nimi)
+            if "'Jatka'" not in runko:
+                virheet.append('lisatehtavat (P57): %s — «Jatka»-nappia ei '
+                               'rakenneta' % nimi)
 
     print('Osa 1 · data: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:
@@ -742,6 +844,47 @@ MUTAATIOT = [
      'kalenteri.css',
      '.ylapalkki{display:flex;align-items:center;justify-content:flex-end;',
      '.ylapalkki{display:flex;align-items:center;justify-content:space-between;'),
+
+    # P57 · lisatehtava korttina ja lopputuloksen «Jatka». Viisi vikaa,
+    # ja ne ovat eri vikoja: kortti katoaa, kehys katoaa, nappi kevenee
+    # linkiksi, kortin kuva on vaarasta luukusta, ja kortti kutistuu
+    # takaisin pilleriksi. ⛔ Ajastimen paluuta EI mutatoida taalla: se
+    # on lahdekoe osassa 1, ja sen mutaatiot ajetaan siella sekunnissa.
+    ('lisatehtavan kortti katoaa',
+     'kalenteri.js',
+     "kortti.className = 'lisakortti';",
+     "kortti.className = 'lisakortti-ei';"),
+
+    ('lisatehtavakortilta katoaa kehys',
+     'kalenteri.css',
+     'border:2px solid #d9a441;border-radius:14px;',
+     'border:0;border-radius:14px;'),
+
+    # ⚠️ Tama on se vika, jota vastaan paanappivertailu on: `nappi--vaalea`
+    # on taysin kelvollinen luokka ja nayttaa koodissa oikealta.
+    ('kortin nappi kevenee vaaleaksi',
+     'kalenteri.js',
+     "  n.className = 'nappi';\n  n.textContent = lisa.korttiNappi",
+     "  n.className = 'nappi nappi--vaalea';\n  n.textContent = lisa.korttiNappi"),
+
+    ('kortin kuva haetaan vaarasta kansiosta',
+     'kalenteri.js',
+     "kuva.src = 'kuvat/' + lisa.korttiKuva;",
+     "kuva.src = 'varityskuvat/' + lisa.korttiKuva;"),
+
+    ('kortti kutistuu pilleriksi',
+     'kalenteri.css',
+     '.lisakortti__kuva{flex:0 0 auto;height:clamp(72px,22vw,96px);',
+     '.lisakortti__kuva{flex:0 0 auto;height:clamp(8px,1vw,10px);'),
+
+    # ⚠️ AJASTIMEN PALUUTA EI MUTATOIDA TAALLA, vaikka se on P57:n ydin:
+    # osan 1 lahdekoe nappaa sen sekunnissa ilman Chromea, ja se on siella
+    # todistettu kolmella mutaatiolla. Tama mutaatio mittaa sen, mita
+    # lahdekoe EI nae: lopputulos katoaa ruudulta vaikka nappi jaa.
+    ('avatut sakit eivat jaa nakyviin «Jatka»-napin ajaksi',
+     'tehtavat.js',
+     "    ruudukko.classList.add('avaus--valmis');",
+     "    ruudukko.classList.add('avaus--valmis-ei');"),
 ]
 
 
@@ -886,6 +1029,7 @@ def osa4():
     portti, sulje = palvele(kansio)
     ulos = os.path.join(kansio, 'tulostus.pdf')
     try:
+        siivoa_profiilit()
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
                         '--no-pdf-header-footer', '--print-to-pdf=%s' % ulos,
                         '--virtual-time-budget=20000',

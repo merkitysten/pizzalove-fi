@@ -69,6 +69,10 @@ TEKSTI = {
     'poksiKaikki',     # Poksin repliikki, kun lapselle jai kaikki
     'kuittausKaikki',  # kuittaus, kun kaikki kymmenen loytyi
     'nappi',           # lisatehtavan tarjousnappi (P32)
+    # P57 (4.12.2026): lisatehtavan kortti. Molemmat nakyvat lapselle —
+    # lause kortissa ja nappi sen alla. Tarkistettu kalenterista.
+    'korttiLause',     # kertojan houkuttelulause kortissa
+    'korttiNappi',     # kortin paanapin teksti
 }
 
 EI = {
@@ -80,6 +84,7 @@ EI = {
     'tyyli',           # kyltin piirtotyyli
     'mika',            # luukkupaikan kuvaus meille, ei selaimeen
     'lyhty',           # lyhtykuvan tiedostonimi (P31/P32)
+    'korttiKuva',      # lisatehtavakortin kuvan tiedostonimi (P57)
 }
 
 # Listat ja sanakirjat joiden ARVOT ovat tekstia tai eivat, riippumatta

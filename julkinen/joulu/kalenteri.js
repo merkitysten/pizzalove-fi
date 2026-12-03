@@ -1855,14 +1855,42 @@ function lisatehtavanTarjous() {
   var paiva = nyky.luukku.paiva;
   var rivi = document.createElement('div');
   rivi.className = 'lisatehtava';
+
+  /* ⚠️ KORTTI, EI PILLERI (P57, Marko 4.12.2026 puhelimella: hän ei
+     huomannut lisätehtävää lainkaan). Kermanvärinen pilleri «Lisätehtävä:
+     Avaa pizzaholvi» hukkui luukun loppuun, silmä hyppäsi värityskuvaan,
+     eikä napista näkynyt mitä siinä tehdään. Nyt sama paikka on kortti:
+     vasemmalla pieni kuva, oikealla kertojan houkuttelulause ja sen alla
+     PÄÄNAPPI — lisätehtävä on luukun loppuosan ainoa uusi asia.
+     ⚠️ Sisältö on `tehtavat.json`:issa (`korttiKuva`, `korttiLause`,
+     `korttiNappi`), ei täällä. ⛔ Jos kuvaa ei ole, korttiin ei piirretä
+     mitään sen tilalle (P47 / tyylisääntö 7b) — kortti toimii ilman. */
+  var kortti = document.createElement('div');
+  kortti.className = 'lisakortti';
+  if (lisa.korttiKuva) {
+    var kuva = document.createElement('img');
+    kuva.className = 'lisakortti__kuva';
+    kuva.src = 'kuvat/' + lisa.korttiKuva;
+    kuva.alt = '';
+    kuva.loading = 'lazy';
+    kortti.appendChild(kuva);
+  }
+  var teksti = document.createElement('div');
+  teksti.className = 'lisakortti__teksti';
+  if (lisa.korttiLause) {
+    var lause = document.createElement('p');
+    lause.className = 'lisakortti__lause';
+    lause.textContent = lisa.korttiLause;
+    teksti.appendChild(lause);
+  }
   var n = document.createElement('button');
-  /* ⚠️ `nappi--vaalea`, EI `nappi--kevyt`. 📐 Mitattu 3.12.2026:
-     `.lisatehtava .nappi` antoi laatikon ja kehyksen, `.nappi--kevyt`
-     alleviivauksen, 13,5 px:n ja 8 px:n kulman — nappi nayttii
-     linkilta laatikossa. Nyt tyyli on yksi nimetty luokka, eika sita
-     voi enaa saada vahingossa kahdesta eri saannosta. */
-  n.className = 'nappi nappi--vaalea';
-  n.textContent = lisa.nappi || 'Lisätehtävä';
+  n.type = 'button';
+  /* PÄÄNAPPI (kultainen pilleri). ⚠️ Tässä oli `nappi--vaalea`, ja sitä
+     ennen `.nappi--kevyt`, joka näytti linkiltä laatikossa (mitattu
+     3.12.2026). «Tulosta» ja «Sulje luukku» jäävät kortin alle omaan
+     tyyliinsä, joten kortin nappi on ainoa päänappi luukun lopussa. */
+  n.className = 'nappi';
+  n.textContent = lisa.korttiNappi || lisa.nappi || 'Lisätehtävä';
   n.addEventListener('click', function () {
     nyky.lisaAvattu = true;
     /* ⚠️ PANEELI TULEE TARJOUKSEN PAIKALLE, EI VIRRAN LOPPUUN. Appendilla
@@ -1872,7 +1900,9 @@ function lisatehtavanTarjous() {
     rivi.remove();
     avaaLisatehtava(lisa, paiva, kohta);
   });
-  rivi.appendChild(n);
+  teksti.appendChild(n);
+  kortti.appendChild(teksti);
+  rivi.appendChild(kortti);
   if (tila.lisat.indexOf(paiva) >= 0) {
     var t = document.createElement('p');
     t.className = 'lisatehtava__tehty';
@@ -2649,6 +2679,13 @@ function koeAjo() {
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     vaite(tunnusMitattu, 'luukun tunnistetta ei mitattu kertaakaan (P55)');
+    vaite(lisakorttiMitattu, 'lisätehtävän korttia ei mitattu kertaakaan (P57)');
+    /* ⚠️ HILJAINEN OHITUS ON OMA VIKANSA. Kuvan kokoväite on ehdon takana
+       («vain kun leveys > 0»), ja ilman tätä riviä piiloon jäänyt kortti
+       lukisi vihreänä — juuri se tyhjä mittaus, jonka mutaatiosarja
+       paljasti edellisestä versiosta. */
+    vaite(lisakorttiKuvaMitattu, 'lisätehtäväkortin kuvan kokoa ei mitattu kertaakaan (P57)');
+    vaite(jatkoMitattu, 'lopputuloksen «Jatka»-nappia ei mitattu kertaakaan (P57)');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')
@@ -2754,8 +2791,79 @@ function koeAjo() {
         lisaMitattu = true;
         var tarjous = sisus.querySelector('.lisatehtava button');
         vaite(!!tarjous, 'luukku ' + paiva + ': lisätehtävää ei tarjota lopussa');
-        vaite(!tarjous || tarjous.textContent === lisaOsa.nappi,
+        vaite(!tarjous || tarjous.textContent === (lisaOsa.korttiNappi || lisaOsa.nappi),
               'luukku ' + paiva + ': lisätehtävän napissa on eri teksti kuin datassa');
+        /* ⚠️ P57 · KORTTI, EI PILLERI. Marko ei huomannut lisätehtävää
+           puhelimella 4.12.2026 lainkaan. Pelkkä «nappi löytyi» ei siis
+           riitä väitteeksi: se oli totta silloinkin kun vika oli. Nämä
+           mittaavat sen, mikä teki tarjouksesta näkymättömän — kortin
+           puuttuvan kehyksen, oman taustan ja päänapin. */
+        var kortti57 = sisus.querySelector('.lisatehtava .lisakortti');
+        vaite(!!kortti57, 'luukku ' + paiva + ': lisätehtävä ei ole kortissa (P57)');
+        if (kortti57 && tarjous) {
+          lisakorttiMitattu = true;
+          var ks = getComputedStyle(kortti57);
+          vaite(parseFloat(ks.borderTopWidth) >= 2,
+                'luukku ' + paiva + ': lisätehtäväkortilla ei ole kehystä ('
+                + ks.borderTopWidth + ')');
+          vaite(ks.backgroundColor !== 'rgba(0, 0, 0, 0)'
+                && ks.backgroundColor !== getComputedStyle(virta()).backgroundColor,
+                'luukku ' + paiva + ': lisätehtäväkortti sulautuu luukun pohjaan ('
+                + ks.backgroundColor + ')');
+          /* ⚠️ PÄÄNAPPI, SAMA KUIN «Sulje luukku». Tässä oli ensin
+             `nappi--vaalea` ja sitä ennen `nappi--kevyt`, joka näytti
+             linkiltä laatikossa. Vertailu oikeaan päänappiin on se mittaus,
+             joka huomaa seuraavankin kevennyksen — luokkanimi ei ole. */
+          var sulje57 = Array.prototype.slice.call(sisus.querySelectorAll('button'))
+            .filter(function (b) { return b.textContent === 'Sulje luukku'; })[0];
+          var ns = getComputedStyle(tarjous);
+          if (sulje57) {
+            var ss = getComputedStyle(sulje57);
+            vaite(ns.backgroundImage === ss.backgroundImage
+                  && ns.backgroundColor === ss.backgroundColor,
+                  'luukku ' + paiva + ': kortin nappi ei ole päänappi ('
+                  + ns.backgroundColor + ' / ' + ns.backgroundImage.slice(0, 40) + ')');
+          }
+          vaite(!/underline/.test(ns.textDecorationLine),
+                'luukku ' + paiva + ': kortin nappi on alleviivattu');
+          vaite(tarjous.closest('.lisakortti__teksti') === kortti57.querySelector('.lisakortti__teksti'),
+                'luukku ' + paiva + ': kortin nappi ei ole kortin tekstiosassa');
+          /* ⛔ KUVATON KORTTI EI SAA SAADA PIIRROSTA TILALLE (P47 /
+             tyylisääntö 7b). Siksi kaksi väitettä, ei yhtä: kuva on
+             datasta, ja ilman dataa kortissa ei ole kuvaa lainkaan. */
+          var kkuva = kortti57.querySelector('img');
+          if (lisaOsa.korttiKuva) {
+            vaite(!!kkuva && kkuva.getAttribute('src') === 'kuvat/' + lisaOsa.korttiKuva,
+                  'luukku ' + paiva + ': kortin kuva on eri kuin datassa ('
+                  + (kkuva ? kkuva.getAttribute('src') : 'ei kuvaa') + ')');
+          } else {
+            vaite(!kkuva, 'luukku ' + paiva + ': kortissa on kuva, jota datassa ei ole');
+          }
+          var klause = kortti57.querySelector('.lisakortti__lause');
+          if (lisaOsa.korttiLause) {
+            vaite(!!klause && klause.textContent === lisaOsa.korttiLause,
+                  'luukku ' + paiva + ': kortin houkutuslause ei tule datasta');
+          }
+          /* ⚠️ KUVAN KOKO MITATAAN RUUDULTA, 72–96 px (P57).
+             📐 Ensimmäinen versio tästä vertasi kortin korkeutta napin
+             korkeuteen, ja mutaatiosarja osoitti sen tyhjäksi: kun kuva
+             kutistettiin 10 pikseliin, kortti oli yhä 134 px eli napin
+             korkeus + 84, ja väite meni läpi. Väite joka ei voi
+             epäonnistua ei ole väite — se mittaa nyt sitä, mikä mutaatiossa
+             muuttuu. Yläraja on mukana, koska liian iso kuva työntää
+             lauseen ja napin kortin ulkopuolelle.
+             ⚠️ VAIN KUN KUVA ON MITATTAVISSA: `loading=lazy` ja ruudun
+             alapuolella leveys on 0, ja silloin vertailu olisi tyhjä
+             mittaus joka näyttäisi vihreältä. */
+          var kuvaEl = kortti57.querySelector('.lisakortti__kuva');
+          var kkr = kuvaEl && kuvaEl.getBoundingClientRect();
+          if (kkr && kkr.height > 0) {
+            lisakorttiKuvaMitattu = true;
+            vaite(kkr.height >= 60 && kkr.height <= 120,
+                  'luukku ' + paiva + ': kortin kuva on ' + Math.round(kkr.height)
+                  + ' px korkea, ei 72–96 px (P57)');
+          }
+        }
         /* ⚠️ LUKKO AVATAAN JA RATKAISTAAN, EI VAIN TARJOTA. Kavelija ei
            tarvitse vapaaehtoista tehtavaa mihinkaan, joten ilman tata se
            jaisi kokonaan ajamatta — ja luukun 4 lisatehtava on ainoa
@@ -2909,6 +3017,24 @@ function koeAjo() {
           'luukku 4: oikea yhdistelmä ei avannut kassakaappia');
     vaite(!sisus.querySelector('.lukko__nuolet'),
           'luukku 4: nuolinapit jäivät näkyviin kaapin auettua');
+    /* ⚠️ P57 · HOLVI JÄÄ NÄKYVIIN, KUNNES LAPSI JATKAA. Tässä oli
+       `setTimeout(valmis, 2200)`, ja avattu holvi repliikkeineen katosi
+       2,2 sekunnissa. Väite on kaksiosainen, koska ajastin voi palata
+       kahdella tavalla: nappi katoaa, tai nappi jää mutta kuva ei.
+       ⚠️ ODOTUS ON PAKKO: jos ajastin palaa, nappi voi olla olemassa
+       juuri tällä hetkellä ja silti kadota hetken päästä — siksi
+       `lukkoJatka` napautetaan vasta kun kuva on yhä paikallaan. */
+    var jatka4 = Array.prototype.slice.call(sisus.querySelectorAll('button'))
+      .filter(function (b) { return b.textContent === 'Jatka' && !b.disabled; })[0];
+    vaite(!!jatka4, 'luukku 4: holvin auettua ei ole «Jatka»-nappia — '
+          + 'lopputulos katoaisi ajastimella (P57)');
+    /* ⚠️ VIIMEISENÄ, EI REPLIIKKIEN VÄLISSÄ. Kaapin kuva ja hahmojen
+       repliikit ovat se lopputulos, jota lapsi katsoo; nappi niiden
+       jälkeen. Ylempi `.lukko__kaappi`-väite kertoo, että holvi aukesi —
+       tämä kertoo, ettei nappi ole hautautunut sen alle. */
+    vaite(!jatka4 || jatka4.parentNode.lastElementChild === jatka4,
+          'luukku 4: «Jatka» ei ole lopputuloksen jälkeen viimeisenä (P57)');
+    if (jatka4) jatkoMitattu = true;
   }
 
   function nappi(teksti) {
@@ -2957,6 +3083,9 @@ function koeAjo() {
   var varitysMitattu = false;
   var kymppiMitattu = false;
   var tunnusMitattu = false;
+  var lisakorttiMitattu = false;
+  var lisakorttiKuvaMitattu = false;
+  var jatkoMitattu = false;
 
   /* ⚠️ P55 · LUUKUN TUNNISTE. Mitataan jokaisesta luukusta heti avaamisen
      jälkeen, koska otsikko syntyy silloin. Neljä asiaa, ja kolmas on se,
@@ -4395,6 +4524,19 @@ function koeAjo() {
                 'luukku ' + paiva + ': auki on ' + aukiA() + ' eikä ' + odotus.tarve
                 + ' — maailma vastasi väärällä määrällä tai liian moni avautui');
         }
+        /* ⚠️ P57 · AVATTU SÄKKI JÄÄ, KUNNES LAPSI JATKAA. Tässä oli
+           `setTimeout(valmis, 1600)`: viimeinen napautus vaihtoi säkin
+           kuvan, ja 1,6 s myöhemmin `tiivistaVuoro` purki koko ruudukon.
+           ⚠️ KÄVELIJÄN ON NAPAUTETTAVA SE. Ilman napautusta luukku ei
+           etene lainkaan, eikä vika näkyisi tässä vaan neljän mutkan
+           päässä («tarina ei päässyt loppuun»). */
+        var jatkaA = Array.prototype.slice.call(sisus.querySelectorAll('.vuoro button'))
+          .filter(function (b) { return b.textContent === 'Jatka' && !b.disabled; })[0];
+        vaite(!!jatkaA, 'luukku ' + paiva + ': avaamisen jälkeen ei ole '
+              + '«Jatka»-nappia — lopputulos katoaisi ajastimella (P57)');
+        vaite(aukiA() === odotus.tarve && !!sisus.querySelector('.avaus--valmis'),
+              'luukku ' + paiva + ': avatut eivät jääneet näkyviin (P57)');
+        if (jatkaA) { jatkoMitattu = true; jatkaA.click(); }
         tehty = true;
       }
     }

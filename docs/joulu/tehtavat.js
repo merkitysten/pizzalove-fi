@@ -2071,7 +2071,19 @@ TEHTAVAT.lukko = function (paikka, o, luukku, valmis, apu) {
     vihje.remove();
     laskuri.remove();
     kerro(palaute, '', true);
-    setTimeout(valmis, 2200);
+    /* ⚠️ EI AJASTINTA (P57, Marko 4.12.2026). Tässä luki
+       `setTimeout(valmis, 2200)`, ja avattu holvi, pizzamiljonäärin ja
+       Basson repliikit katosivat 2,2 sekunnissa — lapsi ehti nähdä oman
+       tekonsa tuloksen vilaukselta. Sama sääntö kuin jälkeen-kuvassa
+       (E5): lopputulos jää näkyviin, kunnes lapsi itse jatkaa. */
+    var jatkoNappi = e('button', 'nappi', 'Jatka');
+    jatkoNappi.type = 'button';
+    jatkoNappi.addEventListener('click', function () {
+      jatkoNappi.disabled = true;
+      valmis();
+    });
+    paikka.appendChild(jatkoNappi);
+    jatkoNappi.focus();
   }
 
   function naksaa(d) {
@@ -2674,7 +2686,24 @@ TEHTAVAT.avaa = function (paikka, o, luukku, valmis, apu) {
     osat.forEach(function (x) { x.disabled = true; });
     ruudukko.classList.add('avaus--valmis');
     kerro(palaute, o.vastaukset.valmis, true);
-    setTimeout(valmis, 1600);
+    /* ⚠️ EI AJASTINTA (P57, Marko 4.12.2026 — luukun 18 säkki on päätöksen
+       oma esimerkki). Viimeinen napautus vaihtaa säkin kuvan auki-kuvaan,
+       eikä ruudukossa ole `sailyta`-luokkaa, joten `tiivistaVuoro` purkaa
+       avatut säkit. 1,6 s oli kaikki aika, jonka lapsi sai katsoa sitä
+       mitä hän juuri avasi. Nyt lopputulos jää, kunnes hän jatkaa.
+       📐 Mitattu 4.12.2026: tiedostossa oli 21 vuoroa jatkavaa ajastinta,
+       ja `lukko` ja tämä ovat ainoat kaksi, joissa ajastinta edeltää
+       kuvanvaihto (`o.aukikuva`). Muissa 19:ssä sitä edeltää tilaluokka
+       tai viesti, ja viesti siirtyy kuittauksena tarinaan — ne eivät siis
+       ole sama asia, ⛔ älä muuta niitä yhtenäisyyden vuoksi. */
+    var jatkoNappi = e('button', 'nappi', 'Jatka');
+    jatkoNappi.type = 'button';
+    jatkoNappi.addEventListener('click', function () {
+      jatkoNappi.disabled = true;
+      valmis();
+    });
+    paikka.appendChild(jatkoNappi);
+    jatkoNappi.focus();
   }
 
   /* Tarinan omat avautumiset: ne eivät ole lapsen tekoja, joten ne tapahtuvat

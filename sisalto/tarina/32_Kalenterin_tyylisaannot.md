@@ -29,6 +29,24 @@ Ei mustia, harmaita, kermanvärisiä, oransseja tai suorakulmaisia nappeja.
 
 Avattavan osion (details) sisältö saa saman sisävälin joka reunalle, myös alas (noin 18–20 px). Viimeinen kappale ei saa olla kiinni laatikon alareunassa.
 
+## 2c. Lisätehtäväkortti (P57, Marko 4.12.2026)
+
+Vapaaehtoinen lisätehtävä tarjotaan **korttina, ei pillerinä**. Marko ei puhelimella
+huomannut lisätehtävää lainkaan: kermanvärinen pilleri hukkui luukun loppuun, silmä
+hyppäsi värityskuvaan, eikä napista näkynyt, mitä siinä tehdään.
+
+- Kerma kortti (`#fff7ef`) kultareunuksella (`2px solid #d9a441`, kulma 14 px).
+- Vasemmalla pieni kuva 72–96 px, oikealla kertojan houkuttelulause ja sen alla **päänappi**
+  (kohta 2.1). Lisätehtävä on luukun loppuosan ainoa uusi asia, joten sen nappi on päänappi;
+  «Tulosta» ja «Sulje luukku» jäävät kortin alle omaan tyyliinsä.
+- Järjestys luukun lopussa: kuittaus → lisätehtäväkortti → värityskuva → Tulosta / Sulje luukku.
+- Kuva, lause ja napin teksti tulevat `tehtavat.json`:ista (`korttiKuva`, `korttiLause`,
+  `korttiNappi`), eivät koodista.
+- ⛔ **Jos kuvaa ei ole, korttiin ei piirretä mitään sen tilalle** (kohta 7b). Kortti toimii
+  ilman kuvaa.
+- ⛔ Napille ei anneta `nappi--vaalea`- eikä `nappi--kevyt`-luokkaa. Molemmat on kokeiltu, ja
+  jälkimmäinen näytti linkiltä laatikossa (mitattu 3.12.2026).
+
 ## 3. Kuvakkeet ja kaikki kuvat: ei mitään valmista
 
 **Kalenterissa ei käytetä missään valmiita kuvia** (Marko 1.12.2026): ei emojeita, ei kuvakekirjastoja, ei kuvapankkikuvia, ei fontin symbolimerkkejä kuvakkeina (esim. ✕, ▶, ✓). Jokainen kuva ja kuvake on jompaakumpaa:
@@ -80,6 +98,11 @@ Kaikki, mitä lapsi näkee ja liikuttaa tehtävässä, näyttää kuvitukselta e
 ## 8. Liike ja ajoitus
 
 - Päivän luukun kimallus alkaa 8 sekunnin päästä (lapsi saa etsiä ensin).
+- Lisätehtäväkortin kimallus alkaa 2 sekunnin päästä, kolme kertaa (P57).
+- ⛔ **Lapsen oman teon tulos ei katoa ajastimella.** Jos tehtävä vaihtaa kuvan — avattu holvi,
+  avattu säkki — lopputulos jää ruudulle, ja sen alle tulee päänappi «Jatka». Vasta siitä
+  kuittaus. Ajastin saa jatkaa vain silloin, kun sitä edeltää **viesti**, joka siirtyy
+  kuittauksena tarinaan. (Sama sääntö kuin jälkeen-kuvassa, E5.)
 - Ei automaattista äänen toistoa ennen lapsen napautusta.
 - Kaikelle liikkeelle `prefers-reduced-motion`-vaihtoehto.
 
@@ -90,4 +113,5 @@ Kaikki, mitä lapsi näkee ja liikuttaa tehtävässä, näyttää kuvitukselta e
 3. Onko tasaus yhtenäinen?
 4. Peittääkö mikään ohjain otsikkoa, tekstiä tai tehtävän kohdetta kuvassa?
 5. Läpäiseekö jokainen ruudun teksti kohdan 6?
-6. Kuvakaappaus puhelimen koossa (375 × 812).
+6. Jos lapsi teki jotain, mikä näkyy kuvana: jääkö se ruudulle, kunnes hän itse jatkaa (kohta 8)?
+7. Kuvakaappaus puhelimen koossa (375 × 812).

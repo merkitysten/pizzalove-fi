@@ -992,6 +992,36 @@ body{
 .nappi--vaalea:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
 .lisatehtava__tehty{margin:6px 0 0;font-weight:700;font-size:13.5px;line-height:1.4;color:#17893f}
 
+/* ---------- lisatehtavakortti (P57, Marko 4.12.2026) ----------
+   Marko ei huomannut lisatehtavaa: kermanvarinen pilleri hukkui luukun
+   loppuun, silma hyppasi varityskuvaan, eika napista nahnyt mita siina
+   tehdaan. Kortti kertoo sen: kuva vasemmalla, kertojan lause oikealla ja
+   sen alla paanappi.
+   ⛔ EI `.lisakortti .nappi` -VALITSINTA, samasta syysta kuin
+   `.lisatehtava .nappi`ssa ylla: jalanjalkivalitsin antaa tyylin nappiin
+   jota kukaan ei nimennyt. Kortin nappi on paljas `.nappi`. */
+.lisakortti{display:flex;align-items:center;gap:14px;text-align:left;
+  background:#fff7ef;border:2px solid #d9a441;border-radius:14px;
+  padding:14px 16px;
+  /* Kimallus kortin reunaan noin 2 s sen ilmestymisen jalkeen — sama
+     muoto kuin paivan luukun `kimalla`. ⚠️ Kolme kertaa, ei `infinite`:
+     paivan luukku sykkii loputtomiin koska lapsi voi etsia sita kauan,
+     mutta kortti on jo silmien edessa ja tarvitsee vain tonaisun. */
+  animation:kimallaKortti 2.4s ease-in-out 2s 3}
+@keyframes kimallaKortti{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,220,150,0)}
+  50%{box-shadow:0 0 18px 5px rgba(255,220,150,.85)}}
+@media (prefers-reduced-motion: reduce){ .lisakortti{animation:none} }
+/* ⚠️ KORKEUS RATKAISEE, EI LEVEYS. Luukun 4 nuppi on nelio, luukun 1
+   lyhty on 362x600. Nelioon pakotettuna (`aspect-ratio:1/1`) pystykuva
+   kutistui 50 px levealle kirjekuoreksi. Kun korkeus on kiinni ja leveys
+   vapaa, molemmat ovat yhta korkeita ja yhta terasia. */
+.lisakortti__kuva{flex:0 0 auto;height:clamp(72px,22vw,96px);width:auto;
+  max-width:96px;object-fit:contain}
+.lisakortti__teksti{display:flex;flex-direction:column;align-items:flex-start;
+  gap:11px;min-width:0}
+.lisakortti__lause{margin:0;font-size:15.5px;line-height:1.45;color:#3a342d}
+
 /* P46 · varityskuva luukun lopussa (Marko 3.12.2026). Arkki on valkoista
    paperia, joten se saa nayttaa paperilta myos arkin sisalla. */
 .varitys{margin-top:14px;text-align:center}
@@ -1283,7 +1313,7 @@ body{
    ⛔ Ala kirjoita vaaria sailioon erikseen: muuttuja on napissa, ja
    vaalea sailio kertoo oman arvonsa — muuten sama poikkeus olisi
    kirjoitettava joka paikkaan, johon toissijainen nappi joskus tulee. */
-.vuoro, .ohitus__kortti{--nappi-toinen-teksti:var(--kulta-tumma)}
+.vuoro, .ohitus__kortti, .lisakortti{--nappi-toinen-teksti:var(--kulta-tumma)}
 
 /* ⚠️ PEITE ON `arkki`-DIALOGIN SISALLA, ks. `ohitusVarmistus`. z-index 6
    on muutoshetken (5) ylapuolella: hetki ei voi olla auki yhta aikaa,

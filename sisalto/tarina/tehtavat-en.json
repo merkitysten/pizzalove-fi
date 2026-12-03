@@ -240,6 +240,14 @@
    "fi": "Lisätehtävä: Etsi kaikki kymmenen valokiveä",
    "en": ""
   },
+  "luukut.1.0.lisatehtava.korttiLause": {
+   "fi": "Tehtaaseen on piiloutunut kymmenen valokiveä. Löydätkö ne kaikki?",
+   "en": ""
+  },
+  "luukut.1.0.lisatehtava.korttiNappi": {
+   "fi": "Etsi valokivet",
+   "en": ""
+  },
   "luukut.1.0.lisatehtava.ohje": {
    "fi": "Lyhdyn kaikki kymmenen koloa ovat tyhjiä. Etsi kivet kuvasta ja napauta ne lyhtyyn.",
    "en": ""
@@ -374,6 +382,14 @@
   },
   "luukut.4.0.lisatehtava.nappi": {
    "fi": "Lisätehtävä: Avaa pizzaholvi",
+   "en": ""
+  },
+  "luukut.4.0.lisatehtava.korttiLause": {
+   "fi": "Pizzamiljonääri unohti holvin koodin. Osaatko sinä avata sen?",
+   "en": ""
+  },
+  "luukut.4.0.lisatehtava.korttiNappi": {
+   "fi": "Avaa holvi",
    "en": ""
   },
   "luukut.4.0.lisatehtava.ohje": {

@@ -338,6 +338,9 @@ window.TARINA = {
      "lisatehtava": {
       "laji": "kaikkiKivet",
       "nappi": "Lisätehtävä: Etsi kaikki kymmenen valokiveä",
+      "korttiKuva": "lyhty-tehtava/lyhty-tehtava-palava.webp",
+      "korttiLause": "Tehtaaseen on piiloutunut kymmenen valokiveä. Löydätkö ne kaikki?",
+      "korttiNappi": "Etsi valokivet",
       "tehty": "Olet löytänyt kaikki kymmenen.",
       "ohje": "Lyhdyn kaikki kymmenen koloa ovat tyhjiä. Etsi kivet kuvasta ja napauta ne lyhtyyn.",
       "kuittaus": "Löysit kaikki kymmenen valokiveä!",
@@ -584,6 +587,9 @@ window.TARINA = {
      "lisatehtava": {
       "laji": "lukko",
       "nappi": "Lisätehtävä: Avaa pizzaholvi",
+      "korttiKuva": "luukku-04-nuppi.webp",
+      "korttiLause": "Pizzamiljonääri unohti holvin koodin. Osaatko sinä avata sen?",
+      "korttiNappi": "Avaa holvi",
       "ohje": "Pizzamiljonääri on unohtanut holvin avauskoodin. Käännä nuppia ja avaa holvi.",
       "nuppikuva": "luukku-04-nuppi.webp",
       "aukikuva": "luukku-04-auki.webp",
