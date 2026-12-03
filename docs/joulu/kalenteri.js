@@ -1255,7 +1255,19 @@ function lisaaVuoro(o) {
   tee(paikkaTeholle, o, nyky.luukku, function (teko) {
     // ⚠️ `valmis` on paikoin suoraan napin käsittelijänä, jolloin tämä olisi
     //    Event-olio. Vain merkkijono kelpaa lapsen teon kuvaukseksi.
-    vuoroValmis(kaari, o.kuittaus, typeof teko === 'string' ? teko : null);
+    /* ⚠️ TEHTAVA SAA VAIHTAA KUITTAUKSEN (P48, luukku 5). Sama vuoro voi
+       paattya kahdella eri tavalla — Poksi nayttaa viimeisen tavan, tai
+       lapsi loytaa kaikki kymmenen — eika yksi kiintea kuittaus voi kertoa
+       molempia. Tehtava kertoo sen oliolla `{ teko, kuittaus }`.
+       ⚠️ `teko.type` erottaa Event-olion: sita ei saa lukea olioksi, koska
+       napin kasittelija antaa juuri sen. */
+    var kuittaus = o.kuittaus, kuvaus = null;
+    if (typeof teko === 'string') kuvaus = teko;
+    else if (teko && typeof teko === 'object' && teko.type === undefined) {
+      if (teko.kuittaus) kuittaus = teko.kuittaus;
+      if (typeof teko.teko === 'string') kuvaus = teko.teko;
+    }
+    vuoroValmis(kaari, kuittaus, kuvaus);
   }, apuvalineet());
 }
 
@@ -4222,15 +4234,19 @@ function koeAjo() {
     }
     else if (sisus.querySelector('.summa')) {
       // Luukku 5: täytteitä kunnes summa on kymmenen, sitten Valmis.
-      if (kymppeja >= 1 && nappi('Valmis')) { nappi('Valmis').click(); }
-      else {
+      /* ⚠️ LUKITTU TEHTAVA EI OLE JUMI. Poksin vastauksen jalkeen kaikki
+         napit ovat disabloituja 1,5 s ajan, ja `uudet` suodattaa ne pois —
+         silloin ei napauteta mitaan vaan odotetaan. Ilman tata haara kutsui
+         `.click()` tyhjalle listalle ja koko kavely kuoli kesken. */
+      if (kymppeja >= 1 && nappi('Valmis')) { nappi('Valmis').click(); tehty = true; }
+      else if (taytteet.length) {
         var summa = parseInt((sisus.querySelector('.summa').textContent.match(/\d+/) || [0])[0], 10);
         var osuva = taytteet.filter(function (t) {
           return t.getAttribute('aria-label').indexOf('arvo ' + (10 - summa)) > 0;
         })[0] || taytteet[0];
         osuva.click();
+        tehty = true;
       }
-      tehty = true;
     }
     else if (taytteet.length) {
       /* Toivepizza (P41.5): valitse täyte → napauta pizzaa → Valmis.

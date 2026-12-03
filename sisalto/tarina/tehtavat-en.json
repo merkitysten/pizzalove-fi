@@ -373,11 +373,11 @@
    "en": ""
   },
   "luukut.4.0.lisatehtava.nappi": {
-   "fi": "Lisätehtävä: Avaa kassakaappi",
+   "fi": "Lisätehtävä: Avaa pizzaholvi",
    "en": ""
   },
   "luukut.4.0.lisatehtava.ohje": {
-   "fi": "Pizzamiljonääri on unohtanut kassakaapin yhdistelmän. Käännä nuppia ja avaa kaappi.",
+   "fi": "Pizzamiljonääri on unohtanut holvin avauskoodin. Käännä nuppia ja avaa holvi.",
    "en": ""
   },
   "luukut.4.0.lisatehtava.vihje": {
@@ -385,7 +385,7 @@
    "en": ""
   },
   "luukut.4.0.lisatehtava.kuittaus": {
-   "fi": "Avasit kassakaapin.",
+   "fi": "Avasit pizzaholvin.",
    "en": ""
   },
   "luukut.5.0.ohje": {
@@ -406,6 +406,22 @@
   },
   "luukut.5.0.kuittausApu": {
    "fi": "Poksi näytti, miten kymppejä tehdään.",
+   "en": ""
+  },
+  "luukut.5.0.tuplaPalaute": {
+   "fi": "Tämä pizza on jo tehty.",
+   "en": ""
+  },
+  "luukut.5.0.kaikkiPalaute": {
+   "fi": "Kymmenen tapaa tehdä kymmenen!",
+   "en": ""
+  },
+  "luukut.5.0.poksiKaikki": {
+   "fi": "– Sinä keksit kaikki kymmenen! Minulle ei jäänyt yhtään.",
+   "en": ""
+  },
+  "luukut.5.0.kuittausKaikki": {
+   "fi": "Kaikki kymmenen kymppiä löytyi.",
    "en": ""
   },
   "luukut.6.0.ohje": {
@@ -488,8 +504,32 @@
    "fi": "Poksi jakoi palan.",
    "en": ""
   },
+  "luukut.9.0.ohje": {
+   "fi": "Anna sienet pizzoille.",
+   "en": ""
+  },
+  "luukut.9.0.vastaukset.alku": {
+   "fi": "Napauta sientä, niin se menee odottavalle pizzalle.",
+   "en": ""
+  },
+  "luukut.9.0.vastaukset.kuivunut": {
+   "fi": "Tämä sieni on kuivunut. Sitä ei voi käyttää.",
+   "en": ""
+  },
+  "luukut.9.0.vastaukset.kesken": {
+   "fi": "Napauta seuraavaa sientä.",
+   "en": ""
+  },
+  "luukut.9.0.vastaukset.valmis": {
+   "fi": "Ne riittivät! Jokainen pizza sai sienensä.",
+   "en": ""
+  },
   "luukut.9.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Jaoit sienet odottaville pizzoille.",
+   "en": ""
+  },
+  "luukut.9.0.kuittausApu": {
+   "fi": "Kokki jakoi sienet.",
    "en": ""
   },
   "luukut.10.0.ohje": {
@@ -512,12 +552,56 @@
    "fi": "Poksi teki laatikon toivoman pizzan.",
    "en": ""
   },
+  "luukut.11.0.ohje": {
+   "fi": "Aseta täytteitä vaa'an toiselle puolelle.",
+   "en": ""
+  },
+  "luukut.11.0.vastaukset.alku": {
+   "fi": "Napauta täytteitä vaa'an tyhjälle puolelle.",
+   "en": ""
+  },
+  "luukut.11.0.vastaukset.kesken": {
+   "fi": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
+   "en": ""
+  },
+  "luukut.11.0.vastaukset.yli": {
+   "fi": "Vaaka painui toiselle puolelle.",
+   "en": ""
+  },
+  "luukut.11.0.vastaukset.tasapaino": {
+   "fi": "",
+   "en": ""
+  },
   "luukut.11.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Sait vaa'an tasapainoon.",
+   "en": ""
+  },
+  "luukut.11.0.kuittausApu": {
+   "fi": "Poksi sai vaa'an tasapainoon.",
+   "en": ""
+  },
+  "luukut.12.0.ohje": {
+   "fi": "Avaa lämpöventtiilejä.",
+   "en": ""
+  },
+  "luukut.12.0.vastaukset.alku": {
+   "fi": "Napauta venttiiliä, niin sen vipu kääntyy.",
+   "en": ""
+  },
+  "luukut.12.0.vastaukset.kesken": {
+   "fi": "",
+   "en": ""
+  },
+  "luukut.12.0.vastaukset.valmis": {
+   "fi": "",
    "en": ""
   },
   "luukut.12.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Avasit lämpöventtiilit.",
+   "en": ""
+  },
+  "luukut.12.0.kuittausApu": {
+   "fi": "Basso avasi lämpöventtiilit.",
    "en": ""
   },
   "luukut.13.0.ohje": {
@@ -556,12 +640,120 @@
    "fi": "Poksi valitsi reitin.",
    "en": ""
   },
+  "luukut.14.0.ohje": {
+   "fi": "Järjestä kuvat vanhimmasta uusimpaan.",
+   "en": ""
+  },
+  "luukut.14.0.kuvat.0.teksti": {
+   "fi": "Laatikko, jonka sydän on kirkkaan punainen",
+   "en": ""
+  },
+  "luukut.14.0.kuvat.1.teksti": {
+   "fi": "Laatikko, jonka sydän on hieman kulunut",
+   "en": ""
+  },
+  "luukut.14.0.kuvat.2.teksti": {
+   "fi": "Laatikko, jonka sydämestä on jäljellä puolet",
+   "en": ""
+  },
+  "luukut.14.0.kuvat.3.teksti": {
+   "fi": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
+   "en": ""
+  },
+  "luukut.14.0.vastaukset.alku": {
+   "fi": "Poksi levitti kuvat pöydälle.",
+   "en": ""
+  },
+  "luukut.14.0.vastaukset.paikalleen": {
+   "fi": "Kuva jäi paikalleen.",
+   "en": ""
+  },
+  "luukut.14.0.vastaukset.palasi": {
+   "fi": "Kuva palasi takaisin.",
+   "en": ""
+  },
+  "luukut.14.0.vastaukset.jarjestyksessa": {
+   "fi": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet.",
+   "en": ""
+  },
+  "luukut.14.0.vastaukset.kulmaLoytyi": {
+   "fi": "Sama kulma tässäkin.",
+   "en": ""
+  },
+  "luukut.14.0.vastaukset.kaikkiLoytyi": {
+   "fi": "Joka kuvassa sama vino kulma.",
+   "en": ""
+  },
   "luukut.14.0.kuittaus": {
    "fi": "Tarina jatkuu.",
    "en": ""
   },
+  "luukut.15.0.ohje": {
+   "fi": "Jaa palat ystäville.",
+   "en": ""
+  },
+  "luukut.15.0.vastaukset.alku": {
+   "fi": "Napauta lautasta, niin se saa palan.",
+   "en": ""
+  },
+  "luukut.15.0.vastaukset.kesken": {
+   "fi": "Napauta lautasta uudelleen, jos haluat ottaa palan pois.",
+   "en": ""
+  },
+  "luukut.15.0.vastaukset.eriSuuret": {
+   "fi": "Joku sai enemmän kuin toinen.",
+   "en": ""
+  },
+  "luukut.15.0.vastaukset.valmis": {
+   "fi": "",
+   "en": ""
+  },
   "luukut.15.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Jaoit palat ystäville.",
+   "en": ""
+  },
+  "luukut.15.0.kuittausApu": {
+   "fi": "Pahvi jakoi palat ystäville.",
+   "en": ""
+  },
+  "luukut.16.0.ohje": {
+   "fi": "Kokoa resepti.",
+   "en": ""
+  },
+  "luukut.16.0.palat.0.nimi": {
+   "fi": "yläreuna",
+   "en": ""
+  },
+  "luukut.16.0.palat.1.nimi": {
+   "fi": "revitty kulma",
+   "en": ""
+  },
+  "luukut.16.0.palat.2.nimi": {
+   "fi": "vasen alareuna",
+   "en": ""
+  },
+  "luukut.16.0.palat.3.nimi": {
+   "fi": "oikea alareuna",
+   "en": ""
+  },
+  "luukut.16.0.vastaukset.alku": {
+   "fi": "Pahvi levitti käärön pöydälle.",
+   "en": ""
+  },
+  "luukut.16.0.vastaukset.valitseEnsin": {
+   "fi": "Valitse ensin pala.",
+   "en": ""
+  },
+  "luukut.16.0.vastaukset.eiIstunut": {
+   "fi": "Pala ei istunut tähän.",
+   "en": ""
+  },
+  "luukut.16.0.vastaukset.istui": {
+   "fi": "Pala istui paikalleen.",
+   "en": ""
+  },
+  "luukut.16.0.vastaukset.kaikki": {
+   "fi": "Käärö on kokonainen.",
    "en": ""
   },
   "luukut.16.0.kuittaus": {
@@ -580,12 +772,56 @@
    "fi": "Poksi kokeili pareja.",
    "en": ""
   },
+  "luukut.18.0.ohje": {
+   "fi": "Avaa loput lukot.",
+   "en": ""
+  },
+  "luukut.18.0.vastaukset.alku": {
+   "fi": "Napauta lukkoa, niin säkki avautuu.",
+   "en": ""
+  },
+  "luukut.18.0.vastaukset.kesken": {
+   "fi": "",
+   "en": ""
+  },
+  "luukut.18.0.vastaukset.valmis": {
+   "fi": "",
+   "en": ""
+  },
   "luukut.18.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Avasit täytesäkit.",
+   "en": ""
+  },
+  "luukut.18.0.kuittausApu": {
+   "fi": "Apinat avasivat täytesäkit.",
+   "en": ""
+  },
+  "luukut.19.0.ohje": {
+   "fi": "Tee Pahville se pizza, jota se toivoi.",
+   "en": ""
+  },
+  "luukut.19.0.vastaukset.alku": {
+   "fi": "Napauta täytteitä sydämelle.",
+   "en": ""
+  },
+  "luukut.19.0.vastaukset.kesken": {
+   "fi": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
+   "en": ""
+  },
+  "luukut.19.0.vastaukset.muuTayte": {
+   "fi": "Pahvi toivoi vain kahta täytettä.",
+   "en": ""
+  },
+  "luukut.19.0.vastaukset.valmis": {
+   "fi": "",
    "en": ""
   },
   "luukut.19.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Teit Pahvin toivoman pizzan.",
+   "en": ""
+  },
+  "luukut.19.0.kuittausApu": {
+   "fi": "Basso teki Pahvin toivoman pizzan.",
    "en": ""
   },
   "luukut.20.0.ohje": {
@@ -636,16 +872,104 @@
    "fi": "PIZZ-0 teki pizzat Poksin neuvolla.",
    "en": ""
   },
+  "luukut.21.0.ohje": {
+   "fi": "Täytä reen hyllyjä.",
+   "en": ""
+  },
+  "luukut.21.0.vastaukset.alku": {
+   "fi": "Napauta hyllypaikkaa, niin siihen tulee pizza.",
+   "en": ""
+  },
+  "luukut.21.0.vastaukset.kesken": {
+   "fi": "",
+   "en": ""
+  },
+  "luukut.21.0.vastaukset.hyllyTaysi": {
+   "fi": "",
+   "en": ""
+  },
   "luukut.21.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Tutkit, montako pizzaa rekeen mahtuu.",
+   "en": ""
+  },
+  "luukut.21.0.kuittausApu": {
+   "fi": "Poksi tutki, montako pizzaa rekeen mahtuu.",
    "en": ""
   },
   "luukut.22.0.kuittaus": {
    "fi": "Tarina jatkuu.",
    "en": ""
   },
+  "luukut.23.0.ohje": {
+   "fi": "Aseta todistekortit kysymysten alle.",
+   "en": ""
+  },
+  "luukut.23.0.kortit.0.teksti": {
+   "fi": "Herkkusieni avasi varastonsa.",
+   "en": ""
+  },
+  "luukut.23.0.kortit.1.teksti": {
+   "fi": "Laatikko pyysi yhtä oliivia.",
+   "en": ""
+  },
+  "luukut.23.0.kortit.2.teksti": {
+   "fi": "Laatikot jakoivat paloja apinoille.",
+   "en": ""
+  },
+  "luukut.23.0.kortit.3.teksti": {
+   "fi": "Pahvi vei reseptin turvaan.",
+   "en": ""
+  },
+  "luukut.23.0.kortit.4.teksti": {
+   "fi": "Kokki lähti kysymään toiveita.",
+   "en": ""
+  },
+  "luukut.23.0.kortit.5.teksti": {
+   "fi": "Basso kysyi, mitä Pahvi haluaisi.",
+   "en": ""
+  },
+  "luukut.23.0.vaihtoehdot.0.teksti": {
+   "fi": "Basso",
+   "en": ""
+  },
+  "luukut.23.0.vaihtoehdot.1.teksti": {
+   "fi": "Poksi",
+   "en": ""
+  },
+  "luukut.23.0.vaihtoehdot.2.teksti": {
+   "fi": "Basso ja Poksi yhdessä",
+   "en": ""
+  },
+  "luukut.23.0.vaihtoehdot.3.teksti": {
+   "fi": "Lyhdyn kantaja",
+   "en": ""
+  },
+  "luukut.23.0.vastaukset.alku": {
+   "fi": "Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.",
+   "en": ""
+  },
+  "luukut.23.0.vastaukset.korttiValittu": {
+   "fi": "Napauta nyt kysymystä.",
+   "en": ""
+  },
+  "luukut.23.0.vastaukset.valitseEnsin": {
+   "fi": "Napauta ensin korttia.",
+   "en": ""
+  },
+  "luukut.23.0.vastaukset.kesken": {
+   "fi": "Napauta seuraavaa korttia.",
+   "en": ""
+  },
+  "luukut.23.0.vastaukset.kaikkiSijoitettu": {
+   "fi": "Tee valintasi.",
+   "en": ""
+  },
   "luukut.23.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Päätit, kuka on tänä vuonna joulupukki.",
+   "en": ""
+  },
+  "luukut.23.0.kuittausApu": {
+   "fi": "Basso päätti, kuka on tänä vuonna joulupukki.",
    "en": ""
   },
   "luukut.24.0.ohje": {

@@ -432,7 +432,11 @@
         "poksinTapa": "– Minä tein sen näin.",
         "oliivikysymys": "– Entä oliivi? Löytyykö sille pari?",
         "kuittaus": "Kympit tehty.",
-        "kuittausApu": "Poksi näytti, miten kymppejä tehdään."
+        "kuittausApu": "Poksi näytti, miten kymppejä tehdään.",
+        "tuplaPalaute": "Tämä pizza on jo tehty.",
+        "kaikkiPalaute": "Kymmenen tapaa tehdä kymmenen!",
+        "poksiKaikki": "– Sinä keksit kaikki kymmenen! Minulle ei jäänyt yhtään.",
+        "kuittausKaikki": "Kaikki kymmenen kymppiä löytyi."
       }
     ],
     "6": [

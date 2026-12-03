@@ -42,6 +42,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
 | `9px` | 1 | `.luukku--lukossa .luukku__nro` |
 | `10px` | 1 | `.luukku` |
+| `10.5px` | 1 | `.kympit .valmispizza__lasku` |
 | `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
 | `12px` | 2 | `.tayte__arvo`, `.valmispizza__lasku` |

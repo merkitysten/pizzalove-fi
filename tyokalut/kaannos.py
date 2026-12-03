@@ -62,6 +62,12 @@ TEKSTI = {
     'teksti',          # valinnan, napautuksen, kyltin ja puolikkaan teksti
     'oliivikysymys',
     'poksinTapa',
+    # P48 (luukku 5): kaikki nelja nakyvat lapselle — kolme palautekentassa
+    # ja neljas vuoron kuittauksena. Tarkistettu kalenterista, ei paatelty.
+    'tuplaPalaute',    # «Tama pizza on jo tehty.»
+    'kaikkiPalaute',   # «Kymmenen tapaa tehda kymmenen!»
+    'poksiKaikki',     # Poksin repliikki, kun lapselle jai kaikki
+    'kuittausKaikki',  # kuittaus, kun kaikki kymmenen loytyi
     'nappi',           # lisatehtavan tarjousnappi (P32)
 }
 

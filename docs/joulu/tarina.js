@@ -550,7 +550,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>– Huhuista ei siis voi laskea tarkkaan kummituksia, Basso sanoi.</p><p>– Mutta kun kerran kaikki sanovat, että Pahvi on paha! Totta kai se vei reseptin! Loota sanoi.</p><p>– Kuuntelitko, mitä Basso sanoi? Oletko koskaan jutellut Pahvin kanssa? Poksi kysyi.</p><p>– En tietenkään! Oletko muka itse?</p><p>– No en sillai kunnolla, Poksi vastasi vähän nolona.</p><p>– Mistä te sitten tiedätte, millainen Pahvi on? Basso kysyi.</p><p>– Koska kaikki sanovat, että se on paha! Poksi ja Loota vastasivat yhteen ääneen.</p><p>Basso tuijotti laatikoita samalla, kun Loota ja Poksi vetivät kantensa sisään ja pyrkivät olemaan mahdollisimman littanoita, jottei Basso olisi nähnyt heitä. Syntyi hetken hiljaisuus.</p><p>– Tuota… kuulostipa tuo nyt noin niin kuin ääneen sanottuna aika höpsöltä, Poksi myönsi.</p><p>Juuri silloin ylhäältä kuului jälleen se sama narahdus.</p><p>NAAAAARSK!</p><p>Kaikki kolme hyppäsivät piiloon sinisen kaapin taakse.</p><p>– Tutkitaan asiaa lisää huomenna! Basso sanoi.</p>"
+     "html": "<p>– Huhuista ei siis voi laskea tarkkaan kummituksia, Basso sanoi.</p><p>– Mutta kun kerran kaikki sanovat, että Pahvi on paha! Totta kai se vei reseptin! Loota sanoi.</p><p>– Kuuntelitko, mitä Basso sanoi? Oletko koskaan jutellut Pahvin kanssa? Poksi kysyi.</p><p>– En tietenkään! Oletko muka itse?</p><p>– No en sillai kunnolla, Poksi vastasi vähän nolona.</p><p>– Mistä te sitten tiedätte, millainen Pahvi on? Basso kysyi.</p><p>– Koska kaikki sanovat, että se on paha! Poksi ja Loota vastasivat yhteen ääneen.</p><p>– Ai, koska kaikki sanovat, Basso toisti hiljaa.</p><p>Poksi ja Loota painoivat kantensa tiukasti kiinni ja litistyivät niin littanoiksi kuin pizzalaatikko vain voi.</p><p>Basso ei sanonut mitään. Hän katsoi kysyvästi laatikoita.</p><p>– Tuota… ääneen sanottuna se kuulosti kyllä aika höpsöltä, Poksi myönsi kannen alta.</p><p>Juuri silloin ylhäältä kuului jälleen se sama narahdus.</p><p>NAAAAARSK!</p><p>Kaikki kolme hyppäsivät piiloon sinisen kaapin taakse.</p><p>– Tutkitaan asiaa lisää huomenna! Basso sanoi.</p>"
     },
     {
      "laji": "koukku",
@@ -570,7 +570,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Seuraavana aamuna Basso ja Poksi tapasivat portaiden alapäässä ja olivat aikeissa kavuta yläkertaan. Mutta mitä ihmettä! Yön aikana portaat olivat jäätyneet niin liukkaiksi, ettei niitä pitkin päässyt ylös. Paksu huurre peitti jokaisen askelman.</p><p>– Voi ei, emme pääse ylös! Basso harmistui.</p><p>– Niinpä! Tosi harmi. No eipä siinä… Täytyy mennä yläkertaan joku toinen päivä, Poksi sanoi vähän liian helpottuneena.</p><p>Kauaa he eivät ehtineet tätä miettiä, kun he huomasivat suurieleisen apinan, joka oli rakentanut itselleen valtavan pizzaholvin aivan portaiden juureen.</p><p>– Tsajajajajajaja-jai! Minulla on enemmän pizzaa kuin kenelläkään muulla! apina ilmoitti ylpeänä.</p><p>Se oli leikannut pizzoja neljäsosiin, kahdeksasosiin ja kuudestoistaosiin.</p><p>– Katsokaa! Kaksikymmentäkahdeksan pizzaa! Olen pizzamiljonääri!</p><p>Basso katseli pizzan paloja.</p><p>– Öö… Eli meinaatko, että jos leikkaat pizzan sataan palaan, niin saat siten enemmän pizzaa?</p><p>Apina pöyristyi.</p><p>– Tietenkin! Hehehe! Sata on enemmän kuin… öö… kuin vaikka… no… vähemmän kuin sata palaa!</p><p>– No mitäpä jos kootaan paloistasi kokonaisia pizzoja, Poksi ehdotti.</p>"
+     "html": "<p>Seuraavana aamuna Basso ja Poksi tapasivat portaiden alapäässä ja olivat aikeissa kavuta yläkertaan. Mutta mitä ihmettä! Yön aikana portaat olivat jäätyneet niin liukkaiksi, ettei niitä pitkin päässyt ylös. Paksu huurre peitti jokaisen askelman.</p><p>– Voi ei, emme pääse ylös! Basso harmistui.</p><p>– Niinpä! Tosi harmi. No eipä siinä… Täytyy mennä yläkertaan joku toinen päivä, Poksi sanoi vähän liian helpottuneena.</p><p>Kauaa he eivät ehtineet tätä miettiä, kun he huomasivat suurieleisen apinan, joka oli rakentanut itselleen valtavan pizzaholvin aivan portaiden juureen.</p><p>– Tsajajajajajaja-jai! Minulla on enemmän pizzaa kuin kenelläkään muulla! apina ilmoitti ylpeänä.</p><p>Sen ympärillä lojui kasoittain pizzapaloja: isoja, keskikokoisia ja ihan pikkuruisia.</p><p>– Katsokaa! Kaksikymmentäkahdeksan pizzaa! Olen pizzamiljonääri!</p><p>Basso katseli pizzan paloja.</p><p>– Öö… Eli meinaatko, että jos leikkaat pizzan sataan palaan, niin saat siten enemmän pizzaa?</p><p>Apina pöyristyi.</p><p>– Tietenkin! Hehehe! Sata on enemmän kuin… öö… kuin vaikka… no… vähemmän kuin sata palaa!</p><p>– No mitäpä jos kootaan paloistasi kokonaisia pizzoja, Poksi ehdotti.</p>"
     },
     {
      "ohje": "Kokoa palat takaisin pizzoiksi.",
@@ -614,7 +614,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Apina tuijotti lopputulosta hämmentyneenä.</p><p>– Tsaij-jaij-jai. VAIN KOLME?!</p><p>Muuuuurrr. Hämmennyksen katkaisi vatsan murina.</p><p>Apina katsoi kolmea pizzaansa pitkään kieltään lipoen ja vatsaansa kuunnellen, mutta pudisti päätään.</p><p>– Ei! En voi syödä niitä! Silloin en olisi enää pizzamiljonääri.</p><p>Se päätti lukita pizzat suureen pizzaholviinsa, mutta oli unohtanut holvin oven avauskoodin.</p><p>– Nyt minulla on nälkä ja kolme pizzaa, mutta en raaski syödä yhtäkään!</p><p>Paksu violetti savupilvi pöllähti holvin saranoiden välistä.</p><p>– Mitä tässä tehtaassa oikein tapahtuu? Basso huudahti.</p><p>Samassa täytevarastosta kuului kova huuto.</p><p>– Minä olen kuningas!</p>"
+     "html": "<p>Apina tuijotti lopputulosta hämmentyneenä.</p><p>– Neljä neljäsosaa, kahdeksan kahdeksasosaa ja kuusitoista kuudestoistaosaa. Jokaisesta tuli yksi kokonainen pizza, Poksi laski.</p><p>– Tsaij-jaij-jai. VAIN KOLME?!</p><p>Muuuuurrr. Hämmennyksen katkaisi vatsan murina.</p><p>Apina katsoi kolmea pizzaansa pitkään kieltään lipoen ja vatsaansa kuunnellen, mutta pudisti päätään.</p><p>– Ei! En voi syödä niitä! Silloin en olisi enää pizzamiljonääri.</p><p>Se päätti lukita pizzat suureen pizzaholviinsa, mutta oli unohtanut holvin oven avauskoodin.</p><p>– Nyt minulla on nälkä ja kolme pizzaa, mutta en raaski syödä yhtäkään!</p><p>Paksu violetti savupilvi pöllähti holvin saranoiden välistä.</p><p>– Mitä tässä tehtaassa oikein tapahtuu? Basso huudahti.</p><p>Samassa täytevarastosta kuului kova huuto.</p><p>– Hah! Minä olen kuningas!</p>"
     },
     {
      "laji": "koukku",
@@ -634,7 +634,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Täytevarastossa oli puhjennut valtava riita.</p><p>Kala oli noussut korkeimmalle hyllylle ja laittanut päähänsä kruunun.</p><p>– Minun arvoni on kymmenen! Olen täytteiden kuningas!</p><p>Kinkku seisoi yhdeksännen hyllyn kohdalla aurinkolasit päässään.</p><p>– Minä olen lähes yhtä tärkeä!</p><p>Herkkusieni pullisti hattunsa ja vatsansa niin pyöreiksi, että se näytti itsekin kahdeksikolta.</p><p>Oliivi istui lattialla surullisena.</p><p>– Minun arvoni on vain yksi.</p><p>Basso poimi oliivin käteensä.</p><p>– Entä jos pizzalaatikko toivoo juuri oliivia?</p><p>Kala räpytti eväänsä.</p><p>– Mutta kymmenen on suurempi kuin yksi!</p><p>– On tietenkin. Mutta kuinka monella tavalla voimme muodostaa arvon kymmenen? Poksi kysyi.</p><p>– Kokeillaan! Basso sanoi.</p>"
+     "html": "<p>Basso ja Poksi kiiruhtivat täytevarastoon. Siellä oli puhjennut valtava riita.</p><p>Kala oli noussut ylimmälle, kymmenennelle hyllylle ja laittanut päähänsä kruunun.</p><p>– Rakas ystävä. Maisk. Minun arvoni on kymmenen! Olen täysi kymppi – täytteiden kuningas! Hah!</p><p>Kinkku seisoi yhdeksännen hyllyn kohdalla aurinkolasit päässään.</p><p>– Hei jäbäl on retee lätsä, mut tsiikaa meitsin blehoi. Pakko käyttää, ku meitsin pizzat on niin loistavii.</p><p>Herkkusieni päätti puheen sijaan pullistaa hattunsa ja vatsansa niin pyöreiksi, että se näytti aivan kahdeksikolta.</p><p>Oliivi istui lattialla surullisena.</p><p>– Olen aina yksin. Minun arvoni on vain yksi.</p><p>Basso poimi oliivin käteensä.</p><p>– Oletko miettinyt, että jos pizzalaatikko toivoo juuri sinua pizzaansa, Oliivi?</p><p>Oliivi pyyhki kostuneita silmäkulmiaan, mutta kala heilautti vain eväänsä.</p><p>– Hah! Mutta, ystävä, kymmenen on suurempi kuin yksi! Maisk.</p><p>– On tietenkin. Mutta kavereissa on voimaa! Kuinka monella tavalla voimme yhdessä muodostaa arvon kymmenen? Poksi kysyi.</p><p>– Kokeillaan! Basso sanoi.</p>"
     },
     {
      "ohje": "Muodosta täytteistä arvo kymmenen.",
@@ -643,16 +643,20 @@ window.TARINA = {
      "oliivikysymys": "– Entä oliivi? Löytyykö sille pari?",
      "kuittaus": "Kympit tehty.",
      "kuittausApu": "Poksi näytti, miten kymppejä tehdään.",
+     "tuplaPalaute": "Tämä pizza on jo tehty.",
+     "kaikkiPalaute": "Kymmenen tapaa tehdä kymmenen!",
+     "poksiKaikki": "– Sinä keksit kaikki kymmenen! Minulle ei jäänyt yhtään.",
+     "kuittausKaikki": "Kaikki kymmenen kymppiä löytyi.",
      "tehtava": "kymppi",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Yhtäkkiä oliivi ei näyttänytkään tarpeettomalta.</p><p>Kala kuitenkin käänsi selkänsä muille.</p><p>– Minä en tarvitse ketään!</p><p>Sen kruunun alta pöllähti violettia savua.</p><p>Sitten kruunu putosi.</p><p>Suoraan ananaksen päähän.</p><p>Nyt ananaksella oli kaksi kruunua, ja se näytti siitä hyvin tyytyväiseltä.</p>"
+     "html": "<p>Yhtäkkiä oliivi ei näyttänytkään tarpeettomalta.</p><p>– Minuahan tarvittiin monessa pizzassa! oliivi riemuitsi.</p><p>– Niin tarvittiin, säesti Basso.</p><p>Kala kuitenkin käänsi selkänsä muille.</p><p>– Hah, niin rahvasta! Minä en tarvitse ketään ollakseni täysi kymppi!</p><p>Sen kruunun alta pöllähti violettia savua, ja samalla kruunu putosi.</p><p>Suoraan ananaksen päähän.</p><p>Nyt ananaksella oli kaksi kruunua: oma lehtikruunu, jota ympäröi kalan kultainen kruunu.</p><p>Vihdoinkin muut sen näkee – olen täytteiden kuningas, se ajatteli.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Mitä apinat rakentelevat yöllä?</p><p>Onko kala yhä täytteiden kuningas?</p><p>Ja mihin ananas tarvitsee kahta kruunua?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Mikä kumma on tuo violetti savu, joka tulla tupsahtaa?</p><p>Miten kala kiipeää evillään?</p><p>Onko ananas täytteiden kuningas?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

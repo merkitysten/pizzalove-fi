@@ -1246,10 +1246,80 @@ function palanPolku(keskiX, keskiY, sade, alku, kulma) {
 }
 
 /* ---------------------------------------------- 5 · arvo kymmenen */
+/* ⚠️ KYMMENEN PAIKKAA, EI AVOINTA LISTAA (P48, Marko 3.12.2026 klo 19.08).
+   Tassa oli lista, joka kasvoi loydosten mukana. Lapsi ei siksi nahnyt,
+   montako tapaa on olemassa, eika mikaan kannustanut keksimaan viela yhta —
+   ja saman yhdistelman saattoi tehda kahdesti, jolloin se ilmestyi listaan
+   uudelleen. Nyt paikat ovat valmiina: rivi = taytteiden maara, ja tyhja
+   paikka on kuva tyhjasta pohjasta (7b: ei katkoviivaa eika piirrosta).
+
+   ⚠️ RIVIEN PITUUDET JOHDETAAN, EI LUETELLA. 1, 4, 4 ja 1 seuraavat
+   taytteiden arvoista ja tavoitteesta; jos jompikumpi muuttuu, lauta
+   muuttuu mukana. Lueteltuna se olisi kolmas paikka, jossa sama tieto on.
+   `EHDOTUKSET` on jo toinen, ja se jai vain siksi, etta sen JARJESTYS on
+   pedagoginen valinta (parit ensin, pelkka kymppi viimeisena) — ei
+   tietosisalto. Sisalto tarkistetaan `TAVAT`ia vasten joka ajolla.
+
+   ⚠️ JA YKSI VIKA KORJAANTUI MATKALLA. «Kymmenen! Kokeile toistakin tapaa»
+   ei nakynyt koskaan: onnistumisen jalkeen kutsuttiin `paivita()`, joka
+   tyhjalla valinnalla kirjoitti ohjetekstin sen paalle. 📐 Mitattu
+   selaimessa 3.12.2026: kympin jalkeen ruudulla luki «Napauta taytteita
+   pizzapohjalle.» eika mitaan onnistumisesta. Siksi valinnan piirto ja
+   palautteen kirjoitus ovat nyt eri funktioita. */
+function kymppiAvain(x) {
+  return x.slice().sort(function (a, b) { return a - b; }).join(',');
+}
+/* Kaikki tavat paasta tavoitteeseen, kukin arvo enintaan kerran — sama
+   rajoitus kuin kayttoliittymassa, jossa taytetta napautetaan paalle ja
+   pois. Arvoja on kymmenen, joten haku on 2^10 eika sita tarvitse rajata. */
+function kymppiTavat(arvot, tavoite) {
+  var omat = [], tulos = [];
+  arvot.forEach(function (a) { if (omat.indexOf(a) < 0) omat.push(a); });
+  omat.sort(function (a, b) { return a - b; });
+  (function etsi(i, jaljella, valittu) {
+    if (jaljella === 0) { tulos.push(valittu.slice()); return; }
+    for (var k = i; k < omat.length; k++) {
+      if (omat[k] > jaljella) break;
+      valittu.push(omat[k]);
+      etsi(k + 1, jaljella - omat[k], valittu);
+      valittu.pop();
+    }
+  })(0, tavoite, []);
+  return tulos;
+}
 TEHTAVAT.kymppi = function (paikka, o, luukku, valmis, apu) {
   var valitut = [];
-  var tehdyt = apu.lueKympit ? (apu.lueKympit() || []) : [];
   var palaute = palauteKentta(paikka);
+
+  var TAVAT = kymppiTavat(apu.taytteet.map(function (t) { return t.arvo; }), o.tavoite);
+  var TAPA_AVAIMET = TAVAT.map(kymppiAvain);
+
+  /* Rivi = taytteiden maara; rivin pituus = montako sen kokoista tapaa on. */
+  var RIVIT = [];
+  TAVAT.forEach(function (x) {
+    var r = RIVIT.filter(function (y) { return y.koko === x.length; })[0];
+    if (!r) { r = { koko: x.length, maara: 0 }; RIVIT.push(r); }
+    r.maara++;
+  });
+  RIVIT.sort(function (a, b) { return a.koko - b.koko; });
+
+  /* ⚠️ TUPLAT POIS MYOS TALLENNETUISTA (P48 kohta 4). Vanha versio salli
+     saman yhdistelman kahdesti, joten levylla voi olla tuplia — ja tupla
+     veisi paikan, jolle ei ole omaa tapaa. Samalla karsiutuu rivi, joka
+     ei ole kelvollinen tapa lainkaan. */
+  var alkup = apu.lueKympit ? (apu.lueKympit() || []) : [];
+  var tehdyt = [];
+  alkup.forEach(function (x) {
+    if (!x || !x.length) return;
+    var k = kymppiAvain(x);
+    if (TAPA_AVAIMET.indexOf(k) < 0) return;
+    if (tehdyt.some(function (y) { return kymppiAvain(y) === k; })) return;
+    tehdyt.push(x.slice().sort(function (a, b) { return a - b; }));
+  });
+  if (apu.tallennaKympit && tehdyt.length !== alkup.length) apu.tallennaKympit(tehdyt);
+
+  /* Poksin tapa nakyy laudalla mutta EI tallennu: se ei ole lapsen loyto. */
+  var poksinPizza = null;
 
   var taytteet = e('div', 'taytteet');
   var napit = {};
@@ -1270,6 +1340,7 @@ TEHTAVAT.kymppi = function (paikka, o, luukku, valmis, apu) {
   var summa = e('p', 'summa');
   paikka.appendChild(summa);
   var kympit = e('div', 'kympit sailyta');
+  kympit.setAttribute('aria-label', 'Loydetyt tavat');
   paikka.appendChild(kympit);
 
   var rivi = e('div', 'vuoro__apu');
@@ -1284,56 +1355,153 @@ TEHTAVAT.kymppi = function (paikka, o, luukku, valmis, apu) {
     var p = pizzaPohja('pohja--mini');
     levitaPohjalle(p, apu.taytteet, arvot, arvot.join('') * 3 + 7);
     k.appendChild(p);
-    k.appendChild(e('span', 'valmispizza__lasku', arvot.join(' + ') + ' = 10'));
+    k.appendChild(e('span', 'valmispizza__lasku', arvot.join(' + ') + ' = ' + o.tavoite));
     return k;
   }
-  function naytaTehdyt() {
-    kympit.innerHTML = '';
-    tehdyt.forEach(function (x) { kympit.appendChild(valmisPizza(x)); });
-  }
-  naytaTehdyt();
 
-  function paivita() {
+  /* ⚠️ EI RIVIOTSIKOITA EIKA NUMEROITA (P48 kohta 1): rakenne puhuu itse.
+     Ruudunlukijalle rakenne ei puhu, joten tyhja paikka sanoo sen sanoin —
+     se on sama tieto, ei lisatieto. */
+  function naytaTehdyt(uusiAvain, tuplaAvain) {
+    kympit.innerHTML = '';
+    var nro = 0;
+    RIVIT.forEach(function (r) {
+      var lohko = e('div', 'kympit__rivi');
+      var lista = tehdyt.filter(function (x) { return x.length === r.koko; });
+      if (poksinPizza && poksinPizza.length === r.koko) lista = lista.concat([poksinPizza]);
+      for (var i = 0; i < r.maara; i++) {
+        var p = e('div', 'kymppipaikka');
+        p.style.setProperty('--kymppi-nro', nro++);
+        if (i < lista.length) {
+          var a = kymppiAvain(lista[i]);
+          p.appendChild(valmisPizza(lista[i]));
+          if (a === uusiAvain) p.classList.add('kymppipaikka--uusi');
+          if (a === tuplaAvain) p.classList.add('kymppipaikka--tupla');
+        } else {
+          p.classList.add('kymppipaikka--tyhja');
+          p.appendChild(pizzaPohja('pohja--mini'));
+          p.setAttribute('aria-label', 'Vielä löytämättä');
+        }
+        lohko.appendChild(p);
+      }
+      kympit.appendChild(lohko);
+    });
+  }
+  naytaTehdyt(null, null);
+
+  /* ⚠️ KAKSI ERI TYOTA, KAKSI ERI FUNKTIOTA. `piirraValinta` nayttaa sen
+     mita lapsi juuri valitsi; `paivita` paattaa mita siita sanotaan. Kun
+     nama olivat yhdessa, onnistumisen palaute jai piirron jalkiainen alle. */
+  function piirraValinta() {
     apu.taytteet.forEach(function (t) {
-      napit[t.arvo].classList.toggle('tayte--valittu', valitut.indexOf(t.arvo) >= 0);
-      napit[t.arvo].setAttribute('aria-pressed', valitut.indexOf(t.arvo) >= 0 ? 'true' : 'false');
+      var on = valitut.indexOf(t.arvo) >= 0;
+      napit[t.arvo].classList.toggle('tayte--valittu', on);
+      napit[t.arvo].setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     levitaPohjalle(pohja, apu.taytteet, valitut, 23);
-    var s = valitut.reduce(function (a, b) { return a + b; }, 0);
-    summa.textContent = 'Summa: ' + s;
-    if (s === o.tavoite) {
-      var uusi = valitut.slice().sort(function (a, b) { return a - b; });
-      tehdyt.push(uusi);
-      if (apu.tallennaKympit) apu.tallennaKympit(tehdyt);
-      valitut = [];
-      nappi.disabled = false;
-      naytaTehdyt();
-      kerro(palaute, 'Kymmenen! Kokeile toistakin tapaa, jos keksit.', true);
-      paivita();
-    } else if (s > o.tavoite) {
-      kerro(palaute, 'Summa meni yli kymmenen. Napauta jotain pois.');
-    } else {
-      // ⚠️ EI «puuttuu vielä X» — se on vastaus. Summa riittää.
-      kerro(palaute, valitut.length
-        ? 'Napauta täytettä uudelleen, jos haluat ottaa sen pois.'
-        : 'Napauta täytteitä pizzapohjalle.');
-    }
+    summa.textContent = 'Summa: ' + valitut.reduce(function (a, b) { return a + b; }, 0);
   }
+
+  function paivita() {
+    piirraValinta();
+    var s = valitut.reduce(function (a, b) { return a + b; }, 0);
+    if (s === o.tavoite) { kymppiTehty(); return; }
+    if (s > o.tavoite) {
+      kerro(palaute, 'Summa meni yli kymmenen. Napauta jotain pois.');
+      return;
+    }
+    // ⚠️ EI «puuttuu vielä X» — se on vastaus. Summa riittää.
+    kerro(palaute, valitut.length
+      ? 'Napauta täytettä uudelleen, jos haluat ottaa sen pois.'
+      : 'Napauta täytteitä pizzapohjalle.');
+  }
+
+  function kymppiTehty() {
+    var uusi = valitut.slice().sort(function (a, b) { return a - b; });
+    var k = kymppiAvain(uusi);
+    valitut = [];
+    piirraValinta();          // ⛔ ei `paivita()`: se kirjoittaisi ohjeen palautteen paalle
+    if (tehdyt.some(function (x) { return kymppiAvain(x) === k; })) {
+      /* ⚠️ TUPLAA EI LISATA LISTAAN (P48 kohta 4). Valmis pizza valahtaa
+         omassa rivissaan, jotta lapsi nakee MISSA se jo on — pelkka lause
+         jattaisi hanet etsimaan sita. */
+      naytaTehdyt(null, k);
+      kerro(palaute, o.tuplaPalaute || 'Tämä pizza on jo tehty.');
+      return;
+    }
+    tehdyt.push(uusi);
+    if (apu.tallennaKympit) apu.tallennaKympit(tehdyt);
+    nappi.disabled = false;
+    naytaTehdyt(k, null);
+    if (tehdyt.length >= TAVAT.length) { paataKaikki(); return; }
+    kerro(palaute, 'Kymmenen! Kokeile toistakin tapaa, jos keksit.', true);
+  }
+
+  /* ⚠️ POKSILLE EI JAA MITAAN (P48 kohta 7). Han saa silti repliikkinsa,
+     koska tehtava paattyy itsestaan eika Valmis-nappia enaa paineta —
+     ilman tata han vaikenisi juuri silla kerralla, jolla lapsi onnistui
+     parhaiten. Oliivikysymysta ei esiteta: jokainen tapa on tehty, joten
+     oliivi on vaistamatta saanut parinsa. */
+  /* ⚠️ TEHTAVA LUKITAAN KUN HAHMO ON VASTANNUT. Vastaus nakyy 1,5 s ennen
+     kuin paneeli tiivistyy, ja sina aikana taytenapit olivat elossa: yksi
+     napautus kirjoitti ohjetekstin Poksin repliikin paalle, ja repliikki
+     katosi tiivistykseen. Mitattu kavelijalla 3.12.2026 (P48). Napit
+     disabloidaan eika vain vaienneta, jotta lapsi myos nakee ettei
+     tehtava enaa odota hanta. */
+  function lukitse() {
+    nappi.disabled = true;
+    apu.taytteet.forEach(function (t) { napit[t.arvo].disabled = true; });
+  }
+
+  function paataKaikki() {
+    lukitse();
+    kympit.classList.add('kympit--juhla');
+    kerro(palaute, (o.kaikkiPalaute || 'Kymmenen tapaa tehdä kymmenen!') + ' '
+      + (o.poksiKaikki || '– Sinä keksit kaikki kymmenen! Minulle ei jäänyt yhtään.'), true);
+    setTimeout(function () {
+      /* Kuittaus kulkee mukana, koska tama loppu on eri loppu kuin Poksin. */
+      valmis({ teko: null, kuittaus: o.kuittausKaikki || o.kuittaus });
+    }, 1500);
+  }
+
   paivita();
 
+  /* ⚠️ JARJESTYS ON PEDAGOGIIKKAA, SISALTO ON DATAA. Poksi tarjoaa parit
+     ensin ja pelkan kympin viimeisena. Lista suodatetaan silti `TAVAT`ia
+     vasten, jotta se ei voi tarjota yhdistelmaa jota taytteilla ei saa —
+     ja `TAVAT`in loput liitetaan perään, jottei yksikaan paikka jaa
+     tayttymatta Poksin takia. */
   var EHDOTUKSET = [[1, 9], [2, 8], [3, 7], [4, 6], [1, 2, 7], [1, 3, 6],
                     [1, 4, 5], [2, 3, 5], [1, 2, 3, 4], [10]];
+  var JARJESTYS = EHDOTUKSET.filter(function (x) {
+    return TAPA_AVAIMET.indexOf(kymppiAvain(x)) >= 0;
+  });
+  TAVAT.forEach(function (x) {
+    if (JARJESTYS.every(function (y) { return kymppiAvain(y) !== kymppiAvain(x); })) {
+      JARJESTYS.push(x);
+    }
+  });
+
   function nimi(arvo) {
     return apu.taytteet.filter(function (t) { return t.arvo === arvo; })[0].nimi;
   }
   nappi.addEventListener('click', function () {
-    var kaytetyt = tehdyt.map(function (x) { return x.join(','); });
-    var uusi = EHDOTUKSET.filter(function (x) { return kaytetyt.indexOf(x.join(',')) < 0; })[0];
+    if (tehdyt.length >= TAVAT.length) { paataKaikki(); return; }
+    var kaytetyt = tehdyt.map(kymppiAvain);
+    var uusi = JARJESTYS.filter(function (x) {
+      return kaytetyt.indexOf(kymppiAvain(x)) < 0;
+    })[0];
+    if (!uusi) { paataKaikki(); return; }
     var teksti = uusi.length === 1
       ? o.poksinTapa + ' Pelkkä ' + nimi(uusi[0]) + ', jonka arvo on ' + uusi[0] + '.'
       : o.poksinTapa + ' ' + apu.isoAlku(apu.luettelo(uusi))
-        + ': ' + uusi.join(' + ') + ' = 10.';
-    kympit.appendChild(valmisPizza(uusi));
+        + ': ' + uusi.join(' + ') + ' = ' + o.tavoite + '.';
+    /* ⚠️ POKSIN PIZZA MENEE OMAN RIVINSA VAPAALLE PAIKALLE (P48 kohta 6),
+       jotta lapsi nakee mihin se kuului. Listan jatkona se olisi ollut
+       irrallaan juuri siita rakenteesta, jota tehtava opettaa. */
+    poksinPizza = uusi;
+    lukitse();
+    naytaTehdyt(kymppiAvain(uusi), null);
     // ⚠️ Basso kysyy oliivista vain, jos sitä EI ollut lapsen eikä Poksin
     // yhdistelmissä. Aiemmin hän kysyi senkin jälkeen, kun oliivi juuri sai parin.
     var oliivi = tehdyt.concat([uusi]).some(function (x) { return x.indexOf(1) >= 0; });

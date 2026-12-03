@@ -1076,7 +1076,42 @@ body{
 @media (prefers-reduced-motion: reduce){ .pizza--torjuu{animation:none} }
 
 /* ---------- luukku 5: kympit ---------- */
-.kympit{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;justify-content:center}
+/* ⚠️ KYMMENEN PAIKKAA NELJASSA RIVISSA (P48, 3.12.2026). Tassa oli
+   `flex-wrap`illa kasvava lista; nyt lauta on valmis ja rivi = taytteiden
+   maara. ⛔ Ei riviotsikoita eika numeroita: rakenne puhuu itse. */
+.kympit{display:flex;flex-direction:column;gap:9px;margin-top:14px;
+  align-items:center}
+.kympit__rivi{display:flex;gap:7px;justify-content:center;align-items:flex-start}
+/* ⚠️ `min-width` PITAA RIVIN PAIKALLAAN. Tyhja paikka on pelkka pohja ja
+   taytetty kantaa myos laskun («1 + 2 + 7 = 10»), joka on leveampi — ilman
+   kiintea leveytta rivi hyppaisi joka loydolla. */
+.kymppipaikka{display:flex;align-items:flex-start;justify-content:center;
+  min-width:68px}
+.kympit .pohja--mini{width:58px}
+.kympit .valmispizza__lasku{font-size:10.5px;white-space:nowrap}
+/* Tyhja paikka on KUVA tyhjasta pohjasta (7b), ei katkoviiva eika piirros.
+   Vaimennus kertoo etta se odottaa — se on tilan merkki, ei oma grafiikka. */
+.kymppipaikka--tyhja .pohja{opacity:.42;box-shadow:none}
+.kymppipaikka--uusi{animation:kymppiTulee .45s ease}
+@keyframes kymppiTulee{
+  0%{transform:scale(.4);opacity:0}
+  65%{transform:scale(1.12);opacity:1}
+  100%{transform:none;opacity:1}}
+/* Jo tehty pizza valahtaa omassa rivissaan: lause yksin jattaisi lapsen
+   etsimaan, missa se on. */
+.kymppipaikka--tupla{animation:kymppiTupla .8s ease}
+@keyframes kymppiTupla{
+  0%,100%{filter:none}
+  25%,75%{filter:drop-shadow(0 0 7px rgba(255,197,61,.95)) brightness(1.15)}}
+/* Juhlahetki: aalto vasemmalta oikealle, jarjestysnumero tulee JS:sta. */
+.kympit--juhla .kymppipaikka{animation:kymppiJuhla .7s ease;
+  animation-delay:calc(var(--kymppi-nro, 0) * 55ms)}
+@keyframes kymppiJuhla{
+  0%,100%{transform:none}
+  40%{transform:translateY(-9px) scale(1.09)}}
+@media (prefers-reduced-motion: reduce){
+  .kymppipaikka--uusi,.kymppipaikka--tupla,.kympit--juhla .kymppipaikka{
+    animation:none}}
 .valmispizza{display:flex;flex-direction:column;align-items:center;gap:4px}
 .valmispizza__lasku{font-size:12px;font-weight:800;color:#17893f}
 
