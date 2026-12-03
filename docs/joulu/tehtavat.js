@@ -1610,47 +1610,58 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
   // ⚠️ EI «Viikossa niitä on 7» EIKÄ ?-ruutuja: molemmat kertovat vastauksen.
   kerro(palaute, 'Tässä on Basson taskusta löytynyt puolikas.');
 
-  /* ⚠️ PAPERI ON KUVA, EI CSS-LAATIKKO (P47 / tyylisaanto 7b). Tassa oli
-     3.12.2026 asti `background:#fdf8ec` + katkoviivareunus; nyt arkki on
-     `door_07_paperi.png`, jonka oikea reuna on REVITTY (mitattu: rosoisuus
-     1,05 px/rivi oikealla, 0,73 vasemmalla). Siksi loytynyt puolikas on
-     sama kuva PEILATTUNA — revitty reuna kaantyy saumaa kohti, ja palat
-     sopivat yhteen. ⚠️ Vain kuvakerros peilataan, ei teksti.
+  /* ⚠️ VAAKAREPEAMA, PUOLIKKAAT PAALLEKKAIN (P53, Marko 3.12.2026).
+     Tassa oli samana paivana viela YKSI kuva peilattuna rinnalle. Se oli
+     vaarin kahdella tapaa: paperi ei ollut sama lappu kuin jakso- ja
+     jalkeen-kuvassa, eika tarinan logiikka toimi — taskun puolikkaassa on
+     maanantai–keskiviikko ja lautasen alla torstai–sunnuntai.
 
-     ⚠️ VIIVOJEN PAIKAT ON MITATTU KUVASTA, EI VALITTU: sinisen kanavan
-     rivisummista (b > 90 ja b > r+25) viisi ryhmaa, keskikohdat
-     prosentteina korkeudesta. Arkille mahtuu siis VIISI nimea, ja tehtava
-     jakaa seitseman nimea 3 + 4. Jos data joskus muuttuu, nimet jaetaan
-     tasavalein viivojen valille — silloin ne eivat ole viivoilla, mutta
-     ne pysyvat paperilla eivatka valu reunan yli. */
-  var PAPERI_KUVA = 'kuvat/' + (/\.webp$/.test(o.paperikuva || '')
-                                ? o.paperikuva : 'luukku-07-paperi.webp');
-  var PAPERI_VIIVAT = [26.69, 38.85, 50.93, 63.47, 76.04];
+     ⚠️ RIVIEN PAIKAT TULEVAT KOORDINAATTORILTA, EIVAT MITTAUKSESTANI.
+     Ne on luettu lahdekuvasta (`door_07_lista_kaksi_palaa.png`) ja ne ovat
+     osuus PALAN OMASTA korkeudesta — eri palalle eri luvut, koska palat
+     ovat eri korkuisia (700 x 451 ja 700 x 556). ⛔ Ala yhdenmukaista
+     naita: samannakoinen luku eri palassa tarkoittaa eri kohtaa.
 
-  function viivanPaikka(i, n) {
-    if (n <= PAPERI_VIIVAT.length) return PAPERI_VIIVAT[i];
-    var a = PAPERI_VIIVAT[0], b = PAPERI_VIIVAT[PAPERI_VIIVAT.length - 1];
+     ⛔ Ei peilausta, ei rinnakkain asettelua. Palojen on oltava samassa
+     x-kohdassa ja samanlevyisia, tai repeamat eivat kohtaa. */
+  var YLA_KUVA = 'kuvat/' + (/\.webp$/.test(o.paperiYlakuva || '')
+                             ? o.paperiYlakuva : 'luukku-07-paperi-yla.webp');
+  var ALA_KUVA = 'kuvat/' + (/\.webp$/.test(o.paperiAlakuva || '')
+                             ? o.paperiAlakuva : 'luukku-07-paperi-ala.webp');
+  var YLA_RIVIT = [17, 48, 80];
+  var ALA_RIVIT = [14, 39, 61, 85];
+
+  function rivinPaikka(rivit, i, n) {
+    if (n <= rivit.length) return rivit[i];
+    /* Jos nimia on enemman kuin rivija, ne jaetaan tasavalein aarimmaisten
+       rivien valiin: silloin ne eivat ole viivoilla, mutta pysyvat palalla
+       eivatka valu reunan yli. */
+    var a = rivit[0], b = rivit[rivit.length - 1];
     return a + (b - a) * i / (n - 1);
   }
 
-  function arkki(nimet, uusiaAlkaen, peili) {
-    var a = e('div', 'paperi__arkki' + (peili ? ' paperi__arkki--peili' : ''));
+  function pala(nimet, kuva, rivit, luokka, uudet) {
+    var el = e('div', 'paperi__arkki paperi__arkki--' + luokka);
     var pinta = e('div', 'paperi__pinta');
-    pinta.style.backgroundImage = 'url("' + PAPERI_KUVA + '")';
-    a.appendChild(pinta);
+    pinta.style.backgroundImage = 'url("' + kuva + '")';
+    el.appendChild(pinta);
     nimet.forEach(function (nimi, i) {
-      var r = e('span', 'paperi__rivi', nimi);
-      r.style.top = viivanPaikka(i, nimet.length) + '%';
-      if (uusiaAlkaen !== null && i >= uusiaAlkaen) {
-        r.classList.add('paperi__rivi--uusi');
-      }
-      a.appendChild(r);
+      var r = e('span', 'paperi__rivi' + (uudet ? ' paperi__rivi--uusi' : ''), nimi);
+      r.style.top = rivinPaikka(rivit, i, nimet.length) + '%';
+      el.appendChild(r);
     });
-    return a;
+    return el;
   }
 
-  var paperi = e('div', 'paperi paperi--puolikas');
-  paperi.appendChild(arkki(o.nakyvat, null, false));
+  function ylapala(nimet) {
+    return pala(nimet, YLA_KUVA, YLA_RIVIT, 'yla', false);
+  }
+  function alapala(nimet) {
+    return pala(nimet, ALA_KUVA, ALA_RIVIT, 'ala', true);
+  }
+
+  var paperi = e('div', 'paperi');
+  paperi.appendChild(ylapala(o.nakyvat));
   paikka.appendChild(paperi);
 
   var vaihe = 1;
@@ -1687,12 +1698,11 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     piste.disabled = true;
     haku.kehys.remove(); haku.saatimet.remove(); ohje.remove();
     valinnat.remove();
-    // Palat yhdistyvät: lapsi näkee itse, montako päivää puuttui.
-    paperi.classList.remove('paperi--puolikas');
-    paperi.classList.add('paperi--kokonainen');
-    paperi.innerHTML = '';
-    paperi.appendChild(arkki(o.kaikki.slice(0, o.nakyvat.length), null, false));
-    paperi.appendChild(arkki(o.kaikki.slice(o.nakyvat.length), 0, true));
+    /* Palat yhdistyvat: lapsi nakee itse, montako paivaa puuttui.
+       Ylapala jaa paikalleen eika sita piirreta uudelleen — muuten
+       maanantai–keskiviikko valahtaisi hetkeksi pois juuri silla hetkella,
+       kun lapsen pitaisi nahda palojen kohtaavan. */
+    paperi.appendChild(alapala(o.kaikki.slice(o.nakyvat.length)));
     kerro(palaute, 'Palat sopivat yhteen.', true);
     setTimeout(valmis, 1400);
   });

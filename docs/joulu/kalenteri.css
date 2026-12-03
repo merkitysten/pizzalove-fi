@@ -1210,29 +1210,34 @@ body{
 .sailio--kiinni .sailio__kansi{bottom:0}
 @media (prefers-reduced-motion: reduce){ .sailio__kansi{transition:none} }
 
-/* ---------- luukku 7: paperi ---------- */
-/* ⚠️ ARKKI ON KUVA (P47): ei taustavaria, ei kehysta, ei katkoviivaa.
-   Mittasuhde tulee lahdekuvasta (1086 x 1448), jotta viivojen mitatut
-   prosentit osuvat. Peilatun arkin negatiivinen marginaali on laskettu
-   kuvan alfasta: sisalto paattyy 92,8 %:iin ja alkaa 6,9 %:sta, joten
-   revityt reunat kohtaavat noin 15 %:n limityksella. */
-.paperi{margin:14px auto 0;display:flex;justify-content:center;align-items:flex-start}
-.paperi__arkki{position:relative;width:148px;aspect-ratio:1086/1448;
-  flex:0 0 auto;filter:drop-shadow(0 3px 9px rgba(0,0,0,.18))}
-.paperi--puolikas .paperi__arkki{width:170px}
-.paperi__arkki--peili{margin-left:-15%}
+/* ---------- luukku 7: siivouslista (P53) ---------- */
+/* ⚠️ VAAKAREPEAMA, PUOLIKKAAT PAALLEKKAIN (Marko 3.12.2026: «looginen
+   ja selkea»). Tassa oli samana paivana viela SAMA kuva peilattuna rinnalle,
+   ja se oli vaarin kahdella tapaa: paperi ei ollut sama lappu kuin jakso- ja
+   jalkeen-kuvassa, eika tarinan logiikka toimi — taskun puolikkaassa on
+   maanantai–keskiviikko ja lautasen alla torstai–sunnuntai, eli repeama on
+   VAAKASUORA.
+
+   Palat ovat kaksi eri kuvaa, jotka on leikattu samasta lahdekuvasta. Siksi
+   ne sopivat yhteen vain SAMALLA LEVEYDELLA ja samassa x-kohdassa: ala ei
+   saa olla kapeampi, keskitetty eri tavalla eika marginaalin takana.
+   ⛔ Ei peilausta, ei rinnakkain asettelua, ei rakoa palojen valiin. */
+.paperi{margin:14px auto 0;display:flex;flex-direction:column;align-items:center}
+.paperi__arkki{position:relative;width:min(260px,86%);flex:0 0 auto;
+  filter:drop-shadow(0 3px 9px rgba(0,0,0,.18))}
+/* Mittasuhteet lahdekuvista: yla 700 x 451, ala 700 x 556. */
+.paperi__arkki--yla{aspect-ratio:700/451}
+.paperi__arkki--ala{aspect-ratio:700/556;animation:paperiLiukuu .5s ease}
 .paperi__pinta{position:absolute;inset:0;background-size:100% 100%;
   background-repeat:no-repeat}
-.paperi__arkki--peili .paperi__pinta{transform:scaleX(-1)}
-/* Nimi istuu viivalla: `top` on viivan paikka, ja rivi nostetaan sen ylle. */
-.paperi__rivi{position:absolute;left:13%;right:11%;transform:translateY(-108%);
-  font-size:12.5px;line-height:1.15;color:#4a4034}
-.paperi--puolikas .paperi__rivi{font-size:14px}
-.paperi__arkki--peili .paperi__rivi{left:15%;right:9%}
-.paperi__rivi--uusi{animation:ilmesty .6s ease;font-weight:700;color:var(--musta)}
-@keyframes ilmesty{from{opacity:0;transform:translateY(-108%) translateX(14px)}
-  to{opacity:1;transform:translateY(-108%)}}
-@media (prefers-reduced-motion: reduce){ .paperi__rivi--uusi{animation:none} }
+/* Nimi on rivin KESKELLA (P53), ja alkaa noin 40 %:sta eli luudan oikealta
+   puolelta. `top` on rivin keskikohta, joten teksti nostetaan puolikkaalla. */
+.paperi__rivi{position:absolute;left:40%;right:6%;transform:translateY(-50%);
+  font-size:13px;line-height:1.15;color:#4a4034}
+.paperi__rivi--uusi{font-weight:700;color:var(--musta)}
+@keyframes paperiLiukuu{from{opacity:0;transform:translateY(-14px)}
+  to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .paperi__arkki--ala{animation:none} }
 
 /* ---------- jouluaaton loppukortti ----------
    Lämmin kortti, ei mainospalkki: tarinan allekirjoitus. */

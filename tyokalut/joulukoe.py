@@ -482,9 +482,25 @@ MUTAATIOT = [
      "    lava.appendChild(svg('path', { d: kiilanPolku(ALKU, LOPPU, SADE),\n"
      "                                   fill: '#f0c069' }));"),
 
+    # ⚠️ PEILAUS PALAISI SIINA HETKESSA, kun joku yhdistaa kaksi
+    #    `.paperi__pinta`-saantoa yhdeksi — ja se nayttaisi oikealta, koska
+    #    paperi on yha kuva. Vain vaakarepeama erottaa ne (P53).
+    ('luukussa 7 paperin pala peilataan',
+     'kalenteri.css',
+     '.paperi__pinta{position:absolute;inset:0;background-size:100% 100%;\n'
+     '  background-repeat:no-repeat}',
+     '.paperi__pinta{position:absolute;inset:0;background-size:100% 100%;\n'
+     '  background-repeat:no-repeat;transform:scaleX(-1)}'),
+
+    # Alapala kapeammaksi: repeamat eivat enaa kohtaa, mutta mikaan ei kaadu.
+    ('luukussa 7 alapala on eri levyinen',
+     'kalenteri.css',
+     '.paperi__arkki--ala{aspect-ratio:700/556;animation:paperiLiukuu .5s ease}',
+     '.paperi__arkki--ala{aspect-ratio:700/556;animation:paperiLiukuu .5s ease;width:70%}'),
+
     ('luukussa 7 paperi on taas CSS-laatikko',
      'tehtavat.js',
-     "    pinta.style.backgroundImage = 'url(\"' + PAPERI_KUVA + '\")';",
+     "    pinta.style.backgroundImage = 'url(\"' + kuva + '\")';",
      "    pinta.style.background = '#fdf8ec';"),
 
     ('luukussa 8 ei voi raahata',

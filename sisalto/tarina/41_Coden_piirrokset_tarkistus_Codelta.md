@@ -60,24 +60,24 @@ laatikko tai alusta, joka pitää kuvia sisällään; se ei esitä mitään esin
 | 5 | täytteet, pohja | kuvat | — |
 | 6 | **säiliön kansi** (`.sailio__kansi`) | odottaa kuvaa `door_06_kansi.png`; liukuväri siihen asti | 🟡 **tilattu 3.12., kytketty** |
 | 6 | säiliö (`.sailio`), tomaatit | kehys; `tayte-02.webp` | — |
-| 7 | paperi ja sen rivit (`.paperi`) | `luukku-07-paperi.webp`, rivit mitatuilla viivoilla | ✅ 3.12.2026 |
+| 7 | paperi ja sen rivit (`.paperi`) | `luukku-07-paperi-yla.webp` + `-ala.webp`, vaakarepeämä (P53) | ✅ 3.12.2026 |
 | 7 | kappalekuva, löytöpisteet | `luukku-07.webp`; piirros (harkittava) | — |
 | 8 | pizza ja sen palat (`.jako`) | `luukku-08-pala.webp`, alfa rajaa palan; viiva ja kahva jäävät | ✅ 3.12.2026 |
-| 9 | **hylly** (`.hylly`) | **piirros:** pyöristetty beige pinta | 🟡 ennen 9.12. |
+| 9 | hylly (`.hylly`) | kehys — ei esitä esinettä (**P54**, ei kuvatilausta) | — |
 | 9 | sienet, kuivunut sieni, minipohjat | `tayte-08.webp`, `luukku-09-kuivunut.webp`, `pizzapohja-tyhja.webp` | — |
 | 10 | täytteet, pohjat, valmis pizza | kuvat | — |
 | 11 | vaa'an jalusta ja vipu, täytteet | `luukku-11-jalusta.webp`, `luukku-11-vipu.webp`, täytekuvat | — |
 | 11 | vaa'an kupit (`.vaaka__kuppi`) | kehys *(ei piirros — ks. §5)* | — |
 | 12 | venttiilin runko ja vipu | `luukku-12-runko.webp`, `luukku-12-vipu.webp` | — |
 | 13 | — (pelkkä valintatehtävä) | — | — |
-| 14 | **aikajanan paikat** (`.aikajana__paikka`) | **piirros:** katkoviivalaatikko | 🔴 ennen 14.12. |
+| 14 | aikajanan paikat (`.aikajana__paikka`) | käyttöliittymä — katkoviiva sanoo «tähän tulee jotain» (**Marko 3.12.**) | — |
 | 14 | **puuttuvan kuvan paikka** (`.kuvapuuttuu`) | **piirros:** liukuväri | poistuu kuvien myötä |
 | 14 | 4 valokuvaa + pahvinkulma | **puuttuu** (`door_14_kuva_1…4.png`) | 🔴 kuvatilaus |
-| 15 | **lautanen** (`.lautanen`) | **piirros:** katkoviivaympyrä | 🔴 ennen 15.12. |
+| 15 | lautanen (`.lautanen`) | käyttöliittymä — sama katkoviivakuvio (**Marko 3.12.**) | — |
 | 15 | **pöytä ja kiilat** (`.poyta`, `kiilakuva()`) | **piirros:** SVG | 🔴 ennen 15.12. (P46) |
 | 16 | reseptilehti | `luukku-16-resepti.webp` | — |
 | 16 | reseptin palat (`.resepti__palakuva`) | **rajaus reseptikuvasta** — sallittu (7b) | — |
-| 16 | **reseptin aukko** (`.resepti__aukko`) | **piirros:** tasavärinen laatikko | 🟡 ennen 16.12. |
+| 16 | **reseptin aukko** (`.resepti__aukko`) | korjataan himmeällä reseptikuvalla, ei uutta piirrosta (**P54**) | 🟡 ennen 16.12. |
 | 17 | täytteet | kuvat | — |
 | 18 | **säkin runko ja auki-tila** | **puuttuu** (`door_18_sakki.png`, `door_18_sakki_auki.png`) | 🔴 kuvatilaus |
 | 18 | pizzapohjat | kuvat | — |
@@ -85,10 +85,10 @@ laatikko tai alusta, joka pitää kuvia sisällään; se ei esitä mitään esin
 | 19 | täytteet, pohja | kuvat | — |
 | 20 | täytteet, pohjat | kuvat | — |
 | 21 | **hyllylauta** (`.hyllyt__hylly`) | **piirros:** `background:#d8894…` + ruskea alareuna | 🔴 ennen 21.12. |
-| 21 | **hyllypaikat** (`.hyllyt__paikka`) | **piirros:** katkoviivalaatikko | 🔴 ennen 21.12. |
+| 21 | hyllypaikat (`.hyllyt__paikka`) | käyttöliittymä — sama katkoviivakuvio (**Marko 3.12.**) | — |
 | 22 | — (tehtäväalueella ei grafiikkaa) | — | luvut yhä päättämättä |
 | 23 | 6 todistekuvaa | `luukku-09/11/15/16/18/19.webp` | — |
-| 23 | **todistelokero** (`.todisteet__lokero`) | **piirros:** katkoviivalaatikko | 🟡 ennen 23.12. |
+| 23 | todistelokero (`.todisteet__lokero`) | käyttöliittymä — sama katkoviivakuvio (**Marko 3.12.**) | — |
 | 24 | täytteet, pohjat, valmis pizza | kuvat | — |
 
 ---

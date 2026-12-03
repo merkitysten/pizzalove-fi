@@ -3350,18 +3350,57 @@ function koeAjo() {
     var rekiOsa = sisus.querySelector('.reki');
     var valittuja = sisus.querySelectorAll('.tayte--valittu').length;
 
-    /* ⚠️ EI PIIRRETTYA GRAFIIKKAA (P47, 100 % saanto). Luukun 7 paperi oli
-       3.12.2026 asti CSS-laatikko (`background:#fdf8ec` + katkoviivareunus);
-       nyt se on `door_07_paperi.webp` kahtena arkkina. Vaite mittaa BOTH:
-       arkkeja on, ja niilla on taustakuva — pelkka arkkien lukumaara olisi
-       mennyt lapi myos tyhjilla laatikoilla. */
+    /* ⚠️ EI PIIRRETTYA GRAFIIKKAA (P47) JA VAAKAREPEAMA (P53). Luukun 7
+       paperi oli 3.12.2026 aamulla CSS-laatikko ja illalla sama kuva
+       PEILATTUNA rinnalle; molemmat olivat vaarin. Kolme vaitetta, koska
+       kolme eri asiaa voi menna rikki erikseen:
+         1. arkki on kuva eika laatikko
+         2. arkilla itsellaan ei ole piirrettya taustaa
+         3. ⛔ mikaan pala ei ole peilattu — peilaus palaisi siina
+            hetkessa, kun joku «siistii» CSS:n takaisin yhteen kuvaan,
+            eika se nay mistaan muusta kuin tasta. */
     var paperiArkki = sisus.querySelector('.paperi__arkki .paperi__pinta');
     if (paperiArkki && !nyky.paperiMitattu) {
       nyky.paperiMitattu = true;
-      vaite(/luukku-07|door_07/.test(getComputedStyle(paperiArkki).backgroundImage),
+      vaite(/luukku-07/.test(getComputedStyle(paperiArkki).backgroundImage),
             'luukku ' + paiva + ': paperi ei ole kuva (P47)');
       vaite(getComputedStyle(paperiArkki.parentNode).backgroundImage === 'none',
             'luukku ' + paiva + ': arkilla on koodilla piirretty tausta (P47)');
+      var peilattuja = 0;
+      Array.prototype.forEach.call(sisus.querySelectorAll('.paperi__pinta'),
+        function (x) {
+          var m = getComputedStyle(x).transform;
+          if (m !== 'none' && m.indexOf('-1') >= 0) peilattuja++;
+        });
+      vaite(peilattuja === 0,
+            'luukku ' + paiva + ': paperin pala on peilattu (P53 kieltaa)');
+    }
+
+    /* ⚠️ REPEAMAT KOHTAAVAT VAIN SAMALLA LEVEYDELLA JA SAMASSA
+       X-KOHDASSA (P53). Palat ovat kaksi eri kuvaa samasta lahdekuvasta,
+       joten kapeampi tai eri tavalla keskitetty alapala nayttaa silta kuin
+       lappu olisi revitty kahdesta eri paperista — eika se kaada mitaan.
+       Rako saa olla 0–4 px; negatiivinen tarkoittaa paallekkain. */
+    var arkit = sisus.querySelectorAll('.paperi__arkki');
+    if (arkit.length >= 2 && !nyky.paperiLiitosMitattu) {
+      nyky.paperiLiitosMitattu = true;
+      /* ⚠️ ASETTELU, EI ANIMAATION HETKI. `getBoundingClientRect` antaa
+         liukuvalle alapalalle sen hetkisen `translateY`:n, ja ensimmainen
+         versio tasta vaitteesta mittasi juuri sen: − 14 px, eli «palat
+         ovat paallekkain», vaikka ne asettuvat tasan vierekkain. `offset*`
+         ei nae muunnoksia, joten se mittaa sen mihin palat jaavat. */
+      var yla = { left: arkit[0].offsetLeft, width: arkit[0].offsetWidth,
+                  bottom: arkit[0].offsetTop + arkit[0].offsetHeight };
+      var ala = { left: arkit[1].offsetLeft, width: arkit[1].offsetWidth,
+                  top: arkit[1].offsetTop };
+      vaite(Math.abs(yla.left - ala.left) < 1 && Math.abs(yla.width - ala.width) < 1,
+            'luukku ' + paiva + ': paperin palat eivat ole samassa linjassa ('
+            + Math.round(yla.left) + '/' + Math.round(yla.width) + ' vs. '
+            + Math.round(ala.left) + '/' + Math.round(ala.width) + ')');
+      var rako = ala.top - yla.bottom;
+      vaite(rako >= -1 && rako <= 4,
+            'luukku ' + paiva + ': repeamien valissa ' + Math.round(rako)
+            + ' px (sallittu 0–4)');
     }
 
     if (pisteet.length) {
