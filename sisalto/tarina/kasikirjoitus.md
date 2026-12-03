@@ -642,7 +642,7 @@ Ja miksi kala on niin loukkaantunut?
 
 *Avaa huominen luukku.*
 
-## 11. joulukuuta – Mittaustulos: nolla
+## 11. joulukuuta – Kaikkea ei voi punnita
 
 PIZZ-0 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.
 

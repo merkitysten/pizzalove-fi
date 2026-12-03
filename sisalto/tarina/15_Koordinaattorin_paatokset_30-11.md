@@ -530,6 +530,8 @@ Ongelma: tehtävän paperi (keltainen, 5 viivaa, oikea reuna revitty, toinen puo
 
 - **Värityskuvat puhtaaksi mustavalkoiseksi (Marko 4.12. klo 0.21: tuloste suttuinen, erityisesti viirin «Every Pizza Counts»).** Syy: tulostuskuva `iso-NN.webp` oli häviöllinen webp (laatu 80), joka sotkee ohuet viivat ja pienen tekstin, ja harmaat reunapikselit harmaantuivat tulostimessa. Korjaus (koordinaattori): kaikki 24 arkkia kynnystetty puhtaaksi mustaksi ja valkoiseksi; `iso-NN.webp` nyt **häviötön** ja täysi 300 dpi (2480 × 3508, noin 60–80 kt, pienempi kuin ennen); PDF:t 1-bittisiä. Esikatselut ennallaan (ruutu). Codelle: ei muutoksia koodiin, jos tulostus käyttää `iso-NN.webp`:tä leveyden mukaan skaalattuna; tarkista, ettei koodi oleta 2000 px leveyttä. `varityskuva.py` tekee jatkossa saman kynnystyksen.
 
+**P56. Luukun 11 nimi on «Kaikkea ei voi punnita» (Marko 4.12. klo 0.22).** Korvaa «Mittaustulos: nolla» (josta olisi tullut «Luukku 11: Mittaustulos: nolla»). Nimi viittaa Basson repliikkiin «Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa» ja PIZZ-0:n ilonmittaukseen. Päivitetty: `kasikirjoitus.md` (+ kalenterikansion 01_Kasikirjoitus_v2.md), värityskuva 11 (julkinen ja docs), lukukäsikirjoitus oli jo oikein. **Codelle:** aja `tarina.py` ja `rakenna.py`, jotta `tarina.js`:n otsikko vaihtuu; tarkista myös `tehtavat-en.json`/englanninkielinen otsikko, jos sellainen on.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
