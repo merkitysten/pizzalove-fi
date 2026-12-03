@@ -532,6 +532,16 @@ Ongelma: tehtävän paperi (keltainen, 5 viivaa, oikea reuna revitty, toinen puo
 
 **P56. Luukun 11 nimi on «Kaikkea ei voi punnita» (Marko 4.12. klo 0.22).** Korvaa «Mittaustulos: nolla» (josta olisi tullut «Luukku 11: Mittaustulos: nolla»). Nimi viittaa Basson repliikkiin «Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa» ja PIZZ-0:n ilonmittaukseen. Päivitetty: `kasikirjoitus.md` (+ kalenterikansion 01_Kasikirjoitus_v2.md), värityskuva 11 (julkinen ja docs), lukukäsikirjoitus oli jo oikein. **Codelle:** aja `tarina.py` ja `rakenna.py`, jotta `tarina.js`:n otsikko vaihtuu; tarkista myös `tehtavat-en.json`/englanninkielinen otsikko, jos sellainen on.
 
+**P57. Lisätehtävä näkyväksi kortiksi, ja holvin avautuminen jää näkyviin (Marko 4.12. klo 0.37–0.39, puhelin). Luukku 4 heti, muut ennen omaa päiväänsä.**
+Marko ei huomannut lisätehtävää: kermanvärinen pilleri «Lisätehtävä: Avaa pizzaholvi» hukkuu, silmä hyppää värityskuvaan, eikä napista näe, mitä siinä tehdään.
+1. **Lisätehtäväkortti napin tilalle** (sama komponentti kaikkiin lisätehtäviin): kerma kortti kultareunuksella (kuten 34_:n kortit). Vasemmalla pieni kuva (noin 72–96 px), oikealla kertojan houkuttelulause ja sen alla **päänappi** (kultainen pilleri). Lisätehtävä on luukun loppuosan ainoa uusi asia, joten sen nappi on päänappi; «Tulosta» ja «Sulje luukku» ovat kortin alla nykyisessä tyylissään. Järjestys: kuittaus → lisätehtäväkortti → värityskuva → Tulosta / Sulje luukku.
+   - **Luukku 4:** kuva `kuvat/luukku-04-nuppi.webp`. Lause «Pizzamiljonääri unohti holvin koodin. Osaatko sinä avata sen?» Nappi «Avaa holvi».
+   - **Luukku 1:** kuva jokin `kuvat/kivi-NN-palava.webp` (tai kolme pientä kiveä rinnakkain). Lause «Tehtaaseen on piiloutunut kymmenen valokiveä. Löydätkö ne kaikki?» Nappi «Etsi valokivet».
+   - **Luukku 24 (reki) ja muut tulevat lisätehtävät:** kuva rajauksena luukun omasta kuvituksesta (7b), lause ja nappi koordinaattorilta, kun luukku lukitaan.
+   - Kevyt kimallus kortin reunaan noin 2 s kortin ilmestymisen jälkeen (sama tyyli kuin päivän luukun kimallus), `prefers-reduced-motion`: ei animaatiota. Ei ääntä.
+   - Tekstit `tehtavat.json`:iin lisätehtävän kenttiin (`korttiKuva`, `korttiLause`, `korttiNappi`) ja vastaavat englanniksi.
+2. **Holvin avautuminen ei saa kadota ajastimella.** Nyt `TEHTAVAT.lukko` → `avaa()` kutsuu `setTimeout(valmis, 2200)`, ja avattu holvi (`luukku-04-auki.webp`) ja repliikit katoavat 2,2 s:ssa. Sama sääntö kuin jälkeen-kuvassa (E5): **ei ajastinta.** Avattu holvi ja pizzamiljonäärin ja Basson repliikit jäävät näkyviin, ja niiden alle tulee päänappi «Jatka»; vasta siitä kuittaus «Avasit pizzaholvin.». Tarkista sama kaikista tehtävistä, joissa lopputulos näytetään ja sitten jatketaan ajastimella (esim. luukun 18 säkki): lopputulos jää, kunnes lapsi jatkaa.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
