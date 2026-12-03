@@ -150,10 +150,11 @@ Kiireysjärjestyksessä. **Mitään ei piirretä tilalle odotellessa** (P47 C).
 | mihin mennessä | luukku | mitä tarvitaan |
 |---|---|---|
 | **6.12.** | 6 | **Säiliön kansi** omana kuvanaan (liukuu alas, joten se on oma kuvansa säiliöstä). Säiliö itse voi jäädä kehykseksi tai tulla samalla. |
-| 7.12. | 7 | `door_07_paperi.png` (P46, jo tilattu) |
-| 8.12. | 8 | `door_08_pala.png` (P46, jo tilattu) |
+| 7.12. | 7 | ⚠️ **EI OLE KUVATILAUS.** `door_07_paperi.png` on ollut levyllä 2.12. alkaen; se on vain kytkemättä (`tehtavat.json`issa ei ole kenttää, joten `tarina.py` ei muunna sitä). Coden työtä. |
+| 8.12. | 8 | ⚠️ **EI OLE KUVATILAUS.** `door_08_pala.png` on ollut levyllä 2.12. alkaen, kytkemättä. Coden työtä — sama kuva myös luukun 15 kiiloihin. |
+| 9.12. | 9 | **Hylly** (`.hylly`, nyt pyöristetty beige pinta). ⚠️ Tämä puuttui tästä taulukosta ensimmäisessä versiossa, vaikka luukkutaulukko merkitsi sen 🟡 ennen 9.12. |
 | 14.12. | 14 | `door_14_kuva_1…4.png` + pahvinkulma (jo tilattu); lisäksi päätös aikajanan paikoista |
-| 15.12. | 15 | lautanen (jo listalla); kiiloihin `door_08_pala.png` |
+| 15.12. | 15 | **lautanen** (`.lautanen`) tarvitaan; kiiloihin `door_08_pala.png`, joka on jo levyllä |
 | 16.12. | 16 | reseptin aukko — tai päätös, että aukko saa olla tasaväri |
 | 18.12. | 18 | `door_18_sakki.png`, `door_18_sakki_auki.png` (jo tilattu) |
 | 19.12. | 19 | `door_19_sydanpohja.png` (jo tilattu) |
