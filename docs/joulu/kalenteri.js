@@ -1234,17 +1234,24 @@ function lisaaVuoro(o) {
   var apu = document.createElement('div');
   apu.className = 'vuoro__apu';
   var nappi = document.createElement('button');
-  nappi.className = 'nappi nappi--kevyt';
-  nappi.textContent = 'Näytä, miten tarina jatkuu';
-  nappi.addEventListener('click', function () {
-    /* ⚠️ AVUSTETTU ETENEMINEN EI SAA SANOA, ETTÄ LAPSI TEKI SEN. Kuittaus
-       «Kolme pizzaa koossa.» luki samalla tavalla riippumatta siitä, kokosiko
-       lapsi ne vai näytettiinkö ne hänelle. `kuittausApu` kertoo, kuka teki. */
+  /* ⚠️ TOISSIJAINEN NAPPI, EI TEKSTILINKKI (P51, Marko 3.12.2026).
+     Tässä oli `nappi--kevyt` eli alleviivattu tekstilinkki, ja
+     tyylisäännöt sanovat sen nyt itse: tehtävän ohitus ei ole
+     tekstilinkki. Nimi myös kertoo mitä nappi tekee — «Näytä, miten
+     tarina jatkuu» lupasi katselua, vaikka se ohittaa tehtävän. */
+  nappi.className = 'nappi nappi--toinen';
+  nappi.textContent = 'Ohita tehtävä';
+
+  /* ⚠️ AVUSTETTU ETENEMINEN EI SAA SANOA, ETTÄ LAPSI TEKI SEN. Kuittaus
+     «Kolme pizzaa koossa.» luki samalla tavalla riippumatta siitä, kokosiko
+     lapsi ne vai näytettiinkö ne hänelle. `kuittausApu` kertoo, kuka teki. */
+  function ohita() {
     // ⚠️ Tämä on laskurin pedagogisesti kiinnostavin luku: se kertoo,
     //    kuinka moni lapsi ei päässyt tehtävästä omin avuin.
     if (nyky) laske('apu-' + nro(nyky.luukku.paiva));
     vuoroValmis(kaari, o.kuittausApu || o.kuittaus);
-  });
+  }
+  nappi.addEventListener('click', function () { ohitusVarmistus(nappi, ohita); });
   apu.appendChild(nappi);
   kaari.appendChild(apu);
 
@@ -1269,6 +1276,93 @@ function lisaaVuoro(o) {
     }
     vuoroValmis(kaari, kuittaus, kuvaus);
   }, apuvalineet());
+}
+
+/* ⚠️ OHITUS KYSYY VARMISTUKSEN POKSIN SUULLA (P52, Marko 3.12.2026).
+   Ohitus on yhden napautuksen paassa keskella tehtavaa, ja se vie lapselta
+   sen mita han oli juuri tekemassa. Varmistus ei ole varoitus: ei punaista,
+   ei huutomerkkia, ei aanta — Poksi kysyy, ja paanappi vie TAKAISIN
+   tehtavaan. Laskuri `ohitus-peruttu-NN` kertoo, montako avasi kortin ja
+   palasi, eli pysayttaako varmistus vahinkopainalluksia.
+
+   ⚠️ KORTTI MENEE `arkki`-DIALOGIIN, EI `body`YN. Sama syy kuin
+   muutoshetkella: `showModal()` nostaa dialogin selaimen YLIMPAAN
+   KERROKSEEN, jonka yli `z-index` ei ylla, joten bodyyn lisatty peite jaisi
+   luukun alle eika nakyisi lainkaan.
+
+   ⛔ Ala sulje korttia ohituksen jalkeen vasta `vuoroValmis`in sisalla:
+   kortti on peite, ja se on poistettava ENNEN kuin nakyma vierittyy
+   kuittaukseen. */
+function ohitusVarmistus(lahde, ohita) {
+  var rauhallinen = window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var peite = document.createElement('div');
+  peite.className = 'ohitus' + (rauhallinen ? ' ohitus--heti' : '');
+
+  var kortti = document.createElement('div');
+  kortti.className = 'ohitus__kortti';
+  kortti.setAttribute('role', 'dialog');
+  kortti.setAttribute('aria-modal', 'true');
+  kortti.setAttribute('aria-label', 'Hypätäänkö tämä yli?');
+
+  var kuva = document.createElement('img');
+  kuva.className = 'ohitus__kuva';
+  kuva.src = 'kuvat/poksi-kysyy.webp';
+  kuva.alt = '';
+  kortti.appendChild(kuva);
+
+  var teksti = document.createElement('p');
+  teksti.className = 'ohitus__teksti';
+  teksti.textContent = '– Hypätäänkö tämä yli? Tarina jatkuu silti.';
+  kortti.appendChild(teksti);
+
+  var napit = document.createElement('div');
+  napit.className = 'ohitus__napit';
+  /* Paanappi ensin ja oletusfokuksessa: helpoin teko on jatkaa. */
+  /* ⛔ EI `jatka`: tiedostossa on ylatason `function jatka()`, ja
+     paikallinen `var jatka` peittaisi sen koko tasta funktiosta. Sama
+     ansa on kirjattu `naytaJalkeen`in kohdalla, ja nimitormaysvartija
+     nappasi taman 4.12.2026. */
+  var jatkoNappi = document.createElement('button');
+  jatkoNappi.type = 'button';
+  jatkoNappi.className = 'nappi';
+  jatkoNappi.textContent = 'Kokeilen vielä';
+  var ohi = document.createElement('button');
+  ohi.type = 'button';
+  ohi.className = 'nappi nappi--toinen';
+  ohi.textContent = 'Ohita tehtävä';
+  napit.appendChild(jatkoNappi);
+  napit.appendChild(ohi);
+  kortti.appendChild(napit);
+  peite.appendChild(kortti);
+
+  var suljettu = false;
+  function poista() {
+    if (suljettu) return true;
+    suljettu = true;
+    document.removeEventListener('keydown', nappain);
+    if (peite.parentNode) peite.parentNode.removeChild(peite);
+    return false;
+  }
+  function peruuta() {
+    if (poista()) return;
+    if (nyky) laske('ohitus-peruttu-' + nro(nyky.luukku.paiva));
+    /* Tehtävä on ennallaan: kortti ei koskenut siihen. Fokus takaisin
+       siihen nappiin, josta lapsi tuli. */
+    if (lahde && lahde.focus) lahde.focus();
+  }
+  function nappain(e) { if (e.key === 'Escape') { e.preventDefault(); peruuta(); } }
+
+  jatkoNappi.addEventListener('click', peruuta);
+  ohi.addEventListener('click', function () {
+    if (poista()) return;
+    ohita();
+  });
+  peite.addEventListener('click', function (e) { if (e.target === peite) peruuta(); });
+  document.addEventListener('keydown', nappain);
+
+  arkki.appendChild(peite);
+  jatkoNappi.focus();
 }
 
 function vuoroValmis(kaari, kuittaus, teko) {
@@ -2043,6 +2137,7 @@ function koeAjo() {
   var pKoetut = tila.koetut.slice(), pAvatut = tila.avatut.slice(), pToive = tila.toive;
   var haku = par.get;
   par.get = function (k) { return k === 'kaikki' ? '1' : haku.call(par, k); };
+  var varmistusMitattu = false;
   T.luukut.forEach(function (l) {
     avaaLuukku(l.paiva);
     vaite(sisus.querySelectorAll('.tarina').length > 0,
@@ -2054,8 +2149,46 @@ function koeAjo() {
       if (v) {
         var napit = Array.prototype.slice.call(v.querySelectorAll('button'));
         vaite(napit.some(function (n) {
-          return n.textContent.indexOf('Näytä, miten tarina jatkuu') >= 0;
-        }), 'luukku ' + l.paiva + ': avustettu eteneminen puuttuu');
+          return n.textContent.indexOf('Ohita tehtävä') >= 0
+                 && n.classList.contains('nappi--toinen');
+        }), 'luukku ' + l.paiva + ': avustettu eteneminen puuttuu tai ei ole '
+            + 'toissijainen nappi (P51)');
+
+        /* ⚠️ P52: OHITUS KYSYY ENSIN. Mitataan kerran — kortti on sama
+           joka luukussa, ja peruutus palauttaa tehtävän koskemattomana,
+           joten tämä ei häiritse muuta kävelyä. */
+        if (!varmistusMitattu) {
+          var ohitusNappi = napit.filter(function (n) {
+            return n.textContent.indexOf('Ohita tehtävä') >= 0;
+          })[0];
+          if (ohitusNappi) {
+            varmistusMitattu = true;
+            ohitusNappi.click();
+            var kortti = document.querySelector('.ohitus');
+            vaite(!!kortti, 'luukku ' + l.paiva + ': ohitus ei kysy varmistusta (P52)');
+            if (kortti) {
+              var kuva = kortti.querySelector('img');
+              vaite(!!kuva && /poksi-kysyy/.test(kuva.getAttribute('src') || ''),
+                    'luukku ' + l.paiva + ': varmistuksessa ei ole Poksin kuvaa');
+              var kn = Array.prototype.slice.call(kortti.querySelectorAll('button'));
+              vaite(kn.length === 2, 'luukku ' + l.paiva
+                    + ': varmistuksessa ei ole kahta nappia (' + kn.length + ')');
+              vaite(kn[0] && !kn[0].classList.contains('nappi--toinen'),
+                    'luukku ' + l.paiva + ': varmistuksen ensimmäinen nappi ei ole päänappi');
+              vaite(kn[0] === document.activeElement,
+                    'luukku ' + l.paiva + ': varmistuksen päänappi ei ole fokuksessa');
+              /* ⛔ EI VAROITUSVAREJA: tama on kysymys, ei hairytys. */
+              var kt = (kortti.textContent || '').toLowerCase();
+              vaite(kt.indexOf('!') < 0 && kt.indexOf('varoitus') < 0,
+                    'luukku ' + l.paiva + ': varmistus varoittaa');
+              if (kn[0]) kn[0].click();
+              vaite(!document.querySelector('.ohitus'),
+                    'luukku ' + l.paiva + ': «Kokeilen vielä» ei sulje varmistusta');
+              vaite(!v.classList.contains('vuoro--tehty'),
+                    'luukku ' + l.paiva + ': «Kokeilen vielä» ohitti tehtävän');
+            }
+          }
+        }
       }
     }
     if (arkki.open) arkki.close();
@@ -4560,12 +4693,19 @@ function koeAjo() {
       tehty = true;
     }
     else if (nappi('Valmis')) { nappi('Valmis').click(); tehty = true; }
-    else if (uudet('.vuoro button').length === 1 && nappi('Näytä, miten')) {
+    else if (uudet('.vuoro button').length === 1 && nappi('Ohita tehtävä')) {
       // Vuoro, jossa ei ole muuta kuin avustettu eteneminen (luukut 8–24,
       // joiden oma tehtävä rakennetaan vasta myöhemmin). ⚠️ Ehto on
       // «yksi ainoa nappi» eikä «ei mitään klikattavaa», jotta luukun 6
       // animaation odottaminen ei hyppää avustettuun etenemiseen.
-      nappi('Näytä, miten').click(); tehty = true;
+      nappi('Ohita tehtävä').click();
+      /* ⚠️ NAPPI AVAA VARMISTUKSEN, EI OHITA (P52). Ilman tata askelta
+         kavelija jaisi kortin eteen eika luukku etenisi lainkaan. */
+      var vk = document.querySelector('.ohitus');
+      var vohi = vk && Array.prototype.slice.call(vk.querySelectorAll('button'))
+        .filter(function (b) { return b.textContent.indexOf('Ohita') >= 0; })[0];
+      if (vohi) vohi.click();
+      tehty = true;
     }
     // Jos mikään ei ollut napautettavissa, tehtävä odottaa omaa
     // animaatiotaan (luukku 6) — annetaan sen edetä ja kysytään uudelleen.

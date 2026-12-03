@@ -53,7 +53,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `14px` | 4 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
 | `15px` | 10 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
-| `15.5px` | 3 | `.koukku p`, `.koukku em`, `.tilaus__kuka` |
+| `15.5px` | 4 | `.koukku p`, `.koukku em`, `.tilaus__kuka` |
 | `16px` | 6 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
 | `17px` | 1 | `.tarina h3` |
 | `17.5px` | 1 | `.valikko h2` |
@@ -73,8 +73,8 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.lista__nappi--koettu` | `background: rgba(255,197,61,.2)` · `border-color: rgba(255,197,61,.5)` | — |
 | `.nappi` | `background: linear-gradient(180deg,#ffd36b,#e9a72a)` · `color: #2a1a08` · `border: 0` · `border-radius: 999px` · `box-shadow: none` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 14px 22px` · `min-height: 50px` | index.html, kalenteri.js, tehtavat.js |
 | `.nappi--iso` | — | index.html |
-| `.nappi--kevyt` | `background: none` · `color: #6b6257` · `border-radius: 8px` · `box-shadow: none` · `font-size: 13.5px` · `font-weight: 600` · `line-height: 1.3` · `padding: 12px 4px` · `min-height: 44px` | index.html, kalenteri.js, tehtavat.js |
-| `.nappi--toinen` | `background: transparent` · `color: #f6c862` · `border: 2px solid #d9a441` · `box-shadow: none` | index.html |
+| `.nappi--kevyt` | `background: none` · `color: #6b6257` · `border-radius: 8px` · `box-shadow: none` · `font-size: 13.5px` · `font-weight: 600` · `line-height: 1.3` · `padding: 12px 4px` · `min-height: 44px` | index.html, tehtavat.js |
+| `.nappi--toinen` | `background: transparent` · `color: var(--nappi-toinen-teksti,#f6c862)` · `border: 2px solid #d9a441` · `box-shadow: none` | index.html, kalenteri.js |
 | `.nappi--vaalea` | `background: #fff3d2` · `color: #6d4300` · `border: 2px solid #d9a441` · `box-shadow: 0 2px 0 rgba(217,164,65,.45)` · `font-weight: 800` | kalenteri.js |
 | `.saadin` | `background: none` · `color: #f6c862` · `border: 0` · `box-shadow: none` · `padding: 0` · `width: 44px` · `height: 44px` | kalenteri.js, tehtavat.js |
 | `.saadin--pois` | `color: #8d7a52` | — |

@@ -270,7 +270,7 @@ MUTAATIOT = [
 
     ('avustettu eteneminen katoaa',
      'kalenteri.js',
-     "  nappi.textContent = 'Näytä, miten tarina jatkuu';",
+     "  nappi.textContent = 'Ohita tehtävä';",
      "  nappi.textContent = 'Jatka';"),
 
     # Toinen 29.11. loytynyt oikea vika: lapsi valitsee toivepizzansa
@@ -485,6 +485,27 @@ MUTAATIOT = [
     # ⚠️ PEILAUS PALAISI SIINA HETKESSA, kun joku yhdistaa kaksi
     #    `.paperi__pinta`-saantoa yhdeksi — ja se nayttaisi oikealta, koska
     #    paperi on yha kuva. Vain vaakarepeama erottaa ne (P53).
+    # P51 (Marko 3.12.2026): tehtävän ohitus ei ole tekstilinkki vaan
+    # toissijainen nappi, ja nimi kertoo mita nappi tekee.
+    ('ohitus on taas alleviivattu tekstilinkki',
+     'kalenteri.js',
+     "  nappi.className = 'nappi nappi--toinen';",
+     "  nappi.className = 'nappi nappi--kevyt';"),
+
+    # P52: ohitus vie lapselta sen mita han oli juuri tekemassa, ja se on
+    # yhden napautuksen paassa keskella tehtavaa.
+    ('ohitus ei kysy varmistusta',
+     'kalenteri.js',
+     "nappi.addEventListener('click', function () { ohitusVarmistus(nappi, ohita); });",
+     "nappi.addEventListener('click', ohita);"),
+
+    # Paanappi vie TAKAISIN tehtavaan; jos jarjestys kaantyy, helpoin teko
+    # on ohittaa.
+    ('varmistuksen napit vaarin pain',
+     'kalenteri.js',
+     "  napit.appendChild(jatkoNappi);\n  napit.appendChild(ohi);",
+     "  napit.appendChild(ohi);\n  napit.appendChild(jatkoNappi);"),
+
     # P50 kohta 2 (Marko 3.12.2026): koottu pizza oli yhtenainen kuva,
     # eika lapsi nahnyt mista paloista han sen kokosi.
     ('luukun 4 pizzan palat sulautuvat taas yhteen',

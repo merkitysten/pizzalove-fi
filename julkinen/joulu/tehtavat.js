@@ -17,8 +17,10 @@
      3. Ei arvioida vastausta, joka voi olla mikä tahansa. «Hyvä.» kaikille
         valinnoille ei kerro mitään — ja silti se kuulostaa arvosanalta.
 
-   Maailma reagoi, ja lapsi näkee seurauksen. «Näytä, miten tarina jatkuu»
-   on aina tarjolla samanarvoisena — sen piirtää kalenteri.js. */
+   Maailma reagoi, ja lapsi näkee seurauksen. «Ohita tehtävä» on aina
+   tarjolla samanarvoisena — sen piirtää kalenteri.js. ⚠️ Nimi oli
+   «Näytä, miten tarina jatkuu» 3.12.2026 asti (P51): se lupasi katselua,
+   vaikka nappi ohittaa tehtävän. */
 (function () {
 'use strict';
 

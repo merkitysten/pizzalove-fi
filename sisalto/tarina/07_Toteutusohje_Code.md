@@ -14,7 +14,7 @@ Kirjoittanut Claude (projektin koordinaattori) 29.11.2026. Marko hyväksyy kaike
 1. **Tausta:** vaakasuuntainen pelilauta vaihtuu 2:3-pystykuvaan, joka vaihtuu viidessä vaiheessa (`kuvitukset/01_…`–`05_…`). Vaihe vaihtuu tarinallisen käänteen jälkeen kuvakäsikirjoituksen mukaan: vaihe 2 luukun 8 lapsen vuoron jälkeen, vaihe 3 luukun 17 jälkeen, vaihe 4 luukun 20 jälkeen ja vaihe 5 luukun 24 jälkeen. Vaihe 4 on vielä tekeillä; käytä vaihetta 3, kunnes se tulee.
 2. **Numerokenttä ja oikein/väärin-tarkistus poistuvat.** Tilalle tulevat luukkukohtaiset toiminnalliset tehtävät (alla). Kalenteri ei koskaan sano "väärin". Jos lapsen teko ei ratkaise tilannetta, maailma reagoi (vaaka ei tasapainotu, uuni ei vielä yski), ja lapsi voi kokeilla uudelleen.
 3. **Luukun rakenne:** tarina ennen → lapsen vuoro → tarina jälkeen. Jaa v2-käsikirjoitus `[[LAPSEN VUORO: …]]`-merkintöjen kohdalta. Luukuissa 2 ja 24 on kaksi vuoroa, joten niissä on kolme tarinaosaa. Merkinnän teksti on ohje sinulle, ei näytettävää tekstiä.
-4. **Tarinan jälkiosa näkyy vasta lapsen teon jälkeen.** Tarjolla on aina myös painike "Näytä, miten tarina jatkuu" (avustettu eteneminen). Sillä ei ole seurauksia: luukku merkitään koetuksi samalla tavalla.
+4. **Tarinan jälkiosa näkyy vasta lapsen teon jälkeen.** Tarjolla on aina myös painike **"Ohita tehtävä"** (avustettu eteneminen; nimi oli "Näytä, miten tarina jatkuu" 3.12.2026 asti, P51). Sillä ei ole seurauksia: luukku merkitään koetuksi samalla tavalla. Nappi on toissijainen nappi, ei tekstilinkki, ja se kysyy varmistuksen Poksin suulla (P52).
 5. **Ei aikapainetta, pisteitä, tuloslistoja eikä palkintomerkkejä.**
 
 ## Yhteiset ominaisuudet
