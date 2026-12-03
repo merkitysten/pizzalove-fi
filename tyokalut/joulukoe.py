@@ -93,6 +93,48 @@ def vaitteita(teksti):
 
 # ---------------------------------------------------------------- osa 1
 
+ARKKI_LEVEYS, ARKKI_KORKEUS = 2480, 3508   # A4 300 dpi:lla
+
+
+def arkkikoe(t):
+    """Onko varityskuvan PDF yha tulostuskelpoinen A4?
+
+    ⚠️ TASSA OLI TAVURAJA 50 000, JA SE VANHENI TARKOITUKSELLISESTA
+    MUUTOKSESTA. Kun varityskuvista tehtiin 1-bittisia (fe900bd, 4.12.2026),
+    neljan luukun PDF kevisi alle rajan — 44–49 kt — ja koe muuttui
+    punaiseksi vaikka jokainen tiedosto oli kunnossa: yksi sivu, yksi kuva,
+    2480 x 3508 px, kuvavirta 98 % tiedostosta. Ne ovat pienempia vain
+    siksi, etta viivapiirroksessa on vahemman mustaa.
+
+    ⛔ Rajan laskeminen olisi ollut vaimennin: seuraava pakkauksen parannus
+    olisi vienyt sen uudelleen. Siksi koe kysyy nyt sita mika merkitsee —
+    onko arkki A4 300 dpi:lla ja onko kuva siina — eika sita montako tavua
+    se sattuu olemaan. Tavuraja jaa vain tyngan tunnistamiseen (tyhja A4
+    on 1-bittisena pari kiloa; pienin aito on 44 kt).
+    """
+    nimi = os.path.basename(t)
+    if not os.path.exists(t):
+        return [nimi + ' puuttuu']
+    d = open(t, 'rb').read()
+    virheet = []
+    if len(d) < 15000:
+        virheet.append('%s on vain %d tavua — tynka' % (nimi, len(d)))
+    sivut = len(re.findall(rb'/Type\s*/Page[^s]', d))
+    if sivut != 1:
+        virheet.append('%s: %d sivua, pitaisi olla 1' % (nimi, sivut))
+    if not re.search(rb'/Subtype\s*/Image', d):
+        virheet.append('%s: arkissa ei ole kuvaa lainkaan' % nimi)
+    lev = re.search(rb'/Width\s+(\d+)', d)
+    kor = re.search(rb'/Height\s+(\d+)', d)
+    if not lev or not kor:
+        virheet.append('%s: kuvan kokoa ei loydy' % nimi)
+    elif int(lev.group(1)) != ARKKI_LEVEYS or int(kor.group(1)) != ARKKI_KORKEUS:
+        virheet.append('%s: kuva on %s x %s, pitaisi olla %d x %d (A4 300 dpi)'
+                       % (nimi, lev.group(1).decode(), kor.group(1).decode(),
+                          ARKKI_LEVEYS, ARKKI_KORKEUS))
+    return virheet
+
+
 def osa1():
     virheet = []
     aja = [sys.executable, os.path.join(TANNE, 'tarina.py'), '--vain-tarkista']
@@ -163,17 +205,43 @@ def osa1():
     puuttuu = []
     for i in range(1, 25):
         n = '%02d' % i
-        for nimi, raja in (('luukku-%s.pdf' % n, 50000),
-                           ('esikatselu-%s.webp' % n, 3000),
+        for nimi, raja in (('esikatselu-%s.webp' % n, 3000),
                            ('iso-%s.webp' % n, 20000)):
             t = os.path.join(vk, nimi)
             if not os.path.exists(t):
                 puuttuu.append(nimi + ' puuttuu')
             elif os.path.getsize(t) < raja:
                 puuttuu.append('%s on vain %d tavua' % (nimi, os.path.getsize(t)))
+        puuttuu += arkkikoe(os.path.join(vk, 'luukku-%s.pdf' % n))
     if puuttuu:
         virheet.append('varityskuvat (P46): ' + ', '.join(puuttuu[:6])
                        + (' (+%d muuta)' % (len(puuttuu) - 6) if len(puuttuu) > 6 else ''))
+
+    # ⚠️ P55 · LUUKUN TUNNISTE VARITYSKUVASIVULLA. Tama on LAHDEKOE eika
+    # selainmittaus, ja se on tietoinen valinta: `aja_sivu` lataa aina
+    # `index.html`, eika varityskuvasivulla ole omaa itsetestia. Luukun
+    # sisalla oleva varityskuvalaatikko mitataan osassa 2; tama sivu on
+    # vanhemman sivu, ja staattinen koe on sille oikea taso. ⛔ Ala lue
+    # tata todisteeksi siita etta sivu nayttaa oikein.
+    vks = os.path.join(SIVU, 'varityskuvat.html')
+    if os.path.exists(vks):
+        t = open(vks, encoding='utf-8').read()
+        if "'. joulukuuta'" in t:
+            virheet.append('varityskuvasivu (P55): luukkulistassa on yha '
+                            'paivamaara «N. joulukuuta» tunnisteena')
+        if "'Luukku ' + l.paiva" not in t:
+            virheet.append('varityskuvasivu (P55): luukkulista ei rakenna '
+                            'tunnistetta «Luukku N»')
+        # ⚠️ VAIN `.vk__nro`-SAANTO, EI KOKO TIEDOSTO. Ensimmainen versio
+        # etsi hexia `#a2947c` mista tahansa, ja se halytti sivun kolmesta
+        # muusta vaimeasta tekstista (paluulinkki, pdf-huomio, tulossa-rivi)
+        # jotka ovat oikein. Vaara halytys opettaa ohittamaan halytykset.
+        saanto = re.search(r'\.vk__nro\{([^}]*)\}', t)
+        if not saanto:
+            virheet.append('varityskuvasivu (P55): `.vk__nro`-saantoa ei loydy')
+        elif 'color:#f6c862' not in saanto.group(1).replace(' ', ''):
+            virheet.append('varityskuvasivu (P55): tunniste ei ole kultainen: '
+                            + saanto.group(1).strip())
 
     print('Osa 1 · data: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:
@@ -642,6 +710,38 @@ MUTAATIOT = [
      'tarina.js',
      'Sen kainalossa näytti olevan paperikäärö.',
      'Sen kainalossa näytti olevan paperikäärö.</p><p><em>Tunnetila: koe</em>'),
+
+    # P55 · luukun tunniste. Kolme eri vikaa: tunniste katoaa, paivamaara
+    # palaa otsikkoon, ja tunniste on luettavissa vain tummalla pohjalla.
+    ('luukun tunniste katoaa otsikosta',
+     'kalenteri.js',
+     "tunnus.className = 'luukkutunnus';",
+     "tunnus.className = 'luukkutunnus-ei';"),
+
+    ('paivamaara palaa luukun otsikkoon',
+     'kalenteri.js',
+     "tunnus.textContent = 'Luukku ' + l.paiva + ':';",
+     "tunnus.textContent = l.paiva + '. joulukuuta:';"),
+
+    # ⚠️ Tama on se mutaatio, jonka takia kontrastiväite on olemassa: kirkas
+    # kulta on taysin kelvollista CSS:aa ja nayttaa koodissa oikealta.
+    ('tunniste maalataan kirkkaalla kullalla vaalealle arkille',
+     'kalenteri.css',
+     '.luukkutunnus{color:var(--kulta-tumma);font-weight:800}',
+     '.luukkutunnus{color:var(--kulta);font-weight:800}'),
+
+    ('tunnisteelle palaa taustalaatikko',
+     'kalenteri.css',
+     '.luukkutunnus{color:var(--kulta-tumma);font-weight:800}',
+     '.luukkutunnus{color:var(--kulta-tumma);font-weight:800;background:#efe6d8}'),
+
+    # ⚠️ TAMA ON SE VIKA, JONKA P55 ITSE TEKI. Palkissa oli kaksi lasta, ja
+    # `space-between` tyonsi kytkimet oikeaan reunaan. Kun paivalappu
+    # poistui, ainoa lapsi jai rivin alkuun — mitattuna x=28 ja x=78.
+    ('kytkimet valuvat ylapalkin vasempaan reunaan',
+     'kalenteri.css',
+     '.ylapalkki{display:flex;align-items:center;justify-content:flex-end;',
+     '.ylapalkki{display:flex;align-items:center;justify-content:space-between;'),
 ]
 
 
@@ -804,13 +904,47 @@ def osa4():
             kuvia = len(re.findall(rb'/Subtype\s*/Image', raaka))
             if sivut != 1:
                 virheet.append('varityskuva tulostuu %d sivulle, ei yhdelle' % sivut)
-            if kuvia < 1:
-                virheet.append('tulostetussa arkissa ei ole kuvaa lainkaan')
-            # Arkki on 2 000 px leveä webp; alle 300 kt tarkoittaisi, etta
-            # kuvaa ei upotettu vaan tulostui jotain muuta.
-            if len(raaka) < 300 * 1024:
-                virheet.append('tulostettu arkki on vain %d kt — kuva ei upottunut'
+            if kuvia != 1:
+                virheet.append('tulostetussa arkissa on %d kuvaa, pitaisi olla 1'
+                               % kuvia)
+            # ⚠️ TASSA OLI RAJA 300 kt, JA SE VANHENI SAMASTA SYYSTA KUIN
+            # `arkkikoe`n 50 000: varityskuvista tehtiin 1-bittisia
+            # (fe900bd), ja tulostettu arkki keveni 260 kt:hon. Tiedosto oli
+            # joka mitalla kunnossa. Tavuraja jaa vain tyngan tunnistamiseen,
+            # ja se mita raja oikeasti yritti sanoa — «kuva upottui» — on nyt
+            # omana vaitteenaan alempana.
+            if len(raaka) < 50 * 1024:
+                virheet.append('tulostettu arkki on vain %d kt — tynka'
                                % (len(raaka) // 1024))
+            lev = re.search(rb'/Width\s+(\d+)', raaka)
+            kor = re.search(rb'/Height\s+(\d+)', raaka)
+            if not lev or not kor:
+                virheet.append('tulostetun arkin kuvan kokoa ei loydy')
+            elif (int(lev.group(1)) != ARKKI_LEVEYS
+                  or int(kor.group(1)) != ARKKI_KORKEUS):
+                virheet.append('tulostettu kuva on %s x %s, pitaisi olla %d x %d '
+                               '(A4 300 dpi)'
+                               % (lev.group(1).decode(), kor.group(1).decode(),
+                                  ARKKI_LEVEYS, ARKKI_KORKEUS))
+            mb = re.search(rb'/MediaBox\s*\[([^\]]*)\]', raaka)
+            if not mb:
+                virheet.append('tulostetulla sivulla ei ole MediaBoxia')
+            else:
+                luvut = [float(x) for x in mb.group(1).split()]
+                if (len(luvut) != 4 or abs(luvut[2] - 595) > 2
+                        or abs(luvut[3] - 842) > 2):
+                    virheet.append('tulostettu sivu ei ole A4: MediaBox %s'
+                                   % mb.group(1).decode().strip())
+            # ⚠️ TAMA ON SE VAITE, JOKA TARKOITTAA «KUVA UPOTTUI». Arkin oma
+            # kuvavirta on kunnossa ollessaan lahes koko tiedosto (mitattu
+            # 4.12.2026: 265 102 / 266 844 = 99,3 %). Jos tulostuu jotain
+            # muuta — kalenterin nakyma — kuva on pieni osa isompaa PDF:aa.
+            virrat = [int(x) for x in re.findall(rb'/Length\s+(\d+)', raaka)]
+            osuus = (max(virrat) / float(len(raaka))) if virrat else 0
+            if osuus < 0.9:
+                virheet.append('arkin kuva on vain %.0f %% tulostetusta '
+                               'tiedostosta — sivulta tulostui muutakin'
+                               % (osuus * 100))
     shutil.rmtree(kansio, ignore_errors=True)
     print('Osa 4 · tulostus: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:

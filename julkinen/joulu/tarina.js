@@ -898,7 +898,7 @@ window.TARINA = {
   },
   {
    "paiva": 11,
-   "otsikko": "Mittaustulos: nolla",
+   "otsikko": "Kaikkea ei voi punnita",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-11.webp",
    "kuvaJalkeen": null,

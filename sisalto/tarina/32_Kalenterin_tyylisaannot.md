@@ -8,7 +8,7 @@ Koordinaattori 1.12.2026 Markon pyynnöstä. Nämä säännöt koskevat jokaista
 |---|---|
 | yö, tummat paneelit ja pyöreät napit | tummanvioletti (`--tausta` #140f1c ja aloitusruudun paneelin violetti) |
 | korostus, reunukset, kuvakkeet, päänappi | kulta (`--kulta` #FFC53D, otsikot #f6c862) |
-| luukun tunniste «Luukku N: Nimi» | kulta, ei taustalaatikkoa (P55, 4.12.2026; oranssi päivämäärälappu poistettu) |
+| luukun tunniste «Luukku N: Nimi» | kulta, ei taustalaatikkoa (P55, 4.12.2026; oranssi päivämäärälappu poistettu). ⚠️ **Kulta on vaalealla pohjalla eri väri:** `--kulta` #FFC53D on arkin kermalla (#FFFDF8) kontrastina **1,55:1** ja tehtäväkortilla (#fff7ef) **1,48:1**, kun pienen tekstin raja on 4,5:1. Vaalealla säiliöllä käytetään saman sävyn tummaa kultaa `--kulta-tumma` #8c5a10 (**5,77:1**); tummalla pohjalla kirkas kulta #f6c862 (värityskuvakortti **9,84:1**). Molemmat luetaan yhdestä muuttujasta — älä kirjoita hexiä uudelleen. |
 | tarina-arkki | lämmin kerma, teksti `--musta` |
 | täytteet | aina täytteen oma valokiven väri (sama kuin lyhdyssä): oliivi musta, tomaatti punainen, ananas keltainen, sinihomejuusto sininen, katkarapu oranssi, munakoiso violetti, rucola vihreä, herkkusieni ruskea, kinkku pinkki, kala turkoosi |
 

@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261201b">
 <!-- ⛔ EI GOOGLE FONTSIA — sama perustelu kuin oma.html:ssä: kalenteri ei
      lataa kirjasinta mistään, ja tämä sivu käyttää samaa pinoa. -->
-<link rel="stylesheet" href="kalenteri.css?v=2026120401">
+<link rel="stylesheet" href="kalenteri.css?v=2026120402">
 <style>
   /* Oma sijoittelu, ei omaa tyylijärjestelmää: värit ja kirjasin
      tulevat `kalenteri.css`:stä. */
@@ -38,7 +38,12 @@
   /* Arkki on valkoinen paperi: se saa näyttää paperilta myös tummalla sivulla. */
   .vk__kuva{display:block;width:100%;height:auto;background:#fff}
   .vk__tiedot{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .vk__nro{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a2947c}
+  /* ⚠️ LUUKUN TUNNISTE, EI PÄIVÄMÄÄRÄÄ (P55, 4.12.2026). Tässä luki
+     «4. joulukuuta» harmaana; sivu listaa vain jo auenneet luukut, joten
+     päivämäärä ei kertonut tässä mitään. Kortti on tumma (#2b1d42), joten
+     tässä kulta lukee: #f6c862 = 9,84:1. ⛔ Ei isoja kirjaimia: tunniste
+     on sama «Luukku N» kaikkialla, ei «LUUKKU N». */
+  .vk__nro{font-size:12px;letter-spacing:.04em;color:#f6c862;font-weight:700}
   .vk__nimi{font-size:14px;line-height:1.3;color:#eadcc4;flex:1}
   /* ⚠️ NAPPI AINA KORTIN POHJAAN. 📐 Marko 3.12.2026: napit olivat eri
      korkeuksilla, koska yksirivinen ja kaksirivinen nimi venyttavat
@@ -114,7 +119,7 @@
 <script src="paivat.js?v=20261203b"></script>
 <script src="laskuri.js?v=20261203b"></script>
 <script src="tulostus.js?v=20261203b"></script>
-<script src="tarina.js?v=2026120401"></script>
+<script src="tarina.js?v=2026120402"></script>
 <script>
 (function () {
   var ruudukko = document.getElementById('ruudukko');
@@ -142,7 +147,7 @@
     tiedot.className = 'vk__tiedot';
     var pvm = document.createElement('div');
     pvm.className = 'vk__nro';
-    pvm.textContent = l.paiva + '. joulukuuta';
+    pvm.textContent = 'Luukku ' + l.paiva;
     var nimi = document.createElement('div');
     nimi.className = 'vk__nimi';
     nimi.textContent = l.otsikko;

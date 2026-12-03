@@ -716,22 +716,38 @@ function otsikkoOsa(l) {
 
   var s = document.createElement('div');
   s.className = 'sisus';
-  var merkki = document.createElement('span');
-  merkki.className = 'paivamerkki';
-  merkki.textContent = l.paiva + '. joulukuuta';
   // P25: osan nimi (OSA I – ...) on suunnittelumerkintä, ei näy lapselle.
+  /* ⚠️ LUUKUN TUNNISTE ON OSA OTSIKKOA, EI OMA LAPPUNSA (P55, Marko
+     4.12.2026). Tässä oli oranssi pylpyrä «4. joulukuuta» (.paivamerkki):
+     päivämäärä kertoo milloin luukku aukeaa, eikä se ole se mitä lapsi
+     luukusta etsii. Nyt otsikko on «Luukku 4: Pizzamiljonääri» — sama
+     muoto kuin värityskuvien alarivissä. Päivämäärä jää kalenterin
+     luukkulistaan ja aria-labeliin, joissa se vastaa kysymykseen «milloin».
+     ⛔ Ei taustalaatikkoa.
+     ⚠️ TUNNISTE ON OMA SPANINSA KAHDESTA SYYSTÄ. Ensimmäinen on väri:
+     arkki on kerma (#FFFDF8), ja P55:n kulta #FFC53D on sillä kontrastina
+     1,55:1, kun pienen tekstin raja on 4,5:1. Tunniste käyttää siksi saman
+     sävyn tummaa kultaa (--kulta-tumma, 5,77:1) ja nimi pitää oman
+     --musta-värinsä. Toinen on rivitys: pelkkä nimi on puhelimella
+     1–2 riviä, ja mitattuna yhdistäminen maksaa rivin vain keskipitkissä
+     otsikoissa — pisimmillä (luukut 18 ja 24) ei mitään. */
   var h = document.createElement('h2');
   h.className = 'otsikko';
   h.id = 'arkkiOtsikko';
-  h.textContent = l.otsikko;
+  var tunnus = document.createElement('span');
+  tunnus.className = 'luukkutunnus';
+  tunnus.textContent = 'Luukku ' + l.paiva + ':';
+  h.appendChild(tunnus);
+  h.appendChild(document.createTextNode(' ' + l.otsikko));
   /* ⚠️ KYTKIMET KUULUVAT YLÄPALKKIIN, EIVÄT TARINAN SEKAAN (Marko 1.12.2026).
      Otsikon alla oikeassa reunassa ne näyttivät sinne vahingossa jääneiltä
-     lomakepainikkeilta. Päivälapun rivillä ne ovat luukun yläpalkkia — ja
-     otsikko saa oman tilansa. ⛔ Ei kuvan päälle: kuvan alakulmissa on
-     tehtävien kohteita (luukku 2: pahvinpala oikeassa alakulmassa). */
+     lomakepainikkeilta. Omalla rivillään otsikon yläpuolella ne ovat luukun
+     yläpalkkia — ja otsikko saa oman tilansa. ⛔ Ei kuvan päälle: kuvan
+     alakulmissa on tehtävien kohteita (luukku 2: pahvinpala oikeassa
+     alakulmassa). ⚠️ Tässä luki «päivälapun rivillä» P55:een asti; lappu
+     poistettiin 4.12.2026, ja palkissa ovat nyt vain kytkimet. */
   var palkki = document.createElement('div');
   palkki.className = 'ylapalkki';
-  palkki.appendChild(merkki);
   palkki.appendChild(saatimetOsa());
   s.appendChild(palkki); s.appendChild(soitinOsa()); s.appendChild(h);
   kaari.appendChild(s);
@@ -2632,6 +2648,7 @@ function koeAjo() {
     vaite(reseptiMitattu, 'luukun 16 reseptia ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
+    vaite(tunnusMitattu, 'luukun tunnistetta ei mitattu kertaakaan (P55)');
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')
@@ -2650,6 +2667,7 @@ function koeAjo() {
     par.get = function (k) { return k === 'kaikki' ? '1' : haku.call(par, k); };
     avaaLuukku(paiva);
     par.get = haku;
+    mittaaTunnus(paiva, (nyky.luukku || {}).otsikko || '');
     toimi(paiva, 0, function () {
       var loppu = Array.prototype.slice.call(sisus.querySelectorAll('button'))
         .some(function (b) { return b.textContent === 'Sulje luukku'; });
@@ -2938,6 +2956,91 @@ function koeAjo() {
   var linkkiMitattu = false, korttiMitattu = false, vetoMitattu = false;
   var varitysMitattu = false;
   var kymppiMitattu = false;
+  var tunnusMitattu = false;
+
+  /* ⚠️ P55 · LUUKUN TUNNISTE. Mitataan jokaisesta luukusta heti avaamisen
+     jälkeen, koska otsikko syntyy silloin. Neljä asiaa, ja kolmas on se,
+     jonka takia tämä on mittaus eikä silmäys: kulta on vaalealla arkilla
+     eri väri kuin tummalla pohjalla, eikä sitä näe koodista. */
+  function kontrasti(a, b) {
+    function L(v) {
+      var o = v.match(/\d+/g).slice(0, 3).map(function (x) {
+        var c = x / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * o[0] + 0.7152 * o[1] + 0.0722 * o[2];
+    }
+    var x = L(a), y = L(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  function pohjavari(e) {
+    for (var n = e; n; n = n.parentElement) {
+      var v = getComputedStyle(n).backgroundColor;
+      if (v && v !== 'rgba(0, 0, 0, 0)' && v !== 'transparent') return v;
+    }
+    return 'rgb(255, 255, 255)';
+  }
+  function mittaaTunnus(paiva, otsikko) {
+    var h = document.getElementById('arkkiOtsikko');
+    if (!h) { vaite(false, 'luukku ' + paiva + ': arkin otsikkoa ei ole'); return; }
+    var t = h.querySelector('.luukkutunnus');
+    vaite(!!t, 'luukku ' + paiva + ': otsikosta puuttuu luukun tunniste «Luukku N:»');
+    vaite(!sisus.querySelector('.paivamerkki'),
+          'luukku ' + paiva + ': oranssi päivämäärälappu on palannut (P55)');
+    vaite((h.textContent || '').indexOf('joulukuuta') < 0,
+          'luukku ' + paiva + ': otsikossa on päivämäärä — se kuuluu luukkulistaan (P55): '
+          + h.textContent);
+    if (!t) return;
+    vaite(t.textContent === 'Luukku ' + paiva + ':',
+          'luukku ' + paiva + ': tunniste on «' + t.textContent
+          + '», pitäisi olla «Luukku ' + paiva + ':» (kaksoispiste, ei ajatusviivaa)');
+    vaite((h.textContent || '').indexOf('Luukku ' + paiva + ': ' + otsikko) === 0,
+          'luukku ' + paiva + ': otsikko ei ole «Luukku N: Nimi»: ' + h.textContent);
+    var ts = getComputedStyle(t);
+    vaite(ts.backgroundColor === 'rgba(0, 0, 0, 0)' || ts.backgroundColor === 'transparent',
+          'luukku ' + paiva + ': tunnisteella on taustalaatikko (' + ts.backgroundColor + ')');
+    /* ⚠️ TÄMÄ VÄITE ON SE, JOKA ESTÄÄ P55:N «KORJAAMISEN» TAKAISIN
+       LUKUKELVOTTOMAKSI. --kulta #FFC53D on arkin kermalla 1,55:1. */
+    var k = kontrasti(ts.color, pohjavari(t));
+    vaite(k >= 4.5, 'luukku ' + paiva + ': tunnisteen kontrasti on vain '
+          + k.toFixed(2) + ':1 (' + ts.color + ' pohjalla ' + pohjavari(t)
+          + ') — pienen tekstin raja on 4,5:1');
+    /* Ääni- ja tekstikytkimet pysyvät omalla rivillään OIKEASSA REUNASSA
+       (P55). ⚠️ Paikka on mitattava eikä pääteltävä: palkki oli
+       `space-between`, ja kun päivälappu poistui sen ensimmäisenä lapsena,
+       ainoa jäljelle jäänyt lapsi valui rivin alkuun. Mikään ei kaatunut.
+       ⚠️ Luukussa jolla ei ole äänitystä kytkimet ovat 0 × 0, eikä se ole
+       vika — paikka mitataan vain kun ne näkyvät. */
+    var palkki = sisus.querySelector('.ylapalkki');
+    vaite(palkki && palkki.querySelectorAll('button').length >= 2,
+          'luukku ' + paiva + ': ääni- ja tekstikytkimet eivät ole yläpalkissa');
+    if (palkki) {
+      /* ⚠️ SÄÄNTÖ MITATAAN AINA, GEOMETRIA VAIN KUN ON MITATTAVAA.
+         Ensimmäinen versio luki vain nappien paikan — ja päättömässä
+         ajossa kytkimet ovat 0 × 0 (äänitystä ei ole ladattu), joten
+         väite ohitettiin jokaisessa luukussa: väitemäärä ei noussut
+         yhtään. Vartija joka ei aja näyttää katteelta. */
+      /* ⚠️ Chrome laskee `flex-end`in muotoon `flow-end`, joten molemmat
+         kirjoitusasut kelpaavat — samoin `end` ja `right`. Ensimmäinen
+         versio vertasi vain merkkijonoon 'flex-end' ja oli punainen
+         jokaisessa luukussa oikeasta koodista. */
+      var tasaus = getComputedStyle(palkki).justifyContent;
+      vaite(['flex-end', 'flow-end', 'end', 'right'].indexOf(tasaus) >= 0,
+            'luukku ' + paiva + ': yläpalkki ei työnnä kytkimiä oikeaan '
+            + 'reunaan (justify-content: ' + tasaus + ')');
+      var napit = palkki.querySelectorAll('button');
+      var vika = napit[napit.length - 1];
+      var nr = vika ? vika.getBoundingClientRect() : null;
+      var pr = palkki.getBoundingClientRect();
+      if (nr && nr.width > 0) {
+        vaite(pr.right - nr.right <= 4,
+              'luukku ' + paiva + ': kytkimet eivät ole yläpalkin oikeassa '
+              + 'reunassa (nappi päättyy ' + Math.round(nr.right)
+              + ', palkki ' + Math.round(pr.right) + ')');
+      }
+    }
+    tunnusMitattu = true;
+  }
   function kymppikuva(paiva) {
     Array.prototype.slice.call(sisus.querySelectorAll('.valmispizza'))
       .forEach(function (k) {

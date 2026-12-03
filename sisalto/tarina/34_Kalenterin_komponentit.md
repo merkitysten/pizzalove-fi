@@ -14,6 +14,7 @@ Säännöt, joita vasten tätä luetaan: [32_Kalenterin_tyylisaannot.md](32_Kale
 | `--oranssi` | `#EE7203` |
 | `--musta` | `#1A1A1A` |
 | `--kulta` | `#FFC53D` |
+| `--kulta-tumma` | `#8c5a10` |
 | `--pala-reuna` | `drop-shadow(0 0 .6px rgba(90,45,10,.85)) drop-shadow(0 0 .6px rgba(90,45,10,.85))` |
 | `--luukku` | `clamp(30px, 4.4vmin, 46px)` |
 | `--tausta` | `#140f1c` |
@@ -47,7 +48,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
 | `12px` | 2 | `.tayte__arvo`, `.valmispizza__lasku` |
-| `12.5px` | 5 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
+| `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 7 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
 | `14px` | 4 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
@@ -103,7 +104,6 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.koukku` | — |
 | `.pohja` | `background: url(kuvat/pizzapohja-tyhja.webp) center/contain no-repeat` · `border-radius: 50%` · `box-shadow: 0 4px 12px rgba(0,0,0,.13)` · `width: min(240px,74%)` |
 | `.kyltti` | `color: #3a2a16` · `line-height: 1.15` |
-| `.paivamerkki` | `background: var(--oranssi)` · `color: #fff` · `border-radius: 9px` · `font-size: 12.5px` · `font-weight: 800` · `padding: 3px 11px` · `letter-spacing: .02em` |
 | `.otsikko` | `font-size: clamp(19px,2.6vw,25px)` · `line-height: 1.18` |
 | `.tehdas__kuva` | `background: #241a30` · `border-radius: 14px` · `box-shadow: 0 16px 46px rgba(0,0,0,.6)` · `width: 100%` · `height: 100%` |
 | `.luukku` | `background: transparent` · `color: #fff` · `border: 0` · `border-radius: 50%` · `font-size: 10px` · `font-weight: 700` · `line-height: 1` · `padding: 0` · `width: var(--luukku)` · `height: var(--luukku)` |
