@@ -485,6 +485,20 @@ MUTAATIOT = [
     # ⚠️ PEILAUS PALAISI SIINA HETKESSA, kun joku yhdistaa kaksi
     #    `.paperi__pinta`-saantoa yhdeksi — ja se nayttaisi oikealta, koska
     #    paperi on yha kuva. Vain vaakarepeama erottaa ne (P53).
+    # P54 (3.12.2026): koordinaattori mittasi ruudulta «iso harmaanbeige
+    # suorakulmio ohuin vaalein viivoin». Se oli `.resepti`n oma taustavari.
+    ('luukun 16 kaaro on taas koodilla piirretty laatikko',
+     'kalenteri.css',
+     '     nayttaa koodilla piirretylta. Pohja on nyt reseptikuva itse. */\n}',
+     '     nayttaa koodilla piirretylta. Pohja on nyt reseptikuva itse. */\n'
+     '  background: rgba(120, 85, 50, .18);\n}'),
+
+    # Himmea pohja taydella peitolla olisi valmis resepti: tehtavaa ei olisi.
+    ('luukun 16 reseptipohja ei ole himmea',
+     'kalenteri.css',
+     '  opacity: .22;',
+     '  opacity: 1;'),
+
     ('luukussa 7 paperin pala peilataan',
      'kalenteri.css',
      '.paperi__pinta{position:absolute;inset:0;background-size:100% 100%;\n'

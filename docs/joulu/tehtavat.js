@@ -3409,6 +3409,19 @@ TEHTAVAT.resepti = function (paikka, o, luukku, valmis, apu) {
   var pohja = e('div', 'resepti sailyta');
   pohja.setAttribute('role', 'img');
   pohja.setAttribute('aria-label', o.sanat.kaaro);
+  /* ⚠️ AUKON POHJANA ON ITSE RESEPTIKUVA HIMMEANA (P54, 3.12.2026).
+     Ennen tata `.resepti`lla oli oma ruskeanharmaa taustavari, ja
+     koordinaattori mittasi sen ruudulta: «iso harmaanbeige suorakulmio
+     ohuin vaalein viivoin» — koodilla piirretty laatikko, ei resepti.
+     Sama kuva, josta palat on leikattu, harmaana ja noin .22:n
+     peitossa: lapsi nakee reseptin aariviivat ja palojen paikat, ja
+     paikalleen osunut pala nakyy TAYSIN varein (`--taytetty`).
+     ⛔ Ala anna `.resepti`lle omaa taustavaria takaisin. */
+  /* Muuttuja on TEHTAVAPAIKASSA eika kaarossa, koska myos palarivi
+     (`pakka`) lukee sen — ja se on kaaron sisar, ei lapsi. */
+  paikka.style.setProperty('--resepti-kuva', 'url("' + osoite() + '")');
+  var himmea = e('div', 'resepti__himmea');
+  pohja.appendChild(himmea);
   var aukot = palat.map(function (pala, i) {
     var aukko = e('div', 'resepti__aukko');
     aukko.style.clipPath = pala.muoto;
@@ -3466,7 +3479,6 @@ TEHTAVAT.resepti = function (paikka, o, luukku, valmis, apu) {
     n.style.height = Math.round(YKSIKKO * (4 / 3) * raja.h) + 'px';
     var kuva = e('span', 'resepti__palakuva');
     kuva.style.clipPath = pala.muoto;
-    kuva.style.backgroundImage = 'url("' + osoite() + '")';
     kuva.style.width = (100 / raja.w) + '%';
     kuva.style.height = (100 / raja.h) + '%';
     kuva.style.left = (-raja.x / raja.w * 100) + '%';
@@ -3492,7 +3504,13 @@ TEHTAVAT.resepti = function (paikka, o, luukku, valmis, apu) {
   function aseta(i) {
     var aukko = aukot[i];
     aukko.classList.add('resepti__aukko--taytetty');
-    aukko.style.backgroundImage = 'url("' + osoite() + '")';
+    /* ⚠️ OSOITE TULEE MUUTTUJASTA, EI SISATYYLISTA. Sisatyyli voittaa
+       tyylitiedoston aina, joten kuvattomassa tilassa `background-image:
+       none` ei paassyt vaikuttamaan — ja jos lapsi ehti asettaa palan
+       ENNEN kuin kuvan virhe laukesi, paikka jai rikkinaisen osoitteen
+       varaan. Muuttuja on `.resepti`ssa, eika aukolla ole omaa
+       sisatyylia, joten kaskevyys ratkeaa normaalisti. */
+    aukko.classList.add('resepti__aukko--kuvallinen');
     var nappi = aukko.querySelector('button');
     if (nappi) nappi.disabled = true;
     palanapit[i].disabled = true;
@@ -3508,6 +3526,27 @@ TEHTAVAT.resepti = function (paikka, o, luukku, valmis, apu) {
     kerro(palaute, o.vastaukset.kaikki, true);
     setTimeout(valmis, 1800);
   }
+
+  /* ⚠️ RESEPTIKUVAA EI VIELA OLE (P47 C). Silloin EI jateta harmaata
+     laatikkoa (P54): himmea pohja piilotetaan, paikat naytetaan samalla
+     «kuva tulossa» -raidoituksella jota luukku 14 kayttaa, ja ylla lukee
+     mika puuttuu. Tehtava pysyy pelattavana — muodot ovat se mita lapsi
+     kokoaa — mutta mikaan ruudulla ei esita valmista reseptia.
+     ⛔ Ala korvaa puuttuvaa kuvaa piirroksella (tyylisaanto 7b). */
+  var kuvakoe = new Image();
+  kuvakoe.addEventListener('error', function () {
+    pohja.classList.add('resepti--kuvaton');
+    pakka.classList.add('resepti__palat--kuvaton');
+    /* ⚠️ MERKKI LUODAAN VASTA TASSA. Ensimmainen versio teki sen
+       etukateen ja piilotti `hidden`-maareella — ja `hidden` ei piilota
+       mitaan, jolla on oma `display`. `.kuvapuuttuu` on `display:flex`,
+       joten merkki nakyi myos silloin kun kuva oli olemassa (mitattu
+       ruudulta 3.12.2026 sijaiskuvalla). */
+    var merkki = e('span', 'kuvapuuttuu kuvapuuttuu--rivi',
+                   o.sanat.tulossa || 'reseptikuva tulossa');
+    pohja.parentNode.insertBefore(merkki, pohja);
+  });
+  kuvakoe.src = osoite();
 
   kerro(palaute, o.vastaukset.alku || '');
 };

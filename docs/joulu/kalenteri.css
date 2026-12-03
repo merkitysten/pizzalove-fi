@@ -1896,12 +1896,25 @@ button,input,select,textarea{font-family:inherit}
   aspect-ratio: 3 / 4;
   margin: 0 auto 10px;
   border-radius: 6px;
-  background: rgba(120, 85, 50, .18);
+  /* ⛔ EI OMAA TAUSTAVARIA (P54, 3.12.2026): tassa oli
+     `rgba(120,85,50,.18)`, ja se oli se harmaanbeige laatikko, joka
+     nayttaa koodilla piirretylta. Pohja on nyt reseptikuva itse. */
+}
+/* P54: himmea, harmaa reseptikuva aukkojen alla. Siita lapsi nakee
+   reseptin aariviivat ja sen, mihin kukin pala kuuluu. */
+.resepti__himmea {
+  position: absolute;
+  inset: 0;
+  background-image: var(--resepti-kuva);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: .22;
+  filter: grayscale(1);
+  pointer-events: none;
 }
 .resepti__aukko {
   position: absolute;
   inset: 0;
-  background-color: rgba(255, 252, 244, .5);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   /* ⚠️ REUNAVIIVA ON `drop-shadow`, EI `border`: `clip-path` leikkaa reunan
@@ -1909,11 +1922,16 @@ button,input,select,textarea{font-family:inherit}
      laatikon reunaan. Varjo seuraa rajattua muotoa. */
   filter: drop-shadow(0 0 2px rgba(90, 60, 30, .85));
 }
-.resepti__aukko--taytetty { background-color: transparent; filter: none; }
+/* ⛔ TYHJA PAIKKA ON LAPINAKYVA, EI KERMANVARINEN PINTA (P54). Kerma
+   peitti juuri ne himmeat aariviivat, joiden takia pohja on olemassa. */
+.resepti__aukko--taytetty { filter: none; }
+.resepti__aukko--kuvallinen { background-image: var(--resepti-kuva); }
 .resepti__aukko--ei { animation: reseptiEi .45s ease; }
+/* Kieltaytyminen valahtaa VARINA eika peitolla: lapinakyvan aukon
+   himmentaminen ei nakyisi mitenkaan. */
 @keyframes reseptiEi {
-  0%, 100% { opacity: 1; }
-  40% { opacity: .35; }
+  0%, 100% { background-color: transparent; }
+  40% { background-color: rgba(214, 120, 60, .38); }
 }
 .resepti__paikka {
   position: absolute;
@@ -1954,10 +1972,12 @@ button,input,select,textarea{font-family:inherit}
   background: none;
   cursor: pointer;
   line-height: 0;
+  transition: transform .15s ease;
 }
 .resepti__palakuva {
   display: block;
   position: absolute;
+  background-image: var(--resepti-kuva);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   filter: drop-shadow(0 1px 1px rgba(60, 40, 20, .45));
@@ -1965,11 +1985,40 @@ button,input,select,textarea{font-family:inherit}
      paperia, ja kokoaminen on silti mitattavissa. */
   background-color: rgba(255, 252, 244, .92);
 }
+/* P54: valittu pala nousee poydasta samalla tavalla kuin luukussa 4
+   (P50) — siirto ja palan OMAA muotoa seuraava varjo, ei neliota.
+   Kultainen hehku jaa valinnan variksi; varjo kertoo, etta pala on
+   kadessa. */
+.resepti__pala--valittu { transform: translateY(-8px) scale(1.18); }
 .resepti__pala--valittu .resepti__palakuva {
-  filter: drop-shadow(0 0 2px rgba(255, 197, 61, 1))
-          drop-shadow(0 0 7px rgba(255, 197, 61, .85));
+  filter: drop-shadow(0 10px 8px rgba(60, 30, 5, .35))
+          drop-shadow(0 0 2px rgba(255, 197, 61, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .resepti__pala--valittu { transform: none; }
 }
 .resepti__pala:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ⚠️ KUVATON TILA (P47 C): reseptikuvaa ei ole viela. Paikat ja palat
+   naytetaan samalla raidoituksella, joka muualla tarkoittaa «kuva
+   tulossa» — silloin ruudulla ei ole mitaan, mika esittaisi reseptia. */
+.resepti--kuvaton .resepti__himmea { display: none; }
+.resepti--kuvaton .resepti__aukko,
+.resepti__palat--kuvaton .resepti__palakuva {
+  background-image: repeating-linear-gradient(45deg,
+    rgba(201, 160, 106, .26) 0 6px, rgba(201, 160, 106, .09) 6px 12px);
+}
+.resepti--kuvaton .resepti__aukko--kuvallinen {
+  background-image: none;
+  background-color: rgba(255, 252, 244, .95);
+  filter: drop-shadow(0 0 2px rgba(90, 60, 30, .55));
+}
+.kuvapuuttuu--rivi {
+  width: min(230px, 66%);
+  height: auto;
+  margin: 0 auto 6px;
+  padding: 5px 8px;
+}
 
 /* Tilattu mutta saapumaton kuva: paikanpitaja, joka kertoo itse mika
    puuttuu. ⛔ Ei kuvitusta eika emojia — merkki puutteesta. */

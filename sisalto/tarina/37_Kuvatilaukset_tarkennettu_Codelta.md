@@ -188,6 +188,21 @@ osuisi yhteen; rajauksina ne osuvat aina.
 - **reunaan asti täynnä**, ei tyhjää marginaalia: tyhjä palanen on arvoitus,
   jota ei voi ratkaista.
 
+**Tarkennus P54:n jälkeen (3.12.2026).** Sama kuva näkyy nyt KAHDESSA roolissa:
+palojen kuvana täysin värein **ja** kokoamisalustan pohjana **harmaana, 22 %:n
+peitolla**. Siitä seuraa kolme mitattavaa vaatimusta:
+
+| | |
+|---|---|
+| **suhde 3 : 4** | alusta on `aspect-ratio: 3/4`, ja kuva venytetään siihen (`100% 100%`). Toisen muotoinen kuva vääntyy |
+| **leveys ≥ 720 px** | alusta on enintään 230 CSS-pikseliä leveä, ja kolminkertaisella näyttötiheydellä se on 690 px. 720 × 960 riittää |
+| **tummat viivat, vaalea paperi** | harmaana ja 22 %:n peitolla jäljelle jäävät vain tummimmat viivat. Iso tumma pinta muuttuu harmaaksi möykyksi, eikä lapsi erota palojen paikkoja. ⛔ Ei tummaa taustaa, ei täyteväritystä laidasta laitaan |
+
+**Siihen asti luukussa 16 ei ole reseptiä** (P47 C): alustalla ja paloilla on
+«kuva tulossa» -raidoitus ja yläpuolella lukee *reseptikuva tulossa*. Tehtävä
+toimii, mutta mikään ruudulla ei esitä reseptiä. Kuvan saapuminen riittää — koodi
+ei vaadi muutosta, ja tiedoston nimi on `luukku-16-resepti.webp`.
+
 ### Luukku 18 — täytesäkki kahdessa tilassa
 
 `door_18_sakki.png` — säkki **suu sidottuna ja riippulukko kiinni**.

@@ -3905,6 +3905,28 @@ function koeAjo() {
         vaite(muodot16.filter(function (m, j) { return muodot16.indexOf(m) === j; }).length
               === muodot16.length,
               'luukku ' + paiva + ': kahdella paikalla on sama muoto');
+        /* ⚠️ P54: KAARO EI SAA OLLA KOODILLA PIIRRETTY LAATIKKO. Pohjana
+           on reseptikuva himmeana ja harmaana; `.resepti`lla itsellaan ei
+           saa olla omaa taustavaria. Nama kolme pitavat kiinni siita,
+           mika mitattiin ruudulta 3.12.2026 ja mika korjattiin. */
+        var kaaro16 = sisus.querySelector('.resepti');
+        var tausta16 = getComputedStyle(kaaro16).backgroundColor;
+        vaite(tausta16 === 'rgba(0, 0, 0, 0)' || tausta16 === 'transparent',
+              'luukku ' + paiva + ': kaarolla on oma taustavari (' + tausta16 + ')');
+        var himmea16 = kaaro16.querySelector('.resepti__himmea');
+        vaite(!!himmea16, 'luukku ' + paiva + ': himmeaa reseptipohjaa ei ole');
+        var hcs16 = himmea16 ? getComputedStyle(himmea16) : null;
+        vaite(!hcs16 || hcs16.display === 'none'
+              || (parseFloat(hcs16.opacity) >= .15 && parseFloat(hcs16.opacity) <= .3),
+              'luukku ' + paiva + ': himmea pohja ei ole himmea ('
+              + (hcs16 || {}).opacity + ')');
+        vaite(!hcs16 || hcs16.display === 'none'
+              || hcs16.filter.indexOf('grayscale') >= 0,
+              'luukku ' + paiva + ': himmea pohja ei ole harmaa');
+        /* ⚠️ SISATYYLI VOITTAA TYYLITIEDOSTON: jos osoite kirjoitetaan
+           aukkoon sisatyylina, kuvaton tila ei paase korjaamaan sita. */
+        vaite(aukot16.every(function (x) { return !x.style.backgroundImage; }),
+              'luukku ' + paiva + ': paikalla on sisatyylina kirjoitettu kuva');
         /* ⚠️ Paikka ilman valintaa: kertooko se mita tehda? */
         aukot16[0].querySelector('button').click();
         var pa16 = sisus.querySelector('.palaute');

@@ -75,9 +75,9 @@ laatikko tai alusta, joka pitää kuvia sisällään; se ei esitä mitään esin
 | 14 | 4 valokuvaa + pahvinkulma | **puuttuu** (`door_14_kuva_1…4.png`) | 🔴 kuvatilaus |
 | 15 | lautanen (`.lautanen`) | käyttöliittymä — sama katkoviivakuvio (**Marko 3.12.**) | — |
 | 15 | **pöytä ja kiilat** (`.poyta`, `kiilakuva()`) | **piirros:** SVG | 🔴 ennen 15.12. (P46) |
-| 16 | reseptilehti | `luukku-16-resepti.webp` | — |
+| 16 | reseptilehti | **puuttuu** (`door_16_resepti.png`) | 🔴 kuvatilaus |
 | 16 | reseptin palat (`.resepti__palakuva`) | **rajaus reseptikuvasta** — sallittu (7b) | — |
-| 16 | **reseptin aukko** (`.resepti__aukko`) | korjataan himmeällä reseptikuvalla, ei uutta piirrosta (**P54**) | 🟡 ennen 16.12. |
+| 16 | **reseptin aukko** (`.resepti__aukko`) | **tehty 3.12.** harmaa laatikko poistettu, pohjana himmeä reseptikuva (**P54**) | ✅ odottaa kuvaa |
 | 17 | täytteet | kuvat | — |
 | 18 | **säkin runko ja auki-tila** | **puuttuu** (`door_18_sakki.png`, `door_18_sakki_auki.png`) | 🔴 kuvatilaus |
 | 18 | pizzapohjat | kuvat | — |
@@ -155,7 +155,7 @@ Kiireysjärjestyksessä. **Mitään ei piirretä tilalle odotellessa** (P47 C).
 | 9.12. | 9 | **Hylly** (`.hylly`, nyt pyöristetty beige pinta). ⚠️ Tämä puuttui tästä taulukosta ensimmäisessä versiossa, vaikka luukkutaulukko merkitsi sen 🟡 ennen 9.12. |
 | 14.12. | 14 | `door_14_kuva_1…4.png` + pahvinkulma (jo tilattu); lisäksi päätös aikajanan paikoista |
 | 15.12. | 15 | **lautanen** (`.lautanen`) tarvitaan; kiiloihin `door_08_pala.png`, joka on jo levyllä |
-| 16.12. | 16 | reseptin aukko — tai päätös, että aukko saa olla tasaväri |
+| 16.12. | 16 | `door_16_resepti.png` — koodi on valmis, kuva puuttuu. Siihen asti alustalla lukee «reseptikuva tulossa» |
 | 18.12. | 18 | `door_18_sakki.png`, `door_18_sakki_auki.png` (jo tilattu) |
 | 19.12. | 19 | `door_19_sydanpohja.png` (jo tilattu) |
 | 21.12. | 21 | **hyllylauta** ja hyllypaikat |
