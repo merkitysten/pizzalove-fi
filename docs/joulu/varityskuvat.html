@@ -11,12 +11,21 @@
 <link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261201b">
 <!-- ⛔ EI GOOGLE FONTSIA — sama perustelu kuin oma.html:ssä: kalenteri ei
      lataa kirjasinta mistään, ja tämä sivu käyttää samaa pinoa. -->
-<link rel="stylesheet" href="kalenteri.css?v=2026120305">
+<link rel="stylesheet" href="kalenteri.css?v=2026120306">
 <style>
   /* Oma sijoittelu, ei omaa tyylijärjestelmää: värit ja kirjasin
      tulevat `kalenteri.css`:stä. */
+  /* ⚠️ YLATURVA-ALUE. 📐 Marko 3.12.2026: «takaisin joulukalenteriin
+     nappia ei voi painaa, koska se menee tuonne iOS-sumennokseen.»
+     Sivulla on `viewport-fit=cover`, joten ASENNETTUNA se ulottuu
+     statuspalkin alle; selaimessa `safe-area-inset-top` on 0, koska
+     Safarin oma palkki vie sen tilan. Tasta syysta vika nakyi vain
+     sovelluksessa. ⛔ Ala lisaa toista pehmustetta `body`lle: sama
+     turva-alue kahdesti oli kalenterin puolella se vika, jota kolme
+     kierrosta selitettiin iOS:n tehosteella. */
   .vk{max-width:980px;margin:0 auto;
-    padding:24px 18px calc(32px + env(safe-area-inset-bottom,0px))}
+    padding:calc(24px + env(safe-area-inset-top,0px)) 18px
+            calc(32px + env(safe-area-inset-bottom,0px))}
   .vk__paluu{display:inline-block;color:#a2947c;font-size:14px;
     text-decoration:none;margin-bottom:14px}
   .vk__paluu:hover{color:#f6c862}
@@ -35,12 +44,11 @@
      korkeuksilla, koska yksirivinen ja kaksirivinen nimi venyttavat
      korttia eri tavoin. `margin-top:auto` sitoo napin pohjaan nimen
      pituudesta riippumatta. */
-  .vk__kortti .nappi{margin-top:auto}
+  .vk__kortti .nappi{margin-top:auto;display:block;text-align:center;
+    text-decoration:none;font-size:14px;padding:8px 10px}
   .vk__pdf{display:block;text-align:center;font-size:13px;color:#a2947c;
     text-decoration:underline;margin-top:2px}
   .vk__pdf:hover{color:#f6c862}
-  .vk__kortti .nappi{display:block;text-align:center;text-decoration:none;
-    font-size:14px;padding:8px 10px}
   .vk__tulossa{font-size:14px;color:#a2947c;margin-bottom:30px}
   .vk__tyhja{font-size:15px;line-height:1.6;color:#eadcc4;margin-bottom:30px}
   .vk__nosto{background:linear-gradient(180deg,#2b1d42,#1a1030);
@@ -48,9 +56,16 @@
     padding:20px 18px;margin-bottom:16px}
   .vk__nosto h2{font-size:18px;color:#f6c862;margin-bottom:8px}
   .vk__nosto p{font-size:15px;line-height:1.6;color:#eadcc4;margin-bottom:12px}
+  /* ⚠️ KOODI ON JULKINEN, EIKA SITA VOI RAJATA. 📐 Mitattu 3.12.2026:
+     tama sivu on sivukartassa eika siina ole `noindex`, joten koodi
+     loytyy hakukoneesta. Se on siis joulukuun kampanjakoodi, ei
+     salaisuus — rajaus tehdaan WooCommercessa (voimassaolo ja
+     kayttokertakatto), ei taalla. */
+  .vk__kuponki{font-size:15px;line-height:1.6;color:#f6c862;
+    margin:-4px 0 12px}
   .vk__nosto .nappi{display:inline-block;text-decoration:none}
   @media (min-width:620px){
-    .vk{padding-top:34px}
+    .vk{padding-top:calc(34px + env(safe-area-inset-top,0px))}
     .vk h1{font-size:32px}
   }
 </style>
@@ -74,6 +89,8 @@
     <p>Kalenterin Basso ja Poksi asuvat myös Pizza&nbsp;Love<sup>®</sup>
       -korttipelissä. Pizzaa, apinoita ja päässälaskua, joka ei tunnu
       laskemiselta.</p>
+    <p class="vk__kuponki">Joulukalenterin lukijalle <strong>−15 %</strong>
+      koodilla <strong>joulukalenteri15</strong>.</p>
     <a class="nappi" href="https://merkitysten.fi/tuote/pizza-love-korttipeli/">Katso peli</a>
   </section>
 
@@ -91,7 +108,7 @@
      joka vanhenisi kun otsikko muuttuu käsikirjoituksessa. -->
 <script src="paivat.js?v=20261203b"></script>
 <script src="laskuri.js?v=20261203b"></script>
-<script src="tulostus.js?v=20261203a"></script>
+<script src="tulostus.js?v=20261203b"></script>
 <script src="tarina.js?v=20261202o"></script>
 <script>
 (function () {

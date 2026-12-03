@@ -978,6 +978,29 @@ body{
    📐 Marko 3.12.2026: PDF-linkki vei kotivalikon sovelluksessa
    umpikujaan, joten tulostus tehdaan selaimen omalla tulostuksella.
    `body > *` kattaa myos arkin (<dialog>), joka on bodyn lapsi. */
+/* ⚠️ ASENNETUN SOVELLUKSEN TULOSTUSNAKYMA. 📐 Marko 3.12.2026:
+   «Tulosta-napit ei toimi» kotivalikosta avatussa sovelluksessa, ja syy
+   on se ettei iOS:n standalone-tilassa ole tulostusdialogia lainkaan.
+   Talloin nappi avaa arkin tahan ja kertoo iOS:n oman reitin.
+   ⛔ Tama EI ole `#tulostusarkki`: se on paperille menevä kerros ja
+   piilossa ruudulta. Tama on ruudulla nakyva, ja `body > *` piilottaa
+   sen tulostettaessa kuten kaiken muunkin. */
+.tulostusnakyma{position:fixed;inset:0;z-index:200;background:#120a22;
+  overflow:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 14px
+          calc(18px + env(safe-area-inset-bottom,0px))}
+.tulostusnakyma__kuva{display:block;width:100%;height:auto;max-width:620px;
+  background:#fff;border-radius:10px;margin:46px auto 12px}
+.tulostusnakyma__ohje{max-width:620px;margin:0 auto;text-align:center;
+  font-size:15px;line-height:1.5;color:#eadcc4}
+/* 44 px = kosketusalueen alaraja; turva-alue pitaa napin loven alla. */
+.tulostusnakyma__sulje{position:absolute;right:12px;
+  top:calc(10px + env(safe-area-inset-top,0px));
+  width:44px;height:44px;border:0;border-radius:999px;
+  background:rgba(255,255,255,.14);color:#f6c862;
+  font-size:26px;line-height:1;cursor:pointer}
+.tulostusnakyma__sulje:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
+
 #tulostusarkki{display:none}
 @media print{
   /* ⚠️ VALKOINEN POHJA. 📐 Mitattu tulostamalla PDF:ksi: ilman tata

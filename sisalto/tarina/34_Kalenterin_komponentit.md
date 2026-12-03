@@ -50,7 +50,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `13.5px` | 5 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.vihjenappi` |
 | `14px` | 4 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 7 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
-| `15px` | 9 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
+| `15px` | 10 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 3 | `.koukku p`, `.koukku em`, `.tilaus__kuka` |
 | `16px` | 6 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
 | `17px` | 1 | `.tarina h3` |
@@ -58,6 +58,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
 | `22px` | 1 | `.opastus h2` |
+| `26px` | 1 | `.tulostusnakyma__sulje` |
 | `clamp(19px,2.6vw,25px)` | 1 | `.otsikko` |
 
 ## 3 · Napit ja kytkimet

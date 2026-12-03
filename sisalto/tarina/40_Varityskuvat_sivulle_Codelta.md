@@ -258,3 +258,90 @@ yksikään näkyvä nappi ole yhtä aikaa alleviivattu **ja** laatikko (tausta,
 taustakuva tai kehys). Se ei vartioi sitä yhtä nappia vaan sitä tapaa, jolla
 linkki ja nappi sekoittuvat. Mitattu 3.12.2026: **5 849 väitettä** (oli 5 825;
 +24 = yksi per luukku), kaikki vihreitä.
+
+---
+
+## 12. Kaksi vikaa asennetussa sovelluksessa, ja kuponki (Marko 3.12.2026)
+
+> *«WPA:ssa takaisin joulukalenteriin nappia ei voi painaa, koska se menee tuonne
+> iOS-sumennokseen. Tulosta-napit ei toimi.»*
+
+### 12.1 Paluulinkki statuspalkin alla — turva-alue puuttui ylhäältä
+
+`varityskuvat.html` julistaa `viewport-fit=cover`, eli sivu ulottuu **loven ja
+statuspalkin alle**. Alareunan turva-alue oli hoidettu
+(`calc(32px + env(safe-area-inset-bottom))`), **ylhäällä oli paljas `24px`**.
+
+📐 Ja tämä selittää, miksi vika näkyi vain sovelluksessa: **selaimessa
+`safe-area-inset-top` on 0**, koska Safarin oma palkki vie sen tilan. Sama
+havainto kirjattiin kalenterin puolella jo 2.12. (`kalenteri.css`, luku
+turva-alueista) — mutta se jäi *siihen tiedostoon*, eikä tälle sivulle.
+
+⚠️ **Kolmas kerta samasta kuviosta tässä projektissa:** tieto oli olemassa ja
+mitattu, mutta se asui paikassa, jota uusi sivu ei lue. Korjaus on yhdessä
+paikassa (`.vk`), eikä `body`lle lisätty toista pehmustetta — **kaksinkertainen
+turva-alue** oli kalenterin puolella se vika, jota kolme kierrosta selitettiin
+iOS:n tehosteella.
+
+### 12.2 «Tulosta ei toimi» — koodi oli oikein, tila oli väärä
+
+📐 Mitattu **samalta sivulta selaimessa** ennen yhtäkään korjausta: nappi
+rakentaa `#tulostusarkki`in oikealla kuvalla (`iso-03.webp`) ja kutsuu
+`window.print()`iä **kerran**, eikä konsoliin tule mitään. Koodi siis toimii.
+
+**Este on iOS:n standalone-tila: siellä ei ole tulostusdialogia lainkaan.**
+Tämä oli se asia, jonka kirjasin aamulla sanoilla *«en voi mitata»* — ja se
+kaatui tasan siihen.
+
+⛔ **Tiedostolinkki ei ole paluutie:** se oli edellinen yritys ja vei umpikujaan
+samassa tilassa. Kaksi peräkkäistä korjausta kaatui siis samaan ympäristöön,
+eikä kumpaakaan olisi huomattu koneelta.
+
+**Ratkaisu käyttää iOS:n omaa reittiä.** Asennettuna nappi ei kutsu
+`print()`iä vaan avaa arkin ruudulle (`JOULUTULOSTUS.naytaArkki`), ja ohje
+kertoo lopun: *«Paina kuvaa pitkään ja valitse Tulosta tai Tallenna kuva.»*
+Tarkistettu, ettei mikään estä natiivia valikkoa —
+`-webkit-touch-callout:none` ei esiinny koko tyylitiedostossa, ja
+`user-select:none` vain etsintäkuvassa.
+
+📐 Mitattu molemmat haarat samalla sivulla:
+
+| | `navigator.standalone` | `print()` kutsuttiin | näkymä |
+|---|---|---|---|
+| sovellus | `true` | **0 kertaa** | avautui, oikea kuva, sulkunappi toimii |
+| selain | ei | **1 kerta** | ei avautunut, `#tulostusarkki` syntyi |
+
+⚠️ **Mitä EI ole mitattu:** toimiiko pitkä painallus juuri Markon
+iOS-versiossa. Sovellustilaa ei voi simuloida koneelta, joten tämä on hänen
+testattavansa — ja se on sanottava ääneen, koska kaksi edellistä versiota
+kaatui juuri siihen, mitä ei voitu mitata.
+
+⚠️ Ja `tulostus-NN` tarkoittaa asennettuna nyt **«arkki avattiin»**, ei
+«tulostusikkuna avattiin». Luku ei muutu vertailukelvottomaksi, mutta sen
+merkitys on kaksi eri asiaa laitteesta riippuen.
+
+### 12.3 Kuponki — ja se, mitä se mittaa
+
+Marko 3.12.: *«Alennuskuponki voisi kannustaa menemään verkkokauppaan ja
+ostoksille.»* · *«Olisiko se alennus −15 % ja koodi: joulukalenteri15?»*
+Sama prosentti kuin somevaikuttajilla, eli linjassa.
+
+⚠️ **Koodi on julkinen eikä sitä voi rajata.** 📐 Mitattu: `varityskuvat.html`
+on sivukartassa eikä siinä ole `noindex`, joten koodi löytyy hakukoneesta.
+Se on siis **joulukuun kampanjakoodi, ei salaisuus** — rajaus tehdään
+WooCommercessa (voimassaolo ja käyttökertakatto), ei sivulla.
+
+Ja se puoli, jota ei kysytty: **koodi on ainoa mittari, joka kalenterista voi
+saada.** P12 kieltää kävijän seuraamisen, joten tänään ei tiedetä tuottaako
+kalenteri myyntiä. Vain täällä jaettu koodi kertoo WooCommercen
+käyttölaskurista tasan sen.
+
+⛔ **Sivu lupaa koodin, jota kaupassa ei vielä ole.** Koodi `joulukalenteri15`
+on luotava WooCommerceen, tai teksti lupaa alennuksen jota ei saa.
+
+### 12.4 Sivuhavainto: sama valitsin kahdesti
+
+`.vk__kortti .nappi` oli määritelty **kahdesti samalla tarkkuudella**
+(`margin-top:auto` ja erikseen `display:block …`). Ne eivät asettaneet samoja
+ominaisuuksia, joten mitään ei ollut rikki — mutta se on tasan se asetelma,
+jossa seuraava muutos häviää järjestykselle. Yhdistetty yhdeksi säännöksi.

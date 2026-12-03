@@ -22,7 +22,61 @@ var JOULUTULOSTUS = (function () {
   /* Puhdas osa, jotta vartija voi mitata sen ilman tulostusikkunaa. */
   function kuvaPolku(n) { return 'varityskuvat/iso-' + n + '.webp'; }
 
+  /* ⚠️ ASENNETTUNA `window.print()` EI TEE MITAAN. 📐 Marko 3.12.2026:
+     «Tulosta-napit ei toimi» kotivalikon sovelluksessa. Mitattu samalta
+     sivulta selaimessa: nappi rakentaa `#tulostusarkki`in oikealla
+     kuvalla ja kutsuu `print()`ia kerran, eika virheita tule — eli
+     koodi on oikein ja este on iOS:n standalone-tila, jossa
+     tulostusdialogia ei ole lainkaan.
+
+     ⛔ ALA PALAUTA TAHAN LINKKIA TIEDOSTOON. Se oli edellinen yritys ja
+     vei umpikujaan samassa tilassa (Marko 3.12. aamulla).
+
+     Asennettuna naytetaan siis arkki itse ja kerrotaan iOS:n OMA reitti:
+     pitka painallus kuvaan → Jaa → Tulosta tai Tallenna kuva. Tarkistettu
+     ettei mikaan CSS esta sita (`-webkit-touch-callout:none` ei esiinny
+     koko tyylitiedostossa, ja `user-select:none` vain etsintakuvassa).
+
+     ⚠️ MITA EN VOI MITATA: ettei pitka painallus toimi juuri Markon
+     iOS-versiossa. Tama on hanen testattavansa — sovellustilaa ei voi
+     simuloida tasta paasta. */
+  function naytaArkki(n, otsikko) {
+    var vanha = document.getElementById('tulostusnakyma');
+    if (vanha) vanha.remove();
+
+    var kerros = document.createElement('div');
+    kerros.id = 'tulostusnakyma';
+    kerros.className = 'tulostusnakyma';
+    kerros.setAttribute('role', 'dialog');
+    kerros.setAttribute('aria-label', 'Värityskuva');
+
+    /* ⚠️ SULKUNAPPI ENSIN JA AINA. 📐 Marko 3.12.: «en paase tasta
+       kuvasta pois» — se oli edellisen version koko vika. 44 px on
+       kosketusalueen alaraja, ja turva-alue pitaa sen loven alapuolella. */
+    var sulje = document.createElement('button');
+    sulje.type = 'button';
+    sulje.className = 'tulostusnakyma__sulje';
+    sulje.setAttribute('aria-label', 'Sulje');
+    sulje.textContent = '×';
+    sulje.addEventListener('click', function () { kerros.remove(); });
+
+    var kuva = document.createElement('img');
+    kuva.className = 'tulostusnakyma__kuva';
+    kuva.src = kuvaPolku(n);
+    kuva.alt = 'Värityskuva: ' + (otsikko || '');
+
+    var ohje = document.createElement('p');
+    ohje.className = 'tulostusnakyma__ohje';
+    ohje.textContent = 'Paina kuvaa pitkään ja valitse Tulosta tai Tallenna kuva.';
+
+    kerros.appendChild(sulje);
+    kerros.appendChild(kuva);
+    kerros.appendChild(ohje);
+    document.body.appendChild(kerros);
+  }
+
   function tulosta(n, otsikko) {
+    if (omanaSovelluksena()) { naytaArkki(n, otsikko); return; }
     /* Vanha kerros pois: kaksi perakkaista painallusta ei saa tulostaa
        kahta arkkia. */
     var vanha = document.getElementById('tulostusarkki');
@@ -70,6 +124,6 @@ var JOULUTULOSTUS = (function () {
     } catch (e) { return false; }
   }
 
-  return { kuvaPolku: kuvaPolku, tulosta: tulosta,
+  return { kuvaPolku: kuvaPolku, tulosta: tulosta, naytaArkki: naytaArkki,
            omanaSovelluksena: omanaSovelluksena };
 })();
