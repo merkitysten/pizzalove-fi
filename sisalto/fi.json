@@ -69,7 +69,11 @@
       "otsikko": "Joulupizzan salaisuus",
       "teksti": "Joulupizzan resepti on kadonnut! Auta Bassoa ja Poksia selvittämään salaisuus. Joka päivä aukeaa uusi luukku ja mieltä kihelmöivä matikkapähkinä. Ilmainen joulukalenteri koko perheelle.",
       "nappi": "Avaa joulukalenteri",
-      "url": "../joulu/"
+      "url": "../joulu/",
+      "varityskuvat": {
+        "teksti": "Tulostettavat värityskuvat joka luukusta",
+        "url": "../joulu/varityskuvat.html"
+      }
     },
     "valitse": "Valitse pelisi",
     "korttipeli_tiedot": "2–5 pelaajaa · 6+ · 3 tapaa pelata · 5–15 min",

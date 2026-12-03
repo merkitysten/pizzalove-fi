@@ -717,7 +717,7 @@ def joulu_banneri(s):
     v = s.get('joulu')
     if not v:
         return ''
-    return '''<a class="pelaa-banneri pelaa-banneri--joulu" href="%s" style="margin-top:24px">
+    banneri = '''<a class="pelaa-banneri pelaa-banneri--joulu" href="%s" style="margin-top:24px">
   <img src="../kuvat/joulu-banneri.webp" width="760" height="475" alt="">
   <div>
     <strong>%s</strong>
@@ -725,6 +725,13 @@ def joulu_banneri(s):
     <span class="nappi">%s</span>
   </div>
 </a>''' % (v['url'], e(v['otsikko']), e(v['teksti']), e(v['nappi']))
+    # P46 · tulostettavat värityskuvat. Sama kuvio kuin osiolla itsellään:
+    # puuttuva avain = ei riviä, ei kieliehtoa koodissa.
+    vk = v.get('varityskuvat')
+    if vk:
+        banneri += ('\n<p class="joulu-lisalinkki"><a href="%s">%s</a></p>'
+                    % (vk['url'], e(vk['teksti'])))
+    return banneri
 
 
 def etusivu(t, kaikki):

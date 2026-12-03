@@ -245,6 +245,12 @@
       <a class="valikko__pelit" href="https://pizzalove.fi" target="_blank"
          rel="noopener">Tutustu Pizza Love -peleihin</a>
     </p>
+    <!-- P46 · varityskuvat. ⚠️ SAMA VALILEHTI (ei target=_blank): tama on
+         kalenterin oma sivu, ja paluulinkki vie takaisin. Ulkoiset linkit
+         avataan uuteen valilehteen (P17), tama ei ole ulkoinen. -->
+    <p class="valikko__napit">
+      <a class="valikko__pelit" href="varityskuvat.html">Tulostettavat värityskuvat</a>
+    </p>
     <p class="valikko__napit">
       <button type="button" class="valikko__jaanappi" id="jaaNappi">
         <!-- ⚠️ OMA KULTAINEN VIIVAKUVAKE, EI KUVAA (P42 + P43). Valmis
@@ -357,8 +363,12 @@
 <!-- tarina.js on GENEROITU: tyokalut/tarina.py lukee
      sisalto/tarina/kasikirjoitus.md:n. Älä muokkaa sitä käsin. -->
 <script src="tarina.js?v=20261202o"></script>
+  <!-- paivasaanto on omassa tiedostossaan, koska varityskuvasivu
+       kysyy samaa: yksi lahde, ei kahta kopiota. LADATTAVA ENNEN
+       kalenteri.js:aa. -->
+  <script src="paivat.js?v=20261203b"></script>
   <script src="aani.js?v=20261203a"></script>
 <script src="tehtavat.js?v=20261202s"></script>
-<script src="kalenteri.js?v=2026120302"></script>
+<script src="kalenteri.js?v=2026120305"></script>
 </body>
 </html>

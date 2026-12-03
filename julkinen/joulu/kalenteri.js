@@ -28,7 +28,9 @@ var T = window.TARINA;
    ⛔ Älä nosta tätä enää 1.12. jälkeen: silloin se pyyhkisi lapsen joulun. */
 var AVAIN = 'pl-joulu-2026-v3';
 var VANHAT_AVAIMET = ['pl-joulu-2026-v2'];
-var par = new URLSearchParams(location.search);
+/* ⚠️ SAMA OLIO KUIN `paivat.js`:ssa, ei uusi: kavelija korvaa taman
+   `get`-metodin, ja paivasaannon on nahtava korvaus. */
+var par = JOULUPAIVA.par;
 
 /* ⚠️ ITSETESTI EI SAA KOSKEA LAPSEN KALENTERIIN. Ajo avaa luukut ja
    kirjoittaa toiveen; aiemmin se palautti tilan vasta lopuksi, mutta
@@ -209,32 +211,25 @@ function nro(paiva) {
    on mittauksen tarkoitus. ⛔ Suostumusvalintaa ei tehdä: lapsen
    ensimmäinen näkymä ei ole evästekysymys. */
 
-/* ---------------------------------------------------------- aika */
-function kaikkiAuki() { return par.get('kaikki') === '1'; }
-
-function nyt() {
-  var teeskentele = parseInt(par.get('paiva'), 10);
-  if (teeskentele >= 1 && teeskentele <= 31) {
-    var d = new Date();
-    d.setMonth(11); d.setDate(teeskentele);
-    return d;
-  }
-  return new Date();
-}
+/* ---------------------------------------------------------- aika
+   ⚠️ Paivasaanto asuu `paivat.js`:ssa, koska varityskuvasivu kysyy
+   samaa. Nama kolme ovat kaareita: nimet pysyvat, jotta kalenterin
+   oma koodi ja sen kavelija lukevat kuten ennenkin. */
+function kaikkiAuki() { return JOULUPAIVA.kaikkiAuki(); }
+function nyt() { return JOULUPAIVA.nyt(); }
 
 /* Monesko joulukuuta tanaan on; 0 muina kuukausina. ⚠️ Yksi lahde:
    sama lauseke oli kirjoitettuna kahteen paikkaan, ja kolmas kopio oli
    juuri syntymassa. `nyt()` tottelee `?paiva=N`:aa, joten tama on myos
    testattavissa ilman kellon siirtamista. */
-function joulukuunPaiva() {
-  var n = nyt();
-  return n.getMonth() === 11 ? n.getDate() : 0;
-}
+function joulukuunPaiva() { return JOULUPAIVA.joulukuunPaiva(); }
 
+/* ⚠️ Kalenterissa luukku on auki myos silloin, kun se on KERRAN
+   avattu (`tila.avatut`) — varityskuvasivu ei tunne sita muistia,
+   koska se ei lue laitetta. Siksi vain kellon osa on jaettu. */
 function avautunut(paiva) {
   if (kaikkiAuki() || tila.avatut.indexOf(paiva) >= 0) return true;
-  var n = nyt();
-  return n.getMonth() === 11 && n.getDate() >= paiva;
+  return JOULUPAIVA.paivaAuki(paiva);
 }
 function koettu(paiva) { return tila.koetut.indexOf(paiva) >= 0; }
 
@@ -4238,6 +4233,9 @@ function kirjoitusKoe() {
   var vaitteita = 0, virheet = [];
   function vaite(ehto, teksti) { vaitteita++; if (!ehto) virheet.push(teksti); }
 
+  vaite(JOULUPAIVA.par === par,
+        'päiväsääntö lukee eri osoiteriviä kuin kalenteri: kävelijän '
+        + 'korvaama par.get ei näy sille');
   vaite(KOE === false, 'itsetestitila on päällä: vartija mittaisi väärää lippua');
   vaite(KEHITYS === true, 'kehittäjätila ei ole päällä — anna ?kaikki=1');
 

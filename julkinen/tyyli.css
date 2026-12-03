@@ -348,6 +348,9 @@ ul.lista li,ol.lista li{margin:4px 0}
 .pelaa-banneri--joulu{grid-template-columns:1fr;gap:0;padding:0;overflow:hidden}
 .pelaa-banneri.pelaa-banneri--joulu img{display:block;width:100%;height:auto}
 .pelaa-banneri--joulu > div{padding:16px 18px 18px}
+/* P46 · varityskuvat. OMA RIVI BANNERIN ALLA, koska banneri on yksi
+ * <a>-elementti eikä linkki voi olla linkin sisällä. */
+.joulu-lisalinkki{margin:8px 0 0;font-size:15px;text-align:center}
 
 /* Kauppaan ohjaava laatikko (18.10.2026): etusivun "Lisää peliä?" ja pelisivujen
  * loppu, jossa tarjotaan toista peliä. Vaalea pinta, ettei sekoitu oranssiin pelaa-banneriin. */

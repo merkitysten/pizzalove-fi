@@ -155,6 +155,25 @@ def osa1():
         if kv.returncode != 0:
             virheet.append('kuvakekoe%s punainen:\n%s'
                            % (' ' + lippu if lippu else '', kv.stdout.strip()))
+    # ⚠️ VARITYSKUVAT (P46): luukun lopussa on linkki `luukku-NN.pdf`:aan
+    # ja varityskuvasivu nayttaa `esikatselu-NN.webp`:n. Kumpikaan ei
+    # kaada mitaan jos tiedosto puuttuu — lapsi saa 404:n ja sivulle jaa
+    # rikkinainen kuva. Vika on siis taysin hiljainen ilman tata.
+    vk = os.path.join(JUURI, 'julkinen', 'joulu', 'varityskuvat')
+    puuttuu = []
+    for i in range(1, 25):
+        n = '%02d' % i
+        for nimi, raja in (('luukku-%s.pdf' % n, 50000),
+                           ('esikatselu-%s.webp' % n, 3000)):
+            t = os.path.join(vk, nimi)
+            if not os.path.exists(t):
+                puuttuu.append(nimi + ' puuttuu')
+            elif os.path.getsize(t) < raja:
+                puuttuu.append('%s on vain %d tavua' % (nimi, os.path.getsize(t)))
+    if puuttuu:
+        virheet.append('varityskuvat (P46): ' + ', '.join(puuttuu[:6])
+                       + (' (+%d muuta)' % (len(puuttuu) - 6) if len(puuttuu) > 6 else ''))
+
     print('Osa 1 · data: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:
         print('   ' + v)
