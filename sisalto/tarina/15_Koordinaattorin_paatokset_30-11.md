@@ -500,6 +500,14 @@ Ongelma: lapsi ei näe, montako tapaa on, joten tehtävän loppu jää hämärä
 - Toiminta ennallaan (kuittausApu, laskuri `apu-NN`). Päivitä myös vartija (`kalenteri.js` rivi ~2049 etsii vanhaa tekstiä) ja tehtävien ohjetekstit, joissa vanha nimi mainitaan.
 - **Varmistusikkuna tulossa, ei vielä:** koordinaattori ehdottaa Markolle, että napin jälkeen tulee brändin mukainen varmistus, jossa Poksi kysyy. Odottaa Markon vahvistusta ja Poksin kuvaa; ohje tulee omana kohtanaan.
 
+**P52. «Ohita tehtävä» kysyy varmistuksen Poksin suulla (Marko 3.12. klo 22.01). Tee P51:n jälkeen, viimeistään ennen 5.12. klo 00.**
+- **Kuva on repossa:** `kuvat/poksi-kysyy.webp` (julkinen ja docs, läpinäkyvä, rajattu, noin 400 × 480). Poksi koko vartalona, pää kallellaan, ystävällisen utelias ilme. Alkuperäinen kalenterikansion `kuvitukset/poksi_kysyy.png` (1254², ChatGPT). Ei piirretä mitään koodilla (P47).
+- **Kun lapsi painaa «Ohita tehtävä»,** tehtävän päälle avautuu kortti (kalenterin kermanvärinen kortti kultareunuksella, kuten muut korttien komponentit, 34_). Poksin kuva kortin yläreunassa noin 120–140 px korkeana, saa nousta hiukan kortin reunan yli.
+- **Teksti** (Poksi puhuu): «– Hypätäänkö tämä yli? Tarina jatkuu silti.»
+- **Napit:** päänappi (kultainen pilleri) **«Kokeilen vielä»** sulkee kortin ja palauttaa tehtävään, jossa kaikki lapsen tekemä on ennallaan. Toissijainen nappi (kultareunainen) **«Ohita tehtävä»** tekee saman kuin P51:n nappi nyt (kuittausApu, laskuri `apu-NN`). Päänappi ensimmäisenä ja oletusfokuksessa, Esc ja taustan napautus = «Kokeilen vielä».
+- Ei varoitusvärejä, ei punaista, ei huutomerkkejä. Ääni ei soi. `prefers-reduced-motion`: kortti ilman liukua.
+- Laskuri: kirjaa erikseen, kuinka moni avasi kortin ja palasi tehtävään (`ohitus-peruttu-NN`), jotta nähdään, pysäyttääkö varmistus vahinkopainalluksia.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
