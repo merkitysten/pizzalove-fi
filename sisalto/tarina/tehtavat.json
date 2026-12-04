@@ -474,7 +474,7 @@
     "7": [
       {
         "laji": "paivat",
-        "ohje": "Valitse, montako päivää puuttuu, ja etsi sitten paperin toinen puolikas.",
+        "ohje": "Basson taskusta löytyi puolikas lappu.",
         "nakyvat": [
           "maanantai",
           "tiistai",
@@ -498,13 +498,10 @@
           6,
           7
         ],
-        "puolikas": {
-          "x": 0.91,
-          "y": 0.785,
-          "teksti": "Lautasen alta pilkistävä paperinkulma"
-        },
         "paperiYlakuva": "luukku-07-paperi-yla.webp",
         "paperiAlakuva": "luukku-07-paperi-ala.webp",
+        "laatikkokuva": "luukku-07-laatikko.webp",
+        "lautaskuva": "luukku-07-lautanen.webp",
         "kuittaus": "Paperin palat yhdistetty.",
         "kuittausApu": "Poksi löysi paperin toisen puolikkaan."
       }

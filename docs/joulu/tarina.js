@@ -730,7 +730,7 @@ window.TARINA = {
      "html": "<p>Kansi saapui Basson luokse vakavan näköisenä.</p><p>– Meillä on uusi epäilty.</p><p>– Eikö se ollut Pahvi? Basso kysyi.</p><p>– Pahvi on epäilty numero yksi. Epäilty numero kaksi olet sinä.</p><p>– MINÄ?!</p><p>Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen reseptin katoamista.</p><p>Lisäksi Basson suupielestä oli löytynyt paperinpala.</p><p>– Sinähän syöt kaikkea mikä liittyy pizzaan, Loota huomautti.</p><p>Basso näytti loukkaantuneelta.</p><p>– En syö! Minä maistan!</p><p>Poksi pyysi Bassoa näyttämään taskunsa.</p><p>Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai, keskiviikko.</p><p>– Tässä pitäisi olla seitsemän päivää. Kuinka monta päivää puuttuu?</p>"
     },
     {
-     "ohje": "Valitse, montako päivää puuttuu, ja etsi sitten paperin toinen puolikas.",
+     "ohje": "Basson taskusta löytyi puolikas lappu.",
      "nakyvat": [
       "maanantai",
       "tiistai",
@@ -754,13 +754,10 @@ window.TARINA = {
       6,
       7
      ],
-     "puolikas": {
-      "x": 0.91,
-      "y": 0.785,
-      "teksti": "Lautasen alta pilkistävä paperinkulma"
-     },
      "paperiYlakuva": "luukku-07-paperi-yla.webp",
      "paperiAlakuva": "luukku-07-paperi-ala.webp",
+     "laatikkokuva": "luukku-07-laatikko.webp",
+     "lautaskuva": "luukku-07-lautanen.webp",
      "kuittaus": "Paperin palat yhdistetty.",
      "kuittausApu": "Poksi löysi paperin toisen puolikkaan.",
      "tehtava": "paivat",

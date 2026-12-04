@@ -765,6 +765,46 @@ MUTAATIOT = [
      '      torju(t, OHJEET[vaihe]);',
      "      torju(t, 'Vaarin!');"),
 
+    # P64 (Marko 4.12.2026): luukun 7 tehtava uusiksi — arvaus, etsiminen
+    # kannelta, palat yhteen ja paivien laskeminen yksi kerrallaan.
+    # ⚠️ ENSIMMAINEN NAISTA VARTIOI VARTIJAA: `vierita` ei ole olemassa
+    # `tehtavat.js`:n nakyvyysalueessa, ja sama kutsu oli jo luukussa 6
+    # funktion viimeisena lauseena — mikaan nakyva ei rikkoutunut, ja
+    # kavely oli vihrea. Nyt kavely kaataa itsensa kiinni jaaneesta
+    # heitosta, ja tama mutaatio todistaa sen.
+    ('luukun 7 vieritys kutsuu toisen tiedoston funktiota',
+     'tehtavat.js',
+     "        vieritaNakyviin(laatikko, 'nearest');",
+     "        vierita(laatikko, 'nearest');"),
+
+    ('luukun 7 lautanen peittaa paperin revityn reunan',
+     'kalenteri.css',
+     '.laatikko__lautanen{position:absolute;left:30%;top:43%;width:25%;',
+     '.laatikko__lautanen{position:absolute;left:27%;top:36%;width:31%;'),
+
+    ('luukun 7 paivat nakyvat ennen laskemista',
+     'tehtavat.js',
+     "    var ala = pala([], ALA_KUVA, ALA_RIVIT, 'ala');",
+     "    var ala = pala(puuttuvat, ALA_KUVA, ALA_RIVIT, 'ala');"),
+
+    ('luukun 7 napautus paljastaa kaikki paivat kerralla',
+     'tehtavat.js',
+     '      naytetty++;',
+     '      naytetty = puuttuvat.length;'),
+
+    ('luukun 7 lautanen heilahtaa heti',
+     'tehtavat.js',
+     '    }, 10000);',
+     '    }, 0);'),
+
+    ('luukussa 7 painallus aloittaa vedon',
+     'tehtavat.js',
+     """      v = { x: ev.clientX, y: ev.clientY, alkoi: false,
+            hiiri: ev.pointerType === 'mouse' };""",
+     """      v = { x: ev.clientX, y: ev.clientY, alkoi: true,
+            hiiri: ev.pointerType === 'mouse' };
+      el.classList.add('vedossa');"""),
+
     # P50 kohta 2 (Marko 3.12.2026): koottu pizza oli yhtenainen kuva,
     # eika lapsi nahnyt mista paloista han sen kokosi.
     ('luukun 4 pizzan palat sulautuvat taas yhteen',

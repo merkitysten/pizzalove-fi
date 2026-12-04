@@ -2030,6 +2030,22 @@ function koeAjo() {
     if (!ehto) virheet.push(teksti);
   }
 
+  /* ⚠️ KIINNI JÄÄNYT HEITTO ON VIKA, VAIKKA RUUTU NÄYTTÄISI OIKEALTA.
+     📐 Mitattu 4.12.2026 (P64): `vierita()` ei ole olemassa `tehtavat.js`:n
+     näkyvyysalueessa, ja kutsu heitti `ReferenceError`in joka kerta kun
+     luukun 6 vaihe vaihtui. Kutsu oli funktion VIIMEINEN lause, joten
+     mikään näkyvä ei rikkoutunut — ja kävely oli vihreä koko ajan.
+     ⛔ Tämä ei korvaa yhtäkään väitettä: se vain kertoo, että jokin
+     käsittelijä kaatui matkalla. */
+  var kaatumiset = [];
+  window.addEventListener('error', function (ev) {
+    kaatumiset.push((ev.message || 'virhe') + ' @ '
+                    + (ev.filename || '?').split('/').pop() + ':' + (ev.lineno || 0));
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    kaatumiset.push('lupaus hylättiin: ' + ((ev.reason && ev.reason.message) || ev.reason));
+  });
+
   // 1 · data
   vaite(T.luukut.length === 24, 'luukkuja ei ole 24');
   vaite(T.paikat.length === 24, 'luukkupaikkoja ei ole 24');
@@ -2580,6 +2596,8 @@ function koeAjo() {
   var soitinMitattu = false;
   /* P62: luukun 6 väitteet ajetaan kerran, ei joka askeleella. */
   var imuritMitattu = false;
+  var luukku7Mitattu = false;
+  var luukku7LaskuMitattu = false;
   var imuritKiintioMitattu = false;
   var imuritLoppuMitattu = false;
   /* ⚠️ SIVU EI SAA VIERITTYA VAAKASUUNNASSA. Mitattu 30.11.2026: P21:n
@@ -2779,6 +2797,14 @@ function koeAjo() {
        paljasti edellisestä versiosta. */
     vaite(lisakorttiKuvaMitattu, 'lisätehtäväkortin kuvan kokoa ei mitattu kertaakaan (P57)');
     vaite(jatkoMitattu, 'lopputuloksen «Jatka»-nappia ei mitattu kertaakaan (P57)');
+    /* ⚠️ HILJAINEN OHITUS ON OMA VIKANSA (sama kuvio kuin yllä). */
+    vaite(luukku7Mitattu, 'luukun 7 kantta ei mitattu kertaakaan (P64)');
+    vaite(luukku7LaskuMitattu, 'luukun 7 laskemista ei mitattu kertaakaan (P64)');
+    vaite(imuritMitattu, 'luukun 6 säiliöitä ei mitattu kertaakaan (P62)');
+    vaite(imuritKiintioMitattu, 'luukun 6 kiintiötä ei mitattu kertaakaan (P62)');
+    vaite(kaatumiset.length === 0,
+          'kävelyn aikana kaatui ' + kaatumiset.length + ' kertaa: '
+          + kaatumiset.slice(0, 4).join(' · '));
     var pre = document.createElement('pre');
     pre.id = 'koetulos';
     pre.textContent = (virheet.length ? '🔴 ' + virheet.length + ' virhettä\n' + virheet.join('\n')
@@ -4996,6 +5022,103 @@ function koeAjo() {
               + (palR || {}).textContent);
       }
       setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 420);
+      return;
+    }
+    /* ⚠️ LUUKKU 7 (P64): LAUTANEN SIVUUN, PALAT YHTEEN, PÄIVÄT LASKUUN.
+       Kävely tekee nämä itse, koska mikään niistä ei ole `.valinta`. Ennen
+       tätä haaraa kävelijä olisi napauttanut «Jatka tarinaa» löytämättä
+       tehtävää — sama kuvio kuin luukussa 6. */
+    /* ⚠️ HAARA OTTAA KOKO TEHTÄVÄN, ARVAUKSESTA LASKEMISEEN. Kaksi
+       aiempaa versiota epäonnistuivat eri tavoin, ja molemmat olivat
+       vihreitä:
+         1. «onko laatikko olemassa» — laatikko on DOMissa heti
+            `display:none`-tilassa, joten haara ohitti arvausvaiheen ja
+            mittasi 0 × 0 -kokoista lautasta (sama virhe kuin luukussa 6).
+         2. «onko laatikko näkyvissä» — laatikko tulee näkyviin vasta
+            900 ms arvauksen jälkeen, ja kävelijän seuraava askel tulee
+            300 ms:n päästä. Ehto oli epätosi, ketju valui loppuun ja
+            kävelijä painoi «Jatka tarinaa»: 📐 **luukun 7 tehtävä jäi
+            kokonaan tekemättä, ja koe oli vihreä** — se nimittäin oli
+            päässyt tarinan loppuun.
+       Siksi haara ottaa luukun heti kun laatikko on DOMissa, antaa
+       arvauksen itse ja ODOTTAA laatikkoa. Hiljaisen ohituksen vartija
+       (`luukku7Mitattu`) on tämän rivin pari: se huusi juuri tämän. */
+    else if (sisus.querySelector('.laatikko') || sisus.querySelector('.laskin')) {
+      var kaappi = sisus.querySelector('.laatikko');
+      var laskin = sisus.querySelector('.laskin');
+      /* Vaihe 1: arvaus. Valinnat katoavat näkyvistä heti vastauksen
+         jälkeen, joten tämä haara ajautuu tasan kerran. */
+      if (!laskin && kaappi && kaappi.offsetParent === null) {
+        var arvaukset = uudet('.valinta');
+        if (arvaukset.length) {
+          arvaukset[3].click();          // «4» — oikea luku, lapsen arvaus
+          vaite((sisus.querySelector('.palaute') || {}).textContent
+                  .indexOf('Arvasit') >= 0,
+                'luukku ' + paiva + ': arvaus ei saanut kuittausta «Arvasit N.»');
+        }
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 400);
+        return;                          // odota laatikkoa
+      }
+      var lautanen = sisus.querySelector('.laatikko__lautanen');
+      var apala = sisus.querySelector('.laatikko__paperi');
+      var palL = function () {
+        var x = sisus.querySelector('.palaute');
+        return x ? x.textContent : '';
+      };
+      if (lautanen && !luukku7Mitattu) {
+        luukku7Mitattu = true;
+        /* ⛔ EI VIERITETTÄVÄÄ VALOKUVAHAKUA EIKÄ APULINKKIÄ (P64 kohta 6).
+           Etsiminen on nyt yksi esine kannella, ei neulan haku. */
+        vaite(!sisus.querySelector('.etsinta'),
+              'luukku ' + paiva + ': vieritettävä etsintäkuva on palannut');
+        vaite(!nappi('En löydä — näytä mistä etsiä'),
+              'luukku ' + paiva + ': «En löydä» -apulinkki on palannut');
+        /* ⚠️ REVITTY YLÄREUNA PILKISTÄÄ LAUTASEN ALTA (kohta 3). Jos
+           lautanen peittää paperin kokonaan, etsittävää ei näy — ja jos se
+           ei peitä mitään, mitään ei tarvitse etsiä. Molemmat mitataan. */
+        var rP = apala.getBoundingClientRect();
+        var rL = lautanen.getBoundingClientRect();
+        vaite(rL.top > rP.top + 1,
+              'luukku ' + paiva + ': lautanen ei jätä paperin revittyä reunaa näkyviin');
+        vaite(rL.bottom > rP.top && rL.left < rP.right && rL.right > rP.left,
+              'luukku ' + paiva + ': lautanen ei ole paperin päällä');
+        /* ⚠️ SORMI SAA VIERITTÄÄ (P60 kohta 4): painallus ei aloita vetoa. */
+        lautanen.dispatchEvent(new PointerEvent('pointerdown',
+          { bubbles: true, clientX: rL.left + 4, clientY: rL.top + 4,
+            pointerType: 'touch', pointerId: 9 }));
+        vaite(!lautanen.classList.contains('vedossa'),
+              'luukku ' + paiva + ': painallus aloitti vedon heti, eikä sormi voi vierittää');
+        lautanen.dispatchEvent(new PointerEvent('pointercancel',
+          { bubbles: true, pointerType: 'touch', pointerId: 9 }));
+        /* ⛔ Ei heilahdusta heti: vihje tulee vasta 10 s:n kuluttua. */
+        vaite(!lautanen.classList.contains('laatikko__lautanen--heilahdus'),
+              'luukku ' + paiva + ': lautanen heilahtaa heti, ei 10 s:n jälkeen');
+      }
+      if (lautanen && !lautanen.disabled) { lautanen.click(); }
+      else if (apala && !apala.disabled) {
+        apala.click();
+        /* ⚠️ RIVIT OVAT TYHJÄT, KUNNES LAPSI LASKEE (kohta 5). Vanha
+           tehtävä piirsi kaikki neljä päivää kerralla, ja juuri se teki
+           laskemisesta katsomista. */
+        var ala7 = sisus.querySelector('.paperi__arkki--ala');
+        vaite(ala7 && ala7.querySelectorAll('.paperi__rivi').length === 0,
+              'luukku ' + paiva + ': puuttuvat päivät näkyvät ennen laskemista');
+      }
+      else if (laskin) {
+        var ennen = sisus.querySelectorAll('.paperi__arkki--ala .paperi__rivi').length;
+        laskin.click();
+        var jalkeen = sisus.querySelectorAll('.paperi__arkki--ala .paperi__rivi').length;
+        if (!luukku7LaskuMitattu) {
+          luukku7LaskuMitattu = true;
+          vaite(jalkeen === ennen + 1,
+                'luukku ' + paiva + ': napautus paljasti ' + (jalkeen - ennen)
+                + ' päivää, ei yhtä');
+          vaite(palL().indexOf('yksi') >= 0,
+                'luukku ' + paiva + ': ensimmäinen laskettu päivä ei sanonut «yksi» ('
+                + palL() + ')');
+        }
+      }
+      setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
       return;
     }
     /* ⚠️ LUUKKU 6 (P62): TOMAATIT ON SIIRRETTÄVÄ ITSE, TAI KÄVELY JUMITTUU.

@@ -453,7 +453,7 @@
    "en": ""
   },
   "luukut.7.0.ohje": {
-   "fi": "Valitse, montako päivää puuttuu, ja etsi sitten paperin toinen puolikas.",
+   "fi": "Basson taskusta löytyi puolikas lappu.",
    "en": ""
   },
   "luukut.7.0.nakyvat.0": {
@@ -494,10 +494,6 @@
   },
   "luukut.7.0.kaikki.6": {
    "fi": "sunnuntai",
-   "en": ""
-  },
-  "luukut.7.0.puolikas.teksti": {
-   "fi": "Lautasen alta pilkistävä paperinkulma",
    "en": ""
   },
   "luukut.7.0.kuittaus": {

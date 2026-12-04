@@ -222,6 +222,18 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
 
 /* Vieritettävä etsintäkuva. ⚠️ Tietokoneella myös hiirellä raahaamalla:
    pelkkä rulla ei ole ilmeinen tapa liikuttaa kuvaa. */
+/* ⚠️ OMA VIERITYS, EI `kalenteri.js`:N `vierita`. Molemmat tiedostot ovat
+   omassa nakyvyysalueessaan, joten `kalenteri.js`:n funktiot EIVAT nay
+   taalla — kutsu heitti `ReferenceError`in. 📐 Loytyi luukussa 7, mutta
+   olin kirjoittanut saman virheen jo luukkuun 6: siella kutsu oli
+   `seuraavaVaihe`n viimeinen lause, joten mikaan nakyva ei rikkoutunut ja
+   itsetesti oli vihrea. Hiljainen heitto on silti heitto. */
+function vieritaNakyviin(el, kohdistus) {
+  if (!el || !el.scrollIntoView) return;
+  try { el.scrollIntoView({ behavior: 'smooth', block: kohdistus || 'nearest' }); }
+  catch (x) { el.scrollIntoView(); }
+}
+
 function etsintaKuva(luukku, alt, kuvaNimi) {
   var kehys = e('div', 'etsinta');
   var sisus = e('div', 'etsinta__sisus');
@@ -1688,7 +1700,7 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
     tomaatit.forEach(function (t) { t.nappi.disabled = true; });
     ohje();
     valinnat.style.display = '';
-    vierita(valinnat, 'nearest');
+    vieritaNakyviin(valinnat, 'nearest');
   }
 
   /* ---- raahaus ja napautus, sama kuvio kuin luukussa 4 ----
@@ -1823,14 +1835,10 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
 /* ---------------------------------------------- 7 · puuttuvat päivät */
 TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(paikka);
-  // ⚠️ EI «Viikossa niitä on 7» EIKÄ ?-ruutuja: molemmat kertovat vastauksen.
-  kerro(palaute, 'Tässä on Basson taskusta löytynyt puolikas.');
 
   /* ⚠️ VAAKAREPEAMA, PUOLIKKAAT PAALLEKKAIN (P53, Marko 3.12.2026).
-     Tassa oli samana paivana viela YKSI kuva peilattuna rinnalle. Se oli
-     vaarin kahdella tapaa: paperi ei ollut sama lappu kuin jakso- ja
-     jalkeen-kuvassa, eika tarinan logiikka toimi — taskun puolikkaassa on
-     maanantai–keskiviikko ja lautasen alla torstai–sunnuntai.
+     Taskun puolikkaassa on maanantai–keskiviikko ja lautasen alla
+     torstai–sunnuntai.
 
      ⚠️ RIVIEN PAIKAT TULEVAT KOORDINAATTORILTA, EIVAT MITTAUKSESTANI.
      Ne on luettu lahdekuvasta (`door_07_lista_kaksi_palaa.png`) ja ne ovat
@@ -1844,8 +1852,35 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
                              ? o.paperiYlakuva : 'luukku-07-paperi-yla.webp');
   var ALA_KUVA = 'kuvat/' + (/\.webp$/.test(o.paperiAlakuva || '')
                              ? o.paperiAlakuva : 'luukku-07-paperi-ala.webp');
+  var LAATIKKO_KUVA = 'kuvat/' + (/\.webp$/.test(o.laatikkokuva || '')
+                             ? o.laatikkokuva : 'luukku-07-laatikko.webp');
+  var LAUTAS_KUVA = 'kuvat/' + (/\.webp$/.test(o.lautaskuva || '')
+                             ? o.lautaskuva : 'luukku-07-lautanen.webp');
   var YLA_RIVIT = [17, 48, 80];
   var ALA_RIVIT = [14, 39, 61, 85];
+  /* Lukusanat lausutaan ääneen (kohta 7) ja kirjoitetaan ruudulle. Lista on
+     yhtä pitkä kuin puuttuvien päivien määrä voi olla. */
+  var LUKUSANAT = ['yksi', 'kaksi', 'kolme', 'neljä',
+                   'viisi', 'kuusi', 'seitsemän'];
+
+  /* ⚠️ OHJE TULEE TASTA, EI KAHDESTA PAIKASTA. Sama lause on myos
+     aanitiedoston sisalto (P64 kohta 7). */
+  var OHJEET = [
+    'Viikossa on seitsemän päivää. Montako päivää puuttuu?',
+    'Paperin toinen puolikas on jossain Basson lähellä. Etsi se!',
+    'Vie puolikas yläpalan alle.',
+    'Lasketaan, montako päivää puuttui.'
+  ];
+
+  var puuttuvat = o.kaikki.slice(o.nakyvat.length);
+  var vaihe = 0;
+  var arvaus = null;
+  var naytetty = 0;
+
+  function ohje() {
+    kerro(palaute, OHJEET[vaihe]);
+    if (apu.soitaOhje) apu.soitaOhje('tehtava-07-' + (vaihe + 1));
+  }
 
   function rivinPaikka(rivit, i, n) {
     if (n <= rivit.length) return rivit[i];
@@ -1856,91 +1891,206 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     return a + (b - a) * i / (n - 1);
   }
 
-  function pala(nimet, kuva, rivit, luokka, uudet) {
+  function pala(nimet, kuva, rivit, luokka) {
     var el = e('div', 'paperi__arkki paperi__arkki--' + luokka);
     var pinta = e('div', 'paperi__pinta');
     pinta.style.backgroundImage = 'url("' + kuva + '")';
     el.appendChild(pinta);
     nimet.forEach(function (nimi, i) {
-      var r = e('span', 'paperi__rivi' + (uudet ? ' paperi__rivi--uusi' : ''), nimi);
+      var r = e('span', 'paperi__rivi', nimi);
       r.style.top = rivinPaikka(rivit, i, nimet.length) + '%';
       el.appendChild(r);
     });
     return el;
   }
 
-  function ylapala(nimet) {
-    return pala(nimet, YLA_KUVA, YLA_RIVIT, 'yla', false);
-  }
-  function alapala(nimet) {
-    return pala(nimet, ALA_KUVA, ALA_RIVIT, 'ala', true);
-  }
-
   var paperi = e('div', 'paperi');
-  paperi.appendChild(ylapala(o.nakyvat));
+  paperi.appendChild(pala(o.nakyvat, YLA_KUVA, YLA_RIVIT, 'yla'));
   paikka.appendChild(paperi);
 
-  var vaihe = 1;
+  /* ---- vaihe 1: arvaus ---- */
   var valinnat = e('div', 'valinnat');
   o.valinnat.forEach(function (luku) {
     var n = e('button', 'valinta', String(luku));
     n.type = 'button';
     n.addEventListener('click', function () {
-      if (vaihe !== 1) return;
+      if (vaihe !== 0) return;
       Array.prototype.slice.call(valinnat.children).forEach(function (x) {
         x.classList.remove('valinta--valittu');
       });
       n.classList.add('valinta--valittu');
-      vaihe = 2;
-      // ⚠️ Ei «Hyvä.»: vahvistus tulee siitä, että palat yhdistyvät.
-      kerro(palaute, 'Etsi nyt paperin toinen puolikas kuvasta.');
-      haku.kehys.style.display = '';
-      haku.saatimet.style.display = '';
-      ohje.style.display = '';
+      arvaus = luku;
+      /* ⛔ EI «oikein» EIKA «vaarin» (P64 kohta 2): arvaus tarkistetaan
+         laskemalla, ja lapsi nakee tuloksen itse vaiheessa 4. */
+      kerro(palaute, 'Arvasit ' + luku + '. Tarkistetaan!');
+      valinnat.style.display = 'none';
+      vaihe = 1;
+      setTimeout(function () {
+        laatikko.style.display = '';
+        vieritaNakyviin(laatikko, 'nearest');
+        ohje();
+        odotaLoytoa();
+      }, 900);
     });
     valinnat.appendChild(n);
   });
   paikka.appendChild(valinnat);
 
-  var haku = etsintaKuva(luukku, 'Pizzatehdas — etsi paperin toinen puolikas');
-  haku.kehys.style.display = 'none';
-  haku.saatimet.style.display = 'none';
-  var piste = e('button', 'loytopiste');
-  piste.type = 'button';
-  piste.style.left = (o.puolikas.x * 100) + '%';
-  piste.style.top = (o.puolikas.y * 100) + '%';
-  piste.setAttribute('aria-label', o.puolikas.teksti);
-  piste.addEventListener('click', function () {
-    piste.disabled = true;
-    haku.kehys.remove(); haku.saatimet.remove(); ohje.remove();
-    valinnat.remove();
-    /* Palat yhdistyvat: lapsi nakee itse, montako paivaa puuttui.
-       Ylapala jaa paikalleen eika sita piirreta uudelleen — muuten
+  /* ---- vaihe 2: etsiminen laatikon kannelta ----
+     ⚠️ KANNELLA ON KAKSI ESINETTA, JA JARJESTYS ON SE TEHTAVA: alapala on
+     kannella ja lautanen sen paalla niin, etta revitty kulma pilkistaa.
+     ⛔ Ei `etsintaKuva`a (vieritettava valokuva): P64 kohta 6 poisti sen
+     taalta, koska etsiminen on nyt yksi esine eika neulan haku. */
+  var laatikko = e('div', 'laatikko');
+  laatikko.style.display = 'none';
+  var lkuva = document.createElement('img');
+  lkuva.className = 'laatikko__kuva';
+  lkuva.src = LAATIKKO_KUVA;
+  lkuva.alt = 'Basson puulaatikon kansi jäisessä pizzatehtaassa.';
+  laatikko.appendChild(lkuva);
+
+  /* Alapala kannella: rivit ovat ALUKSI TYHJAT (kohta 5). */
+  var alapala = e('button', 'laatikko__paperi');
+  alapala.type = 'button';
+  alapala.setAttribute('aria-label', 'Paperin toinen puolikas');
+  var apinta = e('div', 'paperi__pinta');
+  apinta.style.backgroundImage = 'url("' + ALA_KUVA + '")';
+  alapala.appendChild(apinta);
+  laatikko.appendChild(alapala);
+
+  var lautanen = e('button', 'laatikko__lautanen');
+  lautanen.type = 'button';
+  lautanen.setAttribute('aria-label', 'Lautanen ja puoliksi syöty pizzapala');
+  var laut = document.createElement('img');
+  laut.src = LAUTAS_KUVA;
+  laut.alt = '';
+  lautanen.appendChild(laut);
+  laatikko.appendChild(lautanen);
+  paikka.appendChild(laatikko);
+
+  /* ⚠️ HEILAHDUS VASTA 10 SEKUNNIN KULUTTUA, JA KERRAN (kohta 6).
+     ⛔ Ei nuolia eika renkaita: ne kertoisivat vastauksen heti. */
+  var heilautettu = false, odotus = null;
+  function odotaLoytoa() {
+    if (odotus) clearTimeout(odotus);
+    odotus = setTimeout(function () {
+      if (vaihe !== 1 || heilautettu) return;
+      heilautettu = true;
+      lautanen.classList.add('laatikko__lautanen--heilahdus');
+    }, 10000);
+  }
+
+  /* ⚠️ VETO JA NAPAUTUS MOLEMMAT (Marko 30.11.2026: «molempi parempi»).
+     Tama on eri sopimus kuin luukun 6 raahaus: siella tomaatti PUDOTETAAN
+     kohteeseen, tassa esineella on vain yksi tekeminen. Siksi oma, pienempi
+     apuri — ⛔ ala yhdista luukun 6 vetoon, jonka haamu ja osumatesti
+     ratkaisevat eri kysymyksen.
+     ⚠️ PITOVIIVE EIKA `touch-action:none`: sivu saa vieria sormella,
+     kunnes veto on OIKEASTI alkanut (P60 kohta 4). */
+  var PITO = 180, KYNNYS = 6;
+  function vedaTaiNapauta(el, teko) {
+    var v = null, vedettiin = 0;
+    function lopeta() {
+      if (!v) return;
+      if (v.ajastin) clearTimeout(v.ajastin);
+      el.classList.remove('vedossa');
+      el.style.transform = '';
+      v = null;
+    }
+    el.addEventListener('pointerdown', function (ev) {
+      if (el.disabled) return;
+      v = { x: ev.clientX, y: ev.clientY, alkoi: false,
+            hiiri: ev.pointerType === 'mouse' };
+      try { el.setPointerCapture(ev.pointerId); } catch (x) {}
+      if (!v.hiiri) {
+        v.ajastin = setTimeout(function () {
+          if (v) { v.ajastin = null; v.alkoi = true; el.classList.add('vedossa'); }
+        }, PITO);
+      }
+    });
+    el.addEventListener('pointermove', function (ev) {
+      if (!v) return;
+      var dx = ev.clientX - v.x, dy = ev.clientY - v.y;
+      var matka = Math.abs(dx) + Math.abs(dy);
+      if (!v.alkoi) {
+        if (v.hiiri && matka > KYNNYS) { v.alkoi = true; el.classList.add('vedossa'); }
+        else if (!v.hiiri && matka > KYNNYS && v.ajastin) { lopeta(); return; }
+        else return;
+      }
+      el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    });
+    el.addEventListener('pointerup', function (ev) {
+      if (!v) return;
+      var oliVeto = v.alkoi;
+      var matka = Math.abs(ev.clientX - v.x) + Math.abs(ev.clientY - v.y);
+      lopeta();
+      if (!oliVeto) return;
+      vedettiin = Date.now();
+      if (matka > 24) teko();
+    });
+    el.addEventListener('pointercancel', lopeta);
+    el.addEventListener('click', function () {
+      if (Date.now() - vedettiin < 400) return;
+      if (el.disabled) return;
+      teko();
+    });
+  }
+
+  function siirraLautanen() {
+    if (vaihe !== 1) return;
+    vaihe = 2;
+    if (odotus) clearTimeout(odotus);
+    lautanen.disabled = true;
+    lautanen.classList.remove('laatikko__lautanen--heilahdus');
+    lautanen.classList.add('laatikko__lautanen--sivuun');
+    alapala.classList.add('laatikko__paperi--esilla');
+    ohje();
+  }
+  vedaTaiNapauta(lautanen, siirraLautanen);
+
+  /* ---- vaihe 3: palat yhteen ---- */
+  function liitaPalat() {
+    if (vaihe !== 2) return;
+    vaihe = 3;
+    alapala.disabled = true;
+    laatikko.classList.add('laatikko--pois');
+    /* Ylapala jaa paikalleen eika sita piirreta uudelleen — muuten
        maanantai–keskiviikko valahtaisi hetkeksi pois juuri silla hetkella,
        kun lapsen pitaisi nahda palojen kohtaavan. */
-    paperi.appendChild(alapala(o.kaikki.slice(o.nakyvat.length)));
-    kerro(palaute, 'Palat sopivat yhteen.', true);
-    setTimeout(valmis, 1400);
-  });
-  haku.sisus.appendChild(piste);
-  paikka.appendChild(haku.kehys);
-  paikka.appendChild(haku.saatimet);
-  var ohje = e('p', 'etsinta__ohje', 'Liikuta kuvaa sormella tai hiirellä raahaamalla.');
-  ohje.style.display = 'none';
-  paikka.appendChild(ohje);
+    var ala = pala([], ALA_KUVA, ALA_RIVIT, 'ala');
+    paperi.appendChild(ala);
+    setTimeout(function () { laatikko.remove(); }, 500);
+    vieritaNakyviin(paperi, 'nearest');
+    ohje();
+    /* Laskeminen: joka napautus paljastaa seuraavan paivan. ⛔ Ei
+       automaattista paljastusta: lapsi laskee itse. */
+    var laskin = e('button', 'nappi nappi--kevyt laskin',
+                   'Laske seuraava päivä');
+    laskin.type = 'button';
+    function seuraava() {
+      if (naytetty >= puuttuvat.length) return;
+      var r = e('span', 'paperi__rivi paperi__rivi--uusi', puuttuvat[naytetty]);
+      r.style.top = rivinPaikka(ALA_RIVIT, naytetty, puuttuvat.length) + '%';
+      ala.appendChild(r);
+      naytetty++;
+      kerro(palaute, LUKUSANAT[naytetty - 1]);
+      if (apu.soitaOhje) apu.soitaOhje('tehtava-07-luku-' + naytetty);
+      if (naytetty >= puuttuvat.length) {
+        laskin.remove();
+        vaihe = 4;
+        setTimeout(function () {
+          valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
+                 + ' päivää. Sinä arvasit ' + arvaus + '.');
+        }, 1200);
+      }
+    }
+    laskin.addEventListener('click', seuraava);
+    vedaTaiNapauta(ala, seuraava);
+    paikka.appendChild(laskin);
+  }
+  vedaTaiNapauta(alapala, liitaPalat);
 
-  var rivi = e('div', 'vuoro__apu');
-  var apunappi = e('button', 'nappi nappi--kevyt', 'En löydä — näytä mistä etsiä');
-  apunappi.type = 'button';
-  apunappi.addEventListener('click', function () {
-    piste.classList.add('loytopiste--vihje');
-    haku.kehys.style.display = '';
-    haku.saatimet.style.display = '';
-    ohje.style.display = '';
-    haku.naytaKohta(piste);
-  });
-  rivi.appendChild(apunappi);
-  paikka.appendChild(rivi);
+  ohje();
 };
 
 /* ---------------------------------------------- 8 · jaa pala kahtia */

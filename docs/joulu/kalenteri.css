@@ -1292,6 +1292,44 @@ body{
    Negatiiviset marginaalit ottavat ne takaisin, jolloin tomaatti kasvaa
    18 px -> 23 px. ⛔ Ala palauta pehmustetta: se maksetaan suoraan
    lapsen sormesta. */
+/* ---- luukku 7 (P64): laatikon kansi, lautanen ja paperin puolikas ----
+   ⚠️ `laatikko__lautanen`, EI `lautanen`: luukun 15 lautanen omistaa jo sen
+   nimen, ja sen saanto on TASSA TIEDOSTOSSA ALEMPANA — eli se olisi
+   voittanut taman hiljaa samalla tarkkuudella (CSS-jarjestysansa).
+   📐 Itsetesti huusi heti: «lautasia ei ole kuusi (1)».
+   ⚠️ PAIKAT OVAT OSUUKSIA KUVASTA (1200 x 800), kuten luukussa 6. Alapala
+   on kannella ja lautanen sen paalla niin, etta paperin REVITTY YLAREUNA
+   (37–43 %) jaa nakyviin lautasen alta — se on kohdan 3 «pilkistava kulma»,
+   eika sita saa peittaa kokonaan.
+   📐 Kannen kaytettava ala on y 36–76 % kuvasta, ja se rajaa paperin koon:
+   31 %:n levyinen pala on 37 % korkea, eli kansi on tasan taynna. Isompi
+   paperi valuisi etureunan yli. */
+.laatikko{position:relative;margin:12px -32px 0;line-height:0;
+  transition:opacity .45s ease, transform .45s ease}
+@media (min-width: 560px){ .laatikko{margin-left:0;margin-right:0} }
+.laatikko--pois{opacity:0;transform:scale(.96)}
+.laatikko__kuva{display:block;width:100%;height:auto;border-radius:12px}
+.laatikko__paperi{position:absolute;left:27%;top:37%;width:31%;
+  aspect-ratio:700/556;border:0;padding:0;background:transparent;
+  cursor:pointer;touch-action:manipulation;
+  transition:filter .2s ease, transform .2s ease}
+.laatikko__paperi--esilla{filter:drop-shadow(0 0 7px rgba(255,236,190,.95))}
+.laatikko__lautanen{position:absolute;left:30%;top:43%;width:25%;
+  aspect-ratio:400/381;border:0;padding:0;background:transparent;
+  cursor:pointer;touch-action:manipulation;
+  transition:transform .45s ease, opacity .45s ease}
+.laatikko__lautanen img{display:block;width:100%;height:auto;pointer-events:none}
+.laatikko__lautanen--sivuun{transform:translate(52%,12%) rotate(9deg)}
+/* ⛔ Ei nuolia eika renkaita (P64 kohta 6): yksi heilahdus 10 s:n jalkeen. */
+.laatikko__lautanen--heilahdus{animation:lautanenHeilahtaa .7s ease}
+@keyframes lautanenHeilahtaa{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-5deg)}
+  60%{transform:rotate(4deg)}
+}
+.laatikko .vedossa,.paperi .vedossa{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.laskin{display:block;margin:12px auto 0}
+
 .imurit{position:relative;margin:12px -32px 0;line-height:0}
 @media (min-width: 560px){ .imurit{margin-left:0;margin-right:0} }
 .imurit__kuva{display:block;width:100%;height:auto;border-radius:12px}
