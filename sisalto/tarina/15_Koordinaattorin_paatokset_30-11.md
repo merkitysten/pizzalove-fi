@@ -594,6 +594,13 @@ Marko: nykyinen tehtävä ei innosta, ja lasku kuullaan vain kerran keskellä me
 8. **Ääni:** Marko äänittää kolme lyhyttä ohjetta luukun 6 kanssa (`tehtava-06-1.m4a`, `-2`, `-3`, tekstit kohdista 3–5). Ohje soi vaiheen alussa, kun ääni on päällä. Kunnes äänet ovat olemassa, tehtävä toimii ilman niitä.
 9. Vetäminen ei saa vierittää ruutua (P60 kohta 4). Tarkista 360 px:n puhelimella, että tomaatit ovat riittävän isoja sormelle (vähintään 36 px).
 
+**P63. Luukun 6 kuvat jäiseksi kuten muut luukut (Marko 4.12. klo 13.17–13.18: «Kutosluukun kuvissa ei ole sitä jäätä… ikkunassa näkyy jopa aurinkoinen sää… Tämä on kuitenkin joulukalenteri.»).**
+- Luukun 6 kuvat oli tilattu 29.11. ilman jäätä; tarinallista syytä ei ollut. Kaikki kolme tehty uudelleen samalla sommittelulla ja samoilla hahmoilla, valaistus ja vuodenaika kuten luukussa 7: hämärä sinivioletti tehdas, lunta ja jääpuikkoja, ikkunassa tähtikirkas talviyö. Uuni ja violetti savu jäävät lämpimiksi korostuksiksi.
+- `luukku-06.webp`, `luukku-06-jalkeen.webp` ja tehtäväkuva `luukku-06-imurit.webp` (P62, lasin sisäalueet samat mitat) julkinen ja docs; lähdekuvat `kuvitukset/`. Samalla Kannen kengät putkessa pinkeiksi (P59). Jälkeen-kuvan ensimmäisessä jäisessä versiossa Kansi oli kahdesti; korjattu ennen käyttöönottoa.
+- Somekuvat `luukku-06_some.jpg` ja `varitys-06_some.jpg` tehty uusista kuvista. Värityskuva 6 ei muutu (viivapiirros).
+- Vanhat `vanhat_versiot/luukku06_ennen_jaata_4-12/`.
+- **Sääntö jatkoon (32_ tyylisäännöt):** kaikissa luukkujen kuvissa on talvi: lunta tai jäätä ja ikkunoissa talvi tai yö, ei aurinkoista säätä. Tarkista tämä jokaisesta uudesta kuvasta.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
