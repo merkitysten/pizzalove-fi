@@ -1342,22 +1342,36 @@ body{
 .imurit__lasi--kohde{box-shadow:inset 0 0 0 3px rgba(255,236,190,.95),
   0 0 12px 3px rgba(255,220,150,.55)}
 .imurit__lasi--tayteen{box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
-/* ⚠️ SORMEN KOKO RATKAISEE, EI KUVAN. Nappi on vähintään 36 px myös
-   silloin kun tomaatin kuva on pienempi (P62 kohta 9); kuva skaalautuu
-   säiliön leveyden mukaan, mutta kosketusala ei mene sen alle. */
-/* ⚠️ KOSKETUSALA ON RUUDUN OMA, EI KUVAN. Nappi tayttaa oman ruutunsa
-   lasissa (nelja rinnakkain, kaksi rivia), ja tomaatin kuva istuu sen
-   keskella. Nain sormelle jaa koko ruutu vaikka kuva olisi pienempi.
-   ⚠️ TASSA ON MITATTU RISTIRIITA P62:n sisalla: kohta 2 pyytaa neljan
-   riveja lasin sisaan, kohta 9 vahintaan 36 px:n tomaatteja. 360 px:n
-   puhelimella lasi on 92 x 68 px, joten nelja rinnakkain on 23 px — 36
-   px nelja rinnakkain vaatisi 150 px:n lasin eli 550 px:n kuvan. Nelja
-   rivissa voitti, koska se on se mika auttaa laskemaan; korkeutta
-   kosketusalalla on 34 px. Ks. 45_P62_tehty_Codelta.md. */
-.tomaatti{width:25%;height:50%;border:0;padding:0;background:transparent;
+/* ⚠️ SORMEN KOKO RATKAISEE, EI KUVAN (P62 kohta 9). Kuva skaalautuu
+   säiliön leveyden mukaan; kosketusala ei mene 36 px:n alle. Miten se
+   tehdään ja miksi se venyy ruutunsa yli: `.tomaatti::after` alempana. */
+/* ⚠️ NAKYVA RUUDUKKO ON LASIN OMA: nappi tayttaa oman ruutunsa lasissa
+   (nelja rinnakkain, kaksi rivia) ja tomaatin kuva istuu sen keskella.
+   KOSKETUSALA on eri asia, ja se on alempana `.tomaatti::after`issa.
+   ⚠️ TASSA LUKI 4.12. ASTI etta kohta 9 jai toteutumatta (*«korkeutta
+   kosketusalalla on 34 px»*) — ja kaksi rivia ylempana luki samaan
+   aikaan etta nappi ON vahintaan 36 px. Kaksi kommenttia, kaksi eri
+   vastausta samaan kysymykseen; mitattu arvo oli 23,6 x 35,2 px, eli
+   ylempi oli vaate eika mittaus. Ks. 45_P62_tehty_Codelta.md. */
+.tomaatti{position:relative;width:25%;height:50%;border:0;padding:0;
+  background:transparent;
   display:flex;align-items:center;justify-content:center;
   line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
   transition:transform .35s ease, opacity .35s ease}
+/* ⚠️ KOSKETUSALA SAA VENYA RUUTUNSA YLI — SE ON KOHDAN 9 AINOA RATKAISU.
+   📐 Mitattu 360 px:n puhelimella ruututilassa (P60): kuva 346 px, lasi
+   94,5 px, nelja rinnakkain = 23,6 x 35,2 px. 36 px nelja rinnakkain
+   vaatisi 144 px:n lasin eli 527 px:n kuvan — se on LEVEAMPI KUIN
+   PUHELIN, joten kohtia 2 ja 9 ei voi molempia toteuttaa ruudun sisalla.
+   Siksi NAKYVA ruudukko jaa neljan riveihin (kohta 2) ja SORMEN ala
+   kasvaa 36 px:iin taman alueen yli (kohta 9).
+   ⚠️ Alueet MENEVAT PAALLEKKAIN 12 px, ja se on harmitonta: vaiheissa 1
+   ja 2 mika tahansa punaisen sailion tomaatti tekee saman asian, joten
+   on yhdentekevaa kumpi nappi voittaa osumatestin. Naapurisailioon ne
+   eivat ulotu: lasien vali on 18,7 px ja venyma 6,2 px per reuna.
+   ⛔ Ala tee tasta isompaa kuin 36 px: 44 px ylittaisi lasien valin. */
+.tomaatti::after{content:'';position:absolute;left:50%;top:50%;
+  width:36px;height:36px;transform:translate(-50%,-50%)}
 .tomaatti img{display:block;width:84%;height:84%;object-fit:contain;
   pointer-events:none}
 .tomaatti:disabled{cursor:default}

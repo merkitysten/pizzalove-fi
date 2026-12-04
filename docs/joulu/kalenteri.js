@@ -5624,6 +5624,18 @@ function koeAjo() {
               'luukku ' + paiva + ': keltaiseen mahtui neljäs tomaatti');
         vaite(palI().indexOf('imi vain kolme') >= 0,
               'luukku ' + paiva + ': täysi säiliö ei kertonut kiintiöstään (' + palI() + ')');
+        /* ⚠️ APINAT IMEVÄT VAIN PUNAISESTA. 📐 Mitattu vika 4.12.2026:
+           keltaisen tomaattia sai napauttaa siniseen, jolloin punaiseen
+           jäi 5 eikä 3 — ja tehtävä hyväksyi sen, koska se laskee
+           näkyvät tomaatit. Kävely ei paljastanut sitä itse, koska se
+           poimii aina `lasiPun`ista; siksi tämä väite poimii tahallaan
+           väärästä säiliöstä. */
+        vaite(!lasiKel.querySelector('.tomaatti:not([disabled])'),
+              'luukku ' + paiva + ': keltaisen tomaatti on yhä napautettavissa');
+        raahaa(lasiKel.querySelector('.tomaatti'), lasiSin);
+        vaite(kplP(lasiSin) === 0 && kplP(lasiKel) === 3,
+              'luukku ' + paiva + ': keltaisesta sai siirtää siniseen (pun '
+              + kplP(lasiPun) + ', kel ' + kplP(lasiKel) + ', sin ' + kplP(lasiSin) + ')');
       }
       if (kplP(lasiKel) === 3 && kplP(lasiSin) === 2 && !imuritLoppuMitattu) {
         imuritLoppuMitattu = true;

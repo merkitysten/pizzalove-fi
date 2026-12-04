@@ -1649,6 +1649,23 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
     t.sailio = mihin;
     lasit[mihin].appendChild(t.nappi);
     t.nappi.setAttribute('aria-label', 'Tomaatti ' + LASIT[mihin].sisalla);
+    paivitaNapit();
+  }
+
+  /* ⚠️ APINAT IMEVAT VAIN PUNAISESTA SAILIOSTA — JA SE ON MITATTU VIKA,
+     EI VAROTOIMI. 📐 4.12.2026: vaiheessa 2 KELTAISEN sailion tomaattia
+     sai napauttaa siniseen, jolloin punaiseen jai 5 eika 3. Tehtava
+     hyvaksyi vastauksen 5, koska se laskee NAKYVAT tomaatit — eli lapsi
+     saattoi paatya tilaan, jossa ruutu ja tarina («toinen imi kolme,
+     kolmas kaksi, kolme jai») sanovat eri luvun.
+     ⛔ Ei moitetta eika uutta tekstia: siirretty tomaatti on `disabled`,
+     eli siina ei ole mitaan napautettavaa. Se sopii myos 36 px:n
+     kosketusalaan (kalenteri.css `.tomaatti::after`): disabloitu nappi ei
+     ota vastaan osumia, joten sen venytetty ala ei voi varastaa niita. */
+  function paivitaNapit() {
+    tomaatit.forEach(function (t) {
+      t.nappi.disabled = vaihe > 1 || t.sailio !== 0;
+    });
   }
 
   /* ⚠️ TORJUTTU TOMAATTI LIUKUU TAKAISIN JA SANOO MIKSI. ⛔ Ei moitetta
@@ -1697,7 +1714,7 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
       d.classList.remove('imurit__lasi--kohde', 'imurit__lasi--tayteen');
     });
     paataVeto();
-    tomaatit.forEach(function (t) { t.nappi.disabled = true; });
+    paivitaNapit();                      // vaihe > 1: kaikki pois kaytosta
     ohje();
     valinnat.style.display = '';
     vieritaNakyviin(valinnat, 'nearest');

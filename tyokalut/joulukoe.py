@@ -789,6 +789,14 @@ MUTAATIOT = [
      "  var valinnat = e('div', 'valinnat');\n  valinnat.style.display = 'none';",
      "  var valinnat = e('div', 'valinnat');"),
 
+    # 📐 Mitattu vika 4.12.2026: keltaisen tomaattia sai siirtaa
+    # siniseen, ja punaiseen jai 5 eika 3. Apinat imevat vain
+    # punaisesta, ja siirretty tomaatti on siksi `disabled`.
+    ('luukun 6 tomaatin saa poimia myos keltaisesta',
+     'tehtavat.js',
+     '      t.nappi.disabled = vaihe > 1 || t.sailio !== 0;',
+     '      t.nappi.disabled = vaihe > 1;'),
+
     # ⛔ Torjuttu tomaatti ei saa moittia: sailio on taynna, lapsi ei
     # tehnyt virhetta. Palautteen on toistettava voimassa oleva ohje.
     ('luukun 6 vaara vuoro moittii lasta',
@@ -977,10 +985,14 @@ MUTAATIOT = [
      '<details class="valikko__laatikko valikko__laatikko--vakava">',
      '<details class="valikko__laatikko valikko__laatikko--vakava" open>'),
 
+    # ⚠️ ANKKURI OLI 4.12.2026 ASTI luukun 7 lause «Sen kainalossa naytti
+    # olevan paperikaaro.», ja se katosi kasikirjoituksesta aanitysten
+    # mukana (ed03119) — eli vaite oli ilman vartijaa siihen asti kun
+    # `--ankkurit` sanoi sen. Luukku 1 on aanitetty ja vakiintunut.
     ('osan tunnetila vuotaa lapsen naytolle',
      'tarina.js',
-     'Sen kainalossa näytti olevan paperikäärö.',
-     'Sen kainalossa näytti olevan paperikäärö.</p><p><em>Tunnetila: koe</em>'),
+     'Kaikkialla tehtaassa oli pimeää ja kylmää.',
+     'Kaikkialla tehtaassa oli pimeää ja kylmää.</p><p><em>Tunnetila: koe</em>'),
 
     # P55 · luukun tunniste. Kolme eri vikaa: tunniste katoaa, paivamaara
     # palaa otsikkoon, ja tunniste on luettavissa vain tummalla pohjalla.
