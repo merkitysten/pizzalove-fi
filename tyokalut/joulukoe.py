@@ -782,15 +782,19 @@ MUTAATIOT = [
      '.laatikko__lautanen{position:absolute;left:30%;top:43%;width:25%;',
      '.laatikko__lautanen{position:absolute;left:27%;top:36%;width:31%;'),
 
-    ('luukun 7 paivat nakyvat ennen laskemista',
+    # ⚠️ Marko poisti erillisen laskuvaiheen kesken tyon (14.11.2026):
+    # paivat tulevat palojen mukana. Vanhat kaksi mutaatiota koskivat
+    # laskuvaihetta, ja ne vaihtuivat naihin.
+    ('luukun 7 palat liittyvat ilman paivia',
      'tehtavat.js',
-     "    var ala = pala([], ALA_KUVA, ALA_RIVIT, 'ala');",
-     "    var ala = pala(puuttuvat, ALA_KUVA, ALA_RIVIT, 'ala');"),
+     "    var ala = pala(puuttuvat, ALA_KUVA, ALA_RIVIT, 'ala');",
+     "    var ala = pala([], ALA_KUVA, ALA_RIVIT, 'ala');"),
 
-    ('luukun 7 napautus paljastaa kaikki paivat kerralla',
+    ('luukun 7 kuittaus ei kerro arvausta',
      'tehtavat.js',
-     '      naytetty++;',
-     '      naytetty = puuttuvat.length;'),
+     """      valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
+             + ' päivää. Sinä arvasit ' + arvaus + '.');""",
+     "      valmis('Palat yhdistetty.');"),
 
     ('luukun 7 lautanen heilahtaa heti',
      'tehtavat.js',

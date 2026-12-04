@@ -1328,7 +1328,6 @@ body{
   60%{transform:rotate(4deg)}
 }
 .laatikko .vedossa,.paperi .vedossa{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
-.laskin{display:block;margin:12px auto 0}
 
 .imurit{position:relative;margin:12px -32px 0;line-height:0}
 @media (min-width: 560px){ .imurit{margin-left:0;margin-right:0} }

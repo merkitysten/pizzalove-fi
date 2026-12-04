@@ -19,10 +19,10 @@ uusi) · `julkinen/joulu/kalenteri.css` (`.laatikko*`, `.laatikko__lautanen`) ·
 | 1 | kuvat `luukku-07-laatikko.webp`, `-lautanen.webp` + P53:n paperit | ✅ molemmat repossa, ei muita piirroksia |
 | 2 | vaihe 1: arvaus 1–7, «Arvasit N. Tarkistetaan!» | ✅ ⛔ ei oikein/väärin |
 | 3 | vaihe 2: alapala kannella, lautanen päällä, kulma pilkistää | ✅ 14 px näkyvissä 360 px:n puhelimella (mitattu) |
-| 4 | vaihe 3: «Vie puolikas yläpalan alle», palat liittyvät | ✅ P53:n `paperiLiukuu` ja repeämäväite ennallaan |
-| 5 | vaihe 4: rivit tyhjinä, napautus paljastaa yhden, teksti laskee | ✅ *yksi · kaksi · kolme · neljä*, lopuksi «Puuttui neljä päivää. Sinä arvasit 4.» |
+| 4 | vaihe 3: «Liitä paperin palat yhteen», palat liittyvät | ✅ P53:n `paperiLiukuu` ja repeämäväite ennallaan |
+| 5 | **ei erillistä laskuvaihetta**: päivät tulevat palojen mukana | ✅ torstai–sunnuntai heti liitoksessa, kuittaus «Puuttui neljä päivää. Sinä arvasit 4.» |
 | 6 | pois: paperilaatikko, «En löydä», yhdistelmäohje; Ohita jää | ✅ mitattu väitteillä |
-| 7 | ääni `tehtava-07-1…4` ja `-luku-1…4` | ✅ reitti rakennettu, **tiedostot puuttuvat** — puuttuva ääni on hiljaisuus |
+| 7 | ääni `tehtava-07-1…3` | ✅ reitti rakennettu, **tiedostot puuttuvat** — puuttuva ääni on hiljaisuus |
 | 8 | 360 px: kaikki yhdessä ruudussa, veto ei vieritä | ✅ yläpala + laatikko **403 px** (ruutu 812) |
 
 **Kohdan 6 yhdistelmäohje:** tehtävän staattinen `ohje` oli *«Valitse, montako
@@ -34,7 +34,29 @@ vaiheittain yhdestä paikasta.
 
 ---
 
-## 🔴 Kolme omaa virhettä, ja kaksi niistä oli vihreitä
+## ⚠️ Ohje muuttui kesken työn — ja se oli minun katveeni
+
+Rakensin ensin P64:n **erillisen laskuvaiheen**: rivit tyhjinä ja «Laske
+seuraava päivä» -nappi, joka paljasti yhden päivän kerrallaan ja sanoi
+*yksi · kaksi · kolme · neljä*. Se oli ohjeen mukainen — mutta Marko oli
+poistanut sen committeissa `db217d6` ja `d5612b4` samana päivänä:
+
+- **kohta 5:** ei erillistä laskuvaihetta (*«turha»*); päivät näkyvät kun
+  palat liittyvät, kuten P53:ssa.
+- **kohta 4:** ohje on «Liitä paperin palat yhteen» — *«yläpala» ei ole
+  lapsen sana*.
+- **kohta 7:** äänet `tehtava-07-1…3`, ei `-luku-`-tiedostoja.
+
+Olin lukenut ohjeen ennen niitä committeja enkä tarkistanut sitä uudelleen.
+Mitään ei kumoutunut — en koskenut niihin tiedostoihin, ja Markon muutokset
+ovat ennallaan — mutta rakensin tunnin verran poistettua vaihetta.
+📐 **Opetus: lue työmääräys uudelleen juuri ennen kuin committoit**, kun työ
+kestää yli hetken. Laskuvaihe on nyt purettu, ja sen kaksi mutaatiota
+vaihdettiin uuden säännön vartijoihin.
+
+---
+
+## 🔴 Neljä omaa virhettä, ja kolme niistä oli vihreitä
 
 ### 1. Kävely ohitti koko tehtävän — ja koe oli siitä vihreä
 
@@ -54,6 +76,22 @@ vaite(luukku7Mitattu, 'luukun 7 kantta ei mitattu kertaakaan (P64)');
 vikansa** — ja nyt sama rivi on myös luukun 6 kahdelle mittauskohdalle.
 Haara ottaa luukun nyt heti kun laatikko on DOMissa, antaa arvauksen itse ja
 odottaa laatikkoa.
+
+### 1b. Kävelijä painoi «Ohita tehtävä» — ja tarinaan kirjattiin, ettei lapsi tehnyt sitä
+
+Kun palat liittyvät, laatikko katoaa 0,5 s:ssa ja kuittaus tulee 1,6 s:n
+kohdalla. Siinä välissä haarani ehto oli epätosi, ketju valui loppuun ja
+ainoa käytettävissä oleva nappi oli **«Ohita tehtävä»**. Kävelijä painoi sitä.
+Tehtävä oli tehty, mutta vuoroon kirjattiin `kuittausApu` — *«Poksi löysi
+paperin toisen puolikkaan»* — eli **tarina sanoi, ettei lapsi tehnyt sitä
+itse**, ja koe oli vihreä.
+
+⚠️ Tämä ei ole vain luukun 7 asia: **kävelijä ohittaa minkä tahansa tehtävän,
+joka pysähtyy hetkeksi.** Korjasin sen luukkukohtaisesti (haara pitää luukun,
+kunnes vuoro on `--tehty`), koska kävely käyttää ohitusta tarkoituksella
+jossain muualla (mutaatio «ohitus ei kysy varmistusta» vartioi sitä). Yleinen
+kielto olisi voinut rikkoa sen. **Jätän tämän Markon tiedoksi: sama katve voi
+olla muissakin luukuissa.**
 
 ### 2. `vierita()` ei ole olemassa — ja olin kirjoittanut sen jo luukkuun 6
 
@@ -102,12 +140,12 @@ kuin luukussa 6, jossa 4 + 4 -asettelu rajoittaa ne 22,8 px:iin (ks. raportti
 
 ## Vartijat
 
-`python3 tyokalut/joulukoe.py` — Osa 2 **OK, 5 866 väitettä** (oli 5 833).
+`python3 tyokalut/joulukoe.py` — Osa 2 **OK, 5 869 väitettä** (oli 5 833).
 Luukun 7 omat väitteet: ei vieritettävää etsintäkuvaa · ei «En löydä» ·
 lautanen jättää revityn reunan näkyviin · lautanen on paperin päällä ·
 painallus ei aloita vetoa · ei heilahdusta heti · arvaus saa kuittauksen ·
-rivit tyhjät ennen laskemista · napautus paljastaa tasan yhden · ensimmäinen
-sanoo «yksi» · kantta ja laskemista mitattiin.
+palojen liittyessä näkyy neljä päivää · ei erillistä laskuvaihetta ·
+kuittaus kertoo sekä puuttuneet että arvauksen · kantta ja liitosta mitattiin.
 
 **Kuusi mutaatiota, jokainen huomattiin** (`--vain="luukun 7"`, `"luukussa 7"`):
 
@@ -115,8 +153,8 @@ sanoo «yksi» · kantta ja laskemista mitattiin.
 |---|---|
 | vieritys kutsuu toisen tiedoston funktiota | hiljainen heitto (virhekaappari) |
 | lautanen peittää paperin revityn reunan | kohta 3 |
-| päivät näkyvät ennen laskemista | kohta 5 |
-| napautus paljastaa kaikki päivät kerralla | kohta 5 |
+| palat liittyvät ilman päiviä | kohta 5 |
+| kuittaus ei kerro arvausta | kohta 5 |
 | lautanen heilahtaa heti | kohta 6 (10 s) |
 | painallus aloittaa vedon | P60 kohta 4 |
 
@@ -126,7 +164,7 @@ Koko ovisarja `--vain=luuku`: **35/35 huomattu.** Ankkurit 82/82.
 
 ## Mitä EI ole tehty
 
-- **Äänitiedostot** `tehtava-07-1…4.m4a` ja `tehtava-07-luku-1…4.m4a` (Marko).
+- **Äänitiedostot** `tehtava-07-1…3.m4a` (Marko).
 - Englanninkielinen käännös: `tehtavat-en.json`:n lähde päivitettiin ja
   poistunut avain (`luukut.7.0.puolikas.teksti`) poistettiin; `en`-kentät ovat
   yhä kääntäjän työnä (0/258 käännetty).

@@ -1858,8 +1858,8 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
                              ? o.lautaskuva : 'luukku-07-lautanen.webp');
   var YLA_RIVIT = [17, 48, 80];
   var ALA_RIVIT = [14, 39, 61, 85];
-  /* Lukusanat lausutaan ääneen (kohta 7) ja kirjoitetaan ruudulle. Lista on
-     yhtä pitkä kuin puuttuvien päivien määrä voi olla. */
+  /* Lukusana vain kuittaukseen («Puuttui neljä päivää»). ⛔ Ei omaa
+     laskuvaihetta eika `tehtava-07-luku-*`-aania (Marko 14.11.). */
   var LUKUSANAT = ['yksi', 'kaksi', 'kolme', 'neljä',
                    'viisi', 'kuusi', 'seitsemän'];
 
@@ -1868,14 +1868,14 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
   var OHJEET = [
     'Viikossa on seitsemän päivää. Montako päivää puuttuu?',
     'Paperin toinen puolikas on jossain Basson lähellä. Etsi se!',
-    'Vie puolikas yläpalan alle.',
-    'Lasketaan, montako päivää puuttui.'
+    /* ⚠️ «Liitä paperin palat yhteen», EI «vie puolikas ylapalan alle»
+       (Marko 14.11.: «ylapala» ei ole lapsen sana). */
+    'Liitä paperin palat yhteen.'
   ];
 
   var puuttuvat = o.kaikki.slice(o.nakyvat.length);
   var vaihe = 0;
   var arvaus = null;
-  var naytetty = 0;
 
   function ohje() {
     kerro(palaute, OHJEET[vaihe]);
@@ -2048,7 +2048,12 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
   }
   vedaTaiNapauta(lautanen, siirraLautanen);
 
-  /* ---- vaihe 3: palat yhteen ---- */
+  /* ---- vaihe 3: palat yhteen, ja paivat tulevat niiden mukana ----
+     ⚠️ EI ERILLISTA LASKUVAIHETTA (Marko 14.11.2026: turha). Ensimmainen
+     versioni rakensi sen — rivit tyhjina ja «Laske seuraava paiva» -nappi —
+     ja se oli P64:n vanhan sanamuodon mukainen. Paivat nakyvat nyt heti
+     kun palat kohtaavat, kuten P53:ssa, ja lapsi nakee itse montako
+     puuttui. */
   function liitaPalat() {
     if (vaihe !== 2) return;
     vaihe = 3;
@@ -2057,36 +2062,15 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     /* Ylapala jaa paikalleen eika sita piirreta uudelleen — muuten
        maanantai–keskiviikko valahtaisi hetkeksi pois juuri silla hetkella,
        kun lapsen pitaisi nahda palojen kohtaavan. */
-    var ala = pala([], ALA_KUVA, ALA_RIVIT, 'ala');
+    var ala = pala(puuttuvat, ALA_KUVA, ALA_RIVIT, 'ala');
     paperi.appendChild(ala);
     setTimeout(function () { laatikko.remove(); }, 500);
     vieritaNakyviin(paperi, 'nearest');
-    ohje();
-    /* Laskeminen: joka napautus paljastaa seuraavan paivan. ⛔ Ei
-       automaattista paljastusta: lapsi laskee itse. */
-    var laskin = e('button', 'nappi nappi--kevyt laskin',
-                   'Laske seuraava päivä');
-    laskin.type = 'button';
-    function seuraava() {
-      if (naytetty >= puuttuvat.length) return;
-      var r = e('span', 'paperi__rivi paperi__rivi--uusi', puuttuvat[naytetty]);
-      r.style.top = rivinPaikka(ALA_RIVIT, naytetty, puuttuvat.length) + '%';
-      ala.appendChild(r);
-      naytetty++;
-      kerro(palaute, LUKUSANAT[naytetty - 1]);
-      if (apu.soitaOhje) apu.soitaOhje('tehtava-07-luku-' + naytetty);
-      if (naytetty >= puuttuvat.length) {
-        laskin.remove();
-        vaihe = 4;
-        setTimeout(function () {
-          valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
-                 + ' päivää. Sinä arvasit ' + arvaus + '.');
-        }, 1200);
-      }
-    }
-    laskin.addEventListener('click', seuraava);
-    vedaTaiNapauta(ala, seuraava);
-    paikka.appendChild(laskin);
+    kerro(palaute, 'Palat sopivat yhteen.', true);
+    setTimeout(function () {
+      valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
+             + ' päivää. Sinä arvasit ' + arvaus + '.');
+    }, 1600);
   }
   vedaTaiNapauta(alapala, liitaPalat);
 

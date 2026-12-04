@@ -2597,6 +2597,7 @@ function koeAjo() {
   /* P62: luukun 6 väitteet ajetaan kerran, ei joka askeleella. */
   var imuritMitattu = false;
   var luukku7Mitattu = false;
+  var luukku7Kesken = null;
   var luukku7LaskuMitattu = false;
   var imuritKiintioMitattu = false;
   var imuritLoppuMitattu = false;
@@ -3865,6 +3866,10 @@ function koeAjo() {
        joten kapeampi tai eri tavalla keskitetty alapala nayttaa silta kuin
        lappu olisi revitty kahdesta eri paperista — eika se kaada mitaan.
        Rako saa olla 0–4 px; negatiivinen tarkoittaa paallekkain. */
+    /* ⚠️ KUITTAUS KERTOO MOLEMMAT LUVUT (P64 kohta 5): mita puuttui ja
+       mita lapsi arvasi. Se kirjoitetaan vuoroon vasta 1,6 s palojen
+       liittymisen jalkeen, eli haara on jo ohi — siksi tama luetaan
+       jokaisella askeleella eika tehtavahaarassa. */
     var arkit = sisus.querySelectorAll('.paperi__arkki');
     if (arkit.length >= 2 && !nyky.paperiLiitosMitattu) {
       nyky.paperiLiitosMitattu = true;
@@ -5043,12 +5048,19 @@ function koeAjo() {
        Siksi haara ottaa luukun heti kun laatikko on DOMissa, antaa
        arvauksen itse ja ODOTTAA laatikkoa. Hiljaisen ohituksen vartija
        (`luukku7Mitattu`) on tämän rivin pari: se huusi juuri tämän. */
-    else if (sisus.querySelector('.laatikko') || sisus.querySelector('.laskin')) {
+    /* ⚠️ HAARA PITÄÄ LUUKUN, KUNNES VUORO ON OIKEASTI TEHTY. Kuittaus
+       tulee 1,6 s palojen liittymisen jälkeen, ja laatikko katoaa jo
+       0,5 s:ssa. Siinä välissä ketju valui loppuun ja kävelijä painoi
+       **«Ohita tehtävä»** — tehtävä oli tehty, mutta tarinaan kirjattiin
+       `kuittausApu` («Poksi löysi paperin toisen puolikkaan»), eli lapsi
+       ei muka tehnyt sitä itse. ⚠️ Kävelijä ohittaa minkä tahansa
+       tehtävän, joka pysähtyy hetkeksi: tämä on luukkukohtainen korjaus,
+       ei yleinen. */
+    else if (sisus.querySelector('.laatikko') || luukku7Kesken) {
       var kaappi = sisus.querySelector('.laatikko');
-      var laskin = sisus.querySelector('.laskin');
       /* Vaihe 1: arvaus. Valinnat katoavat näkyvistä heti vastauksen
          jälkeen, joten tämä haara ajautuu tasan kerran. */
-      if (!laskin && kaappi && kaappi.offsetParent === null) {
+      if (kaappi && kaappi.offsetParent === null) {
         var arvaukset = uudet('.valinta');
         if (arvaukset.length) {
           arvaukset[3].click();          // «4» — oikea luku, lapsen arvaus
@@ -5058,6 +5070,11 @@ function koeAjo() {
         }
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 400);
         return;                          // odota laatikkoa
+      }
+      if (!kaappi && luukku7Kesken) {
+        if (luukku7Kesken.classList.contains('vuoro--tehty')) luukku7Kesken = null;
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
+        return;                          // odota kuittausta, älä ohita
       }
       var lautanen = sisus.querySelector('.laatikko__lautanen');
       var apala = sisus.querySelector('.laatikko__paperi');
@@ -5097,26 +5114,32 @@ function koeAjo() {
       if (lautanen && !lautanen.disabled) { lautanen.click(); }
       else if (apala && !apala.disabled) {
         apala.click();
-        /* ⚠️ RIVIT OVAT TYHJÄT, KUNNES LAPSI LASKEE (kohta 5). Vanha
-           tehtävä piirsi kaikki neljä päivää kerralla, ja juuri se teki
-           laskemisesta katsomista. */
+        /* ⚠️ PÄIVÄT TULEVAT PALOJEN MUKANA, EI OMASSA LASKUVAIHEESSA
+           (Marko 14.11.2026). Rakensin ensin erillisen laskuvaiheen P64:n
+           vanhan sanamuodon mukaan; tämä väite vartioi uutta. */
+        luukku7LaskuMitattu = true;
         var ala7 = sisus.querySelector('.paperi__arkki--ala');
-        vaite(ala7 && ala7.querySelectorAll('.paperi__rivi').length === 0,
-              'luukku ' + paiva + ': puuttuvat päivät näkyvät ennen laskemista');
-      }
-      else if (laskin) {
-        var ennen = sisus.querySelectorAll('.paperi__arkki--ala .paperi__rivi').length;
-        laskin.click();
-        var jalkeen = sisus.querySelectorAll('.paperi__arkki--ala .paperi__rivi').length;
-        if (!luukku7LaskuMitattu) {
-          luukku7LaskuMitattu = true;
-          vaite(jalkeen === ennen + 1,
-                'luukku ' + paiva + ': napautus paljasti ' + (jalkeen - ennen)
-                + ' päivää, ei yhtä');
-          vaite(palL().indexOf('yksi') >= 0,
-                'luukku ' + paiva + ': ensimmäinen laskettu päivä ei sanonut «yksi» ('
-                + palL() + ')');
-        }
+        vaite(ala7 && ala7.querySelectorAll('.paperi__rivi').length === 4,
+              'luukku ' + paiva + ': palojen liittyessä näkyi '
+              + (ala7 ? ala7.querySelectorAll('.paperi__rivi').length : 0)
+              + ' päivää, ei neljää');
+        vaite(!sisus.querySelector('.laskin'),
+              'luukku ' + paiva + ': erillinen laskuvaihe on palannut');
+        /* ⚠️ KUITTAUS KERTOO MOLEMMAT LUVUT (P64 kohta 5): mitä puuttui ja
+           mitä lapsi arvasi. Se kirjoitetaan 1,6 s palojen liittymisen
+           jälkeen, ja se elää VUOROSSA — ei arkissa, josta tarina ehtii jo
+           pyyhkiä sen. 📐 Kaksi aiempaa sijoitusta (`sisus` ja `arkki`
+           askeleen sisällä, sitten luukun päätös) eivät nähneet tekstiä
+           kertaakaan: toinen ei laukennut lainkaan, toinen luki tarinan
+           loppua. Siksi väite pitää kiinni ITSE ELEMENTISTÄ. */
+        var vuoro7 = apala.closest('.vuoro');
+        luukku7Kesken = vuoro7;
+        setTimeout(function () {
+          var t7 = vuoro7 ? vuoro7.textContent : '';
+          vaite(/Puuttui nelj/.test(t7) && /arvasit\s*\d/.test(t7),
+                'luukku 7: kuittaus ei kerro sekä puuttuneita päiviä että '
+                + 'arvausta | nähty: ' + t7.replace(/\s+/g, ' ').slice(-120));
+        }, 2200);
       }
       setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
       return;
