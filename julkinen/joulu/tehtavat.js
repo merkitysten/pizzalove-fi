@@ -2307,6 +2307,15 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
     if (!tasan) {
       kerro(palaute, 'Palat lähtivät takaisin.');
       setTimeout(function () {
+        /* ⚠️ TÄMÄ RIVI ON KORJAUS, EI VAROTOIMI. 📐 Mitattu 4.12.2026
+           selaimessa: lapsi leikkasi vinoon, korjasi heti ja leikkasi
+           tasan — ja 1,5 s ENSIMMÄISESTÄ yrityksestä tämä ajastin pyyhki
+           ONNISTUNEEN leikkauksen puolikkaat pois. Lautaset ovat vuoron
+           ainoa tulos, eli juuri se mitä lapsi jäi katsomaan.
+           ⛔ Älä korvaa tätä `clearTimeout`illa: kaksi lukkoa samalle
+           ovelle tarkoittaa, ettei kumpaakaan voi mitata erikseen —
+           mutaatio meni läpi, koska toinen lukko piti oven kiinni. */
+        if (leikattu) return;
         lautaset.classList.remove('jako__lautaset--nakyy');
         lautaset.innerHTML = '';
       }, 1500);
@@ -3100,19 +3109,21 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
   var ohi = false;
   var palaute = palauteKentta(paikka);
 
-  /* Pizzapala kiilana, samalla geometrialla kuin luukun 8 jakotehtävässä. */
+  /* ⚠️ PALA ON KUVA, EI PIIRROS (P47 / tyylisaanto 7b) — ja tama oli sen
+     saannon viimeinen rikkomus tassa tiedostossa. Tassa oli 4.12.2026 asti
+     TASAN SAMA koodilla piirretty kiila kuin luukussa 8: `#f0c069`-kiila,
+     `#dba65a`-kuori ja `#d8392b`-tomaatti. Luukusta 8 se poistettiin
+     3.12., tasta ei — eli korjaus osui yhteen paikkaan kahdesta, vaikka
+     niiden oma kommentti sanoi ne samaksi geometriaksi.
+     Koordinaattori oli jo paattanyt saman kuvan (15_Koordinaattorin
+     paatokset, «luukku 15 `kiilakuva()` on SVG:ta → kayta samaa
+     door_08_pala.png:ta»). */
+  var PALA_KUVA = 'kuvat/' + (/\.webp$/.test(o.palakuva || '')
+                              ? o.palakuva : 'luukku-08-pala.webp');
   function kiilakuva() {
-    var kuva = svg('svg', { viewBox: '0 0 100 100', class: 'kiila' });
-    kuva.appendChild(svg('path', {
-      d: 'M50 94 L8 26 A50 50 0 0 1 92 26 Z',
-      fill: '#f0c069', stroke: '#c67f31', 'stroke-width': 3,
-      'stroke-linejoin': 'round'
-    }));
-    kuva.appendChild(svg('path', {
-      d: 'M12 30 A46 46 0 0 1 88 30', fill: 'none',
-      stroke: '#dba65a', 'stroke-width': 11, 'stroke-linecap': 'round'
-    }));
-    kuva.appendChild(svg('circle', { cx: 50, cy: 48, r: 7, fill: '#d8392b', opacity: '.9' }));
+    var kuva = e('img', 'kiila');
+    kuva.src = PALA_KUVA;
+    kuva.alt = '';
     return kuva;
   }
 

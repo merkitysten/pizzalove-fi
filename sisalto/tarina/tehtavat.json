@@ -737,6 +737,7 @@
         "pizzoja": 3,
         "osiin": 4,
         "ystavia": 6,
+        "palakuva": "door_08_pala",
         "sanat": {
           "poydalla": "Pöydällä on paloja",
           "poytaTyhja": "Pöytä on tyhjä",

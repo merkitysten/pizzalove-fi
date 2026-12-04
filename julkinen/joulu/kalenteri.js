@@ -3923,6 +3923,47 @@ function koeAjo() {
     if (iloinen && iloinen.textContent.trim().length > 3) {
       viimeRepliikki = iloinen.textContent.trim();
     }
+    /* ⚠️ KOSKETUSKOHDE ON 36 PX — JA MITATTAVA ON ALA, EI ELEMENTTI.
+       📐 Mitattu 4.12.2026 kaikilta 24 luukulta 360 px:n ruudulla: ainoa
+       alle 36 px:n kontrolli oli luukun 6 tomaatti (23 x 34 px), ja juuri
+       sen ala on `::after`illa 36 x 36. Jos tama vaite lukisi vain
+       `getBoundingClientRect`ia, se huutaisi oikeasta koodista — ja vaara
+       halytys opettaa ohittamaan halytykset.
+       📐 Samalla mittauksella loytyi kaksi oikeaa alitusta: luukun 15 pala
+       lautasella ja luukun 14 kulmapiste, molemmat 30 x 30 px. Kumpikaan
+       ei nay tehtavan aloitustilassa — ja luukun 15 pala ilmestyy vasta
+       kun lapsi on antanut sen lautaselle. ⚠️ ENSIMMAINEN VERSIONI
+       mittasi kerran per luukku, ja juuri siksi se EI huomannut
+       30 px:n palaa: lautaset ovat tyhjia silla hetkella. Mutaatio
+       («luukun 15 pala lautasella kutistuu») meni lapi. Nyt jokainen
+       kontrolli merkitaan mitatuksi erikseen, joten myohemmin syntyva
+       nappi mitataan silloin kun se syntyy.
+       ⚠️ ENSIMMAINEN VERSIONI OLI `toimi`n valmis-kutsussa, ja siella
+       kaikki kontrollit ovat jo `disabled`: se mittasi nolla kertaa ja
+       vaitemaara ei liikahtanut. Tyhja mittaus nayttaa vihrealta.
+       ⚠️ `.lautanen .kiila` ON MUKANA VAIKKA SE EI OLE NAPPI. Luukussa 15
+       nappi on LAUTANEN, ja pala vain ratkaisee kumpi haara ajetaan
+       (`ev.target.closest('.kiila')`): lisataanko pala vai otetaanko se
+       pois. Sormen kannalta pala on siis kosketuskohde, vaikka DOM sanoo
+       muuta — ja juuri siksi se jai ensin mittaamatta, ja mutaatio meni
+       lapi. ⛔ Ala kavenna tata takaisin pelkkiin nappeihin. */
+    Array.prototype.slice
+      .call(sisus.querySelectorAll('.vuoro button, .vuoro [role="slider"], '
+                                   + '.vuoro .lautanen .kiila'))
+      .forEach(function (x) {
+        if (x.getAttribute('data-koe-kosketus')) return;
+        if (x.disabled || !x.offsetParent) return;
+        var kr = x.getBoundingClientRect();
+        if (!kr.width) return;
+        x.setAttribute('data-koe-kosketus', '1');
+        var ja = getComputedStyle(x, '::after');
+        var kw = Math.max(kr.width, parseFloat(ja.width) || 0);
+        var kh = Math.max(kr.height, parseFloat(ja.height) || 0);
+        vaite(kw >= 36 && kh >= 36,
+              'luukku ' + paiva + ': kosketuskohde alle 36 px — '
+              + ((x.className || '').split(' ')[0] || x.tagName) + ' '
+              + Math.round(kw) + ' × ' + Math.round(kh));
+      });
     var tehty = false;
     /* ⚠️ MUUTOSHETKI ODOTTAA NAPAUTUSTA (E5). Aiemmin se jatkui 2,4 s
        ajastimella, ja kävelijä eteni sen yli itsestään. Nyt hetki on
@@ -4187,6 +4228,29 @@ function koeAjo() {
                 'luukku 8: epätasainen leikkaus ei sano mitään');
           vaite(!jp || jp.textContent.toLowerCase().indexOf('väärin') < 0,
                 'luukku 8: epätasaisesta leikkauksesta sanotaan «väärin»');
+          /* ⚠️ LAPSI KORJAA LEIKKAUKSENSA HETI — JA JUURI SILLOIN
+             EPAONNISTUNEEN YRITYKSEN AJASTIN OLI PYYHKIMASSA ONNISTUNEEN
+             TULOKSEN. 📐 Mitattu 4.12.2026 selaimessa: epatasainen
+             leikkaus, korjaus, tasainen leikkaus — ja 1,5 s
+             ensimmaisesta yrityksesta puolikkaat katosivat ruudulta.
+             ⚠️ AJOITUS ON OSA VAITETTA, EI SATTUMAA. Korjaus tehdaan
+             1 100 ms:n kohdalla, jolloin vanha ajastin (1 500 ms)
+             laukeaisi ENNEN kuin vuoro tiivistyy (onnistuminen + 900 ms
+             = 2 000 ms). Nopeampi korjaus mittaisi tyhjaa: vuoro olisi
+             jo kuittauksessa, ja puolikkaat poissa syysta joka on oikea. */
+          setTimeout(function () {
+            napautaKohtaan(0.50, 0.05);
+            leikkaa.click();
+            setTimeout(function () {
+              var lt = sisus.querySelector('.jako__lautaset');
+              vaite(!!lt && lt.classList.contains('jako__lautaset--nakyy')
+                    && lt.children.length === 2,
+                    'luukku 8: korjatun leikkauksen puolikkaat katosivat — '
+                    + 'epäonnistuneen yrityksen ajastin?');
+              toimi(paiva, askel + 1, valmis);
+            }, 600);
+          }, 1100);
+          return;
         } else {
           // Keskikohta: kärki (50, 97), säde 92, kulma -90° → (50, 5).
           napautaKohtaan(0.50, 0.05);
@@ -4195,6 +4259,21 @@ function koeAjo() {
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 420);
         return;
       }
+    }
+    /* ⚠️ LUUKUN 15 PALA ON KUVA, EI PIIRROS (P47 / tyylisaanto 7b).
+       📐 Mitattu 4.12.2026: luukussa 8 piirros poistettiin 3.12., tassa
+       EI — ja molempien oma kommentti sanoi ne samaksi geometriaksi. Yksi
+       korjaus, kaksi paikkaa, osui toiseen. Siksi tama vaite on omansa
+       eika luukun 8 vaitteen jatke. */
+    var kiila15 = sisus.querySelector('.kiila');
+    if (kiila15 && nyky && !nyky.kiilaMitattu) {
+      nyky.kiilaMitattu = true;
+      vaite(kiila15.tagName === 'IMG'
+            && /luukku-\d+-pala/.test(kiila15.getAttribute('src') || ''),
+            'luukku ' + paiva + ': pala ei ole kuva (P47) — '
+            + kiila15.tagName + ' ' + (kiila15.getAttribute('src') || ''));
+      vaite(sisus.querySelectorAll('.kiila path, .kiila circle').length === 0,
+            'luukku ' + paiva + ': palassa on koodilla piirretty muoto (P47)');
     }
     /* Luukku 4:n lisatehtava: kassakaapin lukko (ks. ajaLukko). */
     if (sisus.querySelector('.lukko__nuoli--vasen') && !lukkoMitattu) {

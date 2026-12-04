@@ -1177,6 +1177,7 @@ window.TARINA = {
      "pizzoja": 3,
      "osiin": 4,
      "ystavia": 6,
+     "palakuva": "luukku-15-pala.webp",
      "sanat": {
       "poydalla": "Pöydällä on paloja",
       "poytaTyhja": "Pöytä on tyhjä",

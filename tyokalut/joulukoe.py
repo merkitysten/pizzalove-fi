@@ -789,6 +789,32 @@ MUTAATIOT = [
      "  var valinnat = e('div', 'valinnat');\n  valinnat.style.display = 'none';",
      "  var valinnat = e('div', 'valinnat');"),
 
+    # 📐 Mitattu vika 4.12.2026 (luukut 8-24 -katselmus): epaonnistuneen
+    # leikkauksen ajastin pyyhki ONNISTUNEEN leikkauksen puolikkaat, jos
+    # lapsi korjasi leikkauksensa 1,5 s:n sisalla.
+    ('luukun 8 vanha ajastin pyyhkii korjatun leikkauksen',
+     'tehtavat.js',
+     '        if (leikattu) return;\n        lautaset.classList.remove',
+     '        lautaset.classList.remove'),
+
+    # P47: luukun 15 pala on kuva eika piirros (sama korjaus kuin
+    # luukussa 8 3.12., joka ei osunut tanne).
+    ('luukun 15 pala piirretaan taas koodilla',
+     'tehtavat.js',
+     "    var kuva = e('img', 'kiila');",
+     "    var kuva = svg('svg', { viewBox: '0 0 100 100', class: 'kiila' });"),
+
+    # P62 kohta 9 kaikille luukuille: kosketuskohde on 36 px.
+    ('luukun 15 pala lautasella kutistuu alle 36 px:n',
+     'kalenteri.css',
+     '.lautanen .kiila { width: 36px; height: 36px; }',
+     '.lautanen .kiila { width: 30px; height: 30px; }'),
+
+    ('luukun 14 kulmapiste kutistuu alle 36 px:n',
+     'kalenteri.css',
+     'width:clamp(36px, 42%, 46px)' if 'width:clamp(36px, 42%, 46px)' in open('julkinen/joulu/kalenteri.css',encoding='utf-8').read() else '  width: clamp(36px, 42%, 46px);',
+     '  width: clamp(30px, 42%, 46px);'),
+
     # 📐 Mitattu vika 4.12.2026: keltaisen tomaattia sai siirtaa
     # siniseen, ja punaiseen jai 5 eika 3. Apinat imevat vain
     # punaisesta, ja siirretty tomaatti on siksi `disabled`.

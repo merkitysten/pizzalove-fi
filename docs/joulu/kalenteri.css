@@ -1881,8 +1881,10 @@ button,input,select,textarea{font-family:inherit}
 }
 
 /* --------------------------------------------- luukku 15 · palat ystäville */
-/* ⚠️ Kiilat ovat samaa geometriaa kuin luukun 8 jakotehtävässä: pizzan pala
-   on muoto, ei esine, joten se piirretään. */
+/* ⚠️ TÄSSÄ LUKI 4.12.2026 ASTI että «pizzan pala on muoto, ei esine, joten
+   se piirretään» — ja se oli P47:n vastainen perustelu, ei mitta. Pala on
+   nyt sama kuva kuin luukussa 8 (`luukku-08-pala.webp`), ja `.kiila` on
+   `<img>` eikä `<svg>`. ⛔ Älä palauta piirrosta. */
 .poyta {
   display: flex;
   flex-wrap: wrap;
@@ -1892,7 +1894,7 @@ button,input,select,textarea{font-family:inherit}
   margin: 8px auto 10px;
   width: min(330px, 94%);
 }
-.kiila { width: 38px; height: 38px; }
+.kiila { display: block; width: 38px; height: 38px; object-fit: contain; }
 .lautaset {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1914,7 +1916,14 @@ button,input,select,textarea{font-family:inherit}
   cursor: pointer;
 }
 .lautanen:disabled { cursor: default; border-style: solid; }
-.lautanen .kiila { width: 30px; height: 30px; }
+/* ⚠️ PALA LAUTASELLA ON SE, JOTA NAPAUTETAAN KUN PALAN OTTAA POIS —
+   eli se on kosketuskohde eika kuvitusta. 📐 Mitattu 360 px:n
+   puhelimella: 30 x 30 px, alle P62 kohdan 9 rajan. Lautanen on 104 px,
+   joten kaksi 36 px:n palaa (74 px + vali) mahtuu riviin.
+   ⛔ Ala kasvata alaa `::after`illa kuten luukun 6 tomaatissa: siella
+   naapuri tekee saman asian, tassa viereinen LAUTANEN on eri lautanen,
+   ja ruutunsa yli venynyt ala ottaisi palan vaarasta lautasesta. */
+.lautanen .kiila { width: 36px; height: 36px; }
 
 /* ----------------------------------------------- luukku 19 · sydänpizza */
 /* ⚠️ Pohjan MUOTO tulee kuvasta, ei CSS:stä: taikinasta muotoiltu sydän ei
@@ -2086,9 +2095,14 @@ button,input,select,textarea{font-family:inherit}
 }
 /* ⚠️ Oma luokka eika `.loytopiste`: kavelijan ensimmainen haara nappaa
    jokaisen `.loytopiste`en luukkujen 1 ja 2 vaitteilla. */
+/* ⚠️ ALARAJA ON SORMI, EI KUVA (P62 kohta 9). 📐 Mitattu 360 px:n
+   puhelimella: `clamp`in pohja 30 px oli se, joka osui — eli jokainen
+   kulmapiste oli 30 x 30 px. Piste on lapen laki nakymaton (tausta
+   .08 alfaa), joten isompi ala ei paljasta kohtaa sen enempaa kuin
+   pienikaan; loydetty piste nakyy renkaasta eika koosta. */
 .kulmapiste {
   position: absolute;
-  width: clamp(30px, 42%, 46px);
+  width: clamp(36px, 42%, 46px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border: 0;
@@ -2330,8 +2344,12 @@ button,input,select,textarea{font-family:inherit}
   gap:2px;padding:2px 0 calc(env(safe-area-inset-bottom, 0px) + 4px);
   background:#fffdf8
 }
+/* ⚠️ 36 PX EIKÄ 30 (P62 kohta 9). Piirretty piste on 8 px, mutta sormen
+   ala on nappi — ja luukkujen oma raja on 36 px, joten navigaatio ei saa
+   olla sitä pienempi. 📐 Seitsemän pistettä × 36 px + välit mahtuu
+   360 px:n ruutuun (luukun 2 seitsemän ruutua on eniten mitä on). */
 .arkki--ruudut .piste{
-  width:30px;height:30px;border:0;background:none;padding:0;
+  width:36px;height:36px;border:0;background:none;padding:0;
   position:relative;cursor:pointer;font-size:0;line-height:0
 }
 .arkki--ruudut .piste::after{
