@@ -580,12 +580,23 @@ function avaaLuukku(paiva) {
   nyky = { luukku: l, kohta: 0, varapolkuTehty: false };
   sisus.innerHTML = '';
   NorsuAani.katkaise();
-  sisus.appendChild(otsikkoOsa(l));
+  ruudutLopeta();
+  /* ⚠️ MUISTI LUETAAN ENNEN `jatka()`A. Ruutujen syntyminen kirjoittaa
+     muistiin sen ruudun jossa ollaan, joten luku vasta jälkikäteen
+     palauttaisi aina uusimman ruudun — eli tuore luukku avautuisi
+     tehtävästä eikä alusta. */
+  var muistettu = ruututila() ? muistettuRuutu(paiva) : 0;
+  if (ruututila()) ruudutAlusta(l).appendChild(otsikkoOsa(l));
+  else sisus.appendChild(otsikkoOsa(l));
   aaniKaytossa = null;
   paivitaSaatimet();
   kysyAani(l.paiva);
   if (!arkki.open) arkki.showModal();
   jatka();
+  /* Muisti (P60 kohta 6): kesken jäänyt luukku avautuu siihen ruutuun
+     johon lapsi jäi. `jatka()` on ehtinyt rakentaa ruudut tähän asti,
+     joten muistettu numero on jo auki — tai rajautuu auki olevaan. */
+  if (ruudut) ruutuSiirry(muistettu, true);
   sisus.focus();
 }
 
@@ -818,7 +829,302 @@ function jatka() {
    sen sisällä olevaan .sisus-lohkoon, kaikki paneelit valuvat tarinan
    perään — ja juuri sitä lukujärjestystä tässä korjattiin. */
 function virta() {
+  /* ⚠️ RUUTUTILASSA ENSIMMÄISEN RUUDUN SISÄLLÄ ON `otsikkoOsa`n oma
+     `.sisus` (kuva, kytkimet, otsikko), ja tarinan on mentävä SEN
+     sisään — ei sen perään. Perään lisättynä teksti jäi ruudun
+     alareunan alapuolelle, koska kuvakaari täyttää koko ruudun.
+     Muissa ruuduissa `.sisus`ia ei ole, ja sisältö menee ruudun omaan
+     säiliöön. Sama kuvio kuin vieritettävässä näkymässä. */
+  if (ruudut) {
+    var r = ruutuNykyinen();
+    return r ? (r.querySelector('.sisus') || r) : null;
+  }
   return sisus.querySelector('.sisus') || sisus;
+}
+
+/* ======================================================= P60 · LUUKKU RUUDUIKSI
+   Marko 4.12.2026 klo 12.57: «luukun osat ovat kuin välilehtiä tai
+   karusellin kuvia, joiden välillä voi pyyhkäistä myös takaisin edelliseen
+   vaiheeseen; jokainen kuva ja tehtävä mahtuu yhteen ruutuun, koska nyt
+   osa tehtävistä ei mahdu vieritettävään luukkunäkymään.»
+
+   ⚠️ TÄMÄ ON ESIKATSELU (P60 kohta 9). Vieritettävä näkymä on yhä oletus,
+   ja ruututila kytketään osoitteesta `?ruudut=1` (pois `?ruudut=0`).
+   Valinta muistetaan laitteelle, jotta puhelimella voi käydä koko
+   kalenterin läpi ilman parametria joka linkissä.
+
+   ⚠️ RUUTU EI OLE SAMA ASIA KUIN TARINAN OSA. Osat ovat tarina · vuoro ·
+   tarina · koukku; ruudut alku · tehtävä · jälkeen · koukku · värityskuva.
+   Peräkkäiset tarinaosat jäävät samaan ruutuun, ja luukun loppu
+   (lisätehtäväkortti, värityskuva) saa omat ruutunsa vaikka ei ole
+   `osat`-listassa lainkaan. Suunnitelma lasketaan siis erikseen, ja osa 2
+   vertaa sitä SYNTYNEISIIN ruutuihin: jos ne eroavat, pisterivi lupaa eri
+   määrän vaiheita kuin luukku antaa — ja se on juuri se vika, jota
+   kukaan ei huomaisi ruudulta.
+
+   ⚠️ SISÄLTÖ MENEE AINA UUSIMPAAN RUUTUUN, EI NÄKYVÄÄN. Lapsi saa
+   pyyhkäistä taaksepäin kesken luukun (kohta 2), eikä tarinan seuraava
+   osa silloin saa pudota siihen ruutuun jota hän katsoo. `virta()`
+   palauttaa siksi uusimman ruudun, ja siirto tehdään vain jos lapsi oli
+   sen ruudussa. */
+var ruudut = null;      // { rata, pisterivi, lista, nyt, auki, suunnitelma }
+var RUUTU_REUNA = 34;   // px: tehtäväruudussa pyyhkäisy alkaa vain reunasta
+
+function ruututila() {
+  try {
+    var p = new URLSearchParams(location.search).get('ruudut');
+    if (p === '1' || p === '0') {
+      localStorage.setItem('joulu-ruudut', p);
+      return p === '1';
+    }
+    return localStorage.getItem('joulu-ruudut') === '1';
+  } catch (x) { return false; }
+}
+
+/* Montako ruutua tässä luukussa on? Lasketaan datasta, ei DOMista. */
+function ruutusuunnitelma(l) {
+  var lista = [], edellinen = null, lisa = null;
+  (l.osat || []).forEach(function (o) {
+    if (o.laji === 'tarina') {
+      if (edellinen === null) lista.push('alku');
+      else if (edellinen !== 'tarina') lista.push('jalkeen');
+    } else if (o.laji === 'vuoro') {
+      lista.push('tehtava');
+      if (o.lisatehtava) lisa = o.lisatehtava;
+    } else if (o.laji === 'koukku') {
+      lista.push('koukku');
+    }
+    edellinen = o.laji;
+  });
+  // Luukun loppu: nämä syntyvät `paata()`ssa eivätkä ole `osat`-listassa.
+  if (l.paiva === 24) lista.push('loppu');
+  // Sama ehto kuin `lisatehtavanTarjous`issa: tehtävää jota ei ole ei
+  // luvata pisterivillä.
+  if (lisa && window.TEHTAVAT && window.TEHTAVAT[lisa.laji]) lista.push('lisa');
+  lista.push('varitys');
+  return lista;
+}
+
+function ruudutAlusta(l) {
+  arkki.classList.add('arkki--ruudut');
+  ruudut = { rata: null, pisterivi: null, lista: [], nyt: 0, auki: 0,
+             suunnitelma: ruutusuunnitelma(l), paiva: l.paiva };
+
+  /* ⚠️ KAKSI ELEMENTTIÄ, EI YHTÄ. `.rata` on ikkuna (leveys 100 %,
+     `overflow:hidden`) ja `.raita` on sen sisällä liikkuva nauha, joka
+     on ruutujen levyinen. Ensimmäinen versioni siirsi ikkunaa itseään,
+     jolloin sen oma leikkausalue liikkui mukana — ruudut olivat oikeilla
+     paikoillaan mutta leikkautuivat kokonaan pois, ja ruutu oli tyhjä
+     vaikka `getBoundingClientRect` näytti oikeat mitat. */
+  var rata = document.createElement('div');
+  rata.className = 'rata';
+  var raita = document.createElement('div');
+  raita.className = 'raita';
+  rata.appendChild(raita);
+  ruudut.rata = rata;
+  ruudut.raita = raita;
+  sisus.appendChild(rata);
+
+  var rivi = document.createElement('nav');
+  rivi.className = 'pisterivi';
+  rivi.setAttribute('aria-label', 'Luukun vaiheet');
+  ruudut.pisterivi = rivi;
+  sisus.appendChild(rivi);
+
+  /* Nuolet ovat tabletille ja tietokoneelle (kohta 2). Kosketusnäytöllä
+     ne vain peittäisivät sisältöä, ja CSS piilottaa ne silloin. */
+  ['vasen', 'oikea'].forEach(function (suunta) {
+    var n = document.createElement('button');
+    n.type = 'button';
+    n.className = 'ruutunuoli ruutunuoli--' + suunta;
+    n.setAttribute('aria-label', suunta === 'vasen' ? 'Edellinen vaihe' : 'Seuraava vaihe');
+    n.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+      + '<path d="' + (suunta === 'vasen' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7')
+      + '" fill="none" stroke="currentColor" stroke-width="2.4"'
+      + ' stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    n.addEventListener('click', function () {
+      ruutuSiirry(ruudut.nyt + (suunta === 'vasen' ? -1 : 1));
+    });
+    sisus.appendChild(n);
+    ruudut[suunta] = n;
+  });
+
+  ruudutPyyhkaisy(rata);
+  ruudutNappaimet();
+  return ruutuUusi('alku');
+}
+
+function ruudutLopeta() {
+  arkki.classList.remove('arkki--ruudut');
+  ruudut = null;
+}
+
+/* Uusi ruutu virran päähän. Palauttaa sisältösäiliön, johon tarina ja
+   vuorot kirjoitetaan. */
+function ruutuUusi(nimi) {
+  if (!ruudut) return null;
+  var r = document.createElement('section');
+  r.className = 'ruutu ruutu--' + nimi;
+  r.setAttribute('aria-roledescription', 'vaihe');
+  var s = document.createElement('div');
+  s.className = 'ruutu__sisus';
+  r.appendChild(s);
+  ruudut.raita.appendChild(r);
+  ruudut.lista.push({ el: r, sisus: s, nimi: nimi });
+  var i = ruudut.lista.length - 1;
+  /* Eteenpäin ei pääse tehtäväruudusta ennen kuin tehtävä on tehty
+     (kohta 2) — mutta uusi ruutu syntyy vasta kun se on ansaittu, joten
+     syntyminen ON avaaminen. */
+  ruudut.auki = i;
+  piirraPisteet();
+  // Siirrä vain jos lapsi katsoi edellistä uusinta ruutua.
+  if (i > 0 && ruudut.nyt === i - 1) ruutuSiirry(i);
+  else paivitaNuolet();
+  return s;
+}
+
+function ruutuNykyinen() {
+  if (!ruudut || !ruudut.lista.length) return null;
+  return ruudut.lista[ruudut.lista.length - 1].sisus;
+}
+
+/* ⚠️ RUUDUN VAIHTO KATKAISEE ÄÄNEN (kohta 5). Kertojan raita kuuluu
+   siihen ruutuun jossa se alkoi; ilman katkaisua lapsi kuulisi edellisen
+   vaiheen äänen seuraavan kuvan päällä. Takaisin palatessa ääni ei ala
+   itsestään — ruudussa on toistonappi. */
+function ruutuSiirry(i, heti) {
+  if (!ruudut) return;
+  i = Math.max(0, Math.min(i, ruudut.auki));
+  if (i === ruudut.nyt && !heti) { paivitaNuolet(); return; }
+  if (i !== ruudut.nyt) NorsuAani.katkaise();
+  ruudut.nyt = i;
+  var rauhallinen = window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ruudut.raita.style.transition = (heti || rauhallinen) ? 'none' : '';
+  ruudut.raita.style.transform = 'translateX(' + (-100 * i) + '%)';
+  ruudut.lista.forEach(function (r, j) {
+    r.el.setAttribute('aria-hidden', j === i ? 'false' : 'true');
+    r.el.classList.toggle('ruutu--nyt', j === i);
+  });
+  piirraPisteet();
+  paivitaNuolet();
+  talletaRuutu();
+}
+
+function paivitaNuolet() {
+  if (!ruudut) return;
+  if (ruudut.vasen) ruudut.vasen.disabled = ruudut.nyt <= 0;
+  if (ruudut.oikea) ruudut.oikea.disabled = ruudut.nyt >= ruudut.auki;
+}
+
+function piirraPisteet() {
+  if (!ruudut) return;
+  var kaikki = Math.max(ruudut.suunnitelma.length, ruudut.lista.length);
+  var rivi = ruudut.pisterivi;
+  rivi.innerHTML = '';
+  for (var i = 0; i < kaikki; i++) {
+    var p = document.createElement('button');
+    p.type = 'button';
+    p.className = 'piste'
+      + (i === ruudut.nyt ? ' piste--nyt' : '')
+      + (i > ruudut.auki ? ' piste--lukossa' : '');
+    p.setAttribute('aria-label', 'Vaihe ' + (i + 1) + '/' + kaikki);
+    if (i === ruudut.nyt) p.setAttribute('aria-current', 'step');
+    p.disabled = i > ruudut.auki;
+    (function (n) {
+      p.addEventListener('click', function () { ruutuSiirry(n); });
+    })(i);
+    rivi.appendChild(p);
+  }
+}
+
+/* Muisti (kohta 6): kesken jäänyt luukku avautuu siihen ruutuun johon
+   lapsi jäi, valmis luukku ruudusta 1. */
+function talletaRuutu() {
+  if (!ruudut) return;
+  var m = lue('-ruutu', {});
+  if (koettu(ruudut.paiva)) delete m[ruudut.paiva];
+  else m[ruudut.paiva] = ruudut.nyt;
+  talleta('-ruutu', m);
+}
+
+function muistettuRuutu(paiva) {
+  if (koettu(paiva)) return 0;
+  var m = lue('-ruutu', {});
+  var i = m && m[paiva];
+  return typeof i === 'number' && i > 0 ? i : 0;
+}
+
+/* ⚠️ PYYHKÄISY EI SAA SEKOITTUA TEHTÄVÄN VETOIHIN (kohta 4). Luukussa 4
+   siirretään paloja, luukussa 7 paperia — ja sama ele vaihtaisi ruudun.
+   Tehtäväruudussa pyyhkäisy alkaa siksi vain ruudun reunasta; muualla
+   ruutu vaihtuu pisteistä tai nuolista. Muissa ruuduissa pyyhkäisy toimii
+   mistä tahansa.
+   ⚠️ Pystysuunta voittaa: ruudun sisältö voi vierittyä, eikä vieritys
+   saa vaihtaa vaihetta. */
+function ruudutPyyhkaisy(rata) {
+  var alkuX = 0, alkuY = 0, seurataan = false, vaaka = false, id = null;
+  rata.addEventListener('pointerdown', function (e) {
+    if (!ruudut || e.isPrimary === false) return;
+    var ruutu = ruudut.lista[ruudut.nyt];
+    var tehtavassa = ruutu && ruutu.el.classList.contains('ruutu--tehtava');
+    if (tehtavassa) {
+      var r = rata.getBoundingClientRect();
+      var reunalla = (e.clientX - r.left) < RUUTU_REUNA
+                  || (r.right - e.clientX) < RUUTU_REUNA;
+      if (!reunalla) return;
+    }
+    seurataan = true; vaaka = false; id = e.pointerId;
+    alkuX = e.clientX; alkuY = e.clientY;
+  });
+  rata.addEventListener('pointermove', function (e) {
+    if (!seurataan || e.pointerId !== id) return;
+    var dx = e.clientX - alkuX, dy = e.clientY - alkuY;
+    if (!vaaka && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) vaaka = true;
+    if (vaaka && e.cancelable) e.preventDefault();
+  });
+  function loppu(e) {
+    if (!seurataan || (e.pointerId !== undefined && e.pointerId !== id)) return;
+    var dx = e.clientX - alkuX;
+    seurataan = false;
+    if (vaaka && Math.abs(dx) > 48) ruutuSiirry(ruudut.nyt + (dx < 0 ? 1 : -1));
+    vaaka = false;
+  }
+  rata.addEventListener('pointerup', loppu);
+  rata.addEventListener('pointercancel', function () { seurataan = false; vaaka = false; });
+}
+
+/* ⚠️ NÄPPÄIMISTÖN NUOLET KYTKETÄÄN KERRAN, EIVÄT JOKA LUUKULLA. Kuuntelija
+   on arkissa, joka säilyy luukusta toiseen — joka avauksella lisätty
+   kuuntelija siirtäisi ruutua yhtä monta askelta kuin luukkuja on avattu.
+   ⛔ Nuoli ei saa viedä ruutua, jos lapsi on kentässä tai napissa: siellä
+   nuoli tarkoittaa kohdistusta. */
+var ruudutNappaimetKytketty = false;
+function ruudutNappaimet() {
+  if (ruudutNappaimetKytketty) return;
+  ruudutNappaimetKytketty = true;
+  arkki.addEventListener('keydown', function (e) {
+    if (!ruudut) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var k = document.activeElement;
+    if (k && /^(INPUT|TEXTAREA|SELECT)$/.test(k.tagName)) return;
+    if (k && k.isContentEditable) return;
+    e.preventDefault();
+    ruutuSiirry(ruudut.nyt + (e.key === 'ArrowLeft' ? -1 : 1));
+  });
+}
+
+/* Toistonappi (kohta 5): takaisin palatessa ääni ei ala itsestään, joten
+   jokaisessa kertojan ruudussa on nappi jolla sen voi kuulla uudelleen.
+   ⛔ Ei omaa soitinpalkkia per ruutu: palkki on yksi ja se on ruudussa 1. */
+function ruutuToisto(sisalto, soita) {
+  if (!ruudut) return;
+  var n = document.createElement('button');
+  n.type = 'button';
+  n.className = 'ruutu__toisto';
+  n.innerHTML = kuvakeJatka() + '<span>Kuuntele uudelleen</span>';
+  n.addEventListener('click', function () { NorsuAani.katkaise(); soita(); });
+  sisalto.appendChild(n);
 }
 
 /* ---------------------------------------------- kuuntelutila (P11) */
@@ -1140,6 +1446,14 @@ function soitaPala(jarjestys) {
 }
 
 function lisaaTarina(html) {
+  /* ⚠️ PERÄKKÄISET TARINAOSAT JÄÄVÄT SAMAAN RUUTUUN, vuoron jälkeinen saa
+     oman. Ehto luetaan uusimman ruudun SISÄLLÖSTÄ eikä `nyky.kohta`sta:
+     luukun 24 varapolku siirtää kohtaa taaksepäin, eikä ruutujako saa
+     riippua siitä laskurista. */
+  if (ruudut) {
+    var edel = ruutuNykyinen();
+    if (edel && edel.querySelector('.vuoro, .koukku')) ruutuUusi('jalkeen');
+  }
   var d = document.createElement('div');
   d.className = 'tarina tarina--uusi';
   d.innerHTML = korvaaPaikkamerkit(html);
@@ -1150,12 +1464,17 @@ function lisaaTarina(html) {
   else if (!kuvanHetki()) vierita(d);
   /* Monesko tarinapala tässä luukussa? Siitä tulee äänitiedoston
      kirjain (a, b, c…), eikä sitä tarvitse kirjoittaa dataan. */
-  var jarjestys = virta().querySelectorAll('.tarina').length - 1;
+  /* ⚠️ KOKO LUUKUSTA, EI RUUDUSTA. Ruututilassa joka tarinaosa on omassa
+     ruudussaan, joten ruudun sisäinen laskenta antaisi aina 0 — ja
+     jokainen osa soittaisi raidan a. Vieritettävässä näkymässä luku on
+     sama kummin päin, koska kaikki osat ovat silloin yhdessä säiliössä. */
+  var jarjestys = sisus.querySelectorAll('.tarina').length - 1;
   /* ⚠️ LUPAUS PALAUTETAAN, JOTTA SEURAAVA OSA VOI ODOTTAA TÄMÄN LOPPUUN.
      📐 Mitattu 2.12.2026 luukusta 2: `jatka()` lisäsi tarinaosan ja koukun
      SAMALLA KIERROKSELLA, ja koukun ääni katkaisi osan c:n heti alkuunsa.
      Äänilokissa se näkyi kolmena rivinä: ▶ c · ✂ c · ▶ koukku. Lapselle se
      näytti siltä, että tarina hyppäsi tehtävästä suoraan loppukysymyksiin. */
+  if (ruudut) ruutuToisto(virta(), function () { soitaPala(jarjestys); });
   return soitaPala(jarjestys).then(naytaVuoroKuuntelussa);
 }
 
@@ -1181,6 +1500,13 @@ function naytaKuvaKuunnellessa() {
      `vierita()`a varten, jotta se ei taistele kohdistuksen kanssa; tämä
      funktio ON kuuntelutilan kohdistus, joten raja ei koske sitä. */
   if (!kuunnellaan() || !nyky || nyky.hetkiAuki) return;
+  if (ruudut) {
+    var r = ruudut.lista[ruudut.nyt];
+    if (r) Array.prototype.forEach.call(
+      r.el.querySelectorAll('.ruutu__sisus, .sisus'),
+      function (x) { x.scrollTop = 0; });
+    return;
+  }
   arkki.scrollTop = 0;
 }
 
@@ -1209,10 +1535,17 @@ function naytaVuoroKuuntelussa() {
 
 /* P18 · kertojan koukkukysymykset luukun lopussa. */
 function lisaaKoukku(html) {
+  if (ruudut) ruutuUusi('koukku');
   var d = document.createElement('div');
   d.className = 'koukku tarina--uusi';
   d.innerHTML = korvaaPaikkamerkit(html);
   virta().appendChild(d);
+  if (ruudut) {
+    var paivaKoukku = nyky && nyky.luukku.paiva;
+    ruutuToisto(virta(), function () {
+      NorsuAani.soita(NorsuAani.koukunAani(paivaKoukku));
+    });
+  }
   /* Koukku on kertojan osa siinä missä muutkin: kuunnellessa kuva esiin. */
   if (kuunnellaan()) naytaKuvaKuunnellessa();
   else if (!kuvanHetki()) vierita(d);
@@ -1234,6 +1567,7 @@ function lisaaKoukku(html) {
 }
 
 function lisaaVuoro(o) {
+  if (ruudut) ruutuUusi('tehtava');
   var kaari = document.createElement('section');
   kaari.className = 'vuoro';
   kaari.setAttribute('aria-label', 'Sinun vuorosi');
@@ -1747,11 +2081,16 @@ function paata() {
       + '<p class="loppukortti__nimi">'
       + '<a href="https://merkitysten.fi" target="_blank" rel="noopener" aria-label="Merkitysten">'
       + '<img src="kuvat/merkitysten-logo.svg" alt="" width="314" height="110"></a></p>';
+    if (ruudut) ruutuUusi('loppu');
     virta().appendChild(kortti);
   }
 
   lisatehtavanTarjous();
 
+  /* Värityskuva ja «Sulje luukku» ovat luukun viimeinen ruutu (P60
+     kohta 1.6). ⛔ Älä yhdistä tätä koukkuun: koukkukysymykset jäävät
+     mieleen huomiseen, eikä niiden viereen kuulu tulostusnappi. */
+  if (ruudut) ruutuUusi('varitys');
   var loppu = document.createElement('div');
   loppu.className = 'vuoro__apu vuoro__apu--loppu';
   varityskuva(loppu);
@@ -1853,6 +2192,7 @@ function lisatehtavanTarjous() {
   if (!window.TEHTAVAT[lisa.laji]) return;
 
   var paiva = nyky.luukku.paiva;
+  if (ruudut) ruutuUusi('lisa');
   var rivi = document.createElement('div');
   rivi.className = 'lisatehtava';
 
@@ -1965,6 +2305,33 @@ function kuvanHetki() {
 
 function vierita(e, kohdistus) {
   if (!e.scrollIntoView) return;
+  /* ⚠️ RUUTUTILASSA `scrollIntoView` SIIRTÄISI RATAA VAAKASUUNNASSA.
+     Rata on `overflow:hidden`, mutta piilotettu laatikko on silti
+     vieritettävissä koodista — ja silloin näkyvä ruutu ja pisterivi
+     olisivat eri mieltä siitä, mikä vaihe on menossa. Vieritetään siis
+     vain ruudun omaa pystysuuntaa. */
+  if (ruudut) {
+    /* ⚠️ VIERITETTÄVÄ LAATIKKO ETSITÄÄN, EI OLETETA. Ensimmäisessä
+       ruudussa vierittyy tarinapaneeli (`.sisus`) ja kuva pysyy
+       paikallaan (kohta 3); muissa ruuduissa vierittyy ruudun oma
+       säiliö. Kiinteä valitsin vieritti väärää laatikkoa, ja päiväkuva
+       katosi ruudun yläpuolelle heti ensimmäisellä tarinaosalla. */
+    var pesa = e.parentNode;
+    while (pesa && pesa.nodeType === 1 && !pesa.classList.contains('ruutu')) {
+      var yv = getComputedStyle(pesa).overflowY;
+      if ((yv === 'auto' || yv === 'scroll')
+          && pesa.scrollHeight > pesa.clientHeight + 1) break;
+      pesa = pesa.parentNode;
+    }
+    if (!pesa || pesa.nodeType !== 1 || pesa.classList.contains('ruutu')) return;
+    var r = e.getBoundingClientRect(), pr = pesa.getBoundingClientRect();
+    var kohde = pesa.scrollTop + (r.top - pr.top)
+      - (kohdistus === 'start' ? 8 : Math.max(0, (pr.height - r.height) / 2));
+    kohde = Math.max(0, kohde);
+    try { pesa.scrollTo({ top: kohde, behavior: 'smooth' }); }
+    catch (x) { pesa.scrollTop = kohde; }
+    return;
+  }
   try { e.scrollIntoView({ behavior: 'smooth', block: kohdistus || 'nearest' }); }
   catch (x) { e.scrollIntoView(); }
 }

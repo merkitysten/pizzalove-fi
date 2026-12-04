@@ -2244,3 +2244,122 @@ button,input,select,textarea{font-family:inherit}
   line-height: 1.2;
   text-align: center;
 }
+
+/* ================================================ P60 · LUUKKU RUUDUIKSI */
+/* Marko 4.12.2026: luukun osat ovat kuin karusellijulkaisun kuvia, ja
+   jokainen kuva ja tehtävä mahtuu yhteen ruutuun.
+
+   ⚠️ ESIKATSELU (P60 kohta 9): kaikki on `.arkki--ruudut`in alla, joten
+   vieritettävä näkymä pysyy muuttumattomana siihen asti kun Marko
+   hyväksyy tämän puhelimella. ⛔ Älä siirrä näitä sääntöjä pois luokan
+   alta ennen hyväksyntää.
+
+   ⚠️ KORKEUS ON `dvh`, EI `vh`. Puhelimen osoitepalkki muuttaa `vh`:n
+   merkitystä kesken vierityksen, ja silloin viimeinen ruutu jäisi
+   palkin alle juuri siellä missä «Sulje luukku» on. */
+.arkki--ruudut{
+  width:100vw;max-width:620px;height:100dvh;max-height:100dvh;
+  border-radius:0;overflow:hidden
+}
+.arkki--ruudut .arkki__sisus{
+  padding:0;height:100%;display:flex;flex-direction:column;position:relative
+}
+.arkki--ruudut .rata{
+  flex:1 1 auto;min-height:0;overflow:hidden;position:relative
+}
+/* ⚠️ NAUHA ON `width:100%`, EI RUUTUJEN YHTEISLEVEYS. Silloin
+   `translateX(-100%)` on tasan yksi ruutu, eikä siirtymä riipu siitä
+   montako ruutua luukussa on. Ruudut vuotavat nauhan oikealle puolelle,
+   ja `.rata` leikkaa ne. */
+.arkki--ruudut .raita{
+  display:flex;align-items:stretch;width:100%;height:100%;
+  will-change:transform;
+  transition:transform .32s cubic-bezier(.33,.1,.25,1)
+}
+.arkki--ruudut .ruutu{
+  flex:0 0 100%;width:100%;min-width:100%;min-height:0;
+  display:flex;flex-direction:column
+}
+/* ⚠️ VIERITYS ON RUUDUN SISÄLLÄ, EI SIVULLA. Tarinateksti voi olla
+   pidempi kuin ruutu (luukku 2), ja silloin vierittyy vain tekstipaneeli
+   — kuva, pisterivi ja napit pysyvät paikallaan (kohta 3). */
+.arkki--ruudut .ruutu__sisus{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;padding:0 22px 14px;
+  overscroll-behavior-y:contain
+}
+/* Ruutu 1: kuva on kiiinteä, teksti vierittyy sen alla. */
+/* ⚠️ ENSIMMÄISESSÄ RUUDUSSA VIERITTYY VAIN TARINAPANEELI (kohta 3):
+   kuva ja kytkimet pysyvät paikallaan. Siksi ruudun oma säiliö EI
+   vierity — jos se vierittyisi, päiväkuva katoaisi ylös heti. */
+.arkki--ruudut .ruutu--alku .ruutu__sisus{padding:0;overflow:hidden}
+/* ⚠️ Ensimmäisen ruudun oma `.sisus` (otsikko ja tarina) vierittyy
+   kuvan alla, eikä koko ruutu. */
+.arkki--ruudut .ruutu--alku .ruutu__sisus > div{
+  display:flex;flex-direction:column;height:100%;min-height:0
+}
+.arkki--ruudut .paivakuva{
+  flex:0 1 auto;min-height:0;max-height:44dvh;
+  border-radius:0;object-fit:cover
+}
+.arkki--ruudut .paivakuva--koko{max-height:none}
+.arkki--ruudut .sisus{padding:12px 22px 0}
+.arkki--ruudut .ruutu--alku .sisus{flex:1 1 auto;min-height:0;overflow-y:auto}
+.arkki--ruudut .vuoro{margin-top:12px}
+.arkki--ruudut .tarina{margin-top:10px}
+
+/* ---------- pisterivi (kohta 2) ---------- */
+/* ⚠️ PISTEET OVAT NAPPEJA, EIVÄT KORISTEITA. Kosketusalue on 30 px,
+   piirretty piste 8 px — sama ero kuin sulkunapissa (44 / 32). */
+.arkki--ruudut .pisterivi{
+  flex:0 0 auto;display:flex;justify-content:center;align-items:center;
+  gap:2px;padding:2px 0 calc(env(safe-area-inset-bottom, 0px) + 4px);
+  background:#fffdf8
+}
+.arkki--ruudut .piste{
+  width:30px;height:30px;border:0;background:none;padding:0;
+  position:relative;cursor:pointer;font-size:0;line-height:0
+}
+.arkki--ruudut .piste::after{
+  content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:var(--kulta-tumma);opacity:.4;transition:opacity .2s, width .2s, height .2s
+}
+.arkki--ruudut .piste--nyt::after{width:11px;height:11px;opacity:1}
+.arkki--ruudut .piste--lukossa{cursor:default}
+.arkki--ruudut .piste--lukossa::after{opacity:.16}
+.arkki--ruudut .piste:focus-visible{outline:3px solid #f6c862;outline-offset:-3px;
+  border-radius:50%}
+
+/* ---------- nuolet: tabletti ja tietokone (kohta 2) ---------- */
+/* ⚠️ KOSKETUSNÄYTÖLLÄ EI NUOLIA: siellä ruutu vaihtuu pyyhkäisyllä, ja
+   nuolet vain peittäisivät tehtävän reunoja. Ehto on `pointer: fine`,
+   ei leveys — tabletilla voi olla kumpi tahansa. */
+.arkki--ruudut .ruutunuoli{display:none}
+@media (pointer: fine) and (min-width: 560px){
+  .arkki--ruudut .ruutunuoli{
+    display:flex;align-items:center;justify-content:center;
+    position:absolute;top:50%;transform:translateY(-50%);z-index:4;
+    width:40px;height:40px;border:1.5px solid rgba(217,164,65,.8);
+    border-radius:50%;background:#1a1030;color:#f6c862;cursor:pointer;
+    box-shadow:0 3px 9px rgba(0,0,0,.3)
+  }
+  .arkki--ruudut .ruutunuoli--vasen{left:6px}
+  .arkki--ruudut .ruutunuoli--oikea{right:6px}
+  .arkki--ruudut .ruutunuoli svg{width:20px;height:20px;display:block}
+  .arkki--ruudut .ruutunuoli:disabled{opacity:.3;cursor:default}
+}
+
+/* ---------- toistonappi (kohta 5) ---------- */
+.arkki--ruudut .ruutu__toisto{
+  display:inline-flex;align-items:center;gap:7px;margin-top:12px;
+  padding:7px 13px;border:1px solid rgba(217,164,65,.55);border-radius:11px;
+  background:rgba(255,197,61,.1);color:var(--kulta-tumma);
+  font:inherit;font-size:14px;font-weight:700;cursor:pointer
+}
+.arkki--ruudut .ruutu__toisto svg{width:16px;height:16px}
+.arkki--ei-aania .ruutu__toisto{display:none}
+
+@media (prefers-reduced-motion: reduce){
+  .arkki--ruudut .raita{transition:none}
+}
