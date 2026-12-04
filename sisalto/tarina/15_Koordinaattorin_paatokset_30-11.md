@@ -542,6 +542,12 @@ Marko ei huomannut lisätehtävää: kermanvärinen pilleri «Lisätehtävä: Av
    - Tekstit `tehtavat.json`:iin lisätehtävän kenttiin (`korttiKuva`, `korttiLause`, `korttiNappi`) ja vastaavat englanniksi.
 2. **Holvin avautuminen ei saa kadota ajastimella.** Nyt `TEHTAVAT.lukko` → `avaa()` kutsuu `setTimeout(valmis, 2200)`, ja avattu holvi (`luukku-04-auki.webp`) ja repliikit katoavat 2,2 s:ssa. Sama sääntö kuin jälkeen-kuvassa (E5): **ei ajastinta.** Avattu holvi ja pizzamiljonäärin ja Basson repliikit jäävät näkyviin, ja niiden alle tulee päänappi «Jatka»; vasta siitä kuittaus «Avasit pizzaholvin.». Tarkista sama kaikista tehtävistä, joissa lopputulos näytetään ja sitten jatketaan ajastimella (esim. luukun 18 säkki): lopputulos jää, kunnes lapsi jatkaa.
 
+**P58. Maksettu Instagram-mainos kalenterille (Marko 4.12.: «Joo, tee tämä.»).**
+- **Uusi mainospostaus, ei vanhan postauksen nostoa.** Karuselli, kolme kuvaa, kaikki 1080 × 1350 (4:5), kalenterikansion `some_postaukset/mainos_instagram/`: `mainos-1_kalenteri.jpg` (yleisjulkaisun kansikuva), `mainos-2_luukku-01.jpg` (luukku 1, koska uusi kuuntelija aloittaa siitä), `mainos-3_varitys-01.jpg` (luukun 1 värityskuva).
+- **Matikkataikaa vain tekijän taustana:** «Matikkataikaa-kuunnelman käsikirjoittajalta uusi joulukalenteri». Ei Ylen logoja, eikä kalenteria kutsuta Matikkataikaan uudeksi kuunnelmaksi.
+- Mainosteksti ja asetukset (vanhemmat ja opettajat Suomessa, noin viikko, painike Lue lisää → pizzalove.fi/joulu) ovat somedokumentissa kohdassa «Maksettu mainos · Instagram».
+- Samalla `luukku-01_some.jpg` tehtiin uudelleen muotoon «Luukku 1: Viimeinen valo» (P55); vanha `some_postaukset/vanhat_versiot/`. Uusi `varitys-01_some.jpg`.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
