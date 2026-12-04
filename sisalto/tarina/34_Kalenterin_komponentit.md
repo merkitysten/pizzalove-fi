@@ -42,8 +42,6 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.78rem` | 2 | `.soitin__aika`, `.todisteet__teksti` |
 | `1em` | 1 | `.kyltti__rivi--painettu` |
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
-| `9px` | 1 | `.luukku--lukossa .luukku__nro` |
-| `10px` | 1 | `.luukku` |
 | `10.5px` | 1 | `.kympit .valmispizza__lasku` |
 | `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
@@ -62,6 +60,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
 | `22px` | 1 | `.opastus h2` |
 | `26px` | 1 | `.tulostusnakyma__sulje` |
+| `max(13px, calc(var(--luukku) * .44))` | 1 | `.luukku` |
 | `clamp(19px,2.6vw,25px)` | 1 | `.otsikko` |
 
 ## 3 · Napit ja kytkimet
@@ -106,7 +105,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.kyltti` | `color: #3a2a16` · `line-height: 1.15` |
 | `.otsikko` | `font-size: clamp(19px,2.6vw,25px)` · `line-height: 1.18` |
 | `.tehdas__kuva` | `background: #241a30` · `border-radius: 14px` · `box-shadow: 0 16px 46px rgba(0,0,0,.6)` · `width: 100%` · `height: 100%` |
-| `.luukku` | `background: transparent` · `color: #fff` · `border: 0` · `border-radius: 50%` · `font-size: 10px` · `font-weight: 700` · `line-height: 1` · `padding: 0` · `width: var(--luukku)` · `height: var(--luukku)` |
+| `.luukku` | `background: transparent` · `color: #fff` · `border: 0` · `border-radius: 50%` · `font-size: max(13px, calc(var(--luukku) * .44))` · `font-weight: 700` · `line-height: 1` · `padding: 0` · `width: var(--luukku)` · `height: var(--luukku)` |
 | `.lyhty` | `background: none` · `color: #caa64a` · `border: 0` · `padding: 0` · `width: 36px` · `height: 58px` |
 
 ### Ponnahdusruudut (dialogit)

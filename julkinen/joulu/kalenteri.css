@@ -277,14 +277,23 @@ body{
   position:absolute;transform:translate(-50%,-50%);
   width:var(--luukku);height:var(--luukku);border-radius:50%;
   border:0;padding:0;cursor:pointer;background:transparent;color:#fff;
-  font-weight:700;font-size:10px;line-height:1;display:flex;align-items:center;justify-content:center;
+  /* ⚠️ P61 (Marko 4.12.2026): numeron koko SEURAA luukun kokoa eika ole
+     kiintea. Luukku on 30-46 px, joten numero on 13-20 px. Marko:
+     «numeroita on valilla tosi vaikea loytaa». ⛔ Ei numerolaattaa eika
+     taustalaatikkoa — luukku on edelleen pieni valo kuvassa (P16), vain
+     numero kasvaa. ⛔ Ala laske alle 13 px:n; jos kaksinumeroiset eivat
+     mahdu, pienenna kerrointa .44 -> .40. */
+  font-weight:700;font-size:max(13px, calc(var(--luukku) * .44));
+  line-height:1;display:flex;align-items:center;justify-content:center;
   transition:transform .15s ease;
   -webkit-tap-highlight-color:transparent;
 }
 .luukku::before{content:'';position:absolute;inset:22%;border-radius:50%;
   background:rgba(255,236,190,.42);
   box-shadow:0 0 6px 2px rgba(255,220,150,.3);transition:all .25s ease}
-.luukku__nro{position:relative;z-index:1;opacity:.72;
+/* P61 kohta 2: valkoinen numero TAYDELLA peittavyydella (oli .72), varjo
+   ennallaan jotta se erottuu kuvasta. */
+.luukku__nro{position:relative;z-index:1;opacity:1;
   text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.8)}
 .luukku:hover,.luukku:focus-visible{transform:translate(-50%,-50%) scale(1.3);outline:none}
 .luukku:hover::before,.luukku:focus-visible::before{background:rgba(255,236,190,.95)}
@@ -293,14 +302,21 @@ body{
 /* Tuleva luukku: paikka näkyy, mutta se ei vedä katsetta. */
 .luukku--lukossa{cursor:not-allowed}
 .luukku--lukossa::before{inset:34%;background:rgba(255,255,255,.17);box-shadow:none}
-.luukku--lukossa .luukku__nro{opacity:.3;font-size:9px}
+/* P61 kohta 3: SAMA KOKO kuin muilla (oli 9px), .45 jotta numeron loytaa
+   mutta se ei veda katsetta. ⛔ Ala palauta omaa font-sizea tanne. */
+.luukku--lukossa .luukku__nro{opacity:.45}
 .luukku--lukossa:hover{transform:translate(-50%,-50%)}
 .luukku--lukossa:hover::before{background:rgba(255,255,255,.3)}
 
 /* Koettu luukku: pieni lämmin valo, ei arvosana. */
-.luukku--koettu::before{inset:26%;background:rgba(255,198,92,.9);
+/* P61 kohta 4: Marko: «keltaisen luukun musta numero mustalla varjolla tai
+   hehkulla on epaselva». Ympyra on nyt niin iso, etta numero on KOKONAAN
+   sen paalla (inset 26% -> 12%), numero tumman ruskea ilman varjoa ja
+   hehkua. Ympyran OMA hehku jaa. ⛔ Ala palauta text-shadowia tanne:
+   varjo periytyi `.luukku__nro`sta, ja se oli juuri se vika. */
+.luukku--koettu::before{inset:12%;background:rgba(255,198,92,.9);
   box-shadow:0 0 10px 4px rgba(255,186,64,.55)}
-.luukku--koettu .luukku__nro{opacity:.9;color:#4a2c06}
+.luukku--koettu .luukku__nro{color:#3a2204;text-shadow:none}
 
 /* ⚠️ VIIVE ON OSA TEHTÄVÄÄ (P16 kohta 4, Marko 30.11.2026). Ensimmäiset
    kahdeksan sekuntia ei tapahdu mitään, jotta lapsi ehtii etsiä itse — syke

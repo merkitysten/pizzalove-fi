@@ -2481,6 +2481,84 @@ function koeAjo() {
     }
   }
 
+  /* 5j · LUUKUN NUMERO ON LÖYDETTÄVISSÄ (P61, Marko 4.12.2026:
+     «numeroita on välillä tosi vaikea löytää», ja keltaisen luukun musta
+     numero mustalla varjolla «on epäselvä»).
+
+     ⚠️ NELJÄ VÄITETTÄ, JA NE OVAT ERI ASIOITA:
+       a) numero seuraa luukun kokoa eikä ole kiinteä alle 13 px
+       b) lukossa oleva luukku ei saa omaa pienempää kokoaan takaisin
+       c) koetun luukun numero on ILMAN varjoa — varjo periytyi
+          `.luukku__nro`sta, ja juuri se teki numerosta epäselvän
+       d) koetun numero mahtuu KOKONAAN keltaisen ympyrän päälle
+
+     ⚠️ Mittaus tehdään ruudulta eikä CSS:stä: `font-size` on
+     `max(13px, calc(var(--luukku) * .44))`, eikä sen arvoa voi lukea
+     tiedostosta — se riippuu ruudun koosta. */
+  var luukutP61 = Array.prototype.slice.call(kehys.querySelectorAll('.luukku'));
+  vaite(luukutP61.length === 24, 'P61: luukkuja ei ole 24 mitattavaksi');
+  if (luukutP61.length) {
+    var pienin = null, lukossaEri = [];
+    var perusKoko = parseFloat(getComputedStyle(luukutP61[0]).fontSize);
+    luukutP61.forEach(function (l) {
+      /* ⚠️ EI `nro`: ylatasolla on `function nro(paiva)`, ja sen
+         peittaminen on oma vartijansa (Nimitormaykset). */
+      var nroSolmu61 = l.querySelector('.luukku__nro');
+      if (!nroSolmu61) return;
+      var koko = parseFloat(getComputedStyle(nroSolmu61).fontSize);
+      if (pienin === null || koko < pienin) pienin = koko;
+      if (Math.abs(koko - perusKoko) > 0.01) {
+        lukossaEri.push(l.getAttribute('data-paiva'));
+      }
+    });
+    vaite(pienin >= 13, 'P61: pienin numero on ' + pienin + ' px, alle 13');
+    vaite(lukossaEri.length === 0,
+          'P61: numeron koko vaihtelee luukuittain: ' + lukossaEri.join(', '));
+
+    /* ⚠️ SIIRTYMÄ ON SAMMUTETTAVA TYYLISÄÄNNÖLLÄ, EI INLINE-TYYLILLÄ.
+       `inset` on `::before`llä, ja pseudoelementti EI peri vanhemman
+       inline-`transition`ia — mitattu 4.12.2026: koe luki lukossa olevan
+       luukun 34 %:n ympyrän (9,6 px) vaikka koettu on 12 % (22,8 px), ja
+       olisi hylännyt oikean koodin. Arvo oli matkalla vanhasta uuteen. */
+    var sammutin = document.createElement('style');
+    sammutin.textContent = '.luukku::before{transition:none !important}';
+    document.head.appendChild(sammutin);
+    var koe61 = luukutP61[luukutP61.length - 1];
+    var nro61 = koe61.querySelector('.luukku__nro');
+    var oliKoettu = koe61.classList.contains('luukku--koettu');
+    var oliLukossa = koe61.classList.contains('luukku--lukossa');
+    koe61.classList.remove('luukku--lukossa');
+    koe61.classList.add('luukku--koettu');
+    void koe61.offsetWidth;
+    var tyyliNro = getComputedStyle(nro61);
+    var halkaisija = parseFloat(getComputedStyle(koe61, '::before').width);
+    var rn61 = nro61.getBoundingClientRect();
+    var puoliDiag = Math.sqrt(rn61.width * rn61.width + rn61.height * rn61.height) / 2;
+    vaite(tyyliNro.textShadow === 'none',
+          'P61: koetun luukun numerolla on varjo (' + tyyliNro.textShadow + ')');
+    vaite(puoliDiag <= halkaisija / 2,
+          'P61: numero ' + nro61.textContent + ' ei mahdu keltaiseen ympyrään ('
+          + puoliDiag.toFixed(1) + ' > ' + (halkaisija / 2).toFixed(1) + ')');
+    if (!oliKoettu) koe61.classList.remove('luukku--koettu');
+    if (oliLukossa) koe61.classList.add('luukku--lukossa');
+    sammutin.remove();
+
+    /* e) Isompi numero ei saa tuoda luukkuja päällekkäin. */
+    var osuvat = [];
+    for (var i61 = 0; i61 < luukutP61.length; i61++) {
+      for (var j61 = i61 + 1; j61 < luukutP61.length; j61++) {
+        var ra = luukutP61[i61].getBoundingClientRect();
+        var rb = luukutP61[j61].getBoundingClientRect();
+        if (ra.left < rb.right && rb.left < ra.right &&
+            ra.top < rb.bottom && rb.top < ra.bottom) {
+          osuvat.push(luukutP61[i61].getAttribute('data-paiva') + '/' +
+                      luukutP61[j61].getAttribute('data-paiva'));
+        }
+      }
+    }
+    vaite(osuvat.length === 0, 'P61: luukut menevät päällekkäin: ' + osuvat.join(', '));
+  }
+
   /* 5i · YLÄPALKIN TAUSTA SEURAA VAIHEKUVAA (P19 kohta 1). Jos se jää
      kiinteäksi, kuvitus lakkaa jatkumasta ylös vaiheen vaihtuessa. */
   /* ⚠️ ESITTELY ON TÄSSÄ EIKÄ MUIDEN LIPPUJEN SEASSA. `var x = false`

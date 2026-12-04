@@ -640,6 +640,31 @@ MUTAATIOT = [
      "  napit.appendChild(jatkoNappi);\n  napit.appendChild(ohi);",
      "  napit.appendChild(ohi);\n  napit.appendChild(jatkoNappi);"),
 
+    # P61 (Marko 4.12.2026): «numeroita on valilla tosi vaikea loytaa», ja
+    # keltaisen luukun musta numero mustalla varjolla «on epaselva».
+    # ⚠️ KOLME MUTAATIOTA, KOSKA VAITTEITA ON KOLME ERI ASIASTA. Yksi
+    # mutaatio olisi todistanut vain yhden niista.
+    ('luukun numero on taas kiintean pieni',
+     'kalenteri.css',
+     '  font-weight:700;font-size:max(13px, calc(var(--luukku) * .44));',
+     '  font-weight:700;font-size:10px;'),
+
+    ('lukossa oleva luukku saa oman pienemman numeronsa takaisin',
+     'kalenteri.css',
+     '.luukku--lukossa .luukku__nro{opacity:.45}',
+     '.luukku--lukossa .luukku__nro{opacity:.45;font-size:9px}'),
+
+    ('koetun luukun numero saa varjon takaisin',
+     'kalenteri.css',
+     '.luukku--koettu .luukku__nro{color:#3a2204;text-shadow:none}',
+     '.luukku--koettu .luukku__nro{color:#3a2204}'),
+
+    # Ympyra kutistuu takaisin: numero ei enaa mahdu kokonaan sen paalle.
+    ('koetun luukun keltainen ympyra kutistuu numeron alta',
+     'kalenteri.css',
+     '.luukku--koettu::before{inset:12%;background:rgba(255,198,92,.9);',
+     '.luukku--koettu::before{inset:26%;background:rgba(255,198,92,.9);'),
+
     # P50 kohta 2 (Marko 3.12.2026): koottu pizza oli yhtenainen kuva,
     # eika lapsi nahnyt mista paloista han sen kokosi.
     ('luukun 4 pizzan palat sulautuvat taas yhteen',
