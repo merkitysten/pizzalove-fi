@@ -554,6 +554,26 @@ Marko ei huomannut lisätehtävää: kermanvärinen pilleri «Lisätehtävä: Av
 - **Kannen kengät = pinkit lenkkarit valkoisin pohjin** (kuten luukussa 7). Luukun 6 ensimmäisessä kuvassa putkessa näkyvällä Kannella on siniset; pieni, korjataan seuraavan kuvakorjauksen yhteydessä. Siniset lenkkarit jäävät Lootalle.
 - **Luukun 7 kuva korjattu samana päivänä:** Kannelta poistettu vaaleanpunainen sydän (tuntomerkki «ei sydäntä»), muu kuva ennallaan. `luukku-07.webp` julkinen ja docs, `some_postaukset/luukku-07_some.jpg` tehty uudelleen muotoon «Luukku 7: Epäilty numero kaksi». Vanhat `vanhat_versiot/`.
 
+- **Värityskuva 6 tehty uudesta jaksokuvasta** (koordinaattori 4.12.): Poksi suljettuna laatikkona, Kansi putkessa hatulla ilman sydäntä, Basson paidassa < = >. `iso-06.webp`, `esikatselu-06.webp`, `luukku-06.pdf` julkinen ja docs; `_tyotiedostot/varityskuvat/`; `some_postaukset/varitys-06_some.jpg`. Vanhat `vanhat_versiot/varitys_06_vanha/`. Somekuvat `luukku-06_some.jpg` ja `luukku-07_some.jpg` tehty uusista kuvista; `tee_somekuva.sh` pitää nimen yhdellä rivillä 64 pt asti ja kahdella rivillä enintään 76 pt, ettei teksti peitä hahmoja.
+
+**P60. Luukku ruuduiksi, joita pyyhkäistään kuin karusellijulkaisua (Marko 4.12. klo 12.57). Code rakentaa esikatseluun, Marko hyväksyy puhelimella ennen julkaisua.**
+Toive: luukun osat ovat kuin välilehtiä tai karusellin kuvia, joiden välillä voi pyyhkäistä myös takaisin edelliseen vaiheeseen; värityskuvalle tulee luonteva paikka; jokainen kuva ja tehtävä mahtuu yhteen ruutuun, koska nyt osa tehtävistä ei mahdu vieritettävään luukkunäkymään.
+1. **Ruudut ja järjestys.** Luukku on vaakasuuntainen ruutusarja, yksi ruutu kerrallaan koko näkymän korkeudella (`100dvh`, safe-area huomioiden), ei sivun vieritystä:
+   1. **Alku:** päivän kuva, «Luukku N: Nimi» (P55), ääni- ja tekstinapit, tarinan osa a.
+   2. **Tehtävä** (P51 Ohita-nappi ja P52 Poksin varmistus ennallaan).
+   3. **Jälkeen:** jälkeen-kuva ja tarinan osa b (luukussa 2 myös c ja täytteet samaan tapaan omina ruutuinaan, jos eivät mahdu).
+   4. **Lisätehtävä** vain niissä luukuissa, joissa sellainen on (P57-kortti on tämän ruudun aloitus).
+   5. **Koukku:** koukkukysymykset ja «Avaa huominen luukku.»
+   6. **Värityskuva:** esikatselu ja Tulosta-nappi. Sulje luukku -nappi tässä viimeisessä ruudussa.
+2. **Navigointi.** Pyyhkäisy vasemmalle ja oikealle; alareunassa pisterivi (yksi piste per ruutu, nykyinen korostettu, pisteet ovat napteja); tabletilla ja tietokoneella lisäksi nuolinapit ruudun reunoilla ja näppäimistön nuolet. **Taaksepäin pääsee aina.** Eteenpäin tehtäväruudusta pääsee vasta, kun tehtävä on tehty tai ohitettu; siihen asti seuraavat pisteet ovat himmeinä. Jo kerran läpikäydyssä luukussa kaikki ruudut ovat vapaita.
+3. **Kaikki mahtuu yhteen ruutuun 360 × 640 -puhelimeen asti.** Kuvat skaalautuvat jäljelle jäävään tilaan (`object-fit: contain`), tehtävien osat mitoitetaan ruudun korkeuden eikä leveyden mukaan. Tarinateksti näkyy tekstitilassa omassa paneelissaan, joka vierittyy sisältä; kuva ja napit pysyvät paikallaan. Tarkista erikseen luukut 4 (palat ja alustat), 5 (paikat), 7 (paperin palat) ja 9.
+4. **Pyyhkäisy ei saa sekoittua tehtävän vetoihin** (luukun 4 palat, 7:n paperi ym.): tehtäväruudussa ruutu vaihtuu vain pisteistä, nuolista tai ruudun reunasta aloitetusta pyyhkäisystä.
+5. **Ääni.** Ruudun äänitiedosto (a, b, koukku) alkaa, kun ruutu tulee näkyviin ja ääni on päällä, ja pysähtyy, kun ruudusta siirrytään pois. Takaisin palatessa ääni ei ala itsestään; ruudussa on toistonappi.
+6. **Muisti.** Kesken jäänyt luukku avautuu ruutuun, johon lapsi jäi (localStorage try/catchilla); valmis luukku avautuu ruudusta 1.
+7. **Saavutettavuus.** `prefers-reduced-motion`: ei liukuanimaatiota, ruutu vaihtuu suoraan. Ruuduilla `aria-roledescription="vaihe"`, pisteillä `aria-label` «Vaihe 3/6».
+8. **Ei uutta kuvitusta (P47).** Pisteet ja nuolet ovat käyttöliittymän ohjaimia kalenterin nykyisillä väreillä (kulta, kerma), eivät piirroksia. Sisältö ja tekstit ennallaan; tämä on rakennemuutos.
+9. **Julkaisu.** Kaikki luukut 1–24 samaan malliin. Code rakentaa esikatseluun; Marko testaa puhelimella ja tabletilla, ja vasta hyväksynnän jälkeen julkaistaan. Nykyinen näkymä pysyy käytössä siihen asti.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
