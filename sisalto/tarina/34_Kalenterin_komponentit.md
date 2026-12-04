@@ -128,5 +128,15 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ## 6 · Poikkeamat säännöistä
 
-Ei poikkeamia.
+⚠️ 9 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
+
+- `.arkki--ruudut .etsinta` on määritelty 6 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.arkki--ruudut .kivikehys` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.arkki--ruudut .kympit` on määritelty 5 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.arkki--ruudut .kympit .pohja--mini` on määritelty 3 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.arkki--ruudut .pohja` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.arkki--ruudut .resepti` on määritelty 4 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.arkki--ruudut .taytteet` on määritelty 5 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.arkki--ruudut .tehtavalyhty` on määritelty 3 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.arkki--ruudut .vuoro` on määritelty 4 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 

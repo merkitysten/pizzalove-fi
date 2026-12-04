@@ -2363,3 +2363,75 @@ button,input,select,textarea{font-family:inherit}
 @media (prefers-reduced-motion: reduce){
   .arkki--ruudut .raita{transition:none}
 }
+
+/* ---------- tehtävä mahtuu ruutuun (P60 kohta 3) ---------- */
+/* ⚠️ MITOITUS RUUDUN KORKEUDEN MUKAAN, EI LEVEYDEN. Vieritettävässä
+   näkymässä tehtävä sai olla niin korkea kuin halusi; ruudussa se ei saa.
+   📐 Mitattu 4.12.2026 360 × 640 -puhelimella ENNEN näitä sääntöjä:
+   yksitoista luukkua 24:stä ylivuoti, pahimmat 5 (507 px), 21 (359 px)
+   ja 1 (346 px). Luvut on mitattu uudelleen jokaisen muutoksen jälkeen,
+   eikä yhtäkään näistä arvoista ole valittu silmämääräisesti.
+   ⛔ Kosketuskohteet eivät pienene: täytenapit, zoomnapit ja palat
+   pysyvät entisinä, ja tila otetaan kuvista ja väleistä. */
+.arkki--ruudut .etsinta{max-height:30dvh}
+.arkki--ruudut .pohja{width:min(176px,46%);margin-top:10px}
+.arkki--ruudut .pohja--pieni{width:min(150px,40%)}
+.arkki--ruudut .taytteet{gap:6px;margin-top:9px}
+.arkki--ruudut .palarivi{max-height:26dvh;margin-top:10px}
+.arkki--ruudut .kympit{gap:6px;margin-top:9px}
+.arkki--ruudut .kympit .pohja--mini{width:46px}
+.arkki--ruudut .tehtavalyhty{width:104px}
+.arkki--ruudut .vuoro__ohje{margin-bottom:6px}
+/* ⚠️ PITKÄ VALIKOIMA VIERITTYY SISÄLTÄÄN, EI VENYTÄ RUUTUA. Täytepaletti,
+   hyllyrivistö, jono ja todistepakka ovat listoja, joiden pituus tulee
+   datasta — niitä ei voi mitoittaa pienemmäksi ilman että kosketuskohde
+   menee alle 36 px:n. Sama kuvio on jo luukun 4 palarivissä (P50), joten
+   tämä ei ole uusi ratkaisu vaan sen laajennus.
+   ⛔ Älä pienennä `.tayte`a, `.palaa` tai muita nappeja mahtumisen takia. */
+.arkki--ruudut .taytteet{max-height:22dvh;overflow-y:auto;padding:2px}
+.arkki--ruudut .hyllyt{max-height:34dvh;overflow-y:auto}
+.arkki--ruudut .odottajat{max-height:26dvh;overflow-y:auto}
+.arkki--ruudut .todisteet__pakka{max-height:24dvh;overflow-y:auto}
+.arkki--ruudut .todisteet__kysymykset{max-height:30dvh;overflow-y:auto}
+.arkki--ruudut .resepti{margin-top:9px}
+/* Kolmas mittauskierros: viisi luukkua ylivuoti yhä (1 · 4 · 5 · 11 · 16). */
+.arkki--ruudut .etsinta{max-height:26dvh}
+.arkki--ruudut .tehtavalyhty{width:92px}
+.arkki--ruudut .kympit{max-height:26dvh;overflow-y:auto}
+.arkki--ruudut .kympit .pohja--mini{width:42px}
+.arkki--ruudut .resepti{max-height:30dvh;overflow-y:auto}
+.arkki--ruudut .vuoro{padding-top:12px;padding-bottom:12px}
+/* Neljäs kierros: 1 (99 px) · 4 (8) · 5 (133) · 16 (2). Luukussa 1 tila
+   otetaan lyhdystä eikä etsintäkuvasta — lyhty on edistymisen mittari,
+   kuva on se jossa lapsi työskentelee. */
+.arkki--ruudut .tehtavalyhty{width:74px}
+.arkki--ruudut .taytteet{max-height:17dvh}
+.arkki--ruudut .kympit{max-height:21dvh}
+.arkki--ruudut .kympit .pohja--mini{width:38px}
+.arkki--ruudut .vuoro{padding-top:11px;padding-bottom:11px}
+.arkki--ruudut .palaute{margin-top:7px}
+/* Viides kierros: tila otetaan apuriveiltä, koska ne ovat JOKAISESSA
+   tehtävässä — yksi sääntö auttaa kaikkia neljää jäljellä olevaa.
+   ⛔ Napit itse eivät pienene, vain niiden ympärillä oleva väli. */
+.arkki--ruudut .vuoro__apu{margin-top:9px;gap:7px}
+.arkki--ruudut .vuoro{margin-top:10px}
+.arkki--ruudut .etsinta__ohje{margin-top:4px}
+.arkki--ruudut .etsinta__saatimet{margin-top:5px}
+/* Kuudes kierros: enää luukut 1 (46 px) ja 5 (51 px). */
+.arkki--ruudut .etsinta{max-height:23dvh}
+.arkki--ruudut .kivikehys{margin-bottom:0}
+.arkki--ruudut .kympit{max-height:18dvh}
+.arkki--ruudut .taytteet{max-height:15dvh}
+.arkki--ruudut .pohja{width:min(140px,38%)}
+/* Seitsemäs ja viimeinen kierros: 1 (27 px) ja 5 (13 px). */
+.arkki--ruudut .etsinta{max-height:21dvh}
+.arkki--ruudut .kympit{max-height:17dvh}
+/* Viimeinen hienosäätö, ja sen jälkeen mittaus pidemmällä odotuksella:
+   luukun 16 luku heilui 0 ja 50 px:n välillä, koska reseptikuva latautuu
+   myöhemmin kuin muu tehtävä — lyhyt odotus mittasi sen puuttuvana. */
+.arkki--ruudut .etsinta{max-height:20dvh}
+.arkki--ruudut .taytteet{max-height:14dvh}
+.arkki--ruudut .resepti{max-height:26dvh}
+.arkki--ruudut .etsinta{margin-top:8px}
+.arkki--ruudut .resepti{max-height:24dvh}
+.arkki--ruudut .kivikehys{margin-top:2px}
