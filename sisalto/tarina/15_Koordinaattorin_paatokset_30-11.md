@@ -612,6 +612,13 @@ Marko: nykyinen tehtävä ei innosta, ja lasku kuullaan vain kerran keskellä me
 7. **Ääni:** Marko äänittää ohjeet `tehtava-07-1` … `-4` (tekstit kohdista 2–5). Tehtävä toimii ilman niitä, kunnes ne ovat olemassa.
 8. Tarkista 360 px:n puhelimella, että laatikkokuva, lautanen ja paperit mahtuvat yhteen ruutuun (P60) ja että vetäminen ei vieritä ruutua.
 
+**P65. Kadonneen asian nimi on «joulupizzan resepti» (Marko 4.12. klo 14.17: «Hukassa on kumminkin nimen omaan joulupizzan resepti, joten kyllä sitä saa lanseerata.»).**
+- Tarinassa kadonnut asia on aina **joulupizzan resepti**; lyhyesti **resepti**, kun asiayhteys on selvä. Ei rinnakkaisnimiä (jouluresepti, salainen resepti tms.) uusiin teksteihin.
+- Koko nimellä muistutetaan **silloin tällöin, ei joka kerta**: luontevimmin ensimmäisellä maininnalla jaksossa, jossa resepti on juonen keskellä.
+- Muutettu (ei vielä äänitetty): luukku 14 «Me tulimme kysymään joulupizzan reseptistä.», luukku 16 «…alkanut riidellä joulupizzan reseptistä.», luukku 18 «Pahvi ojensi kokille joulupizzan reseptin.» `kasikirjoitus.md`, kalenterikansion `01_Kasikirjoitus_v2.md` ja lukukäsikirjoitus (luukku 14; 16 ja 18 eivät vielä siellä).
+- Luukun 2 «salaista joulureseptiä» jää: jo äänitetty, ja sana toimii lauseessa kuvauksena.
+- Huom.: Marko on muokannut luukkujen 6 ja 7 tekstejä lukukäsikirjoituksessa 4.12.; `kasikirjoitus.md` synkronoidaan niistä äänitysten jälkeen kuten aiemmin.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

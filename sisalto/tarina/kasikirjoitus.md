@@ -814,7 +814,7 @@ Lähinnä se näytti väsyneeltä.
 
 Basso vilkaisi Poksia.
 
-– Me tulimme kysymään reseptistä.
+– Me tulimme kysymään joulupizzan reseptistä.
 
 Poksi näytti löytämänsä valokuvan.
 
@@ -914,7 +914,7 @@ Pahvi nyökkäsi.
 
 – Pelastin sen.
 
-Pahvi kertoi nähneensä, kuinka tehtaan väki oli alkanut riidellä reseptistä. Joku halusi myydä sen. Toinen halusi lukita sen kassakaappiin. Kolmas oli jo repäissyt sen kulmasta palan tehdäkseen itselleen täytevaraston omistuslapun.
+Pahvi kertoi nähneensä, kuinka tehtaan väki oli alkanut riidellä joulupizzan reseptistä. Joku halusi myydä sen. Toinen halusi lukita sen kassakaappiin. Kolmas oli jo repäissyt sen kulmasta palan tehdäkseen itselleen täytevaraston omistuslapun.
 
 Pahvi oli vienyt reseptin turvaan.
 
@@ -1040,7 +1040,7 @@ Poksi vilkaisi Bassoa.
 
 – Huhuista ei voi laskea kummituksia. Eikä jouluja.
 
-Pahvi ojensi kokille joulureseptin.
+Pahvi ojensi kokille joulupizzan reseptin.
 
 Kokki luki sen kahteen kertaan.
 
