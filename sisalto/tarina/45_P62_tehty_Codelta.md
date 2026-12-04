@@ -23,7 +23,7 @@ uusi) · `julkinen/joulu/kalenteri.css` (`.imurit*`, `.tomaatti*`) ·
 | 6 | pois: animaatio, kiinni-säiliö, teksti, «Katso uudelleen»; Ohita jää | ✅ mitattu väitteillä, ei lukemalla |
 | 7 | tarinan tekstiä ei muuteta | ✅ koskematta |
 | 8 | ääni `tehtava-06-1…3` vaiheen alussa | ✅ reitti rakennettu, **tiedostot puuttuvat** — puuttuva ääni on hiljaisuus eikä virhe |
-| 9 | veto ei vieritä; kohde ≥ 36 px | ✅ veto · 🟡 **22,8 px**, ks. alla |
+| 9 | veto ei vieritä; kohde ≥ 36 px | ✅ veto · ✅ **36 × 36 px** 4.12. (ruutu 22,8 px, kosketusala sen yli) |
 
 **Kohta 8:** `apu.soitaOhje('tehtava-06-' + vaihe)` kysyy ensin onko tiedosto
 olemassa (`NorsuAani.onko`). Kun Marko äänittää ne, mitään ei tarvitse muuttaa.
@@ -61,6 +61,30 @@ jää ilman reittiä — mutta 22,8 px on alle ohjeen rajan ja se sanotaan täss
    tarvitaan samalla tarkkuudella kuin kohdassa 1.
 
 ⛔ En piirtänyt väliaikaista isompaa säiliötä koodilla (P47 C, tyylisääntö 7b).
+
+### ✅ RATKAISTU 4.12.2026 KOLMANNELLA REITILLÄ, JOTA EN YLLÄ NÄHNYT
+
+Kysyin kahta reittiä, ja molemmat olettivat saman asian: **että kosketusala
+on sama kuin näkyvä ruutu.** Se ei ole pakko olla.
+
+Näkyvä ruudukko jää neljän riveihin (kohta 2) ja **sormen ala kasvaa 36 × 36
+px:iin ruudun yli** (`.tomaatti::after`, kalenteri.css). Kohta 9 täyttyy
+ilman uutta kuvaa, ilman päätöstä ja ilman että 4 + 4 muuttuu.
+
+📐 Todistettu osumatestillä eikä laskemalla: **2 592 pistettä** 18 px:n
+säteellä jokaisen tomaatin keskipisteestä, **0 pistettä joissa ei ole
+tomaattia**. Naapurisäiliöön alat eivät ulotu — lasien väli on 18,3 px ja
+venymä 6,2–6,6 px reunaa kohti (**1 620 pistettä, 0 osumaa vieraaseen
+lasiin**).
+
+⚠️ Alat menevät keskenään päällekkäin 12 px, ja se on harmitonta: vaiheissa 1
+ja 2 **mikä tahansa punaisen säiliön tomaatti tekee saman asian**, joten on
+yhdentekevää kumpi nappi voittaa osumatestin.
+
+⚠️ **Ja kaksi kommenttia `kalenteri.css`:ssä sanoi tästä eri asiaa:** toinen
+väitti napin olevan *«vähintään 36 px»*, toinen sanoi mitatusti ettei se ole.
+Ensimmäinen oli **vaate eikä mittaus**, ja se oli kirjoitettu kahden rivin
+päähän siitä joka kumosi sen. Molemmat korjattu mittauksen mukaan.
 
 ---
 
@@ -131,8 +155,11 @@ ambiguiteetti vaihtui kattavuuteen.
 
 ## Mitä EI ole tehty
 
-- **Äänitiedostot** `tehtava-06-1…3.m4a` (kohta 8, Marko).
-- **Kosketuskohteen 36 px** (kohta 9) — vaatii päätöksen tai kuvatilauksen.
+- ~~**Äänitiedostot** `tehtava-06-1…3.m4a` (kohta 8, Marko).~~ **Tehty**:
+  Marko äänitti ne 4.12., ja tehtävä soittaa ne vaiheen alussa.
+- ~~**Kosketuskohteen 36 px** (kohta 9) — vaatii päätöksen tai
+  kuvatilauksen.~~ **Tehty 4.12.** ilman päätöstä ja ilman kuvatilausta,
+  ks. yllä.
 - **Englanninkielinen käännös** (`tehtavat-en.json`): kaikki 259 `en`-kenttää
   ovat yhä tyhjiä, eli käännöstyö on kääntävällä Claudella (C25). Luukun 6
   **lähdeteksti** päivitettiin uuteen ohjeeseen, jotta kääntäjä ei käännä
@@ -146,3 +173,39 @@ ambiguiteetti vaihtui kattavuuteen.
   puussa — Drive peilaa työkansion ja palauttaa mutaation.
   ⚠️ Mutaatiokehikko ei kata tätä: se ajaa vain selainsivun, joten Osa 1:n
   väitteet on todistettava erikseen.
+
+---
+
+## 🔴 Lisäys 4.12.2026: vika jota tämä raportti ei nähnyt
+
+Kosketusalaa mitattaessa paljastui toinen asia, joka ei ole kokoa vaan
+**logiikkaa**: vaiheessa 2 **keltaisen säiliön tomaattia sai napauttaa
+siniseen.**
+
+Silloin punaiseen jäi **5 eikä 3**, ja vaiheen 3 kysymys *«Montako tomaattia
+sinne jäi?»* hyväksyi vastauksen 5 — koska tehtävä laskee näkyvät tomaatit
+eikä tarinan lukua. Lapsi saattoi siis päätyä tilaan, jossa **ruutu ja tarina
+sanovat eri luvun** (*«toinen imi kolme, kolmas kaksi, kolme jäi»*).
+
+`yrita()` tarkisti kolme asiaa — mihin ollaan menossa, onko säiliö täynnä, ja
+onko vuoro oikea — mutta **ei sitä mistä tomaatti tulee.**
+
+**Korjaus:** apinat imevät vain punaisesta säiliöstä, ja siirretty tomaatti on
+`disabled`. ⛔ Ei moitetta eikä uutta tekstiä: napautettavaa ei vain ole.
+Sama ratkaisu palvelee kosketusalaa, koska **disabloitu nappi ei ota vastaan
+osumia** — sen venytetty ala ei siis voi varastaa naapurin napautusta.
+
+⚠️ **Miksi kävely ei löytänyt tätä:** se poimii tomaatin aina `lasiPun`ista,
+eli juuri siitä säiliöstä josta poimiminen on sallittua. Uusi väite poimii
+**tahallaan väärästä säiliöstä**, ja mutaatio (`luukun 6 tomaatin saa poimia
+myös keltaisesta`) todistaa että se huomataan.
+
+📐 `joulukoe`: 5 831 väitettä selaimessa, ruututilassa 5 776 (oli 5 829/5 774).
+
+### Ja sivuhuomio ankkureista
+
+`--ankkurit` löysi samalla **yhden ajautuneen**: mutaatio *«osan tunnetila
+vuotaa lapsen näytölle»* oli ankkuroitu luukun 7 lauseeseen, joka katosi
+käsikirjoituksesta äänitysten mukana. Väite oli siis ollut ilman vartijaa
+siitä hetkestä lähtien — eikä sen huomaamiseen tarvittu kuin yksi sekunnin
+komento. Ankkuri siirretty luukkuun 1, joka on äänitetty ja vakiintunut.
