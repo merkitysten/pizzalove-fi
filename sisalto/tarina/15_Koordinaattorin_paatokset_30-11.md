@@ -552,7 +552,7 @@ Marko ei huomannut lisätehtävää: kermanvärinen pilleri «Lisätehtävä: Av
 - **Ääni:** `luukku-05-b` (kalan «…täysi kymppi») ja `luukku-05-koukku` («Avaa huominen luukku») katkesivat kesken sanan. Syy: pilkkoja (`leikkaa.py`) luuli pp- ja kk-äänteen sulkeumaa tauoksi. Korjaus: loppukohdaksi kelpaa vain yli 0,3 s tauko. Molemmat tehty uudelleen (julkinen, docs, kalenterikansio); vanhat `vanhat_versiot/`. Luukkujen 3–5 muut osat tarkistettu, eivät muuttuneet.
 - **Kuva:** `luukku-06-jalkeen.webp` uusittu. Poksi nyt suljettu pystylaatikko (ei avointa kantta eikä pizzaa sisällä), punaiset lenkkarit valkoisin pohjin. Pizzapohjalle pudonnut Kansi tunnistettavaksi: ruudullinen metsästäjänhattu, viitta, punainen kaulaliina, ei sydäntä, kaksi kättä. Basson pinkit kengät ennallaan. Vanha `vanhat_versiot/door_06_jalkeen_poksi_kansi_auki_29-11.png`.
 - **Kannen kengät = pinkit lenkkarit valkoisin pohjin** (kuten luukussa 7). Luukun 6 ensimmäisessä kuvassa putkessa näkyvällä Kannella on siniset; pieni, korjataan seuraavan kuvakorjauksen yhteydessä. Siniset lenkkarit jäävät Lootalle.
-- **Huomio luukun 7 kuvaan:** Kannella on siinä vaaleanpunainen sydän, vaikka tuntomerkki on «ei sydäntä». Korjataan ennen 7.12.
+- **Luukun 7 kuva korjattu samana päivänä:** Kannelta poistettu vaaleanpunainen sydän (tuntomerkki «ei sydäntä»), muu kuva ennallaan. `luukku-07.webp` julkinen ja docs, `some_postaukset/luukku-07_some.jpg` tehty uudelleen muotoon «Luukku 7: Epäilty numero kaksi». Vanhat `vanhat_versiot/`.
 
 ## Odottaa Markon päätöstä
 
