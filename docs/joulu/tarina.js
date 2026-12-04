@@ -678,7 +678,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Apinat olivat rakentaneet täyteimureihinsa uusia putkia.</p><p>Ennen putket olivat kuljettaneet täytteitä yhteiselle pizzalinjastolle. Nyt jokainen yritti ohjata täytteitä omaan salaiseen varastoonsa.</p><p>Yksi apina imi kahdeksan tomaattia varastostaan.</p><p>Toinen apina imi niistä kolme itselleen.</p><p>Kolmas imi vielä kaksi.</p><p>Kuinka monta ensimmäiselle apinalle jäi?</p>"
+     "html": "<p>Apinat olivat rakentaneet tehtaan täyteimuriin uusia putkia.</p><p>Ennen putket olivat kuljettaneet täytteitä varastosta yhteiselle pizzalinjastolle. Mutta nyt jokainen yritti imeä täytteitä omaan säiliöönsä.</p><p>Ensimmäinen apina imi kahdeksan tomaattia säiliöönsä.</p><p>Toinen apina huomasi tämän ja imi niistä kolme itselleen.</p><p>Kolmas tuli osingolle ja imi vielä kaksi.</p><p>Kuinka monta tomaattia ensimmäiselle apinalle lopulta jäi?</p>"
     },
     {
      "ohje": "Siirrä tomaatit säiliöstä toiseen niin kuin apinat imevät.",
@@ -707,11 +707,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>– KOLME?! ensimmäinen apina kiljaisi.</p><p>– Minun, minun, MINUN!</p><p>Se painoi imurinsa täydelle teholle.</p><p>VHHHHHUUUUUUM!</p><p>Tomaattien lisäksi putkeen katosivat sen hattu, vasen saapas ja Kansi.</p><p>– MINÄ EN OLE TÄYTE! Kansi huusi putken sisältä.</p><p>Basso ja Poksi vetivät hätäjarrusta.</p><p>Putkisto pysähtyi.</p><p>Kansi lennähti ulos putkesta ja laskeutui pizzapohjalle, juuri täytteiden paikalle.</p><p>– EN OLE VIELÄKÄÄN TÄYTE!</p><p>Kaikkien ympärillä leijui sakeaa violettia savua.</p><p>Nyt Basso ymmärsi.</p><p>– Savua syntyy aina, kun joku yrittää saada itselleen enemmän muiden kustannuksella.</p><p>– Ahneuden savua, Poksi sanoi.</p><p>Tehtaan suuri lämpömittari värähti alaspäin.</p>"
+     "html": "<p>– KOLME?! ensimmäinen apina kiljaisi.</p><p>Se painoi imurinsa täydelle teholle.</p><p>VHHHHHUUUUUUM!</p><p>Tomaattien lisäksi putkeen katosivat sen oma hattu, vasen saapas ja tehtaan mestarietsivä Kansi, joka oli tullut selvittämään violetin savun mysteeriä.</p><p>– MINÄ EN OLE TÄYTE! Kansi huusi putken sisältä.</p><p>Basso ja Poksi sulkivat äkkiä imuventtiilin.</p><p>Putkisto pysähtyi.</p><p>Kansi lennähti ulos putkesta ja läiskähti keskelle pizzapohjaa.</p><p>– Auts. Kiitos, mutta EN kyllä OLE VIELÄKÄÄN TÄYTE!</p><p>Ilma oli sakeana violetista savusta.</p><p>Nyt Basso ymmärsi.</p><p>– Savua syntyy aina, kun joku yrittää saada itselleen enemmän.</p><p>– Ahneuden savua, Poksi sanoi.</p><p>Samassa kylmä henkäys kulki tehtaan halki.</p><p>– Ahneuden savua… Kansi sanoi pohtien ja samalla katsoi Bassoa pitkään ja hartaasti.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Miksi Kansi katsoo Bassoa niin oudosti?</p><p>Mitä syntyy, kun joku jakaa?</p><p>Ja kenellä on apinan vasen saapas?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Miksi Kansi katsoo Bassoa hartaasti?</p><p>Eikö ahneuden savu tarvitse piippua?</p><p>Kenellä on apinan vasen saapas?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -727,7 +727,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Kansi saapui Basson luokse vakavan näköisenä.</p><p>– Meillä on uusi epäilty.</p><p>– Eikö se ollut Pahvi? Basso kysyi.</p><p>– Pahvi on epäilty numero yksi. Epäilty numero kaksi olet sinä.</p><p>– MINÄ?!</p><p>Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen reseptin katoamista.</p><p>Lisäksi Basson suupielestä oli löytynyt paperinpala.</p><p>– Sinähän syöt kaikkea mikä liittyy pizzaan, Loota huomautti.</p><p>Basso näytti loukkaantuneelta.</p><p>– En syö! Minä maistan!</p><p>Poksi pyysi Bassoa näyttämään taskunsa.</p><p>Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai, keskiviikko.</p><p>– Tässä pitäisi olla seitsemän päivää. Kuinka monta päivää puuttuu?</p>"
+     "html": "<p>Kansi saapui Basson luokse vakavan näköisenä.</p><p>– Meillä on uusi epäilty.</p><p>– Eikö se ollut Pahvi? Basso kysyi.</p><p>– Pahvi on epäilty numero yksi. Epäilty numero kaksi olet sinä.</p><p>– MINÄ?!</p><p>Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen joulupizzan reseptin katoamista.</p><p>Ja tämän lisäksi juuri nyt Basson suupielessä roikkui paperinpala.</p><p>– Olen pannut merkille, että sinähän syöt kaikkea, mikä liittyy pizzaan, Kansi huomautti.</p><p>Basso näytti loukkaantuneelta.</p><p>– En syö! Minä maistan!</p><p>Poksi pyysi Bassoa näyttämään taskunsa.</p><p>Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai, keskiviikko.</p><p>– Antakaas kun katson… Kansi oli sanomassa, kun Basso keskeytti hänet.</p><p>– Se on vain…</p><p>– Älähän hätäile. Luota minuun. Minä tiedän, mitä olen tekemässä. Aivan selvä tapaus. Nämä ovat viikonpäiviä.</p><p>– Niin, se on viikon siivouslista…</p><p>– Eli tässä pitäisi olla seitsemän päivää. Kuinka monta päivää siis puuttuu?</p>"
     },
     {
      "ohje": "Basson taskusta löytyi puolikas lappu.",
@@ -765,11 +765,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Paperin toinen puolikas löytyi Basson pizzalautasen alta.</p><p>Se oli tehtaan siivousvuorolista.</p><p>– Basso, oletko sinä maistanut siivousvuorolistaakin?</p><p>– Luulin sitä erityisen ohueksi pizzapohjaksi.</p><p>Poksin kansi lepatti holtittomasti naurusta.</p><p>Basso ei ollut vienyt joulupizzan reseptiä.</p><p>Mutta kuka sitten oli?</p><p>Tehtaan ylimmän kerroksen pimeydessä vilahti vanha pahvinen hahmo.</p><p>Sen kainalossa näytti olevan paperikäärö.</p>"
+     "html": "<p>Aivan! Paperin toinen puolikas löytyi Basson pizzalautasen alta.</p><p>Ja se totta tosiaan oli tehtaan siivousvuorolista. Ei kadonnut resepti.</p><p>– Basso, oletko sinä maistanut siivousvuorolistaakin? Poksi yritti saada kysytyksi tirskumiseltaan.</p><p>– Saatoin ehkä hetken luulla sitä erityisen ohueksi pizzapohjaksi.</p><p>Poksin läpät lepattivat holtittomasti naurusta. Mutta fakta on se, että Basso ei ollut vienyt joulupizzan reseptiä.</p><p>Kumpikaan ei huomannut, että tehtaan ylimmän kerroksen pimeydessä joku tarkkaili heitä.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Mitä Pahvin paperikäärössä lukee?</p><p>Kuka siivoaa tällä viikolla?</p><p>Ja miltä maistuu siivousvuorolista?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Mitä pimeydessä olevalla hahmolla on kädessään?</p><p>Tarvitseeko joka viikko siivota?</p><p>Miltä maistuu siivousvuoro?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
