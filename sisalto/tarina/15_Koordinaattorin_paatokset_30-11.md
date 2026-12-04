@@ -601,6 +601,16 @@ Marko: nykyinen tehtävä ei innosta, ja lasku kuullaan vain kerran keskellä me
 - Vanhat `vanhat_versiot/luukku06_ennen_jaata_4-12/`.
 - **Sääntö jatkoon (32_ tyylisäännöt):** kaikissa luukkujen kuvissa on talvi: lunta tai jäätä ja ikkunoissa talvi tai yö, ei aurinkoista säätä. Tarkista tämä jokaisesta uudesta kuvasta.
 
+**P64. Luukun 7 tehtävä uusiksi: lapsi arvaa, nostaa lautasen, liittää palat ja laskee päivät (Marko 4.12. klo 13.36: «Seiskaluukun tehtäväkin on ei-innostava. Tähän myös kuvitus mukaan.»). Code ennen 7.12. Korvaa P53:n tehtävänkulun; P53:n paperikuvat ja rivitekstit jäävät.**
+1. **Kuvat (koordinaattori, valmiina repossa):** `kuvat/luukku-07-laatikko.webp` (1200 × 800): lähikuva Basson puulaatikon kannesta jäisessä tehtaassa, kansi tyhjä. `kuvat/luukku-07-lautanen.webp` (läpinäkyvä tausta): lautanen ja puoliksi syöty pizzapala. Lisäksi olemassa olevat `luukku-07-paperi-yla.webp` ja `luukku-07-paperi-ala.webp` (P53). Mitään muuta ei piirretä (P47).
+2. **Vaihe 1, arvaus.** Näkyy yläpala (maanantai, tiistai, keskiviikko). Ohje: «Viikossa on seitsemän päivää. Montako päivää puuttuu?» Valinnat 1–7. Kuittaus: «Arvasit N. Tarkistetaan!» (ei oikein/väärin).
+3. **Vaihe 2, etsiminen.** Ruudulle laatikkokuva. Alapala (`paperi-ala`) on laatikon kannella, ja lautanen on sen päällä niin, että paperin revitty kulma pilkistää lautasen alta. Ohje: «Paperin toinen puolikas on jossain Basson lähellä. Etsi se!» Lapsi vetää tai napauttaa lautasta, ja lautanen liukuu sivuun.
+4. **Vaihe 3, palat yhteen.** Ohje: «Vie puolikas yläpalan alle.» Lapsi vetää alapalaa tai napauttaa sitä, ja palat liittyvät yhteen P53:n tapaan (repeämät kohtaavat).
+5. **Vaihe 4, laskeminen.** Ohje: «Lasketaan, montako päivää puuttui.» Alapalan rivit ovat aluksi tyhjiä; joka napautuksella seuraava päivä ilmestyy riville (torstai, perjantai, lauantai, sunnuntai), ja kertoja tai teksti laskee mukana: «yksi», «kaksi», «kolme», «neljä». Kuittaus: «Puuttui neljä päivää. Sinä arvasit N.»
+6. **Pois:** nykyinen koodilla tehty paperilaatikko, «En löydä — näytä mistä etsiä» -tekstilinkki ja yhdistelmäohje «Valitse… ja etsi sitten…». Ohita tehtävä -nappi (P51, P52) jää. Jos lapsi ei löydä lautasta 10 sekunnissa, lautanen heilahtaa kerran (ei nuolia, ei renkaita).
+7. **Ääni:** Marko äänittää ohjeet `tehtava-07-1` … `-4` (tekstit kohdista 2–5) ja laskusanat `tehtava-07-luku-1` … `-4`. Tehtävä toimii ilman niitä, kunnes ne ovat olemassa.
+8. Tarkista 360 px:n puhelimella, että laatikkokuva, lautanen ja paperit mahtuvat yhteen ruutuun (P60) ja että vetäminen ei vieritä ruutua.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
