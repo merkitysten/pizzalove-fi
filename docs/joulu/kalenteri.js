@@ -2909,6 +2909,48 @@ function koeAjo() {
     vaite(lukossaEri.length === 0,
           'P61: numeron koko vaihtelee luukuittain: ' + lukossaEri.join(', '));
 
+    /* ⚠️ LUUKUN KOSKETUSALA. Tama on kalenterin eniten napautettu
+       kontrolli, ja se oli 30 x 30 px — kuusi pikselia alle 36 px:n.
+       📐 Mitattu 4.12.2026: `tehtavat.js`:n yleinen 36 px:n vaite kattaa
+       vain `.vuoro`n eli tehtavaalueen, joten ruudukko oli sen ulkopuolella
+       ja hiljaisuus luettiin kunnossa olemiseksi. Liian kapea tunnistus ei
+       tuota melua vaan hiljaisuutta.
+       ⚠️ MITATTAVA ON ALA (`::after`) EIKA NAPPI. Nappi on 30 px ja saa
+       olla: nakyva hohde on vain 17 px, ja luukku on pieni valo kuvassa
+       (P16). Nappia mittaava vaite huutaisi oikeasta koodista.
+       ⚠️ JA ETAISYYS MITATAAN SAMALLA: ala joka limittyy naapuriin ei ole
+       korjaus vaan uusi vika. Pienin etaisyys on luukkujen 10 ja 15 valilla
+       (40 px 320 px:n ruudulla), joten 36 px on katto. */
+    var alaPienin = null, alaLuukku = null;
+    luukutP61.forEach(function (l) {
+      var ja61 = getComputedStyle(l, '::after');
+      var r61 = l.getBoundingClientRect();
+      var ala = Math.min(Math.max(r61.width, parseFloat(ja61.width) || 0),
+                         Math.max(r61.height, parseFloat(ja61.height) || 0));
+      if (alaPienin === null || ala < alaPienin) {
+        alaPienin = ala; alaLuukku = l.getAttribute('data-paiva');
+      }
+    });
+    vaite(alaPienin >= 36,
+          'luukun kosketusala alle 36 px: luukku ' + alaLuukku + ' on '
+          + Math.round(alaPienin) + ' px');
+    var keskukset = luukutP61.map(function (l) {
+      var r = l.getBoundingClientRect();
+      return { p: l.getAttribute('data-paiva'),
+               x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    var lahin = null, lahinPari = '';
+    keskukset.forEach(function (a, i) {
+      keskukset.slice(i + 1).forEach(function (b) {
+        var e = Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+        if (lahin === null || e < lahin) { lahin = e; lahinPari = a.p + ' ja ' + b.p; }
+      });
+    });
+    vaite(lahin >= alaPienin,
+          'luukkujen kosketusalat limittyvat: ' + lahinPari + ' ovat '
+          + Math.round(lahin) + ' px:n paassa, ala on '
+          + Math.round(alaPienin) + ' px');
+
     /* ⚠️ SIIRTYMÄ ON SAMMUTETTAVA TYYLISÄÄNNÖLLÄ, EI INLINE-TYYLILLÄ.
        `inset` on `::before`llä, ja pseudoelementti EI peri vanhemman
        inline-`transition`ia — mitattu 4.12.2026: koe luki lukossa olevan

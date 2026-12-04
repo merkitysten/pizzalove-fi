@@ -87,6 +87,7 @@ Kuvakkeiden tyyli: lyhdyn tyyli, eli kultainen viiva, pyöreät päät ja tarvit
 - Kuvat ovat tekstittömiä, paitsi otsikkokirjaimet ja somekuvat. Kylttien tekstit tulevat koodista.
 - Pizzoilla ei ole kasvoja.
 
+- **Hahmon kasvot ja tuntomerkit näkyvät aina (P63, Marko 4.12.2026):** myös vauhdikkaissa kohtauksissa. Kannen ruudullinen viitta, punainen kaulaliina ja pinkit lenkkarit, Basson omat piirteet jne. näkyvät, eikä hahmo käänny selin tai väänny tunnistamattomaksi liikkeen takia. (Luukun 6 alkukuva piirrettiin tästä syystä kolmesti.)
 - **Aina talvi (P63, Marko 4.12.2026):** jokaisessa luukun kuvassa, myös jälkeen- ja tehtäväkuvissa, on lunta tai jäätä, ja ikkunoissa näkyy talvi tai yö. Ei aurinkoista säätä eikä kesäistä vaaleaa taustaa.
 
 ## 7b. Tehtävien näkyvät osat ovat kuvitusta (Marko 2.12.2026)

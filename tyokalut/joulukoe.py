@@ -810,6 +810,18 @@ MUTAATIOT = [
      '.lautanen .kiila { width: 36px; height: 36px; }',
      '.lautanen .kiila { width: 30px; height: 30px; }'),
 
+    # Kalenterin eniten napautettu kontrolli. Kaksi eri mutaatiota:
+    # ala kutistuu (vaite a) ja ala kasvaa naapurin paalle (vaite b).
+    ('luukun kosketusala kutistuu alle 36 px:n',
+     'kalenteri.css',
+     '  width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%}',
+     '  width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%}'),
+
+    ('luukun kosketusala kasvaa naapurin paalle',
+     'kalenteri.css',
+     '  width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%}',
+     '  width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%}'),
+
     ('luukun 14 kulmapiste kutistuu alle 36 px:n',
      'kalenteri.css',
      'width:clamp(36px, 42%, 46px)' if 'width:clamp(36px, 42%, 46px)' in open('julkinen/joulu/kalenteri.css',encoding='utf-8').read() else '  width: clamp(36px, 42%, 46px);',

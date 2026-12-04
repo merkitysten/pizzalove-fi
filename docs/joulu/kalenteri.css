@@ -288,6 +288,19 @@ body{
   transition:transform .15s ease;
   -webkit-tap-highlight-color:transparent;
 }
+/* ⚠️ KOSKETUSALA 36 px, VAIKKA LUUKKU ON 30 px. Luukku on tarkoituksella
+   pieni valo kuvassa (P16): nappi on 30 px ja nakyva hohde `::before` vain
+   17 px. Sormi tarvitsee enemman kuin silma. 📐 Mitattu 4.12.2026 kolmella
+   leveydella: nappi on 30 px kaikilla (`--luukku` on `clamp`in pohjassa),
+   ja lahimmat luukut ovat 10 ja 15 — etaisyys 48 px (375), 45 px (360) ja
+   40 px (320). 36 px:n alat eivat siis limity yhdellakaan leveydella.
+   ⛔ ALA KASVATA 40 px:iin: silla leveimmalla mitatulla 320 px:n ruudulla
+   luukut 10 ja 15 alkaisivat varastaa toistensa napautuksia. 36 on katto,
+   ei makuasia.
+   ⛔ Ala kasvata `::before`n `inset`ia tasta: se suurentaisi NAKYVAA
+   hohdetta, ja P16 sanoo luukun olevan pieni merkki. Kasva vain ala. */
+.luukku::after{content:'';position:absolute;left:50%;top:50%;
+  width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%}
 .luukku::before{content:'';position:absolute;inset:22%;border-radius:50%;
   background:rgba(255,236,190,.42);
   box-shadow:0 0 6px 2px rgba(255,220,150,.3);transition:all .25s ease}
