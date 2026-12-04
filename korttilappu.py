@@ -38,6 +38,11 @@ import sys
 import tempfile
 
 TANNE = os.path.dirname(os.path.abspath(__file__))
+
+# ⚠️ Paaton Chrome jattaa profiilin joka kaynnistyksesta (4.12.2026: 19 Gt,
+# levy tayttyi). Yksi lahde: tyokalut/chromeprofiilit.py.
+sys.path.insert(0, os.path.join(TANNE, 'tyokalut'))
+import chromeprofiilit                    # noqa: E402
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 # ⚠️ Nama EIVAT ole kaannoksia vaan lapun omia tekstejä: JSONissa on sivun
 # tekstit, ei paperin. Kieli joka puuttuu tasta, puuttuu myos lapulta.
@@ -279,10 +284,12 @@ def qr_lukukoe(pdf, osoite):
         sivu = os.path.join(tyo, 'lue.html')
         with open(sivu, 'w') as f:
             f.write(LUKU_SIVU)
-        ulos = subprocess.run(
-            [CHROME, '--headless', '--disable-gpu', '--allow-file-access-from-files',
-             '--virtual-time-budget=6000', '--dump-dom', 'file://' + sivu],
-            capture_output=True, text=True)
+        with chromeprofiilit.ajo() as profiili:
+            ulos = subprocess.run(
+                [CHROME, '--headless', '--disable-gpu', *profiili,
+                 '--allow-file-access-from-files',
+                 '--virtual-time-budget=6000', '--dump-dom', 'file://' + sivu],
+                capture_output=True, text=True)
         osuma = re.search(r'TULOS (\{.*?\})', ulos.stdout)
         if not osuma:
             print('QR-lukukoe: lukijalta ei tullut tulosta — EI MITATTAVISSA')
@@ -314,10 +321,11 @@ def tee(kieli):
     lahde, kohde, sivu, osoite = polut(kieli)
     with open(sivu, 'w', encoding='utf-8') as f:
         f.write(valimerkit(kieli, sivu_html(kieli, lahde, osoite)))
-    subprocess.run([CHROME, '--headless', '--disable-gpu',
-                    '--no-pdf-header-footer', '--print-to-pdf=' + kohde,
-                    'file://' + sivu], check=True,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    with chromeprofiilit.ajo() as profiili:
+        subprocess.run([CHROME, '--headless', '--disable-gpu', *profiili,
+                        '--no-pdf-header-footer', '--print-to-pdf=' + kohde,
+                        'file://' + sivu], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     os.unlink(sivu)
     if not qr_koko_koe():
         return 1

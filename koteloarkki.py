@@ -60,6 +60,11 @@ import korttisaannot as ks
 import rakenna as rk      # tunnisteiden eristys ja tekstisuunta: yksi lähde sivuston kanssa
 
 TANNE = os.path.dirname(os.path.abspath(__file__))
+
+# ⚠️ Paaton Chrome jattaa profiilin joka kaynnistyksesta (4.12.2026: 19 Gt,
+# levy tayttyi). Yksi lahde: tyokalut/chromeprofiilit.py.
+sys.path.insert(0, os.path.join(TANNE, 'tyokalut'))
+import chromeprofiilit                    # noqa: E402
 SIVUJA = 2
 # PDF-sivun koko (Marko 15.11.2026: «tulostin ei pysty sitä tulostamaan
 # kuitenkaan paperin reunasta reunaan. Se käytännössä skaalaa tulostettavan
@@ -642,10 +647,14 @@ def tulosta(html_polku, pdf_polku):
     """Macilla Chrome (virtuaaliaika antaa kirjasimille ja pakkaukselle aikaa),
     muualla Playwright, joka odottaa pakkauksen valmistumista."""
     if os.path.exists(ks.CHROME):
-        subprocess.run([ks.CHROME, '--headless', '--disable-gpu', '--no-pdf-header-footer',
-                        '--allow-file-access-from-files', '--virtual-time-budget=10000',
-                        '--print-to-pdf=' + pdf_polku, 'file://' + html_polku], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with chromeprofiilit.ajo() as profiili:
+            subprocess.run([ks.CHROME, '--headless', '--disable-gpu', *profiili,
+                            '--no-pdf-header-footer',
+                            '--allow-file-access-from-files',
+                            '--virtual-time-budget=10000',
+                            '--print-to-pdf=' + pdf_polku, 'file://' + html_polku],
+                           check=True, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL)
         return
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:

@@ -66,7 +66,8 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
+
+import chromeprofiilit
 
 TANNE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(TANNE, 'docs')
@@ -123,19 +124,6 @@ class Palvelin(object):
 
 
 # -------------------------------------------------------------------- chrome
-def siivoa_profiilit():
-    """Jokainen päätön käynnistys jättää ~18 Mt:n profiilin. Vanhat pois;
-    tuore voi olla toisen istunnon käynnissä oleva ajo."""
-    kansio = os.path.expanduser('~/Library/Caches/Google/Chrome-headless')
-    raja = time.time() - 600
-    for d in glob.glob(os.path.join(kansio, 'scoped_dir*')):
-        try:
-            if os.path.getmtime(d) < raja:
-                shutil.rmtree(d, ignore_errors=True)
-        except OSError:
-            pass
-
-
 def kaytto_html(sivu_url, leveys):
     with open(MITTAUS_JS, encoding='utf-8') as f:
         mittaus = f.read()
@@ -178,16 +166,16 @@ def mittaa(palvelin, sivu, leveys):
     with open(polku, 'w', encoding='utf-8') as f:
         f.write(kaytto_html(palvelin.osoite(sivu), leveys))
     try:
-        siivoa_profiilit()
-        komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
-                   '--hide-scrollbars', '--incognito',
-                   '--virtual-time-budget=%d' % BUDJETTI,
-                   '--dump-dom', palvelin.osoite(kaare)]
-        try:
-            r = subprocess.run(komento, capture_output=True, text=True,
-                               timeout=BUDJETTI / 1000 + 60)
-        except subprocess.TimeoutExpired:
-            return {'virhe': 'Chrome ei palannut ajoissa'}
+        with chromeprofiilit.ajo() as profiili:
+            komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
+                       *profiili, '--hide-scrollbars', '--incognito',
+                       '--virtual-time-budget=%d' % BUDJETTI,
+                       '--dump-dom', palvelin.osoite(kaare)]
+            try:
+                r = subprocess.run(komento, capture_output=True, text=True,
+                                   timeout=BUDJETTI / 1000 + 60)
+            except subprocess.TimeoutExpired:
+                return {'virhe': 'Chrome ei palannut ajoissa'}
         m = re.search(r'<pre id="rtlTulos"[^>]*>(.*?)</pre>', r.stdout, re.S)
         if not m:
             return {'virhe': 'tuomiota ei loytynyt DOMista'}
@@ -444,16 +432,17 @@ def arkki_mittaa(html):
     with open(polku, 'w', encoding='utf-8') as f:
         f.write(html.replace('</html>', ARKKI_PROBE + '</html>'))
     try:
-        siivoa_profiilit()
-        komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
-                   '--hide-scrollbars', '--allow-file-access-from-files',
-                   '--virtual-time-budget=%d' % BUDJETTI,
-                   '--dump-dom', 'file://' + polku]
-        try:
-            r = subprocess.run(komento, capture_output=True, text=True,
-                               timeout=BUDJETTI / 1000 + 60)
-        except subprocess.TimeoutExpired:
-            return {'virhe': 'Chrome ei palannut ajoissa'}
+        with chromeprofiilit.ajo() as profiili:
+            komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
+                       *profiili, '--hide-scrollbars',
+                       '--allow-file-access-from-files',
+                       '--virtual-time-budget=%d' % BUDJETTI,
+                       '--dump-dom', 'file://' + polku]
+            try:
+                r = subprocess.run(komento, capture_output=True, text=True,
+                                   timeout=BUDJETTI / 1000 + 60)
+            except subprocess.TimeoutExpired:
+                return {'virhe': 'Chrome ei palannut ajoissa'}
         m = re.search(r'<pre id="rtlTulos"[^>]*>(.*?)</pre>', r.stdout, re.S)
         if not m:
             return {'virhe': 'tuomiota ei loytynyt DOMista'}

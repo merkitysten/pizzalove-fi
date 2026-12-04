@@ -135,14 +135,24 @@ Poistin yli 10 minuuttia vanhat `scoped_dir`-hakemistot — 1 697 kappaletta, ja
 **264 Mt → 19 Gt**. Tuoreita 17 ei koskettu, koska tuore profiili voi olla käynnissä oleva
 ajo. Mitään muuta ei poistettu.
 
-**Ja syy korjattiin, ei oire:** `joulukoe.py` siivoaa nyt hylätyt profiilit ennen jokaista
-Chromen käynnistystä (`siivoa_profiilit`, sama 10 minuutin raja ja sama perustelu kuin
-Norsun `tools/chromeprofiilit.py`:ssä). Siivous kertoo itsestään ääneen, kun se vapauttaa
-yli gigatavun — hiljainen siivous olisi huonompi kuin ei siivousta.
+**Ja syy korjattiin, ei oire:** `joulukoe.py` siivosi tämän jälkeen hylätyt profiilit ennen
+jokaista Chromen käynnistystä.
 
-⚠️ **Marko: koneella on lisäksi seitsemän vanhaa `python3 -m http.server` -prosessia**
-29.11.–3.12. ajalta (portit 8080, 8081, 8913, 53645, 56312, 59446 ja yksi portissa 0).
-Ne eivät ole minun eivätkä kaadu itsestään. En koskenut niihin.
+⚠️ **TÄSSÄ LUKI 4.12. AAMUUN ASTI, ETTÄ SIIVOUS ON `joulukoe.py`:N OMA FUNKTIO
+(`siivoa_profiilit`) — JA SE ON VANHENTUNUT SAMANA PÄIVÄNÄ.** Markon pyynnöstä sama
+tehtiin muihinkin työkaluihin, ja silloin mitattiin kaksi asiaa jotka muuttavat tämän
+luvun: siivous oli kirjoitettu **kolmeen** paikkaan ja puuttui **seitsemästä**, ja
+**siivous yksinään ei riitä** — se ajetaan käynnistyksen edellä, joten viimeisen ajon
+profiilit jäävät seuraavaan ajoon asti (78 kpl, 1,3 Gt tämän mutaatiosarjan jälkeen).
+Nyt jokainen käynnistys menee `tyokalut/chromeprofiilit.py`:n `ajo()`:n kautta, joka antaa
+ajolle oman profiilihakemiston ja poistaa sen. Mitattuna se on myös ~4× nopeampi.
+Ks. `../Verkkosivut/PAATOSLOKI.md`, 4.12.2026.
+
+⚠️ **Marko: koneella oli lisäksi seitsemän vanhaa `python3 -m http.server` -prosessia**
+29.11.–3.12. ajalta (portit 8080, 8081, 8913, 53645, 56312, 59446 ja yksi portissa 0);
+kaksi niistä kuunteli koko lähiverkkoa (`0.0.0.0`). **Tapoin ne 4.12. Markon pyynnöstä**
+nimetyillä PID:eillä — ei porttikuviolla, joka on kerran tappanut toisen istunnon
+palvelimen.
 
 ## 5 · Mitä EI tehty
 

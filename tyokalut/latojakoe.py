@@ -47,6 +47,7 @@ import tempfile
 TANNE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, TANNE)
 
+import chromeprofiilit              # noqa: E402
 import koteloarkki as ka            # noqa: E402
 import korttisaannot as ks          # noqa: E402
 
@@ -92,9 +93,12 @@ def lado(kieli, porras, ohitus):
     try:
         # ⚠️ Sama selainvalinta kuin koteloarkki.tulosta — ks. tyokalut/selainkoe.py.
         if os.path.exists(ks.CHROME):
-            r = subprocess.run([ks.CHROME, '--headless', '--disable-gpu',
-                                '--allow-file-access-from-files', '--virtual-time-budget=20000',
-                                '--dump-dom', 'file://' + sivu], capture_output=True, text=True)
+            with chromeprofiilit.ajo() as profiili:
+                r = subprocess.run([ks.CHROME, '--headless', '--disable-gpu',
+                                    *profiili, '--allow-file-access-from-files',
+                                    '--virtual-time-budget=20000',
+                                    '--dump-dom', 'file://' + sivu],
+                                   capture_output=True, text=True)
             m = re.search(r'MITTA(\{.*?\})ATTIM', r.stdout, re.S)
             return json.loads(m.group(1)) if m else None
         from playwright.sync_api import sync_playwright

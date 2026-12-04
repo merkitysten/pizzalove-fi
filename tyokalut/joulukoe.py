@@ -37,7 +37,8 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
+
+import chromeprofiilit
 
 TANNE = os.path.dirname(os.path.abspath(__file__))
 JUURI = os.path.dirname(TANNE)
@@ -47,54 +48,16 @@ CHROME = os.environ.get(
 
 
 # ⚠️ PAATON CHROME JATTAA PROFIILIN JOKA AJOSTA, EIKA MIKAAN SIIVOA SITA.
-# 📐 Mitattu 4.12.2026: `~/Library/Caches/Google/Chrome-headless/` oli
-# **19 Gt ja 1 697 hylattya `scoped_dir`ia** 30.11. alkaen, ja koko levy
-# tayttyi (264 Mt vapaana) kesken mutaatiosarjan — komennot eivat enaa
-# kaynnistyneet lainkaan. Joka `--dump-dom` jattaa noin 11 Mt, ja
-# mutaatiosarja ajaa Chromea kymmenia kertoja.
-# ⚠️ YLI 10 MIN VANHAT VAIN: tuore profiili voi olla toisen istunnon
-# kaynnissa oleva ajo. Sama raja ja sama syy kuin Norsun
-# `tools/chromeprofiilit.py`:ssa.
-# ⛔ Ala poista mitaan muuta kuin `scoped_dir`-alkuisia hakemistoja.
-PROFIILIT = os.path.expanduser('~/Library/Caches/Google/Chrome-headless')
-
-
-_siivottu = 0
-
-
-def siivoa_profiilit(ika=600):
-    """Poistaa hylatyt paattoman Chromen profiilit. Palauttaa (kpl, tavua)."""
-    if not os.path.isdir(PROFIILIT):
-        return 0, 0
-    nyt = time.time()
-    kpl = tavuja = 0
-    for n in os.listdir(PROFIILIT):
-        if not n.startswith('scoped_dir'):
-            continue
-        polku = os.path.join(PROFIILIT, n)
-        try:
-            if nyt - os.path.getmtime(polku) <= ika:
-                continue
-            for juuri, _, nimet in os.walk(polku):
-                for x in nimet:
-                    try:
-                        tavuja += os.path.getsize(os.path.join(juuri, x))
-                    except OSError:
-                        pass
-            shutil.rmtree(polku)
-            kpl += 1
-        except OSError:
-            pass
-    # ⚠️ HILJAINEN SIIVOUS ON HUONOMPI KUIN EI SIIVOUSTA: jos tama joskus
-    # poistaa jotain muuta kuin omia jalkiaan, sen on nayttava. Siksi
-    # yhteissumma kerrotaan kerran ajon aikana, kun se ylittaa gigatavun.
-    global _siivottu
-    _siivottu += tavuja
-    if _siivottu > 1e9 and not globals().get('_siivous_kerrottu'):
-        globals()['_siivous_kerrottu'] = True
-        print('Chrome-profiilit: siivottu %.1f Gt hylattyja paattoman '
-              'selaimen profiileja' % (_siivottu / 1e9))
-    return kpl, tavuja
+# 📐 Mitattu 4.12.2026: hakemisto oli **19 Gt ja 1 697 hylattya `scoped_dir`ia**
+# 30.11. alkaen, ja koko levy tayttyi (264 Mt vapaana) kesken mutaatiosarjan —
+# komennot eivat enaa kaynnistyneet lainkaan.
+# ⚠️ TAMA OLI TASSA TIEDOSTOSSA OMANA FUNKTIONAAN 4.12. ASTI, ja samana paivana
+# mitattiin etta sama funktio oli kirjoitettu **kolmeen** paikkaan (tama,
+# `rtlkoe.py`, Norsun `tools/chromeprofiilit.py`) ja puuttui **kuudesta**
+# muusta Chromea kaynnistavasta tyokalusta. Yksi lahde:
+#   tyokalut/chromeprofiilit.py — siivous, eristys ja niiden itsetesti.
+# ⛔ Ala kirjoita neljatta kopiota. Jokainen kaynnistys menee `ajo()`:n kautta,
+# joka antaa taman ajon omaksi profiiliksi tuoreen hakemiston ja poistaa sen.
 
 
 class Hiljainen(http.server.SimpleHTTPRequestHandler):
@@ -117,11 +80,12 @@ def aja_sivu(kansio, kysely='koe=1'):
     portti, sulje = palvele(kansio)
     try:
         url = 'http://127.0.0.1:%d/index.html?%s' % (portti, kysely)
-        siivoa_profiilit()
-        komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
-                   '--window-size=390,844',
-                   '--virtual-time-budget=120000', '--dump-dom', url]
-        tulos = subprocess.run(komento, capture_output=True, text=True, timeout=240)
+        with chromeprofiilit.ajo() as profiili:
+            komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
+                       *profiili, '--window-size=390,844',
+                       '--virtual-time-budget=120000', '--dump-dom', url]
+            tulos = subprocess.run(komento, capture_output=True, text=True,
+                                   timeout=240)
     finally:
         sulje()
     osuma = re.search(r'<pre id="koetulos"[^>]*>(.*?)</pre>', tulos.stdout, re.S)
@@ -1029,12 +993,13 @@ def osa4():
     portti, sulje = palvele(kansio)
     ulos = os.path.join(kansio, 'tulostus.pdf')
     try:
-        siivoa_profiilit()
-        subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
-                        '--no-pdf-header-footer', '--print-to-pdf=%s' % ulos,
-                        '--virtual-time-budget=20000',
-                        'http://127.0.0.1:%d/joulu/_tulostuskoe.html' % portti],
-                       capture_output=True, text=True, timeout=180)
+        with chromeprofiilit.ajo() as profiili:
+            subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
+                            *profiili,
+                            '--no-pdf-header-footer', '--print-to-pdf=%s' % ulos,
+                            '--virtual-time-budget=20000',
+                            'http://127.0.0.1:%d/joulu/_tulostuskoe.html' % portti],
+                           capture_output=True, text=True, timeout=180)
     except Exception as e:
         virheet.append('tulostus ei ajautunut: %s' % e)
     finally:

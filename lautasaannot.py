@@ -58,6 +58,11 @@ import subprocess
 import sys
 
 TANNE = os.path.dirname(os.path.abspath(__file__))
+
+# ⚠️ Paaton Chrome jattaa profiilin joka kaynnistyksesta (4.12.2026: 19 Gt,
+# levy tayttyi). Yksi lahde: tyokalut/chromeprofiilit.py.
+sys.path.insert(0, os.path.join(TANNE, 'tyokalut'))
+import chromeprofiilit                    # noqa: E402
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 PELIVALINTA = os.path.join(TANNE, 'julkinen', 'play', 'pelivalinta.js')
 
@@ -777,10 +782,13 @@ def guide_html(kieli, s):
 def tulosta(html_polku, pdf_polku):
     """Macilla Chrome kuten muut generaattorit, muualla Playwright."""
     if os.path.exists(CHROME):
-        subprocess.run([CHROME, '--headless', '--disable-gpu', '--no-pdf-header-footer',
-                        '--allow-file-access-from-files', '--print-to-pdf=' + pdf_polku,
-                        'file://' + html_polku], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with chromeprofiilit.ajo() as profiili:
+            subprocess.run([CHROME, '--headless', '--disable-gpu', *profiili,
+                            '--no-pdf-header-footer',
+                            '--allow-file-access-from-files',
+                            '--print-to-pdf=' + pdf_polku,
+                            'file://' + html_polku], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return
     from playwright.sync_api import sync_playwright
     from korttisaannot import avaa_selain   # yksi lahde selaimen valinnalle
