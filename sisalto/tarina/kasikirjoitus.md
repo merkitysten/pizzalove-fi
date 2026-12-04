@@ -362,57 +362,57 @@ Onko ananas täytteiden kuningas?
 
 ## 6. joulukuuta – Minun, minun, MINUN!
 
-Apinat olivat rakentaneet täyteimureihinsa uusia putkia.
+Apinat olivat rakentaneet tehtaan täyteimuriin uusia putkia.
 
-Ennen putket olivat kuljettaneet täytteitä yhteiselle pizzalinjastolle. Nyt jokainen yritti ohjata täytteitä omaan salaiseen varastoonsa.
+Ennen putket olivat kuljettaneet täytteitä varastosta yhteiselle pizzalinjastolle. Mutta nyt jokainen yritti imeä täytteitä omaan säiliöönsä.
 
-Yksi apina imi kahdeksan tomaattia varastostaan.
+Ensimmäinen apina imi kahdeksan tomaattia säiliöönsä.
 
-Toinen apina imi niistä kolme itselleen.
+Toinen apina huomasi tämän ja imi niistä kolme itselleen.
 
-Kolmas imi vielä kaksi.
+Kolmas tuli osingolle ja imi vielä kaksi.
 
-Kuinka monta ensimmäiselle apinalle jäi?
+Kuinka monta tomaattia ensimmäiselle apinalle lopulta jäi?
 
-[[LAPSEN VUORO: Lapsi seuraa imureita ja laskee, montako tomaattia ensimmäiselle apinalle jäi.]]
+[[LAPSEN VUORO: Lapsi siirtää itse kolme tomaattia keltaiseen ja kaksi siniseen säiliöön ja kertoo, montako ensimmäiselle apinalle jäi (P62).]]
 
 – KOLME?! ensimmäinen apina kiljaisi.
-
-– Minun, minun, MINUN!
 
 Se painoi imurinsa täydelle teholle.
 
 VHHHHHUUUUUUM!
 
-Tomaattien lisäksi putkeen katosivat sen hattu, vasen saapas ja Kansi.
+Tomaattien lisäksi putkeen katosivat sen oma hattu, vasen saapas ja tehtaan mestarietsivä Kansi, joka oli tullut selvittämään violetin savun mysteeriä.
 
 – MINÄ EN OLE TÄYTE! Kansi huusi putken sisältä.
 
-Basso ja Poksi vetivät hätäjarrusta.
+Basso ja Poksi sulkivat äkkiä imuventtiilin.
 
 Putkisto pysähtyi.
 
-Kansi lennähti ulos putkesta ja laskeutui pizzapohjalle, juuri täytteiden paikalle.
+Kansi lennähti ulos putkesta ja läiskähti keskelle pizzapohjaa.
 
-– EN OLE VIELÄKÄÄN TÄYTE!
+– Auts. Kiitos, mutta EN kyllä OLE VIELÄKÄÄN TÄYTE!
 
-Kaikkien ympärillä leijui sakeaa violettia savua.
+Ilma oli sakeana violetista savusta.
 
 Nyt Basso ymmärsi.
 
-– Savua syntyy aina, kun joku yrittää saada itselleen enemmän muiden kustannuksella.
+– Savua syntyy aina, kun joku yrittää saada itselleen enemmän.
 
 – Ahneuden savua, Poksi sanoi.
 
-Tehtaan suuri lämpömittari värähti alaspäin.
+Samassa kylmä henkäys kulki tehtaan halki.
+
+– Ahneuden savua… Kansi sanoi pohtien ja samalla katsoi Bassoa pitkään ja hartaasti.
 
 [[KOUKKU]]
 
-Miksi Kansi katsoo Bassoa niin oudosti?
+Miksi Kansi katsoo Bassoa hartaasti?
 
-Mitä syntyy, kun joku jakaa?
+Eikö ahneuden savu tarvitse piippua?
 
-Ja kenellä on apinan vasen saapas?
+Kenellä on apinan vasen saapas?
 
 *Avaa huominen luukku.*
 
@@ -428,11 +428,11 @@ Kansi saapui Basson luokse vakavan näköisenä.
 
 – MINÄ?!
 
-Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen reseptin katoamista.
+Joku oli nähnyt Basson reseptikaapin lähellä juuri ennen joulupizzan reseptin katoamista.
 
-Lisäksi Basson suupielestä oli löytynyt paperinpala.
+Ja tämän lisäksi juuri nyt Basson suupielessä roikkui paperinpala.
 
-– Sinähän syöt kaikkea mikä liittyy pizzaan, Loota huomautti.
+– Olen pannut merkille, että sinähän syöt kaikkea, mikä liittyy pizzaan, Kansi huomautti.
 
 Basso näytti loukkaantuneelta.
 
@@ -442,35 +442,37 @@ Poksi pyysi Bassoa näyttämään taskunsa.
 
 Sieltä löytyi puolikas paperi, jossa luki vain kolme sanaa: maanantai, tiistai, keskiviikko.
 
-– Tässä pitäisi olla seitsemän päivää. Kuinka monta päivää puuttuu?
+– Antakaas kun katson… Kansi oli sanomassa, kun Basso keskeytti hänet.
 
-[[LAPSEN VUORO: Lapsi päättelee, montako päivää puuttuu, ja etsii paperin toisen puolikkaan kuvasta.]]
+– Se on vain…
 
-Paperin toinen puolikas löytyi Basson pizzalautasen alta.
+– Älähän hätäile. Luota minuun. Minä tiedän, mitä olen tekemässä. Aivan selvä tapaus. Nämä ovat viikonpäiviä.
 
-Se oli tehtaan siivousvuorolista.
+– Niin, se on viikon siivouslista…
 
-– Basso, oletko sinä maistanut siivousvuorolistaakin?
+– Eli tässä pitäisi olla seitsemän päivää. Kuinka monta päivää siis puuttuu?
 
-– Luulin sitä erityisen ohueksi pizzapohjaksi.
+[[LAPSEN VUORO: Lapsi arvaa, montako päivää puuttuu, löytää paperin toisen puolikkaan Basson lautasen alta, liittää palat yhteen ja vastaa luvulla (P64).]]
 
-Poksin kansi lepatti holtittomasti naurusta.
+Aivan! Paperin toinen puolikas löytyi Basson pizzalautasen alta.
 
-Basso ei ollut vienyt joulupizzan reseptiä.
+Ja se totta tosiaan oli tehtaan siivousvuorolista. Ei kadonnut resepti.
 
-Mutta kuka sitten oli?
+– Basso, oletko sinä maistanut siivousvuorolistaakin? Poksi yritti saada kysytyksi tirskumiseltaan.
 
-Tehtaan ylimmän kerroksen pimeydessä vilahti vanha pahvinen hahmo.
+– Saatoin ehkä hetken luulla sitä erityisen ohueksi pizzapohjaksi.
 
-Sen kainalossa näytti olevan paperikäärö.
+Poksin läpät lepattivat holtittomasti naurusta. Mutta fakta on se, että Basso ei ollut vienyt joulupizzan reseptiä.
+
+Kumpikaan ei huomannut, että tehtaan ylimmän kerroksen pimeydessä joku tarkkaili heitä.
 
 [[KOUKKU]]
 
-Mitä Pahvin paperikäärössä lukee?
+Mitä pimeydessä olevalla hahmolla on kädessään?
 
-Kuka siivoaa tällä viikolla?
+Tarvitseeko joka viikko siivota?
 
-Ja miltä maistuu siivousvuorolista?
+Miltä maistuu siivousvuoro?
 
 *Avaa huominen luukku.*
 
