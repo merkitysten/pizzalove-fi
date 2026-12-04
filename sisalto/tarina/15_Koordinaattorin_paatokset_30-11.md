@@ -548,6 +548,12 @@ Marko ei huomannut lisätehtävää: kermanvärinen pilleri «Lisätehtävä: Av
 - Mainosteksti ja asetukset (vanhemmat ja opettajat Suomessa, noin viikko, painike Lue lisää → pizzalove.fi/joulu) ovat somedokumentissa kohdassa «Maksettu mainos · Instagram».
 - Samalla `luukku-01_some.jpg` tehtiin uudelleen muotoon «Luukku 1: Viimeinen valo» (P55); vanha `some_postaukset/vanhat_versiot/`. Uusi `varitys-01_some.jpg`.
 
+**P59. Luukun 5 äänien katkenneet sanat ja luukun 6 jälkeen-kuva (Marko 4.12. klo 12.40).**
+- **Ääni:** `luukku-05-b` (kalan «…täysi kymppi») ja `luukku-05-koukku` («Avaa huominen luukku») katkesivat kesken sanan. Syy: pilkkoja (`leikkaa.py`) luuli pp- ja kk-äänteen sulkeumaa tauoksi. Korjaus: loppukohdaksi kelpaa vain yli 0,3 s tauko. Molemmat tehty uudelleen (julkinen, docs, kalenterikansio); vanhat `vanhat_versiot/`. Luukkujen 3–5 muut osat tarkistettu, eivät muuttuneet.
+- **Kuva:** `luukku-06-jalkeen.webp` uusittu. Poksi nyt suljettu pystylaatikko (ei avointa kantta eikä pizzaa sisällä), punaiset lenkkarit valkoisin pohjin. Pizzapohjalle pudonnut Kansi tunnistettavaksi: ruudullinen metsästäjänhattu, viitta, punainen kaulaliina, ei sydäntä, kaksi kättä. Basson pinkit kengät ennallaan. Vanha `vanhat_versiot/door_06_jalkeen_poksi_kansi_auki_29-11.png`.
+- **Kannen kengät = pinkit lenkkarit valkoisin pohjin** (kuten luukussa 7). Luukun 6 ensimmäisessä kuvassa putkessa näkyvällä Kannella on siniset; pieni, korjataan seuraavan kuvakorjauksen yhteydessä. Siniset lenkkarit jäävät Lootalle.
+- **Huomio luukun 7 kuvaan:** Kannella on siinä vaaleanpunainen sydän, vaikka tuntomerkki on «ei sydäntä». Korjataan ennen 7.12.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
