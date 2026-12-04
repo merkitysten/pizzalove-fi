@@ -632,7 +632,8 @@ Marko testasi puhelimella: siirtäminen on «putkimaista» (säiliö ottaa autom
 - Markon sivuhuomio (23.36): «etsi kuvasta virheet» voisi olla hauska värityksen lomaan, mutta ei ole tavoitteemme. Ei toteuteta.
 
 **P67. Värityskuvien anatomiavirheet korjataan (Marko 4.12. klo 23.36: luukun 3 värityskuvassa apinalla kolme kättä ja laatikolla liikaa jalkoja).**
-- **Värityskuva 3:** Bassolla nyt kaksi kättä (leuassa ja Poksin kannella), Poksilla kaksi jalkaa.
+- **Värityskuva 3:** ensimmäinen korjaus jätti Bassolle irrallisen käden Poksin kannelle ilman käsivartta (Marko 23.45: «Voisit kyllä oikeasti vähän katsoa»). Nyt Bassolla kaksi kokonaista kättä olkapäästä asti (oikea leuassa, vasen polvella), Poksilla kaksi kättä (osoittaa sydäntä, toinen lanteella) ja kaksi jalkaa, Lootalla kaksi kättä suun edessä ja kaksi jalkaa.
+- **Tarkistustapa:** kuva katsotaan täysikokoisena hahmo kerrallaan, ja jokaisesta kädestä seurataan käsivarsi olkapäähän asti. Pienestä esikatselusta ei hyväksytä.
 - **Värityskuva 7** (koordinaattorin tarkistus samalla): Kannelta sydän pois (P59), Bassolla kaksi jalkaa ja kaksi kenkää (oli yksi).
 - `iso`, `esikatselu`, `pdf` julkinen ja docs; `_tyotiedostot/varityskuvat/`; `varitys-03_some.jpg` ja `varitys-07_some.jpg` (somekuva 3 oli vielä vanhassa «#3» -muodossa). Vanhat `vanhat_versiot/varitys_03_vanha_kolme_katta/` ja `…_07_vanha_kansilla_sydan/`.
 - **Sääntö jatkoon:** jokainen värityskuva ja jaksokuva tarkistetaan ennen julkaisua: kädet, jalat ja kengät lasketaan jokaiselta hahmolta, ja hahmojen tuntomerkit (Poksi sydän, Kansi ilman sydäntä, Loota pizzapalamerkki, Pahvi paikat) täsmäävät.
