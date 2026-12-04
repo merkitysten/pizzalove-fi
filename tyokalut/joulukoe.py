@@ -393,8 +393,24 @@ def osa2():
         virheet.append('itsetesti ajoi 0 vaitetta — tyhja sarja ei ole lapimeno')
     if '✅' not in teksti:
         virheet.append('sivun itsetesti punainen:\n' + teksti.strip())
-    print('Osa 2 · sivu: %s (%d vaitetta selaimessa)'
-          % ('🔴' if virheet else 'OK', n))
+    # ⚠️ SAMA KAVELY RUUTUTILASSA (P60). Ruututila on esikatselu, mutta
+    # ilman tata se olisi esikatselu ILMAN VARTIJAA — ja ensimmainen ajo
+    # loysi heti kaksi omaa vikaani: jarjestysvaite luki vain yhta
+    # sailiota (24 vaaraa halytysta) ja `.arkki--ruudut .pohja` voitti
+    # samantarkkuuksisen komponenttisaannon, jolloin luukun 21 reen
+    # pizzat kutistuivat ja taytteet valuivat kuorelle (129 % sateesta).
+    # ⛔ Ala poista tata ennen kuin ruututila on joko julkaistu tai
+    # purettu: silloin vieritettava nakyma olisi vartioitu ja ruututila ei.
+    teksti2 = aja_sivu(SIVU, 'koe=1&ruudut=1')
+    n2 = vaitteita(teksti2) if teksti2 else 0
+    if teksti2 is None:
+        virheet.append('ruututilan itsetesti ei ajautunut lainkaan')
+    elif n2 == 0:
+        virheet.append('ruututilan itsetesti ajoi 0 vaitetta')
+    elif '✅' not in teksti2:
+        virheet.append('ruututilan itsetesti punainen:\n' + teksti2.strip())
+    print('Osa 2 · sivu: %s (%d vaitetta selaimessa, ruututilassa %d)'
+          % ('🔴' if virheet else 'OK', n, n2))
     for v in virheet:
         print('   ' + v)
     return virheet, n

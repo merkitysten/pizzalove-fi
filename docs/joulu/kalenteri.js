@@ -3422,11 +3422,17 @@ function koeAjo() {
       //    Jos se ilmestyy paneelin yläpuolelle, lapsi ei huomaa sitä.
       var tehty = sisus.querySelector('.vuoro--tehty');
       if (tehty) {
-        var jalkeen = false, osui = false;
-        Array.prototype.slice.call(virta().children).forEach(function (x) {
-          if (x === tehty) { osui = true; return; }
-          if (osui && x.classList.contains('tarina')) jalkeen = true;
-        });
+        /* ⚠️ JÄRJESTYS LUETAAN KOKO LUUKUSTA, EI YHDESTÄ SÄILIÖSTÄ.
+           📐 Ruututilassa (P60) tehty vuoro ja tarinan jatko ovat eri
+           ruuduissa, ja säiliökohtainen vertailu sanoi «jatko ei tule
+           vuoron alle» KAIKISTA 24 luukusta — vaikka järjestys oli
+           oikea. Asiakirjajärjestys vastaa samaan kysymykseen
+           molemmissa näkymissä. */
+        var jalkeen = Array.prototype.slice.call(sisus.querySelectorAll('.tarina'))
+          .some(function (x) {
+            return !tehty.contains(x)
+              && (tehty.compareDocumentPosition(x) & 4) !== 0;   // FOLLOWING
+          });
         vaite(jalkeen, 'luukku ' + paiva + ': tarinan jatko ei tule vuoron alle');
         vaite(tehty.querySelectorAll('button').length === 0,
               'luukku ' + paiva + ': tehdyssä vuorossa on vielä nappeja');

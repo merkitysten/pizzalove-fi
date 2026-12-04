@@ -2374,8 +2374,15 @@ button,input,select,textarea{font-family:inherit}
    ⛔ Kosketuskohteet eivät pienene: täytenapit, zoomnapit ja palat
    pysyvät entisinä, ja tila otetaan kuvista ja väleistä. */
 .arkki--ruudut .etsinta{max-height:30dvh}
-.arkki--ruudut .pohja{width:min(176px,46%);margin-top:10px}
-.arkki--ruudut .pohja--pieni{width:min(150px,40%)}
+/* ⚠️ `.pohja--mini` EI KUULU TÄHÄN. 📐 Ensimmäinen versioni oli
+   `.arkki--ruudut .pohja`, joka on samaa tarkkuutta kuin komponentin oma
+   `.hyllyt__paikka .pohja--mini{width:100%}` — ja koska se on tiedostossa
+   myöhemmin, se voitti hiljaa: luukun 21 reen pizzat kutistuivat ja
+   täytteet valuivat kuorelle (129 % säteestä). Tämä on tasan se
+   CSS-järjestysansa, josta tämä tiedosto varoittaa — ja sen löysi
+   itsetesti ruututilassa, ei silmä. */
+.arkki--ruudut .vuoro .pohja:not(.pohja--mini){width:min(176px,46%);margin-top:10px}
+.arkki--ruudut .vuoro .pohja--pieni:not(.pohja--mini){width:min(150px,40%)}
 .arkki--ruudut .taytteet{gap:6px;margin-top:9px}
 .arkki--ruudut .palarivi{max-height:26dvh;margin-top:10px}
 .arkki--ruudut .kympit{gap:6px;margin-top:9px}
@@ -2422,7 +2429,7 @@ button,input,select,textarea{font-family:inherit}
 .arkki--ruudut .kivikehys{margin-bottom:0}
 .arkki--ruudut .kympit{max-height:18dvh}
 .arkki--ruudut .taytteet{max-height:15dvh}
-.arkki--ruudut .pohja{width:min(140px,38%)}
+.arkki--ruudut .vuoro .pohja:not(.pohja--mini){width:min(140px,38%)}
 /* Seitsemäs ja viimeinen kierros: 1 (27 px) ja 5 (13 px). */
 .arkki--ruudut .etsinta{max-height:21dvh}
 .arkki--ruudut .kympit{max-height:17dvh}

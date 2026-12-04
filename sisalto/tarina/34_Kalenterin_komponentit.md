@@ -134,9 +134,9 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 - `.arkki--ruudut .kivikehys` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 - `.arkki--ruudut .kympit` on määritelty 5 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 - `.arkki--ruudut .kympit .pohja--mini` on määritelty 3 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.arkki--ruudut .pohja` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 - `.arkki--ruudut .resepti` on määritelty 4 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 - `.arkki--ruudut .taytteet` on määritelty 5 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 - `.arkki--ruudut .tehtavalyhty` on määritelty 3 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 - `.arkki--ruudut .vuoro` on määritelty 4 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.arkki--ruudut .vuoro .pohja:not(.pohja--mini)` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 
