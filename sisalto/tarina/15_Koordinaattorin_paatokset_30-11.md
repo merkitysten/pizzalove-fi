@@ -582,6 +582,18 @@ Marko: numeroita on välillä tosi vaikea löytää, ja keltaisen (koetun) luuku
 4. **Koettu (keltainen):** numero tumman ruskea `#3a2204` **ilman varjoa ja hehkua** (`text-shadow:none`); keltainen ympyrä niin iso, että numero on kokonaan sen päällä (`.luukku--koettu::before{inset:12%}`), ja ympyrän oma hehku saa jäädä.
 5. Tarkista puhelimella (360 px) ja tabletilla, että kaksinumeroiset luvut (10–24) mahtuvat ympyrään ja että vierekkäiset luukut eivät mene päällekkäin. Jos menevät, pienennä kerrointa .44 → .40, älä tee numeroa pienemmäksi kuin 13 px.
 
+**P62. Luukun 6 tehtävä uusiksi: lapsi siirtää tomaatit itse läpinäkyvistä säiliöistä (Marko 4.12. klo 13.04–13.06). Code ennen 6.12.**
+Marko: nykyinen tehtävä ei innosta, ja lasku kuullaan vain kerran keskellä meininkiä, joten sitä ei muista. «Säiliö meni kiinni» ei ole tarinassa, ja «Katso uudelleen» sekä vanha tekstilinkki näyttävät pahalta. Uusi idea: lapsi tekee laskun ruudulla, ja kalenterin kuvitus on tehtävässä mukana.
+1. **Kuvat (koordinaattori, valmiina repossa):** `kuvat/luukku-06-imurit.webp` (1200 × 800): kolme apinaa vierekkäin, kukin oman imurisäiliönsä takana, säiliöissä iso lasi-ikkuna, kaikki säiliöt tyhjiä. Vasemmalla **punainen = ensimmäinen apina**, keskellä **keltainen = toinen**, oikealla **sininen = kolmas**. `kuvat/tomaatti.webp` (läpinäkyvä tausta). Lasin sisäalueet kuvan mitoista: punainen x 0,040–0,313, keltainen x 0,368–0,637, sininen x 0,692–0,961, kaikilla y 0,555–0,860 (tarkista silmällä). Mitään muuta ei piirretä (P47).
+2. **Alku:** punaisen säiliön pohjalla 8 tomaattia kahdessa neljän rivissä (4 + 4 auttaa laskemaan). Keltainen ja sininen tyhjiä.
+3. **Vaihe 1.** Ohje: «Toinen apina imee kolme tomaattia. Siirrä ne keltaiseen säiliöön.» Lapsi vetää tomaatin tai napauttaa sitä, jolloin se liukuu keltaiseen säiliöön. Kolmen jälkeen keltainen ei ota enempää: seuraava liukuu takaisin ja ohje sanoo «Toinen apina imi vain kolme.»
+4. **Vaihe 2.** Ohje: «Kolmas apina imee kaksi tomaattia. Siirrä ne siniseen säiliöön.» Sama logiikka, kaksi tomaattia.
+5. **Vaihe 3.** Ohje: «Ensimmäinen apina vilkaisee säiliöönsä. Montako tomaattia sinne jäi?» Valinnat 0–8 kuten ennen, kuittaus ennallaan («Vastasit N.»). Tomaatit näkyvät, joten lapsi voi laskea ne.
+6. **Pois:** imurianimaatio, harmaa «kiinni mennyt säiliö», teksti «Säiliö meni kiinni. Mitä sinne jäi?» (ei tarinassa) ja «Katso uudelleen». Ohita tehtävä -nappi (P51, P52) jää.
+7. **Miksi riita ei jatku loputtomiin:** vaiheen 3 «vilkaisee säiliöönsä» on hetki, jolloin ensimmäinen apina huomaa menetyksen. Tarina jatkuu siitä suoraan: «KOLME?!», imuri täysille ja hätäjarru pysäyttää koko putkiston. Tarinan tekstiä ei tarvitse muuttaa (ehdotus «Ensimmäinen apina imi kahdeksan tomaattia omaan säiliöönsä» sopii tähän).
+8. **Ääni:** Marko äänittää kolme lyhyttä ohjetta luukun 6 kanssa (`tehtava-06-1.m4a`, `-2`, `-3`, tekstit kohdista 3–5). Ohje soi vaiheen alussa, kun ääni on päällä. Kunnes äänet ovat olemassa, tehtävä toimii ilman niitä.
+9. Vetäminen ei saa vierittää ruutua (P60 kohta 4). Tarkista 360 px:n puhelimella, että tomaatit ovat riittävän isoja sormelle (vähintään 36 px).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
