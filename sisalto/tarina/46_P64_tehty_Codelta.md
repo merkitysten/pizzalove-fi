@@ -1,8 +1,8 @@
 # P64 tehty — luukun 7 tehtävä uusiksi (Code 4.12.2026)
 
-Lapsi arvaa, etsii lautasen alta paperin puolikkaan, liittää palat ja laskee
-puuttuvat päivät yksi kerrallaan. Vieritettävä valokuvahaku, «En löydä» ja
-yhdistelmäohje on poistettu.
+Lapsi arvaa, etsii lautasen alta paperin puolikkaan, liittää palat ja vastaa
+lopuksi luvulla siihen, montako päivää puuttui. Vieritettävä valokuvahaku,
+«En löydä» ja yhdistelmäohje on poistettu.
 
 **Mitä muuttui:** `julkinen/joulu/tehtavat.js` (`TEHTAVAT.paivat` kokonaan
 uusi) · `julkinen/joulu/kalenteri.css` (`.laatikko*`, `.laatikko__lautanen`) ·
@@ -20,9 +20,9 @@ uusi) · `julkinen/joulu/kalenteri.css` (`.laatikko*`, `.laatikko__lautanen`) ·
 | 2 | vaihe 1: arvaus 1–7, «Arvasit N. Tarkistetaan!» | ✅ ⛔ ei oikein/väärin |
 | 3 | vaihe 2: alapala kannella, lautanen päällä, kulma pilkistää | ✅ 14 px näkyvissä 360 px:n puhelimella (mitattu) |
 | 4 | vaihe 3: «Liitä paperin palat yhteen», palat liittyvät | ✅ P53:n `paperiLiukuu` ja repeämäväite ennallaan |
-| 5 | **ei erillistä laskuvaihetta**: päivät tulevat palojen mukana | ✅ torstai–sunnuntai heti liitoksessa, kuittaus «Puuttui neljä päivää. Sinä arvasit 4.» |
+| 5 | **vaihe 4, luku ja lukumäärä yhteen**: ei laskuvaihetta, mutta lapsi vastaa luvulla | ✅ torstai–sunnuntai heti liitoksessa, sitten ohje «Montako päivää puuttui?» + valinnat 1–7, kuittaus «Puuttui neljä päivää. Sinä arvasit N.» |
 | 6 | pois: paperilaatikko, «En löydä», yhdistelmäohje; Ohita jää | ✅ mitattu väitteillä |
-| 7 | ääni `tehtava-07-1…3` | ✅ reitti rakennettu, **tiedostot puuttuvat** — puuttuva ääni on hiljaisuus |
+| 7 | ääni `tehtava-07-1…4` | ✅ reitti rakennettu neljälle ohjeelle, **tiedostot puuttuvat** — puuttuva ääni on hiljaisuus |
 | 8 | 360 px: kaikki yhdessä ruudussa, veto ei vieritä | ✅ yläpala + laatikko **403 px** (ruutu 812) |
 
 **Kohdan 6 yhdistelmäohje:** tehtävän staattinen `ohje` oli *«Valitse, montako
@@ -53,6 +53,15 @@ ovat ennallaan — mutta rakensin tunnin verran poistettua vaihetta.
 📐 **Opetus: lue työmääräys uudelleen juuri ennen kuin committoit**, kun työ
 kestää yli hetken. Laskuvaihe on nyt purettu, ja sen kaksi mutaatiota
 vaihdettiin uuden säännön vartijoihin.
+
+**Ja ohje muuttui vielä toisen kerran** (`81b4b35`, klo 14.16): kohta 5 on nyt
+*«luku ja lukumäärä yhteen»* — ei laskuvaihetta, **mutta lapsi vastaa
+luvulla**. Palojen liityttyä sama valintarivi tulee takaisin, ohje on
+«Montako päivää puuttui?» ja kuittaus «Puuttui neljä päivää. Sinä arvasit N.»
+Alun arvaus on päättelyä, tämä vastaus yhdistää näkyvän joukon lukuun — sama
+rakenne kuin luukussa 6. Äänet ovat siksi `tehtava-07-1…4`, eivät `1…3`.
+📐 Tämä on sama katve toistamiseen saman päivän aikana, eli opetus yllä ei
+riitä muistisääntönä: **tarkistin ohjeen vasta kun koe oli jo vihreä.**
 
 ---
 
@@ -145,26 +154,40 @@ Luukun 7 omat väitteet: ei vieritettävää etsintäkuvaa · ei «En löydä» 
 lautanen jättää revityn reunan näkyviin · lautanen on paperin päällä ·
 painallus ei aloita vetoa · ei heilahdusta heti · arvaus saa kuittauksen ·
 palojen liittyessä näkyy neljä päivää · ei erillistä laskuvaihetta ·
-kuittaus kertoo sekä puuttuneet että arvauksen · kantta ja liitosta mitattiin.
+loppukysymys näkyy seitsemällä valinnalla · kuittaus kertoo sekä puuttuneet
+että arvauksen · kantta, liitosta ja loppukysymystä mitattiin.
 
-**Kuusi mutaatiota, jokainen huomattiin** (`--vain="luukun 7"`, `"luukussa 7"`):
+**Seitsemän mutaatiota, jokainen huomattiin** (`--vain="luukun 7"`,
+`"luukussa 7"`):
 
 | mutaatio | mitä se rikkoo |
 |---|---|
 | vieritys kutsuu toisen tiedoston funktiota | hiljainen heitto (virhekaappari) |
 | lautanen peittää paperin revityn reunan | kohta 3 |
 | palat liittyvät ilman päiviä | kohta 5 |
+| loppukysymys jää esittämättä | kohta 5 (vaihe 4) |
 | kuittaus ei kerro arvausta | kohta 5 |
 | lautanen heilahtaa heti | kohta 6 (10 s) |
 | painallus aloittaa vedon | P60 kohta 4 |
 
-Koko ovisarja `--vain=luuku`: **35/35 huomattu.** Ankkurit 82/82.
+Koko ovisarja `--vain=luuku`: **36/36 huomattu.** Ankkurit 83/83.
+
+### Sivuhuomio: paluuarvo 1 tarkoitti kahta eri asiaa
+
+`joulukoe.py`:n Osa 1 luki `tarina.py --vertaa`:n **paluuarvoa** ja raportoi
+siitä *«tarina.js ja kasikirjoitus ovat eri mieltä»*. Mutta `--vertaa` palauttaa
+1 myös **puuttuvista kuvista**, joten P47:n yhdeksän tilaamatonta kuvaa
+näkyivät väärällä syyllä — samalla kun vertailu sanoi rivillään itse `OK`.
+Nyt Osa 1 lukee **tuomiorivin**, ja kuvapuute on oma vikansa
+(*«kasikirjoituksen kuvia puuttuu (8, P47-tilausjono)»*). Todennettu kloonissa
+molempiin suuntiin: aito ajautuma laukeaa, ja kuvapuute ei vaikene.
 
 ---
 
 ## Mitä EI ole tehty
 
-- **Äänitiedostot** `tehtava-07-1…3.m4a` (Marko).
+- **Äänitiedostot** `tehtava-07-1…4.m4a` (Marko). Neljäs on vaiheen 4 ohje
+  «Montako päivää puuttui?».
 - Englanninkielinen käännös: `tehtavat-en.json`:n lähde päivitettiin ja
   poistunut avain (`luukut.7.0.puolikas.teksti`) poistettiin; `en`-kentät ovat
   yhä kääntäjän työnä (0/258 käännetty).

@@ -1870,7 +1870,11 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     'Paperin toinen puolikas on jossain Basson lähellä. Etsi se!',
     /* ⚠️ «Liitä paperin palat yhteen», EI «vie puolikas ylapalan alle»
        (Marko 14.11.: «ylapala» ei ole lapsen sana). */
-    'Liitä paperin palat yhteen.'
+    'Liitä paperin palat yhteen.',
+    /* ⚠️ VAIHE 4 ON KYSYMYS, EI LASKUVAIHE (Marko 14.16.). Alun arvaus on
+       paattelya; tama vastaus yhdistaa NAKYVAN joukon lukuun. Sama rakenne
+       kuin luukussa 6. ⛔ Ei «Laske seuraava paiva» -nappia. */
+    'Montako päivää puuttui?'
   ];
 
   var puuttuvat = o.kaikki.slice(o.nakyvat.length);
@@ -1914,11 +1918,20 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     var n = e('button', 'valinta', String(luku));
     n.type = 'button';
     n.addEventListener('click', function () {
-      if (vaihe !== 0) return;
+      /* ⚠️ SAMA VALINTARIVI KAHDESSA VAIHEESSA: alun arvaus (vaihe 0) ja
+         lopun vastaus (vaihe 3). Muissa vaiheissa rivi on piilossa. */
+      if (vaihe !== 0 && vaihe !== 3) return;
       Array.prototype.slice.call(valinnat.children).forEach(function (x) {
         x.classList.remove('valinta--valittu');
       });
       n.classList.add('valinta--valittu');
+      if (vaihe === 3) {
+        vaihe = 4;
+        valinnat.style.display = 'none';
+        valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
+               + ' päivää. Sinä arvasit ' + arvaus + '.');
+        return;
+      }
       arvaus = luku;
       /* ⛔ EI «oikein» EIKA «vaarin» (P64 kohta 2): arvaus tarkistetaan
          laskemalla, ja lapsi nakee tuloksen itse vaiheessa 4. */
@@ -2066,11 +2079,18 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     paperi.appendChild(ala);
     setTimeout(function () { laatikko.remove(); }, 500);
     vieritaNakyviin(paperi, 'nearest');
-    kerro(palaute, 'Palat sopivat yhteen.', true);
+    /* ⛔ EI `true` (hahmon repliikki): se paatyy vuoron tiivistykseen, ja
+       talla rivilla tehtava VIELA JATKUU loppukysymyksella. Kavely huusi
+       siita heti: «hahmon vastaus katosi tiivistykseen». */
+    kerro(palaute, 'Palat sopivat yhteen.');
     setTimeout(function () {
-      valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
-             + ' päivää. Sinä arvasit ' + arvaus + '.');
-    }, 1600);
+      Array.prototype.slice.call(valinnat.children).forEach(function (x) {
+        x.classList.remove('valinta--valittu');
+      });
+      valinnat.style.display = '';
+      ohje();
+      vieritaNakyviin(valinnat, 'nearest');
+    }, 1200);
   }
   vedaTaiNapauta(alapala, liitaPalat);
 

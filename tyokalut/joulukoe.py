@@ -167,9 +167,24 @@ def osa1():
     # olisi kertonut onnistuneensa. Kumottu ei nay missaan.
     vert = subprocess.run([sys.executable, os.path.join(TANNE, 'tarina.py'),
                            '--vertaa'], capture_output=True, text=True)
-    if vert.returncode != 0:
+    # ⚠️ PALUUARVO 1 TARKOITTI KAHTA ERI ASIAA (korjattu 4.12.2026).
+    # `tarina.py --vertaa` palauttaa 1 myos puuttuvista kuvista, joten
+    # yhdeksan P47-kuvan puute raportoitiin vaarana syyna: «tarina.js ja
+    # kasikirjoitus ovat eri mielta», vaikka vertailu sanoi itse OK.
+    # Lue siis TUOMIO, ei paluuarvoa — ja erota kuvapuute omaksi vikanaan,
+    # muuten kapeampi luku vaientaisi sen kokonaan.
+    rivit = vert.stdout.strip().splitlines()
+    tuomiot = [i for i, r in enumerate(rivit) if r.startswith('Vertailu:')]
+    kuvapuutteet = [r.lstrip('🔴 ') for r in rivit if r.startswith('🔴')]
+    if not tuomiot:
+        virheet.append('tarina.py --vertaa ei antanut Vertailu-tuomiota '
+                       '(ajo kaatui?):\n' + '\n'.join(rivit[-8:]))
+    elif '🔴' in rivit[tuomiot[0]]:
         virheet.append('tarina.js ja kasikirjoitus ovat eri mielta:\n'
-                       + '\n'.join(vert.stdout.strip().splitlines()[-13:]))
+                       + '\n'.join(rivit[tuomiot[0]:tuomiot[0] + 13]))
+    if kuvapuutteet:
+        virheet.append('kasikirjoituksen kuvia puuttuu (%d, P47-tilausjono):\n   '
+                       % len(kuvapuutteet) + '\n   '.join(kuvapuutteet[:10]))
     # ⚠️ TARKISTIN JOTA EI AJETA EI OLE TARKISTIN. `kuvan_tila`n itsetesti
     # on `tarina.py`:n sisalla, ja ilman tata rivia se olisi komento jota
     # kukaan ei muista antaa — juuri se kerros, jossa taman projektin
@@ -790,11 +805,16 @@ MUTAATIOT = [
      "    var ala = pala(puuttuvat, ALA_KUVA, ALA_RIVIT, 'ala');",
      "    var ala = pala([], ALA_KUVA, ALA_RIVIT, 'ala');"),
 
+    ('luukun 7 loppukysymys jaa esittamatta',
+     'tehtavat.js',
+     "      valinnat.style.display = '';\n      ohje();",
+     "      valinnat.style.display = 'none';\n      ohje();"),
+
     ('luukun 7 kuittaus ei kerro arvausta',
      'tehtavat.js',
-     """      valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
-             + ' päivää. Sinä arvasit ' + arvaus + '.');""",
-     "      valmis('Palat yhdistetty.');"),
+     """        valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
+               + ' päivää. Sinä arvasit ' + arvaus + '.');""",
+     "        valmis('Palat yhdistetty.');"),
 
     ('luukun 7 lautanen heilahtaa heti',
      'tehtavat.js',

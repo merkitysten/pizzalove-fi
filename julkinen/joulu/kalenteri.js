@@ -2598,6 +2598,7 @@ function koeAjo() {
   var imuritMitattu = false;
   var luukku7Mitattu = false;
   var luukku7Kesken = null;
+  var luukku7LoppuMitattu = false;
   var luukku7LaskuMitattu = false;
   var imuritKiintioMitattu = false;
   var imuritLoppuMitattu = false;
@@ -2800,7 +2801,8 @@ function koeAjo() {
     vaite(jatkoMitattu, 'lopputuloksen «Jatka»-nappia ei mitattu kertaakaan (P57)');
     /* ⚠️ HILJAINEN OHITUS ON OMA VIKANSA (sama kuvio kuin yllä). */
     vaite(luukku7Mitattu, 'luukun 7 kantta ei mitattu kertaakaan (P64)');
-    vaite(luukku7LaskuMitattu, 'luukun 7 laskemista ei mitattu kertaakaan (P64)');
+    vaite(luukku7LaskuMitattu, 'luukun 7 liitosta ei mitattu kertaakaan (P64)');
+    vaite(luukku7LoppuMitattu, 'luukun 7 loppukysymystä ei mitattu kertaakaan (P64)');
     vaite(imuritMitattu, 'luukun 6 säiliöitä ei mitattu kertaakaan (P62)');
     vaite(imuritKiintioMitattu, 'luukun 6 kiintiötä ei mitattu kertaakaan (P62)');
     vaite(kaatumiset.length === 0,
@@ -5072,7 +5074,30 @@ function koeAjo() {
         return;                          // odota laatikkoa
       }
       if (!kaappi && luukku7Kesken) {
-        if (luukku7Kesken.classList.contains('vuoro--tehty')) luukku7Kesken = null;
+        /* ⚠️ VAIHE 4 ON KYSYMYS (Marko 14.16.): palojen liityttyä sama
+           valintarivi palaa näkyviin, ja lapsi vastaa «Montako päivää
+           puuttui?». Kävelijä vastaa sen itse — muuten ketju valuisi
+           loppuun ja ohitus veisi tehtävän. */
+        var loppuValinnat = uudet('.valinta');
+        if (loppuValinnat.length) {
+          if (!luukku7LoppuMitattu) {
+            luukku7LoppuMitattu = true;
+            vaite(loppuValinnat.length === 7,
+                  'luukku ' + paiva + ': lopussa ei ole 7 valintaa vaan '
+                  + loppuValinnat.length);
+            vaite((sisus.querySelector('.palaute') || {}).textContent
+                    .indexOf('Montako päivää puuttui') >= 0,
+                  'luukku ' + paiva + ': lopun kysymystä ei esitetty');
+          }
+          loppuValinnat[3].click();
+        }
+        else if (luukku7Kesken.classList.contains('vuoro--tehty')) {
+          var t7 = luukku7Kesken.textContent;
+          vaite(/Puuttui nelj/.test(t7) && /arvasit\s*\d/.test(t7),
+                'luukku 7: kuittaus ei kerro sekä puuttuneita päiviä että '
+                + 'arvausta | nähty: ' + t7.replace(/\s+/g, ' ').slice(-120));
+          luukku7Kesken = null;
+        }
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
         return;                          // odota kuittausta, älä ohita
       }
@@ -5125,21 +5150,8 @@ function koeAjo() {
               + ' päivää, ei neljää');
         vaite(!sisus.querySelector('.laskin'),
               'luukku ' + paiva + ': erillinen laskuvaihe on palannut');
-        /* ⚠️ KUITTAUS KERTOO MOLEMMAT LUVUT (P64 kohta 5): mitä puuttui ja
-           mitä lapsi arvasi. Se kirjoitetaan 1,6 s palojen liittymisen
-           jälkeen, ja se elää VUOROSSA — ei arkissa, josta tarina ehtii jo
-           pyyhkiä sen. 📐 Kaksi aiempaa sijoitusta (`sisus` ja `arkki`
-           askeleen sisällä, sitten luukun päätös) eivät nähneet tekstiä
-           kertaakaan: toinen ei laukennut lainkaan, toinen luki tarinan
-           loppua. Siksi väite pitää kiinni ITSE ELEMENTISTÄ. */
         var vuoro7 = apala.closest('.vuoro');
         luukku7Kesken = vuoro7;
-        setTimeout(function () {
-          var t7 = vuoro7 ? vuoro7.textContent : '';
-          vaite(/Puuttui nelj/.test(t7) && /arvasit\s*\d/.test(t7),
-                'luukku 7: kuittaus ei kerro sekä puuttuneita päiviä että '
-                + 'arvausta | nähty: ' + t7.replace(/\s+/g, ' ').slice(-120));
-        }, 2200);
       }
       setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
       return;
