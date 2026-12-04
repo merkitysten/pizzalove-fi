@@ -631,6 +631,8 @@ Marko testasi puhelimella: siirtäminen on «putkimaista» (säiliö ottaa autom
 8. Äänet `tehtava-06-1`…`-3` ovat repossa; kohdan 3 «Laske vielä» -lauseille ei ole ääntä, ne näkyvät tekstinä.
 - Markon sivuhuomio (23.36): «etsi kuvasta virheet» voisi olla hauska värityksen lomaan, mutta ei ole tavoitteemme. Ei toteuteta.
 
+**P66 tehty (Code 4.12.).** Lasku rakentuu laskuriviin lapsen siirroista, kiintiö ja kultainen kehys poistettu, «Valmis» on lapsen päätös, takaisin saa siirtää napautuksella ja vedolla, valittu luku päätyy laskuriviin. Kohta 7 oli jo kunnossa (`tarina.js` uudempi kuin `ed03119`). 📐 Kohta 6 kumoaa P62 kohta 9:n negatiivisen marginaalin: kuva oli 64 px leveämpi kuin tekstipalsta, ja korjauksen hinta on näkyvä tomaatti 23 px → 18 px (kosketusala pysyy 36 px:ssä, se on `::after` eikä kuvan koko). Vartija: 8 väitettä ja 6 mutaatiota; kaksi vanhaa mutaatiota poistettiin, koska ne vartioivat kiintiötä. Ks. `50_P66_tehty_Codelta.md`.
+
 **P67. Värityskuvien anatomiavirheet korjataan (Marko 4.12. klo 23.36: luukun 3 värityskuvassa apinalla kolme kättä ja laatikolla liikaa jalkoja).**
 - **Värityskuva 3:** ensimmäinen korjaus jätti Bassolle irrallisen käden Poksin kannelle ilman käsivartta (Marko 23.45: «Voisit kyllä oikeasti vähän katsoa»). Nyt Bassolla kaksi kokonaista kättä olkapäästä asti (oikea leuassa, vasen polvella), Poksilla kaksi kättä (osoittaa sydäntä, toinen lanteella) ja kaksi jalkaa, Lootalla kaksi kättä suun edessä ja kaksi jalkaa.
 - **Tarkistustapa:** kuva katsotaan täysikokoisena hahmo kerrallaan, ja jokaisesta kädestä seurataan käsivarsi olkapäähän asti. Pienestä esikatselusta ei hyväksytä.
