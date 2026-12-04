@@ -574,6 +574,14 @@ Toive: luukun osat ovat kuin välilehtiä tai karusellin kuvia, joiden välillä
 8. **Ei uutta kuvitusta (P47).** Pisteet ja nuolet ovat käyttöliittymän ohjaimia kalenterin nykyisillä väreillä (kulta, kerma), eivät piirroksia. Sisältö ja tekstit ennallaan; tämä on rakennemuutos.
 9. **Julkaisu.** Kaikki luukut 1–24 samaan malliin. Code rakentaa esikatseluun; Marko testaa puhelimella ja tabletilla, ja vasta hyväksynnän jälkeen julkaistaan. Nykyinen näkymä pysyy käytössä siihen asti.
 
+**P61. Luukkujen numerot isommiksi ja koetun luukun numero selkeäksi (Marko 4.12. klo 12.59). Code, heti; ei odota P60:tä.**
+Marko: numeroita on välillä tosi vaikea löytää, ja keltaisen (koetun) luukun musta numero mustalla varjolla tai hehkulla on epäselvä. Nyt `kalenteri.css`: `.luukku` 10 px, `.luukku__nro` opacity .72 ja musta text-shadow, joka periytyy myös koetulle luukulle (#4a2c06 mustalla varjolla). Luukun koko `--luukku` on 30–46 px.
+1. **Numeron koko seuraa luukun kokoa:** `.luukku{font-size:max(13px, calc(var(--luukku) * .44))}` (noin 13–20 px). Ei numerolaattaa eikä taustalaatikkoa; luukku on edelleen pieni valo kuvassa (P16), vain numero kasvaa.
+2. **Tavallinen ja tämän päivän luukku:** valkoinen numero täydellä peittävyydellä (`opacity:1`), varjo ennallaan, jotta se erottuu kuvasta.
+3. **Tuleva (lukossa):** sama koko kuin muilla (poista `font-size:9px`), `opacity:.45`, jotta numeron löytää mutta se ei vedä katsetta.
+4. **Koettu (keltainen):** numero tumman ruskea `#3a2204` **ilman varjoa ja hehkua** (`text-shadow:none`); keltainen ympyrä niin iso, että numero on kokonaan sen päällä (`.luukku--koettu::before{inset:12%}`), ja ympyrän oma hehku saa jäädä.
+5. Tarkista puhelimella (360 px) ja tabletilla, että kaksinumeroiset luvut (10–24) mahtuvat ympyrään ja että vierekkäiset luukut eivät mene päällekkäin. Jos menevät, pienennä kerrointa .44 → .40, älä tee numeroa pienemmäksi kuin 13 px.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
