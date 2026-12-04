@@ -448,8 +448,7 @@
     "6": [
       {
         "laji": "imurit",
-        "kansikuva": "door_06_kansi",
-        "ohje": "Katso, mitä imurit tekevät.",
+        "ohje": "Siirrä tomaatit säiliöstä toiseen niin kuin apinat imevät.",
         "alku": 8,
         "imut": [
           3,
@@ -467,7 +466,9 @@
           8
         ],
         "kuittaus": "Apina kuuli vastauksen.",
-        "kuittausApu": "Apina kertoi vastauksen itse."
+        "kuittausApu": "Apina kertoi vastauksen itse.",
+        "kuva": "luukku-06-imurit.webp",
+        "tomaattikuva": "tomaatti.webp"
       }
     ],
     "7": [

@@ -1995,6 +1995,17 @@ function apuvalineet() {
     rauhallinen: function () {
       return !!(window.matchMedia
         && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    },
+    /* Tehtävän oma ohjeääni (P62 kohta 8). ⚠️ Ehto on `tila.aani`, EI
+       `kuunnellaan()`: jälkimmäinen vaatii että luukulla on kertojan
+       äänitys, ja tehtäväohje voi olla olemassa ennen sitä. Puuttuva
+       tiedosto on hiljaisuus (`NorsuAani`), joten tehtävä toimii ennen
+       kuin ääniä on äänitetty. */
+    soitaOhje: function (nimi) {
+      if (!tila.aani || !nimi) return Promise.resolve(false);
+      return NorsuAani.onko(nimi).then(function (on) {
+        return on ? NorsuAani.soita(nimi) : false;
+      });
     }
   };
 }
@@ -2567,6 +2578,10 @@ function koeAjo() {
      «ei mitattu kertaakaan» vaikka mittaus oli juuri ajettu. */
   var taustaMitattu = false;
   var soitinMitattu = false;
+  /* P62: luukun 6 väitteet ajetaan kerran, ei joka askeleella. */
+  var imuritMitattu = false;
+  var imuritKiintioMitattu = false;
+  var imuritLoppuMitattu = false;
   /* ⚠️ SIVU EI SAA VIERITTYA VAAKASUUNNASSA. Mitattu 30.11.2026: P21:n
      taysleveassa palkissa taustan 4 %:n ylivenytys teki 1 440 px:n
      ruudulla 1 498 px:n levyisen kerroksen, ja koko sivu sai
@@ -4981,6 +4996,112 @@ function koeAjo() {
               + (palR || {}).textContent);
       }
       setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 420);
+      return;
+    }
+    /* ⚠️ LUUKKU 6 (P62): TOMAATIT ON SIIRRETTÄVÄ ITSE, TAI KÄVELY JUMITTUU.
+       Valinnat ovat piilossa siihen asti, joten yleinen `valinnat`-haara ei
+       näe mitään — ja ennen tätä haaraa kävelijä olisi vain napautellut
+       «Jatka tarinaa» löytämättä tehtävää. Tämä on samalla se väite, joka
+       mittaa P62:n ytimen: kiintiö pitää, lopputulos on laskettavissa
+       ruudulta, eikä mikään sulje säiliötä. */
+    /* ⚠️ EHTO ON «ONKO SIIRRETTAVAA», EI «ONKO VALINTOJA». Valinnat ovat
+       DOMissa alusta asti (vain `display:none`), joten niiden olemassaolo
+       ei kerro vaiheesta mitaan — ensimmainen versioni kysyi juuri sita ja
+       haara ei ajautunut kertaakaan. Siirtovaiheen tunnistaa siita, etta
+       punaisessa on yha nappi jota EI ole poistettu kaytosta. */
+    else if (sisus.querySelector(
+               '.imurit__lasi[data-sailio="punainen"] .tomaatti:not([disabled])')) {
+      var lasiPun = sisus.querySelector('.imurit__lasi[data-sailio="punainen"]');
+      var lasiKel = sisus.querySelector('.imurit__lasi[data-sailio="keltainen"]');
+      var lasiSin = sisus.querySelector('.imurit__lasi[data-sailio="sininen"]');
+      var kplP = function (l) { return l.querySelectorAll('.tomaatti').length; };
+      var palI = function () {
+        var e2 = sisus.querySelector('.palaute');
+        return e2 ? e2.textContent : '';
+      };
+      /* ⚠️ RAAHAUS ON VIERITETTÄVÄ NÄKYVIIN ENSIN. `elementFromPoint` lukee
+         IKKUNAN koordinaatteja, ja luukun sisus on taitteen alla: ilman
+         vieritystä osumatesti palauttaa `null`, tehtävä jättää tomaatin
+         paikalleen vaieten — ja torjuntaväite menee läpi myös rikotulla
+         koodilla. 📐 Juuri näin kolme mutaatiota jäi huomaamatta. */
+      var raahaa = function (sNappi, sLasi) {
+        sLasi.scrollIntoView({ block: 'center' });
+        var r = sLasi.getBoundingClientRect();
+        var kx = r.left + r.width / 2, ky = r.top + r.height / 2;
+        var rN = sNappi.getBoundingClientRect();
+        var pk = function (nimi, x, y) {
+          sNappi.dispatchEvent(new PointerEvent(nimi,
+            { bubbles: true, clientX: x, clientY: y,
+              pointerType: 'mouse', pointerId: 1 }));
+        };
+        pk('pointerdown', rN.left + rN.width / 2, rN.top + rN.height / 2);
+        pk('pointermove', kx, ky);
+        pk('pointerup', kx, ky);
+      };
+      if (!imuritMitattu) {
+        imuritMitattu = true;
+        vaite(kplP(lasiPun) === 8,
+              'luukku ' + paiva + ': punaisessa ei ole 8 tomaattia vaan ' + kplP(lasiPun));
+        vaite(kplP(lasiKel) === 0 && kplP(lasiSin) === 0,
+              'luukku ' + paiva + ': keltainen tai sininen ei ole tyhjä alussa');
+        /* ⛔ EI KANTTA. Vanha tehtävä sulki säiliön ja kysyi mitä sinne
+           jäi; P62 poisti sen, koska vastauksen piti olla laskettavissa. */
+        vaite(!sisus.querySelector('.sailio__kansi, .sailio--kiinni'),
+              'luukku ' + paiva + ': säiliön kansi on palannut');
+        vaite(!nappi('Katso uudelleen'),
+              'luukku ' + paiva + ': «Katso uudelleen» on palannut');
+        /* ⚠️ VALINNAT OVAT PIILOSSA, KUNNES SIIRROT ON TEHTY (P62 kohta 6).
+           Ne ovat DOMissa alusta asti, joten näkyvyys on mitattava —
+           olemassaolo ei kerro siitä mitään. */
+        var valImu = (lasiPun.closest('.vuoro') || sisus).querySelector('.valinnat');
+        vaite(valImu && valImu.style.display === 'none',
+              'luukku ' + paiva + ': vastausvalinnat näkyvät jo ennen siirtoja');
+        /* ⚠️ SORMI SAA VIERITTÄÄ: PAINALLUS EI ALOITA VETOA (P60 kohta 4).
+           Veto alkaa vasta 180 ms:n pidon jälkeen, joten heti painalluksen
+           jälkeen ei ole haamua eikä vedossa olevaa tomaattia. ⚠️ Tämä on
+           oma väitteensä, koska kävely siirtää tomaatit napautuksella —
+           ilman tätä painalluksen hetki jäi kokonaan mittaamatta. */
+        var sormi = lasiPun.querySelector('.tomaatti');
+        var rSo = sormi.getBoundingClientRect();
+        sormi.dispatchEvent(new PointerEvent('pointerdown',
+          { bubbles: true, clientX: rSo.left + 4, clientY: rSo.top + 4,
+            pointerType: 'touch', pointerId: 7 }));
+        vaite(!document.querySelector('.tomaatti-haamu')
+              && !sormi.classList.contains('tomaatti--vedossa'),
+              'luukku ' + paiva + ': painallus aloitti vedon heti, eikä sormi voi vierittää');
+        sormi.dispatchEvent(new PointerEvent('pointercancel',
+          { bubbles: true, pointerType: 'touch', pointerId: 7 }));
+        /* ⚠️ OIKEA SÄILIÖ, VÄÄRÄ VUORO (P62 kohta 3). Raahaus siniseen
+           keltaisen vuorolla ei siirrä mitään, ja palaute toistaa sen
+           ohjeen joka on juuri nyt voimassa — ⛔ ei moitetta: lapsi ei
+           tehnyt virhettä vaan ehti edelle. */
+        raahaa(lasiPun.querySelector('.tomaatti'), lasiSin);
+        vaite(kplP(lasiSin) === 0,
+              'luukku ' + paiva + ': tomaatti meni siniseen keltaisen vuorolla');
+        vaite(palI().indexOf('keltaiseen') >= 0,
+              'luukku ' + paiva + ': väärä vuoro ei toistanut voimassa olevaa ohjetta ('
+              + palI() + ')');
+      }
+      /* ⚠️ KIINTIÖN AINOA MITATTAVA HETKI ON TÄMÄ: keltainen on täynnä ja
+         vuoro on jo sinisen. Vastausvaiheessa (kel 3, sin 2) `yrita`
+         kieltäytyy heti vaiheen perusteella, joten silloin ei synny
+         sanomaa jolla kiintiön voisi erottaa väärästä vuorosta. */
+      if (kplP(lasiKel) === 3 && kplP(lasiSin) === 0 && !imuritKiintioMitattu) {
+        imuritKiintioMitattu = true;
+        raahaa(lasiPun.querySelector('.tomaatti'), lasiKel);
+        vaite(kplP(lasiKel) === 3,
+              'luukku ' + paiva + ': keltaiseen mahtui neljäs tomaatti');
+        vaite(palI().indexOf('imi vain kolme') >= 0,
+              'luukku ' + paiva + ': täysi säiliö ei kertonut kiintiöstään (' + palI() + ')');
+      }
+      if (kplP(lasiKel) === 3 && kplP(lasiSin) === 2 && !imuritLoppuMitattu) {
+        imuritLoppuMitattu = true;
+        vaite(kplP(lasiPun) === 3,
+              'luukku ' + paiva + ': punaiseen jäi ' + kplP(lasiPun) + ', ei 3');
+      }
+      var seuraava = lasiPun.querySelector('.tomaatti:not([disabled])');
+      if (seuraava) { seuraava.click(); }
+      setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 260);
       return;
     }
     else if (valinnat.length) {

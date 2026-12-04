@@ -1543,97 +1543,281 @@ TEHTAVAT.kymppi = function (paikka, o, luukku, valmis, apu) {
   });
 };
 
-/* ---------------------------------------------- 6 · täyteimurit */
+/* ---------------------------------------------- 6 · imurisäiliöt */
+/* ⚠️ LAPSI SIIRTAA TOMAATIT ITSE (P62, Marko 4.12.2026). Ennen tata kone
+   imi ne animaationa ja lapsi katsoi: «nykyinen tehtava ei innosta, ja
+   lasku kuullaan vain kerran keskella meininkia, joten sita ei muista».
+   Nyt lasku TAPAHTUU lapsen kadessa, ja vastaus on laskettavissa ruudulta.
+
+   ⛔ POIS JAIVAT: imurianimaatio, harmaa «kiinni mennyt sailio», teksti
+   «Sailio meni kiinni. Mita sinne jai?» (ei ole tarinassa) ja «Katso
+   uudelleen». «Ohita tehtava» (P51, P52) jaa, koska se on kaikissa.
+
+   ⚠️ SAILIOIDEN PAIKAT OVAT KOORDINAATTORIN MITTAAMIA, EIVAT MINUN. Ne
+   ovat osuuksia kuvan `luukku-06-imurit.webp` (1200 x 800) omista
+   mitoista, ja kuva skaalautuu leveyden mukaan — siksi osuus eika pikseli. */
 TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(paikka);
-  var tomaatti = apu.taytteet.filter(function (t) { return t.arvo === 2; })[0];
 
-  var sailio = e('div', 'sailio');
-  var rivi = e('div', 'tomaatit');
-  rivi.setAttribute('role', 'img');
-  sailio.appendChild(rivi);
-  var kansi = e('div', 'sailio__kansi');
-  /* ⚠️ KANSI ON KUVA HETI KUN KUVA ON (P47 C). Siihen asti CSS:n harmaa
-     liukuväri jää voimaan — tehtävä toimii ilman kuvaa, mutta liukuväri ei
-     esitä olevansa esine. Kuva kiinnitetään ALAREUNASTAAN, koska kannen
-     alahuuli liikkuu edellä kun kansi laskeutuu; ylin osa jää piiloon
-     puoliksi suljettuna ja se on tarkoitus. */
-  if (/\.webp$/.test(o.kansikuva || '')) {
-    kansi.style.backgroundImage = 'url("kuvat/' + o.kansikuva + '")';
-    kansi.style.backgroundSize = '100% auto';
-    kansi.style.backgroundPosition = 'bottom center';
-    kansi.style.backgroundRepeat = 'no-repeat';
-  }
-  kansi.setAttribute('aria-hidden', 'true');
-  sailio.appendChild(kansi);
-  paikka.appendChild(sailio);
+  /* Vasemmalta oikealle: punainen = ensimmainen apina (tasta lahdetaan),
+     keltainen = toinen, sininen = kolmas. */
+  var LASIT = [
+    { avain: 'punainen', x1: 0.040, x2: 0.313, sisalla: 'punaisessa säiliössä' },
+    { avain: 'keltainen', x1: 0.368, x2: 0.637, sisalla: 'keltaisessa säiliössä' },
+    { avain: 'sininen', x1: 0.692, x2: 0.961, sisalla: 'sinisessä säiliössä' }
+  ];
+  var LASI_Y1 = 0.555, LASI_Y2 = 0.860;
 
+  var kehys = e('div', 'imurit');
+  var kuva = document.createElement('img');
+  kuva.className = 'imurit__kuva';
+  kuva.src = 'kuvat/' + (o.kuva || 'luukku-06-imurit.webp');
+  kuva.alt = 'Kolme apinaa, kullakin oma läpinäkyvä imurisäiliö.';
+  kehys.appendChild(kuva);
+
+  var lasit = LASIT.map(function (l) {
+    var d = e('div', 'imurit__lasi imurit__lasi--' + l.avain);
+    d.style.left = (l.x1 * 100) + '%';
+    d.style.width = ((l.x2 - l.x1) * 100) + '%';
+    d.style.top = (LASI_Y1 * 100) + '%';
+    d.style.height = ((LASI_Y2 - LASI_Y1) * 100) + '%';
+    d.setAttribute('data-sailio', l.avain);
+    kehys.appendChild(d);
+    return d;
+  });
+  paikka.appendChild(kehys);
+
+  /* Tila: jokaisella tomaatilla on sailio, jossa se juuri nyt on. */
+  var ALKU = o.alku || 8;
+  var IMUT = o.imut || [3, 2];
+  var tomaatit = [];
+  var vaihe = 0;             // 0 = keltaiseen, 1 = siniseen, 2 = vastaus
   var valinnat = e('div', 'valinnat');
   valinnat.style.display = 'none';
-  var nappiRivi = e('div', 'vuoro__apu');
-  var uudestaan = e('button', 'nappi nappi--kevyt', 'Katso uudelleen');
-  uudestaan.type = 'button';
-  uudestaan.addEventListener('click', function () { aja(); });
-  nappiRivi.appendChild(uudestaan);
 
-  function aja() {
-    sailio.classList.remove('sailio--kiinni');
-    rivi.innerHTML = '';
-    for (var k = 0; k < o.alku; k++) {
-      var t = e('span', 'tomaatti');
-      t.appendChild(tayteKuva(tomaatti, 30));
-      rivi.appendChild(t);
-    }
-    rivi.setAttribute('aria-label', o.alku + ' tomaattia');
-    kerro(palaute, 'Ensimmäinen apina imi ' + o.alku + ' tomaattia.');
-    var vietyja = 0, i = 0;
-    function imu() {
-      if (i >= o.imut.length) {
-        // ⚠️ KANSI PÄÄLLE. Jos jäljelle jääneet jäävät näkyviin, vastauksen
-        // voi lukea suoraan kuvasta eikä tehtävää ole.
-        sailio.classList.add('sailio--kiinni');
-        kerro(palaute, 'Säiliö meni kiinni. Mitä sinne jäi?');
-        valinnat.style.display = '';
-        return;
-      }
-      var maara = o.imut[i];
-      kerro(palaute, (i === 0 ? 'Toinen' : 'Kolmas') + ' apina imi niistä ' + maara + '.');
-      var kaikki = rivi.querySelectorAll('.tomaatti');
-      for (var k = 0; k < maara; k++) {
-        (function (solmu) {
-          setTimeout(function () { if (solmu) solmu.classList.add('tomaatti--viety'); }, k * 200);
-        })(kaikki[vietyja + k]);
-      }
-      vietyja += maara;
-      i++;
-      setTimeout(imu, maara * 200 + 1000);
-    }
-    setTimeout(imu, 1200);
+  function kohde() { return vaihe === 0 ? 1 : (vaihe === 1 ? 2 : -1); }
+  function maaraSailiossa(i) {
+    return tomaatit.filter(function (t) { return t.sailio === i; }).length;
   }
 
-  o.valinnat.forEach(function (luku) {
-    var n = e('button', 'valinta', String(luku));
-    n.type = 'button';
+  /* ⚠️ TEKSTI TULEE TASTA, EI KAHDESTA PAIKASTA. Sama lause on myos
+     aanitiedoston sisalto (P62 kohta 8), joten se saa olla vain yhdessa
+     paikassa — muuten aani ja ruutu alkavat kertoa eri asiaa. */
+  var OHJEET = [
+    'Toinen apina imee kolme tomaattia. Siirrä ne keltaiseen säiliöön.',
+    'Kolmas apina imee kaksi tomaattia. Siirrä ne siniseen säiliöön.',
+    'Ensimmäinen apina vilkaisee säiliöönsä. Montako tomaattia sinne jäi?'
+  ];
+  var TAYNNA = [
+    'Toinen apina imi vain kolme.',
+    'Kolmas apina imi vain kaksi.'
+  ];
+
+  function ohje() {
+    kerro(palaute, OHJEET[vaihe]);
+    /* Aani soi vaiheen alussa, kun aani on paalla. Puuttuva tiedosto on
+       hiljaisuus: tehtava toimii ennen kuin Marko on aanittanyt ne. */
+    if (apu.soitaOhje) apu.soitaOhje('tehtava-06-' + (vaihe + 1));
+    lasit.forEach(function (d, i) {
+      d.classList.toggle('imurit__lasi--kohde', i === kohde());
+    });
+  }
+
+  function paivitaKohteet() {
+    var k = kohde();
+    lasit.forEach(function (d, i) {
+      d.classList.toggle('imurit__lasi--kohde',
+                         i === k && maaraSailiossa(i) < IMUT[vaihe]);
+      d.classList.toggle('imurit__lasi--tayteen',
+                         i === k && maaraSailiossa(i) >= IMUT[vaihe]);
+    });
+  }
+
+  function siirra(t, mihin) {
+    t.sailio = mihin;
+    lasit[mihin].appendChild(t.nappi);
+    t.nappi.setAttribute('aria-label', 'Tomaatti ' + LASIT[mihin].sisalla);
+  }
+
+  /* ⚠️ TORJUTTU TOMAATTI LIUKUU TAKAISIN JA SANOO MIKSI. ⛔ Ei moitetta
+     eika punaista: lapsi ei tehnyt virhetta, vaan sailio on taynna. */
+  function torju(t, viesti) {
+    t.nappi.classList.remove('tomaatti--takaisin');
+    void t.nappi.offsetWidth;
+    t.nappi.classList.add('tomaatti--takaisin');
+    kerro(palaute, viesti);
+  }
+
+  /* Siirtoyritys: tomaatti `t` sailioon `mihin`. Palauttaa onnistuiko.
+
+     ⚠️ NELJA LOPPUA, EI KAHTA. «Keltainen ei ota enempaa» (P62 kohta 3)
+     tapahtuu vasta SEN JALKEEN kun vaihe on jo vaihtunut, joten ehto ei
+     voi olla sidottu vaiheeseen — se on sidottu SAILION omaan kiintioon.
+     📐 Ensimmainen versioni vaikeni tassa kokonaan: kolmannen tomaatin
+     jalkeen vaihe vaihtui siniseen, ja keltaiseen pudotettu nelja
+     palautui ilman sanaakaan. */
+  function yrita(t, mihin) {
+    if (vaihe > 1) return false;                 // vastausvaihe: ei siirtoja
+    if (mihin < 1 || mihin > 2) return false;    // punaiseen ei palata
+    if (t.sailio === mihin) return false;        // jo perilla
+    if (maaraSailiossa(mihin) >= IMUT[mihin - 1]) {
+      torju(t, TAYNNA[mihin - 1]);
+      return false;
+    }
+    if (mihin !== kohde()) {                     // oikea sailio, vaara vuoro
+      torju(t, OHJEET[vaihe]);
+      return false;
+    }
+    siirra(t, mihin);
+    if (maaraSailiossa(mihin) >= IMUT[vaihe]) seuraavaVaihe();
+    else paivitaKohteet();
+    return true;
+  }
+
+  function seuraavaVaihe() {
+    vaihe++;
+    paivitaKohteet();
+    if (vaihe <= 1) { ohje(); return; }
+    /* Vaihe 3: tomaatit jaavat NAKYVIIN, jotta lapsi voi laskea ne.
+       ⛔ Ala sulje saliota: se oli juuri se kohta, jossa vanha tehtava
+       pyysi muistamaan sen minka se oli piilottanut. */
+    lasit.forEach(function (d) {
+      d.classList.remove('imurit__lasi--kohde', 'imurit__lasi--tayteen');
+    });
+    paataVeto();
+    tomaatit.forEach(function (t) { t.nappi.disabled = true; });
+    ohje();
+    valinnat.style.display = '';
+    vierita(valinnat, 'nearest');
+  }
+
+  /* ---- raahaus ja napautus, sama kuvio kuin luukussa 4 ----
+     ⚠️ PITOVIIVE EIKA `touch-action:none`: sivu saa vieria sormella,
+     kunnes veto on OIKEASTI alkanut (P60 kohta 4). */
+  var PITO = 180, KYNNYS = 6;
+  var veto = null, vedettiin = 0;
+
+  function paataVeto() {
+    if (!veto) return;
+    if (veto.ajastin) clearTimeout(veto.ajastin);
+    if (veto.haamu && veto.haamu.parentNode) {
+      veto.haamu.parentNode.removeChild(veto.haamu);
+    }
+    if (veto.t) veto.t.nappi.classList.remove('tomaatti--vedossa');
+    veto = null;
+    paivitaKohteet();
+  }
+
+  function aloitaVeto() {
+    if (!veto || veto.alkoi) return;
+    veto.alkoi = true;
+    veto.t.nappi.classList.add('tomaatti--vedossa');
+    var haamu = e('div', 'tomaatti-haamu');
+    haamu.appendChild(tomaattiKuva());
+    document.body.appendChild(haamu);
+    veto.haamu = haamu;
+    haamu.style.left = veto.x + 'px';
+    haamu.style.top = veto.y + 'px';
+  }
+
+  kehys.addEventListener('touchmove', function (ev) {
+    if (veto && veto.alkoi) ev.preventDefault();
+  }, { passive: false });
+
+  function tomaattiKuva() {
+    var i = document.createElement('img');
+    i.src = 'kuvat/' + (o.tomaattikuva || 'tomaatti.webp');
+    i.alt = '';
+    return i;
+  }
+
+  function kytke(t) {
+    var n = t.nappi;
+    n.addEventListener('pointerdown', function (ev) {
+      if (n.disabled) return;
+      if (veto) paataVeto();
+      veto = { t: t, x: ev.clientX, y: ev.clientY,
+               alkuX: ev.clientX, alkuY: ev.clientY, alkoi: false,
+               hiiri: ev.pointerType === 'mouse' };
+      try { n.setPointerCapture(ev.pointerId); } catch (x) {}
+      if (!veto.hiiri) {
+        veto.ajastin = setTimeout(function () {
+          if (veto) { veto.ajastin = null; aloitaVeto(); }
+        }, PITO);
+      }
+    });
+    n.addEventListener('pointermove', function (ev) {
+      if (!veto) return;
+      veto.x = ev.clientX; veto.y = ev.clientY;
+      if (!veto.alkoi) {
+        var matka = Math.abs(ev.clientX - veto.alkuX)
+                  + Math.abs(ev.clientY - veto.alkuY);
+        if (veto.hiiri && matka > KYNNYS) aloitaVeto();
+        else if (!veto.hiiri && matka > KYNNYS && veto.ajastin) { paataVeto(); return; }
+        else return;
+      }
+      veto.haamu.style.left = veto.x + 'px';
+      veto.haamu.style.top = veto.y + 'px';
+      var alla = document.elementFromPoint(veto.x, veto.y);
+      var lasi = alla ? alla.closest('.imurit__lasi') : null;
+      lasit.forEach(function (d, i) {
+        d.classList.toggle('imurit__lasi--kohde', d === lasi || i === kohde());
+      });
+    });
+    n.addEventListener('pointerup', function (ev) {
+      if (!veto) return;
+      var oliVeto = veto.alkoi, x = ev.clientX, y = ev.clientY, oma = veto.t;
+      paataVeto();                       // haamu pois ENNEN osumatestia
+      if (!oliVeto) return;
+      vedettiin = Date.now();
+      var alla = document.elementFromPoint(x, y);
+      var lasi = alla ? alla.closest('.imurit__lasi') : null;
+      if (!lasi) return;                 // ei moitetta: tomaatti jaa paikalleen
+      yrita(oma, lasit.indexOf(lasi));
+    });
+    n.addEventListener('pointercancel', paataVeto);
+    /* ⚠️ NAPAUTUS JAA RAAHAUKSEN RINNALLE (Marko 30.11.2026). Se on ainoa
+       reitti nappaimistolla ja ruudunlukijalla. */
     n.addEventListener('click', function () {
+      if (Date.now() - vedettiin < 400) return;
+      if (n.disabled) return;
+      yrita(t, kohde());
+    });
+  }
+
+  /* ---- alkutila: 8 tomaattia punaisessa, kaksi neljan rivia ---- */
+  for (var i = 0; i < ALKU; i++) {
+    var n = e('button', 'tomaatti');
+    n.type = 'button';
+    n.appendChild(tomaattiKuva());
+    var t = { nappi: n, sailio: 0 };
+    tomaatit.push(t);
+    lasit[0].appendChild(n);
+    n.setAttribute('aria-label', 'Tomaatti punaisessa säiliössä');
+    kytke(t);
+  }
+  lasit[0].setAttribute('role', 'group');
+  lasit[0].setAttribute('aria-label', ALKU + ' tomaattia punaisessa säiliössä');
+
+  o.valinnat.forEach(function (luku) {
+    var vn = e('button', 'valinta', String(luku));
+    vn.type = 'button';
+    vn.addEventListener('click', function () {
       Array.prototype.slice.call(valinnat.children).forEach(function (x) {
         x.classList.remove('valinta--valittu');
       });
-      n.classList.add('valinta--valittu');
-      /* ⚠️ KANSI AUKI VASTAUKSEN JÄLKEEN. Kansi suljettiin, jottei vastausta
-         voi lukea kuvasta — mutta se jäi kiinni myös vastauksen jälkeen, eikä
-         lapsi nähnyt koskaan, mitä säiliöön jäi. Tarina jatkui suoraan
-         sanoilla «KOLME?!». Nyt kansi aukeaa ensin, ja vasta sitten jatketaan. */
+      vn.classList.add('valinta--valittu');
       valinnat.style.display = 'none';
-      sailio.classList.remove('sailio--kiinni');
       // Ei arviota: tarinan oma vastaus tulee seuraavassa osassa.
       kerro(palaute, 'Katsotaan, mitä apina sanoo.', true);
       setTimeout(function () { valmis('Vastasit ' + luku + '.'); }, 2000);
     });
-    valinnat.appendChild(n);
+    valinnat.appendChild(vn);
   });
   paikka.appendChild(valinnat);
-  paikka.appendChild(nappiRivi);
-  aja();
+
+  paivitaKohteet();
+  ohje();
 };
 
 /* ---------------------------------------------- 7 · puuttuvat päivät */

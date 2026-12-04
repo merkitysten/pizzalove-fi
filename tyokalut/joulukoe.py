@@ -152,6 +152,9 @@ def arkkikoe(t):
     return virheet
 
 
+_PUUTTUU = object()   # «ei ole» ja «en tieda» eivat saa nayttaa samalta
+
+
 def osa1():
     virheet = []
     aja = [sys.executable, os.path.join(TANNE, 'tarina.py'), '--vain-tarkista']
@@ -308,6 +311,48 @@ def osa1():
             if "'Jatka'" not in runko:
                 virheet.append('lisatehtavat (P57): %s — «Jatka»-nappia ei '
                                'rakenneta' % nimi)
+
+    # ⚠️ KAANNOKSEN LAHDE EI SAA VANHENTUA HILJAA (C25:n sopimus).
+    # `tehtavat-en.json` on kaantavan Clauden tyopoyta: `fi` on lahdeteksti
+    # ja `en` taytetaan. Kun suomen tekstia muutetaan, lahde jaa vanhaksi
+    # eika mikaan kerro siita — ja kaantaja kaantaa tekstin jota ei enaa
+    # ole. 📐 Loytyi P62:ssa: yksi vanhentunut rivi, ja se oli oma.
+    # ⛔ EI tarkista `en`-kentan sisaltoa: kaannos on kaantajan tyota.
+    try:
+        import json as _json
+        _polut = [os.path.join(TANNE, '..', 'sisalto', 'tarina', n)
+                  for n in ('tehtavat-en.json', 'tehtavat.json')]
+        with open(_polut[0], encoding='utf-8') as _t:
+            _en = _json.load(_t)['tekstit']
+        with open(_polut[1], encoding='utf-8') as _t:
+            _fi = _json.load(_t)
+    except Exception as _virhe:                       # noqa: BLE001
+        virheet.append('kaannoksen lahde: tiedostoa ei voi lukea (%s)' % _virhe)
+    else:
+        def _hae(o, polku):
+            for osa in polku.split('.'):
+                if isinstance(o, list):
+                    try:
+                        o = o[int(osa)]
+                    except (ValueError, IndexError):
+                        return _PUUTTUU
+                elif isinstance(o, dict):
+                    if osa not in o:
+                        return _PUUTTUU
+                    o = o[osa]
+                else:
+                    return _PUUTTUU
+            return o
+        for _polku, _arvo in _en.items():
+            _nyt = _hae(_fi, _polku)
+            if _nyt is _PUUTTUU:
+                virheet.append('kaannoksen lahde: %s ei ole enaa '
+                               'tehtavat.json:issa' % _polku)
+            elif _nyt != _arvo.get('fi'):
+                virheet.append('kaannoksen lahde vanhentunut: %s\n'
+                               '      tehtavat-en.json: %r\n'
+                               '      tehtavat.json:    %r'
+                               % (_polku, _arvo.get('fi'), _nyt))
 
     print('Osa 1 · data: %s' % ('🔴' if virheet else 'OK'))
     for v in virheet:
@@ -597,15 +642,44 @@ MUTAATIOT = [
     #    juuri se luukku josta han puhui. Kaksi mutaatiota: veto ei ala
     #    liikkeesta, ja veto alkaa jo painalluksesta — jalkimmainen olisi
     #    korjaus joka rikkoo palarivin vierityksen.
+    # ⚠️ ANKKURIT OVAT TEHTAVAKOHTAISIA, KOSKA RAAHAUKSEN YDIN ON NYT
+    # KAHDESSA TEHTAVASSA (luukku 4: palat, luukku 6: tomaatit). Pelkka
+    # `if (veto.hiiri && matka > KYNNYS)` osuu molempiin, ja ankkurivahti
+    # huusi siita heti kun luukku 6 syntyi — se teki tyonsa. Toteutukset
+    # EIVAT ole samat (eri haamu, eri pudotus, luukku 4 valttaa
+    # uudelleenpiirron kesken vedon), joten niita ei yhdenmukaistettu;
+    # sen sijaan kummallakin on oma vartijansa.
     ('luukussa 4 ei voi raahata',
      'tehtavat.js',
-     'if (veto.hiiri && matka > KYNNYS) aloitaVeto();',
-     'if (false && matka > KYNNYS) aloitaVeto();'),
+     '        // sormi lahtee liikkeelle ennen sita, kyse oli vierityksesta.\n'
+     '        if (veto.hiiri && matka > KYNNYS) aloitaVeto();',
+     '        // sormi lahtee liikkeelle ennen sita, kyse oli vierityksesta.\n'
+     '        if (false && matka > KYNNYS) aloitaVeto();'),
 
     ('luukussa 4 painallus aloittaa vedon',
      'tehtavat.js',
-     '      if (!veto.hiiri) {\n        veto.ajastin = setTimeout(',
-     '      aloitaVeto();\n      if (!veto.hiiri) {\n        veto.ajastin = setTimeout('),
+     '      try { nappi.setPointerCapture(ev.pointerId); } catch (x) {}\n'
+     '      if (!veto.hiiri) {',
+     '      try { nappi.setPointerCapture(ev.pointerId); } catch (x) {}\n'
+     '      aloitaVeto();\n      if (!veto.hiiri) {'),
+
+    ('luukussa 6 ei voi raahata',
+     'tehtavat.js',
+     '      if (!veto.alkoi) {\n'
+     '        var matka = Math.abs(ev.clientX - veto.alkuX)\n'
+     '                  + Math.abs(ev.clientY - veto.alkuY);\n'
+     '        if (veto.hiiri && matka > KYNNYS) aloitaVeto();',
+     '      if (!veto.alkoi) {\n'
+     '        var matka = Math.abs(ev.clientX - veto.alkuX)\n'
+     '                  + Math.abs(ev.clientY - veto.alkuY);\n'
+     '        if (false && matka > KYNNYS) aloitaVeto();'),
+
+    ('luukussa 6 painallus aloittaa vedon',
+     'tehtavat.js',
+     '      try { n.setPointerCapture(ev.pointerId); } catch (x) {}\n'
+     '      if (!veto.hiiri) {',
+     '      try { n.setPointerCapture(ev.pointerId); } catch (x) {}\n'
+     '      aloitaVeto();\n      if (!veto.hiiri) {'),
 
     # P47 (3.12.2026): luukkujen 7 ja 8 kuvat kytkettiin, ja ilman naita
     # mutaatioita uudet vaitteet olisivat vaitteita joita ei ole koeteltu.
@@ -664,6 +738,32 @@ MUTAATIOT = [
      'kalenteri.css',
      '.luukku--koettu::before{inset:12%;background:rgba(255,198,92,.9);',
      '.luukku--koettu::before{inset:26%;background:rgba(255,198,92,.9);'),
+
+    # P62 (Marko 4.12.2026): luukku 6 oli muistitehtava — sailio suljettiin
+    # ja lapselta kysyttiin mita sinne jai. Nyt lapsi siirtaa tomaatit itse
+    # ja vastaus on laskettavissa ruudulta.
+    # ⚠️ NELJA MUTAATIOTA, KOSKA VAITTEITA ON NELJA ERI ASIASTA.
+    ('luukun 6 keltaiseen mahtuu neljas tomaatti',
+     'tehtavat.js',
+     '    if (maaraSailiossa(mihin) >= IMUT[mihin - 1]) {',
+     '    if (false) {'),
+
+    ('luukun 6 tomaatti menee siniseen keltaisen vuorolla',
+     'tehtavat.js',
+     '    if (mihin !== kohde()) {                     // oikea sailio, vaara vuoro',
+     '    if (false) {'),
+
+    ('luukun 6 vastausvalinnat nakyvat jo ennen siirtoja',
+     'tehtavat.js',
+     "  var valinnat = e('div', 'valinnat');\n  valinnat.style.display = 'none';",
+     "  var valinnat = e('div', 'valinnat');"),
+
+    # ⛔ Torjuttu tomaatti ei saa moittia: sailio on taynna, lapsi ei
+    # tehnyt virhetta. Palautteen on toistettava voimassa oleva ohje.
+    ('luukun 6 vaara vuoro moittii lasta',
+     'tehtavat.js',
+     '      torju(t, OHJEET[vaihe]);',
+     "      torju(t, 'Vaarin!');"),
 
     # P50 kohta 2 (Marko 3.12.2026): koottu pizza oli yhtenainen kuva,
     # eika lapsi nahnyt mista paloista han sen kokosi.

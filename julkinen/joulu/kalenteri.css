@@ -1277,20 +1277,70 @@ body{
 .vertailu .valmispizza__lasku{color:#6d6358}
 .toive__arvo{text-align:center;margin-top:9px;font-weight:800;font-size:15px}
 
-/* ---------- luukku 6: imurit ---------- */
-.sailio{position:relative;margin-top:12px;border:2px solid #cfc6b6;border-radius:12px;
-  background:#f7f2e8;padding:12px;min-height:84px;overflow:hidden}
-.tomaatit{display:flex;gap:8px;flex-wrap:wrap;min-height:34px}
-.tomaatti{width:30px;height:30px;line-height:0;
-  transition:opacity .45s ease, transform .45s ease}
-.tomaatti .tayte__kuva{width:30px;height:30px}
-.tomaatti--viety{opacity:0;transform:translateY(-20px) scale(.4)}
-/* ⚠️ KANSI PEITTÄÄ LOPPUTULOKSEN. Jos jäljelle jääneet jäävät näkyviin,
-   lapsen ei tarvitse päätellä mitään. */
-.sailio__kansi{position:absolute;left:0;right:0;top:0;bottom:100%;
-  background:linear-gradient(#b9ae9c,#8e8373);transition:bottom .55s ease}
-.sailio--kiinni .sailio__kansi{bottom:0}
-@media (prefers-reduced-motion: reduce){ .sailio__kansi{transition:none} }
+/* ---------- luukku 6: imurisäiliöt (P62, Marko 4.12.2026) ---------- */
+/* ⚠️ LAPSI SIIRTÄÄ TOMAATIT ITSE. Ennen tätä kone imi ne animaationa ja
+   lapsi vain katsoi — Marko: «nykyinen tehtävä ei innosta, ja lasku
+   kuullaan vain kerran keskellä meininkiä, joten sitä ei muista».
+   Säiliöiden paikat ovat KOORDINAATTORIN mittaamia osuuksia kuvan
+   `luukku-06-imurit.webp` (1200 × 800) omista mitoista, ja ne tulevat
+   JS:stä muuttujina — ⛔ älä kirjoita niitä tänne toiseen kertaan. */
+/* ⚠️ KUVA LEVEAKSI REUNASTA REUNAAN. Tehtavan kayttokelpoisuus on
+   KIINNI KUVAN LEVEYDESTA: lasisailio on 27,3 % kuvan leveydesta, ja
+   siihen mahtuu nelja tomaattia rinnakkain. 📐 Mitattu 360 px:n
+   puhelimella: arkin sisus on 336 px, mutta `.vuoro`n ja `.sisus`in
+   pehmusteet veivat siita 66 px — kuva oli 270 px ja lasi 73,7 px.
+   Negatiiviset marginaalit ottavat ne takaisin, jolloin tomaatti kasvaa
+   18 px -> 23 px. ⛔ Ala palauta pehmustetta: se maksetaan suoraan
+   lapsen sormesta. */
+.imurit{position:relative;margin:12px -32px 0;line-height:0}
+@media (min-width: 560px){ .imurit{margin-left:0;margin-right:0} }
+.imurit__kuva{display:block;width:100%;height:auto;border-radius:12px}
+/* `wrap-reverse` + `flex-end`: tomaatit kertyvat lasin POHJALLE, kuten
+   ne tekisivat oikeassakin sailiossa. */
+.imurit__lasi{position:absolute;display:flex;flex-wrap:wrap-reverse;
+  align-content:flex-start;justify-content:flex-start;align-items:center;
+  border-radius:6px;transition:box-shadow .2s ease}
+/* Kohde kertoo mihin tomaatti on menossa. ⛔ Ei vihreää: se lukisi
+   oikeaksi vastaukseksi, eikä tässä ole vielä vastattu mitään. */
+.imurit__lasi--kohde{box-shadow:inset 0 0 0 3px rgba(255,236,190,.95),
+  0 0 12px 3px rgba(255,220,150,.55)}
+.imurit__lasi--tayteen{box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+/* ⚠️ SORMEN KOKO RATKAISEE, EI KUVAN. Nappi on vähintään 36 px myös
+   silloin kun tomaatin kuva on pienempi (P62 kohta 9); kuva skaalautuu
+   säiliön leveyden mukaan, mutta kosketusala ei mene sen alle. */
+/* ⚠️ KOSKETUSALA ON RUUDUN OMA, EI KUVAN. Nappi tayttaa oman ruutunsa
+   lasissa (nelja rinnakkain, kaksi rivia), ja tomaatin kuva istuu sen
+   keskella. Nain sormelle jaa koko ruutu vaikka kuva olisi pienempi.
+   ⚠️ TASSA ON MITATTU RISTIRIITA P62:n sisalla: kohta 2 pyytaa neljan
+   riveja lasin sisaan, kohta 9 vahintaan 36 px:n tomaatteja. 360 px:n
+   puhelimella lasi on 92 x 68 px, joten nelja rinnakkain on 23 px — 36
+   px nelja rinnakkain vaatisi 150 px:n lasin eli 550 px:n kuvan. Nelja
+   rivissa voitti, koska se on se mika auttaa laskemaan; korkeutta
+   kosketusalalla on 34 px. Ks. 45_P62_tehty_Codelta.md. */
+.tomaatti{width:25%;height:50%;border:0;padding:0;background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .35s ease, opacity .35s ease}
+.tomaatti img{display:block;width:84%;height:84%;object-fit:contain;
+  pointer-events:none}
+.tomaatti:disabled{cursor:default}
+.tomaatti:focus-visible{outline:3px solid rgba(255,255,255,.9);outline-offset:2px;
+  border-radius:50%}
+.tomaatti--vedossa{opacity:.35}
+/* Torjuttu tomaatti nytkähtää takaisin: «keltainen ei ota enempää». */
+.tomaatti--takaisin{animation:tomaattiTakaisin .45s ease}
+@keyframes tomaattiTakaisin{
+  0%{transform:translateY(-18px) scale(1.1)}
+  60%{transform:translateY(3px) scale(.96)}
+  100%{transform:none}
+}
+.tomaatti-haamu{position:fixed;z-index:60;width:44px;height:44px;
+  transform:translate(-50%,-50%);pointer-events:none}
+.tomaatti-haamu img{display:block;width:100%;height:100%;object-fit:contain}
+@media (prefers-reduced-motion: reduce){
+  .tomaatti,.imurit__lasi{transition:none}
+  .tomaatti--takaisin{animation:none}
+}
 
 /* ---------- luukku 7: siivouslista (P53) ---------- */
 /* ⚠️ VAAKAREPEAMA, PUOLIKKAAT PAALLEKKAIN (Marko 3.12.2026: «looginen
