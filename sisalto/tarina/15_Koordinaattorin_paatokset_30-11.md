@@ -619,6 +619,18 @@ Marko: nykyinen tehtävä ei innosta, ja lasku kuullaan vain kerran keskellä me
 - Luukun 2 «salaista joulureseptiä» jää: jo äänitetty, ja sana toimii lauseessa kuvauksena.
 - Huom.: Marko on muokannut luukkujen 6 ja 7 tekstejä lukukäsikirjoituksessa 4.12.; `kasikirjoitus.md` synkronoidaan niistä äänitysten jälkeen kuten aiemmin.
 
+**P66. Luukun 6 tehtävä: lasku muodostuu lapsen siirroista, lapsi laskee itse (Marko 4.12. klo 22.53 ja 23.36). Täydentää ja osin korvaa P62:n kohdat 3–6. Code ennen 6.12.**
+Marko testasi puhelimella: siirtäminen on «putkimaista» (säiliö ottaa automaattisesti vain kolme), tomaatteja ei saa takaisin, ja lopun luvun painaminen jää irralliseksi: mitä numeroa pitää painaa ja miksi.
+1. **Lasku rakentuu ruudulle toiminnasta.** Kuvan alla yksi rivi isolla: alussa **8** (tomaatit punaisessa säiliössä). Kun keltainen on hyväksytty, rivi jatkuu **8 − 3**; kun sininen on hyväksytty, **8 − 3 − 2**; lopuksi **8 − 3 − 2 = ▢**. Lapsen valitsema luku tulee laatikkoon: **8 − 3 − 2 = 3**. Rivi on tekstiä (ei kuvitusta), kalenterin fontilla ja tummalla värillä, miinusmerkki aito − ja välit molemmin puolin.
+2. **Ei automaattista rajaa.** Lapsi saa siirtää keltaiseen niin monta tomaattia kuin haluaa (veto tai napautus). **Takaisin voi siirtää:** säiliössä olevan tomaatin napautus tai veto palauttaa sen punaiseen säiliöön.
+3. **Valmis-nappi** (päänappi, kultainen pilleri) säiliön alla. Jos keltaisessa on 3: rivi jatkuu «− 3» ja ohje vaihtuu vaiheeseen 2. Jos ei: kertoja/teksti lempeästi «Toinen apina imi kolme. Laske vielä.» ja tomaatit jäävät paikoilleen; ei punaista, ei väärin-merkintää. Sininen samoin («Kolmas apina imi kaksi. Laske vielä.»). Hyväksytyn säiliön tomaatit eivät enää liiku.
+4. **Vaihe 3.** Ohje ja ääni `tehtava-06-3` («Ensimmäinen apina vilkaisee säiliöönsä. Montako tomaattia sinne jäi?»). Valinnat 0–8; valittu luku ilmestyy laatikkoon. Kuittaus: «Vastasit N.» Laskua ei arvioida oikeaksi tai vääräksi; tarina jatkuu «KOLME?!».
+5. **Pois:** kultainen kehys keltaisen säiliön ympärillä (koodilla piirretty korostus; ohje sanoo värin, P47) ja automaattinen kolmen raja.
+6. **Asettelu:** tehtäväkuva ei saa ylittää kortin reunoja (`max-width:100%`, sama sisennys kuin kortin tekstillä). Kuva, laskurivi, Valmis-nappi ja Ohita tehtävä mahtuvat 360 × 640 -ruutuun (P60).
+7. **Tarinateksti:** puhelimessa näkyi vielä vanha teksti («varastostaan», «Kolmas imi vielä kaksi»). Aja `tarina.py` ja `rakenna.py`: `kasikirjoitus.md` on päivitetty äänitteen mukaiseksi (commit ed03119).
+8. Äänet `tehtava-06-1`…`-3` ovat repossa; kohdan 3 «Laske vielä» -lauseille ei ole ääntä, ne näkyvät tekstinä.
+- Markon sivuhuomio (23.36): «etsi kuvasta virheet» voisi olla hauska värityksen lomaan, mutta ei ole tavoitteemme. Ei toteuteta.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
