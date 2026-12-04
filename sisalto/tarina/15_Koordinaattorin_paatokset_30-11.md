@@ -631,6 +631,13 @@ Marko testasi puhelimella: siirtäminen on «putkimaista» (säiliö ottaa autom
 8. Äänet `tehtava-06-1`…`-3` ovat repossa; kohdan 3 «Laske vielä» -lauseille ei ole ääntä, ne näkyvät tekstinä.
 - Markon sivuhuomio (23.36): «etsi kuvasta virheet» voisi olla hauska värityksen lomaan, mutta ei ole tavoitteemme. Ei toteuteta.
 
+**P67. Värityskuvien anatomiavirheet korjataan (Marko 4.12. klo 23.36: luukun 3 värityskuvassa apinalla kolme kättä ja laatikolla liikaa jalkoja).**
+- **Värityskuva 3:** Bassolla nyt kaksi kättä (leuassa ja Poksin kannella), Poksilla kaksi jalkaa.
+- **Värityskuva 7** (koordinaattorin tarkistus samalla): Kannelta sydän pois (P59), Bassolla kaksi jalkaa ja kaksi kenkää (oli yksi).
+- `iso`, `esikatselu`, `pdf` julkinen ja docs; `_tyotiedostot/varityskuvat/`; `varitys-03_some.jpg` ja `varitys-07_some.jpg` (somekuva 3 oli vielä vanhassa «#3» -muodossa). Vanhat `vanhat_versiot/varitys_03_vanha_kolme_katta/` ja `…_07_vanha_kansilla_sydan/`.
+- **Sääntö jatkoon:** jokainen värityskuva ja jaksokuva tarkistetaan ennen julkaisua: kädet, jalat ja kengät lasketaan jokaiselta hahmolta, ja hahmojen tuntomerkit (Poksi sydän, Kansi ilman sydäntä, Loota pizzapalamerkki, Pahvi paikat) täsmäävät.
+- Markon ajatus «etsi kuvasta virheet» -tehtävästä: ei toteuteta (ei tavoitteemme).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
