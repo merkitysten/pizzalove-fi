@@ -1604,12 +1604,46 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
   var IMUT = o.imut || [3, 2];
   var tomaatit = [];
   var vaihe = 0;             // 0 = keltaiseen, 1 = siniseen, 2 = vastaus
+  var hyvaksytty = [false, false];   // keltainen, sininen
+  var vastaus = null;
   var valinnat = e('div', 'valinnat');
   valinnat.style.display = 'none';
 
   function kohde() { return vaihe === 0 ? 1 : (vaihe === 1 ? 2 : -1); }
   function maaraSailiossa(i) {
     return tomaatit.filter(function (t) { return t.sailio === i; }).length;
+  }
+
+  /* ⚠️ LASKU RAKENTUU RUUDULLE LAPSEN SIIRROISTA (P66 kohta 1, Marko
+     4.12.2026 klo 22.53). Marko testasi puhelimella: «lopun luvun
+     painaminen jaa irralliseksi: mita numeroa pitaa painaa ja miksi».
+     Nyt rivi kasvaa joka hyvaksynnasta: 8 → 8 − 3 → 8 − 3 − 2 →
+     8 − 3 − 2 = ▢ → 8 − 3 − 2 = 3.
+     ⚠️ RIVI JOHDETAAN TILASTA JOKA KERTA, EI KOOTA PALASISTA. Jos rivia
+     kasvatettaisiin lisaamalla tekstia, «takaisin siirto» (kohta 2)
+     vaatisi oman purkunsa — ja kaksi kirjanpitoa samasta luvusta ajautuu
+     erilleen. ⛔ Ala tee tasta `+=`-rakennetta.
+     ⚠️ MIINUS ON U+2212 (−), EI TAVUVIIVA. Marko: «miinusmerkki aito −
+     ja valit molemmin puolin». */
+  var laskurivi = e('div', 'imurit__lasku');
+  laskurivi.setAttribute('aria-live', 'polite');
+  paikka.appendChild(laskurivi);
+
+  function piirraLasku() {
+    laskurivi.textContent = '';
+    var teksti = String(ALKU);
+    for (var i = 0; i < 2; i++) if (hyvaksytty[i]) teksti += ' − ' + IMUT[i];
+    if (vaihe > 1) teksti += ' = ';
+    laskurivi.appendChild(document.createTextNode(teksti));
+    if (vaihe > 1) {
+      /* Tyhja paikka on ALLEVIIVAUS, ei laatikko eika symbolimerkki:
+         tyylisaanto 3 kieltaa valmiit symbolit, ja piirretty laatikko
+         olisi koodilla piirrettya grafiikkaa (P47). Tama on typografiaa
+         kuten aukko tehtavamonisteessa. */
+      var aukko = e('span', 'imurit__aukko', vastaus === null ? '' : String(vastaus));
+      if (vastaus !== null) aukko.classList.add('imurit__aukko--tayttyi');
+      laskurivi.appendChild(aukko);
+    }
   }
 
   /* ⚠️ TEKSTI TULEE TASTA, EI KAHDESTA PAIKASTA. Sama lause on myos
@@ -1620,9 +1654,13 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
     'Kolmas apina imee kaksi tomaattia. Siirrä ne siniseen säiliöön.',
     'Ensimmäinen apina vilkaisee säiliöönsä. Montako tomaattia sinne jäi?'
   ];
-  var TAYNNA = [
-    'Toinen apina imi vain kolme.',
-    'Kolmas apina imi vain kaksi.'
+  /* ⚠️ «Laske viela», EI «imi vain kolme» (P66 kohta 3). Nama lauseet
+     EIVAT ole aanitettyja (kohta 8), ja ne nakyvat vain tekstina.
+     ⛔ Ei punaista, ei «vaarin»: lapsi ei tehnyt virhetta vaan on kesken.
+     Tomaatit jaavat paikoilleen. */
+  var VIELA = [
+    'Toinen apina imi kolme. Laske vielä.',
+    'Kolmas apina imi kaksi. Laske vielä.'
   ];
 
   function ohje() {
@@ -1630,19 +1668,6 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
     /* Aani soi vaiheen alussa, kun aani on paalla. Puuttuva tiedosto on
        hiljaisuus: tehtava toimii ennen kuin Marko on aanittanyt ne. */
     if (apu.soitaOhje) apu.soitaOhje('tehtava-06-' + (vaihe + 1));
-    lasit.forEach(function (d, i) {
-      d.classList.toggle('imurit__lasi--kohde', i === kohde());
-    });
-  }
-
-  function paivitaKohteet() {
-    var k = kohde();
-    lasit.forEach(function (d, i) {
-      d.classList.toggle('imurit__lasi--kohde',
-                         i === k && maaraSailiossa(i) < IMUT[vaihe]);
-      d.classList.toggle('imurit__lasi--tayteen',
-                         i === k && maaraSailiossa(i) >= IMUT[vaihe]);
-    });
   }
 
   function siirra(t, mihin) {
@@ -1652,24 +1677,24 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
     paivitaNapit();
   }
 
-  /* ⚠️ APINAT IMEVAT VAIN PUNAISESTA SAILIOSTA — JA SE ON MITATTU VIKA,
-     EI VAROTOIMI. 📐 4.12.2026: vaiheessa 2 KELTAISEN sailion tomaattia
-     sai napauttaa siniseen, jolloin punaiseen jai 5 eika 3. Tehtava
-     hyvaksyi vastauksen 5, koska se laskee NAKYVAT tomaatit — eli lapsi
-     saattoi paatya tilaan, jossa ruutu ja tarina («toinen imi kolme,
-     kolmas kaksi, kolme jai») sanovat eri luvun.
-     ⛔ Ei moitetta eika uutta tekstia: siirretty tomaatti on `disabled`,
-     eli siina ei ole mitaan napautettavaa. Se sopii myos 36 px:n
-     kosketusalaan (kalenteri.css `.tomaatti::after`): disabloitu nappi ei
-     ota vastaan osumia, joten sen venytetty ala ei voi varastaa niita. */
+  /* ⚠️ VAIN HYVAKSYTTY SAILIO JAATYY (P66 kohta 2 ja 3). Eilinen saanto
+     oli `t.sailio !== 0` eli «vain punaisesta saa poimia», ja se esti
+     myos takaisin siirron — jonka P66 nimenomaan vaatii. Nyt kielto on
+     kapeampi ja sidottu HYVAKSYNTAAN: kun apina on kerran vahvistanut
+     saalinsa, se ei enaa muutu.
+     📐 Alkuperainen syy saantoon jaa voimaan toista kautta: `yrita`
+     paastaa tomaatin vain punaisen ja VUOROSSA OLEVAN sailion valilla,
+     joten keltaisesta ei voi hypata siniseen. Se oli 4.12. mitattu vika
+     (punaiseen jai 5 eika 3, ja tehtava hyvaksyi sen). */
   function paivitaNapit() {
     tomaatit.forEach(function (t) {
-      t.nappi.disabled = vaihe > 1 || t.sailio !== 0;
+      var jaassa = t.sailio > 0 && hyvaksytty[t.sailio - 1];
+      t.nappi.disabled = vaihe > 1 || jaassa;
     });
   }
 
   /* ⚠️ TORJUTTU TOMAATTI LIUKUU TAKAISIN JA SANOO MIKSI. ⛔ Ei moitetta
-     eika punaista: lapsi ei tehnyt virhetta, vaan sailio on taynna. */
+     eika punaista: lapsi ei tehnyt virhetta vaan ehti edelle. */
   function torju(t, viesti) {
     t.nappi.classList.remove('tomaatti--takaisin');
     void t.nappi.offsetWidth;
@@ -1679,42 +1704,64 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
 
   /* Siirtoyritys: tomaatti `t` sailioon `mihin`. Palauttaa onnistuiko.
 
-     ⚠️ NELJA LOPPUA, EI KAHTA. «Keltainen ei ota enempaa» (P62 kohta 3)
-     tapahtuu vasta SEN JALKEEN kun vaihe on jo vaihtunut, joten ehto ei
-     voi olla sidottu vaiheeseen — se on sidottu SAILION omaan kiintioon.
-     📐 Ensimmainen versioni vaikeni tassa kokonaan: kolmannen tomaatin
-     jalkeen vaihe vaihtui siniseen, ja keltaiseen pudotettu nelja
-     palautui ilman sanaakaan. */
+     ⚠️ EI KIINTIOTA (P66 kohta 2, Marko: «ei automaattista rajaa»).
+     Lapsi saa siirtaa keltaiseen niin monta kuin haluaa, ja «Valmis»
+     kertoo osuiko. Vanha versio otti automaattisesti kolme ja vaihtoi
+     vaihetta itse — Marko puhelimella: «siirtaminen on putkimaista».
+     ⛔ Ala palauta `maaraSailiossa(mihin) >= IMUT[...]` -ehtoa eika
+     TAYNNA-lauseita: ne tekivat laskemisesta koneen tyon. */
   function yrita(t, mihin) {
     if (vaihe > 1) return false;                 // vastausvaihe: ei siirtoja
-    if (mihin < 1 || mihin > 2) return false;    // punaiseen ei palata
+    if (mihin < 0 || mihin > 2) return false;
     if (t.sailio === mihin) return false;        // jo perilla
-    if (maaraSailiossa(mihin) >= IMUT[mihin - 1]) {
-      torju(t, TAYNNA[mihin - 1]);
-      return false;
-    }
+    if (t.sailio > 0 && hyvaksytty[t.sailio - 1]) return false;   // jaassa
+    if (mihin > 0 && hyvaksytty[mihin - 1]) return false;
+    if (mihin === 0) { siirra(t, 0); return true; }     // takaisin punaiseen
     if (mihin !== kohde()) {                     // oikea sailio, vaara vuoro
       torju(t, OHJEET[vaihe]);
       return false;
     }
+    /* ⚠️ TASSA OLI `if (t.sailio !== 0) return false;` («vain punaisesta
+       eteenpain»), ja se poistettiin 4.12.2026 KUOLLEENA KOODINA.
+       📐 Mutaatiokoe todisti sen: rivin poistaminen ei muuttanut yhtaan
+       vaitetta, koska tilaa, jossa se laukeaisi, ei ole olemassa —
+       sailioon 1 paasee vain vaiheessa 0, ja vaiheessa 1 se on jo
+       hyvaksytty eli jaassa (`jaassa`-ehto ylempana).
+       📐 Ja alkuperainen vika (4.12.: keltaisesta sai hypata siniseen,
+       jolloin punaiseen jai 5 eika 3) on yha estetty — sen vartija on
+       HYVAKSYNNAN jaadytys, jonka mutaatio «luukun 6 hyvaksytty sailio
+       sulaa taas» todistaa. ⛔ Ala palauta rivia: vartija jota ei voi
+       todistaa ei ole vartija, ja tama olisi toinen lukko samalle ovelle
+       (sama vika kuin luukun 8 `clearTimeout`issa). */
     siirra(t, mihin);
-    if (maaraSailiossa(mihin) >= IMUT[vaihe]) seuraavaVaihe();
-    else paivitaKohteet();
     return true;
   }
 
+  /* ⚠️ VALMIS ON LAPSEN PAATOS, EI KONEEN (P66 kohta 3). Tassa on koko
+     tehtavan idea: kone ei enaa laske puolesta, vaan lapsi sanoo milloin
+     han on valmis — ja vasta silloin lasku saa seuraavan osansa. */
+  var valmisNappi = e('button', 'nappi imurit__valmis', 'Valmis');
+  valmisNappi.type = 'button';
+  valmisNappi.addEventListener('click', function () {
+    if (vaihe > 1) return;
+    var k = kohde();
+    if (maaraSailiossa(k) !== IMUT[vaihe]) { kerro(palaute, VIELA[vaihe]); return; }
+    hyvaksytty[vaihe] = true;
+    paivitaNapit();
+    seuraavaVaihe();
+  });
+  paikka.appendChild(valmisNappi);
+
   function seuraavaVaihe() {
     vaihe++;
-    paivitaKohteet();
+    piirraLasku();
     if (vaihe <= 1) { ohje(); return; }
     /* Vaihe 3: tomaatit jaavat NAKYVIIN, jotta lapsi voi laskea ne.
        ⛔ Ala sulje saliota: se oli juuri se kohta, jossa vanha tehtava
        pyysi muistamaan sen minka se oli piilottanut. */
-    lasit.forEach(function (d) {
-      d.classList.remove('imurit__lasi--kohde', 'imurit__lasi--tayteen');
-    });
     paataVeto();
     paivitaNapit();                      // vaihe > 1: kaikki pois kaytosta
+    valmisNappi.style.display = 'none';
     ohje();
     valinnat.style.display = '';
     vieritaNakyviin(valinnat, 'nearest');
@@ -1734,7 +1781,6 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
     }
     if (veto.t) veto.t.nappi.classList.remove('tomaatti--vedossa');
     veto = null;
-    paivitaKohteet();
   }
 
   function aloitaVeto() {
@@ -1787,11 +1833,6 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
       }
       veto.haamu.style.left = veto.x + 'px';
       veto.haamu.style.top = veto.y + 'px';
-      var alla = document.elementFromPoint(veto.x, veto.y);
-      var lasi = alla ? alla.closest('.imurit__lasi') : null;
-      lasit.forEach(function (d, i) {
-        d.classList.toggle('imurit__lasi--kohde', d === lasi || i === kohde());
-      });
     });
     n.addEventListener('pointerup', function (ev) {
       if (!veto) return;
@@ -1806,11 +1847,14 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
     });
     n.addEventListener('pointercancel', paataVeto);
     /* ⚠️ NAPAUTUS JAA RAAHAUKSEN RINNALLE (Marko 30.11.2026). Se on ainoa
-       reitti nappaimistolla ja ruudunlukijalla. */
+       reitti nappaimistolla ja ruudunlukijalla.
+       ⚠️ JA NAPAUTUS ON NYT KAKSISUUNTAINEN (P66 kohta 2): punaisessa
+       oleva menee vuorossa olevaan sailioon, sailiossa oleva palaa
+       punaiseen. Marko: «tomaatteja ei saa takaisin». */
     n.addEventListener('click', function () {
       if (Date.now() - vedettiin < 400) return;
       if (n.disabled) return;
-      yrita(t, kohde());
+      yrita(t, t.sailio === 0 ? kohde() : 0);
     });
   }
 
@@ -1837,6 +1881,11 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
       });
       vn.classList.add('valinta--valittu');
       valinnat.style.display = 'none';
+      /* ⚠️ VALITTU LUKU MENEE LASKURIVIIN (P66 kohta 4). Ilman tata
+         vastaaminen jaa irralliseksi juuri siita syysta, jonka Marko
+         nimesi: lapsi ei nae mihin hanen lukunsa meni. */
+      vastaus = luku;
+      piirraLasku();
       // Ei arviota: tarinan oma vastaus tulee seuraavassa osassa.
       kerro(palaute, 'Katsotaan, mitä apina sanoo.', true);
       setTimeout(function () { valmis('Vastasit ' + luku + '.'); }, 2000);
@@ -1845,7 +1894,7 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
   });
   paikka.appendChild(valinnat);
 
-  paivitaKohteet();
+  piirraLasku();
   ohje();
 };
 

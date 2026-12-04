@@ -774,10 +774,45 @@ MUTAATIOT = [
     # ja lapselta kysyttiin mita sinne jai. Nyt lapsi siirtaa tomaatit itse
     # ja vastaus on laskettavissa ruudulta.
     # ⚠️ NELJA MUTAATIOTA, KOSKA VAITTEITA ON NELJA ERI ASIASTA.
-    ('luukun 6 keltaiseen mahtuu neljas tomaatti',
+    # P66 (Marko 4.12.2026 klo 22.53): kiintio poistui, «Valmis» paattaa.
+    # ⛔ Vanha mutaatio «luukun 6 keltaiseen mahtuu neljas tomaatti»
+    # vartioi saantoa jota ei enaa ole — ankkurivahti huusi siita heti.
+    ('luukun 6 Valmis hyvaksyy vaaran maaran',
      'tehtavat.js',
-     '    if (maaraSailiossa(mihin) >= IMUT[mihin - 1]) {',
-     '    if (false) {'),
+     "    if (maaraSailiossa(k) !== IMUT[vaihe]) { kerro(palaute, VIELA[vaihe]); return; }",
+     "    if (false) { kerro(palaute, VIELA[vaihe]); return; }"),
+
+    ('luukun 6 tomaattia ei saa siirtaa takaisin',
+     'tehtavat.js',
+     "    if (mihin === 0) { siirra(t, 0); return true; }     // takaisin punaiseen",
+     "    if (mihin === 0) { return false; }"),
+
+    ('luukun 6 hyvaksytty sailio sulaa taas',
+     'tehtavat.js',
+     '      var jaassa = t.sailio > 0 && hyvaksytty[t.sailio - 1];',
+     '      var jaassa = false;'),
+
+    ('luukun 6 laskurivi ei kasva siirroista',
+     'tehtavat.js',
+     "    for (var i = 0; i < 2; i++) if (hyvaksytty[i]) teksti += ' − ' + IMUT[i];",
+     "    for (var i = 0; i < 2; i++) if (false) teksti += ' − ' + IMUT[i];"),
+
+    # P66 kohta 6: kuva, laskurivi, «Valmis» ja «Ohita» mahtuvat ruutuun.
+    # ⚠️ VIIDES KENTTA ON PAKKO: vaite ajaa VAIN ruututilassa, ja
+    # mutaatioajon oletuskysely on `koe=1` eli vieritettava nakyma.
+    # 📐 Mitattu 4.12.2026: ilman tata kaksi eri mutaatiota (kymmenkertainen
+    # laskurivi ja 900 px:n marginaali) menivat molemmat lapi, ja luin sita
+    # ensin vaitteen viaksi. Vaite oli kunnossa — sita ei vain ajettu.
+    ('luukun 6 tehtava ei mahdu ruutuun',
+     'kalenteri.css',
+     '.imurit__valmis{display:block;margin:10px auto 0}',
+     '.imurit__valmis{display:block;margin:900px auto 0}',
+     'koe=1&ruudut=1'),
+
+    ('luukun 6 valittu luku ei paady laskuriviin',
+     'tehtavat.js',
+     '      vastaus = luku;\n      piirraLasku();',
+     '      vastaus = luku;'),
 
     ('luukun 6 tomaatti menee siniseen keltaisen vuorolla',
      'tehtavat.js',
@@ -827,13 +862,12 @@ MUTAATIOT = [
      'width:clamp(36px, 42%, 46px)' if 'width:clamp(36px, 42%, 46px)' in open('julkinen/joulu/kalenteri.css',encoding='utf-8').read() else '  width: clamp(36px, 42%, 46px);',
      '  width: clamp(30px, 42%, 46px);'),
 
-    # 📐 Mitattu vika 4.12.2026: keltaisen tomaattia sai siirtaa
-    # siniseen, ja punaiseen jai 5 eika 3. Apinat imevat vain
-    # punaisesta, ja siirretty tomaatti on siksi `disabled`.
-    ('luukun 6 tomaatin saa poimia myos keltaisesta',
-     'tehtavat.js',
-     '      t.nappi.disabled = vaihe > 1 || t.sailio !== 0;',
-     '      t.nappi.disabled = vaihe > 1;'),
+    # 📐 4.12.2026: tassa oli mutaatio «luukun 6 tomaatti hyppaa
+    # keltaisesta siniseen», ja se EI MENNYT LAPI — rivi, jota se
+    # mutatoi, oli kuollutta koodia (P66:n jaadytys hoitaa saman
+    # aiemmin). Rivi poistettiin, ja alkuperaista 4.12.:n vikaa vartioi
+    # nyt «luukun 6 hyvaksytty sailio sulaa taas». ⛔ Ala lisaa mutaatiota
+    # takaisin ilman rivia, jota se mutatoi.
 
     # ⛔ Torjuttu tomaatti ei saa moittia: sailio on taynna, lapsi ei
     # tehnyt virhetta. Palautteen on toistettava voimassa oleva ohje.

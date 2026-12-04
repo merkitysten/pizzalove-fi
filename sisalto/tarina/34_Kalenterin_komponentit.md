@@ -62,6 +62,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `26px` | 1 | `.tulostusnakyma__sulje` |
 | `max(13px, calc(var(--luukku) * .44))` | 1 | `.luukku` |
 | `clamp(19px,2.6vw,25px)` | 1 | `.otsikko` |
+| `clamp(22px,7vw,30px)` | 1 | `.imurit__lasku` |
 
 ## 3 · Napit ja kytkimet
 

@@ -3017,6 +3017,19 @@ function koeAjo() {
      vaakavierityksen. Mikaan ei kaatunut eika konsoliin tullut mitaan. */
   /* ⚠️ VAITTEEN ON NIMETTAVA SYYLLINEN. «Sivu vierittyy» kertoo etta jokin
      on vialla muttei mika, ja etsiminen kasin on se osa joka maksaa. */
+  /* Ruututilan nykyinen ruutu, tai null vieritettavassa nakymassa.
+     ⚠️ `.arkki--ruudut` on se mika erottaa tilat; ilman sita sama mittaus
+     luettaisiin pitkasta palstasta, jossa se ei tarkoita mitaan.
+     ⚠️ JA ARGUMENTIN ON OLTAVA RUUDUN SISALLA OLEVA ELEMENTTI, EI `sisus`.
+     📐 Mitattu 4.12.2026: `sisus` on `#arkkiSisus` eli ULOMPI kehys, ja
+     `.ruutu`-elementit ovat sen sisalla — `closest` haki vastasuuntaan ja
+     palautti aina `null`. Vaite ei ajanut kertaakaan, eika vaitemaara
+     liikahtanut (7182 → 7182). ⛔ Anna tehtavan oma elementti. */
+  function kehysRuutu(el) {
+    if (!document.querySelector('.arkki--ruudut')) return null;
+    return el ? el.closest('.ruutu') : null;
+  }
+
   function ylivuotaja() {
     var w = window.innerWidth, paras = null;
     Array.prototype.slice.call(document.querySelectorAll('body *')).forEach(function (e) {
@@ -5690,8 +5703,49 @@ function koeAjo() {
         pk('pointermove', kx, ky);
         pk('pointerup', kx, ky);
       };
+      /* ⚠️ KAVELY LUKEE LASKURIVIA, EI SISAISTA VAIHETTA (P66 kohta 1).
+         Rivi on se, jonka LAPSI nakee, ja se on samalla ainoa ulospain
+         nakyva merkki siita, onko apina hyvaksynyt saalinsa. */
+      var lasku = function () {
+        var el = sisus.querySelector('.imurit__lasku');
+        return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+      };
+      var valmisN = nappi('Valmis');
       if (!imuritMitattu) {
         imuritMitattu = true;
+        /* ⛔ KULTAINEN KEHYS POIS (P66 kohta 5): koodilla piirretty
+           korostus, ja ohje sanoo varin itse. */
+        vaite(!sisus.querySelector('.imurit__lasi--kohde, .imurit__lasi--tayteen'),
+              'luukku ' + paiva + ': kultainen kehys on palannut säiliön ympärille');
+        vaite(!!valmisN, 'luukku ' + paiva + ': «Valmis»-nappia ei ole (P66 kohta 3)');
+        /* ⚠️ P66 KOHTA 6: kuva, laskurivi, «Valmis» ja «Ohita tehtava»
+           mahtuvat ruutuun. Mitataan VAIN ruututilassa: vieritettavassa
+           nakymassa koko luukku on yksi pitka palsta, jossa alareunan
+           ohi jaaminen on normaalia eika vika. ⛔ Ala mittaa korkeutta
+           `scrollHeight`illa: ruutu ei vierity (`overflow:hidden`), joten
+           ylivuoto EI nay vierityksena vaan leikkautumisena. */
+        var ruutu6 = kehysRuutu(lasiPun);
+        if (ruutu6) {
+          /* ⚠️ VERTAILUKOHTA ON IKKUNA, EI RUUDUN OMA LAATIKKO. 📐 Mitattu
+             4.12.2026: `.ruutu` kasvaa sisaltonsa mukana, joten ruudun
+             omaan alareunaan verrattuna mittari venyy mitattavan mukana —
+             mutaatio, joka kasvatti laskurivin kymmenkertaiseksi, MENI
+             LAPI. Lapsi nakee ikkunan, ei laatikkoa. */
+          var pohja6 = Math.min(ruutu6.getBoundingClientRect().bottom,
+                                window.innerHeight);
+          var ohita6 = uudet('.vuoro button, .vuoro + * button').filter(function (b) {
+            return b.textContent.indexOf('Ohita') >= 0;
+          })[0] || valmisN;
+          var alin6 = Math.max(valmisN ? valmisN.getBoundingClientRect().bottom : 0,
+                               ohita6 ? ohita6.getBoundingClientRect().bottom : 0,
+                               (sisus.querySelector('.imurit__lasku') || valmisN)
+                                 .getBoundingClientRect().bottom);
+          vaite(alin6 <= pohja6 + 1,
+                'luukku ' + paiva + ': tehtävä ei mahdu ruutuun (alin reuna '
+                + Math.round(alin6) + ' > ' + Math.round(pohja6) + ', P66 kohta 6)');
+        }
+        vaite(lasku() === '8',
+              'luukku ' + paiva + ': laskurivi ei ala kahdeksasta («' + lasku() + '»)');
         vaite(kplP(lasiPun) === 8,
               'luukku ' + paiva + ': punaisessa ei ole 8 tomaattia vaan ' + kplP(lasiPun));
         vaite(kplP(lasiKel) === 0 && kplP(lasiSin) === 0,
@@ -5734,34 +5788,76 @@ function koeAjo() {
               'luukku ' + paiva + ': väärä vuoro ei toistanut voimassa olevaa ohjetta ('
               + palI() + ')');
       }
-      /* ⚠️ KIINTIÖN AINOA MITATTAVA HETKI ON TÄMÄ: keltainen on täynnä ja
-         vuoro on jo sinisen. Vastausvaiheessa (kel 3, sin 2) `yrita`
-         kieltäytyy heti vaiheen perusteella, joten silloin ei synny
-         sanomaa jolla kiintiön voisi erottaa väärästä vuorosta. */
-      if (kplP(lasiKel) === 3 && kplP(lasiSin) === 0 && !imuritKiintioMitattu) {
+      /* ⚠️ P66:N YDIN MITATAAN TASSA, JA SE ON NELJA ERI ASIAA (Marko
+         4.12.2026 klo 22.53). Hetki on tasmalleen se, jossa keltaisessa
+         on kolme eika «Valmis» ole viela painettu — vain silloin raja,
+         takaisinsiirto ja hyvaksynta ovat kaikki viela mitattavissa.
+         📐 Tama lohko korvasi kiintiomittauksen: automaattista kolmen
+         rajaa EI ENAA OLE, ja vanha vaite «keltaiseen mahtui neljas»
+         vartioi nyt vaarinpain — neljannen PITAA mahtua. */
+      if (kplP(lasiKel) === 3 && lasku() === '8' && !imuritKiintioMitattu) {
         imuritKiintioMitattu = true;
+        /* ⚠️ NAPAUTUSKOE ON ENNEN VETOKOETTA, JA SE ON PAKKO. 📐 Mitattu
+           4.12.2026: `raahaa` paattyy `pointerup`iin, joka leimaa
+           `vedettiin`, ja tehtava ohittaa napautuksen 400 ms:n ajan — jotta
+           veto ei tuottaisi myos napautusta. Toisessa jarjestyksessa koe
+           luki oman leimansa tehtavan viaksi ja huusi «tomaattia ei saanut
+           takaisin punaiseen». ⛔ Ala siirra tata vedon jalkeen. */
+        // 1. takaisin punaiseen NAPAUTUKSELLA (P66 kohta 2)
+        lasiKel.querySelector('.tomaatti').click();
+        vaite(kplP(lasiKel) === 2 && kplP(lasiPun) === 6,
+              'luukku ' + paiva + ': napautus ei palauttanut tomaattia punaiseen (pun '
+              + kplP(lasiPun) + ', kel ' + kplP(lasiKel) + ')');
+        lasiPun.querySelector('.tomaatti:not([disabled])').click();   // takaisin kolmeen
+        // 2. ei automaattista rajaa: neljas mahtuu
         raahaa(lasiPun.querySelector('.tomaatti'), lasiKel);
-        vaite(kplP(lasiKel) === 3,
-              'luukku ' + paiva + ': keltaiseen mahtui neljäs tomaatti');
-        vaite(palI().indexOf('imi vain kolme') >= 0,
-              'luukku ' + paiva + ': täysi säiliö ei kertonut kiintiöstään (' + palI() + ')');
-        /* ⚠️ APINAT IMEVÄT VAIN PUNAISESTA. 📐 Mitattu vika 4.12.2026:
-           keltaisen tomaattia sai napauttaa siniseen, jolloin punaiseen
-           jäi 5 eikä 3 — ja tehtävä hyväksyi sen, koska se laskee
-           näkyvät tomaatit. Kävely ei paljastanut sitä itse, koska se
-           poimii aina `lasiPun`ista; siksi tämä väite poimii tahallaan
-           väärästä säiliöstä. */
+        vaite(kplP(lasiKel) === 4,
+              'luukku ' + paiva + ': keltainen ei ottanut neljättä (P66: ei rajaa), kel '
+              + kplP(lasiKel));
+        // 3. «Valmis» vaaralla maaralla ei etene eika moiti
+        if (valmisN) valmisN.click();
+        vaite(lasku() === '8',
+              'luukku ' + paiva + ': «Valmis» hyväksyi neljä tomaattia («' + lasku() + '»)');
+        vaite(palI().indexOf('Laske vielä') >= 0,
+              'luukku ' + paiva + ': väärä määrä ei pyytänyt laskemaan uudelleen (' + palI() + ')');
+        vaite(palI().indexOf('väärin') < 0 && palI().indexOf('Väärin') < 0,
+              'luukku ' + paiva + ': «Valmis» moitti lasta (' + palI() + ')');
+        // 4. takaisin punaiseen VEDOLLA (P66 kohta 2: «napautus tai veto»)
+        raahaa(lasiKel.querySelector('.tomaatti'), lasiPun);
+        vaite(kplP(lasiKel) === 3 && kplP(lasiPun) === 5,
+              'luukku ' + paiva + ': veto ei palauttanut tomaattia punaiseen (pun '
+              + kplP(lasiPun) + ', kel ' + kplP(lasiKel) + ')');
+        // 5. oikea maara: lasku kasvaa ja sailio jaatyy
+        if (valmisN) valmisN.click();
+        vaite(lasku() === '8 − 3',
+              'luukku ' + paiva + ': lasku ei kasvanut hyväksynnästä («' + lasku() + '»)');
         vaite(!lasiKel.querySelector('.tomaatti:not([disabled])'),
-              'luukku ' + paiva + ': keltaisen tomaatti on yhä napautettavissa');
-        raahaa(lasiKel.querySelector('.tomaatti'), lasiSin);
-        vaite(kplP(lasiSin) === 0 && kplP(lasiKel) === 3,
-              'luukku ' + paiva + ': keltaisesta sai siirtää siniseen (pun '
-              + kplP(lasiPun) + ', kel ' + kplP(lasiKel) + ', sin ' + kplP(lasiSin) + ')');
+              'luukku ' + paiva + ': hyväksytyn säiliön tomaatti on yhä siirrettävissä');
       }
-      if (kplP(lasiKel) === 3 && kplP(lasiSin) === 2 && !imuritLoppuMitattu) {
+      if (kplP(lasiKel) === 3 && kplP(lasiSin) === 2 && lasku() === '8 − 3') {
+        if (valmisN) valmisN.click();
+      }
+      if (kplP(lasiKel) === 3 && kplP(lasiSin) === 2 && !imuritLoppuMitattu
+          && lasku().indexOf('8 − 3 − 2') === 0) {
         imuritLoppuMitattu = true;
         vaite(kplP(lasiPun) === 3,
               'luukku ' + paiva + ': punaiseen jäi ' + kplP(lasiPun) + ', ei 3');
+        vaite(lasku().indexOf('=') > 0,
+              'luukku ' + paiva + ': vastausvaiheen lasku ei odota lukua («' + lasku() + '»)');
+        /* ⚠️ VALITTU LUKU LASKURIVIIN (P66 kohta 4). Marko: «lopun luvun
+           painaminen jaa irralliseksi». Tama on ainoa hetki, jossa sen voi
+           mitata — valinnat katoavat napautuksesta, ja 2 s:n kuluttua koko
+           vuoro vaihtuu. Siksi kavely odottaa tassa pidempaan. */
+        var val6 = sisus.querySelector('.valinnat .valinta');
+        if (val6) {
+          val6.click();
+          vaite(lasku().indexOf('= ' + val6.textContent.trim()) > 0
+                || lasku().indexOf('=' + val6.textContent.trim()) > 0,
+                'luukku ' + paiva + ': valittu luku ei päätynyt laskuriviin («'
+                + lasku() + '»)');
+          setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 2400);
+          return;
+        }
       }
       var seuraava = lasiPun.querySelector('.tomaatti:not([disabled])');
       if (seuraava) { seuraava.click(); }
