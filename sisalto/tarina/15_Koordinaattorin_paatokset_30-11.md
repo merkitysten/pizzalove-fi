@@ -599,6 +599,7 @@ Marko: nykyinen tehtävä ei innosta, ja lasku kuullaan vain kerran keskellä me
 - `luukku-06.webp`, `luukku-06-jalkeen.webp` ja tehtäväkuva `luukku-06-imurit.webp` (P62, lasin sisäalueet samat mitat) julkinen ja docs; lähdekuvat `kuvitukset/`. Samalla Kannen kengät putkessa pinkeiksi (P59). Jälkeen-kuvan ensimmäisessä jäisessä versiossa Kansi oli kahdesti; korjattu ennen käyttöönottoa.
 - Somekuvat `luukku-06_some.jpg` ja `varitys-06_some.jpg` tehty uusista kuvista. Värityskuva 6 ei muutu (viivapiirros).
 - Vanhat `vanhat_versiot/luukku06_ennen_jaata_4-12/`.
+- Alkukuvan putkeen imeytyvä Kansi piirretty uudelleen (Marko 13.37: «vartalo ja kädet oudosti kierossa»): laatikko puoliksi putkessa, kädet sivuilla, pinkit lenkkarit.
 - **Sääntö jatkoon (32_ tyylisäännöt):** kaikissa luukkujen kuvissa on talvi: lunta tai jäätä ja ikkunoissa talvi tai yö, ei aurinkoista säätä. Tarkista tämä jokaisesta uudesta kuvasta.
 
 **P64. Luukun 7 tehtävä uusiksi: lapsi arvaa, nostaa lautasen, liittää palat ja laskee päivät (Marko 4.12. klo 13.36: «Seiskaluukun tehtäväkin on ei-innostava. Tähän myös kuvitus mukaan.»). Code ennen 7.12. Korvaa P53:n tehtävänkulun; P53:n paperikuvat ja rivitekstit jäävät.**
