@@ -607,9 +607,9 @@ Marko: nykyinen tehtävä ei innosta, ja lasku kuullaan vain kerran keskellä me
 2. **Vaihe 1, arvaus.** Näkyy yläpala (maanantai, tiistai, keskiviikko). Ohje: «Viikossa on seitsemän päivää. Montako päivää puuttuu?» Valinnat 1–7. Kuittaus: «Arvasit N. Tarkistetaan!» (ei oikein/väärin).
 3. **Vaihe 2, etsiminen.** Ruudulle laatikkokuva. Alapala (`paperi-ala`) on laatikon kannella, ja lautanen on sen päällä niin, että paperin revitty kulma pilkistää lautasen alta. Ohje: «Paperin toinen puolikas on jossain Basson lähellä. Etsi se!» Lapsi vetää tai napauttaa lautasta, ja lautanen liukuu sivuun.
 4. **Vaihe 3, palat yhteen.** Ohje: «Liitä paperin palat yhteen.» (Marko 14.10: «yläpala» ei ole lapsen sana.) Lapsi vetää alapalaa tai napauttaa sitä, ja palat liittyvät yhteen P53:n tapaan (repeämät kohtaavat).
-5. **Ei erillistä laskuvaihetta** (Marko 14.11: turha). Kun palat liittyvät, alapalan riveillä näkyvät torstai, perjantai, lauantai ja sunnuntai (P53), ja kuittaus on «Puuttui neljä päivää. Sinä arvasit N.»
+5. **Vaihe 4, luku ja lukumäärä yhteen** (Marko 14.11 ja 14.16: ei laskuvaihetta, mutta lapsi vastaa luvulla). Kun palat liittyvät, alapalan riveillä näkyvät torstai, perjantai, lauantai ja sunnuntai (P53). Ohje: «Montako päivää puuttui?» Valinnat 1–7. Kuittaus: «Puuttui neljä päivää. Sinä arvasit N.» Alun arvaus on päättelyä, tämä vastaus yhdistää näkyvän joukon lukuun; sama rakenne kuin luukussa 6 (P62).
 6. **Pois:** nykyinen koodilla tehty paperilaatikko, «En löydä — näytä mistä etsiä» -tekstilinkki ja yhdistelmäohje «Valitse… ja etsi sitten…». Ohita tehtävä -nappi (P51, P52) jää. Jos lapsi ei löydä lautasta 10 sekunnissa, lautanen heilahtaa kerran (ei nuolia, ei renkaita).
-7. **Ääni:** Marko äänittää ohjeet `tehtava-07-1` … `-3` (tekstit kohdista 2–4). Tehtävä toimii ilman niitä, kunnes ne ovat olemassa.
+7. **Ääni:** Marko äänittää ohjeet `tehtava-07-1` … `-4` (tekstit kohdista 2–5). Tehtävä toimii ilman niitä, kunnes ne ovat olemassa.
 8. Tarkista 360 px:n puhelimella, että laatikkokuva, lautanen ja paperit mahtuvat yhteen ruutuun (P60) ja että vetäminen ei vieritä ruutua.
 
 ## Odottaa Markon päätöstä
