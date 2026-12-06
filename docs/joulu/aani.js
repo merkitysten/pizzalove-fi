@@ -238,7 +238,15 @@ var NorsuAani = (function () {
           paata(false);
           ilmoita();
         });
-      } catch (e) { paata(false); }
+      } catch (e) {
+        /* ⚠️ SAMA KASITTELY SYNKRONISELLE HEITOLLE. Kaikki selaimet eivat
+           torju `play()`a luvan kautta: osa heittaa heti. Jos tama haara
+           ei tunnista `NotAllowedError`ia, varaverkko jaa pois juuri
+           niilta selaimilta — ja oire on sama nakymaton eteneminen. */
+        if (e && e.name === 'NotAllowedError') estettyNimi = nimi;
+        paata(false);
+        ilmoita();
+      }
     });
   }
 

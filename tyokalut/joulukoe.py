@@ -466,6 +466,33 @@ MUTAATIOT = [
      "        if (estettyNimi) return;",
      "        if (false) return;"),
 
+    # P68 kohta 2 · «Kuuntele»-nappi ja teksti ovat se mita lapsi NAKEE.
+    # Ylla olevat mutaatiot rikkovat moduulin tilan; nama rikkovat
+    # nakyman. Ilman naita napin koko varaverkko oli yhden CSS-saannon
+    # varassa jota mikaan ei vartioinut.
+    ('«Kuuntele» jaa piiloon estetyssa tilassa',
+     'kalenteri.css',
+     ".soitin--estetty .soitin__kuuntele{display:inline-flex;align-items:center;",
+     ".soitin--estetty .soitin__kuuntele{display:none;align-items:center;"),
+
+    ('soittimen kytkin jaa nakyviin estetyssa tilassa',
+     'kalenteri.css',
+     ".soitin--estetty .soitin__kytkin,\n.soitin--estetty .soitin__ura,",
+     ".soitin--estetty .soitin__ura,"),
+
+    ('estetty toisto ei tuo tekstia nakyviin',
+     'kalenteri.css',
+     ".arkki--aani-estetty.arkki--ei-tekstia .koukku{display:block}",
+     ".arkki--aani-estetty.arkki--ei-tekstia .koukku{display:none}"),
+
+    # 📐 Mitattu 6.12.2026: paaton Chrome heittaa `play()`sta
+    # SYNKRONISESTI `NotAllowedError`in. Selain joka tekee niin jaa ilman
+    # varaverkkoa, jos vain luvan torjunta tunnistetaan.
+    ('synkronista torjuntaa ei tunnisteta estoksi',
+     'aani.js',
+     "        if (e && e.name === 'NotAllowedError') estettyNimi = nimi;",
+     "        if (false) estettyNimi = nimi;"),
+
     # Esto on luukun mittainen (P68: «taman luukun ajaksi»).
     ('esto jaa paalle kun luukku vaihtuu',
      'aani.js',

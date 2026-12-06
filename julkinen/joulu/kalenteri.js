@@ -2440,6 +2440,8 @@ function koeAjo() {
     kaatumiset.push('lupaus hylättiin: ' + ((ev.reason && ev.reason.message) || ev.reason));
   });
 
+  var koePalautaAani = koeAaniHiljaiseksi();
+
   // 1 · data
   vaite(T.luukut.length === 24, 'luukkuja ei ole 24');
   vaite(T.paikat.length === 24, 'luukkupaikkoja ei ole 24');
@@ -3261,6 +3263,84 @@ function koeAjo() {
           + koeP68.estetty + ')');
     vaite(NorsuAani.estetty() === null,
           'P68: `katkaise()` ei nollannut estoa (' + NorsuAani.estetty() + ')');
+    /* P68 kohta 2 · NAPPI ITSE, ei vain moduulin tila. Kolme ylla olevaa
+       vaitetta mittaavat `estetty()`a; tama mittaa sen mita lapsi nakee.
+       ⚠️ AJETAAN VASTA TASSA, lapikavelyn JALKEEN: estetty tila tuo tekstin
+       nakyviin, ja kavelyn sisalla ajettuna luukun 2 tehtava nousi siita
+       402 px alemmas (ks. raportti 51 luku 4). Verdikti kirjoitetaan heti
+       taman jalkeen, joten mikaan ei enaa mittaa taman jaljilta.
+       Esto tuotetaan SYNKRONISELLA heitolla, jotta tila on luettavissa
+       ilman mikrotaskia — ja se on sama haara jonka `soita()` nyt tuntee. */
+    koePalautaAani();
+    (function () {
+      if (!window.NorsuAani || !window.HTMLMediaElement) return;
+      var alkup = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        var e = new Error('simuloitu esto');
+        e.name = 'NotAllowedError';
+        throw e;
+      };
+      try {
+        /* ⚠️ JARJESTYS ON MITATTU. `avaaLuukku` nollaa `aaniKaytossa`n ja
+           kysyy aanen olemassaolon LUPAUKSELLA (`kysyAani`), joka ratkeaa
+           vasta taman jalkeen. Jos liput asetetaan ennen avausta, arkki ei
+           saa `arkki--ei-tekstia`-luokkaa — ja silloin teksti nakyy siksi
+           etta tekstitila on paalla, EI siksi etta varaverkko paljasti sen.
+           📐 Mutaatio «estetty toisto ei tuo tekstia nakyviin» lapaisi
+           tasta syysta: vaite oli tosi vaarasta syysta. */
+        avaaLuukku(1);
+        tila.aani = true;
+        tila.teksti = false;
+        aaniKaytossa = true;
+        paivitaSaatimet();
+        NorsuAani.soita('luukku-01-a');
+      } catch (e) {
+        virheet.push('P68: estetyn tilan pystytys kaatui: ' + e);
+      }
+      HTMLMediaElement.prototype.play = alkup;
+      vaite(NorsuAani.estetty() === 'luukku-01-a',
+            'P68: synkronista `NotAllowedError`ia ei tunnistettu estoksi ('
+            + NorsuAani.estetty() + ')');
+      var nappi = document.querySelector('.soitin__kuuntele');
+      var kytkin = document.querySelector('.soitin__kytkin');
+      vaite(!!nappi, 'P68: «Kuuntele»-nappia ei ole soittimessa');
+      if (nappi) {
+        vaite(getComputedStyle(nappi).display !== 'none',
+              'P68: «Kuuntele» on piilossa estetyssa tilassa');
+        vaite(nappi.getBoundingClientRect().height >= 44,
+              'P68: «Kuuntele» on alle 44 px korkea ('
+              + Math.round(nappi.getBoundingClientRect().height) + ' px)');
+      }
+      if (kytkin) {
+        vaite(getComputedStyle(kytkin).display === 'none',
+              'P68: soittimen kytkin nakyy estetyssa tilassa (mitaan ei ole '
+              + 'ladattu, joten se lupaisi toistoa jota ei ole)');
+      }
+      var estettyArkki = document.querySelector('.arkki--aani-estetty');
+      vaite(!!estettyArkki, 'P68: arkki ei saanut `arkki--aani-estetty`-luokkaa');
+      /* ⚠️ ILMAN TATA TEKSTIVAITE ON TYHJA: ilman `arkki--ei-tekstia`a
+         teksti nakyy jo itsestaan, eika varaverkkoa mitata lainkaan. */
+      vaite(!!estettyArkki
+            && estettyArkki.classList.contains('arkki--ei-tekstia'),
+            'P68: arkki ei ole kuuntelutilassa, joten tekstin paljastumista '
+            + 'ei mitattu');
+      /* ⚠️ EI EHDON TAKANA. Ensimmainen versio luki `if (tarinaOsa)`, ja
+         mutaatio «estetty toisto ei tuo tekstia nakyviin» LAPAISI: osaa ei
+         ollut, ehto ohitti vaitteen, ja mittaus oli tyhja. */
+      var tarinaOsa = estettyArkki
+        && estettyArkki.querySelector('.tarina, .koukku');
+      vaite(!!tarinaOsa,
+            'P68: estetyssa arkissa ei ole yhtaan tarinaosaa — tekstin '
+            + 'nakyvyytta ei siis mitattu lainkaan');
+      if (tarinaOsa) {
+        vaite(getComputedStyle(tarinaOsa).display !== 'none',
+              'P68: teksti jai piiloon estetyssa tilassa — tarina etenisi '
+              + 'nakymattomasti');
+      }
+      NorsuAani.katkaise();
+      vaite(!document.querySelector('.arkki--aani-estetty'),
+            'P68: `arkki--aani-estetty` jai paalle eston nollauksen jalkeen');
+    })();
     vaite(kaatumiset.length === 0,
           'kävelyn aikana kaatui ' + kaatumiset.length + ' kertaa: '
           + kaatumiset.slice(0, 4).join(' · '));
@@ -6223,6 +6303,29 @@ if (!KOE) naytaOpastus();
    ja juuri se tekee viasta nakymattoman.
    ⛔ Tama EI korvaa kohdan 3 laitetestia: se todistaa varaverkon, ei
    sita etta yksi pysyva Audio-olio avautuu oikealla iPhonella. */
+/* ⚠️ LAPIKAVELYN AJAKSI TOISTO ON «PUUTTUVA TIEDOSTO», EI «ESTETTY».
+   📐 Mitattu 6.12.2026: paaton Chrome heittaa `play()`sta SYNKRONISESTI
+   `NotAllowedError`in (ei kayttajan eletta), ja kun `soita()` oppi
+   tunnistamaan sen (P68), koko lapikavely ajoi estetyssa tilassa: teksti
+   tuli nakyviin, ja luukun 2 tehtava nousi 402 px alemmas. Vaite oli
+   oikea ja varaverkko oli oikea — ne vain mittasivat eri tilannetta.
+   Lapikavely mittaa aanitilan asettelun SILLOIN KUN AANI TOIMII, ja
+   paattomassa selaimessa aani ei soi koskaan. Siksi toisto sijaistetaan
+   torjumaan `NotSupportedError`illa: se on P36:n hiljaisuus, eli tasan se
+   kaytos joka lapikavelylla oli ennen P68:aa.
+   ⛔ Ala sijaista tata ratkeavaksi lupaukseksi: silloin raita ei paaty
+   koskaan, eika tarina etene lainkaan. */
+function koeAaniHiljaiseksi() {
+  if (!window.HTMLMediaElement) return function () {};
+  var alkup = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    var e = new Error('koe: aanta ei ole');
+    e.name = 'NotSupportedError';
+    return Promise.reject(e);
+  };
+  return function () { HTMLMediaElement.prototype.play = alkup; };
+}
+
 var koeP68 = { ajettu: false, estetty: null };
 function koeP68Aja() {
   if (!window.NorsuAani || !window.HTMLMediaElement) return;

@@ -14,9 +14,19 @@
    ⛔ EI SIIS TIEDOSTOLINKKIA. Tama kerros tulostaa KUVAN selaimen
    omalla tulostuksella: sivu pysyy auki, ja lapsi jaa sinne missa oli.
 
-   ⚠️ Kuva on 2000 px leveä = A4:lla noin 267 dpi. Se on mitattu valinta:
-   1 100 px olisi 147 dpi eli nakyvasti pehmea, ja 2 480 px (332 dpi)
-   maksaisi 306 kt 250 kt:n sijaan ilman etta viiva paranee silmalle. */
+   ⚠️ TASSA LUKI 6.12.2026 ASTI «kuva on 2000 px leveä = A4:lla noin
+   267 dpi», ja perustelu oli etta 2 480 px «maksaisi 306 kt 250 kt:n
+   sijaan ilman etta viiva paranee silmalle». P55 (4.12.) kumosi sen:
+   arkit kynnystettiin puhtaaksi mustavalkoiseksi ja tallennettiin
+   HAVIOTTOMANA. 📐 Mitattu 6.12.2026 kaikista 24 arkista:
+   2480 × 3508 px (= 331 dpi 190 mm:n tulostusalalla), 70–116 kt,
+   keskiarvo 96 kt — siis PIENEMPI kuin se 250 kt jota vanha perustelu
+   puolusti. Haviollinen webp maksoi enemman kuin haviotun, koska
+   1-bittinen viivapiirros pakkautuu haviottomana hyvin.
+   ⛔ Ala laske tasta uutta kokorajaa: luku on mittaus, ei sopimus.
+   📐 Ja koodi EI oleta leveytta (P55:n kysymys Codelle): ainoa paikka
+   joka tietaa kuvasta mitaan on `kuvaPolku()`, ja CSS skaalaa arkin
+   leveyden mukaan. */
 var JOULUTULOSTUS = (function () {
 
   /* Puhdas osa, jotta vartija voi mitata sen ilman tulostusikkunaa. */
