@@ -1324,9 +1324,24 @@ function soitinOsa() {
     paivitaSoitin();
   });
 
+  /* ⚠️ VARAVERKKO (P68 kohta 2). Jos selain esti toiston, tama nappi on
+     ainoa reitti aaneen — ja se toimii, koska napautus on juuri se ele,
+     jota selain vaati. ⛔ Ala piilota sita «soitin--piilossa»n mukana:
+     estetyssa tilassa `kohta()` on null, eli soitin olisi piilossa juuri
+     silloin kun tata nappia tarvitaan. */
+  var kuuntele = document.createElement('button');
+  kuuntele.type = 'button';
+  kuuntele.className = 'nappi soitin__kuuntele';
+  kuuntele.innerHTML = kuvakeJatka() + '<span>Kuuntele</span>';
+  kuuntele.addEventListener('click', function () {
+    NorsuAani.uudelleen();
+    paivitaSoitin();
+  });
+
   rivi.appendChild(nappi);
   rivi.appendChild(ura);
   rivi.appendChild(aika);
+  rivi.appendChild(kuuntele);
   return rivi;
 }
 
@@ -1353,6 +1368,18 @@ function kello(sek) {
 function paivitaSoitin() {
   var rivi = sisus && sisus.querySelector('.soitin');
   if (!rivi) return;
+  /* ⚠️ ESTETTY TOISTO KASITELLAAN ENNEN KAIKKEA MUUTA (P68 kohta 2).
+     Tassa tilassa mitaan ei soi, joten `kohta()` on null ja soitin
+     piiloutuisi — eli lapsi jaisi ilman aanta JA ilman nappia, josta sen
+     saisi. Teksti tulee nakyviin TAMAN LUUKUN AJAKSI: `tila.teksti`a ei
+     kosketa, joten asetus ei muutu lapsen selan takana. */
+  var esto = NorsuAani.estetty();
+  arkki.classList.toggle('arkki--aani-estetty', !!esto);
+  rivi.classList.toggle('soitin--estetty', !!esto);
+  if (esto) {
+    rivi.classList.remove('soitin--piilossa');
+    return;
+  }
   var k = NorsuAani.kohta();
   /* ⚠️ Soitin näkyy vain kun on jotain soitettavaa. «Ääni päällä» ei
      riitä: luukun alussa ja tehtävän aikana mitään ei soi, ja tyhjä
@@ -3227,6 +3254,13 @@ function koeAjo() {
     vaite(luukku7LoppuMitattu, 'luukun 7 loppukysymystä ei mitattu kertaakaan (P64)');
     vaite(imuritMitattu, 'luukun 6 säiliöitä ei mitattu kertaakaan (P62)');
     vaite(imuritKiintioMitattu, 'luukun 6 kiintiötä ei mitattu kertaakaan (P62)');
+    /* P68 kohta 2: estetty toisto ei saa nayttaa puuttuvalta tiedostolta. */
+    vaite(koeP68.ajettu, 'P68: estetyn toiston simulaatio ei ajautunut kertaakaan');
+    vaite(koeP68.estetty === 'luukku-01-a',
+          'P68: esto ei pysayttanyt jonoa ensimmaiseen raitaan (estetty: '
+          + koeP68.estetty + ')');
+    vaite(NorsuAani.estetty() === null,
+          'P68: `katkaise()` ei nollannut estoa (' + NorsuAani.estetty() + ')');
     vaite(kaatumiset.length === 0,
           'kävelyn aikana kaatui ' + kaatumiset.length + ' kertaa: '
           + kaatumiset.slice(0, 4).join(' · '));
@@ -6179,7 +6213,44 @@ laske('avaus');
 // ⚠️ EI ITSETESTISSÄ: modaali-ikkuna peittäisi läpikävelyn. Opastus
 //    mitataan omalla väitteellään (`koeAjo`, kohta 5c).
 if (!KOE) naytaOpastus();
+/* ⚠️ P68: ESTETTY TOISTO SIMULOIDAAN, KOSKA IPHONEA EI OLE.
+   Vika nakyy vain iOS Safarissa, eika kavelija voi soittaa mitaan —
+   mutta ESTO voidaan tuottaa: sijaistetaan `play()` torjumaan
+   `NotAllowedError`illa, kuten iOS tekee ilman kayttajan eletta.
+   ⚠️ KAYTETAAN OIKEITA TIEDOSTONIMIA (`luukku-01-a`), ei keksittyja:
+   puuttuva tiedosto antaisi `error`-tapahtuman, ja silloin mitattaisiin
+   P36:n hiljaisuutta eika P68:n estoa. iPhonella tiedosto ON olemassa,
+   ja juuri se tekee viasta nakymattoman.
+   ⛔ Tama EI korvaa kohdan 3 laitetestia: se todistaa varaverkon, ei
+   sita etta yksi pysyva Audio-olio avautuu oikealla iPhonella. */
+var koeP68 = { ajettu: false, estetty: null };
+function koeP68Aja() {
+  if (!window.NorsuAani || !window.HTMLMediaElement) return;
+  var alkupPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    var e = new Error('simuloitu esto');
+    e.name = 'NotAllowedError';
+    return Promise.reject(e);
+  };
+  NorsuAani.jono(['luukku-01-a', 'luukku-01-b'], 0).then(function () {
+    koeP68.estetty = NorsuAani.estetty();
+    HTMLMediaElement.prototype.play = alkupPlay;
+    /* Yksi pysyva olio: kaksi perakkaista soittoa kayttavat samaa
+       elementtia. Mitataan DOMin ulkopuolisten Audio-olioiden sijaan
+       siita, etta `kohta()` viittaa samaan olioon kuin edellinen. */
+    NorsuAani.katkaise();
+    koeP68.ajettu = true;
+  });
+}
+
 if (par.get('koe') === '1') {
+  /* ⚠️ SIMULAATIO ENSIN, LAPIKAVELY VASTA 60 ms:N PAASTA. P68:n
+     simulaatio mutatoi aanimoduulin tilan (jono kay, soitinrivi
+     nakyy), ja lapikavely MITTAA samaa tilaa: koeAjon sisalta
+     ajettuna se nosti luukun 2 tehtavan 402 px alemmas ja kaatoi
+     oman vaitteensa. `katkaise()` siivoaa, ja torjunta ratkeaa
+     mikrotaskina — eli kauan ennen kuin lapikavely alkaa. */
+  koeP68Aja();
   // Kuvien lataus ei saa estää itsetestiä.
   setTimeout(koeAjo, 60);
 }
@@ -6195,6 +6266,18 @@ if (par.get('avaa')) {
    rekisteröinti koko sivun ajaksi — soitinrivi luodaan jokaiselle
    luukulle uudestaan, mutta `paivitaSoitin` etsii sen joka kerta. */
 NorsuAani.katso(paivitaSoitin);
+/* ⚠️ SOITIN AVATAAN ENSIMMAISESTA NAPAUTUKSESTA (P68 kohta 1). iOS Safari
+   sallii `play()`:n vain oliolle, joka on kerran avattu kayttajan eleesta,
+   ja ensimmainen napautus on varmin hetki: se tapahtuu ennen «Aloita»a,
+   luukun avausta ja Aani-kytkinta — siis ennen jokaista reittia, jonka
+   P68 nimeaa. ⛔ Ala siirra tata nappikohtaiseksi: yksi unohtunut nappi
+   on yksi reitti, jolla tarina hyppaa taas loppuun.
+   `once` ja `capture`: yksi kerta, ja ennen kuin mikaan muu kasittelija
+   ehtii estaa tapahtuman leviamisen. */
+document.addEventListener('pointerdown', function () { NorsuAani.avaa(); },
+                          { once: true, capture: true });
+document.addEventListener('click', function () { NorsuAani.avaa(); },
+                          { once: true, capture: true });
 
 window.JOULU = {               // testiajuria varten, ei sivun omaa käyttöä
   avaa: avaaLuukku, tila: tila, vaihe: vaihe,

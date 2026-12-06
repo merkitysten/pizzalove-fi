@@ -82,6 +82,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.saadin__aalto` | — | — |
 | `.saadin__sana` | `width: 1px` · `height: 1px` | — |
 | `.saadin__yli` | — | — |
+| `.soitin__kuuntele` | — | kalenteri.js |
 | `.tayte` | `background: #fff` · `color: var(--musta)` · `border: 2px solid #e6ded2` · `border-radius: 11px` · `font-size: 14px` · `font-weight: 700` · `line-height: 1` · `padding: 6px 11px 6px 7px` | tehtavat.js |
 | `.valikko__jaanappi` | `background: transparent` · `color: #f6c862` · `border: 2px solid #d9a441` · `border-radius: 999px` · `box-shadow: none` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 12px 18px` · `min-height: 50px` · `width: 100%` | index.html |
 | `.valikko__lapsinappi` | `background: transparent` · `color: #f6c862` · `border: 2px solid #d9a441` · `border-radius: 999px` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 12px 18px` · `min-height: 50px` · `width: 100%` | kalenteri.js |

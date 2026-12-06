@@ -17,6 +17,24 @@ var NorsuAani = (function () {
 
   var KANSIO = 'aanet/';
   var PAATE = '.m4a';
+  /* ⚠️ YKSI PYSYVA AUDIO-OLIO KOKO KALENTERILLE (P68 kohta 1, Marko
+     6.12.2026). Tassa luotiin ennen `new Audio()` jokaiselle raidalle, ja
+     se on iOS Safarissa kohtalokasta: selain sallii `play()`:n vain
+     oliolle, joka on kerran avattu KAYTTAJAN NAPAUTUKSESTA. Ajastimesta
+     kaynnistyva raita sai siis uuden, avaamattoman olion ja hylattiin.
+     📐 Markon iPhone 6.12.: lapsi vastaa «3», ja ruutu hyppaa suoraan
+     loppunakymaan — b-osa (1 min 16 s) ja koukku eivat soi lainkaan.
+     ⛔ Ala palauta `new Audio()`ta `soita()`an. */
+  var HILJAISUUS = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEA'
+                 + 'ESsAABErAAABAAgAZGF0YQAAAAA=';
+  var soitin = null;   // se yksi olio
+  var avattu = false;  // onko se avattu napautuksella
+  var kaynnissa = null; // { nimi, valmis, ohi } tai null
+  /* ⚠️ ESTETTY TOISTO EI OLE PUUTTUVA TIEDOSTO (P68 kohta 2). P36 sanoo
+     etta puuttuva tiedosto on hiljaisuus — ja juuri se periaate teki
+     estetysta toistosta nakymattoman. Nama kaksi on nyt eroteltu: estetty
+     jattaa nimensa tahan, ja jono PYSAHTYY. */
+  var estettyNimi = null;
   var nyt = null;      // soiva Audio tai null
   var tiedot = {};     // nimi -> onko tiedosto olemassa (välimuisti)
   var tauolla = false; // onko `nyt` pysäytetty (eikä lopetettu)
@@ -36,6 +54,71 @@ var NorsuAani = (function () {
 
   function osoite(nimi) { return KANSIO + nimi + PAATE; }
 
+  /* Luo sen yhden olion ja kiinnittaa kuuntelijat KERRAN. Kuuntelijat
+     eivat saa olla raitakohtaisia: sama olio soittaa kaikki raidat, ja
+     uusi kuuntelija joka raidalle kertyisi muistiin ja ilmoittaisi
+     moninkertaisesti. */
+  function luoSoitin() {
+    if (soitin) return soitin;
+    try { soitin = new Audio(); } catch (e) { return null; }
+    soitin.preload = 'auto';
+    soitin.addEventListener('ended', function () { paata(true); });
+    soitin.addEventListener('error', function () { paata(false); });
+    soitin.addEventListener('timeupdate', ilmoita);
+    soitin.addEventListener('loadedmetadata', ilmoita);
+    soitin.addEventListener('play', ilmoita);
+    soitin.addEventListener('pause', ilmoita);
+    return soitin;
+  }
+
+  /* ⚠️ KUTSU TAMA NAPAUTUKSESTA, ALA MISTAAN MUUALTA (P68 kohta 1).
+     Avaus on iOS:lla sidottu kayttajan eleeseen: `play()` kutsutaan
+     hiljaisella raidalla sen ELEEN SISALLA, ja sen jalkeen sama olio saa
+     soittaa ilman elettä. Kalenteri kutsuu tata «Aloita»-napista, luukun
+     avauksesta ja Aani-kytkimesta.
+     ⛔ Ala kutsu tata ajastimesta tai lupauksen `then`ista: silloin ele on
+     jo ohi, eika avaus tee mitaan. */
+  function avaa() {
+    if (avattu) return;
+    var a = luoSoitin();
+    if (!a) return;
+    avattu = true;
+    if (kaynnissa) return;           // oikea raita jo soimassa: se avaa itse
+    try {
+      a.src = HILJAISUUS;
+      var p = a.play();
+      if (p && p.then) {
+        p.then(function () { try { a.pause(); } catch (e) {} })
+         .catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  /* Paattaa kaynnissa olevan raidan ja tayttaa sen lupauksen.
+     ⚠️ TUNNISTE (`kaynnissa`) ON PAKKO, KOSKA OLIO ON YKSI. Vanhentunut
+     `ended` tai `error` ei saa tayttaa SEURAAVAN raidan lupausta — kun
+     jokaisella raidalla oli oma olionsa, se ei ollut mahdollista. */
+  function paata(loppuun) {
+    var oma = kaynnissa;
+    if (!oma || oma.ohi) return;
+    oma.ohi = true;
+    kaynnissa = null;
+    nyt = null;
+    oma.valmis(loppuun === true);
+  }
+
+  function estetty() { return estettyNimi; }
+
+  /* Soittaa uudelleen sen raidan, jonka toisto estettiin. Kutsutaan
+     «Kuuntele»-napista, siis napautuksesta — ja juuri siksi tama onnistuu
+     silloinkin kun automaattinen yritys epaonnistui. */
+  function uudelleen() {
+    var nimi = estettyNimi;
+    if (!nimi) return Promise.resolve(false);
+    avattu = true;
+    return soita(nimi);
+  }
+
   /* Onko äänitiedosto olemassa? Vastaus välimuistitetaan, koska nappi
      kysyy sitä joka kerta kun luukku avataan.
 
@@ -49,9 +132,14 @@ var NorsuAani = (function () {
       .catch(function () { tiedot[nimi] = false; return false; });
   }
 
+  /* ⚠️ `seis()` MYOS TAYTTAA KESKEN JAANEEN LUPAUKSEN. Kun jokaisella
+     raidalla oli oma oliona, keskeytetty lupaus sai jaada ikuisesti
+     auki — se ei haitannut, koska vanhan olion `ended` ei enaa tullut.
+     Yhdella oliolla se EI KAY: seuraavan raidan `ended` tayttaisi
+     edellisen lupauksen, ja jono etenisi kaksi askelta kerralla. */
   function seis() {
-    if (!nyt) return;
-    try { nyt.pause(); } catch (e) {}
+    paata(false);
+    if (soitin) { try { soitin.pause(); } catch (e) {} }
     nyt = null;
     tauolla = false;
     ilmoita();
@@ -123,35 +211,34 @@ var NorsuAani = (function () {
   function soita(nimi) {
     seis();
     tauolla = false;
+    estettyNimi = null;
+    var a = luoSoitin();
+    if (!a) return Promise.resolve(false);
     return new Promise(function (valmis) {
-      var a;
-      try { a = new Audio(osoite(nimi)); } catch (e) { valmis(); return; }
-      nyt = a;
-      var ohi = false;
       /* ⚠️ LUPAUS KERTOO, LOPPUIKO RAITA VAI EI. Kaikki polut tasta
          paattyvat yha `valmis()`iin — puuttuva tiedosto on hiljaisuus,
          ei virhe — mutta kutsuja saa tietaa eron. Ilman sita
          «kuunteli loppuun» ja «tiedostoa ei ollut» nayttaisivat
          kutsujalle samalta, ja mittaus laskisi puuttuvan aanen
          loppuun kuunnelluksi. */
-      function lopeta(loppuun) {
-        if (ohi) return;
-        ohi = true;
-        if (nyt === a) nyt = null;
-        valmis(loppuun === true);
-      }
-      a.addEventListener('ended', function () { lopeta(true); });
-      a.addEventListener('error', function () { lopeta(false); });
-      /* Palkki piirretään näistä. `loadedmetadata` on se hetki, jossa
-         kesto on ensimmäisen kerran tiedossa. */
-      a.addEventListener('timeupdate', ilmoita);
-      a.addEventListener('loadedmetadata', ilmoita);
-      a.addEventListener('play', ilmoita);
-      a.addEventListener('pause', ilmoita);
+      kaynnissa = { nimi: nimi, valmis: valmis, ohi: false };
+      nyt = a;
+      try {
+        a.src = osoite(nimi);
+        a.currentTime = 0;
+      } catch (e) {}
       try {
         var p = a.play();
-        if (p && p.catch) p.catch(function () { lopeta(false); });
-      } catch (e) { lopeta(false); }
+        if (p && p.catch) p.catch(function (err) {
+          /* ⚠️ TASSA ON KOKO P68. `NotAllowedError` tarkoittaa, etta
+             SELAIN esti toiston — tiedosto on olemassa ja lapsi odottaa
+             sita. Jos tama luetaan puuttuvaksi tiedostoksi, tarina etenee
+             nakymattomasti loppuun asti (P36:n hiljaisuus). */
+          if (err && err.name === 'NotAllowedError') estettyNimi = nimi;
+          paata(false);
+          ilmoita();
+        });
+      } catch (e) { paata(false); }
     });
   }
 
@@ -165,6 +252,10 @@ var NorsuAani = (function () {
       if (jono.kaynnissa !== oma || i >= nimet.length) return Promise.resolve();
       var nimi = nimet[i++];
       return soita(nimi).then(function () {
+        /* ⛔ JONO PYSAHTYY ESTOON (P68 kohta 2). Ilman tata jokainen
+           seuraava raita hylataan samoin, ja tarina «soi» loppuun
+           sekunnissa ilman etta kukaan kuulee mitaan. */
+        if (estettyNimi) return;
         if (jono.kaynnissa !== oma || i >= nimet.length) return;
         return new Promise(function (r) { setTimeout(r, tauko || 0); })
           .then(seuraava);
@@ -173,7 +264,12 @@ var NorsuAani = (function () {
     return seuraava();
   }
 
-  function katkaise() { jono.kaynnissa = null; seis(); }
+  /* ⚠️ `katkaise()` NOLLAA MYOS ESTON. P68 kohta 2 sanoo, etta teksti
+     tulee nakyviin «taman luukun ajaksi» — ja luukun vaihtuminen kulkee
+     tasta (`avaaLuukku` kutsuu `katkaise()`a). Ilman nollausta estetty
+     tila jaisi paalle koko istunnon ajaksi, ja teksti nakyisi myos
+     silloin kun aani taas toimii. */
+  function katkaise() { jono.kaynnissa = null; estettyNimi = null; seis(); }
 
   /* Luukun tarinapalan äänet.
 
@@ -203,6 +299,7 @@ var NorsuAani = (function () {
 
   return {
     osoite: osoite, onko: onko, soita: soita, jono: jono,
+    avaa: avaa, estetty: estetty, uudelleen: uudelleen,
     seis: seis, katkaise: katkaise, soiko: soiko,
     tauko: tauko, jatka: jatka, tauolla: onkoTauolla,
     kohta: kohta, kelaa: kelaa, kelattu: kelattu,

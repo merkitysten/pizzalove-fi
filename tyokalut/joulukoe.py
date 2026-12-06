@@ -452,6 +452,26 @@ def osa3():
 MUTAATIOT = [
     # (nimi, tiedosto, vanha, uusi)
 
+    # P68 kohta 2 · estetty toisto nayttaa puuttuvalta tiedostolta.
+    # Marko 6.12.2026: «tehtavan jalkeen tarina ei jatku». iOS torjuu
+    # `play()`n ilman kayttajan eletta, ja ilman naita kolmea rivia
+    # jono etenee aanettomana — teksti on piilossa, eika kukaan huomaa.
+    ('estetty toisto luetaan puuttuvaksi tiedostoksi',
+     'aani.js',
+     "          if (err && err.name === 'NotAllowedError') estettyNimi = nimi;",
+     "          if (false) estettyNimi = nimi;"),
+
+    ('estetty jono etenee silti seuraavaan raitaan',
+     'aani.js',
+     "        if (estettyNimi) return;",
+     "        if (false) return;"),
+
+    # Esto on luukun mittainen (P68: «taman luukun ajaksi»).
+    ('esto jaa paalle kun luukku vaihtuu',
+     'aani.js',
+     "  function katkaise() { jono.kaynnissa = null; estettyNimi = null; seis(); }",
+     "  function katkaise() { jono.kaynnissa = null; seis(); }"),
+
     # Pizza ei tayttynyt, vaikka lapsi lisasi taytteita: palan koko oli
     # `46/√N`, jolloin varin maara `N · (koko/2)²` on VAKIO. Mitattu
     # selaimesta 1.12.2026: peitto 0,74 yhdella taytteella ja 0,77

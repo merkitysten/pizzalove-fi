@@ -1598,6 +1598,22 @@ body{
    ruudunlukija lukee sen yhä. */
 .arkki--ei-tekstia .tarina,
 .arkki--ei-tekstia .koukku{display:none}
+/* ⚠️ ESTETTY AANI TUO TEKSTIN TAKAISIN (P68 kohta 2). Tama on VAIN
+   tyylisaanto: `tila.teksti` ei muutu, joten asetus on ennallaan heti kun
+   aani taas soi tai luukku vaihtuu. ⛔ Ala tee tasta asetusta — lapsi ei
+   pyytanyt tekstia, vaan selain esti aanen.
+   Tarkkuus riittaa voittamaan ylla olevan: kaksi luokkaa yhta vastaan. */
+.arkki--aani-estetty.arkki--ei-tekstia .tarina,
+.arkki--aani-estetty.arkki--ei-tekstia .koukku{display:block}
+
+/* «Kuuntele» nakyy vain estetyssa tilassa, ja silloin se on rivin ainoa
+   kontrolli: palkkia ja kelausta ei ole, koska mitaan ei ole ladattu. */
+.soitin__kuuntele{display:none}
+.soitin--estetty .soitin__kytkin,
+.soitin--estetty .soitin__ura,
+.soitin--estetty .soitin__aika{display:none}
+.soitin--estetty .soitin__kuuntele{display:inline-flex;align-items:center;
+  gap:8px;margin:0 auto}
 
 /* ---------- kuuntelutila: lapsen vuoro on ruudun pääasia ---------- */
 /* ⚠️ Marko 1.12.2026: kuuntelutilassa teksti on piilossa, joten ruudulla
