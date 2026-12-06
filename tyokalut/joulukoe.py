@@ -596,6 +596,15 @@ MUTAATIOT = [
      "        if (estettyNimi) return;",
      "        if (false) return;"),
 
+    # 📐 Mitattu 6.12.2026 luukun 7 lautasesta: `vedettiin`-salpa asetettiin
+    # aina kun pito (180 ms) ylittyi, myos ilman liiketta. Pitkahko
+    # painallus oli silloin liian pitka napautukseksi ja liian lyhyt
+    # vedoksi, eika mitaan tapahtunut. Luukku 7 aukeaa 7.12.
+    ('pitkahko painallus jaa kahden tuolin valiin',
+     'tehtavat.js',
+     "      if (matka > 24) { vedettiin = Date.now(); teko(); }",
+     "      vedettiin = Date.now();\n      if (matka > 24) teko();"),
+
     # Kuuntelutilan asettelu mitattiin ennen 6.12.2026 TASAN YHDESTA
     # luukusta kuudesta, ja «mitattiin kertaakaan» oli silti tosi. Tama
     # mutaatio palauttaa vanhan rajauksen: kattavuusvaite on se joka

@@ -3056,6 +3056,7 @@ function koeAjo() {
   /* P62: luukun 6 väitteet ajetaan kerran, ei joka askeleella. */
   var imuritMitattu = false;
   var luukku7Mitattu = false;
+  var luukku7PitoMitattu = false;
   var luukku7Kesken = null;
   var luukku7LoppuMitattu = false;
   var luukku7LaskuMitattu = false;
@@ -5803,6 +5804,38 @@ function koeAjo() {
         /* ⛔ Ei heilahdusta heti: vihje tulee vasta 10 s:n kuluttua. */
         vaite(!lautanen.classList.contains('laatikko__lautanen--heilahdus'),
               'luukku ' + paiva + ': lautanen heilahtaa heti, ei 10 s:n jälkeen');
+      }
+      /* ⚠️ PITKAHKO PAINALLUS ON OMA TAPAUKSENSA, EIKA `.click()` NAE SITA.
+         📐 Mitattu 6.12.2026: `vedettiin`-salpa asetettiin aina kun pito
+         (180 ms) oli ylittynyt, myos ilman liiketta — jolloin painallus oli
+         liian pitka napautukseksi ja liian lyhyt vedoksi, eika mitaan
+         tapahtunut. Lapsen sormi viipyy helposti 200 ms.
+         ⚠️ Selain lahettaa `click`in itse `pointerup`in jalkeen, kun liike
+         on pieni; synteettinen `pointerup` ei tee sita, joten koe lahettaa
+         sen kasin — muuten mitattaisiin eri tapahtumasarjaa kuin lapsella. */
+      if (lautanen && !lautanen.disabled && !luukku7PitoMitattu) {
+        luukku7PitoMitattu = true;
+        var rp = lautanen.getBoundingClientRect();
+        var px = rp.left + 6, py = rp.top + 6;
+        lautanen.dispatchEvent(new PointerEvent('pointerdown',
+          { bubbles: true, clientX: px, clientY: py,
+            pointerType: 'touch', pointerId: 11 }));
+        setTimeout(function () {
+          lautanen.dispatchEvent(new PointerEvent('pointermove',
+            { bubbles: true, clientX: px + 3, clientY: py + 2,
+              pointerType: 'touch', pointerId: 11 }));
+          lautanen.dispatchEvent(new PointerEvent('pointerup',
+            { bubbles: true, clientX: px + 3, clientY: py + 2,
+              pointerType: 'touch', pointerId: 11 }));
+          lautanen.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          vaite(lautanen.disabled,
+                'luukku ' + paiva + ': pitkahko painallus ilman liiketta ei '
+                + 'nostanut lautasta — liian pitka napautukseksi ja liian '
+                + 'lyhyt vedoksi');
+          if (!lautanen.disabled) lautanen.click();
+          setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
+        }, 260);
+        return;
       }
       if (lautanen && !lautanen.disabled) { lautanen.click(); }
       else if (apala && !apala.disabled) {

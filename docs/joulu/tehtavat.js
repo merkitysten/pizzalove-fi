@@ -2104,8 +2104,24 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
       var matka = Math.abs(ev.clientX - v.x) + Math.abs(ev.clientY - v.y);
       lopeta();
       if (!oliVeto) return;
-      vedettiin = Date.now();
-      if (matka > 24) teko();
+      /* ⚠️ VETOSALPA VAIN SILLOIN KUN VETO OIKEASTI TEKI JOTAIN.
+         📐 Mitattu 6.12.2026: `vedettiin` asetettiin AINA kun pito oli
+         ylittynyt, myos silloin kun sormi ei liikkunut (`matka <= 24`).
+         Silloin pitkahko painallus osui kahden tuolin valiin: liian pitka
+         napautukseksi (`click` torjuttiin 400 ms:n salvalla) ja liian lyhyt
+         vedoksi — eli **mitaan ei tapahtunut**. Juuri se oire josta Marko
+         on kirjoittanut moneen kertaan: «nappi ei tee mitaan».
+         ⛔ Ala palauta salpaa talle riville: luukun 7 sopimus on «molempi
+         parempi» (Marko 30.11.), eika kumpikaan tapa saa kadota siihen
+         etta lapsi piti sormea hetken paikallaan.
+         ⚠️ JA ALA YHDENMUKAISTA TATA LUUKKUJEN 5-6 VETOON, vaikka rivi
+         nayttaa samalta. Siella salpa on OIKEIN: tomaatti pudotetaan
+         kohteeseen, ja ohi pudottaminen on lapsen peruutus («pala vain
+         palaa riviin»). Jos salpa poistettaisiin sielta, peruutettu veto
+         siirtaisi tomaatin silti napautuksena — eli peruuttaminen
+         katoaisi. Tassa esineella on vain yksi tekeminen, joten
+         peruutusta ei ole olemassa. Sama rivi, eri sopimus. */
+      if (matka > 24) { vedettiin = Date.now(); teko(); }
     });
     el.addEventListener('pointercancel', lopeta);
     el.addEventListener('click', function () {
