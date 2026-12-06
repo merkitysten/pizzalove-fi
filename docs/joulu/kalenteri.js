@@ -3369,6 +3369,22 @@ function koeAjo() {
       NorsuAani.katkaise();
       vaite(!document.querySelector('.arkki--aani-estetty'),
             'P68: `arkki--aani-estetty` jai paalle eston nollauksen jalkeen');
+      /* ⚠️ SOITIN NAKYY HETI, EI VASTA ENSIMMAISESTA TAPAHTUMASTA.
+         Marko 6.12.2026: «6 luukussa aluksi soitinta ei nay». Mitataan
+         lupauksella joka EI ratkea: silloin `play`, `loadedmetadata` ja
+         `timeupdate` eivat ole ehtineet, ja nakyvyys voi tulla vain
+         `soita()`n omasta ilmoituksesta. */
+      var jumi = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        return new Promise(function () {});
+      };
+      NorsuAani.soita('luukku-01-a');
+      HTMLMediaElement.prototype.play = jumi;
+      var rivi68 = sisus && sisus.querySelector('.soitin');
+      vaite(!!rivi68 && !rivi68.classList.contains('soitin--piilossa'),
+            'soitin on piilossa heti soiton alettua — lapsi nakee tyhjan '
+            + 'kohdan kunnes selain lahettaa ensimmaisen tapahtuman');
+      NorsuAani.katkaise();
     })();
     vaite(kaatumiset.length === 0,
           'kävelyn aikana kaatui ' + kaatumiset.length + ' kertaa: '

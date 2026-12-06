@@ -227,6 +227,15 @@ var NorsuAani = (function () {
         a.src = osoite(nimi);
         a.currentTime = 0;
       } catch (e) {}
+      /* ⚠️ ILMOITA HETI, ALA ODOTA ENSIMMAISTA TAPAHTUMAA. Marko 6.12.2026:
+         «6 luukussa aluksi soitinta ei nay». Soitin nakyy kun `kohta()` on
+         olemassa, ja se on olemassa heti kun `nyt` on asetettu — mutta
+         kukaan ei kertonut siita ennen kuin selain lahetti `play`in,
+         `loadedmetadata`n tai ensimmaisen `timeupdate`n. Hitaalla
+         yhteydella se on satoja millisekunteja tyhjaa palkkia.
+         📐 Tama on vanha kuvio eika P68:n regressio: myos ennen 6.12.
+         `soita()` jatti ilmoituksen tapahtumien varaan. */
+      ilmoita();
       try {
         var p = a.play();
         if (p && p.catch) p.catch(function (err) {

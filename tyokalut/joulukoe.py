@@ -596,6 +596,15 @@ MUTAATIOT = [
      "        if (estettyNimi) return;",
      "        if (false) return;"),
 
+    # Marko 6.12.2026: «6 luukussa aluksi soitinta ei nay». Soitin nakyy
+    # kun `kohta()` on olemassa, ja se on olemassa heti kun `nyt` on
+    # asetettu — mutta ilman tata rivia siita kerrottiin vasta kun selain
+    # lahetti `play`in tai ensimmaisen `timeupdate`n.
+    ('soitin odottaa ensimmaista tapahtumaa ennen kuin nakyy',
+     'aani.js',
+     "      ilmoita();\n      try {\n        var p = a.play();",
+     "      try {\n        var p = a.play();"),
+
     # 📐 Mitattu 6.12.2026 luukun 7 lautasesta: `vedettiin`-salpa asetettiin
     # aina kun pito (180 ms) ylittyi, myos ilman liiketta. Pitkahko
     # painallus oli silloin liian pitka napautukseksi ja liian lyhyt
