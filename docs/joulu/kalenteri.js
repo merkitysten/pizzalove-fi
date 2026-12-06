@@ -2440,6 +2440,27 @@ function koeAjo() {
     kaatumiset.push('lupaus hylättiin: ' + ((ev.reason && ev.reason.message) || ev.reason));
   });
 
+  /* ⚠️ AANITILAN ASETTELU MITATAAN KAHDESTA LUUKUSTA, JA RAJA ON MITATTU.
+     Tassa oli ennen 6.12.2026 yksi lippu ja ehto `paiva === 2`, eli
+     aanitilan asettelu mitattiin TASAN YHDESTA luukusta — ja P68 oli
+     nimenomaan aanitilan vika, jonka Marko nakyi luukussa 6.
+     Aanitys on luukuilla 1-7 (32 tiedostoa). Kattavuutta yritettiin
+     nostaa kuuteen, ja 📐 mittaus kertoi hinnan: luukkujen 3-5 mittaus
+     vei KAKSI luukun 6 mutaatiota («tomaatti menee siniseen keltaisen
+     vuorolla», «vaara vuoro moittii lasta»). Ne eivat kaatuneet vaan
+     jaivat AJAMATTA — koko koe oli vihrea ja sokea. Syy: aanikytkimen
+     napautus, 800 ms:n odotus ja saman askeleen uudelleenajo vievat
+     myohempien luukkujen vedot eri tilaan. `tila.teksti`n palautus
+     kokeiltiin eika se auttanut.
+     Luukku 1 jaa pois omasta syystaan: sen lisatehtavan (P32) lyhty palaa
+     noin sekunnin ennen kuin paneeli tiivistyy, ja mittauksen
+     pysahtyminen siihen kaatoi aivan toisen vaitteen.
+     Mitattavat ovat siis 2 ja **7** — luukku 7 aukeaa 7.12.
+     ⛔ ALA LISAA LUUKKUJA TAHAN AJAMATTA `--mutaatiot --vain="luukun 6"`:
+     kattavuuden kasvattaminen voi maksaa jo olemassa olevia vartijoita,
+     ja hinta nakyy VAIN mutaatiossa. */
+  var KUUNTELU_OHI = [1, 3, 4, 5, 6];
+  var KUUNTELU_ODOTUS = 2;
   var koePalautaAani = koeAaniHiljaiseksi();
 
   // 1 · data
@@ -3209,7 +3230,14 @@ function koeAjo() {
     vaite(lyhtyMitattu, 'lyhdyn kuvaa ja sytytysta ei mitattu kertaakaan');
     vaite(lisaMitattu, 'lisätehtävän tarjousta ei mitattu kertaakaan');
     vaite(jatkaMitattu, 'muutoshetken «Jatka»-napin paikkaa ei mitattu kertaakaan');
-    vaite(kuunteluMitattu, 'kuuntelutilan tehtävänäkymää ei mitattu kertaakaan');
+    var kuunneltuja = Object.keys(kuunteluMitatut);
+    vaite(kuunneltuja.length > 0,
+          'kuuntelutilan tehtävänäkymää ei mitattu kertaakaan');
+    /* ⚠️ MONTAKO, EI VAIN «ONKO». Pelkka «mitattiin kertaakaan» oli tosi
+       myos silloin kun mittaus kattoi yhden luukun kuudesta. */
+    vaite(kuunneltuja.length >= KUUNTELU_ODOTUS,
+          'kuuntelutila mitattiin vain ' + kuunneltuja.length + '/'
+          + KUUNTELU_ODOTUS + ' luukusta (' + kuunneltuja.join(',') + ')');
     vaite(kylttiJalkeenMitattu, 'kyltin ja lähikuvan yhteiseloa ei mitattu kertaakaan');
     vaite(topsyMitattu, 'toivepizzan täytteiden töpsyttelyä ei mitattu kertaakaan');
     vaite(sulkuMitattu, 'sulkunapin kosketusaluetta ei mitattu kertaakaan');
@@ -3960,7 +3988,13 @@ function koeAjo() {
   var lyhtyMitattu = false;
   var lisaMitattu = false;
   var jatkaMitattu = false;
-  var kuunteluMitattu = false;
+  /* ⚠️ LUUKKU KERRALLAAN, EI YKSI KOKO KAVELYSTA. Tassa oli yksi lippu
+     ja ehto `paiva === 2`, eli aanitilan asettelua mitattiin TASAN YHDESTA
+     luukusta. 📐 6.12.2026: P68 oli nimenomaan aanitilan vika, jonka Marko
+     nakyi luukussa 6 — ja juuri luukut 3-7 olivat mittaamattomia.
+     Aanitys on luukuilla 1-7 (32 tiedostoa), joten mitattavia on kuusi:
+     luukku 1 jaa pois mitatusta syysta (ks. alla). */
+  var kuunteluMitatut = {};
   var topsyMitattu = false;
   var kylttiJalkeenMitattu = false;
   var sulkuMitattu = false;
@@ -4208,8 +4242,9 @@ function koeAjo() {
        väite jää tekemättä ja alempi `vaite(kuunteluMitattu)` sanoo sen
        ääneen — hiljaisuus ei kelpaa mittaustulokseksi. */
     var vuoroNyt = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
-    if (vuoroNyt && !kuunteluMitattu && aaniKaytossa === true && paiva === 2) {
-      kuunteluMitattu = true;
+    if (vuoroNyt && aaniKaytossa === true && KUUNTELU_OHI.indexOf(paiva) < 0
+        && !kuunteluMitatut[paiva]) {
+      kuunteluMitatut[paiva] = true;
       /* ⚠️ NAPISTA, EI MUUTTUJASTA. Ensimmäinen versio asetti `tila.aani`
          suoraan, jolloin tekstit jäivät näkyviin eikä `arkki--kuuntelu`
          ollut päällä — näkymä oli siis eri kuin lapsella, ja väite oli
@@ -4218,6 +4253,15 @@ function koeAjo() {
          vierittää tehtävän esiin. */
       var aaniNappi = sisus.querySelector('.saadin--aani');
       var aaniOli = tila.aani;
+      /* ⚠️ `tila.teksti` ON PALAUTETTAVA ERIKSEEN. Aanikytkin asettaa sen
+         sivutuotteena (`tila.teksti = !tila.aani`), eika takaisinkytkenta
+         palauta sita: teksti jaa piiloon, ja kavely jatkuu ERI
+         asettelussa kuin se alkoi. 📐 Mitattu 6.12.2026: kun mittaus
+         laajeni luukkuun 6, kaksi luukun 6 mutaatiota lakkasi
+         laukeamasta — vaitteet eivat kaatuneet vaan jaivat ajamatta,
+         koska vedot osuivat siirtyneeseen asetteluun. Koe oli vihrea ja
+         sokea. */
+      var tekstiOli = tila.teksti;
       if (aaniNappi && !aaniOli) aaniNappi.click();
       /* ⚠️ VIERITYS ON PEHMEÄ ELI ASYNKRONINEN, JA SITÄ ON ODOTETTAVA.
          📐 Mitattu 1.12.2026: heti kutsun jälkeen luettuna yläreuna oli
@@ -4240,6 +4284,9 @@ function koeAjo() {
         }
         // Takaisin lukutilaan, jottei kävely jatku eri näkymässä.
         if (aaniNappi && !aaniOli && tila.aani) aaniNappi.click();
+        tila.aani = aaniOli;
+        tila.teksti = tekstiOli;
+        paivitaSaatimet();
         /* ⚠️ SAMA ASKEL UUDELLEEN, EI SEURAAVA. 📐 Mitattu 1.12.2026:
            `askel + 1` ohitti sen askeleen, jolla mittaus osui — ja kun
            mittaus siirtyi toiseen kohtaan, ohitetuksi tuli luukun 1

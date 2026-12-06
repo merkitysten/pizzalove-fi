@@ -466,6 +466,15 @@ MUTAATIOT = [
      "        if (estettyNimi) return;",
      "        if (false) return;"),
 
+    # Kuuntelutilan asettelu mitattiin ennen 6.12.2026 TASAN YHDESTA
+    # luukusta kuudesta, ja «mitattiin kertaakaan» oli silti tosi. Tama
+    # mutaatio palauttaa vanhan rajauksen: kattavuusvaite on se joka
+    # huomaa sen.
+    ('kuuntelutila mitataan vain yhdesta luukusta',
+     'kalenteri.js',
+     "  var KUUNTELU_OHI = [1, 3, 4, 5, 6];",
+     "  var KUUNTELU_OHI = [1, 3, 4, 5, 6, 7];"),
+
     # P68 kohta 2 · «Kuuntele»-nappi ja teksti ovat se mita lapsi NAKEE.
     # Ylla olevat mutaatiot rikkovat moduulin tilan; nama rikkovat
     # nakyman. Ilman naita napin koko varaverkko oli yhden CSS-saannon
