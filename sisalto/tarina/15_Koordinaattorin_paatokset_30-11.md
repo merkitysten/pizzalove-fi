@@ -641,6 +641,15 @@ Marko testasi puhelimella: siirtäminen on «putkimaista» (säiliö ottaa autom
 - **Sääntö jatkoon:** jokainen värityskuva ja jaksokuva tarkistetaan ennen julkaisua: kädet, jalat ja kengät lasketaan jokaiselta hahmolta, ja hahmojen tuntomerkit (Poksi sydän, Kansi ilman sydäntä, Loota pizzapalamerkki, Pahvi paikat) täsmäävät.
 - Markon ajatus «etsi kuvasta virheet» -tehtävästä: ei toteuteta (ei tavoitteemme).
 
+**P68. Äänitilassa tarina hyppää iPhonessa tehtävän jälkeen suoraan loppuun (Marko 6.12. klo 11.25 «luukku 6 ei nyt toimi», 11.30 «tehtävän jälkeen tarina ei jatku», 11.38 kuvakaappaus «minulla se hyppää tähän»). KIIREELLINEN: luukku 6 on auki tänään, ja sama vika koskee kaikkia luukkuja. Code heti.**
+- **Havainto (Markon iPhone, 4G):** Ääni päällä, Teksti pois. Lapsi vastaa «3», ja ruutu hyppää suoraan loppunäkymään: «Vastasit 3. Katsotaan, mitä apina sanoo.» ja värityskuva. Soitinta ei näy, b-osa (1 min 16 s) ja koukku eivät soi, eikä b-osan tekstiä näy, koska teksti on piilossa. Lapsi ei saa tietää, mitä apina sanoi.
+- **Koordinaattorin testi (sisäänrakennettu selain, Chromium, 390 × 844):** sama kulku toimii: b-osa ja koukku soivat loppuun, sitten värityskuva. Tekstitila ja «Ohita tehtävä» toimivat myös. Vika ei siis näy pöytäkoneen selaimessa.
+- **Syy (koodista päätelty, ei mitattu iPhonella):** `aani.js` `soita()` luo joka raidalle uuden `new Audio()`. iOS Safari hylkää `play()`:n, jota ei kutsuta suoraan napautuksesta. b-osa käynnistyy ajastimesta (`tehtavat.js` `setTimeout(valmis, 2000)`, ja äänitilassa jälkikuva sulkeutuu itsestään), joten `play()` hylätään → `lopeta(false)` → `valmis()` → jono etenee → koukku hylätään samoin → loppunäkymä. «Puuttuva tiedosto on hiljaisuus» -periaate (P36) tekee estetystä toistosta näkymättömän. Sama koskee jokaista raitaa, joka alkaa ajastimesta tai edellisen raidan päättyessä, kaikissa luukuissa.
+1. **Yksi pysyvä Audio-olio koko kalenterille.** `soita()` vaihtaa olion `src`:n ja kutsuu `play()`, eikä luo uutta oliota. Olio avataan ensimmäisellä napautuksella (Aloita, luukun avaus tai Ääni-nappi), jolloin iOS sallii myöhemmät soitot ilman napautusta.
+2. **Varaverkko: tarina ei saa koskaan edetä näkymättömästi.** Erota estetty toisto (`play()` hylätty, `NotAllowedError`) puuttuvasta tiedostosta. Estetyssä toistossa jono pysähtyy, luukun teksti tulee näkyviin tämän luukun ajaksi (ei tallenneta asetukseksi), ja soittimeen tulee napautettava «Kuuntele»-nappi, joka soittaa saman raidan. Puuttuva tiedosto ohitetaan kuten ennenkin (P36).
+3. **Testaa oikealla iPhonella (Safari) ja Androidilla:** luukku 6 äänitilassa alusta loppuun, äänet päällä. Alkuosa, tehtävän ohjeet, b-osa ja koukku soivat, ja soitin näkyy koko ajan. Toista luukulla 5. Kirjaa raporttiin, millä laitteella mitattiin.
+4. Ei koske tekstitilaa: siinä tarina jatkuu jälkikuvan Jatka-napista, ja se toimii.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
