@@ -1,0 +1,24 @@
+# P47:N KUVATILAUSJONO — kuvat joita kasikirjoitus pyytaa ja joita ei ole.
+#
+# ⚠️ TAMA EI OLE VAIMENNIN, VAAN PAIVAMAARA. Jono saa odottaa, muttei
+#    luukun oman paivan yli: jos luukku aukeaa ja kuva puuttuu yha,
+#    `joulukoe` on punainen riippumatta siita onko rivi tassa.
+#
+# ⚠️ KOLME ERI PUNAISTA, JOITA EI SAA SEKOITTAA:
+#    · puuttuva kuva jota TASSA EI OLE      -> 🔴 uusi puute
+#    · rivi tassa, mutta kuva ON olemassa   -> 🔴 jono vanhentunut
+#      (sama ansa kuin norsu-siten `SALLITUT_AUKI`: merkinta joka oli
+#       oikea kirjoitushetkella muuttuu pysyvasti vaimennetuksi
+#       halytykseksi, ja sen ainoa oire on hiljaisuus)
+#    · luukku jo auki ja kuva puuttuu       -> 🔴 myohassa
+#
+# Muoto: <luukku> <kentta>   # lisatty, kuka tilaa
+# Lisatty 6.12.2026, Code. Lahde: `tarina.py --vertaa`.
+14 tehtava.aika1kuva     # koordinaattori, ChatGPT
+14 tehtava.aika2kuva     # koordinaattori, ChatGPT
+14 tehtava.aika3kuva     # koordinaattori, ChatGPT
+14 tehtava.aika4kuva     # koordinaattori, ChatGPT
+16 tehtava.reseptikuva   # koordinaattori, ChatGPT
+18 tehtava.aukikuva      # koordinaattori, ChatGPT
+18 tehtava.runkokuva     # koordinaattori, ChatGPT
+19 tehtava.pohjakuva     # koordinaattori itse (P67:n yhteydessa: tyhja ja paistettu)

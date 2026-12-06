@@ -33,6 +33,7 @@ import os
 import re
 import shutil
 import socketserver
+import datetime
 import subprocess
 import sys
 import tempfile
@@ -63,6 +64,136 @@ CHROME = os.environ.get(
 class Hiljainen(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+
+def kuvajono_itsetesti():
+    """Kolme punaista ja yksi keltainen — todistettuna, ei luettuna.
+
+    ⚠️ ILMAN TATA `kuvajono_tuomio` ON PELKKA LUPAUS. Se tekee punaisesta
+    keltaisen, eli juuri sen muutoksen jonka vaarin tehtyna kukaan ei
+    huomaa: koe menisi lapi vaikka jokainen haara olisi rikki.
+    ⛔ Mutaatiosarja ei ulotu tahan: se mutatoi SIVUN tiedostoja
+    hiekkalaatikossa, eika `tyokalut/`ia.
+    """
+    jono = {('14', 'tehtava.aika1kuva'): '14 tehtava.aika1kuva',
+            ('19', 'tehtava.pohjakuva'): '19 tehtava.pohjakuva'}
+    rivi14 = 'luukku 14 tehtava.aika1kuva: kuva puuttuu: /x/door_14_kuva_1.png'
+    rivi19 = 'luukku 19 tehtava.pohjakuva: kuva puuttuu: /x/door_19.png'
+    rivi20 = 'luukku 20 tehtava.kuva: kuva puuttuu: /x/door_20.png'
+    ennen = datetime.date(2026, 12, 6)
+    jalkeen = datetime.date(2026, 12, 20)
+    vaitteet = []
+
+    def koe(nimi, tulos, pitaa_sisaltaa):
+        yksi = ' '.join(tulos)
+        if pitaa_sisaltaa is None:
+            vaitteet.append((nimi, not tulos, yksi))
+        else:
+            vaitteet.append((nimi, pitaa_sisaltaa in yksi, yksi))
+
+    # 1 · jonossa ja luukku ei ole auki -> ei virhetta
+    koe('odottava jono ei ole virhe',
+        kuvajono_tuomio([rivi14, rivi19], jono, ennen, True), None)
+    # 2 · ei jonossa -> UUSI
+    koe('tuntematon puute on uusi',
+        kuvajono_tuomio([rivi14, rivi19, rivi20], jono, ennen, True), 'UUSI')
+    # 3 · luukku jo auki -> myohassa
+    koe('auennut luukku ilman kuvaa on punainen',
+        kuvajono_tuomio([rivi14, rivi19], jono, jalkeen, True), 'jo auki')
+    # 4 · jonossa mutta kuva on olemassa -> vanhentunut
+    koe('vanhentunut jonorivi on punainen',
+        kuvajono_tuomio([rivi14], jono, ennen, True), 'vanhentunut')
+    # 5 · tyhja perusluettelo -> JOKAINEN puute on uusi
+    #     (⚠️ ensin odotin tasta 'vanhentunut'ta, ja itsetesti korjasi
+    #      odotukseni: tyhja luettelo ei vanhene, se vain ei tunne mitaan)
+    koe('tyhja perusluettelo tekee kaikista uusia',
+        kuvajono_tuomio([rivi14], {}, ennen, True), 'UUSI')
+    # 6 · perusluettelo PUUTTUU levylta -> ei hiljaisuutta
+    oikea = globals()['kuvajono_lue']
+    globals()['kuvajono_lue'] = lambda: None
+    try:
+        koe('puuttuva perusluettelo sanotaan aaneen',
+            kuvajono_tuomio([rivi14], None, ennen, True), 'kuvajono.txt puuttuu')
+    finally:
+        globals()['kuvajono_lue'] = oikea
+
+    huonot = [(n, t) for n, ok, t in vaitteet if not ok]
+    # Hiljaa kun kaikki on kunnossa; rikki menneet nimetaan.
+    if huonot:
+        for nimi, ok, _ in vaitteet:
+            print(('   ✓ ' if ok else '   🔴 ') + nimi)
+    return ['kuvajono_itsetesti: %s (%s)' % (n, t[:120]) for n, t in huonot]
+
+
+def kuvajono_lue():
+    """P47:n kuvatilausjono perusluettelona. Palauttaa {(luukku, kentta): rivi}."""
+    polku = os.path.join(TANNE, 'kuvajono.txt')
+    jono = {}
+    if not os.path.exists(polku):
+        return None
+    with open(polku, encoding='utf-8') as f:
+        for rivi in f:
+            teksti = rivi.split('#')[0].strip()
+            if not teksti:
+                continue
+            osat = teksti.split()
+            if len(osat) >= 2:
+                jono[(osat[0], osat[1])] = teksti
+    return jono
+
+
+def kuvajono_tuomio(kuvapuutteet, jono=None, nyt=None, hiljaa=False):
+    """Kolme eri punaista, ja yksi keltainen.
+
+    ⚠️ TAMA EI TEE PUUTTEESTA HYVAKSYTTAVAA, VAAN PAIVATTYA. Ennen
+    6.12.2026 `joulukoe` oli punainen JOKA AJOLLA naista kahdeksasta
+    kuvasta, eli «menikos koe lapi» ei ollut vastattavissa vihrealla
+    valolla lainkaan. Punainen joka on aina punainen ei ole halytys.
+    ⛔ Ala lisaa riveja `kuvajono.txt`:hin paastaksesi eteenpain: silloin
+    tasta tulee se vaimennin jota se nimenomaan yrittaa olla.
+    """
+    if jono is None:
+        jono = kuvajono_lue()
+    if jono is None:
+        return ['kuvajono.txt puuttuu — P47:n tilausjonolla ei ole '
+                'perusluetteloa, joten uusi puute ja vanha nayttavat samalta']
+    virheet = []
+    if nyt is None:
+        nyt = datetime.date.today()
+    nahdyt = set()
+    uudet, myohassa, odottaa = [], [], []
+    for rivi in kuvapuutteet:
+        # muoto: "luukku 14 tehtava.aika1kuva: kuva puuttuu: /polku"
+        osat = rivi.split()
+        if len(osat) < 3 or osat[0] != 'luukku':
+            uudet.append(rivi)
+            continue
+        paiva, kentta = osat[1], osat[2].rstrip(':')
+        nahdyt.add((paiva, kentta))
+        if (paiva, kentta) not in jono:
+            uudet.append(rivi)
+        elif nyt >= datetime.date(nyt.year, 12, int(paiva)):
+            myohassa.append(rivi)
+        else:
+            odottaa.append(paiva + ' ' + kentta)
+    if uudet:
+        virheet.append('UUSI puuttuva kuva (%d) — ei ole P47:n jonossa '
+                       '(tyokalut/kuvajono.txt):\n   ' % len(uudet)
+                       + '\n   '.join(uudet[:10]))
+    if myohassa:
+        virheet.append('kuva puuttuu JA luukku on jo auki (%d):\n   '
+                       % len(myohassa) + '\n   '.join(myohassa[:10]))
+    # ⚠️ Vanhentunut rivi on vaimennettu halytys: sama ansa kuin
+    #    norsu-siten `SALLITUT_AUKI`-listalla.
+    vanhat = [r for k, r in sorted(jono.items()) if k not in nahdyt]
+    if vanhat:
+        virheet.append('kuvajono.txt on vanhentunut (%d): kuva on nyt '
+                       'olemassa, poista rivi:\n   ' % len(vanhat)
+                       + '\n   '.join(vanhat[:10]))
+    if odottaa and not hiljaa:
+        print('   🟡 P47:n kuvatilausjono: %d kuvaa odottaa (%s)'
+              % (len(odottaa), ', '.join('luukku ' + x for x in odottaa[:8])))
+    return virheet
 
 
 def palvele(kansio):
@@ -182,9 +313,8 @@ def osa1():
     elif '🔴' in rivit[tuomiot[0]]:
         virheet.append('tarina.js ja kasikirjoitus ovat eri mielta:\n'
                        + '\n'.join(rivit[tuomiot[0]:tuomiot[0] + 13]))
-    if kuvapuutteet:
-        virheet.append('kasikirjoituksen kuvia puuttuu (%d, P47-tilausjono):\n   '
-                       % len(kuvapuutteet) + '\n   '.join(kuvapuutteet[:10]))
+    virheet.extend(kuvajono_itsetesti())
+    virheet.extend(kuvajono_tuomio(kuvapuutteet))
     # ⚠️ TARKISTIN JOTA EI AJETA EI OLE TARKISTIN. `kuvan_tila`n itsetesti
     # on `tarina.py`:n sisalla, ja ilman tata rivia se olisi komento jota
     # kukaan ei muista antaa — juuri se kerros, jossa taman projektin
