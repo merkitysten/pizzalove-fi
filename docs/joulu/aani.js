@@ -27,6 +27,8 @@ var NorsuAani = (function () {
      ⛔ Ala palauta `new Audio()`ta `soita()`an. */
   var HILJAISUUS = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEA'
                  + 'ESsAABErAAABAAgAZGF0YQAAAAA=';
+                 + 'ESsAABErAAABAAgAZGF0YQAAAAA=';
+  var metaValmis = false;
   var soitin = null;   // se yksi olio
   var avattu = false;  // onko se avattu napautuksella
   var kaynnissa = null; // { nimi, valmis, ohi } tai null
@@ -65,7 +67,10 @@ var NorsuAani = (function () {
     soitin.addEventListener('ended', function () { paata(true); });
     soitin.addEventListener('error', function () { paata(false); });
     soitin.addEventListener('timeupdate', ilmoita);
-    soitin.addEventListener('loadedmetadata', ilmoita);
+    soitin.addEventListener('loadedmetadata', function () {
+      metaValmis = true;
+      ilmoita();
+    });
     soitin.addEventListener('play', ilmoita);
     soitin.addEventListener('pause', ilmoita);
     return soitin;
@@ -174,7 +179,26 @@ var NorsuAani = (function () {
      koska «ei vielä tiedossa» ja «nollan mittainen» eivät ole sama. */
   function kohta() {
     if (!nyt) return null;
-    return { sijainti: nyt.currentTime || 0, kesto: nyt.duration,
+    /* ⚠️ KESTO VASTA KUN SE ON TAMAN RAIDAN KESTO. Olio on nyt pysyva
+       (P68 kohta 1), joten `src`:n vaihtumisen JALKEEN mutta ennen
+       `loadedmetadata`a `duration` on yha EDELLISEN raidan kesto —
+       selain aloittaa latauksen vasta omassa tehtavassaan. Yhdessa
+       6.12.2026 lisatyn «ilmoita heti» -rivin kanssa se nayttaisi
+       palkissa vaaran pituuden ja hyppaavan tayton.
+       🔴 TATA EI OLE MITATTU, JA SE YRITETTIIN. 6.12.2026 rakensin
+       vartijan: avausnayte venytettiin 0,1 s:n WAViksi (jonka paaton
+       Chrome purkaa), jotta «edellinen kesto» olisi olemassa. Mutaatio
+       EI LAUENNUT, eli vaite oli tyhja — kaksi syyta, eika niita voi
+       erottaa paattomassa selaimessa: `avaa()` ei aseta `nyt`ia, joten
+       avausnaytteen kestoa ei nae julkisesta rajapinnasta lainkaan, ja
+       luukkujen m4a:ta Chrome ei pura, joten `soita()`n kautta ei saa
+       yhtaan ladattua raitaa. Vartija poistettiin, koska vihrea valo
+       joka ei voi muuttua punaiseksi on pahempi kuin ei vartijaa.
+       Saanto on siis luettu HTML-spesifikaatiosta (median lataus on oma
+       tehtavansa) eika mitattu. `kesto: NaN` on joka tapauksessa
+       turvallinen: kutsuja piirtaa 0 % ja tyhjan ajan. */
+    return { sijainti: nyt.currentTime || 0,
+             kesto: metaValmis ? nyt.duration : NaN,
              tauolla: tauolla };
   }
 
@@ -185,7 +209,7 @@ var NorsuAani = (function () {
      siltä ilman tätä laskuria. Kalenteri nollaa sen luukkua avatessa. */
   function kelaa(osuus) {
     if (!nyt) return false;
-    var k = nyt.duration;
+    var k = metaValmis ? nyt.duration : NaN;
     if (!k || !isFinite(k)) return false;
     var o = osuus < 0 ? 0 : (osuus > 1 ? 1 : osuus);
     try { nyt.currentTime = o * k; } catch (e) { return false; }
@@ -223,6 +247,7 @@ var NorsuAani = (function () {
          loppuun kuunnelluksi. */
       kaynnissa = { nimi: nimi, valmis: valmis, ohi: false };
       nyt = a;
+      metaValmis = false;
       try {
         a.src = osoite(nimi);
         a.currentTime = 0;

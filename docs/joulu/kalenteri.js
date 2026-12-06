@@ -6423,8 +6423,19 @@ function koeAaniHiljaiseksi() {
 }
 
 var koeP68 = { ajettu: false, estetty: null };
-function koeP68Aja() {
-  if (!window.NorsuAani || !window.HTMLMediaElement) return;
+
+/* ⚠️ LAPIKAVELY ODOTTAA, KUNNES NAMA OVAT OHI JA TILA ON SIIVOTTU.
+   📐 Mitattu 6.12.2026 kahdesti: estetty tila tuo tekstin nakyviin, ja jos
+   se osuu kavelyyn, luukun 2 tehtava nousee 402 px alemmas ja vaite kaatuu
+   aivan muusta kuin siita mita mitattiin. Ensin tama ajettiin kavelya
+   ennen synkronisesti; kun kestomittaus teki siita asynkronisen, sama vika
+   palasi. Siksi kavely kaynnistyy VASTA takaisinkutsusta. */
+function koeP68Aja(jatka) {
+  if (!window.NorsuAani || !window.HTMLMediaElement) { jatka(); return; }
+  koeP68Esto(jatka);
+}
+
+function koeP68Esto(jatka) {
   var alkupPlay = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
     var e = new Error('simuloitu esto');
@@ -6439,6 +6450,7 @@ function koeP68Aja() {
        siita, etta `kohta()` viittaa samaan olioon kuin edellinen. */
     NorsuAani.katkaise();
     koeP68.ajettu = true;
+    jatka();
   });
 }
 
@@ -6449,9 +6461,8 @@ if (par.get('koe') === '1') {
      ajettuna se nosti luukun 2 tehtavan 402 px alemmas ja kaatoi
      oman vaitteensa. `katkaise()` siivoaa, ja torjunta ratkeaa
      mikrotaskina — eli kauan ennen kuin lapikavely alkaa. */
-  koeP68Aja();
   // Kuvien lataus ei saa estää itsetestiä.
-  setTimeout(koeAjo, 60);
+  koeP68Aja(function () { setTimeout(koeAjo, 60); });
 }
 if (par.get('kirjoituskoe') === '1') {
   setTimeout(kirjoitusKoe, 60);
