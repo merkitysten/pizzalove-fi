@@ -650,6 +650,12 @@ Marko testasi puhelimella: siirtäminen on «putkimaista» (säiliö ottaa autom
 3. **Testaa oikealla iPhonella (Safari) ja Androidilla:** luukku 6 äänitilassa alusta loppuun, äänet päällä. Alkuosa, tehtävän ohjeet, b-osa ja koukku soivat, ja soitin näkyy koko ajan. Toista luukulla 5. Kirjaa raporttiin, millä laitteella mitattiin.
 4. Ei koske tekstitilaa: siinä tarina jatkuu jälkikuvan Jatka-napista, ja se toimii.
 
+**P69. Äänitiedostojen alkuun 0,5 s hiljaisuutta (Marko 6.12. klo 11.50: «lähes kaikkien audioiden eka tavu on leikattu pois»).**
+- **Mitattu:** tiedostoissa itsessään ei ole leikattua tavua. Luukkujen 6–7 leikkauskohdat tarkistettiin alkuperäisistä nauhoista: ennen leikkauskohtaa on hiljaisuutta (−64…−79 dB), ja puhe alkaa noin 0,1 s leikkauskohdan jälkeen. Hiljaisuutta oli kuitenkin vain 0,05–0,11 s (luukut 3b–7 ja tehtäväohjeet) tai 0,3 s (luukut 1–3, tervehdys). Puhelin, etenkin iPhone ja langattomat kuulokkeet, hukkaa toiston alusta tätä pidemmän pätkän, joten ensimmäinen tavu katoaa kuunnellessa.
+- **Tehty (koordinaattori):** kaikkien kertojaäänten alkuun hiljaisuutta niin, että puhe alkaa 0,5 s kohdalla; täytteiden nimissä (`taytteet/`) 0,3 s, koska ne soivat kesken jonon. Muuten ääni ennallaan (koodattu uudelleen AAC 160k). `julkinen/joulu/aanet`, `docs/joulu/aanet` ja kalenterikansion `aanet/`. Vanhat `vanhat_versiot/aanet_ennen_alkuhiljaisuutta_6-12/`.
+- **Jatkossa:** `kasittele.sh` lisää alkuun 0,4 s (`adelay=400`), joten uudet tiedostot alkavat 0,5 s kohdalla.
+- Jos tavu katoaa vielä, syy on toistossa: P68 kohta 1 (yksi pysyvä Audio-olio pitää ääniyhteyden auki raitojen välillä) on silloin seuraava korjaus. Code: kerro raportissa, kuuluuko ensimmäinen tavu iPhonella P68:n jälkeen.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
