@@ -958,6 +958,20 @@ MUTAATIOT = [
      '    if (ruutu && false) return;',
      'koe=1&ruudut=1'),
 
+    # 🔴 TAMA ON SE VIKA JOKA MARKO NAKI 7.12.2026 («Nyt ei audio
+    #    kuulunut»): `soitaNykyinen` etsi tarinapalaa KIRJOITUSkohdasta
+    #    (`virta()`) eika siita osiosta jossa lapsi on, ja kertoja ei
+    #    kaynnistynyt ruututilassa kertaakaan.
+    #    ⛔ Ensin kirjoitin tahan mutaation joka pakotti `osioAani`n
+    #    jonottamaan kaiken — se EI LAUENNUT, koska `ruutuSiirry` tyhjentaa
+    #    jonon myos avaushetkella. Se oli muutos joka ei muuta mitaan, ja
+    #    sellainen lapaisee aina.
+    ('P72: kertoja etsitaan kirjoituskohdasta, ei nakyvasta osiosta',
+     'kalenteri.js',
+     "  var v = (ruudut && ruutuNakyva()) || virta();",
+     "  var v = virta();",
+     'koe=1&ruudut=1'),
+
     ('P72: osion aanet alkavat heti sisallon syntyessa',
      'kalenteri.js',
      '  if (osio === tassa) { osio.soitettu = true; return soita(); }',
@@ -1855,6 +1869,7 @@ def mutaatiot():
         if not sarja:
             return ['mutaatiorajaus %r ei osu yhteenkaan nimeen' % rajaus]
     virheet = []
+    hailyvat = []    # vartija lauekesi vasta uusinnalla
     for rivi in sarja:
         nimi, tiedosto, vanha, uusi = rivi[:4]
         kysely = rivi[4] if len(rivi) > 4 else 'koe=1'
@@ -1907,12 +1922,36 @@ def mutaatiot():
                 print('   ✓ %s (sivu kaatui — huomattiin)' % nimi)
                 continue
             if '✅' in teksti:
-                virheet.append('MUTAATIO EI HUOMATTU: ' + nimi)
-                print('   🔴 %s' % nimi)
+                # 🔴 YKSI UUSINTA, JA HAILY NAKYY OMANA TULOKSENAAN.
+                # 📐 Mitattu 7.12.2026: «luukun 6 tomaatti menee siniseen
+                # keltaisen vuorolla» jai huomaamatta 4/6 rinnakkaisessa
+                # ajossa ja 1/5 perakkaisessa — ja vaitemaara oli
+                # KUMMASSAKIN tapauksessa sama (7256), eli lohko ajettiin.
+                # Syy: pudotus on animoitu, joten kuorman alla vaite
+                # luetaan ennen kuin siirto on DOMissa. Vartija on siis
+                # olemassa muttei ajoituksesta riippumaton.
+                # ⛔ Tama ei ole lupa vaientaa: haily listataan nimella ja
+                # lasketaan erikseen, jotta sen voi korjata. Mutaatio joka
+                # EI lauennut kahdesti on yha punainen.
+                toinen = aja_sivu(kohde, kysely)
+                if toinen is AIKAKATKAISU:
+                    virheet.append('MUTAATIOTA EI VOITU MITATA (aikakatkaisu): '
+                                   + nimi)
+                    print('   🟡 %s — uusinta ei valmistunut' % nimi)
+                elif toinen is None or '✅' not in toinen:
+                    hailyvat.append(nimi)
+                    print('   🟡 %s — hailyva vartija (lauekesi vasta '
+                          'uusinnalla)' % nimi)
+                else:
+                    virheet.append('MUTAATIO EI HUOMATTU: ' + nimi)
+                    print('   🔴 %s (kahdesti)' % nimi)
             else:
                 print('   ✓ %s' % nimi)
         finally:
             shutil.rmtree(kansio, ignore_errors=True)
+    if hailyvat:
+        print('   🟡 hailyvia vartijoita: %d (%s)'
+              % (len(hailyvat), ', '.join(hailyvat)))
     print('Mutaatiot: %s (%d)'
           % ('🔴 %d' % len(virheet) if virheet else 'OK', len(sarja)))
     return virheet

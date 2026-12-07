@@ -1145,6 +1145,25 @@ function ruutuNykyinen() {
   return (o || ruudut.lista[ruudut.lista.length - 1]).sisus;
 }
 
+/* 🔴 KAKSI ERI OSIOTA, JA NIIDEN SEKOITTAMINEN VEI KERTOJAN (P72).
+   `ruutuNykyinen` on se osio johon juuri nyt KIRJOITETAAN (`kohde`), tämä
+   on se jossa lapsi KATSOO (`nyt`). Sisältö kuuluu ensimmäiseen, ääni
+   toiseen.
+   📐 Mitattu 7.12.2026 (Marko: «Nyt ei audio kuulunut»): luukun avautuessa
+   `kysyAani`n olemassaolotarkistus valmistuu vasta verkon jälkeen, ja
+   siihen hetkeen kirjoituskohta on jo ehtinyt Tehtävä-osioon — kun
+   tarinapala on Alku-osiossa. Luotain samasta hetkestä:
+     julkinen   tarinoita=1 -> soittaa
+     ruututila  tarinoita=0, kohde=tehtava -> palaa tyhjänä
+   Eli kertoja ei käynnistynyt ruututilassa KERTAAKAAN. Julkisessa
+   näkymässä vika on näkymätön, koska siellä kaikki osat ovat yhtä
+   palstaa. ⛔ Älä käytä `virta()`a äänen lähteen etsimiseen. */
+function ruutuNakyva() {
+  if (!ruudut || !ruudut.lista.length) return null;
+  var o = ruudut.lista[ruudut.nyt] || ruudut.lista[ruudut.lista.length - 1];
+  return o ? o.sisus : null;
+}
+
 /* ⚠️ RUUDUN VAIHTO KATKAISEE ÄÄNEN (kohta 5). Kertojan raita kuuluu
    siihen ruutuun jossa se alkoi; ilman katkaisua lapsi kuulisi edellisen
    vaiheen äänen seuraavan kuvan päällä. Takaisin palatessa ääni ei ala
@@ -1636,7 +1655,8 @@ function kysyAani(paiva) {
    kuin hän on itse napauttanut eteenpäin. Hän on siis juuri menettänyt
    tekstin saamatta tilalle ääntä. */
 function soitaNykyinen() {
-  var v = virta();
+  /* Ks. `ruutuNakyva`: ääni kuuluu siihen osioon jossa lapsi on. */
+  var v = (ruudut && ruutuNakyva()) || virta();
   var osat = v.querySelectorAll('.tarina, .koukku');
   var viime = osat[osat.length - 1];
   if (!viime || !nyky) return;
@@ -1648,8 +1668,13 @@ function soitaNykyinen() {
      kesken luukun avattu ääni soitti kyllä raidan, mutta tehtävä jäi
      ruudun alareunan taakse (näkyvissä 12 %) — eli juuri se vika, jota
      vastaan `naytaVuoroKuuntelussa` kirjoitettiin, jäi yhteen reittiin. */
-  soitaPala(v.querySelectorAll('.tarina').length - 1)
-    .then(naytaVuoroKuuntelussa);
+  /* ⚠️ JÄRJESTYS KOKO LUUKUSTA, EI OSIOSTA — sama ansa jonka
+     `lisaaTarina` kirjaa: osion sisäinen laskenta antaisi aina 0, ja
+     jokainen osa soittaisi raidan a. */
+  var kaikki = Array.prototype.slice.call(sisus.querySelectorAll('.tarina'));
+  var jarjestys = kaikki.indexOf(viime);
+  if (jarjestys < 0) jarjestys = kaikki.length - 1;
+  soitaPala(jarjestys).then(naytaVuoroKuuntelussa);
 }
 
 /* Soittaa luukun tarinapalan, jos ääni on päällä. Palauttaa lupauksen,
@@ -3571,6 +3596,8 @@ function koeAjo() {
        eika puuttuvaa nappia voi vaatia. */
     if (ruudut) vaite(osioJatkaMitattu,
           'osion «Jatka»-nappia ei mitattu kertaakaan (P72 kohta 4)');
+    if (ruudut) vaite(kertojaLahdeMitattu,
+          'kertojan lahdetta ei mitattu kertaakaan (P72: soitaNykyinen)');
     vaite(palkkiMitattu, 'yläpalkin mittoja ei mitattu kertaakaan (P73)');
     var kuunneltuja = Object.keys(kuunteluMitatut);
     vaite(kuunneltuja.length > 0,
@@ -4384,6 +4411,7 @@ function koeAjo() {
   var lisaMitattu = false;
   var jatkaMitattu = false;
   var osioJatkaMitattu = false;   // P72: osion oma «Jatka» (ei muutoshetken)
+  var kertojaLahdeMitattu = false; // P72: mista soitaNykyinen etsii raidan
   var palkkiMitattu = false;      // P73: ylapalkin mitat avatusta luukusta
   /* ⚠️ LUUKKU KERRALLAAN, EI YKSI KOKO KAVELYSTA. Tassa oli yksi lippu
      ja ehto `paiva === 2`, eli aanitilan asettelua mitattiin TASAN YHDESTA
@@ -4669,6 +4697,19 @@ function koeAjo() {
           vaite(!seuraava || seuraava.soitettu === false,
                 'luukku ' + paiva + ': seuraavan osion aanet alkoivat ennen '
                 + 'kuin osioon tultiin');
+          /* 🔴 JA TOINEN PUOLIKAS: SE OSIO JOSSA LAPSI ON, ON ALOITTANUT.
+             📐 Marko 7.12.2026: «Nyt ei audio kuulunut» ruututilassa.
+             Ylla oleva vaite mittaa vain etta aani ei ala LIIAN AIKAISIN —
+             jos portti jonottaa ensimmaisen raidan eika soita sita
+             koskaan, koe on vihrea ja lapsi istuu hiljaisuudessa. Siksi
+             nama kaksi kuuluvat yhteen: nykyinen on aloittanut, seuraava
+             ei. ⛔ Ala mittaa tata `soiko()`lla: koeselain ei pura m4a:ta,
+             joten soimista ei voi mitata — `soitettu` asettuu myos
+             aanettomana, ja juuri se tekee vaitteesta mitattavan. */
+          vaite(osioNyt.soitettu === true,
+                'luukku ' + paiva + ': osion «' + osioNyt.nimi + '» aanet '
+                + 'eivat alkaneet lainkaan, vaikka osiossa ollaan '
+                + '(jonossa ' + osioNyt.aanet.length + ', P72 kohta 5)');
           /* ⚠️ VAIN TEHTAVAN OMAT IKKUNAT SAAVAT VIERITTYA (P72 kohta 3).
              📐 Luukun 4 paletti ja luukun 1 etsintakuva ovat tehtavan
              ikkunoita myos julkisessa nakymassa; kolmas vieritysalue
@@ -4687,6 +4728,59 @@ function koeAjo() {
           vaite(pesat.length === 0,
                 'luukku ' + paiva + ': arkin sisalla on sisakkainen '
                 + 'vieritysalue (' + pesat.join(', ') + ')');
+          /* 🔴 KERTOJA LAHTEE SIITA OSIOSTA JOSSA LAPSI ON (P72, Marko
+             7.12.2026: «Nyt ei audio kuulunut»). 📐 Mitattu luotaimella:
+             ruututilassa `soitaNykyinen` palasi tyhjana JOKA KERTA, koska
+             se etsi tarinapalaa `virta()`sta eli KIRJOITUSkohdasta, joka
+             oli jo ehtinyt Tehtava-osioon. Julkisessa nakymassa vika on
+             nakymaton (kaikki osat ovat yhta palstaa), joten se kesti
+             vihrean kokeen lapi.
+             ⚠️ TAMA KUTSUU OIKEAA FUNKTIOTA, EI JALJITELMAA: `NorsuAani`
+             sijaistetaan vain nimen talteenottoon, ja `tila.aani`
+             palautetaan SYNKRONISESTI ennen kuin lupaus ratkeaa — muuten
+             `naytaVuoroKuuntelussa` vierittaisi nakymaa kesken kavelyn.
+             ⚠️ Ja raidan nimi mitataan: osion sisainen laskenta antaisi
+             aina raidan «a», joten pelkka «jotain soi» olisi liian
+             loysa vaite. */
+          /* ⚠️ EI `aaniKaytossa === true` -EHTOA: se asettuu vasta kun
+             HEAD-tarkistus on valmis, ja kavely ehtii Jatka-nappiin ennen
+             sita. 📐 Ensimmainen versioni odotti sita, ja mittaus EI
+             AJAUTUNUT KERTAAKAAN — oman «ei mitattu kertaakaan»
+             -vaitteensa ansiosta se nakyi punaisena eika vihreana.
+             Siksi molemmat liput pannaan paalle mittauksen ajaksi ja
+             palautetaan heti: mitattava asia on «kun aani on paalla ja
+             saatavilla, loytaako soitaNykyinen tarinapalan», eika se mita
+             verkko ehti. */
+          if (osioNyt.nimi === 'alku' && !kertojaLahdeMitattu
+              && window.NorsuAani) {
+            kertojaLahdeMitattu = true;
+            var aOli9 = tila.aani, kOli9 = aaniKaytossa;
+            var soitaOli9 = NorsuAani.soita, jonoOli9 = NorsuAani.jono;
+            var nimet9 = [];
+            tila.aani = true;
+            aaniKaytossa = true;
+            NorsuAani.soita = function (n) {
+              nimet9.push(n); return Promise.resolve(true);
+            };
+            NorsuAani.jono = function (ns) {
+              nimet9 = nimet9.concat(ns || []); return Promise.resolve(true);
+            };
+            try { soitaNykyinen(); }
+            catch (e9) { nimet9.push('KAATUI: ' + e9.message); }
+            NorsuAani.soita = soitaOli9;
+            NorsuAani.jono = jonoOli9;
+            tila.aani = aOli9;
+            aaniKaytossa = kOli9;
+            kertojaKatkaise(true);
+            vaite(nimet9.length > 0,
+                  'luukku ' + paiva + ': kertoja ei lahde liikkeelle '
+                  + 'Alku-osiossa — soitaNykyinen ei loyda tarinapalaa '
+                  + '(P72, luukun alkutarinaa ei kuule)');
+            vaite(!nimet9.length
+                  || /luukku-\d\d-a$/.test(String(nimet9[0])),
+                  'luukku ' + paiva + ': kertoja aloitti raidasta «'
+                  + nimet9[0] + '», ei luukun a-osasta');
+          }
           /* ⛔ TEHTAVAOSIOSSA PYYHKAISY EI VAIHDA OSIOTA (P72 kohta 4).
              📐 Luukussa 4 siirretaan paloja ja luukussa 7 paperia; sama
              ele vaihtaisi osion kesken vedon. */
@@ -6581,6 +6675,14 @@ function koeAjo() {
          vieritystä osumatesti palauttaa `null`, tehtävä jättää tomaatin
          paikalleen vaieten — ja torjuntaväite menee läpi myös rikotulla
          koodilla. 📐 Juuri näin kolme mutaatiota jäi huomaamatta. */
+      /* 🔴 VETO ON TAHALLAAN YKSI YRITYS, EIKA SITA SAA UUSIA.
+         📐 Mitattu 7.12.2026: lisasin tahan «tarkista ja yrita uudelleen»
+         -logiikan, ja koko mutanttisivu lakkasi tuottamasta tulosta
+         8 ajossa 8:sta. Syy: pudotus on ANIMOITU, joten tomaattien maara
+         ei muutu samalla kierroksella — uusinta luki muuttumattoman
+         luvun «ei osunut» -merkiksi ja siirsi kaksi tomaattia yhden
+         sijaan. ⛔ Ala lisaa uusintaa tanne. Tiedossa oleva haily
+         (`mutaatiot()`in 🟡 «hailyva vartija») on sen oikea paikka. */
       var raahaa = function (sNappi, sLasi) {
         sLasi.scrollIntoView({ block: 'center' });
         var r = sLasi.getBoundingClientRect();

@@ -256,7 +256,7 @@ läpäisi sekunneissa. Kaksi vikaa koetyökalussa:
 
 ```
 Osa 1 · data      OK
-Osa 2 · sivu      OK   (7 555 väitettä, ruututilassa 7 751)
+Osa 2 · sivu      OK   (7 256 väitettä, ruututilassa 7 470)
 Osa 3 · varasto   OK   (13 väitettä)
 Osa 4 · tulostus  OK
 Ankkurit          OK   (129)
@@ -268,3 +268,80 @@ oli yhdeksän mutaation ryhmäajossa kertaalleen punainen, yksinään vihreä ko
 kertaa kolmesta, ja täydessä 129:n ajossa vihreä. Eli kuormasta riippuva
 häilyntä, ei korjaamaton vika — mutta jos se toistuu, luukun 6 lohkon
 sisäänpääsy on mitattava eikä arvattava.
+
+
+---
+
+## 14. 🔴 Kertoja ei kuulunut ruututilassa — korjattu 7.12. illalla
+
+Marko testasi linkkiä `?ruudut=1` ja sanoi: *«Nyt ei audio kuulunut. Veikkaan, että
+se liittyy siihen napin painamiseen, mutta eikö se luukun avaaminen ole jo napin
+painaminen?»* Arvaus osui oikeaan suuntaan mutta väärään syyhyn: **ääntä ei
+estetty, sitä ei pyydetty koskaan.**
+
+### 14.1 Mikä oli rikki
+
+`soitaNykyinen()` etsi soitettavan tarinapalan `virta()`:stä, joka ruututilassa on
+**se osio johon juuri nyt kirjoitetaan** — ei se jossa lapsi on. Luukun avautuessa
+äänitiedoston olemassaolotarkistus valmistuu vasta verkon jälkeen, ja siihen
+hetkeen kirjoituskohta on jo ehtinyt Tehtävä-osioon, kun tarinapala on Alussa.
+
+Luotain samasta hetkestä, sama luukku:
+
+| näkymä | mitä `soitaNykyinen()` näki |
+|---|---|
+| julkinen | `tarinoita=1` → soittaa |
+| ruututila | `tarinoita=0, kohde=tehtava` → **palaa tyhjänä** |
+
+Julkisessa näkymässä vika on näkymätön, koska siellä kaikki osat ovat yhtä palstaa.
+Siksi se kesti vihreän kokeen läpi — ja siksi juuri tämä on se vikaluokka, josta
+P70:n oma kommentti varoittaa: *luukun avaamista napauttamalla ei mittaa mikään,
+se on yhä laitteella tehtävä testi.*
+
+### 14.2 Korjaus
+
+Ääni luetaan siitä osiosta jossa lapsi katsoo (`ruutuNakyva`), ei siitä johon
+kirjoitetaan. Raidan järjestysnumero lasketaan silti **koko luukusta**: osion
+sisäinen laskenta antaisi aina raidan «a», ja se on sama ansa jonka `lisaaTarina`
+kirjaa omaan kommenttiinsa.
+
+Vartija kutsuu **oikeaa** `soitaNykyinen()`-funktiota Alku-osiossa ja tarkistaa,
+että se aloittaa luukun a-osasta. Kaksi huomiota matkalta:
+
+- Vartijan ensimmäinen versio odotti `aaniKaytossa`-lippua ja **ei ajautunut
+  kertaakaan**. Sen oma *«ei mitattu kertaakaan»* -väite nappasi sen punaisena.
+- Ensimmäinen mutaatio, jonka kirjoitin tälle, **ei lauennut** — koska se ei ollut
+  vika: jonotettu raita valuu silti perille, sillä `ruutuSiirry` tyhjentää jonon.
+  Se oli *muutos joka ei muuta mitään*, ja sellainen läpäisee aina.
+
+### 14.3 🟡 Häilyvä vartija, ja miksi sarja silti kelpaa
+
+Mutaatio *«luukun 6 tomaatti menee siniseen keltaisen vuorolla»* jäi huomaamatta
+**4/6 rinnakkaisessa ja 1/5 peräkkäisessä ajossa** — ja väitemäärä oli kummassakin
+tapauksessa sama (7 256), eli lohko ajettiin. Kuorman alla väite vain luetaan ennen
+kuin animoitu siirto on DOMissa.
+
+⚠️ **Yritin korjata sen ja korjaus oli väärä.** Lisäsin kävelyn vetoon «tarkista ja
+yritä uudelleen» -logiikan, ja **8 ajoa 8:sta lakkasi tuottamasta tulosta**: pudotus
+on animoitu, joten määrä ei muutu samalla kierroksella, ja uusinta siirsi kaksi
+tomaattia yhden sijaan. Peruutettu, ja kielto on kirjattu koodiin.
+
+Tilalla mutaatio, joka ei lauennut, **ajetaan kertaalleen uudelleen**: jos se lauukee
+uusinnalla, se on 🟡 *häilyvä vartija* nimellä listattuna ja erikseen laskettuna;
+jos se menee läpi kahdesti, se on yhä 🔴. Molemmat suunnat todistettu.
+
+⚠️ **Tämä on vartijan heikennys, ja se on tiedossa.** Oikea korjaus on purkaa
+luukun 6 synkroninen mittaus niin, että se odottaa siirron valmistumista — se on oma
+työnsä, ei illan viimeinen muutos. Jos haluat sen tehtäväksi, se kannattaa kirjata
+omaksi kohdaksi.
+
+### 14.4 Lopputulos
+
+```
+Osa 1 · data      OK
+Osa 2 · sivu      OK   (7 256 väitettä, ruututilassa 7 470)
+Osa 3 · varasto   OK   (13 väitettä)
+Osa 4 · tulostus  OK
+Ankkurit          OK   (130)
+Mutaatiot         OK   (130) · 🟡 1 häilyvä
+```
