@@ -711,6 +711,9 @@ Marko testasi esikatselua (`?ruudut=1`) iPhonella luukussa 5: «Pääsin ensimm�
 5. Vartija: luukussa 7 on yksi valintarivi, ja kuittauksessa näkyy lapsen vastaus.
 - **Ääni (koordinaattori, tehty):** `luukku-07-b.m4a` ensimmäisen jakson lopussa oli ylimääräinen «Basso» uusintaotosta (Marko 8.09: «Basso. Basso, oletko sinä maistanut…», noin 11–12 s). Jakso 1 päättyy nyt «…ei kadonnut resepti» (00080 3:54,1); kohta 3:55,2–3:56,0 poistettu. Kesto 46,6 s → 44,4 s. `julkinen`, `docs`, kalenterikansio; vanha `vanhat_versiot/luukku-07-b_ylimaarainen_basso_7-12.m4a`. Leikkaussääntö jatkoon: jakson loppukohta tarkistetaan energiasta, ei vain tekstityksen ajasta, koska tekstitys ei näytä uusintaoton aloituksia.
 
+- **Ääni (koordinaattori, tehty, löytyi samassa tarkistuksessa):** `luukku-06-b.m4a` alkoi «Ensimmäinen apina kiljaisi» ilman «KOLME?!»-huutoa, koska tekstitys oli kirjoittanut viimeisen oton muotoon «Kuule!» (00079 3:19,0). Huuto lisätty alkuun viimeisestä otosta, äänenvoimakkuutta −9 dB (huuto oli 12 dB muuta puhetta voimakkaampi, ja ilman laskua `kasittele.sh`:n loudnorm painoi koko tiedoston −45 LUFS:iin). Nyt −20,7 LUFS kuten ennen. Vanha `vanhat_versiot/luukku-06-b_ilman_kolme_7-12.m4a`. **Marko: kuuntele, että huuto on oikea otto.**
+- Luukkujen 6 ja 7 muut jaksot tarkistettu tekstityksestä: ei toistoja eikä puuttuvia repliikkejä.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

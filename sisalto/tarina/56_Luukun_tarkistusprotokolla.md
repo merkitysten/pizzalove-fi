@@ -46,6 +46,8 @@ Joka kohdassa luetaan soittimen aika ja ladatut äänitiedostot, jotta tiedetä�
 - Kaikki odotetut tiedostot ovat palvelimella (a, b, koukku, tehtava-NN-1…).
 - Puhe alkaa 0,5 s kohdalla (P69). Loppu leikataan vasta ≥ 0,3 s tauon kohdalta (sanan loppu ei katkea).
 - Jokaisen tiedoston kesto ja leikkauskohdat tarkistetaan alkuperäisestä nauhasta: ennen alkukohtaa hiljaisuutta, lopun jälkeen hiljaisuutta.
+- **Jokaisen jakson sisältö luetaan tekstityksestä ja verrataan sivun tekstiin:** ensimmäinen ja viimeinen repliikki mukana, ei toistettuja sanoja (uusintaotot), ei puuttuvia repliikkejä. Tekstitys kirjoittaa huudot ja nimet usein väärin («Kuule!» = «KOLME!», «Tasso» = «Basso»), joten epäselvä kohta tarkistetaan energiasta: lyhyt puhepurske ennen jakson alkua tai lopun jälkeen on usein uusintaotto tai puuttuva huuto.
+- Huudot ja muut selvästi muuta puhetta voimakkaammat kohdat tasataan ennen `kasittele.sh`:ta, ja valmiin tiedoston kokonaisvoimakkuus mitataan (noin −20 LUFS).
 
 ## F. Mitä koordinaattori ei voi tarkistaa
 
@@ -65,3 +67,4 @@ Jokaisesta tarkistuksesta yksi rivi tämän tiedoston loppuun: päivä, luukku, 
 
 - 7.12.2026, luukut 6 ja 7: kohta D2 tyhjällä tilalla. Löytyi P70 (ohjeääni katkaisee alkuosan). Code korjaa.
 - 7.12.2026 klo 7.50, luukut 6 ja 7: laukaisija Coden P70 (234c885), live-sivu. Kohta D2 alkuosa tyhjällä tilalla 390 × 844: luukku 6 alkuosa soi 0:34 loppuun ja sen jälkeen tehtava-06-1 (0:05); luukku 7 alkuosa (1:27) alkaa eikä katkea ensimmäisten sekuntien aikana. P70 korjattu. Tarkistamatta: luukun 7 kulku alkuosan jälkeen, D4 hidas verkko, iPhone-kuuntelu (Marko).
+- 7.12.2026 klo 8.30, luukut 6 ja 7: laukaisija Markon havainto ylimääräisestä «Basso»-sanasta. E-kohta tekstityksestä kaikille jaksoille: luukku 7 b ylimääräinen «Basso» poistettu; luukku 6 b:stä puuttui «KOLME?!», lisätty. Muut jaksot kunnossa. Tarkistamatta: Markon kuuntelu (06-b:n huuto oikea otto, 07-b sujuu).
