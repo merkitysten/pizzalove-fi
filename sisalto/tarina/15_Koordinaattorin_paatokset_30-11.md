@@ -914,6 +914,13 @@ mitään.
 Leimat `kalenteri.css?v=2026120743` · `tarina.js?v=2026120744` · `tehtavat.js?v=2026120745` ·
 `kalenteri.js?v=2026120747`, ja `docs/joulu/` on mukana. Ks. `62_P78_ja_galleria_tehty_Codelta.md`.
 
+**P79. Poksi söpömmäksi referenssisarjan mukaan, kalenterin piirrostyyli ennallaan (Marko 7.12. klo 18.25: «Tätä kalenterin Poksia pitäisi viedä vähän enemmän tällaiseen söpöön suuntaan, mutta tehdään se siten, että ei koko tyyliä muuteta.»). Koordinaattori, luukusta 9 alkaen.**
+- **Referenssi:** `sisalto/tarina/referenssit/poksi_referenssisarja_v2.png` (kopio kalenterikansion `_tyotiedostot/referenssit/`).
+- **Uusi Poksi:** neliömäinen, suljettu pahvilaatikko (leveämpi ja matalampi kuin tähänastinen pystylaatikko, suorat kulmat, kannen reunat näkyvät); isot pyöreät silmät valkoisin kiiltopistein; pieni pyöreä suu; pinkki sydän poskella silmän alla (ei keskellä kylkeä); keltaiset kädet ja lyhyet keltaiset jalat; oranssinpunaiset hanskat valkoisin kalvosimin; punaiset lenkkarit valkoisin pohjin ja nauhoin. Ilmeet kuten referenssin alarivissä.
+- **Ennallaan:** kalenterin piirrostyyli (paksut ääriviivat, varjostus, värimaailma, talvinen tehdas) ja muut hahmot. Vain Poksin muoto ja kasvot muuttuvat.
+- **Laajuus:** luukut 1–8 jäävät ennalleen (jo julkaistu). Luukusta 9 alkaen Poksi muutetaan päivän kuvaan, jälkikuvaan ja värityskuvaan osana luukun tarkistusta (`56_Luukun_tarkistusprotokolla.md` kohta B), ChatGPT:n muokkauksena «vaihda vain Poksi, pidä kaikki muu». Luukun 9 kuvat tehdään joka tapauksessa uusiksi (P78), joten ne tehdään suoraan uudella Poksilla.
+- **Muut pahvilaatikot** (esim. luukun 9 viisi pizzalaatikkoa) eivät saa näyttää Poksilta: ei sydäntä, ei keltaisia raajoja, ei punaisia hanskoja tai lenkkareita.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

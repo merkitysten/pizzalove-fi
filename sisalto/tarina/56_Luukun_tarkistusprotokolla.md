@@ -21,7 +21,7 @@ Marko 7.12.2026: «tämän tason ongelmia ei kyllä pitäisi pystyä syntymään
 - **Talvi** (P63): lunta tai jäätä, ikkunoissa talvi tai yö.
 - Ei tekstiä kuvissa. Pizzoilla ei kasvoja.
 - **Täysikokoisena hahmo kerrallaan** (P67): kädet, jalat ja kengät lasketaan, ja jokaisesta kädestä seurataan käsivarsi olkapäähän asti. Ei hyväksytä pienestä esikatselusta.
-- Tuntomerkit: Poksi suljettu pystylaatikko, pinkki sydän, keltaiset raajat, punaiset hanskat, punaiset lenkkarit valkoisin pohjin. Kansi ruudullinen metsästyslakki ja viitta, punainen kaulaliina, ei sydäntä, pinkit lenkkarit, kasvot näkyvät. Loota pizzapalamerkki, siniset hanskat ja lenkkarit. Pahvi lommoinen kulma ja paikat.
+- Tuntomerkit: Poksi luukusta 9 alkaen P79:n mukaan (`referenssit/poksi_referenssisarja_v2.png`): neliömäinen suljettu laatikko, isot kiiltävät silmät, pinkki sydän poskella, keltaiset raajat, punaiset hanskat valkoisin kalvosimin, punaiset lenkkarit valkoisin pohjin; luukuissa 1–8 vanha pystylaatikko-Poksi. Muut laatikot eivät saa näyttää Poksilta. Kansi ruudullinen metsästyslakki ja viitta, punainen kaulaliina, ei sydäntä, pinkit lenkkarit, kasvot näkyvät. Loota pizzapalamerkki, siniset hanskat ja lenkkarit. Pahvi lommoinen kulma ja paikat.
 - Hahmojen kasvot näkyvät myös vauhdikkaissa kohtauksissa. Ei tuplahahmoja.
 - Kuva vastaa sitä tarinan hetkeä, jossa se näytetään.
 
