@@ -535,14 +535,21 @@
       "ryhma": "kortti",
       "k": "Mikä on X-kortti?",
       "vitsi": "Minulle se on banaani.",
-      "v": "Fantasiatäyte. Se voi olla mikä tahansa täyte.",
+      "v": "Jokerikortti eli fantasiatäyte. Sen arvoksi saat valita minkä tahansa numeron 1–10.",
       "sanat": [
         "x",
         "fantasia",
         "jokeri",
-        "villi"
+        "villi",
+        "x-kortti"
       ],
-      "lisa": "Pakassa on kolme X-korttia. Pizza Bassossa X on pisteissä 20."
+      "lisa": "Pakassa on kolme X-korttia. Pizza Bassossa käteen jäänyt X-kortti on pisteissä 20.",
+      "kuvat": [
+        {
+          "src": "../play/kuvat/tayte-x.webp",
+          "alt": "X-kortti eli fantasiatäyte"
+        }
+      ]
     },
     {
       "id": "k-yhtaaikaa",
@@ -592,13 +599,23 @@
       "ryhma": "kortti",
       "k": "Mitä korttipelin sydänpizzasta saa?",
       "vitsi": "Rakkaudella tehty.",
-      "v": "Pizza Partyssa yhden lisäpisteen.",
+      "v": "Pizza Partyssa yhden lisäpisteen. Sydänpizzan tunnistaa sydänboksista kortin kulmissa, ja sen arvo on aina 10.",
       "sanat": [
         "sydän",
         "sydämi",
         "lisäpist"
       ],
-      "lisa": "Pizza Lovessa sydänpizzan tekijä antaa seuraavan pizzakorttinsa katsomatta toiselle pelaajalle, joka laittaa sen pinonsa pohjalle."
+      "lisa": "Pizza Lovessa sydänpizzan tekijä antaa seuraavan pizzakorttinsa katsomatta toiselle pelaajalle, joka laittaa sen pinonsa pohjalle.",
+      "kuvat": [
+        {
+          "src": "../play/kuvat/pizza-22.webp",
+          "alt": "Korttipelin sydänpizza: kala, arvo 10, sydänboksit kulmissa"
+        },
+        {
+          "src": "../play/kuvat/pizza-54.webp",
+          "alt": "Korttipelin sydänpizza: neljä täytettä, arvo 10"
+        }
+      ]
     }
   ],
   "tarkemmin": "Kerro tarkemmin",
