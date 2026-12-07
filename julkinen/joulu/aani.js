@@ -114,6 +114,10 @@ var NorsuAani = (function () {
 
   function estetty() { return estettyNimi; }
 
+  /* Mika raita on juuri nyt kaynnissa. ⚠️ Olemassa P70:n vartijaa varten:
+     ilman tata «kumpi alkoi ensin» ei ole mitattavissa ulkopuolelta. */
+  function nimi() { return kaynnissa ? kaynnissa.nimi : null; }
+
   /* Soittaa uudelleen sen raidan, jonka toisto estettiin. Kutsutaan
      «Kuuntele»-napista, siis napautuksesta — ja juuri siksi tama onnistuu
      silloinkin kun automaattinen yritys epaonnistui. */
@@ -344,7 +348,7 @@ var NorsuAani = (function () {
     avaa: avaa, estetty: estetty, uudelleen: uudelleen,
     seis: seis, katkaise: katkaise, soiko: soiko,
     tauko: tauko, jatka: jatka, tauolla: onkoTauolla,
-    kohta: kohta, kelaa: kelaa, kelattu: kelattu,
+    kohta: kohta, kelaa: kelaa, kelattu: kelattu, nimi: nimi,
     nollaaKelaus: nollaaKelaus, katso: katso,
     palanAanet: palanAanet, koukunAani: koukunAani
   };

@@ -582,6 +582,25 @@ def osa3():
 MUTAATIOT = [
     # (nimi, tiedosto, vanha, uusi)
 
+    # P70 · ohjeaani ei katkaise kertojaa. Marko 7.12.2026: «luukku 7
+    # menee suoraan siihen tehtavaan. Eli luukun alkutarinaa ei kuule».
+    # Kilpailu: kumpi olemassaolotarkistus valmistuu ensin, se soi — ja
+    # `soita()` aloittaa `seis()`:lla, joten myohempi katkaisee toisen.
+    ('ohje jaa jonoon kun kertojalla on varaus',
+     'kalenteri.js',
+     "        if (kertojaKaynnissa > 0) {",
+     "        if (false) {"),
+
+    ('kertojan soitto ottaa varauksen',
+     'kalenteri.js',
+     "function kertojaVaraus(lupaus) {\n  kertojaKaynnissa++;",
+     "function kertojaVaraus(lupaus) {\n  kertojaKaynnissa += 0;"),
+
+    ('luukun avautuminen varaa kertojan ennen tarkistusta',
+     'kalenteri.js',
+     "  if (tila.aani) kertojaKaynnissa++; else varausPaastetty = true;",
+     "  varausPaastetty = true;"),
+
     # P68 kohta 2 · estetty toisto nayttaa puuttuvalta tiedostolta.
     # Marko 6.12.2026: «tehtavan jalkeen tarina ei jatku». iOS torjuu
     # `play()`n ilman kayttajan eletta, ja ilman naita kolmea rivia

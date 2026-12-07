@@ -579,7 +579,7 @@ function avaaLuukku(paiva) {
   laske('luukku-' + nro(paiva));
   nyky = { luukku: l, kohta: 0, varapolkuTehty: false };
   sisus.innerHTML = '';
-  NorsuAani.katkaise();
+  kertojaKatkaise(true);
   ruudutLopeta();
   /* ⚠️ MUISTI LUETAAN ENNEN `jatka()`A. Ruutujen syntyminen kirjoittaa
      muistiin sen ruudun jossa ollaan, joten luku vasta jälkikäteen
@@ -996,7 +996,7 @@ function ruutuSiirry(i, heti) {
   if (!ruudut) return;
   i = Math.max(0, Math.min(i, ruudut.auki));
   if (i === ruudut.nyt && !heti) { paivitaNuolet(); return; }
-  if (i !== ruudut.nyt) NorsuAani.katkaise();
+  if (i !== ruudut.nyt) kertojaKatkaise(true);
   ruudut.nyt = i;
   var rauhallinen = window.matchMedia
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1123,7 +1123,7 @@ function ruutuToisto(sisalto, soita) {
   n.type = 'button';
   n.className = 'ruutu__toisto';
   n.innerHTML = kuvakeJatka() + '<span>Kuuntele uudelleen</span>';
-  n.addEventListener('click', function () { NorsuAani.katkaise(); soita(); });
+  n.addEventListener('click', function () { kertojaKatkaise(false); soita(); });
   sisalto.appendChild(n);
 }
 
@@ -1234,7 +1234,7 @@ function saatimetOsa() {
        jää voimaan — `tekstiValittu` muistaa sen luukun ajan. */
     if (!rivi.dataset.tekstiValittu) tila.teksti = !tila.aani;
     talleta('-teksti', tila.teksti);
-    if (tila.aani) soitaNykyinen(); else NorsuAani.katkaise();
+    if (tila.aani) soitaNykyinen(); else kertojaKatkaise(true);
     paivitaSaatimet();
   });
 
@@ -1425,14 +1425,30 @@ function kuvakeJatka() {
    silloin vastaus on jo tiedossa. */
 function kysyAani(paiva) {
   var oma = nyky;
+  /* ⚠️ VARAUS ENNEN TARKISTUSTA (P70). Alkutarina on «tulossa» heti kun
+     luukku avautuu, vaikka vasta HEAD-pyynto kertoo onko sita olemassa.
+     Ilman tata ohje ehtii valiin aina kun sen oma tarkistus on nopeampi
+     — ja se on silkkaa verkkoa, ei koodia. */
+  var varausPaastetty = false;
+  function paastaVaraus() {
+    if (varausPaastetty) return;
+    varausPaastetty = true;
+    if (kertojaKaynnissa > 0) kertojaKaynnissa--;
+    if (kertojaKaynnissa === 0) soitaOdottavaOhje();
+  }
+  if (tila.aani) kertojaKaynnissa++; else varausPaastetty = true;
   /* Uusi luukku, uusi kuuntelukerta: edellisen luukun kelaukset eivät
      saa mitätöidä tämän «kuunneltu loppuun» -merkintää. */
   NorsuAani.nollaaKelaus();
   NorsuAani.onko('luukku-' + nro(paiva) + '-a').then(function (on) {
-    if (nyky !== oma) return;   // luukku vaihtui kyselyn aikana
+    if (nyky !== oma) { paastaVaraus(); return; }   // luukku vaihtui
     aaniKaytossa = on;
     paivitaSaatimet();
+    /* ⚠️ `soitaNykyinen` OTTAA OMAN VARAUKSENSA ENNEN KUIN TAMA PAASTETAAN,
+       joten laskuri ei kay nollassa valissa — muuten odottava ohje ehtisi
+       soimaan juuri silla hetkella. */
     if (on && tila.aani) soitaNykyinen();
+    paastaVaraus();
   });
 }
 
@@ -1447,7 +1463,7 @@ function soitaNykyinen() {
   var viime = osat[osat.length - 1];
   if (!viime || !nyky) return;
   if (viime.classList.contains('koukku')) {
-    NorsuAani.soita(NorsuAani.koukunAani(nyky.luukku.paiva));
+    kertojaVaraus(NorsuAani.soita(NorsuAani.koukunAani(nyky.luukku.paiva)));
     return;
   }
   /* ⚠️ SAMA JATKO KUIN `lisaaTarina`SSA. 📐 Mitattu 1.12.2026: ilman tätä
@@ -1460,6 +1476,64 @@ function soitaNykyinen() {
 
 /* Soittaa luukun tarinapalan, jos ääni on päällä. Palauttaa lupauksen,
    joka täyttyy aina — myös silloin kun ääntä ei ole. */
+/* ---------------------------------------------------------------- P70
+   ⚠️ OHJEAANI EI KOSKAAN KATKAISE KERTOJAA (Marko 7.12.2026: «luukku 7
+   menee suoraan siihen tehtavaan. Eli luukun alkutarinaa ei kuule»).
+
+   📐 Syy oli KILPAILU, ei jarjestys koodissa. Luukun avautuessa kaksi
+   tarkistusta lahtee yhta aikaa: `kysyAani` kysyy `luukku-NN-a`:ta ja
+   tehtava kysyy `tehtava-NN-1`:ta. Kumpi tahansa voi valmistua ensin, ja
+   `soita()` aloittaa `seis()`:lla — eli myohemmin valmistuva katkaisee
+   toisen. Yleensa ohje voitti. Koordinaattori mittasi 7.12.: luukku 7
+   soitti heti `tehtava-07-1` (5 s) eika `luukku-07-a`:ta (1 min 27 s)
+   kuulunut lainkaan; 6.12. sama luukku 6 soitti alkuosan. Sama koodi,
+   eri lopputulos — siksi korjaus ei voi olla kutsujarjestys.
+
+   Kertojalle otetaan VARAUS heti kun se on tulossa (siis ennen kuin
+   tiedetaan onko aanta olemassa), ja ohje odottaa varauksen vapautumista.
+   ⛔ Ala korjaa tata siirtamalla kutsuja: kilpailun voittaja ei ole
+   kutsujarjestyksen asia vaan verkon. */
+var kertojaKaynnissa = 0;
+var odottavaOhje = null;
+
+/* Varaa kertoja lupauksen ajaksi. Palauttaa saman lupauksen. */
+function kertojaVaraus(lupaus) {
+  kertojaKaynnissa++;
+  var paasta = function (arvo) {
+    if (kertojaKaynnissa > 0) kertojaKaynnissa--;
+    if (kertojaKaynnissa === 0) soitaOdottavaOhje();
+    return arvo;
+  };
+  if (lupaus && lupaus.then) lupaus.then(paasta, paasta);
+  else paasta();
+  return lupaus;
+}
+
+/* Kertoja ei enaa soi eika ole tulossa. ⚠️ `ohjeKin` vain silloin kun
+   tehtavaa ei ole enaa olemassa (luukku kiinni, aani pois): muuten
+   odottava ohje saa jaada jonoon, koska tehtava on yha ruudulla. */
+function kertojaVapaa(ohjeKin) {
+  kertojaKaynnissa = 0;
+  if (ohjeKin && odottavaOhje) {
+    var o = odottavaOhje;
+    odottavaOhje = null;
+    o.valmis(false);
+  }
+}
+
+function kertojaKatkaise(ohjeKin) {
+  kertojaVapaa(ohjeKin);
+  NorsuAani.katkaise();
+}
+
+function soitaOdottavaOhje() {
+  var o = odottavaOhje;
+  odottavaOhje = null;
+  if (!o) return;
+  if (!tila.aani) { o.valmis(false); return; }
+  NorsuAani.soita(o.nimi).then(o.valmis, function () { o.valmis(false); });
+}
+
 function soitaPala(jarjestys) {
   if (!tila.aani || !aaniKaytossa || !nyky) return Promise.resolve();
   var taytteet = (tila.toive || []).slice().sort(function (x, y) {
@@ -1469,7 +1543,7 @@ function soitaPala(jarjestys) {
   });
   var nimet = NorsuAani.palanAanet(nyky.luukku.paiva, jarjestys,
                                    taytteet.length ? taytteet : null);
-  return NorsuAani.jono(nimet, 300);
+  return kertojaVaraus(NorsuAani.jono(nimet, 300));
 }
 
 function lisaaTarina(html) {
@@ -1570,7 +1644,7 @@ function lisaaKoukku(html) {
   if (ruudut) {
     var paivaKoukku = nyky && nyky.luukku.paiva;
     ruutuToisto(virta(), function () {
-      NorsuAani.soita(NorsuAani.koukunAani(paivaKoukku));
+      kertojaVaraus(NorsuAani.soita(NorsuAani.koukunAani(paivaKoukku)));
     });
   }
   /* Koukku on kertojan osa siinä missä muutkin: kuunnellessa kuva esiin. */
@@ -1582,7 +1656,8 @@ function lisaaKoukku(html) {
        `soita` kertoo paluuarvossa, LOPPUIKO raita vai keskeytyikö se —
        ilman sita puuttuva tiedosto nayttaisi loppuun kuunnellulta. */
     var paivaNyt = nyky.luukku.paiva;
-    NorsuAani.soita(NorsuAani.koukunAani(paivaNyt)).then(function (loppuun) {
+    kertojaVaraus(NorsuAani.soita(NorsuAani.koukunAani(paivaNyt)))
+      .then(function (loppuun) {
       /* ⚠️ KELATTU KUUNTELU EI OLE «KUUNNELTU LOPPUUN» (Marko 3.12.2026).
          Palkin vetäminen loppuun täyttäisi muuten saman ehdon kuin
          tarinan kuunteleminen, ja mittari tarkoittaisi kahta eri asiaa.
@@ -2398,7 +2473,17 @@ function apuvalineet() {
     soitaOhje: function (nimi) {
       if (!tila.aani || !nimi) return Promise.resolve(false);
       return NorsuAani.onko(nimi).then(function (on) {
-        return on ? NorsuAani.soita(nimi) : false;
+        if (!on) return false;
+        /* P70 kohta 1: kertoja ensin. ⚠️ Vain UUSIN ohje jaa jonoon —
+           jos lapsi on ehtinyt seuraavaan vaiheeseen, vanhentunutta
+           ohjetta ei soiteta lainkaan. */
+        if (kertojaKaynnissa > 0) {
+          return new Promise(function (valmis) {
+            if (odottavaOhje) odottavaOhje.valmis(false);
+            odottavaOhje = { nimi: nimi, valmis: valmis };
+          });
+        }
+        return NorsuAani.soita(nimi);
       });
     }
   };
@@ -2411,7 +2496,7 @@ function apuvalineet() {
    `arkki.open` kertoo, onko luukku jo uudelleen auki. */
 arkki.addEventListener('close', function () {
   // ⚠️ Kertoja ei saa jäädä puhumaan suljetulle luukulle.
-  NorsuAani.katkaise();
+  kertojaKatkaise(true);
   if (!arkki.open) nyky = null;
   piirraLauta();
 });
@@ -3287,6 +3372,30 @@ function koeAjo() {
     vaite(imuritKiintioMitattu, 'luukun 6 kiintiötä ei mitattu kertaakaan (P62)');
     /* P68 kohta 2: estetty toisto ei saa nayttaa puuttuvalta tiedostolta. */
     vaite(koeP68.ajettu, 'P68: estetyn toiston simulaatio ei ajautunut kertaakaan');
+    /* P70: ohjeaani ei katkaise kertojaa, kumpi tahansa tarkistus voittaa. */
+    vaite(koeP70tulos.length === 3,
+          'P70: kolmea tilannetta ei ajettu ('
+          + koeP70tulos.length + '/3)');
+    koeP70tulos.forEach(function (t) {
+      var kuka = t.nro === 'kesken'
+               ? 'ohje kesken kertojan'
+               : 'luukku ' + t.nro + ', '
+                 + (t.ohjeEnsin ? 'ohjeen tarkistus ehti ensin'
+                                : 'kertojan tarkistus ehti ensin');
+      /* ⚠️ Puuttuva alkuosa on tyhja mittaus: ilman tata jarjestysvaite
+         menisi lapi myos silloin kun kertojaa ei yritetty lainkaan. */
+      vaite(t.kertoja >= 0,
+            'P70: ' + kuka + ' — alkutarinaa ei yritetty lainkaan ['
+            + t.jarjestys.join(' | ') + ']');
+      vaite(t.ohjeKohta < 0 || t.kertoja < t.ohjeKohta,
+            'P70: ' + kuka + ' — ohje lahti alkutarinan edelle ['
+            + t.jarjestys.join(' | ') + ']');
+      if (t.nro === 'kesken') {
+        vaite(t.ohjeKohta < 0,
+              'P70: ' + kuka + ' — ohje soi vaikka kertoja oli kesken ['
+              + t.jarjestys.join(' | ') + ']');
+      }
+    });
     vaite(koeP68.estetty === 'luukku-01-a',
           'P68: esto ei pysayttanyt jonoa ensimmaiseen raitaan (estetty: '
           + koeP68.estetty + ')');
@@ -6432,7 +6541,114 @@ var koeP68 = { ajettu: false, estetty: null };
    palasi. Siksi kavely kaynnistyy VASTA takaisinkutsusta. */
 function koeP68Aja(jatka) {
   if (!window.NorsuAani || !window.HTMLMediaElement) { jatka(); return; }
-  koeP68Esto(jatka);
+  koeP70(function () { koeP68Esto(jatka); });
+}
+
+/* ---------------------------------------------------------------- P70
+   ⚠️ KILPAILU AJETAAN MOLEMPIIN SUUNTIIN OIKEALLA LUUKULLA. Marko 7.12.:
+   «luukun alkutarinaa ei kuule». Vika oli siina, kumpi HEAD-tarkistus
+   valmistui ensin, joten vartija ei voi luottaa yhteen jarjestykseen:
+   `onko` sijaistetaan niin, etta kummallakin ajolla voittaja on eri —
+   ja tulos on silti sama.
+   ⚠️ `play` sijaistetaan lupaukseksi joka EI ratkea: silloin «kaynnissa
+   oleva raita» pysyy paikallaan ja `nimi()` kertoo kumpi voitti.
+   ⛔ Ei omaa jaljitelmaa kutsujarjestyksesta: tama avaa OIKEAN luukun ja
+   antaa tehtavan kutsua `soitaOhje`a itse. */
+var koeP70tulos = [];
+function koeP70(jatka) {
+  if (!window.NorsuAani || typeof apuvalineet !== 'function') { jatka(); return; }
+  var apu = apuvalineet();
+  var alkupOnko = NorsuAani.onko;
+  var alkupPlay = HTMLMediaElement.prototype.play;
+  var aaniOli = tila.aani;
+
+  /* ⚠️ MITA TAMA MITTAA, JA MITA EI.
+     Mittaa: kun kertojalla on varaus, ohjeaani jaa jonoon eika aloita
+     omaa raitaansa — kumpi tahansa olemassaolotarkistus valmistuu ensin.
+     Ei mittaa: luukun avaamista napauttamalla. Yritin sita ensin, ja
+     mittaus oli punainen vaarasta syysta: suoraan kutsuttu
+     `avaaLuukku(6)` jattaa tarinapalan `virta()`n ulkopuolelle
+     (`NYK:osat=0`), joten kertoja ei lahde liikkeelle lainkaan — ja
+     kavelyn oma aanitilan mittaus tehdaan kesken luukun aanikytkimella,
+     ei luukun avautuessa. P70:n oma testi (tyhja localStorage, luukut 6
+     ja 7, hidas verkko) on siksi yha LAITTEELLA tehtava.
+     ⚠️ Jarjestys luetaan `play`ista: `jono()` kutsuu moduulin SISAISTA
+     soittoa, joten vietyyn nimeen pantu kaare ei nae kertojan raitaa. */
+  function aja(paiva, ohjeEnsin, valmis) {
+    var nro2 = paiva < 10 ? '0' + paiva : '' + paiva;
+    var jarjestys = [];
+    HTMLMediaElement.prototype.play = function () {
+      var osat = String(this.src || '').split('/');
+      jarjestys.push(osat[osat.length - 1].replace(/\.[a-z0-9]+$/i, ''));
+      return new Promise(function () {});
+    };
+    NorsuAani.onko = function (n) {
+      var ohje = n.indexOf('tehtava-') === 0;
+      return new Promise(function (r) {
+        setTimeout(function () { r(true); }, (ohje === ohjeEnsin) ? 0 : 60);
+      });
+    };
+    kertojaKatkaise(true);
+    tila.aani = true;
+    /* Luukun avautuminen OIKEILLA funktioilla: `kysyAani` ottaa varauksen
+       ja `kertojaVaraus` pitaa sen kertojan soiton ajan. ⚠️ Kertojan
+       soitto kirjataan ENNEN `kysyAani`ta, jotta se ehtii ottaa oman
+       varauksensa samalla kierroksella kuin `kysyAani` paastaa omansa —
+       tuotannossa saman tekee `soitaNykyinen` `kysyAani`n sisalla, mutta
+       se tarvitsee tarinapalan `virta()`ssa. */
+    NorsuAani.onko('luukku-' + nro2 + '-a').then(function () {
+      kertojaVaraus(NorsuAani.soita('luukku-' + nro2 + '-a'));
+    });
+    kysyAani(paiva);
+    apu.soitaOhje('tehtava-' + nro2 + '-1');
+    setTimeout(function () {
+      koeP70tulos.push({ nro: nro2, ohjeEnsin: ohjeEnsin,
+                         kertoja: jarjestys.indexOf('luukku-' + nro2 + '-a'),
+                         ohjeKohta: jarjestys.indexOf('tehtava-' + nro2 + '-1'),
+                         jarjestys: jarjestys });
+      kertojaKatkaise(true);
+      valmis();
+    }, 260);
+  }
+  /* ⚠️ KOLMAS AJO ON ERI VAITE. Kahdessa ensimmaisessa varauksen pitaa
+     `kysyAani`, joten ne eivat nae sita jos `kertojaVaraus` lakkaa
+     laskemasta. Tassa kertoja on AINOA varaaja — niin kuin silloin kun
+     lapsi napauttaa kesken kertojan — ja ohjeen pitaa jaada jonoon
+     kokonaan, ei soida perassa. */
+  function ajaKesken(valmis) {
+    var jarjestys = [];
+    HTMLMediaElement.prototype.play = function () {
+      var osat = String(this.src || '').split('/');
+      jarjestys.push(osat[osat.length - 1].replace(/\.[a-z0-9]+$/i, ''));
+      return new Promise(function () {});
+    };
+    NorsuAani.onko = function () { return Promise.resolve(true); };
+    kertojaKatkaise(true);
+    tila.aani = true;
+    kertojaVaraus(NorsuAani.soita('luukku-06-b'));
+    setTimeout(function () {
+      apu.soitaOhje('tehtava-06-2');
+      setTimeout(function () {
+        koeP70tulos.push({ nro: 'kesken', ohjeEnsin: false,
+                           kertoja: jarjestys.indexOf('luukku-06-b'),
+                           ohjeKohta: jarjestys.indexOf('tehtava-06-2'),
+                           jarjestys: jarjestys });
+        kertojaKatkaise(true);
+        valmis();
+      }, 160);
+    }, 40);
+  }
+  aja(6, true, function () {
+    aja(7, false, function () {
+      ajaKesken(function () {
+      NorsuAani.onko = alkupOnko;
+      HTMLMediaElement.prototype.play = alkupPlay;
+      tila.aani = aaniOli;
+      kertojaKatkaise(true);
+      jatka();
+      });
+    });
+  });
 }
 
 function koeP68Esto(jatka) {
