@@ -40,6 +40,7 @@ Joka kohdassa luetaan soittimen aika ja ladatut äänitiedostot, jotta tiedetä�
 4. **Hidas verkko** (Slow 3G): kohta 2 uudelleen, koska äänivirheet ovat usein ajoituksesta kiinni.
 5. **Luukun avaaminen uudelleen** ja jo koetun luukun näkymä.
 6. Konsolissa ei virheitä.
+7. **Vedot kosketuksella:** jokainen raahattava esine testataan kosketusvedolla, joka liikkuu heti ilman pitoa (lapsi liu'uttaa heti). Hiiritesti ei riitä (P75). Markon puhelintestissä kokeillaan sekä napautusta että liu'uttamista.
 
 ## E. Äänitiedostot
 
@@ -68,3 +69,4 @@ Jokaisesta tarkistuksesta yksi rivi tämän tiedoston loppuun: päivä, luukku, 
 - 7.12.2026, luukut 6 ja 7: kohta D2 tyhjällä tilalla. Löytyi P70 (ohjeääni katkaisee alkuosan). Code korjaa.
 - 7.12.2026 klo 7.50, luukut 6 ja 7: laukaisija Coden P70 (234c885), live-sivu. Kohta D2 alkuosa tyhjällä tilalla 390 × 844: luukku 6 alkuosa soi 0:34 loppuun ja sen jälkeen tehtava-06-1 (0:05); luukku 7 alkuosa (1:27) alkaa eikä katkea ensimmäisten sekuntien aikana. P70 korjattu. Tarkistamatta: luukun 7 kulku alkuosan jälkeen, D4 hidas verkko, iPhone-kuuntelu (Marko).
 - 7.12.2026 klo 8.30, luukut 6 ja 7: laukaisija Markon havainto ylimääräisestä «Basso»-sanasta. E-kohta tekstityksestä kaikille jaksoille: luukku 7 b ylimääräinen «Basso» poistettu; luukku 6 b:stä puuttui «KOLME?!», lisätty. Muut jaksot kunnossa. Tarkistamatta: Markon kuuntelu (06-b:n huuto oikea otto, 07-b sujuu).
+- 7.12.2026 klo 8.20, luukku 7: testaajapalaute, paperien yhdistäminen liu'uttamalla ei onnistu. Syy: kosketusveto odottaa 180 ms:n pitoa (sama luukuissa 4 ja 6). P75 Codelle. Löytyi vasta palautteesta, koska testit tehtiin hiirellä; kohta D7 lisätty.

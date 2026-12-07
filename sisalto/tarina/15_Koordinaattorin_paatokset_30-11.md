@@ -714,6 +714,14 @@ Marko testasi esikatselua (`?ruudut=1`) iPhonella luukussa 5: «Pääsin ensimm�
 - **Ääni (koordinaattori, tehty, löytyi samassa tarkistuksessa):** `luukku-06-b.m4a` alkoi «Ensimmäinen apina kiljaisi» ilman «KOLME?!»-huutoa, koska tekstitys oli kirjoittanut viimeisen oton muotoon «Kuule!» (00079 3:19,0). Huuto lisätty alkuun viimeisestä otosta, äänenvoimakkuutta −9 dB (huuto oli 12 dB muuta puhetta voimakkaampi, ja ilman laskua `kasittele.sh`:n loudnorm painoi koko tiedoston −45 LUFS:iin). Nyt −20,7 LUFS kuten ennen. Vanha `vanhat_versiot/luukku-06-b_ilman_kolme_7-12.m4a`. **Marko: kuuntele, että huuto on oikea otto.**
 - Luukkujen 6 ja 7 muut jaksot tarkistettu tekstityksestä: ei toistoja eikä puuttuvia repliikkejä.
 
+**P75. Sormella liu'uttaminen ei toimi puhelimessa: veto alkaa vasta 180 ms:n pidon jälkeen (testaajapalaute 7.12. klo 7.55: «Kesti hiukan, miten ymmärrän yhdistää paperit. Unohtuu, että monesti napautus riittää»; Marko 8.14: lapsi «koitti liu'uttaa»). KIIREELLINEN luukun 7 osalta. Code heti P74:n kanssa.**
+- **Syy (koodista):** `tehtavat.js` `vedaTaiNapauta` (luukku 7, noin rivi 2069) ja samat apurit luukuissa 4 (noin rivi 1028) ja 6 (noin rivi 1773): kosketuksella veto alkaa vasta, kun sormea on pidetty paikallaan 180 ms (`PITO`). Jos sormi liikkuu yli 6 px ennen sitä, veto perutaan ja selain vierittää sivua. Lapsi liu'uttaa heti, joten sivu vierii eikä mitään muuta tapahdu. Hiirellä veto alkaa heti, siksi vika ei näy tietokoneella eikä koordinaattorin testiselaimessa.
+1. **Luukku 7 (lautanen ja alapala) ja luukku 6 (tomaatit):** veto alkaa heti kosketuksesta, ilman pitoa. Näille esineille `touch-action: none`; ne eivät ole vierivässä rivissä, ja sivua voi vierittää muualta. Luukku 7: kun esinettä on vedetty yli 24 px mihin suuntaan tahansa, tehdään sen ainoa teko (lautanen sivuun, palat yhteen), koska esineellä ei ole muuta tekemistä. Napautus toimii kuten ennen.
+2. **Luukku 4 (vierivä palarivi):** `touch-action: pan-x` paloille. Vaakaliike vierittää riviä, pystyliike aloittaa vedon heti ilman pitoa.
+3. **Tarkista muut luukut** (myös 8–24): jokainen veto, joka nyt odottaa pitoa, toimii heti tai saa akselilukituksen kuten kohdassa 2. Listaa raporttiin, mitä löytyi.
+4. **Testi kosketuksella, ei hiirellä:** DevTools-kosketusemulointi tai oikea puhelin. Vartija mittaa `pointerType: 'touch'` -vedon, joka liikkuu heti ilman pitoa.
+- Koordinaattorin protokollaan lisätty: vedot testataan kosketuksella, ja Markon puhelintestissä kokeillaan myös liu'uttamista.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
