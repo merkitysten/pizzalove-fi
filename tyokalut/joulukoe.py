@@ -1575,6 +1575,33 @@ MUTAATIOT = [
      '  var lista = osio && osio.toistot && osio.toistot.slice(-1);',
      'koe=1&ruudut=1'),
 
+    # ⚠️ Luukku 8 (P77 7.12.2026): tasan = palan NAKYVAN pinta-alan
+    # puolittaja, ei kulmien keskikohta; hylkays kysyy eika pyyhi itseaan.
+    ('P77/8: tasan luetaan kulmien keskikohdasta',
+     'tehtavat.js',
+     'var JAKO_TASAN = 0.5196;',
+     'var JAKO_TASAN = 0.5;',
+     'koe=1&ruudut=1'),
+
+    ('P77/8: sallittu poikkeama kapenee takaisin',
+     'tehtavat.js',
+     'var JAKO_POIKKEAMA = 0.095;',
+     'var JAKO_POIKKEAMA = 0.055;',
+     'koe=1&ruudut=1'),
+
+    ('P77/8: hylkays kertoo koneen teon eika kysy',
+     'tehtavat.js',
+     "      kerro(palaute, 'Ovatko palat yhta suuret?');".replace('yhta', 'yht\u00e4'),
+     "      kerro(palaute, 'Palat l\u00e4htiv\u00e4t takaisin.');",
+     'koe=1&ruudut=1'),
+
+    ('P77/8: hylatyt lautaset pyyhkiytyvat ajastimella',
+     'tehtavat.js',
+     '      odottaaKosketusta = true;',
+     '      setTimeout(function () { lautaset.innerHTML = \'\';'
+     " lautaset.classList.remove('jako__lautaset--nakyy'); }, 1500);",
+     'koe=1&ruudut=1'),
+
     ('P77: luukun 7 yhdistetty paperi katoaa kuittauksessa',
      'tehtavat.js',
      "  var paperi = e('div', 'paperi sailyta');",
@@ -1623,10 +1650,13 @@ MUTAATIOT = [
     # 📐 Mitattu vika 4.12.2026 (luukut 8-24 -katselmus): epaonnistuneen
     # leikkauksen ajastin pyyhki ONNISTUNEEN leikkauksen puolikkaat, jos
     # lapsi korjasi leikkauksensa 1,5 s:n sisalla.
-    ('luukun 8 vanha ajastin pyyhkii korjatun leikkauksen',
-     'tehtavat.js',
-     '        if (leikattu) return;\n        lautaset.classList.remove',
-     '        lautaset.classList.remove'),
+    # ⚠️ Tassa oli 7.12.2026 asti mutaatio «luukun 8 vanha ajastin pyyhkii
+    # korjatun leikkauksen» (`if (leikattu) return;` pois). Se vartioi
+    # AJASTIMEN sisalla olevaa salpaa, ja P77 kohta 2 poisti koko ajastimen:
+    # hylatyt lautaset jaavat nakyviin kunnes lapsi koskee palaan. Mutaatiolla
+    # ei ole enaa ankkuria, ja sen tilalla on «hylatyt lautaset pyyhkiytyvat
+    # ajastimella», joka vartioi samaa saantoa oikeasta suunnasta: kello ei
+    # pyyhi tulosta. ⛔ Ala palauta vanhaa riviä.
 
     # P47: luukun 15 pala on kuva eika piirros (sama korjaus kuin
     # luukussa 8 3.12., joka ei osunut tanne).
@@ -1786,7 +1816,7 @@ MUTAATIOT = [
     # «jaa tasan» lakkaa olemasta tehtava.
     ('luukussa 8 mika tahansa leikkaus kelpaa',
      'tehtavat.js',
-     "    var tasan = Math.abs(osuus - 0.5) <= (o.poikkeama || 0.055);",
+     '    var tasan = jakoTasan(osuus, o.poikkeama);',
      '    var tasan = true;'),
 
     # P19 (30.11.2026): viiri roikkuu kuvan paalle, mutta luukut 15, 3 ja

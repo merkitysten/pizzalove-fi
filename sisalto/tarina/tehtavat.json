@@ -510,7 +510,7 @@
       {
         "laji": "jako",
         "ohje": "Leikkaa pala niin, että molemmat saavat yhtä paljon.",
-        "poikkeama": 0.055,
+        "poikkeama": 0.095,
         "palakuva": "door_08_pala",
         "kuittaus": "Jaoit palan tasan.",
         "kuittausApu": "Poksi jakoi palan."

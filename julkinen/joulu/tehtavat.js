@@ -2242,6 +2242,41 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
    mittaa uudelleen: suora sovitus ei ole arvaus, mutta se koskee vain
    sita kuvaa josta se on tehty. */
 var JAKO_KUVA_OLETUS = 'luukku-08-pala.webp';
+/* ⚠️ TASAN EI OLE KULMIEN KESKIKOHTA VAAN PINTA-ALAN PUOLITTAJA
+   (P77 kohta 1, Marko 7.12.2026: «Tasaisuus mitataan siitä, miltä palat
+   näyttävät»). 📐 Mitattu `luukku-08-pala.webp`:n alfakanavasta (560 x 560,
+   `dwebp -pam`, alfa > 128, vain kiilan [ALKU, LOPPU] sisällä olevat
+   130 446 pikseliä — loput 4 146 jäävät kumman tahansa lautasen
+   ulkopuolelle):
+
+     pinta-alan puolittava kulma   -88,77°  = osuus 0,5196
+     kulmien keskikohta            -90,00°  jakaa 48,0 / 52,0 %
+     napautus näkyvän keskiviivan
+       kohdalle 55 %:n korkeudelta -86,77°  jakaa 53,4 / 46,6 %
+
+   Syy eroon: kärki (47,71 · 92,97) ei ole näkyvän palan keskiviivalla
+   (49,91 %), joten kärjestä pystysuoraan kulkeva leikkaus ei puolita
+   sitä mitä lapsi katsoo. Ennen tätä hyväksyntä laskettiin osuudesta 0,5,
+   ja palan keskelle napautettu viiva (osuus 0,556) HYLÄTTIIN.
+   ⛔ Älä siirrä kärkeä näkyvälle keskiviivalle: kärki on mitattu kuvasta
+   ja leikkausviiva lähtee siitä mistä pala kärjistyy. Siirretään se
+   kysymys, johon vastataan — ei geometria.
+   ⚠️ Luku koskee vain tätä kuvaa. Jos `palakuva` vaihtuu, mittaa uudelleen
+   (`tyokalut/jakokoe.py --mittaa`). */
+var JAKO_TASAN = 0.5196;
+/* Sallittu poikkeama (P77 kohta 1: «noin ±6°»). 📐 Mitattu seuraus: ±6°
+   hyväksyy pahimmillaan jaon 40 / 60 %, ±3,5° (vanha) 44 / 56 %. Ja
+   mitattu lisäys: kun keskikohta on oikein, näkyvän keskiviivan napautus
+   40–60 %:n korkeudelta on vain +1,1…+2,6° puolittajasta, eli se mahtuisi
+   myös vanhaan ±3,5°:een. Yksi luku tässä (tai `tehtavat.json`in
+   `poikkeama`) riittää tiukentamiseen. */
+var JAKO_POIKKEAMA = 0.095;
+/* Tuomio omana funktiona, jotta se on mitattavissa ilman selainta ja
+   ilman napautusten geometriaa (`TEHTAVAT.jakoTasan`). */
+function jakoTasan(osuus, poikkeama) {
+  return Math.abs(osuus - JAKO_TASAN)
+         <= (typeof poikkeama === 'number' ? poikkeama : JAKO_POIKKEAMA);
+}
 TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
   var ALKU = -121.5, LOPPU = -58.5;        // kiilan reunat asteina
   var KARKI_X = 47.71, KARKI_Y = 92.97, SADE = 90.1;
@@ -2252,10 +2287,13 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
   // Aloituskulma EI ole keskellä: muuten tehtävä olisi valmiina.
   var kulma = ALKU + (LOPPU - ALKU) * 0.78;
   var leikattu = false;
+  /* Hylätty leikkaus jää näkyviin kunnes lapsi koskee palaan uudelleen. */
+  var odottaaKosketusta = false;
 
   var palaute = palauteKentta(paikka);
 
   var kehys = e('div', 'jako sailyta');
+  var lautaset = e('div', 'jako__lautaset');
   var lava = svg('svg', { viewBox: '0 0 100 100', class: 'jako__pala' });
   lava.setAttribute('role', 'slider');
   lava.setAttribute('tabindex', '0');
@@ -2335,8 +2373,24 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
     if (a > 0) a -= 360;                 // pidä kulma ylänurkassa
     return Math.max(ALKU + 4, Math.min(LOPPU - 4, a));
   }
+  /* ⚠️ HYLKÄYS ODOTTAA LAPSEN SEURAAVAA KOSKETUSTA, EI KELLOA (P77
+     kohta 2). Lautaset ovat vuoron ainoa tulos: niistä lapsi vertaa itse,
+     ovatko palat yhtä suuret. Ajastin, joka pyyhkii ne 1,5 s:n kuluttua,
+     ottaa vertailun pois juuri siltä jolta sitä pyydetään.
+     ⛔ Älä palauta ajastinta. */
+  function tyhjennaLautaset() {
+    if (!odottaaKosketusta) return;
+    odottaaKosketusta = false;
+    lautaset.classList.remove('jako__lautaset--nakyy');
+    lautaset.innerHTML = '';
+    /* ⚠️ TYHJÄ EIKÄ `o.ohje`: tämän tehtävän ohje on kalenterin omassa
+       `.vuoro__ohje`-rivissä (ks. `kalenteri.js`), joten sen kirjoittaminen
+       tähän näyttäisi ohjeen kahdesti. */
+    kerro(palaute, '');
+  }
   function aseta(ev) {
     if (leikattu) return;
+    tyhjennaLautaset();
     var a = kulmaOsoittimesta(ev);
     if (a === null) return;
     kulma = a;
@@ -2364,11 +2418,11 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
               : (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') ? 3 : 0;
     if (!askel) return;
     ev.preventDefault();
+    tyhjennaLautaset();
     kulma = Math.max(ALKU + 4, Math.min(LOPPU - 4, kulma + askel));
     piirra();
   });
 
-  var lautaset = e('div', 'jako__lautaset');
   kehys.appendChild(lautaset);
   paikka.appendChild(kehys);
 
@@ -2382,7 +2436,7 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
   nappi.addEventListener('click', function () {
     if (leikattu) return;
     var osuus = (kulma - ALKU) / (LOPPU - ALKU);
-    var tasan = Math.abs(osuus - 0.5) <= (o.poikkeama || 0.055);
+    var tasan = jakoTasan(osuus, o.poikkeama);
     // ⚠️ Lautaset näyttävät TULOKSEN, myös kun se ei ole tasan: lapsi
     //    näkee itse kumpi sai enemmän. Kalenteri ei sano sitä.
     lautaset.innerHTML = '';
@@ -2395,20 +2449,15 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
     });
     lautaset.classList.add('jako__lautaset--nakyy');
     if (!tasan) {
-      kerro(palaute, 'Palat lähtivät takaisin.');
-      setTimeout(function () {
-        /* ⚠️ TÄMÄ RIVI ON KORJAUS, EI VAROTOIMI. 📐 Mitattu 4.12.2026
-           selaimessa: lapsi leikkasi vinoon, korjasi heti ja leikkasi
-           tasan — ja 1,5 s ENSIMMÄISESTÄ yrityksestä tämä ajastin pyyhki
-           ONNISTUNEEN leikkauksen puolikkaat pois. Lautaset ovat vuoron
-           ainoa tulos, eli juuri se mitä lapsi jäi katsomaan.
-           ⛔ Älä korvaa tätä `clearTimeout`illa: kaksi lukkoa samalle
-           ovelle tarkoittaa, ettei kumpaakaan voi mitata erikseen —
-           mutaatio meni läpi, koska toinen lukko piti oven kiinni. */
-        if (leikattu) return;
-        lautaset.classList.remove('jako__lautaset--nakyy');
-        lautaset.innerHTML = '';
-      }, 1500);
+      /* ⚠️ EI OIKEIN/VÄÄRIN-SANAA (P77 kohta 2). Tässä luki «Palat
+         lähtivät takaisin.», joka kertoo koneen teon eikä sitä mitä
+         lapsen pitäisi katsoa. Kysymys antaa vertailun hänelle.
+         📐 Ja ajastin, joka ennen pyyhki lautaset 1,5 s:n kuluttua, on
+         poistettu: se vei nähtävän pois ennen kuin ehti nähdä (sama
+         vikaluokka kuin 4.12., jolloin se pyyhki ONNISTUNEEN leikkauksen
+         puolikkaat). ⛔ Älä palauta ajastinta tähän. */
+      kerro(palaute, 'Ovatko palat yhtä suuret?');
+      odottaaKosketusta = true;
       return;
     }
     leikattu = true;
@@ -4073,5 +4122,6 @@ TEHTAVAT.resepti = function (paikka, o, luukku, valmis, apu) {
    koskee. Ennen 3.12.2026 koe mittasi `TEHTAVAT.toivepizza`a, joka ei
    enää levitä paloja itse — ja väite oli vihreä rakenteesta. */
 TEHTAVAT.__levita = levitaPohjalle;
+TEHTAVAT.jakoTasan = jakoTasan;   // vartijalle
 window.TEHTAVAT = TEHTAVAT;
 })();

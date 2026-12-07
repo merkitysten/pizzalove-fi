@@ -778,7 +778,7 @@ window.TARINA = {
    "otsikko": "Mahdoton vähennyslasku",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-08.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-08-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
@@ -788,8 +788,8 @@ window.TARINA = {
      "html": "<p>Basso löysi kuljetushihnalta maailman herkullisimman näköisen pizzapalan.</p><p>Sen reunat olivat rapeat, juusto venyi ja keskellä oli sydämenmuotoinen tomaatti.</p><p>Basso oli juuri haukkaamassa palaa, kun hän huomasi pienen apinan istuvan yksin portailla.</p><p>Apinalla oli tyhjä lautanen.</p><p>Basso katsoi pizzapalaansa.</p><p>Sitten apinaa.</p><p>Sitten taas pizzapalaansa.</p><p>Hänen mahansa murisi niin kovaa, että Poksi luuli jonkin koneen käynnistyneen.</p><p>– Haluatko puolet? Basso kysyi lopulta.</p><p>Pieni apina nyökkäsi.</p><p>– Autatko jakamaan sen tasan? Basso kysyi lyhdyn suuntaan. – Minun käpäläni tärisevät nälästä.</p>"
     },
     {
-     "ohje": "Vedä viivaa tai napauta palaa: mistä kohdasta leikkaat?",
-     "poikkeama": 0.055,
+     "ohje": "Leikkaa pala niin, että molemmat saavat yhtä paljon.",
+     "poikkeama": 0.095,
      "palakuva": "luukku-08-pala.webp",
      "kuittaus": "Jaoit palan tasan.",
      "kuittausApu": "Poksi jakoi palan.",
@@ -818,7 +818,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Kinkku oli perustanut yhdessä herkkusienen kanssa täytepankin.</p><p>Pankissa oli valtavia täytevarastoja, mutta kukaan ei saanut ottaa niistä mitään.</p><p>– Täytteet ovat täällä turvassa, kinkku selitti.</p><p>– Miltä? Poksi kysyi.</p><p>– Käyttämiseltä!</p><p>Pankin hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.</p><p>Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa.</p><p>– Ohjeen mukaan jokaiseen tarvitaan kolme herkkusientä, tehtaan kokki sanoi.</p><p>Yksi laatikko kysyi, saisiko sen pizzaan vähän lisää juustoa.</p><p>– Ohjeen mukaan! kokki tiuskaisi.</p><p>Riittäisivätkö jäljellä olevat sienet?</p>"
+     "html": "<p>Kinkku oli perustanut yhdessä herkkusienen kanssa täytepankin.</p><p>Pankissa oli valtavia täytevarastoja, mutta kukaan ei saanut ottaa niistä mitään.</p><p>– Täytteet ovat täällä turvassa, kinkku selitti.</p><p>– Miltä? Poksi kysyi.</p><p>– Käyttämiseltä!</p><p>Pankin hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.</p><p>Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa.</p><p>– Ohjeen mukaan jokaiseen tarvitaan kolme herkkusientä, tehtaan kokki sanoi.</p><p>Yksi laatikko kysyi, saisiko sen pizzaan vähän lisää juustoa.</p><p>– Ohjeen mukaan! kokki tiuskaisi.</p><p>Herkkusieni mietti pitkään.</p><p>Lopulta se avasi varaston oven.</p><p>– No hyvä on. En minä oikeastaan tiedä, mitä teen näillä sienillä yksin.</p><p>Riittäisivätkö jäljellä olevat sienet?</p>"
     },
     {
      "ohje": "Anna sienet pizzoille.",
@@ -847,7 +847,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Herkkusieni mietti pitkään.</p><p>Lopulta se avasi varaston oven.</p><p>– No hyvä on. En minä oikeastaan tiedä, mitä teen viidellätoista herkkusienellä yksin.</p><p>Kun ensimmäinen pizza valmistui, pankin oven yläpuolelle syttyi kultainen valo.</p><p>Kinkku katsoi lamppua epäluuloisesti.</p><p>– Voiko tuollaisia valoja laittaa pankkiin talteen?</p><p>Lamppu sammui hetkeksi.</p><p>– Ilmeisesti ei, Poksi totesi.</p>"
+     "html": "<p>Kun ensimmäinen pizza valmistui, pankin oven yläpuolelle syttyi kultainen valo.</p><p>Kinkku katsoi lamppua epäluuloisesti.</p><p>– Voiko tuollaisia valoja laittaa pankkiin talteen?</p><p>Lamppu sammui hetkeksi.</p><p>– Ilmeisesti ei, Poksi totesi.</p><p>Varaston perältä kuului kolinaa.</p>"
     },
     {
      "laji": "koukku",

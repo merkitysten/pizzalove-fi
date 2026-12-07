@@ -2523,26 +2523,21 @@ button,input,select,textarea{font-family:inherit}
   .arkki--ruudut .ruutunuoli:disabled{opacity:.3;cursor:default}
 }
 
-/* ---------- toistonappi (kohta 5) ---------- */
+/* ---------- tehtavaohjeen kaiutinnappi (P76 kohta 2) ---------- */
+/* ⚠️ VAIN TEHTAVAOHJEELLA ON OMA NAPPI. Tarinaosiossa sita ei ole: siella
+   soitin jaa osan loputtua nakyviin alkuun kelattuna (Marko 7.12.2026).
+   ⛔ Ala palauta `--alku`-muotoa: se oli ääriviivapilleri tekstietiketilla,
+   ja kuuntelutilassa teksti on piilossa — nappi jai kiinni tyhjaan.
+   `flex:0 0 auto` estaa napin kapenemisen pitkan ohjeen alla. */
 .arkki--ruudut .ruutu__toisto{
-  display:inline-flex;align-items:center;gap:7px;margin-top:12px;
-  padding:7px 13px;border:1px solid rgba(217,164,65,.55);border-radius:11px;
-  background:rgba(255,197,61,.1);color:var(--kulta-tumma);
-  font:inherit;font-size:14px;font-weight:700;cursor:pointer
-}
-.arkki--ruudut .ruutu__toisto svg{width:16px;height:16px}
-.arkki--ei-aania .ruutu__toisto{display:none}
-/* ⚠️ KAKSI MUOTOA, SAMA NAPPI (P76 kohta 2). Tarinassa nappi on tekstin
-   ALUSSA, joten `margin-top` vaihtuu alamarginaaliksi; tehtavaohjeen
-   vieressa se on pelkka kuvake, jonka KOSKETUSALUE on 44 px vaikka
-   piirretty kuvake on 20 px (⛔ ala pienenna: sormi ei osu 20 px:n
-   nappiin). `flex:0 0 auto` estaa napin kapenemisen pitkan ohjeen alla. */
-.arkki--ruudut .ruutu__toisto--alku{margin:0 0 9px}
-.arkki--ruudut .ruutu__toisto--pieni{
+  display:inline-flex;align-items:center;justify-content:center;
   margin:0;padding:0;flex:0 0 auto;width:44px;height:44px;
-  justify-content:center;border-radius:12px
+  border:1px solid rgba(217,164,65,.55);border-radius:12px;
+  background:rgba(255,197,61,.1);color:var(--kulta-tumma);
+  font:inherit;cursor:pointer
 }
-.arkki--ruudut .ruutu__toisto--pieni svg{width:20px;height:20px}
+.arkki--ruudut .ruutu__toisto svg{width:20px;height:20px}
+.arkki--ei-aania .ruutu__toisto{display:none}
 /* Ohjerivi: teksti ja sen oma kaiutinnappi samalla rivilla. */
 .ohjerivi{display:flex;align-items:flex-start;gap:8px;margin-top:11px}
 .ohjerivi .palaute{margin-top:0;flex:1 1 auto;min-width:0}

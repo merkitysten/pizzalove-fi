@@ -825,6 +825,39 @@ Kaksi uutta mutaatiota todistavat molemmat.
 5. Kuvat, värityskuva ja tarina tarkistettu: kunnossa (talvi; Poksilla kaksi kättä ja kaksi jalkaa; Basson toinen käsi pizzan takana).
 - **P77 kohta 4 tehty (koordinaattori 7.12. klo 16.20):** `kuvat/luukku-08-jalkeen.webp` (900 × 1350) julkinen ja docs. Basso ja pieni apina portailla syövät puolikkaitaan, puolikkaat muodostavat yhdessä tomaattisydämen; lamppu portaiden yllä kultainen; Poksi ihmettelee valoa. Tarkistettu täysikokoisena: Poksilla kaksi kättä, kaksi jalkaa, punaiset lenkkarit; apinat pitävät puolikasta kahdella kädellä; pienellä apinalla paljaat jalat (ensimmäisessä versiossa sillä oli Poksin lenkkarit, korjattu); talvi; ei tekstiä. Alkuperäiset `_tyotiedostot/jalkikuvat/`. **Code: aja `tarina.py` ja `rakenna.py`, niin `kuvaJalkeen` kytkeytyy.**
 
+**P77 tehty kohdat 1–3 (Code 7.12.).** 📐 **Mittasin tasaisuuden kuvasta enkä siirtänyt
+kääntöpistettä:** `luukku-08-pala.webp`:n alfakanavasta (560 × 560, `dwebp -pam`, alfa > 128,
+vain kiilan sisällä olevat 130 446 pikseliä) **pinta-alan puolittava kulma on −88,77° eli osuus
+0,5196**, kun kulmien keskikohta (0,5) jakaa palan 48 / 52 %. Kärki (47,71) ei ole näkyvän palan
+keskiviivalla (49,91), ja juuri siitä syntyi hylkäys. Nyt hyväksyntä lasketaan puolittajasta
+(`JAKO_TASAN`), ja kärki jää siihen mistä pala kärjistyy — **siirrettiin kysymys johon vastataan,
+ei geometria.** Poikkeama 0,095 (`tehtavat.json` + `JAKO_POIKKEAMA`). Hylkäys: lautaset jäävät
+näkyviin **kunnes lapsi koskee palaan uudelleen** (ajastin poistettu), teksti «Ovatko palat yhtä
+suuret?». Ohje ja `poikkeama` ajettu läpi `tarina.py`:llä ja `rakenna.py`:llä; `tehtavat-en.json`in
+lähdelause päivitetty (käännös on tyhjä, joten mitään ei vanhentunut).
+
+⚠️ **Mitattu seuraus, jonka Marko voi halutessaan tiukentaa yhdellä luvulla:** ±6° hyväksyy
+pahimmillaan jaon **40 / 60 %** (±3,5° hyväksyi 44 / 56 %). Ja kun keskikohta on oikein, näkyvän
+keskiviivan napautus 40–60 %:n korkeudelta on vain **+1,1…+2,6°** puolittajasta — se olisi siis
+mahtunut myös vanhaan ±3,5°:een. Toteutin päätöksen sellaisena kuin se on kirjattu; luku on
+yhdessä paikassa.
+
+⚠️ **Vartijat ja yksi mitattu sokeus.** Napautuskoe kertoo vain yhdestä pisteestä, joten tuomio on
+nyt myös puhdasta logiikkaa (`TEHTAVAT.jakoTasan`): **epäsymmetria on se mikä paljastaa siirretyn
+keskikohdan** — 0,61 kelpaa ja 0,40 ei. Selaimessa kävelijä napauttaa nyt näkyvälle keskiviivalle
+55 %:n korkeudelta (ennen kuvan ylälaitaan 0,50 · 0,05, jossa kärjen ja keskiviivan ero on 0,3° —
+siis tasan se kohta jossa vika EI näy), ja hylkäyksen jälkeinen odotus on **1 700 ms** eli yli
+vanhan ajastimen. Neljä uutta mutaatiota, kaikki kiinni; vanha ajastinmutaatio poistettiin
+vanhentuneena ja sen tilalla on sama sääntö toisesta suunnasta.
+
+🔴 **Kohta 4 (jälkikuva) odottaa koordinaattorin kuvaa** `kuvat/luukku-08-jalkeen.webp`; luukku
+toimii ilman sitä. Kohta 5 oli jo kunnossa.
+
+📐 **Ja oma virhe edellisestä commitista korjattu samalla:** `22ad16f` («Kuuntele uudelleen»
+-nappi pois tarinasta) vei vain `julkinen/joulu/`:n eikä `docs/joulu/`:a, eli **julkaistu sivusto
+jäi ilman sitä muutosta.** `rakenna.py` on nyt ajettu ja docs/joulu on mukana. Leimat
+`tarina.js?v=2026120740` · `tehtavat.js?v=2026120741` · `kalenteri.js?v=2026120742`.
+
 **P78. Luukku 9: Poksin kaksoisolennot pois kuvista, tarinan järjestys, tehtävään ensin kysymys, kolina ennen koukkua (Marko 7.12. klo 15.46). Ennen 9.12.**
 1. **Kuvat (koordinaattori):** päivän kuvassa `luukku-09.webp` ja värityskuvassa 9 viidellä pizzalaatikolla on Poksin tuntomerkit (pinkki sydän, keltaiset raajat, punaiset hanskat ja lenkkarit), eikä tarinassa puhuva Poksi erotu. Uusiksi: laatikot tavallisiksi pahvisiksi pizzalaatikoiksi ilman sydämiä, hanskoja ja lenkkareita (silmät ja suu saavat olla, kuten tehtaan laatikkopinoissa); Basso ja Poksi mukaan omina itsenään. Sienimäärät ennallaan (hyllyillä 3 × 5 hyvää + 5 kuivunutta). Ei tuplahahmoja (P67:n sääntö). Lisäksi jälkikuva `luukku-09-jalkeen.webp`: pankin oven yllä kultainen valo, viisi laatikkoa herkkusienipizzoineen.
 2. **Tarina (koordinaattori, `kasikirjoitus.md` ja lukukäsikirjoitus):** kohta «Herkkusieni mietti pitkään. / Lopulta se avasi varaston oven. / – No hyvä on. En minä oikeastaan tiedä, mitä teen näillä sienillä yksin.» siirretään ennen kysymystä «Riittäisivätkö jäljellä olevat sienet?» ja lapsen vuoroa; «viidellätoista» → «näillä», koska luku kertoisi vastauksen. Ennen koukkua uusi rivi **«Varaston perältä kuului kolinaa.»** (luukku 10 alkaa siitä).

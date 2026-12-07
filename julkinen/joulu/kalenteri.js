@@ -5530,6 +5530,26 @@ function koeAjo() {
          kaksi eri pizzaa paallekkain. */
       if (!nyky.jakoKuvaMitattu) {
         nyky.jakoKuvaMitattu = true;
+        /* P77 kohta 1 · TUOMIO ILMAN NAPAUTUKSIA. Napautuskoe kertoo vain
+           yhdestä pisteestä; nämä neljä kertovat MISSÄ keskikohta on ja
+           kuinka leveä hyväksyntä on. 📐 Mitattu kuvan alfasta:
+           pinta-alan puolittaja on osuus 0,5196 (kulmien keskikohta 0,5
+           jakaa 48 / 52 %). ⚠️ Epäsymmetria on se mikä paljastaa
+           siirretyn keskikohdan: 0,61 kelpaa ja 0,40 ei. */
+        var jt = TEHTAVAT.jakoTasan;
+        vaite(typeof jt === 'function', 'luukku 8: jakoTasan puuttuu');
+        if (typeof jt === 'function') {
+          vaite(jt(0.5196) && jt(0.5),
+                'luukku 8: pinta-alan puolittaja tai kulmien keskikohta '
+                + 'hylätään tasaisena');
+          vaite(jt(0.61) && !jt(0.40),
+                'luukku 8: hyväksyntä ei ole palan näkyvän keskikohdan '
+                + 'ympärillä (0,61 ja 0,40 kohtelevat samoin)');
+          vaite(!jt(0.78) && !jt(0.22),
+                'luukku 8: selvästi vino leikkaus hyväksytään');
+          vaite(!jt(0.61, 0.055),
+                'luukku 8: `poikkeama`-kenttä ei kapeuta hyväksyntää');
+        }
         var jkuva = jakoPala.querySelector('image');
         vaite(!!jkuva && /luukku-08|door_08/.test(jkuva.getAttribute('href') || ''),
               'luukku 8: pala ei ole kuva (P47)');
@@ -5583,32 +5603,54 @@ function koeAjo() {
                 'luukku 8: epätasainen leikkaus ei sano mitään');
           vaite(!jp || jp.textContent.toLowerCase().indexOf('väärin') < 0,
                 'luukku 8: epätasaisesta leikkauksesta sanotaan «väärin»');
-          /* ⚠️ LAPSI KORJAA LEIKKAUKSENSA HETI — JA JUURI SILLOIN
-             EPAONNISTUNEEN YRITYKSEN AJASTIN OLI PYYHKIMASSA ONNISTUNEEN
-             TULOKSEN. 📐 Mitattu 4.12.2026 selaimessa: epatasainen
-             leikkaus, korjaus, tasainen leikkaus — ja 1,5 s
-             ensimmaisesta yrityksesta puolikkaat katosivat ruudulta.
-             ⚠️ AJOITUS ON OSA VAITETTA, EI SATTUMAA. Korjaus tehdaan
-             1 100 ms:n kohdalla, jolloin vanha ajastin (1 500 ms)
-             laukeaisi ENNEN kuin vuoro tiivistyy (onnistuminen + 900 ms
-             = 2 000 ms). Nopeampi korjaus mittaisi tyhjaa: vuoro olisi
-             jo kuittauksessa, ja puolikkaat poissa syysta joka on oikea. */
+          /* P77 kohta 2 · hylkäys KYSYY, ei kerro koneen tekoa. */
+          vaite(!!jp && /yhtä suuret/i.test(jp.textContent),
+                'luukku 8: hylkäys ei kysy ovatko palat yhtä suuret — '
+                + '«' + (jp ? jp.textContent : '') + '» (P77 kohta 2)');
+          vaite(!!jp && !/lähtivät takaisin/i.test(jp.textContent),
+                'luukku 8: hylkäys kertoo koneen teon («Palat lähtivät '
+                + 'takaisin») eikä anna vertailua lapselle');
+          /* ⚠️ ODOTUS ON OSA VAITETTA, EI SATTUMAA (P77 kohta 2).
+             Hylatyt lautaset jaavat nyt nakyviin KUNNES lapsi koskee
+             palaan uudelleen, joten odotus on 1 700 ms eli yli sen vanhan
+             1 500 ms:n ajastimen joka ne ennen pyyhki. Lyhyempi odotus
+             mittaisi tyhjaa: vanha ajastin olisi yha laukeamaton, ja
+             vaite menisi lapi myos sita vastaan.
+             📐 Vanha mittaus 4.12.2026 (sama kohta, eri oire): lapsi
+             leikkasi vinoon, korjasi heti ja leikkasi tasan — ja ajastin
+             pyyhki ONNISTUNEEN leikkauksen puolikkaat. Molemmat tapaukset
+             ovat nyt saman saannon alla: kello ei pyyhi tulosta. */
           setTimeout(function () {
-            napautaKohtaan(0.50, 0.05);
+            var lt0 = sisus.querySelector('.jako__lautaset');
+            vaite(!!lt0 && lt0.classList.contains('jako__lautaset--nakyy')
+                  && lt0.children.length === 2,
+                  'luukku 8: hylätyt lautaset katosivat itsestään 1,7 s:ssa '
+                  + '— lapsi ei ehdi verrata (P77 kohta 2)');
+            /* P77 kohta 1 · PALAN KESKELLE NAPAUTETTU VIIVA HYVAKSYTAAN.
+               📐 Mitattu `luukku-08-pala.webp`:n alfasta: nakyva pala on
+               x 44…515 / 560, eli keskiviiva on 49,91 % — ja kaarki on
+               47,71 %:ssa. Marko mittasi 7.12. etta tahan napautettu viiva
+               HYLATTIIN. ⛔ Ala palauta napautusta kohtaan (0,50 · 0,05):
+               se on kuvan ylareuna, jossa ero kaarjen ja keskiviivan
+               valilla on 0,3° — siis tasan se kohta jossa vika EI nay. */
+            napautaKohtaan(0.4991, 0.55);
             leikkaa.click();
             setTimeout(function () {
               var lt = sisus.querySelector('.jako__lautaset');
               vaite(!!lt && lt.classList.contains('jako__lautaset--nakyy')
                     && lt.children.length === 2,
-                    'luukku 8: korjatun leikkauksen puolikkaat katosivat — '
-                    + 'epäonnistuneen yrityksen ajastin?');
+                    'luukku 8: korjatun leikkauksen puolikkaat katosivat');
+              vaite(jakoPala.classList.contains('jako__pala--leikattu'),
+                    'luukku 8: palan NAKYVALLE keskiviivalle 55 %:n '
+                    + 'korkeudelta napautettu leikkaus hylattiin '
+                    + '(P77 kohta 1)');
               toimi(paiva, askel + 1, valmis);
             }, 600);
-          }, 1100);
+          }, 1700);
           return;
         } else {
-          // Keskikohta: kärki (50, 97), säde 92, kulma -90° → (50, 5).
-          napautaKohtaan(0.50, 0.05);
+          /* Nakyva keskiviiva 55 %:n korkeudelta — ks. yllä. */
+          napautaKohtaan(0.4991, 0.55);
           leikkaa.click();
         }
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 420);
