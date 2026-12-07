@@ -4618,6 +4618,19 @@ function koeAjo() {
   var tilausMitattu = false;
   var paritMitattu = false;
   var sienetMitattu = false;
+  /* 🖼️ KUVAKAAPPAUSGALLERIA (P76 kohta 5). `?koe=1&pysayta=9-3` kavelee
+     aivan normaalisti ja JAA SEISOMAAN luukun 9 kolmanteen askeleeseen,
+     jotta Chromen `--screenshot` nakee sen mita lapsi siina kohdassa
+     nakee. ⛔ EI OMAA KAVELIJAA: galleria kayttaa samaa `toimi`a kuin
+     vartija, koska kaksi kavelijaa ajautuisi erilleen ja galleria
+     alkaisi nayttaa ruutua jota kukaan ei mittaa. */
+  var PYSAYTA = (function () {
+    var v = par.get('pysayta');
+    if (!v) return null;
+    var osat = String(v).split('-');
+    return { paiva: parseInt(osat[0], 10) || 0,
+             askel: Math.max(0, parseInt(osat[1], 10) || 0) };
+  })();
   var vaakaMitattu = false;
   var avausMitattu = false;
   var lautasMitattu = false;
@@ -5089,6 +5102,20 @@ function koeAjo() {
   }
 
   function toimi(paiva, askel, valmis) {
+    /* ⚠️ PYSAHDYS ENNEN KOETTUA: `koettu` paastaa luukun lapi heti, joten
+       taman jalkeen ei olisi mitaan nakyvissa. Ja `valmis`ia EI kutsuta —
+       ruutu jaa juuri siihen mihin se jai. */
+    if (PYSAYTA && paiva === PYSAYTA.paiva && askel >= PYSAYTA.askel) {
+      var pys = document.createElement('pre');
+      pys.id = 'koetulos';
+      /* ⛔ PIILOSSA: tulos on gallerian kuittaus Pythonille, ei osa
+         ruutua jota katsotaan. Nakyvana se peittaisi juuri sen alareunan
+         jonka takia kuvakaappaus otetaan. */
+      pys.style.display = 'none';
+      pys.textContent = 'PYSAYTETTY luukku ' + paiva + ' askel ' + askel;
+      document.body.appendChild(pys);
+      return;
+    }
     if (koettu(paiva) || askel > 60) { setTimeout(valmis, 120); return; }
     /* ⚠️ RUUTUTILASSA KAVELIJA PAINAA «JATKA» KUTEN LAPSI (P72 kohta 4).
        🔴 TASSA EI OLLUT MITAAN 7.12.2026 ASTI, KOSKA P60:SSA NAKYMA

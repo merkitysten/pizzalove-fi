@@ -29,6 +29,7 @@ Ajo:
     python3 tyokalut/joulukoe.py --mutaatiot     todista etta koe osaa pettaa
 """
 import http.server
+import io
 import os
 import re
 import shutil
@@ -612,6 +613,7 @@ def osa1():
     with open(os.path.join(SIVU, 'kalenteri.js'), encoding='utf-8') as _f6:
         virheet.extend(portti_tuomio(portti_lue(_f6.read())))
     virheet.extend(kuvajono_itsetesti())
+    virheet.extend(galleria_itsetesti())
     virheet.extend(kuvajono_tuomio(kuvapuutteet))
     # ⚠️ TARKISTIN JOTA EI AJETA EI OLE TARKISTIN. `kuvan_tila`n itsetesti
     # on `tarina.py`:n sisalla, ja ilman tata rivia se olisi komento jota
@@ -1628,6 +1630,18 @@ MUTAATIOT = [
      "          + '', true);",
      'koe=1&ruudut=1'),
 
+    # P76 kohta 5: galleria on vartioitava, koska se ajetaan kasin.
+    # Tyhja galleria nayttaa samalta kuin «ei vikoja».
+    ('P76/5: kavelya ei voi pysayttaa kuvakaappausta varten',
+     'kalenteri.js',
+     "    var v = par.get('pysayta');",
+     "    var v = null;"),
+
+    ('P76/5: pysahdys ei kirjoita kuittausta gallerialle',
+     'kalenteri.js',
+     "      pys.textContent = 'PYSAYTETTY luukku ' + paiva",
+     "      pys.textContent = 'luukku ' + paiva"),
+
     ('P77: luukun 7 yhdistetty paperi katoaa kuittauksessa',
      'tehtavat.js',
      "  var paperi = e('div', 'paperi sailyta');",
@@ -2052,6 +2066,11 @@ def mutaatiot():
                 if portti_tuomio(portti_lue(_f7.read())):
                     print('   ✓ %s (osioportti-saanto huomasi)' % nimi)
                     continue
+            # Sama P76 kohdan 5 gallerian pysahdykselle.
+            with open(os.path.join(kohde, 'kalenteri.js'), encoding='utf-8') as _f8:
+                if galleria_tuomio(_f8.read()):
+                    print('   ✓ %s (galleria-saanto huomasi)' % nimi)
+                    continue
             # ⚠️ KEHYSSIVU KOKOAA KAKSI LAPIKAVELYA, JOTEN «VIHREA» ON ERI
             #    EHTO: molempien on oltava ✅. ⛔ Ala lue `'✅' in teksti`a
             #    kehyssivulta — jos toinen leveys on punainen ja toinen
@@ -2392,6 +2411,228 @@ def osa5():
     return virheet
 
 
+# ------------------------------------------------------- galleria (P76/5)
+
+# ⚠️ KEHYSSIVU EI MENE REPOON, kuten osan 5:n `PUHELINSIVU`. Galleria on
+#    katsottava, ei julkaistava.
+GALLERIAKEHYS = """<!doctype html><html lang="fi"><head><meta charset="utf-8">
+<title>galleria</title><style>html,body{margin:0;background:#1b1b1b}
+iframe{border:0;display:block;width:390px;height:664px}</style></head><body>
+<pre id="koetulos" style="display:none">kesken</pre><script>
+/* Kuvakaappaus OIKEASSA puhelinleveydessa (sama syy kuin osassa 5: paaton
+   Chrome antaa `--window-size=390` -lipulla innerWidth 500). Kehys ei tee
+   omaa kavelya — se vain avaa saman `?koe=1&ruudut=1` -kavelyn, joka on
+   pysaytetty `pysayta`-kohdassa. */
+var kohta = new URLSearchParams(location.search).get('pysayta') || '';
+var f = document.createElement('iframe');
+f.src = 'index.html?koe=1&ruudut=1&pysayta=' + encodeURIComponent(kohta);
+document.body.appendChild(f);
+var n = 0;
+var kello = setInterval(function () {
+  n++;
+  var d = null;
+  try { d = f.contentDocument; } catch (e) { d = null; }
+  var pre = d && d.getElementById('koetulos');
+  var t = (pre && pre.textContent) || '';
+  /* KOLME TULOSTA, EI KAHTA: pysahdys · kavely loppui (askelta ei ole) ·
+     ei mitattavissa. Keskimmainen on gallerian lopetusehto, eika sita saa
+     lukea viaksi. */
+  if (/PYSAYTETTY/.test(t)) {
+    clearInterval(kello);
+    document.getElementById('koetulos').textContent = t.split('\\n')[0];
+  } else if (/Ajettuja/.test(t)) {
+    clearInterval(kello);
+    document.getElementById('koetulos').textContent = 'LOPPUI';
+  } else if (n > 6000) {
+    clearInterval(kello);
+    document.getElementById('koetulos').textContent = 'EI MITATTAVISSA';
+  }
+}, 100);
+</script></body></html>
+"""
+
+
+def galleria_itsetesti():
+    """Gallerian omat saannot — ajettuina, ei luettuina (P76 kohta 5).
+
+    ⚠️ TYOKALU JOTA KUKAAN EI AJA EI OLE TYOKALU, ja galleria ajetaan
+    kasin. Siksi sen PURE-osat kaydaan lapi joka ajolla: jos
+    `pysayta`-lippu haviaa `kalenteri.js`:sta tai luukkujen jasennys
+    rikkoutuu, galleria tuottaisi tyhjan kansion — ja tyhja kansio
+    nayttaa samalta kuin «ei vikoja».
+    """
+    virheet = []
+    odotus = [('9', [9]), ('1-9', list(range(1, 10))), ('9-1', list(range(1, 10))),
+              ('kaikki', list(range(1, 25))), ('99', []), ('roska', None)]
+    for arvo, odotettu in odotus:
+        saatu = galleria_luukut(arvo)
+        if odotettu is None:
+            # Tuntematon arvo → paivan oletus, ei tyhjaa listaa.
+            if not saatu:
+                virheet.append('galleria_luukut(%r) palautti tyhjan listan — '
+                               'tyhja galleria nayttaa onnistumiselta' % arvo)
+        elif saatu != odotettu:
+            virheet.append('galleria_luukut(%r) = %r, odotettiin %r'
+                           % (arvo, saatu, odotettu))
+    with open(os.path.join(SIVU, 'kalenteri.js'), encoding='utf-8') as f:
+        virheet += galleria_tuomio(f.read())
+    if 'pysayta' not in GALLERIAKEHYS:
+        virheet.append('galleriakehys ei valita pysayta-kohtaa sivulle')
+    # ⚠️ Ja sama tuomio ajetaan MUTANTILLE mutaatiosarjassa — staattinen
+    #    saanto jota ei ajeta mutantilla ei ole vartija (P71:n oppi).
+    if not galleria_tuomio("var x = 1;"):
+        virheet.append('galleria_tuomio ei hylkaa koodia jossa ei ole '
+                       'pysayta-lippua lainkaan — tuomio ei mittaa mitaan')
+    return virheet
+
+
+def galleria_tuomio(koodi):
+    """Onko kavely pysaytettavissa? (P76 kohta 5) Puhdas: saa koodin."""
+    virheet = []
+    if "par.get('pysayta')" not in koodi:
+        virheet.append('kalenteri.js: `pysayta`-lippu puuttuu — galleria ei '
+                       'voi pysayttaa kavelya (P76 kohta 5)')
+    if 'PYSAYTETTY luukku ' not in koodi:
+        virheet.append('kalenteri.js: pysahdys ei kirjoita kuittausta, joten '
+                       'galleria ei erota pysahdysta kavelyn lopusta')
+    return virheet
+
+
+def galleria_kuva(portti, paiva, askel, png):
+    """Yksi pysaytetty ruutu kuvaksi. Palauttaa 'PYSAYTETTY' | 'LOPPUI'
+    | 'EI MITATTAVISSA' — kolme tulosta, ei kahta."""
+    url = ('http://127.0.0.1:%d/galleria-kehys.html?pysayta=%d-%d'
+           % (portti, paiva, askel))
+    with chromeprofiilit.ajo() as profiili:
+        komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
+                   *profiili, '--window-size=420,700',
+                   '--force-device-scale-factor=1', '--hide-scrollbars',
+                   '--virtual-time-budget=120000',
+                   '--screenshot=' + png, '--dump-dom', url]
+        try:
+            dom = subprocess.run(komento, capture_output=True, text=True,
+                                 timeout=240).stdout
+        except subprocess.TimeoutExpired:
+            return 'EI MITATTAVISSA'
+    osuma = re.search(r'<pre id="koetulos"[^>]*>(.*?)</pre>', dom or '', re.S)
+    teksti = re.sub(r'<[^>]+>', '', osuma.group(1)) if osuma else ''
+    if 'PYSAYTETTY' in teksti:
+        return 'PYSAYTETTY'
+    if 'LOPPUI' in teksti:
+        return 'LOPPUI'
+    return 'EI MITATTAVISSA'
+
+
+def galleria(luukut):
+    """Kuvakaappausgalleria ihmissilmalle (P76 kohta 5).
+
+    Jokaisesta luukusta jokainen askel 390 px:n leveydella yhdeksi
+    katsottavaksi sivuksi. ⛔ EI OMAA KAVELIJAA eika omaa asettelua:
+    kuva otetaan samasta kavelysta jota vartija ajaa, muuten galleria
+    nayttaisi ruutua jota kukaan ei mittaa.
+
+    ⚠️ ASKELMAARAA EI ARVATA: askeleita otetaan kunnes kavely loppuu
+    ennen pyydettya askelta ('LOPPUI'). Kasin kirjoitettu luku
+    vanhenisi heti kun luukkuun lisataan vaihe — ja juuri silloin
+    galleriaa katsottaisiin.
+    """
+    if not os.path.exists(CHROME):
+        print('Galleria: EI MITATTAVISSA (Chromea ei loydy)')
+        return 1
+    ulos = os.path.join(JUURI, '_tyotiedostot', 'galleria')
+    # `_tyotiedostot/` on .gitignoressa: galleria on katsottava, ei julkaistava.
+    if os.path.isdir(ulos):
+        shutil.rmtree(ulos)
+    os.makedirs(ulos)
+    kansio, kohde = hiekka()
+    io.open(os.path.join(kohde, 'galleria-kehys.html'), 'w',
+            encoding='utf-8').write(GALLERIAKEHYS)
+    portti, sulje = palvele(kohde)
+    rivit = []
+    virheita = 0
+    try:
+        for paiva in luukut:
+            askel = 0
+            otettu = 0
+            while askel <= 40:
+                nimi = 'luukku-%02d-askel-%02d.png' % (paiva, askel)
+                png = os.path.join(ulos, nimi)
+                tulos = galleria_kuva(portti, paiva, askel, png)
+                if tulos == 'LOPPUI':
+                    if os.path.exists(png):
+                        os.remove(png)
+                    break
+                if tulos == 'EI MITATTAVISSA':
+                    virheita += 1
+                    rivit.append((paiva, askel, nimi, True))
+                    print('   🟡 luukku %d askel %d: EI MITATTAVISSA'
+                          % (paiva, askel))
+                else:
+                    rivit.append((paiva, askel, nimi, False))
+                    otettu += 1
+                askel += 1
+            print('   luukku %2d: %d kuvaa' % (paiva, otettu))
+    finally:
+        sulje()
+        shutil.rmtree(kansio, ignore_errors=True)
+    sivu = [
+        '<!doctype html><html lang="fi"><head><meta charset="utf-8">',
+        '<title>Joulukalenteri · kuvakaappaukset 390 px</title>',
+        '<style>body{margin:0;background:#141414;color:#eee;'
+        'font:14px/1.5 -apple-system,sans-serif}h1{font-size:18px;'
+        'padding:16px}h2{padding:8px 16px;font-size:16px;color:#f0c674}'
+        '.rivi{display:flex;flex-wrap:wrap;gap:16px;padding:0 16px 24px}'
+        'figure{margin:0}figcaption{font-size:12px;color:#aaa;padding:4px 0}'
+        'img{display:block;width:420px;border:1px solid #333}'
+        '.ohje{padding:0 16px 16px;color:#bbb;max-width:860px}</style>',
+        '</head><body><h1>Joulukalenteri · jokainen askel 390 px:n '
+        'leveydella</h1>',
+        '<p class="ohje">Protokolla D8: katso jokaisesta kaksi asiaa — '
+        '<b>ulottuuko jokin kortin reunan yli</b>, ja <b>onko jokainen '
+        'nappi sen asian vieressa jota se ohjaa</b>. Kuvat ovat samasta '
+        'kavelysta jota joulukokeen osa 2 ajaa; tumma reunus on kehys, '
+        'vaalea alue on puhelimen 390 x 664 px.</p>',
+    ]
+    nyt = None
+    for paiva, askel, nimi, pieleen in rivit:
+        if paiva != nyt:
+            if nyt is not None:
+                sivu.append('</div>')
+            sivu.append('<h2>Luukku %d</h2><div class="rivi">' % paiva)
+            nyt = paiva
+        if pieleen:
+            sivu.append('<figure><figcaption>askel %d — EI MITATTAVISSA'
+                        '</figcaption></figure>' % askel)
+        else:
+            sivu.append('<figure><img src="%s" alt=""><figcaption>askel %d'
+                        '</figcaption></figure>' % (nimi, askel))
+    if nyt is not None:
+        sivu.append('</div>')
+    sivu.append('</body></html>')
+    polku = os.path.join(ulos, 'galleria.html')
+    io.open(polku, 'w', encoding='utf-8').write('\n'.join(sivu))
+    print('Galleria: %d kuvaa · %s' % (len(rivit) - virheita, polku))
+    return 1 if virheita else 0
+
+
+def galleria_luukut(arvo):
+    """'9' · '1-9' · 'kaikki' → lista luukkuja. Oletus: tama ja kaksi
+    seuraavaa paivaa, eli se mita koordinaattori juuri nyt katsoo."""
+    arvo = (arvo or '').strip()
+    if arvo == 'kaikki':
+        return list(range(1, 25))
+    if re.match(r'^\d+-\d+$', arvo):
+        a, b = (int(x) for x in arvo.split('-'))
+        return [n for n in range(min(a, b), max(a, b) + 1) if 1 <= n <= 24]
+    if arvo.isdigit():
+        return [int(arvo)] if 1 <= int(arvo) <= 24 else []
+    tanaan = datetime.date.today()
+    # Joulukuun ulkopuolella oletus on luukut 1-3: jokin on aina
+    # katsottavissa, eika tyhja lista nayta onnistumiselta.
+    paiva = tanaan.day if tanaan.month == 12 else 1
+    return [n for n in (paiva, paiva + 1, paiva + 2) if 1 <= n <= 24]
+
+
 def main():
     if '--nimet' in sys.argv:
         virheet = nimitormaykset()
@@ -2403,6 +2644,9 @@ def main():
         for v in virheet:
             print('   \U0001f534 %s' % v)
         return 1 if virheet else 0
+    for a in sys.argv[1:]:
+        if a == '--galleria' or a.startswith('--galleria='):
+            return galleria(galleria_luukut(a.partition('=')[2]))
     virheet = nimitormaykset()
     virheet += list(osa1())
     v2, _ = osa2()

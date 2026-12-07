@@ -741,7 +741,34 @@ Marko testasi esikatselua (`?ruudut=1`) iPhonella luukussa 5: «Pääsin ensimm�
 5. **Kuvakaappausgalleria ihmissilmälle.** Koe tallentaa 390 px:n kuvakaappauksen jokaisen julkaistun luukun jokaisesta osiosta ja tehtävävaiheesta yhdeksi katsottavaksi sivuksi (ei repoon julkiseksi). Koordinaattori katsoo sen ennen kuin luukku menee Markolle (protokolla D8).
 - Koordinaattorin protokollaan lisätty kohta D8: kuvakaappaukset katsotaan puhelinleveydellä, ja jokaisesta kysytään kaksi asiaa: ulottuuko jokin kortin reunan yli, ja onko jokainen nappi sen asian vieressä, jota se ohjaa.
 
-**P76 tehty kohdat 1–4 (Code 7.12.); kohta 5 (kuvakaappausgalleria) ei tehty.** Kortin
+✅ **P76 kohta 5 tehty (Code 7.12.).** `python3 tyokalut/joulukoe.py --galleria` tallentaa
+390 px:n kuvakaappauksen **jokaisesta askeleesta** ja kokoaa ne yhdeksi sivuksi
+`_tyotiedostot/galleria/galleria.html` (kansio on `.gitignore`ssa — galleria on katsottava,
+ei julkaistava). Oletus on tämä päivä ja kaksi seuraavaa; `--galleria=9` yksi luukku,
+`--galleria=1-9` väli, `--galleria=kaikki` kaikki. 📐 Mitattu 7.12.: **luukut 1–9 = 113 kuvaa,
+2 min 48 s**; yksi luukku ~20 s.
+
+Kaksi sääntöä, ja molemmat ovat mitattuja oppeja eivätkä tyylivalintoja:
+- **Ei omaa kävelijää.** Galleria pysäyttää saman `?koe=1&ruudut=1` -kävelyn jota vartija ajaa
+  (uusi `?pysayta=9-3` = luukku 9, askel 3). Oma kävelijä ajautuisi erilleen, ja galleria
+  alkaisi näyttää ruutua jota kukaan ei mittaa.
+- **Askelmäärää ei arvata.** Askeleita otetaan kunnes kävely päättyy ennen pyydettyä askelta.
+  Käsin kirjoitettu luku vanhenisi heti kun luukkuun lisätään vaihe — eli juuri silloin kun
+  galleriaa katsottaisiin.
+
+Leveys on oikea samasta syystä kuin osassa 5: kuva otetaan kehyssivulta, jonka `iframe` on
+390 × 664 px (pelkkä `--window-size=390` antaa `innerWidth` 500). Vartijoina `galleria_tuomio`
+(ajetaan myös mutantille, P71:n oppi) ja kaksi mutaatiota — `pysayta`-lippu pois ja pysähdys
+ilman kuittausta — molemmat huomataan. 🔴 **Syy vartijalle:** galleria ajetaan käsin, ja
+**tyhjä galleria näyttää samalta kuin «ei vikoja»**. Leima `kalenteri.js?v=2026120747`. Ks. `62_P78_ja_galleria_tehty_Codelta.md`.
+
+🟡 **Ja galleria näytti heti yhden asian jonka vain ihmissilmä näkee, ja se on Markon päätös:**
+luukussa 5 täytelista täyttää 390 × 664 px:n ruudun, ja **pizza — se johon arvo muodostuu — jää
+taitteen alle.** Lapsi saa palautteen «Kymmenen! Kokeile toistakin tapaa, jos keksit.» asiasta
+jota hän ei samaan aikaan näe. Mitattu: luukku 5 ei vieritä näkymää lainkaan (vain luukut 6 ja 7
+kutsuvat `vieritaNakyviin`iä). En korjannut: vierittäminen lapsen puolesta on oma päätöksensä.
+
+**P76 tehty kohdat 1–4 (Code 7.12.); kohta 5 tehty samana iltana, ks. ✅ yllä.** Kortin
 sisäreunan ylitti **neljä** kohtaa, ei yksi: luukku 7 (`.laatikko` −32 px), luukku 15
 (`1fr` antoi lautasen venyä 105 → **238 px** kun palat kertyivät), luukku 5 (kymppirivi
 293 px, kortissa tilaa 288/258 px) ja luukku 8 (`74vw` > kortin leveys 360 px:llä).
@@ -885,7 +912,7 @@ CLAUDE.md:n «tyhjä mittaus näyttää vihreältä» — lippu joka täyttyy to
 mitään.
 
 Leimat `kalenteri.css?v=2026120743` · `tarina.js?v=2026120744` · `tehtavat.js?v=2026120745` ·
-`kalenteri.js?v=2026120746`, ja `docs/joulu/` on mukana.
+`kalenteri.js?v=2026120747`, ja `docs/joulu/` on mukana. Ks. `62_P78_ja_galleria_tehty_Codelta.md`.
 
 ## Odottaa Markon päätöstä
 
