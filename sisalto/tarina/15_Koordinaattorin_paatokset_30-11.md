@@ -702,6 +702,15 @@ Marko testasi esikatselua (`?ruudut=1`) iPhonella luukussa 5: «Pääsin ensimm�
 4. **Ääni pois:** tauko, palkki ja aika piilossa; Ääni ja Teksti jäävät samalle riville oikeaan reunaan, rivin korkeus ei muutu (sisältö ei hypi).
 5. Ääni-nappi (tila) ja soittimen tauko pysyvät erillisinä napeina (Marko 3.12., `39_Kertojan_soitin_Codelta.md`).
 
+**P74. Luukku 7: lapsi vastaa kerran, ja paperi testaa vastauksen; ei arvaamista (Marko 7.12. klo 8.03 ja 8.09: «ei puhuta arvaamisesta… Kysytäänkö luukun aikana siis samaa asiaa kaksi kertaa?» ja «Se on tavallaan hypoteesi, jota sitten lähdetään testaamaan.»). KIIREELLINEN: luukku 7 on auki tänään. Code heti. Korvaa P64:n kohdat 2 ja 5.**
+- Nyt sama kysymys kysytään kahdesti: vaiheessa 1 «Montako päivää puuttuu?» (kuittaus «Arvasit N. Tarkistetaan!») ja vaiheessa 4 «Montako päivää puuttui?» (kuittaus «Puuttui neljä päivää. Sinä arvasit N.», `tehtavat.js` noin rivi 1998; havaitsi Code raportissa 55).
+1. **Vaihe 1 (ennallaan, kuittaus muuttuu):** ohje ja ääni `tehtava-07-1` «Viikossa on seitsemän päivää. Montako päivää puuttuu?», valinnat 1–7. Kuittaus: **«Vastasit N. Tarkistetaan!»** Lapsen vastaus on hypoteesi, ei arvaus.
+2. **Vaiheet 2 ja 3 ennallaan:** lautanen sivuun, palat yhteen (`tehtava-07-2`, `-3`).
+3. **Vaihe 4 poistuu:** ei toista kysymystä, ei valintariviä, `tehtava-07-4` ei soi (tiedosto jää repoon). Kun palat liittyvät ja torstai, perjantai, lauantai ja sunnuntai näkyvät, tehtävä päättyy kuittaukseen: **«Vastasit N. Paperista puuttui neljä päivää.»** (N = vaiheen 1 vastaus). Ei oikein/väärin-arviota.
+4. **Sana «arvata» ei esiinny luukun 7 tehtävässä missään muodossa.** Tarkista myös `tehtavat.json` ja englanninkielinen `tehtavat-en.json` vastaavat kohdat.
+5. Vartija: luukussa 7 on yksi valintarivi, ja kuittauksessa näkyy lapsen vastaus.
+- **Ääni (koordinaattori, tehty):** `luukku-07-b.m4a` ensimmäisen jakson lopussa oli ylimääräinen «Basso» uusintaotosta (Marko 8.09: «Basso. Basso, oletko sinä maistanut…», noin 11–12 s). Jakso 1 päättyy nyt «…ei kadonnut resepti» (00080 3:54,1); kohta 3:55,2–3:56,0 poistettu. Kesto 46,6 s → 44,4 s. `julkinen`, `docs`, kalenterikansio; vanha `vanhat_versiot/luukku-07-b_ylimaarainen_basso_7-12.m4a`. Leikkaussääntö jatkoon: jakson loppukohta tarkistetaan energiasta, ei vain tekstityksen ajasta, koska tekstitys ei näytä uusintaoton aloituksia.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
