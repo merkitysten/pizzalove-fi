@@ -811,6 +811,11 @@ mittaavat sen mitä voi: ettei tarinassa ole ohjerivin ulkopuolista nappia (koko
 ei näkyvästä osiosta), ja että osan uudelleensoitto soittaa kaikki osat järjestyksessä.
 Kaksi uutta mutaatiota todistavat molemmat.
 
+**P76. Hiljaa luetut repliikit tasataan muun kerronnan tasolle (Marko 7.12. klo 13.56 luukun 6 «apina kiljaisi» -kohdasta; koordinaattorin tarkistus kaikille julkaistuille äänille 14.40).**
+- **Mitattu:** jokaisesta äänitiedostosta puhejaksot (tauot ≥ 0,25 s erottavat), ja jokaisen jakson voimakkuutta verrattu tiedoston mediaaniin. Löytyi kuusi jaksoa, jotka ovat 8–12 dB mediaania hiljempia: luukku 3 b «Basso sanoi» (−9), luukku 4 a «Poksi ehdotti» (−12), luukku 4 b «Basso huusi» (−8), luukku 5 b «se ajatteli» (−8), luukku 6 b «Poksi sanoi» (−9) ja luukku 1 a 101,7 s (−8). Kaikki ovat repliikin perään luettuja puhujamerkintöjä, joten kyse on lukutavasta, ei leikkausvirheestä. Lisäksi luukku 1 a 162,1 s ja luukku 2 b 82,5 s (−20 ja −22 dB) ovat alle sekunnin mittaisia hengityksiä tai hälyä, eivät sanoja.
+- **Tehty:** luukku 4 a «Poksi ehdotti» (105,6–106,7 s) +10 dB, koska −12 dB on samaa luokkaa kuin Markon huomaama luukun 6 kohta (−13). Muut −8…−9 dB jätetty: puhujamerkintä saa olla hieman hiljempi. Vanha `vanhat_versiot/luukku-04-a_poksi_ehdotti_hiljaa_7-12.m4a`.
+- **Sääntö jatkoon (`56_Luukun_tarkistusprotokolla.md` kohta E):** jokaisesta uudesta äänitiedostosta ajetaan sama mittaus. Yli 10 dB mediaania hiljempi puhejakso nostetaan muun kerronnan tasolle ennen julkaisua.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

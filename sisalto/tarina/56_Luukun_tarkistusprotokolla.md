@@ -50,6 +50,7 @@ Joka kohdassa luetaan soittimen aika ja ladatut äänitiedostot, jotta tiedetä�
 - Puhe alkaa 0,5 s kohdalla (P69). Loppu leikataan vasta ≥ 0,3 s tauon kohdalta (sanan loppu ei katkea).
 - Jokaisen tiedoston kesto ja leikkauskohdat tarkistetaan alkuperäisestä nauhasta: ennen alkukohtaa hiljaisuutta, lopun jälkeen hiljaisuutta.
 - **Jokaisen jakson sisältö luetaan tekstityksestä ja verrataan sivun tekstiin:** ensimmäinen ja viimeinen repliikki mukana, ei toistettuja sanoja (uusintaotot), ei puuttuvia repliikkejä. Tekstitys kirjoittaa huudot ja nimet usein väärin («Kuule!» = «KOLME!», «Tasso» = «Basso»), joten epäselvä kohta tarkistetaan energiasta: lyhyt puhepurske ennen jakson alkua tai lopun jälkeen on usein uusintaotto tai puuttuva huuto.
+- **Hiljaiset kohdat (P76):** puhejaksojen voimakkuus verrataan tiedoston mediaaniin; yli 10 dB hiljempi jakso nostetaan ennen julkaisua.
 - Huudot ja muut selvästi muuta puhetta voimakkaammat kohdat tasataan ennen `kasittele.sh`:ta, ja valmiin tiedoston kokonaisvoimakkuus mitataan (noin −20 LUFS).
 
 ## F. Mitä koordinaattori ei voi tarkistaa
@@ -74,3 +75,4 @@ Jokaisesta tarkistuksesta yksi rivi tämän tiedoston loppuun: päivä, luukku, 
 - 7.12.2026 klo 8.20, luukku 7: testaajapalaute, paperien yhdistäminen liu'uttamalla ei onnistu. Syy: kosketusveto odottaa 180 ms:n pitoa (sama luukuissa 4 ja 6). P75 Codelle. Löytyi vasta palautteesta, koska testit tehtiin hiirellä; kohta D7 lisätty.
 - 7.12.2026 klo 11.38, luukku 7: Markon kuvakaappaus puhelimesta. Laatikkokuva ulottuu kortin reunan yli (`.laatikko` −32 px), ja «Kuuntele uudelleen» on kortin alla kaukana ohjeesta. P76 Codelle. Löytyi vasta Markolta, koska kokeet mittasivat vieritystä eivätkä asettelua, eikä kukaan katsonut kuvia puhelinleveydellä; kohta D8 lisätty.
 - 7.12.2026 klo 11.44, luukku 7: Markon kuvakaappaus. Kuittaus tyhjensi kortin 1,2 s palojen liittymisen jälkeen, ja yhdistetty paperi (vastauksen testi) katosi. P77 Codelle; kohta D9 lisätty.
+- 7.12.2026 klo 14.45, luukut 1–7: P76-mittaus kaikille julkaistuille äänille. Luukku 4 a «Poksi ehdotti» nostettu +10 dB; muut puhujamerkinnät −8…−9 dB jätetty.
