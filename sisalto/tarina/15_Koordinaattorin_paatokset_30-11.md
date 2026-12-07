@@ -666,6 +666,14 @@ Marko testasi puhelimella: siirtäminen on «putkimaista» (säiliö ottaa autom
 - **Jatkossa:** `kasittele.sh` lisää alkuun 0,4 s (`adelay=400`), joten uudet tiedostot alkavat 0,5 s kohdalla.
 - Jos tavu katoaa vielä, syy on toistossa: P68 kohta 1 (yksi pysyvä Audio-olio pitää ääniyhteyden auki raitojen välillä) on silloin seuraava korjaus. Code: kerro raportissa, kuuluuko ensimmäinen tavu iPhonella P68:n jälkeen.
 
+**P70. Äänitilassa tehtävän ohjeääni katkaisee alkutarinan (Marko 7.12. klo 6.47: «luukku 7 menee suoraan siihen tehtävään. Eli luukun alkutarinaa ei kuule»). KIIREELLINEN: luukku 7 on auki tänään. Code heti.**
+- **Toistettu (koordinaattori, live-sivu, tyhjä localStorage, Ääni päällä, 390 × 844):** luukku 7 soittaa heti `tehtava-07-1` (5 s), eikä `luukku-07-a` (1 min 27 s) kuulu. Luukku 6 samoin: kumpaakaan ei kuulunut, soitin tyhjä. Luukku 5 (ei tehtäväohjeääntä) soittaa alkuosan oikein. 6.12. luukku 6 soitti alkuosan, eli kyse on kilpailusta, joka voi mennä kumpaan suuntaan.
+- **Syy (koodista):** kuuntelutilassa tehtäväkortti piirretään heti luukun avautuessa. `kysyAani()` tarkistaa `luukku-NN-a`:n olemassaolon ja soittaa sen, ja samaan aikaan tehtävä kutsuu `apu.soitaOhje('tehtava-NN-1')` (`tehtavat.js` rivit 1670 ja 1952), joka tarkistaa oman tiedostonsa ja kutsuu `NorsuAani.soita()`. `soita()` aloittaa `seis()`:llä, joten myöhemmin valmistuva tarkistus katkaisee toisen. Yleensä ohje voittaa, ja alkutarina katkeaa.
+1. **Ohjeääni ei koskaan katkaise kertojaa.** Jos tarinapala tai koukku soi tai on alkamassa, `soitaOhje` odottaa, että se loppuu, ja soittaa ohjeen vasta sitten. Jos lapsi on sillä välin edennyt tehtävän seuraavaan vaiheeseen, vanhentunutta ohjetta ei soiteta (vain uusin).
+2. Luukun avautuessa järjestys on aina: alkutarina loppuun → tehtävän 1. ohje. Myöhempien vaiheiden ohjeet (lapsen napautuksesta) soivat heti, koska kertoja ei silloin soi.
+3. **Testi:** tyhjä localStorage, Ääni päällä, luukut 6 ja 7: alkuosa soi loppuun ja ohje sen perään. Toista hitaalla verkolla (DevTools «Slow 3G»), koska vika on ajoituksesta kiinni. Vartija: kumpi tahansa tarkistus voi valmistua ensin, ja tulos on sama.
+- **Kiertotie tänään** (koordinaattori testasi): kun luukku on auki, Ääni-napin painaminen pois ja takaisin päälle soittaa alkutarinan alusta.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
