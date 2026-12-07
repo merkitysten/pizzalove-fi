@@ -82,7 +82,9 @@
     '.kb-opas-kuvat{display:grid;gap:6px;margin:0 0 12px}',
     '.kb-opas-kuvat--2{grid-template-columns:1fr 1fr}',
     /* ⚠️ Kuvan korkeus rajattu: teksti ja Valmis-nappi näkyvät ilman vieritystä puhelimella. */
-    '.kb-opas-kuvat img{display:block;width:100%;height:auto;max-height:32dvh;object-fit:cover;border-radius:12px;background:#fff}',
+    /* ⚠️ CONTAIN, EI COVER (Marko 7.12.2026: «aloitus-setup-kuva rajaantuu huonosti … kalat
+       leikkaantuvat ylhäältä»). Koko kuva näkyy aina; korkeus rajattu, jotta teksti mahtuu. */
+    '.kb-opas-kuvat img{display:block;width:100%;height:auto;max-height:32dvh;object-fit:contain;border-radius:12px;background:#fff}',
     '.kb-opas-kuvat--2 img{height:28dvh;max-height:28dvh}',
     '.kb-opas p{margin:0 0 8px;font-size:15.5px;line-height:1.5}',
     '.kb-opas .kb-pieni{font-size:13.5px;color:var(--soft,#6E6357)}',
@@ -96,6 +98,12 @@
     '.kb-opas-napit button{flex:1;min-height:46px;border-radius:12px;font:700 16px Poppins,system-ui,sans-serif;cursor:pointer}',
     '.kb-opas-eteen{border:0;background:var(--orange,#F47920);color:#fff}',
     '.kb-opas-taakse{border:1.5px solid var(--line2,#D6C7AF);background:#fff;color:var(--ink,#1A1A1A);flex:0 0 auto!important;padding:0 14px}',
+    '.kb-opas a[data-k]{color:inherit;font-weight:inherit;text-decoration:underline dotted var(--orange,#F47920) 2px;text-underline-offset:3px;cursor:pointer}',
+    '.kb-selitys{position:relative;margin:4px 0 10px;padding:10px 40px 10px 12px;background:var(--warm,#FFF3E9);border:1.5px solid var(--orange,#F47920);border-radius:12px}',
+    '.kb-selitys h4{margin:0 0 4px;font-size:15px}',
+    '.kb-selitys p{margin:0;font-size:14.5px;line-height:1.45}',
+    '.kb-selitys img{display:block;width:100%;max-height:22dvh;object-fit:contain;border-radius:9px;margin-top:8px;background:#fff}',
+    '.kb-selitys-sulje{position:absolute;right:2px;top:2px;width:40px;height:40px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--soft,#6E6357)}',
     '.kb-siru--opas{background:var(--orange,#F47920);color:#fff;border-color:var(--orange,#F47920)}',
     '@media print{.kb-nappi,.kb-paneeli{display:none!important}}'
   ].join('');
@@ -278,7 +286,31 @@
       sis.appendChild(kk);
     }
     var tx = el('p'); tx.innerHTML = v.teksti; sis.appendChild(tx);     // ⚠️ vain omasta JSONista
-    if (v.pieni) sis.appendChild(el('p', 'kb-pieni', v.pieni));
+    if (v.pieni) { var pp = el('p', 'kb-pieni'); pp.innerHTML = v.pieni; sis.appendChild(pp); }
+    /* ⚠️ KÄSITTEET SELITETÄÄN SIINÄ VAIHEESSA, JOSSA NE MAINITAAN (Marko 7.12.2026:
+       «sydänpizza sanotaan tekstissä, mutta sitä ei selitetä»). Napautus avaa
+       selityksen kappaleen alle; toinen napautus tai × sulkee. Yksi kerrallaan. */
+    sis.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[data-k]');
+      if (!a) return;
+      ev.preventDefault();
+      var vanha = sis.querySelector('.kb-selitys');
+      var sama = vanha && vanha.getAttribute('data-selitys') === a.getAttribute('data-k');
+      if (vanha) vanha.remove();
+      if (sama) return;
+      var kas = (o.kasitteet || {})[a.getAttribute('data-k')];
+      if (!kas) return;
+      var box = el('div', 'kb-selitys'); box.setAttribute('data-selitys', a.getAttribute('data-k'));
+      box.appendChild(el('h4', '', kas.nimi));
+      var bp = el('p'); bp.innerHTML = kas.teksti; box.appendChild(bp);
+      if (kas.kuva) { var ki = el('img'); ki.src = pohja + 'kuvat/opas/' + kas.kuva; ki.alt = ''; box.appendChild(ki); }
+      var x = el('button', 'kb-selitys-sulje', '×'); x.type = 'button'; x.setAttribute('aria-label', o.sulje_selitys || 'Sulje');
+      x.addEventListener('click', function () { box.remove(); a.focus(); });
+      box.appendChild(x);
+      var kpl = a.closest('p') || a;
+      kpl.parentNode.insertBefore(box, kpl.nextSibling);
+      box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
     if (v.linkki) {
       var lp = el('p'), a = el('a', '', v.linkki.teksti); a.href = v.linkki.url;
       if (/^https?:/.test(v.linkki.url)) { a.target = '_blank'; a.rel = 'noopener'; }
