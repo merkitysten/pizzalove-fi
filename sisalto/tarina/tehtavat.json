@@ -509,7 +509,7 @@
     "8": [
       {
         "laji": "jako",
-        "ohje": "Vedä viivaa tai napauta palaa: mistä kohdasta leikkaat?",
+        "ohje": "Leikkaa pala niin, että molemmat saavat yhtä paljon.",
         "poikkeama": 0.055,
         "palakuva": "door_08_pala",
         "kuittaus": "Jaoit palan tasan.",

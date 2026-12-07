@@ -558,15 +558,15 @@ Yksi laatikko kysyi, saisiko sen pizzaan vähän lisää juustoa.
 
 – Ohjeen mukaan! kokki tiuskaisi.
 
-Riittäisivätkö jäljellä olevat sienet?
-
-[[LAPSEN VUORO: Lapsi jakaa käyttökelpoiset sienet odottaville pizzoille ja näkee, riittävätkö ne.]]
-
 Herkkusieni mietti pitkään.
 
 Lopulta se avasi varaston oven.
 
-– No hyvä on. En minä oikeastaan tiedä, mitä teen viidellätoista herkkusienellä yksin.
+– No hyvä on. En minä oikeastaan tiedä, mitä teen näillä sienillä yksin.
+
+Riittäisivätkö jäljellä olevat sienet?
+
+[[LAPSEN VUORO: Lapsi jakaa käyttökelpoiset sienet odottaville pizzoille ja näkee, riittävätkö ne.]]
 
 Kun ensimmäinen pizza valmistui, pankin oven yläpuolelle syttyi kultainen valo.
 
@@ -577,6 +577,8 @@ Kinkku katsoi lamppua epäluuloisesti.
 Lamppu sammui hetkeksi.
 
 – Ilmeisesti ei, Poksi totesi.
+
+Varaston perältä kuului kolinaa.
 
 [[KOUKKU]]
 
