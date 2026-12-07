@@ -931,6 +931,16 @@ Marko hyväksyi. Tarkentaa P79:ää: P79:n rajaus «luukut 1–8 ennallaan» kum
 4. Jo julkaistuja somepostauksia ei muuteta. Jo tulostetut värityskuvat saavat olla vanhoja.
 5. Tarinan teksti ei muutu, ellei käsikirjoituksen läpikäynti löydä Poksin ulkonäön kuvauksia, jotka ovat ristiriidassa uuden kanssa.
 
+### P81 (7.12.2026 klo 18.50): lyhty ja kultainen kilahdus kulkevat koko joulukuun läpi
+
+Marko hyväksyi; kilahduksen merkitys Markon 18.49 linjauksen mukaan («kuulostaa kultakolikolta, jotain positiivista»).
+
+1. **Kilahdus on hyvä merkki.** Kun joku jakaa tai antaa, tehtaan putkissa kilahtaa ja kulkee kultainen välähdys: tehtaan sydän herää vähitellen. Tämä valmistaa osaa IV «Tehtaan sydän herää» (luukku 17: «Tehtaan putkissa kulki kultainen valonvälähdys») ja luukun 24 loppua, jossa valo leviää putkiin, uuneihin ja kuljetushihnoihin. Luukun 8 koukku «Mikä putkistossa kilahti?» saa vastauksensa vähitellen. Kilahdus ei liity PIZZ-0:aan; robotin heräämistä ennakoi luukun 9 «Varaston perältä kuului kolinaa».
+2. **Lyhty lämpenee samalla.** Samoissa antamisen kohdissa Basson lyhty lämpenee hieman (yksi lyhyt rivi). Basso puhuu lapselle «lyhdyn suuntaan» lapsen vuoron kohdalla. Luukun 23–24 «lyhty oli kerännyt valoa koko joulukuun» lunastuu.
+3. **Kuvat:** Basso kantaa lyhtyä jokaisessa luukun kuvassa. Tehdään P80:n uusintakuvien yhteydessä (luukut 1–9) ja jatkossa jokaisessa uudessa kuvassa.
+4. **Teksti:** luukkuihin 1–7 ei kosketa (äänitetty). Luukut 8–20 muutetaan lukukäsikirjoitukseen ehdotuksina Markon hyväksyttäviksi, ja hyväksytyt viedään `kasikirjoitus.md`:hen.
+5. Luukun 10 ensimmäinen rivi ei saa toistaa luukun 9 viimeistä riviä.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
