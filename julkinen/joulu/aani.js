@@ -27,7 +27,6 @@ var NorsuAani = (function () {
      ⛔ Ala palauta `new Audio()`ta `soita()`an. */
   var HILJAISUUS = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEA'
                  + 'ESsAABErAAABAAgAZGF0YQAAAAA=';
-                 + 'ESsAABErAAABAAgAZGF0YQAAAAA=';
   var metaValmis = false;
   var soitin = null;   // se yksi olio
   var avattu = false;  // onko se avattu napautuksella
@@ -37,6 +36,15 @@ var NorsuAani = (function () {
      estetysta toistosta nakymattoman. Nama kaksi on nyt eroteltu: estetty
      jattaa nimensa tahan, ja jono PYSAHTYY. */
   var estettyNimi = null;
+  /* ⚠️ LOPPUUN KUUNNELTU RAITA EI KATOA SOITTIMESTA (Marko 7.12.2026:
+     «Eihan sita edes tarvita. Eiko se voi menna oletuksena alkuun sitten
+     kun se osa tarinasta on kuunneltu?»). `paata(true)` nollaa `nyt`in,
+     joten `kohta()` palautti nullin ja soitin piiloutui heti kun osa
+     loppui — eli lapselta katosi se nappi, josta osan saisi uudelleen.
+     Siksi P76 kohta 2:lla oli oma «Kuuntele uudelleen» -pillerinsa.
+     Nyt loppuminen jattaa nimensa tahan, ja soitin jaa nakyviin ALUSSA.
+     ⛔ Ala nollaa tata `tauko()`ssa: tauko ei ole loppuminen. */
+  var valmisNimi = null;
   var nyt = null;      // soiva Audio tai null
   var tiedot = {};     // nimi -> onko tiedosto olemassa (välimuisti)
   var tauolla = false; // onko `nyt` pysäytetty (eikä lopetettu)
@@ -109,6 +117,11 @@ var NorsuAani = (function () {
     oma.ohi = true;
     kaynnissa = null;
     nyt = null;
+    if (loppuun === true) {
+      valmisNimi = oma.nimi;
+      /* Kelaus alkuun, jotta `play()` aloittaa alusta eika jaa loppuun. */
+      if (soitin) { try { soitin.currentTime = 0; } catch (e) {} }
+    }
     oma.valmis(loppuun === true);
   }
 
@@ -182,7 +195,17 @@ var NorsuAani = (function () {
      lukenut metatiedot — kutsuja saa sen sellaisenaan eikä nollana,
      koska «ei vielä tiedossa» ja «nollan mittainen» eivät ole sama. */
   function kohta() {
-    if (!nyt) return null;
+    /* ⚠️ KOLME TILAA, EI KAHTA: soi · loppuun kuunneltu · ei mitaan.
+       Ennen 7.12.2026 kaksi viimeista nayttivat kutsujalle samalta
+       (`null`), ja juuri siita soittimen katoaminen seurasi. `sijainti: 0`
+       on tosi: `paata` kelasi raidan alkuun. Kestoa EI vaiteta — se on
+       taman raidan kesto eika osan, ja osa voi olla monta raitaa
+       (luukku 2 b: kirje + taytteet + vastaus). */
+    if (!nyt) {
+      if (!valmisNimi) return null;
+      return { sijainti: 0, kesto: NaN, tauolla: false,
+               valmis: true, nimi: valmisNimi };
+    }
     /* ⚠️ KESTO VASTA KUN SE ON TAMAN RAIDAN KESTO. Olio on nyt pysyva
        (P68 kohta 1), joten `src`:n vaihtumisen JALKEEN mutta ennen
        `loadedmetadata`a `duration` on yha EDELLISEN raidan kesto —
@@ -240,6 +263,7 @@ var NorsuAani = (function () {
     seis();
     tauolla = false;
     estettyNimi = null;
+    valmisNimi = null;
     var a = luoSoitin();
     if (!a) return Promise.resolve(false);
     return new Promise(function (valmis) {
@@ -315,7 +339,10 @@ var NorsuAani = (function () {
      tasta (`avaaLuukku` kutsuu `katkaise()`a). Ilman nollausta estetty
      tila jaisi paalle koko istunnon ajaksi, ja teksti nakyisi myos
      silloin kun aani taas toimii. */
-  function katkaise() { jono.kaynnissa = null; estettyNimi = null; seis(); }
+  function katkaise() {
+    jono.kaynnissa = null; estettyNimi = null; valmisNimi = null;
+    seis();
+  }
 
   /* Luukun tarinapalan äänet.
 
@@ -349,6 +376,7 @@ var NorsuAani = (function () {
     seis: seis, katkaise: katkaise, soiko: soiko,
     tauko: tauko, jatka: jatka, tauolla: onkoTauolla,
     kohta: kohta, kelaa: kelaa, kelattu: kelattu, nimi: nimi,
+    valmis: function () { return valmisNimi; },
     nollaaKelaus: nollaaKelaus, katso: katso,
     palanAanet: palanAanet, koukunAani: koukunAani
   };

@@ -49,7 +49,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 7 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
-| `14px` | 5 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
+| `14px` | 4 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
 | `15px` | 10 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |

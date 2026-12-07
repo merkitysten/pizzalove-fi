@@ -1059,8 +1059,10 @@ function ruutuUusi(nimi) {
   s.className = 'ruutu__sisus';
   r.appendChild(s);
   ruudut.raita.appendChild(r);
+  /* `toistot`: taman osion kertojaosat uudelleensoittoa varten — soitin
+     tarjoaa ne osan loputtua (Marko 7.12.2026). */
   var osio = { el: r, sisus: s, nimi: nimi, aanet: [], soitettu: false,
-               jatka: null };
+               jatka: null, toistot: [] };
   ruudut.lista.push(osio);
   ruudut.osiot[nimi] = osio;
   ruudut.kohde = nimi;
@@ -1311,14 +1313,19 @@ function ruudutNappaimet() {
 /* Toistonappi (kohta 5): takaisin palatessa ääni ei ala itsestään, joten
    jokaisessa kertojan ruudussa on nappi jolla sen voi kuulla uudelleen.
    ⛔ Ei omaa soitinpalkkia per ruutu: palkki on yksi ja se on ruudussa 1. */
-/* ⚠️ NAPPI SEN TEKSTIN VIEREEN, JOTA SE SOITTAA (P76 kohta 2, Marko 7.12.:
-   «tuota kuuntele uudelleen napin paikkaa vähän kyseenalaistan, koska
-   nythän se on tuolla jossain omassa tilassaan»). Tässä luki
-   `sisalto.appendChild(n)`, eli nappi meni OSION sisällön loppuun —
-   tehtäväosiossa siis kortin alle, erilleen ohjeesta jota se soittaa.
-   ⛔ Älä palauta `appendChild`ia: tarinassa nappi on tekstin alussa ja
-   tehtävässä ohjerivillä. Vartija: joulukoe «toistonappi on samassa
-   kortissa kuin ohje ja enintään 16 px:n päässä siitä». */
+/* ⚠️ TEHTÄVÄOHJEEN NAPPI SEN TEKSTIN VIEREEN, JOTA SE SOITTAA (P76
+   kohta 2). Tässä luki `sisalto.appendChild(n)`, eli nappi meni OSION
+   sisällön loppuun — tehtäväosiossa siis kortin alle, erilleen ohjeesta
+   jota se soittaa. ⛔ Älä palauta `appendChild`ia. Vartija: joulukoe
+   «toistonappi on samassa kortissa kuin ohje ja enintään 16 px:n
+   päässä siitä».
+   ⚠️ TARINASSA EI OLE NAPPIA LAINKAAN (Marko 7.12.2026: «Eihän sitä edes
+   tarvita. Eikö se voi mennä oletuksena alkuun sitten kun se osa
+   tarinasta on kuunneltu?»). Siellä se oli ääriviivapilleri tekstietiketillä
+   — ja kuuntelutilassa teksti on piilossa, joten nappi jäi leijumaan
+   otsikon ja Jatkan väliin kiinni tyhjään. Tilalla on SOITIN, joka jää
+   osion loppumisen jälkeen näkyviin alkuun kelattuna (ks. `paivitaSoitin`).
+   ⛔ Älä palauta `.ruutu__toisto--alku`-nappia tarinaan. */
 function kuvakeToisto() {
   return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
     + '<path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"'
@@ -1329,24 +1336,52 @@ function kuvakeToisto() {
     + '<path d="M15.4 9.2a4 4 0 0 1 0 5.6"/>'
     + '<path d="M18 6.8a7.5 7.5 0 0 1 0 10.4"/></g></svg>';
 }
-function ruutuToistoNappi(soita, pieni) {
+/* Tehtäväohjeen pieni kaiutinnappi. ⚠️ Pelkkä kuvake, mutta KOSKETUSALUE
+   on 44 px (⛔ älä pienennä: sormi ei osu 20 px:n nappiin). */
+function ruutuToistoNappi(soita) {
   var n = document.createElement('button');
   n.type = 'button';
-  n.className = 'ruutu__toisto ' + (pieni ? 'ruutu__toisto--pieni' : 'ruutu__toisto--alku');
-  n.innerHTML = kuvakeToisto() + (pieni ? '' : '<span>Kuuntele uudelleen</span>');
-  /* Pelkkä kuvake tarvitsee nimen; nimi on sama molemmissa muodoissa. */
+  n.className = 'ruutu__toisto ruutu__toisto--pieni';
+  n.innerHTML = kuvakeToisto();
   n.setAttribute('aria-label', 'Kuuntele uudelleen');
   n.addEventListener('click', function () { kertojaKatkaise(false); soita(); });
   return n;
 }
-/* Tarinassa nappi on tekstin ELEMENTIN EDELLA, ei sen sisalla.
-   ⚠️ Syy on mitattu: koukku on kertojan kysymys, ja vanha vaite sanoo
-   «koukussa ei ole nappia tai vastauskenttaa» (P18 — lapsi ei vastaa
-   koukkuun). Napin laittaminen `.koukku`-elementin sisaan teki kokeesta
-   punaisen 14 luukussa. ⛔ Ala siirra nappia tekstielementin sisaan. */
-function ruutuToisto(kohde, soita) {
-  if (!ruudut || !kohde || !kohde.parentNode) return;
-  kohde.parentNode.insertBefore(ruutuToistoNappi(soita, false), kohde);
+/* Kertojan osan uudelleensoitto kirjataan OSIOON, ei nappiin. Yhdessa
+   osiossa voi olla monta kertojan osaa (Jatko = tarinan c + koukku),
+   joten tama on LISTA: soitin soittaa ne samassa jarjestyksessa kuin
+   lapsi ne kuuli. ⛔ Ala korvaa listaa yhdella funktiolla — silloin
+   «alkuun» tarkoittaisi viimeisen raidan alkua eika osan alkua. */
+function ruutuToistoKirjaa(soita) {
+  /* ⚠️ `ruudut.kohde` ON OSION NIMI, EI OSIO (mitattu 7.12.2026: ensimmainen
+     versioni kirjoitti `'alku'.toistot`in ja kaatoi koko ruututilan —
+     «Cannot create property 'toistot' on string 'alku'»). Osio-oliot ovat
+     `ruudut.osiot`issa ja `ruudut.lista`ssa. */
+  var o = ruudut && ruudut.osiot[ruudut.kohde];
+  if (!o) return;
+  if (!o.toistot) o.toistot = [];
+  o.toistot.push(soita);
+}
+/* Osion koko kertojaosuus uudelleen, perakkain. `null` kun osiossa ei ole
+   kertojaa — silloin soitin ei saa nayttaa toistonappia (tehtavaosiossa
+   ohjeella on oma pieni kaiutinnappinsa). */
+function osionToisto(osio) {
+  var lista = osio && osio.toistot;
+  if (!lista || !lista.length) return null;
+  return function () {
+    var i = 0;
+    function seuraava() {
+      if (i >= lista.length) return Promise.resolve();
+      var f = lista[i++];
+      /* ⚠️ `Promise.resolve(f())` eika `.then(f)`: ensimmainen osa alkaa
+         SAMALLA kierroksella kuin napautus. Syy on iOS (P68 kohta 1):
+         `play()` sallitaan vain kayttajan eleen sisalla, ja lupauksen
+         `then` on jo eleen ulkopuolella. Sivutuote: vaite voi mitata
+         aloituksen synkronisesti. */
+      return Promise.resolve(f()).then(seuraava);
+    }
+    return seuraava();
+  };
 }
 
 /* ---------------------------------------------- kuuntelutila (P11) */
@@ -1497,7 +1532,16 @@ function soitinOsa() {
   nappi.className = 'saadin soitin__kytkin';
   nappi.setAttribute('aria-label', 'Tauko');
   nappi.addEventListener('click', function () {
-    if (NorsuAani.tauolla()) NorsuAani.jatka(); else NorsuAani.tauko();
+    /* Kolme tilaa, kolme tekoa: alussa → osa uudelleen, tauolla → jatko,
+       muuten → tauko. ⚠️ `kertojaKatkaise(false)` ensin: sama kuvio kuin
+       vanhassa «Kuuntele uudelleen» -napissa — ilman sitä varaus jäisi
+       edelliselle raidalle. */
+    var k = NorsuAani.kohta();
+    var osioNyt = (ruudut && ruudut.lista) ? ruudut.lista[ruudut.nyt] : null;
+    var uudelleen = (k && k.valmis) ? osionToisto(osioNyt) : null;
+    if (uudelleen) { kertojaKatkaise(false); uudelleen(); }
+    else if (NorsuAani.tauolla()) NorsuAani.jatka();
+    else NorsuAani.tauko();
     paivitaSoitin();
   });
 
@@ -1518,7 +1562,15 @@ function soitinOsa() {
     var r = ura.getBoundingClientRect();
     var x = (ev.clientX !== undefined ? ev.clientX
              : (ev.touches && ev.touches[0] ? ev.touches[0].clientX : 0));
-    if (NorsuAani.kelaa(soitinOsuus(r.width, x - r.left))) paivitaSoitin();
+    if (NorsuAani.kelaa(soitinOsuus(r.width, x - r.left))) { paivitaSoitin(); return; }
+    /* ⚠️ URA EI SAA OLLA KUOLLUT ALUSSA. Kun osa on kuunneltu loppuun,
+       mikään ei soi, joten `kelaa` palauttaa epätoden — ja ura, joka
+       näyttää raahattavalta muttei tee mitään, on lupaus jota se ei
+       lunasta. Napautus aloittaa saman osan kuin ▶. */
+    var kk = NorsuAani.kohta();
+    var oo = (ruudut && ruudut.lista) ? ruudut.lista[ruudut.nyt] : null;
+    var uu = (kk && kk.valmis) ? osionToisto(oo) : null;
+    if (uu) { kertojaKatkaise(false); uu(); paivitaSoitin(); }
   }
   var raahaa = false;
   ura.addEventListener('pointerdown', function (ev) {
@@ -1606,17 +1658,30 @@ function paivitaSoitin() {
     return;
   }
   var k = NorsuAani.kohta();
+  /* ⚠️ KUUNNELTU OSA JÄÄ SOITTIMEEN, ALKUUN KELATTUNA (Marko 7.12.2026).
+     `k.valmis` on se kolmas tila: mitään ei soi, mutta osa on kuunneltu
+     loppuun. Silloin nappi on ▶ «Kuuntele uudelleen» ja se soittaa TÄMÄN
+     ruudun kertojaosuuden alusta. ⚠️ Ehto on osiokohtainen eikä
+     globaali: ilman `osionToisto`a tehtäväosio tarjoaisi uudelleen
+     ohjeen, jolla on jo oma pieni kaiutinnappinsa ohjeen vieressä. */
+  var osioNyt = (ruudut && ruudut.lista) ? ruudut.lista[ruudut.nyt] : null;
+  var uudelleen = (k && k.valmis) ? osionToisto(osioNyt) : null;
   /* ⚠️ Soitin näkyy vain kun on jotain soitettavaa. «Ääni päällä» ei
      riitä: luukun alussa ja tehtävän aikana mitään ei soi, ja tyhjä
      palkki näyttäisi rikkinäiseltä. */
-  var nakyy = kuunnellaan() && !!k;
+  var nakyy = kuunnellaan() && !!k && (!k.valmis || !!uudelleen);
   rivi.classList.toggle('soitin--piilossa', !nakyy);
+  rivi.classList.toggle('soitin--alussa', !!uudelleen);
   if (!nakyy) return;
   var tauolla = NorsuAani.tauolla();
+  var alussa = !!uudelleen;
   var nappi = rivi.querySelector('.soitin__kytkin');
-  nappi.innerHTML = (tauolla ? kuvakeJatka() : kuvakeTauko())
-    + '<span class="saadin__sana">' + (tauolla ? 'Jatka' : 'Tauko') + '</span>';
-  nappi.setAttribute('aria-label', tauolla ? 'Jatka' : 'Tauko');
+  nappi.innerHTML = ((tauolla || alussa) ? kuvakeJatka() : kuvakeTauko())
+    + '<span class="saadin__sana">'
+    + (alussa ? 'Kuuntele uudelleen' : (tauolla ? 'Jatka' : 'Tauko'))
+    + '</span>';
+  nappi.setAttribute('aria-label',
+    alussa ? 'Kuuntele uudelleen' : (tauolla ? 'Jatka' : 'Tauko'));
   var kesto = (k.kesto && isFinite(k.kesto)) ? k.kesto : 0;
   var osuus = kesto ? (k.sijainti / kesto) : 0;
   rivi.querySelector('.soitin__tay').style.width = (osuus * 100) + '%';
@@ -1822,8 +1887,7 @@ function lisaaTarina(html) {
      SAMALLA KIERROKSELLA, ja koukun ääni katkaisi osan c:n heti alkuunsa.
      Äänilokissa se näkyi kolmena rivinä: ▶ c · ✂ c · ▶ koukku. Lapselle se
      näytti siltä, että tarina hyppäsi tehtävästä suoraan loppukysymyksiin. */
-  /* Nappi tarinatekstin ALKUUN (P76 kohta 2), ei osion loppuun. */
-  if (ruudut) ruutuToisto(d, function () { soitaPala(jarjestys); });
+  if (ruudut) ruutuToistoKirjaa(function () { return soitaPala(jarjestys); });
   if (ruudut) {
     return osioAani(ruudut.kohde, function () { return soitaPala(jarjestys); })
       .then(naytaVuoroKuuntelussa);
@@ -1896,8 +1960,8 @@ function lisaaKoukku(html) {
   virta().appendChild(d);
   if (ruudut) {
     var paivaKoukku = nyky && nyky.luukku.paiva;
-    ruutuToisto(d, function () {
-      kertojaVaraus(NorsuAani.soita(NorsuAani.koukunAani(paivaKoukku)));
+    ruutuToistoKirjaa(function () {
+      return kertojaVaraus(NorsuAani.soita(NorsuAani.koukunAani(paivaKoukku)));
     });
   }
   /* Koukku on kertojan osa siinä missä muutkin: kuunnellessa kuva esiin. */
@@ -2802,7 +2866,7 @@ function apuvalineet() {
     rivi.className = 'ohjerivi';
     pal.parentNode.insertBefore(rivi, pal);
     rivi.appendChild(pal);
-    rivi.appendChild(ruutuToistoNappi(function () { ohjeNyt(osio.ohjeNimi); }, true));
+    rivi.appendChild(ruutuToistoNappi(function () { ohjeNyt(osio.ohjeNimi); }));
   }
 
   /* Ohjeen soitto ilman osioporttia: kertoja ensin (P70 kohta 1). */
@@ -3610,6 +3674,31 @@ function koeAjo() {
           'kelaus onnistui vaikka raitaa ei ole');
     vaite(NorsuAani.kelattu() === false,
           'kelauslaskuri kasvoi epäonnistuneesta kelauksesta');
+    /* ⚠️ OSAN UUDELLEENSOITTO ON LISTA, EI YKSI FUNKTIO (Marko 7.12.2026).
+       Jatko-osiossa kertojalla on kaksi osaa (tarinan c ja koukku), ja
+       «alkuun» tarkoittaa OSAN alkua eikä viimeisen raidan alkua.
+       ⚠️ Mitä tämä EI mittaa: `ended` ei voi lauketa päättömässä
+       selaimessa (ei äänilaitetta), joten itse kolmas tila — soitin
+       näkyvissä alkuun kelattuna — jää Markon laitetestiin. Tässä
+       vartioidaan se osa, joka on puhdasta logiikkaa. */
+    var ot = window.JOULU.osionToisto;
+    vaite(ot(null) === null && ot({}) === null && ot({ toistot: [] }) === null,
+          'kertojaton osio tarjoaa uudelleensoittoa');
+    var jarj = [];
+    var moni = ot({ toistot: [function () { jarj.push('a'); },
+                              function () { jarj.push('b'); }] });
+    vaite(typeof moni === 'function', 'kahden osan uudelleensoitto puuttuu');
+    if (typeof moni === 'function') {
+      moni();
+      /* ⚠️ KAKSI SYNKRONISTA FAKTAA, EI YHTÄ ASYNKRONISTA. Lykätty väite
+         ehtisi kävelijän tuomion JÄLKEEN, eli se olisi väite jota ei
+         lasketa — tyhjä mittaus näyttää vihreältä. Nämä kaksi riittävät:
+         ensimmäinen osa alkoi heti, ja toinen EI alkanut samalla
+         kierroksella (eli osat ovat ketjussa, eivät rinnakkain). */
+      vaite(jarj.join('') === 'a',
+            'osan uudelleensoitto ei aloita ensimmäistä osaa heti '
+            + '(' + jarj.join('') + ')');
+    }
     var rivi = sisus && sisus.querySelector('.soitin');
     vaite(!!rivi, 'soitinriviä ei ole luukun arkissa');
     if (rivi) {
@@ -4508,6 +4597,7 @@ function koeAjo() {
   var asetteluHuomiot = {};
   var toistoMitattu = false;      // P76 kohta 2: nappi ohjeen vieressa
   var toistoHuomiot = {};
+  var pilleriHuomiot = {};        // Marko 7.12.: tarinassa ei nappia
   var tulosMitattu = false;       // P77 kohta 4: tuotos jaa kuittaukseen
   var tulosOdotus = {};
   /* ⚠️ LUUKKU KERRALLAAN, EI YKSI KOKO KAVELYSTA. Tassa oli yksi lippu
@@ -4815,6 +4905,32 @@ function koeAjo() {
             + yli.slice(0, 4).join(' · ') + ' (kortti '
             + Math.round(vasen) + '…' + Math.round(oikea) + ', P76 kohta 1)');
     });
+    /* ⚠️ TARINASSA EI OLE «KUUNTELE UUDELLEEN» -NAPPIA (Marko 7.12.2026).
+       Ainoa sallittu paikka on tehtavaohjeen rivi: siella nappi on kiinni
+       NAKYVASSA tekstissa. Tarinaosiossa teksti on kuuntelutilassa
+       piilossa, joten nappi jai leijumaan otsikon ja Jatkan valiin — ja
+       sen tilalla on nyt soitin, joka jaa osan loputtua alkuun kelattuna.
+       ⚠️ Mittaus on luukkukohtainen eika osiokohtainen: 60 askelta x 24
+       luukkua tuplaisi vaitemaaran kertomatta enempaa. */
+    /* 🔴 KOKO RAITA, EI NAKYVA OSIO. Ensimmainen versioni haki
+       `osio.sisus`ista eli siita osiosta joka on nakyvissa kun tama
+       mittaus ajetaan (tehtavaosio) — ja mutaatio, joka palautti pillerin
+       TARINAOSIOON, ei huomattu. Vaite oli siis tyhja juuri siina
+       kohdassa jota vastaan se on. ⛔ Ala kapeuta takaisin osioon. */
+    if (!pilleriHuomiot[paiva] && ruudut.raita) {
+      var irralliset = Array.prototype.slice.call(
+        ruudut.raita.querySelectorAll('.ruutu__toisto'))
+        .filter(function (n) { return !n.closest('.ohjerivi'); })
+        .map(function (n) {
+          var r = n.closest('.ruutu');
+          return (r && r.className.replace('ruutu ', '')) || '?';
+        });
+      pilleriHuomiot[paiva] = true;
+      vaite(irralliset.length === 0,
+            'luukku ' + paiva + ': «Kuuntele uudelleen» -nappi on ohjerivin '
+            + 'ULKOPUOLELLA (' + irralliset.join(' · ') + ') — tarinassa sita '
+            + 'ei pida olla lainkaan (Marko 7.12.2026)');
+    }
     /* P76 kohta 3b · toistonappi on ohjeen vieressa, samassa kortissa. */
     /* ⚠️ NAPPI ETSITAAN OHJEEN OMASTA KORTISTA, EI OSIOSTA. Ensimmainen
        versioni haki `osio.sisus`ista, ja luukussa 2 se osui tarinaosion
@@ -7804,7 +7920,7 @@ document.addEventListener('click', function () { NorsuAani.avaa(); },
 window.JOULU = {               // testiajuria varten, ei sivun omaa käyttöä
   avaa: avaaLuukku, tila: tila, vaihe: vaihe,
   korvaa: korvaaPaikkamerkit, avautunut: avautunut,
-  osuus: soitinOsuus, kello: kello
+  osuus: soitinOsuus, kello: kello, osionToisto: osionToisto
 };
 
 })();

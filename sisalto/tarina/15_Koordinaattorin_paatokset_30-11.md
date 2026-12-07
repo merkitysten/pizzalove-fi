@@ -786,6 +786,31 @@ ensin **sokea juuri sille mutaatiolle jota varten se on**: se johti odotuksensa 
 `sailyta`-luokasta jonka mutaatio poistaa, joten luokan katoaminen vei myös odotuksen.
 Korjaus on luukkukohtainen taulukko `P77_TULOS`. Ks. `61_P76_P77_tehty_Codelta.md`.
 
+## Marko 7.12.2026: tarinassa ei «Kuuntele uudelleen» -nappia
+
+Marko P76 kohta 2:n tuloksesta: *«Tuo kuuntele uudelleen nappi on ruma ja minusta
+epämääräisesti aseteltu.»* — ja ratkaisu hänen omin sanoin: *«Eihän sitä edes tarvita.
+Eikö se voi mennä oletuksena alkuun sitten kun se osa tarinasta on kuunneltu?»*
+
+📐 **Mitattu syy:** kuuntelutilassa tarinan teksti on piilossa, joten P76 kohta 2:n
+sääntö *«nappi tekstin alkuun»* jätti napin kiinni tyhjään — se jäi leijumaan otsikon ja
+Jatkan väliin. Ja muoto oli toinen kieli kuin palkissa: ääriviivapilleri tekstietiketillä,
+kun samaa asiaa tekevät napit ovat pyöreitä kuvakenappeja.
+
+**Tehty.** Tarinaosioista (Alku, Jatko) nappi poistettiin kokonaan. Tilalla on **soitin**,
+joka ei enää katoa osan loputtua: `NorsuAani.kohta()` tunsi vain kaksi tilaa (*soi* ja
+*ei mitään*), ja nyt kolmas on *kuunneltu loppuun* — soitin jää näkyviin **alkuun
+kelattuna**, nappi on ▶ «Kuuntele uudelleen», ja se soittaa koko sen osion kertojaosuuden
+alusta (Jatko = tarinan c + koukku, siksi lista eikä yksi funktio). Myös uran napautus
+aloittaa saman, jotta ura ei ole kuollut. Tehtäväohjeen pieni kaiutinnappi säilyy
+ennallaan: se on kiinni näkyvässä tekstissä.
+
+⚠️ **Mitä ei ole mitattu:** `ended` ei voi lauketa päättömässä selaimessa (ei
+äänilaitetta), joten itse kolmas soitintila jää **Markon laitetestiin**. Vartijat
+mittaavat sen mitä voi: ettei tarinassa ole ohjerivin ulkopuolista nappia (koko raidasta,
+ei näkyvästä osiosta), ja että osan uudelleensoitto soittaa kaikki osat järjestyksessä.
+Kaksi uutta mutaatiota todistavat molemmat.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

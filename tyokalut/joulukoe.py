@@ -1166,8 +1166,8 @@ MUTAATIOT = [
     # Esto on luukun mittainen (P68: «taman luukun ajaksi»).
     ('esto jaa paalle kun luukku vaihtuu',
      'aani.js',
-     "  function katkaise() { jono.kaynnissa = null; estettyNimi = null; seis(); }",
-     "  function katkaise() { jono.kaynnissa = null; seis(); }"),
+     "    jono.kaynnissa = null; estettyNimi = null; valmisNimi = null;",
+     "    jono.kaynnissa = null; valmisNimi = null;"),
 
     # Pizza ei tayttynyt, vaikka lapsi lisasi taytteita: palan koko oli
     # `46/√N`, jolloin varin maara `N · (koko/2)²` on VAKIO. Mitattu
@@ -1553,8 +1553,26 @@ MUTAATIOT = [
 
     ('P76: toistonappi osion loppuun eika ohjeen viereen',
      'kalenteri.js',
-     '    rivi.appendChild(ruutuToistoNappi(function () { ohjeNyt(osio.ohjeNimi); }, true));',
-     '    osio.sisus.appendChild(ruutuToistoNappi(function () { ohjeNyt(osio.ohjeNimi); }, true));',
+     '    rivi.appendChild(ruutuToistoNappi(function () { ohjeNyt(osio.ohjeNimi); }));',
+     '    osio.sisus.appendChild(ruutuToistoNappi(function () { ohjeNyt(osio.ohjeNimi); }));',
+     'koe=1&ruudut=1'),
+
+    # ⚠️ Marko 7.12.2026: tarinassa ei «Kuuntele uudelleen» -nappia lainkaan,
+    # vaan soitin jaa osan loputtua alkuun kelattuna. Nama kaksi vartioivat
+    # sita mita paaton selain VOI mitata; itse kolmas soitintila ei lauetu
+    # ilman `ended`-tapahtumaa, joka vaatii aanilaitteen.
+    ('Marko 7.12.: tarinan pilleri palautetaan tekstin eteen',
+     'kalenteri.js',
+     '  if (ruudut) ruutuToistoKirjaa(function () { return soitaPala(jarjestys); });',
+     '  if (ruudut) { ruutuToistoKirjaa(function () { return soitaPala(jarjestys); });'
+     ' d.parentNode.insertBefore(ruutuToistoNappi(function () {'
+     ' return soitaPala(jarjestys); }), d); }',
+     'koe=1&ruudut=1'),
+
+    ('Marko 7.12.: osan uudelleensoitto vain viimeisesta raidasta',
+     'kalenteri.js',
+     '  var lista = osio && osio.toistot;',
+     '  var lista = osio && osio.toistot && osio.toistot.slice(-1);',
      'koe=1&ruudut=1'),
 
     ('P77: luukun 7 yhdistetty paperi katoaa kuittauksessa',
