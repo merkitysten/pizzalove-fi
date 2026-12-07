@@ -64,3 +64,4 @@ Jokaisesta tarkistuksesta yksi rivi tämän tiedoston loppuun: päivä, luukku, 
 ## Tarkistusloki
 
 - 7.12.2026, luukut 6 ja 7: kohta D2 tyhjällä tilalla. Löytyi P70 (ohjeääni katkaisee alkuosan). Code korjaa.
+- 7.12.2026 klo 7.50, luukut 6 ja 7: laukaisija Coden P70 (234c885), live-sivu. Kohta D2 alkuosa tyhjällä tilalla 390 × 844: luukku 6 alkuosa soi 0:34 loppuun ja sen jälkeen tehtava-06-1 (0:05); luukku 7 alkuosa (1:27) alkaa eikä katkea ensimmäisten sekuntien aikana. P70 korjattu. Tarkistamatta: luukun 7 kulku alkuosan jälkeen, D4 hidas verkko, iPhone-kuuntelu (Marko).
