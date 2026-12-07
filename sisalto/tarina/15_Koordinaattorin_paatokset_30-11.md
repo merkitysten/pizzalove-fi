@@ -740,6 +740,16 @@ Marko testasi esikatselua (`?ruudut=1`) iPhonella luukussa 5: «Pääsin ensimm�
 5. **Kuvakaappausgalleria ihmissilmälle.** Koe tallentaa 390 px:n kuvakaappauksen jokaisen julkaistun luukun jokaisesta osiosta ja tehtävävaiheesta yhdeksi katsottavaksi sivuksi (ei repoon julkiseksi). Koordinaattori katsoo sen ennen kuin luukku menee Markolle (protokolla D8).
 - Koordinaattorin protokollaan lisätty kohta D8: kuvakaappaukset katsotaan puhelinleveydellä, ja jokaisesta kysytään kaksi asiaa: ulottuuko jokin kortin reunan yli, ja onko jokainen nappi sen asian vieressä, jota se ohjaa.
 
+**P77. Kuittaus pyyhkii tehtävän pois ennen kuin lapsi ehtii nähdä tuloksen: luukussa 7 yhdistetty paperi katoaa 1,2 s:n kuluttua (Marko 7.12. klo 11.44, kuvakaappaus kuittauksesta «Vastasit 3. Paperista puuttui neljä päivää.»: «tämä tuli nyt tosi nopeasti sen kuvan päälle, jossa siivouslista on yhdistetty. Eli ei todellakaan pysy lapsi perässä. Mikä tämän ruudun merkitys siis on?»). Luukku 7 on auki, joten kohta 1 KIIREELLINEN. Code P76:n kanssa.**
+- **Syy (koodista):** `tehtavat.js` `liitaPalat` kutsuu `valmis(...)` 1 200 ms palojen liittymisen jälkeen, ja `kalenteri.js` `tiivistaVuoro` tyhjentää kortin (`kaari.innerHTML = ''`) ja jättää lyhdyn ja yhden rivin. Yhdistettyä paperia ei ole merkitty `sailyta`-luokalla, joten sekin katoaa.
+- **Miksi tämä on väärin juuri luukussa 7:** P74:n mukaan lapsen vastaus on hypoteesi ja **paperi testaa sen**. Yhdistetty paperi on se testi. Nyt se katoaa ennen kuin lapsi ehtii laskea päivät, ja tilalle tulee lause, joka kertoo tuloksen valmiiksi. Kun lapsi on vastannut väärin, juuri silloin hänen pitää nähdä paperi rauhassa.
+- **Tiivistyksen alkuperäinen syy ei koske ruututilaa:** se tehtiin vieritettävään näkymään, jotta lapsi huomaa tarinan jatkuneen. Ruututilassa (P72) tähän on Jatka-nappi osion lopussa.
+1. **Luukku 7: yhdistetty paperi jää näkyviin.** Merkitse `paperi` `sailyta`-luokalla (sama mekanismi kuin toivepizzassa ja kympeissä), jolloin se säilyy kuittauksessa koko kokoisena. Kuittauslause tulee paperin ALLE, ei sen tilalle.
+2. **Ruututilassa ei automaattista siirtymää eikä kiirettä:** kuittaus saa tulla, mutta lapsen tekemä ja näkemä jää kortin sisälle, ja Jatka-nappi on niiden alla. Lapsi päättää itse, milloin jatketaan. ⛔ Ei uutta ajastinta, joka siirtää eteenpäin.
+3. **Käy läpi kaikki luukut (1–24, myös valmiina odottavat):** katoaako kuittauksessa jotain, mitä lapsi on juuri tehnyt tai mikä näyttää tehtävän tuloksen (paperi, pizza, laskettu määrä, löydetty esine)? Listaa raporttiin luukku kerrallaan: mitä jää näkyviin, mitä katoaa ja miksi. Jos jonkin luukun ratkaisu ei ole selvä, kysy Markolta äläkä päätä itse.
+4. **Vartija:** jokaisessa luukussa, jossa tehtävällä on näkyvä tulos, tulos on DOMissa ja näkyvissä kuittauksen jälkeen (luukku 7: molemmat paperin palat ja kaikki seitsemän päivää). Mutaatio: poista `sailyta` luukun 7 paperista → punainen.
+- Koordinaattorin protokollaan lisätty kohta D9: jokaisen tehtävän lopussa katsotaan, jääkö tulos näkyviin, ja ehtiikö lapsi nähdä sen ennen kuin mikään vaihtuu.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

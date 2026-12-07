@@ -42,6 +42,7 @@ Joka kohdassa luetaan soittimen aika ja ladatut äänitiedostot, jotta tiedetä�
 6. Konsolissa ei virheitä.
 7. **Vedot kosketuksella:** jokainen raahattava esine testataan kosketusvedolla, joka liikkuu heti ilman pitoa (lapsi liu'uttaa heti). Hiiritesti ei riitä (P75). Markon puhelintestissä kokeillaan sekä napautusta että liu'uttamista.
 8. **Asettelu puhelinleveydellä (P76):** jokaisen osion ja tehtävävaiheen kuvakaappaus 390 px:n leveydeltä katsotaan silmällä. Kaksi kysymystä joka kuvasta: ulottuuko jokin kortin reunan yli, ja onko jokainen nappi sen asian vieressä, jota se ohjaa (esim. «Kuuntele uudelleen» ohjeen vieressä). Pelkkä «ei vaakavieritystä» ei riitä.
+9. **Tulos jää näkyviin (P77):** jokaisen tehtävän lopussa katsotaan, jääkö lapsen tekemä tai tehtävän tulos (esim. yhdistetty paperi) näkyviin kuittauksen jälkeen, ja ehtiikö lapsi nähdä sen ennen kuin mikään vaihtuu. Kuittaus ei saa korvata tulosta.
 
 ## E. Äänitiedostot
 
@@ -72,3 +73,4 @@ Jokaisesta tarkistuksesta yksi rivi tämän tiedoston loppuun: päivä, luukku, 
 - 7.12.2026 klo 8.30, luukut 6 ja 7: laukaisija Markon havainto ylimääräisestä «Basso»-sanasta. E-kohta tekstityksestä kaikille jaksoille: luukku 7 b ylimääräinen «Basso» poistettu; luukku 6 b:stä puuttui «KOLME?!», lisätty. Muut jaksot kunnossa. Tarkistamatta: Markon kuuntelu (06-b:n huuto oikea otto, 07-b sujuu).
 - 7.12.2026 klo 8.20, luukku 7: testaajapalaute, paperien yhdistäminen liu'uttamalla ei onnistu. Syy: kosketusveto odottaa 180 ms:n pitoa (sama luukuissa 4 ja 6). P75 Codelle. Löytyi vasta palautteesta, koska testit tehtiin hiirellä; kohta D7 lisätty.
 - 7.12.2026 klo 11.38, luukku 7: Markon kuvakaappaus puhelimesta. Laatikkokuva ulottuu kortin reunan yli (`.laatikko` −32 px), ja «Kuuntele uudelleen» on kortin alla kaukana ohjeesta. P76 Codelle. Löytyi vasta Markolta, koska kokeet mittasivat vieritystä eivätkä asettelua, eikä kukaan katsonut kuvia puhelinleveydellä; kohta D8 lisätty.
+- 7.12.2026 klo 11.44, luukku 7: Markon kuvakaappaus. Kuittaus tyhjensi kortin 1,2 s palojen liittymisen jälkeen, ja yhdistetty paperi (vastauksen testi) katosi. P77 Codelle; kohta D9 lisätty.
