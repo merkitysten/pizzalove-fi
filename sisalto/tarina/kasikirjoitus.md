@@ -532,7 +532,7 @@ Mikä putkistossa helähti?
 
 Kenen lamppu syttyy seuraavaksi?
 
-Tekeekö Basson mahassa oleva kompressori paineilmaa ja miten se pääsee ulos?
+Ja mistä Basson mahan paineilma pääsee ulos?
 
 *Avaa huominen luukku.*
 
