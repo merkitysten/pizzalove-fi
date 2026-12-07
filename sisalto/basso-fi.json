@@ -250,8 +250,8 @@
       "id": "l-erotus",
       "ryhma": "lauta",
       "k": "Montako täytettä erotussiirrolla saa siirtää?",
-      "vitsi": "Tämä on tehtaan visaisin kysymys. Jouduin laskemaan sormilla ja varpailla.",
-      "v": "Erotussiirrossa linjastolta saa viedä varastoon <b>vain yhden täytteen</b>. Siksi suurin mahdollinen siirto on tämä: noppa näyttää 10 ja linjastolla on kala (10). Silloin kalatornin voi viedä varastoon ja tuoda varastosta tilalle täytteitä 20:n arvosta.",
+      "vitsi": "Visainen! Laskin sormilla ja varpailla.",
+      "v": "Linjastolta saa viedä varastoon <b>vain yhden täytteen</b>. Suurin siirto on siis 20: noppa 10 + linjastolta pois viety kala (10).",
       "sanat": [
         "erotus",
         "vähenn",
