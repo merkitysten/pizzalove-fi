@@ -2079,6 +2079,9 @@ def pikaohje(s):
         h += '\n<h3>%s</h3>\n<ul class="lista">%s</ul>' % (
             e(s['kokoaminen_myohemmin_otsikko']),
             ''.join('<li>%s</li>' % e(x) for x in s['kokoaminen_myohemmin']))
+    if s.get('kokoaminen_opas'):
+        # Basson aloitusopas (julkinen/kysy-basso.js kuuntelee data-basso-opas-napit).
+        h += '\n<p><button type="button" class="nappi" data-basso-opas>%s</button></p>' % e(s['kokoaminen_opas'])
     return h
 
 

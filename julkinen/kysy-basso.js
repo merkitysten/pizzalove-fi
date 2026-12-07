@@ -21,7 +21,7 @@
   var skripti = document.currentScript;
   var pohja = skripti ? skripti.src.replace(/[^\/?#]*([?#].*)?$/, '') : '../';
   var data = null, auki = false, kysytyt = {};
-  var nappi, paneeli, loki, hakukentta;
+  var nappi, paneeli, loki, hakukentta, opasEl;
 
   function el(tag, luokka, teksti) {
     var x = document.createElement(tag);
@@ -72,6 +72,31 @@
     'font:16px Poppins,system-ui,sans-serif}',
     '.kb-haku button{border:0;border-radius:12px;background:var(--orange,#F47920);color:#fff;font:700 15px Poppins,system-ui,sans-serif;',
     'padding:0 16px;min-height:44px;cursor:pointer}',
+    /* ---- aloitusopas ---- */
+    '.kb-opas{flex:1;display:none;flex-direction:column;min-height:0}',
+    '.kb-opastila .kb-loki,.kb-opastila .kb-haku{display:none}',
+    '.kb-opastila .kb-opas{display:flex}',
+    '.kb-opas-sisus{flex:1;overflow-y:auto;padding:12px 14px;overscroll-behavior:contain}',
+    '.kb-opas-askel{font-size:13px;font-weight:700;color:var(--soft,#6E6357);margin:0 0 2px}',
+    '.kb-opas h3{margin:0 0 10px;font-size:20px;line-height:1.25}',
+    '.kb-opas-kuvat{display:grid;gap:6px;margin:0 0 12px}',
+    '.kb-opas-kuvat--2{grid-template-columns:1fr 1fr}',
+    /* ⚠️ Kuvan korkeus rajattu: teksti ja Valmis-nappi näkyvät ilman vieritystä puhelimella. */
+    '.kb-opas-kuvat img{display:block;width:100%;height:auto;max-height:32dvh;object-fit:cover;border-radius:12px;background:#fff}',
+    '.kb-opas-kuvat--2 img{height:28dvh;max-height:28dvh}',
+    '.kb-opas p{margin:0 0 8px;font-size:15.5px;line-height:1.5}',
+    '.kb-opas .kb-pieni{font-size:13.5px;color:var(--soft,#6E6357)}',
+    '.kb-opas-basso{display:flex;gap:8px;align-items:center;margin:10px 0 4px;font-style:italic;font-size:14px;color:var(--soft,#6E6357)}',
+    '.kb-opas-basso img{width:34px;height:34px;border-radius:50%;flex:none;background:var(--warm,#FFF3E9)}',
+    '.kb-opas a{color:var(--deep,#C2580C);font-weight:700}',
+    '.kb-opas-pisteet{display:flex;justify-content:center;gap:6px;padding:6px 0 0}',
+    '.kb-opas-pisteet span{width:7px;height:7px;border-radius:50%;background:var(--line2,#D6C7AF)}',
+    '.kb-opas-pisteet span.nyt{background:var(--orange,#F47920);width:18px;border-radius:4px}',
+    '.kb-opas-napit{display:flex;gap:8px;padding:8px 12px 10px;border-top:1px solid var(--line,#E7DCCA);background:#fff}',
+    '.kb-opas-napit button{flex:1;min-height:46px;border-radius:12px;font:700 16px Poppins,system-ui,sans-serif;cursor:pointer}',
+    '.kb-opas-eteen{border:0;background:var(--orange,#F47920);color:#fff}',
+    '.kb-opas-taakse{border:1.5px solid var(--line2,#D6C7AF);background:#fff;color:var(--ink,#1A1A1A);flex:0 0 auto!important;padding:0 14px}',
+    '.kb-siru--opas{background:var(--orange,#F47920);color:#fff;border-color:var(--orange,#F47920)}',
     '@media print{.kb-nappi,.kb-paneeli{display:none!important}}'
   ].join('');
 
@@ -195,23 +220,31 @@
     var ni = el('img'); ni.src = kuva; ni.alt = ''; ni.width = 42; ni.height = 42;
     nappi.appendChild(ni);
     nappi.appendChild(el('span', '', 'Kysy Bassolta'));
-    nappi.addEventListener('click', avaa);
+    nappi.addEventListener('click', function () { avaa(); });
+    /* Sivun oma «Aloitetaan yhdessä» -nappi (lautapelisivu, rakenna.py). */
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-basso-opas]');
+      if (!t) return;
+      e.preventDefault();
+      avaa(function () { naytaOpas(0); });
+    });
     document.body.appendChild(nappi);
     /* Tila sivun loppuun, ettei kelluva nappi peitä alatunnisteen viimeistä riviä. */
     var tila = el('div'); tila.style.height = '76px'; tila.setAttribute('aria-hidden', 'true');
     document.body.appendChild(tila);
   }
 
-  function avaa() {
-    if (auki) return;
+  function avaa(jalkeen) {
     if (!data) {
       nappi.disabled = true;
       fetch(pohja + 'kysy-basso-' + lang + '.json', { cache: 'no-cache' })
         .then(function (r) { return r.json(); })
-        .then(function (d) { data = d; nappi.disabled = false; teePaneeli(); avaa(); })
+        .then(function (d) { data = d; nappi.disabled = false; teePaneeli(); avaa(jalkeen); })
         .catch(function () { nappi.disabled = false; });
       return;
     }
+    if (typeof jalkeen === 'function') jalkeen();
+    if (auki) return;
     auki = true;
     document.documentElement.classList.add('kb-auki');
     /* ⚠️ Ei hakukenttään puhelimella: näppäimistö peittäisi valmiit kysymykset. */
@@ -220,8 +253,62 @@
   }
   function sulje() {
     auki = false;
+    if (paneeli) paneeli.classList.remove('kb-opastila');
     document.documentElement.classList.remove('kb-auki');
     nappi.focus();
+  }
+
+  /* ---- aloitusopas: yksi vaihe kerrallaan, kuva + lyhyt teksti ----
+     🔵 Marko 7.12.2026: «Voisiko Basso toimia myös sellaisena apurina, joka
+     johdattaa pelin aloituksessa?» ⚠️ Teksti lyhyt (sama syy kuin
+     vastauksissa): lukija on usein jo pelipöydän ääressä. */
+  function naytaOpas(i) {
+    var o = data.opas, v = o.vaiheet[i], n = o.vaiheet.length;
+    paneeli.classList.add('kb-opastila');
+    opasEl.textContent = '';
+    var sis = el('div', 'kb-opas-sisus');
+    if (i > 0) sis.appendChild(el('p', 'kb-opas-askel', o.vaihe + ' ' + i + '/' + (n - 1)));
+    sis.appendChild(el('h3', '', v.otsikko));
+    if (v.kuvat && v.kuvat.length) {
+      var kk = el('div', 'kb-opas-kuvat' + (v.kuvat.length > 1 ? ' kb-opas-kuvat--2' : ''));
+      v.kuvat.forEach(function (k) {
+        var im = el('img'); im.src = pohja + 'kuvat/opas/' + k.src; im.alt = k.alt; im.loading = 'eager';
+        kk.appendChild(im);
+      });
+      sis.appendChild(kk);
+    }
+    var tx = el('p'); tx.innerHTML = v.teksti; sis.appendChild(tx);     // ⚠️ vain omasta JSONista
+    if (v.pieni) sis.appendChild(el('p', 'kb-pieni', v.pieni));
+    if (v.linkki) {
+      var lp = el('p'), a = el('a', '', v.linkki.teksti); a.href = v.linkki.url;
+      if (/^https?:/.test(v.linkki.url)) { a.target = '_blank'; a.rel = 'noopener'; }
+      lp.appendChild(a); sis.appendChild(lp);
+    }
+    if (v.basso) {
+      var b = el('div', 'kb-opas-basso'), bi = el('img');
+      bi.src = pohja + 'kuvat/basso-avatar.webp'; bi.alt = '';
+      b.appendChild(bi); b.appendChild(el('span', '', v.basso)); sis.appendChild(b);
+    }
+    var pis = el('div', 'kb-opas-pisteet');
+    for (var j = 0; j < n; j++) pis.appendChild(el('span', j === i ? 'nyt' : ''));
+    sis.appendChild(pis);
+    opasEl.appendChild(sis);
+
+    var napit = el('div', 'kb-opas-napit');
+    if (i > 0) {
+      var t = el('button', 'kb-opas-taakse', o.edellinen); t.type = 'button';
+      t.addEventListener('click', function () { naytaOpas(i - 1); });
+      napit.appendChild(t);
+    }
+    var e2 = el('button', 'kb-opas-eteen', i === 0 ? o.aloita : (i === n - 1 ? o.lopeta : o.seuraava));
+    e2.type = 'button';
+    e2.addEventListener('click', function () {
+      if (i < n - 1) naytaOpas(i + 1);
+      else { paneeli.classList.remove('kb-opastila'); sulje(); }
+    });
+    napit.appendChild(e2);
+    opasEl.appendChild(napit);
+    sis.scrollTop = 0;
   }
 
   function teePaneeli() {
@@ -266,12 +353,22 @@
       vieritaLoppuun();
     });
     paneeli.appendChild(lomake);
+    if (data.opas) {
+      opasEl = el('div', 'kb-opas');
+      paneeli.appendChild(opasEl);
+    }
     document.body.appendChild(paneeli);
 
     document.addEventListener('keydown', function (e) { if (auki && e.key === 'Escape') sulje(); });
 
     bassoSanoo(data.tervehdys.replace(/</g, '&lt;'));
     var oma = sivunRyhma();
+    if (data.opas && oma !== 'kortti') {
+      var ob = el('button', 'kb-siru kb-siru--opas', data.opas.nappi + ' (lautapeli)');
+      ob.type = 'button';
+      ob.addEventListener('click', function () { naytaOpas(0); });
+      var or = el('div', 'kb-sirut'); or.appendChild(ob); loki.appendChild(or);
+    }
     sirut(null, data.kysymykset.filter(function (k) { return k.ryhma === oma; }).slice(0, 4), true);
   }
 

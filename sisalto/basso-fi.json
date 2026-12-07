@@ -564,5 +564,90 @@
       ]
     }
   ],
-  "tarkemmin": "Kerro tarkemmin"
+  "tarkemmin": "Kerro tarkemmin",
+  "opas": {
+    "_ohje": "Aloitusopas (Marko 7.12.2026: «Voisiko Basso toimia myös sellaisena apurina, joka johdattaa pelin aloituksessa?»). Lyhyet tekstit, yksi vaihe kerrallaan. Kuvat: julkinen/kuvat/opas/ (Markon kuvat ja videoruudut 7.12.2026).",
+    "nappi": "Aloitetaan yhdessä",
+    "seuraava": "Valmis →",
+    "aloita": "Aloitetaan →",
+    "edellinen": "← Takaisin",
+    "lopeta": "Pelaamaan!",
+    "vaihe": "Vaihe",
+    "vaiheet": [
+      {
+        "otsikko": "Pizza Love -lautapeli",
+        "teksti": "Kerää ensimmäisenä <b>10 erilaista</b> pizzanpalaa boksiisi. Pääset pelaamaan muutamassa minuutissa – minä näytän miten.",
+        "kuvat": [
+          {
+            "src": "opas-peli.webp",
+            "alt": "Pizza Love -lautapeli käynnissä: lauta, tornit, kortit ja boksi"
+          }
+        ],
+        "basso": "Pizzaa! Siis… aloitetaan."
+      },
+      {
+        "otsikko": "Tarrat torneihin",
+        "teksti": "Pinoa samanväriset nappulat torneiksi. Kiinnitä täytetarra <b>yhteen</b> nappulaan jokaista väriä ja laita se tornin päällimmäiseksi.",
+        "kuvat": [
+          {
+            "src": "opas-tornit.webp",
+            "alt": "Kymmenen väritornia, tarra päällimmäisessä nappulassa"
+          }
+        ],
+        "pieni": "Tämä tehdään vain kerran. Loput tarrat voi liimata myöhemmin.",
+        "basso": "Yksi tarra riittää – tornit kulkevat aina yhdessä."
+      },
+      {
+        "otsikko": "Boksit kuntoon",
+        "teksti": "Kiinnitä pyöreät kaksipuoliset tarrat boksin kulmien merkityille paikoille ja paina boksin osat tiiviisti yhteen.",
+        "kuvat": [
+          {
+            "src": "opas-osat.webp",
+            "alt": "Boksin osat: pohja, pizzanpalat ja pyöreät tarrat"
+          },
+          {
+            "src": "opas-tarrapaikat.webp",
+            "alt": "Tarrapaikat boksin kulmissa"
+          }
+        ],
+        "pieni": "Tämäkin tehdään vain kerran.",
+        "linkki": {
+          "teksti": "Katso video →",
+          "url": "https://youtube.com/shorts/HE9301owOKI"
+        }
+      },
+      {
+        "otsikko": "Pöytä valmiiksi",
+        "teksti": "Tornit varastoon. Neljä pizzakorttia laudalle, loput pakaksi. Apinakortit pakaksi. Jokaiselle tyhjä boksi ja palat yhteen paikkaan.",
+        "kuvat": [
+          {
+            "src": "opas-aloitus.webp",
+            "alt": "Pelivalmis pöytä: tornit varastossa, neljä pizzakorttia laudalla, korttipakat, palat ja neljä tyhjää boksia"
+          }
+        ],
+        "pieni": "Apinavaakaa ja valkoisia punnuksia ei tarvita.",
+        "basso": "Viimeksi pizzaa syönyt aloittaa. Minä söin äsken."
+      },
+      {
+        "otsikko": "Näin vuoro menee",
+        "teksti": "<b>1.</b> Heitä noppaa ja siirrä täytteitä varaston ja linjaston välillä.<br><b>2.</b> Kun pizzan täytteet ovat linjastolla, valmista pizza ja ota palat boksiisi.<br><b>3.</b> Jos teit pizzan, nosta apinakortti.",
+        "pieni": "Samanväriset nappulat liikkuvat aina yhtenä tornina. Noppa kertoo, montako nappulaa siirretään.",
+        "linkki": {
+          "teksti": "Apinakortit puhelimeen →",
+          "url": "apinakortit.html"
+        }
+      },
+      {
+        "otsikko": "Voittaja on…",
+        "teksti": "…se, joka saa ensimmäisenä boksiinsa <b>10 erilaista</b> palaa. Sydänpizzasta saa lisäksi yhden vapaavalintaisen palan.",
+        "kuvat": [
+          {
+            "src": "opas-boksi-valmis.webp",
+            "alt": "Täysi boksi: kaikki kymmenen palaa paikoillaan"
+          }
+        ],
+        "basso": "Jos jokin mietityttää kesken pelin, kysy minulta!"
+      }
+    ]
+  }
 }
