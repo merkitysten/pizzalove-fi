@@ -1018,13 +1018,27 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
      on ainoa reitti nappaimistolla ja ruudunlukijalla — raahaus tulee
      sen RINNALLE, ei tilalle.
 
-     ⚠️ PITOVIIVE EIKA `touch-action:none`. Palarivi VIERII (28 palaa ei
-     mahdu puhelimen ruudulle), ja `touch-action:none` palan paalla veisi
-     vierityksen juuri siita kohdasta jota sormi koskettaa — eli tekisi
-     listasta kayttokelvottoman korjatakseen sen kayton. Siksi kosketus
-     aloittaa vedon vasta lyhyen pidon jalkeen: sita ennen selain saa
-     vierittaa, ja silloin se lahettaa `pointercancel`in. Hiirella vetoa
-     ei tarvitse odottaa, koska painallus ei ole vierityksen alku. */
+     ⚠️ AKSELILUKITUS, EI PELKKAA PITOA (P75 kohta 2, 7.12.2026). Lista
+     vierii itse, joten `touch-action: none` veisi vierityksen juuri siita
+     kohdasta jota sormi koskettaa. Mutta pelkka pitoviive oli sekin vaarin:
+     lapsi liu'uttaa heti, ja silloin veto peruttiin (ks. luukku 7). Nyt
+     sormella AKSELI ratkaisee — vaakaliike aloittaa vedon heti, pystyliike
+     jatetaan selaimen vieritykseksi (`.pala { touch-action: pan-y }`).
+     ⚠️ TASSA DESIMAALI ON ERI KUIN PAATOKSESSA, JA SYY ON MITATTU.
+     P75 kohta 2 sanoo `pan-x` ja «vaakaliike vierittaa rivia» — se olettaa
+     vaakasuunnassa vierivan karusellin. 📐 Mitattu `kalenteri.css`:sta:
+     `.palarivi` on `flex-wrap: wrap` + `max-height: 250px` +
+     `overflow-y: auto` + `scroll-snap-type: y proximity`, eli lista vierii
+     PYSTYSUUNNASSA. `pan-x` olisi siis sulkenut listan oman vierityksen ja
+     antanut vedon sille akselille jota kukaan ei tarvitse. Akselit ovat
+     siksi toisin pain kuin paatoksessa; mekanismi on sama.
+     ⚠️ JA TASTA JAA YKSI JAANNOS, joka on Markon paatettava: kohteet
+     (`.pizzat`) ovat listan YLAPUOLELLA, joten suoraan ylos liu'uttaminen
+     on sama akseli kuin vieritys — se vierittaa, ei veda. Vaakaveto
+     kaantyy ylos heti kun veto on alkanut. Ks. raportti 59.
+     ⚠️ PITO JAA RINNALLE: paikallaan pidetty sormi aloittaa vedon mihin
+     suuntaan tahansa, myos ylos. Hiirella painallus ei ole vierityksen
+     alku, joten se aloittaa vedon liikkeesta kuten ennen. */
   var PITO = 180, KYNNYS = 6;
   var veto = null, vedettiin = 0;
 
@@ -1087,13 +1101,12 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
       if (!veto) return;
       veto.x = ev.clientX; veto.y = ev.clientY;
       if (!veto.alkoi) {
-        var matka = Math.abs(ev.clientX - veto.alkuX)
-                  + Math.abs(ev.clientY - veto.alkuY);
-        // Hiiri aloittaa liikkeesta; sormi vasta pidon jalkeen, ja jos
-        // sormi lahtee liikkeelle ennen sita, kyse oli vierityksesta.
-        if (veto.hiiri && matka > KYNNYS) aloitaVeto();
-        else if (!veto.hiiri && matka > KYNNYS && veto.ajastin) { paataVeto(); return; }
-        else return;
+        var dx = Math.abs(ev.clientX - veto.alkuX);
+        var dy = Math.abs(ev.clientY - veto.alkuY);
+        if (dx + dy <= KYNNYS) return;
+        // Hiiri: liike riittaa. Sormi: vaaka on veto, pysty on vieritys.
+        if (veto.hiiri || dx > dy) aloitaVeto();
+        else { paataVeto(); return; }
       }
       siirraHaamu(veto.x, veto.y);
       var alla = document.elementFromPoint(veto.x, veto.y);
@@ -1767,15 +1780,20 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
     vieritaNakyviin(valinnat, 'nearest');
   }
 
-  /* ---- raahaus ja napautus, sama kuvio kuin luukussa 4 ----
-     ⚠️ PITOVIIVE EIKA `touch-action:none`: sivu saa vieria sormella,
-     kunnes veto on OIKEASTI alkanut (P60 kohta 4). */
-  var PITO = 180, KYNNYS = 6;
+  /* ---- raahaus ja napautus ----
+     ⚠️ VETO ALKAA HETI KOSKETUKSESTA (P75 kohta 1, 7.12.2026). Tassa luki
+     «PITOVIIVE EIKA touch-action:none», ja se kumottiin samasta syysta kuin
+     luukussa 7: lapsi liu'uttaa heti, ja pitoviive teki liu'uttamisesta
+     sivun vierityksen. Tomaatit eivat ole vierivassa rivissa (`.imurit__lasi`
+     on `position:absolute` ilman omaa vieritysta), joten `touch-action: none`
+     ei vie vierityssuuntaa kenellekaan.
+     ⚠️ EIKA TAMA OLE ENAA «SAMA KUVIO KUIN LUUKUSSA 4»: siella rivi vierii
+     itse, joten siella on akselilukitus eika suora aloitus. */
+  var KYNNYS = 6;
   var veto = null, vedettiin = 0;
 
   function paataVeto() {
     if (!veto) return;
-    if (veto.ajastin) clearTimeout(veto.ajastin);
     if (veto.haamu && veto.haamu.parentNode) {
       veto.haamu.parentNode.removeChild(veto.haamu);
     }
@@ -1812,14 +1830,8 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
       if (n.disabled) return;
       if (veto) paataVeto();
       veto = { t: t, x: ev.clientX, y: ev.clientY,
-               alkuX: ev.clientX, alkuY: ev.clientY, alkoi: false,
-               hiiri: ev.pointerType === 'mouse' };
+               alkuX: ev.clientX, alkuY: ev.clientY, alkoi: false };
       try { n.setPointerCapture(ev.pointerId); } catch (x) {}
-      if (!veto.hiiri) {
-        veto.ajastin = setTimeout(function () {
-          if (veto) { veto.ajastin = null; aloitaVeto(); }
-        }, PITO);
-      }
     });
     n.addEventListener('pointermove', function (ev) {
       if (!veto) return;
@@ -1827,8 +1839,7 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
       if (!veto.alkoi) {
         var matka = Math.abs(ev.clientX - veto.alkuX)
                   + Math.abs(ev.clientY - veto.alkuY);
-        if (veto.hiiri && matka > KYNNYS) aloitaVeto();
-        else if (!veto.hiiri && matka > KYNNYS && veto.ajastin) { paataVeto(); return; }
+        if (matka > KYNNYS) aloitaVeto();     // sormi ja hiiri samalla ehdolla
         else return;
       }
       veto.haamu.style.left = veto.x + 'px';
@@ -1924,8 +1935,8 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
                              ? o.lautaskuva : 'luukku-07-lautanen.webp');
   var YLA_RIVIT = [17, 48, 80];
   var ALA_RIVIT = [14, 39, 61, 85];
-  /* Lukusana vain kuittaukseen («Puuttui neljä päivää»). ⛔ Ei omaa
-     laskuvaihetta eika `tehtava-07-luku-*`-aania (Marko 14.11.). */
+  /* Lukusana vain kuittaukseen («Paperista puuttui neljä päivää»). ⛔ Ei
+     omaa laskuvaihetta eika `tehtava-07-luku-*`-aania (Marko 14.11.). */
   var LUKUSANAT = ['yksi', 'kaksi', 'kolme', 'neljä',
                    'viisi', 'kuusi', 'seitsemän'];
 
@@ -1936,16 +1947,18 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     'Paperin toinen puolikas on jossain Basson lähellä. Etsi se!',
     /* ⚠️ «Liitä paperin palat yhteen», EI «vie puolikas ylapalan alle»
        (Marko 14.11.: «ylapala» ei ole lapsen sana). */
-    'Liitä paperin palat yhteen.',
-    /* ⚠️ VAIHE 4 ON KYSYMYS, EI LASKUVAIHE (Marko 14.16.). Alun arvaus on
-       paattelya; tama vastaus yhdistaa NAKYVAN joukon lukuun. Sama rakenne
-       kuin luukussa 6. ⛔ Ei «Laske seuraava paiva» -nappia. */
-    'Montako päivää puuttui?'
+    'Liitä paperin palat yhteen.'
+    /* ⛔ EI NELJATTA VAIHETTA (P74 kohta 3, Marko 7.12.: «Kysytäänkö luukun
+       aikana siis samaa asiaa kaksi kertaa?»). Sama kysymys esitettiin
+       vaiheessa 1 ja uudelleen lopussa; nyt lapsi vastaa KERRAN ja paperi
+       testaa vastauksen. `aanet/luukku-07/tehtava-07-4.m4a` jaa repoon
+       muttei soi: `ohje()` johtaa aanen nimen vaiheesta, joten neljannen
+       ohjeen poisto riittaa — ⛔ ala lisaa tahan riviin uutta kysymysta. */
   ];
 
   var puuttuvat = o.kaikki.slice(o.nakyvat.length);
   var vaihe = 0;
-  var arvaus = null;
+  var vastaus = null;                    // lapsen oma luku, vaiheesta 1
 
   function ohje() {
     kerro(palaute, OHJEET[vaihe]);
@@ -1978,30 +1991,26 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
   paperi.appendChild(pala(o.nakyvat, YLA_KUVA, YLA_RIVIT, 'yla'));
   paikka.appendChild(paperi);
 
-  /* ---- vaihe 1: arvaus ---- */
+  /* ---- vaihe 1: lapsen vastaus, ja se kysytaan VAIN TASSA ----
+     ⚠️ YKSI VALINTARIVI KOKO LUUKUSSA (P74 kohta 5). Rivi palasi ennen
+     nakyviin palojen liityttya, ja silloin luukku kysyi saman asian
+     kahdesti. */
   var valinnat = e('div', 'valinnat');
   o.valinnat.forEach(function (luku) {
     var n = e('button', 'valinta', String(luku));
     n.type = 'button';
     n.addEventListener('click', function () {
-      /* ⚠️ SAMA VALINTARIVI KAHDESSA VAIHEESSA: alun arvaus (vaihe 0) ja
-         lopun vastaus (vaihe 3). Muissa vaiheissa rivi on piilossa. */
-      if (vaihe !== 0 && vaihe !== 3) return;
+      if (vaihe !== 0) return;
       Array.prototype.slice.call(valinnat.children).forEach(function (x) {
         x.classList.remove('valinta--valittu');
       });
       n.classList.add('valinta--valittu');
-      if (vaihe === 3) {
-        vaihe = 4;
-        valinnat.style.display = 'none';
-        valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
-               + ' päivää. Sinä arvasit ' + arvaus + '.');
-        return;
-      }
-      arvaus = luku;
-      /* ⛔ EI «oikein» EIKA «vaarin» (P64 kohta 2): arvaus tarkistetaan
-         laskemalla, ja lapsi nakee tuloksen itse vaiheessa 4. */
-      kerro(palaute, 'Arvasit ' + luku + '. Tarkistetaan!');
+      vastaus = luku;
+      /* ⛔ EI «oikein» EIKA «vaarin» (P64 kohta 2), JA ⛔ EI SANAA
+         «ARVATA» MISSAAN MUODOSSA (P74 kohta 4, Marko 7.12.: «ei puhuta
+         arvaamisesta… Se on tavallaan hypoteesi, jota sitten lahdetaan
+         testaamaan.»). Lapsen luku on hypoteesi, ja paperi testaa sen. */
+      kerro(palaute, 'Vastasit ' + luku + '. Tarkistetaan!');
       valinnat.style.display = 'none';
       vaihe = 1;
       setTimeout(function () {
@@ -2064,36 +2073,42 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
      kohteeseen, tassa esineella on vain yksi tekeminen. Siksi oma, pienempi
      apuri — ⛔ ala yhdista luukun 6 vetoon, jonka haamu ja osumatesti
      ratkaisevat eri kysymyksen.
-     ⚠️ PITOVIIVE EIKA `touch-action:none`: sivu saa vieria sormella,
-     kunnes veto on OIKEASTI alkanut (P60 kohta 4). */
-  var PITO = 180, KYNNYS = 6;
+     ⚠️ VETO ALKAA HETI KOSKETUKSESTA, EI PIDON JALKEEN (P75 kohta 1,
+     7.12.2026). Tassa luki «PITOVIIVE EIKA touch-action:none: sivu saa
+     vieria sormella» (P60 kohta 4), ja se **kumottiin**: pitoviive oli
+     180 ms, ja jos sormi liikkui yli 6 px sita ennen, veto peruttiin ja
+     selain vieritti sivua. 📐 Lapsi liu'uttaa heti, joten mitaan ei
+     tapahtunut — testaaja 7.12.: «Kesti hiukan, miten ymmarran yhdistaa
+     paperit», ja Marko: lapsi «koitti liu'uttaa». Hiirella veto alkoi heti,
+     joten vika ei nakynyt tietokoneella eika testiselaimessa.
+     ⚠️ JA SIKSI `touch-action: none` NAILLE KAHDELLE ESINEELLE
+     (`kalenteri.css`): ne eivat ole vierivassa rivissa, ja sivua voi
+     vierittaa muualta. ⛔ Ala palauta pitoa talle esineelle: sivun
+     vieritys ei ole sen varassa.
+     ⚠️ Kynnys 6 px jaa: se erottaa napautuksen vedosta, eika se ole pito.
+     Napautus toimii kuten ennen (`click`-haara alla). */
+  var KYNNYS = 6;
   function vedaTaiNapauta(el, teko) {
     var v = null, vedettiin = 0;
     function lopeta() {
       if (!v) return;
-      if (v.ajastin) clearTimeout(v.ajastin);
       el.classList.remove('vedossa');
       el.style.transform = '';
       v = null;
     }
     el.addEventListener('pointerdown', function (ev) {
       if (el.disabled) return;
-      v = { x: ev.clientX, y: ev.clientY, alkoi: false,
-            hiiri: ev.pointerType === 'mouse' };
+      v = { x: ev.clientX, y: ev.clientY, alkoi: false };
       try { el.setPointerCapture(ev.pointerId); } catch (x) {}
-      if (!v.hiiri) {
-        v.ajastin = setTimeout(function () {
-          if (v) { v.ajastin = null; v.alkoi = true; el.classList.add('vedossa'); }
-        }, PITO);
-      }
     });
     el.addEventListener('pointermove', function (ev) {
       if (!v) return;
       var dx = ev.clientX - v.x, dy = ev.clientY - v.y;
       var matka = Math.abs(dx) + Math.abs(dy);
+      /* ⚠️ SAMA EHTO SORMELLE JA HIIRELLE (P75): liike aloittaa vedon,
+         kumpi tahansa osoitin on kyseessa. */
       if (!v.alkoi) {
-        if (v.hiiri && matka > KYNNYS) { v.alkoi = true; el.classList.add('vedossa'); }
-        else if (!v.hiiri && matka > KYNNYS && v.ajastin) { lopeta(); return; }
+        if (matka > KYNNYS) { v.alkoi = true; el.classList.add('vedossa'); }
         else return;
       }
       el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
@@ -2165,13 +2180,14 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
        talla rivilla tehtava VIELA JATKUU loppukysymyksella. Kavely huusi
        siita heti: «hahmon vastaus katosi tiivistykseen». */
     kerro(palaute, 'Palat sopivat yhteen.');
+    /* ⚠️ TEHTAVA PAATTYY TAHAN (P74 kohta 3). Kuittaus kertoo lapsen oman
+       vastauksen ja sen minka paperi nyttemmin nayttaa — ⛔ ei
+       oikein/vaarin-arviota, eika valintarivin paluuta. Viive on
+       lukuaikaa: «Palat sopivat yhteen» ehtii nakyviin ennen kuittausta,
+       joka paattaa vuoron. */
     setTimeout(function () {
-      Array.prototype.slice.call(valinnat.children).forEach(function (x) {
-        x.classList.remove('valinta--valittu');
-      });
-      valinnat.style.display = '';
-      ohje();
-      vieritaNakyviin(valinnat, 'nearest');
+      valmis('Vastasit ' + vastaus + '. Paperista puuttui '
+             + LUKUSANAT[puuttuvat.length - 1] + ' päivää.');
     }, 1200);
   }
   vedaTaiNapauta(alapala, liitaPalat);

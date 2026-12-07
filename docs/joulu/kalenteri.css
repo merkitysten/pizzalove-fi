@@ -1115,8 +1115,13 @@ body{
   background:#fffaf2;border:1px solid #f0e4d2;border-radius:12px}
 .pizzat{position:sticky;top:0;z-index:2;background:#fff7ef;padding:6px 0 8px;
   display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* ⚠️ `pan-y` ON AKSELILUKITUS (P75 kohta 2): pystysuunta on listan oma
+   vieritys, vaakasuunta jaa vedolle ja alkaa heti ilman pitoa. ⛔ Ei
+   `none`: se sulkisi listan vierityksen juuri palan kohdalta, eika 28
+   palaa mahdu ruudulle. ⛔ Eika `pan-x`, vaikka paatos sanoo niin:
+   `.palarivi` vierii `overflow-y`:lla, ei vaakasuunnassa. */
 .pala{border:0;background:none;padding:3px;cursor:pointer;line-height:0;
-  scroll-snap-align:start;
+  scroll-snap-align:start;touch-action:pan-y;
   border-radius:12px;transition:transform .15s ease, filter .15s ease;
   transform:rotate(var(--pala-kierto, 0deg));filter:var(--pala-reuna)}
 .pala:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
@@ -1322,14 +1327,18 @@ body{
 @media (min-width: 560px){ .laatikko{margin-left:0;margin-right:0} }
 .laatikko--pois{opacity:0;transform:scale(.96)}
 .laatikko__kuva{display:block;width:100%;height:auto;border-radius:12px}
+/* ⚠️ `none` EIKA `manipulation` (P75 kohta 1): `manipulation` sallii
+   panoroinnin, joten sormen liu'utus oli sivun vieritysta eika vetoa —
+   ja veto alkoi vasta 180 ms:n pidon jalkeen. Nyt veto alkaa heti.
+   Molemmat esineet ovat laatikon kannella, joka ei vieri itse. */
 .laatikko__paperi{position:absolute;left:27%;top:37%;width:31%;
   aspect-ratio:700/556;border:0;padding:0;background:transparent;
-  cursor:pointer;touch-action:manipulation;
+  cursor:pointer;touch-action:none;
   transition:filter .2s ease, transform .2s ease}
 .laatikko__paperi--esilla{filter:drop-shadow(0 0 7px rgba(255,236,190,.95))}
 .laatikko__lautanen{position:absolute;left:30%;top:43%;width:25%;
   aspect-ratio:400/381;border:0;padding:0;background:transparent;
-  cursor:pointer;touch-action:manipulation;
+  cursor:pointer;touch-action:none;
   transition:transform .45s ease, opacity .45s ease}
 .laatikko__lautanen img{display:block;width:100%;height:auto;pointer-events:none}
 .laatikko__lautanen--sivuun{transform:translate(52%,12%) rotate(9deg)}
@@ -1391,8 +1400,10 @@ body{
    aikaan etta nappi ON vahintaan 36 px. Kaksi kommenttia, kaksi eri
    vastausta samaan kysymykseen; mitattu arvo oli 23,6 x 35,2 px, eli
    ylempi oli vaate eika mittaus. Ks. 45_P62_tehty_Codelta.md. */
+/* ⚠️ `touch-action: none` (P75 kohta 1): veto alkaa heti kosketuksesta.
+   Sailio ei vieri itse, ja sivua voi vierittaa sen ulkopuolelta. */
 .tomaatti{position:relative;width:25%;height:50%;border:0;padding:0;
-  background:transparent;
+  background:transparent;touch-action:none;
   display:flex;align-items:center;justify-content:center;
   line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
   transition:transform .35s ease, opacity .35s ease}

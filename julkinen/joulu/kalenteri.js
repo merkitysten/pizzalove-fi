@@ -3385,7 +3385,7 @@ function koeAjo() {
     /* ⚠️ HILJAINEN OHITUS ON OMA VIKANSA (sama kuvio kuin yllä). */
     vaite(luukku7Mitattu, 'luukun 7 kantta ei mitattu kertaakaan (P64)');
     vaite(luukku7LaskuMitattu, 'luukun 7 liitosta ei mitattu kertaakaan (P64)');
-    vaite(luukku7LoppuMitattu, 'luukun 7 loppukysymystä ei mitattu kertaakaan (P64)');
+    vaite(luukku7LoppuMitattu, 'luukun 7 kuittausta ei mitattu kertaakaan (P74)');
     vaite(imuritMitattu, 'luukun 6 säiliöitä ei mitattu kertaakaan (P62)');
     vaite(imuritKiintioMitattu, 'luukun 6 kiintiötä ei mitattu kertaakaan (P62)');
     /* P68 kohta 2: estetty toisto ei saa nayttaa puuttuvalta tiedostolta. */
@@ -4693,10 +4693,10 @@ function koeAjo() {
        joten kapeampi tai eri tavalla keskitetty alapala nayttaa silta kuin
        lappu olisi revitty kahdesta eri paperista — eika se kaada mitaan.
        Rako saa olla 0–4 px; negatiivinen tarkoittaa paallekkain. */
-    /* ⚠️ KUITTAUS KERTOO MOLEMMAT LUVUT (P64 kohta 5): mita puuttui ja
-       mita lapsi arvasi. Se kirjoitetaan vuoroon vasta 1,6 s palojen
-       liittymisen jalkeen, eli haara on jo ohi — siksi tama luetaan
-       jokaisella askeleella eika tehtavahaarassa. */
+    /* ⚠️ KUITTAUS KERTOO MOLEMMAT LUVUT (P74 kohta 3): lapsen oman
+       vastauksen ja sen minka paperi nayttaa. Se kirjoitetaan vuoroon vasta
+       1,2 s palojen liittymisen jalkeen, eli haara on jo ohi — siksi tama
+       luetaan jokaisella askeleella eika tehtavahaarassa. */
     var arkit = sisus.querySelectorAll('.paperi__arkki');
     if (arkit.length >= 2 && !nyky.paperiLiitosMitattu) {
       nyky.paperiLiitosMitattu = true;
@@ -4893,6 +4893,38 @@ function koeAjo() {
             }));
           };
           var haamu = function () { return !!document.querySelector('.pala-haamu'); };
+          /* ⚠️ SORMELLA AKSELI RATKAISEE (P75 kohta 2). Alla oleva veto
+             mitataan HIIRELLÄ, ja hiiri ei ole koskaan odottanut pitoa —
+             joten ilman tätä lohkoa sormen reitti jäi mittaamatta, ja juuri
+             se oli rikki: veto alkoi vasta 180 ms:n pidon jälkeen.
+             ⚠️ AKSELIT OVAT TOISIN PÄIN KUIN PÄÄTÖKSESSÄ, ja syy on
+             mitattu: `.palarivi` vierii `overflow-y`:llä, joten pysty on
+             listan vieritys ja vaaka jää vedolle. Ks. `tehtavat.js`,
+             luukku 4. */
+          var sosoitin = function (tyyppi, x, y) {
+            pala0.dispatchEvent(new PointerEvent(tyyppi, {
+              clientX: x, clientY: y, bubbles: true, cancelable: true,
+              pointerId: 3, pointerType: 'touch'
+            }));
+          };
+          vaite(getComputedStyle(pala0).touchAction === 'pan-y',
+                'luukku 4: palan touch-action on «'
+                + getComputedStyle(pala0).touchAction + '», ei «pan-y» — '
+                + 'akselilukitus puuttuu');
+          var kx4 = lr.left + lr.width / 2, ky4 = lr.top + lr.height / 2;
+          sosoitin('pointerdown', kx4, ky4);
+          sosoitin('pointermove', kx4, ky4 - 30);        // pysty = vieritys
+          vaite(!haamu(),
+                'luukku 4: pystysuora veto sormella aloitti raahauksen — '
+                + 'palariviä ei voi enää vierittää');
+          sosoitin('pointercancel', kx4, ky4 - 30);
+          sosoitin('pointerdown', kx4, ky4);
+          sosoitin('pointermove', kx4 + 30, ky4);        // vaaka = veto heti
+          vaite(haamu(),
+                'luukku 4: vaakasuora veto sormella ei alkanut heti — '
+                + 'pitoviive on palannut');
+          sosoitin('pointercancel', kx4 + 30, ky4);
+          vaite(!haamu(), 'luukku 4: peruttu veto jätti haamun ruudulle');
           var ennenPaloja = palat.length;
           vosoitin('pointerdown', lr.left + lr.width / 2, lr.top + lr.height / 2);
           /* ⚠️ MITTAA LIIKE, EI PAINALLUSTA — sama oppi kuin luukussa 8.
@@ -5873,10 +5905,10 @@ function koeAjo() {
             kokonaan tekemättä, ja koe oli vihreä** — se nimittäin oli
             päässyt tarinan loppuun.
        Siksi haara ottaa luukun heti kun laatikko on DOMissa, antaa
-       arvauksen itse ja ODOTTAA laatikkoa. Hiljaisen ohituksen vartija
+       vastauksen itse ja ODOTTAA laatikkoa. Hiljaisen ohituksen vartija
        (`luukku7Mitattu`) on tämän rivin pari: se huusi juuri tämän. */
     /* ⚠️ HAARA PITÄÄ LUUKUN, KUNNES VUORO ON OIKEASTI TEHTY. Kuittaus
-       tulee 1,6 s palojen liittymisen jälkeen, ja laatikko katoaa jo
+       tulee 1,2 s palojen liittymisen jälkeen, ja laatikko katoaa jo
        0,5 s:ssa. Siinä välissä ketju valui loppuun ja kävelijä painoi
        **«Ohita tehtävä»** — tehtävä oli tehty, mutta tarinaan kirjattiin
        `kuittausApu` («Poksi löysi paperin toisen puolikkaan»), eli lapsi
@@ -5885,42 +5917,55 @@ function koeAjo() {
        ei yleinen. */
     else if (sisus.querySelector('.laatikko') || luukku7Kesken) {
       var kaappi = sisus.querySelector('.laatikko');
-      /* Vaihe 1: arvaus. Valinnat katoavat näkyvistä heti vastauksen
-         jälkeen, joten tämä haara ajautuu tasan kerran. */
+      /* Vaihe 1: lapsen vastaus. Valinnat katoavat näkyvistä heti, joten
+         tämä haara ajautuu tasan kerran. */
       if (kaappi && kaappi.offsetParent === null) {
-        var arvaukset = uudet('.valinta');
-        if (arvaukset.length) {
-          arvaukset[3].click();          // «4» — oikea luku, lapsen arvaus
+        var vastaukset = uudet('.valinta');
+        if (vastaukset.length) {
+          vastaukset[3].click();          // «4» — lapsen oma vastaus
+          /* ⚠️ «Vastasit», EI «Arvasit» (P74 kohta 1). Lapsen luku on
+             hypoteesi, jonka paperi testaa. */
           vaite((sisus.querySelector('.palaute') || {}).textContent
-                  .indexOf('Arvasit') >= 0,
-                'luukku ' + paiva + ': arvaus ei saanut kuittausta «Arvasit N.»');
+                  .indexOf('Vastasit') >= 0,
+                'luukku ' + paiva + ': vastaus ei saanut kuittausta «Vastasit N.»');
         }
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 400);
         return;                          // odota laatikkoa
       }
       if (!kaappi && luukku7Kesken) {
-        /* ⚠️ VAIHE 4 ON KYSYMYS (Marko 14.16.): palojen liityttyä sama
-           valintarivi palaa näkyviin, ja lapsi vastaa «Montako päivää
-           puuttui?». Kävelijä vastaa sen itse — muuten ketju valuisi
-           loppuun ja ohitus veisi tehtävän. */
-        var loppuValinnat = uudet('.valinta');
-        if (loppuValinnat.length) {
-          if (!luukku7LoppuMitattu) {
-            luukku7LoppuMitattu = true;
-            vaite(loppuValinnat.length === 7,
-                  'luukku ' + paiva + ': lopussa ei ole 7 valintaa vaan '
-                  + loppuValinnat.length);
-            vaite((sisus.querySelector('.palaute') || {}).textContent
-                    .indexOf('Montako päivää puuttui') >= 0,
-                  'luukku ' + paiva + ': lopun kysymystä ei esitetty');
-          }
-          loppuValinnat[3].click();
-        }
-        else if (luukku7Kesken.classList.contains('vuoro--tehty')) {
+        /* ⚠️ TEHTÄVÄ PÄÄTTYY KUITTAUKSEEN, EI TOISEEN KYSYMYKSEEN (P74
+           kohta 3). Tässä luki «VAIHE 4 ON KYSYMYS (Marko 14.16.)» ja
+           kävelijä vastasi saman kysymyksen uudelleen — se oli juuri se
+           kahdennus jonka Marko 7.12. huomasi: «Kysytäänkö luukun aikana
+           siis samaa asiaa kaksi kertaa?»
+           ⚠️ HAARA PITÄÄ LUUKUN, KUNNES VUORO ON TEHTY: kuittaus tulee
+           1,2 s palojen liittymisen jälkeen, ja ilman tätä ketju valuisi
+           loppuun ja kävelijä painaisi «Ohita tehtävä». */
+        if (luukku7Kesken.classList.contains('vuoro--tehty')) {
+          luukku7LoppuMitattu = true;
+          /* ⛔ EI TOISTA VALINTARIVIÄ (P74 kohta 5). Rivi on DOMissa yhä
+             (`display:none`), joten ehto on NÄKYVYYS: `uudet()` suodattaa
+             piilotetut pois.
+             ⚠️ TÄMÄ LUETAAN VASTA KUN VUORO ON TEHTY, EI HETI. 📐 Rivi
+             ilmestyisi samalla 1,2 s:n ajastimella kuin kuittaus, ja
+             kävelijän askel tulee 300 ms:n välein — heti luettuna väite
+             olisi vihreä myös silloin kun rivi palaa, eli sokea juuri
+             sille mutaatiolle jota vastaan se on. */
+          vaite(uudet('.valinta').length === 0,
+                'luukku ' + paiva + ': valintarivi palasi näkyviin — sama '
+                + 'kysymys kysytään kahdesti');
           var t7 = luukku7Kesken.textContent;
-          vaite(/Puuttui nelj/.test(t7) && /arvasit\s*\d/.test(t7),
-                'luukku 7: kuittaus ei kerro sekä puuttuneita päiviä että '
-                + 'arvausta | nähty: ' + t7.replace(/\s+/g, ' ').slice(-120));
+          vaite(/Vastasit\s*4/.test(t7) && /puuttui nelj/i.test(t7),
+                'luukku 7: kuittaus ei kerro sekä lapsen vastausta että '
+                + 'paperista puuttuneita päiviä | nähty: '
+                + t7.replace(/\s+/g, ' ').slice(-120));
+          /* ⛔ SANA «ARVATA» EI ESIINNY LUUKUSSA MISSÄÄN MUODOSSA (P74
+             kohta 4). Luetaan koko luukun teksti, ei vain kuittaus: ohje,
+             palaute ja vuorot ovat kaikki lapsen nähtävissä. */
+          vaite(!/arva/i.test(sisus.innerText || ''),
+                'luukku 7: sana «arvata» esiintyy luukun tekstissä: '
+                + (((sisus.innerText || '').match(/[^.!?]*arva[^.!?]*/i)
+                    || [''])[0]).trim().slice(0, 90));
           luukku7Kesken = null;
         }
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
@@ -5949,23 +5994,53 @@ function koeAjo() {
               'luukku ' + paiva + ': lautanen ei jätä paperin revittyä reunaa näkyviin');
         vaite(rL.bottom > rP.top && rL.left < rP.right && rL.right > rP.left,
               'luukku ' + paiva + ': lautanen ei ole paperin päällä');
-        /* ⚠️ SORMI SAA VIERITTÄÄ (P60 kohta 4): painallus ei aloita vetoa. */
+        /* ⚠️ VETO ALKAA ENSIMMÄISESTÄ LIIKKEESTÄ, ILMAN PITOA (P75 kohdat
+           1 ja 4). Tässä luki «SORMI SAA VIERITTÄÄ (P60 kohta 4): painallus
+           ei aloita vetoa», ja se väite oli vihreä juuri siitä viasta jonka
+           lapsi kohtasi: liu'utus vieritti sivua eikä vetänyt mitään.
+           ⚠️ MITTAA SORMELLA, EI HIIRELLÄ: hiirellä veto alkoi liikkeestä
+           myös ennen korjausta, joten `pointerType: 'mouse'` olisi vihreä
+           rikotullakin koodilla.
+           ⚠️ JA `touch-action` ON OSA VÄITETTÄ: ilman sitä selain ottaa
+           eleen panorointina, eikä `pointermove` tule lainkaan — JS näyttäisi
+           oikealta ja puhelin käyttäytyisi väärin. */
+        vaite(getComputedStyle(lautanen).touchAction === 'none',
+              'luukku ' + paiva + ': lautasen touch-action on «'
+              + getComputedStyle(lautanen).touchAction
+              + '», ei «none» — selain saa eleen eikä veto ala');
         lautanen.dispatchEvent(new PointerEvent('pointerdown',
           { bubbles: true, clientX: rL.left + 4, clientY: rL.top + 4,
             pointerType: 'touch', pointerId: 9 }));
         vaite(!lautanen.classList.contains('vedossa'),
-              'luukku ' + paiva + ': painallus aloitti vedon heti, eikä sormi voi vierittää');
+              'luukku ' + paiva + ': pelkkä painallus merkittiin vedoksi — '
+              + 'napautuksen kynnys on kadonnut');
+        lautanen.dispatchEvent(new PointerEvent('pointermove',
+          { bubbles: true, clientX: rL.left + 18, clientY: rL.top + 6,
+            pointerType: 'touch', pointerId: 9 }));
+        vaite(lautanen.classList.contains('vedossa'),
+              'luukku ' + paiva + ': sormen liike ei aloittanut vetoa heti — '
+              + 'pitoviive on palannut');
         lautanen.dispatchEvent(new PointerEvent('pointercancel',
           { bubbles: true, pointerType: 'touch', pointerId: 9 }));
         /* ⛔ Ei heilahdusta heti: vihje tulee vasta 10 s:n kuluttua. */
         vaite(!lautanen.classList.contains('laatikko__lautanen--heilahdus'),
               'luukku ' + paiva + ': lautanen heilahtaa heti, ei 10 s:n jälkeen');
       }
-      /* ⚠️ PITKAHKO PAINALLUS ON OMA TAPAUKSENSA, EIKA `.click()` NAE SITA.
-         📐 Mitattu 6.12.2026: `vedettiin`-salpa asetettiin aina kun pito
-         (180 ms) oli ylittynyt, myos ilman liiketta — jolloin painallus oli
-         liian pitka napautukseksi ja liian lyhyt vedoksi, eika mitaan
-         tapahtunut. Lapsen sormi viipyy helposti 200 ms.
+      /* ⚠️ PIENI VETO ON OMA TAPAUKSENSA, EIKA `.click()` NAE SITA.
+         📐 Mitattu 6.12.2026: `vedettiin`-salpa asetettiin aina kun veto oli
+         alkanut, myos silloin kun sormi ei paassyt 24 px:n paahan — jolloin
+         ele oli liian pitka napautukseksi (`click` torjuttiin 400 ms:n
+         salvalla) ja liian lyhyt vedoksi, eika mitaan tapahtunut. Juuri se
+         oire josta Marko on kirjoittanut moneen kertaan: «nappi ei tee
+         mitaan».
+         ⚠️ LIIKE ON 12 px, EI 3 px (P75, 7.12.2026). Kun pitoviive
+         poistettiin, veto alkaa 6 px:n kynnyksesta — ja 3 px:n ele ei enaa
+         aloita vetoa lainkaan, joten `pointerup` palaa ennen salpariviä.
+         📐 Mitattu: mutaatio «pitkahko painallus jaa kahden tuolin valiin»
+         SELVISI taman jalkeen, eli vaite oli vihrea mutta ei enaa koskenut
+         sita koodia jota se vartioi. 12 px on vedon ja teon kynnysten
+         valissa (6 < 12 < 24): veto ALKAA mutta ei tee mitaan, joten
+         napautuksen on toimittava.
          ⚠️ Selain lahettaa `click`in itse `pointerup`in jalkeen, kun liike
          on pieni; synteettinen `pointerup` ei tee sita, joten koe lahettaa
          sen kasin — muuten mitattaisiin eri tapahtumasarjaa kuin lapsella. */
@@ -5978,16 +6053,18 @@ function koeAjo() {
             pointerType: 'touch', pointerId: 11 }));
         setTimeout(function () {
           lautanen.dispatchEvent(new PointerEvent('pointermove',
-            { bubbles: true, clientX: px + 3, clientY: py + 2,
+            { bubbles: true, clientX: px + 8, clientY: py + 4,
               pointerType: 'touch', pointerId: 11 }));
+          vaite(lautanen.classList.contains('vedossa'),
+                'luukku ' + paiva + ': 12 px:n liike ei aloittanut vetoa — '
+                + 'kynnys on kasvanut tai pitoviive on palannut');
           lautanen.dispatchEvent(new PointerEvent('pointerup',
-            { bubbles: true, clientX: px + 3, clientY: py + 2,
+            { bubbles: true, clientX: px + 8, clientY: py + 4,
               pointerType: 'touch', pointerId: 11 }));
           lautanen.dispatchEvent(new MouseEvent('click', { bubbles: true }));
           vaite(lautanen.disabled,
-                'luukku ' + paiva + ': pitkahko painallus ilman liiketta ei '
-                + 'nostanut lautasta — liian pitka napautukseksi ja liian '
-                + 'lyhyt vedoksi');
+                'luukku ' + paiva + ': pieni veto ei nostanut lautasta — '
+                + 'liian pitkä napautukseksi ja liian lyhyt vedoksi');
           if (!lautanen.disabled) lautanen.click();
           setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
         }, 260);
@@ -5995,7 +6072,35 @@ function koeAjo() {
       }
       if (lautanen && !lautanen.disabled) { lautanen.click(); }
       else if (apala && !apala.disabled) {
-        apala.click();
+        /* ⚠️ TOINEN ESINE VEDETÄÄN SORMELLA (P75 kohta 4). Lautanen
+           nostettiin napautuksella (pitkähkö painallus yllä), joten tämä on
+           se kohta jossa oikea liu'utus mitataan päästä päähän: painallus,
+           liike yli 24 px, ylösnosto — ja teko tapahtuu VEDOSTA.
+           ⛔ Ei `.click()`: se mittaisi napautuksen kahdesti eikä vetoa
+           kertaakaan, ja juuri siksi vika pääsi lapselle asti. */
+        var ra7 = apala.getBoundingClientRect();
+        var ax7 = ra7.left + ra7.width / 2, ay7 = ra7.top + ra7.height / 2;
+        vaite(getComputedStyle(apala).touchAction === 'none',
+              'luukku ' + paiva + ': alapalan touch-action on «'
+              + getComputedStyle(apala).touchAction + '», ei «none»');
+        apala.dispatchEvent(new PointerEvent('pointerdown',
+          { bubbles: true, clientX: ax7, clientY: ay7,
+            pointerType: 'touch', pointerId: 13 }));
+        apala.dispatchEvent(new PointerEvent('pointermove',
+          { bubbles: true, clientX: ax7 - 10, clientY: ay7 - 8,
+            pointerType: 'touch', pointerId: 13 }));
+        vaite(apala.classList.contains('vedossa'),
+              'luukku ' + paiva + ': alapalan veto ei alkanut ensimmäisestä '
+              + 'liikkeestä — pitoviive on palannut');
+        apala.dispatchEvent(new PointerEvent('pointermove',
+          { bubbles: true, clientX: ax7 - 30, clientY: ay7 - 26,
+            pointerType: 'touch', pointerId: 13 }));
+        apala.dispatchEvent(new PointerEvent('pointerup',
+          { bubbles: true, clientX: ax7 - 30, clientY: ay7 - 26,
+            pointerType: 'touch', pointerId: 13 }));
+        vaite(apala.disabled,
+              'luukku ' + paiva + ': sormella vetäminen ei liittänyt paloja');
+        if (!apala.disabled) apala.click();   // ei jumiuteta kävelyä
         /* ⚠️ PÄIVÄT TULEVAT PALOJEN MUKANA, EI OMASSA LASKUVAIHEESSA
            (Marko 14.11.2026). Rakensin ensin erillisen laskuvaiheen P64:n
            vanhan sanamuodon mukaan; tämä väite vartioi uutta. */
@@ -6112,21 +6217,36 @@ function koeAjo() {
         var valImu = (lasiPun.closest('.vuoro') || sisus).querySelector('.valinnat');
         vaite(valImu && valImu.style.display === 'none',
               'luukku ' + paiva + ': vastausvalinnat näkyvät jo ennen siirtoja');
-        /* ⚠️ SORMI SAA VIERITTÄÄ: PAINALLUS EI ALOITA VETOA (P60 kohta 4).
-           Veto alkaa vasta 180 ms:n pidon jälkeen, joten heti painalluksen
-           jälkeen ei ole haamua eikä vedossa olevaa tomaattia. ⚠️ Tämä on
-           oma väitteensä, koska kävely siirtää tomaatit napautuksella —
-           ilman tätä painalluksen hetki jäi kokonaan mittaamatta. */
+        /* ⚠️ VETO ALKAA ENSIMMÄISESTÄ LIIKKEESTÄ, ILMAN PITOA (P75 kohdat
+           1 ja 4). Tässä luki «SORMI SAA VIERITTÄÄ: PAINALLUS EI ALOITA
+           VETOA (P60 kohta 4)» ja väite oli vihreä — samalla kun lapsen
+           liu'utus vieritti sivua eikä siirtänyt tomaattia.
+           ⚠️ Kävely siirtää tomaatit hiirellä (`raahaa`), joten tämä on se
+           ainoa kohta jossa SORMEN veto mitataan luukussa 6. */
         var sormi = lasiPun.querySelector('.tomaatti');
         var rSo = sormi.getBoundingClientRect();
+        vaite(getComputedStyle(sormi).touchAction === 'none',
+              'luukku ' + paiva + ': tomaatin touch-action on «'
+              + getComputedStyle(sormi).touchAction
+              + '», ei «none» — selain saa eleen eikä veto ala');
         sormi.dispatchEvent(new PointerEvent('pointerdown',
           { bubbles: true, clientX: rSo.left + 4, clientY: rSo.top + 4,
             pointerType: 'touch', pointerId: 7 }));
         vaite(!document.querySelector('.tomaatti-haamu')
               && !sormi.classList.contains('tomaatti--vedossa'),
-              'luukku ' + paiva + ': painallus aloitti vedon heti, eikä sormi voi vierittää');
+              'luukku ' + paiva + ': pelkkä painallus aloitti vedon — '
+              + 'napautuksen kynnys on kadonnut');
+        sormi.dispatchEvent(new PointerEvent('pointermove',
+          { bubbles: true, clientX: rSo.left + 22, clientY: rSo.top + 10,
+            pointerType: 'touch', pointerId: 7 }));
+        vaite(!!document.querySelector('.tomaatti-haamu')
+              && sormi.classList.contains('tomaatti--vedossa'),
+              'luukku ' + paiva + ': sormen liike ei aloittanut vetoa heti — '
+              + 'pitoviive on palannut');
         sormi.dispatchEvent(new PointerEvent('pointercancel',
           { bubbles: true, pointerType: 'touch', pointerId: 7 }));
+        vaite(!document.querySelector('.tomaatti-haamu'),
+              'luukku ' + paiva + ': peruttu veto jätti haamun ruudulle');
         /* ⚠️ OIKEA SÄILIÖ, VÄÄRÄ VUORO (P62 kohta 3). Raahaus siniseen
            keltaisen vuorolla ei siirrä mitään, ja palaute toistaa sen
            ohjeen joka on juuri nyt voimassa — ⛔ ei moitetta: lapsi ei

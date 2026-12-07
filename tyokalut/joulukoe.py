@@ -375,6 +375,69 @@ def jono_itsetesti():
     return virheet
 
 
+# ------------------------------------------------------- P74 · yksi kysymys
+# ⚠️ TAMA ON STAATTINEN SAANTO, KOSKA AJANHETKEA EI VOI MITATA.
+# 📐 Mitattu 7.12.2026: mutaatio, joka palauttaa luukun 7 valintarivin
+# nakyviin juuri ennen kuittausta, EI nakynyt kavelyssa. Rivi ilmestyy ja
+# vuoro paattyy samalla tikilla, ja valmistuva vuoro tiivistaa tehtavan
+# pois DOMista — joten se 300 ms:n askel, jolla rivi olisi nakyvissa, ei
+# ole olemassa. Selainvaite oli vihrea mutantilla.
+# ⚠️ Saanto on siis «rivia ei palauteta nakyviin», ei «rivi ei nay».
+# Ensimmainen on luettavissa koodista; toinen ei ole mitattavissa.
+def kysymys_lue(lahde):
+    """Rivit, joilla luukun 7 valintarivi palautetaan nakyviin.
+
+    Palauttaa `None` jos tehtavaa ei loydy — ⛔ ei tyhjaa listaa: «ei
+    osumia» ja «ei mitattavaa» eivat ole sama asia, ja jalkimmainen
+    nayttaa vihrealta."""
+    alku = lahde.find('TEHTAVAT.paivat = function')
+    if alku < 0:
+        return None
+    loppu = lahde.find('\nTEHTAVAT.', alku + 10)
+    palanen = lahde[alku:loppu if loppu > 0 else len(lahde)]
+    osumat = []
+    for i, r in enumerate(palanen.split('\n')):
+        if re.search(r"valinnat\.style\.display\s*=\s*''", r):
+            osumat.append((i + 1, r.strip()))
+    return osumat
+
+
+def kysymys_tuomio(osumat):
+    if osumat is None:
+        return ['P74: TEHTAVAT.paivat ei loytynyt — saantoa ei mitattu']
+    return ['P74: luukku 7 palauttaa valintarivin nakyviin (rivi %d: %s) — '
+            'sama kysymys kysyttaisiin kahdesti' % (r, t[:60])
+            for r, t in osumat]
+
+
+def kysymys_itsetesti():
+    tapaukset = [
+        ("TEHTAVAT.paivat = function (p) {\n  valinnat.style.display = 'none';\n}\n"
+         "TEHTAVAT.jako = function () {};", 0, 'rivi vain piilotetaan'),
+        ("TEHTAVAT.paivat = function (p) {\n  valinnat.style.display = '';\n}\n"
+         "TEHTAVAT.jako = function () {};", 1, 'rivi palautetaan nakyviin'),
+        # ⚠️ TOISEN TEHTAVAN OMA RIVI EI OLE LUUKUN 7 VIKA: luukussa 6
+        # valintarivi PALAA tarkoituksella (P62 kohta 6).
+        ("TEHTAVAT.paivat = function (p) {}\n"
+         "TEHTAVAT.imurit = function () {\n  valinnat.style.display = '';\n};",
+         0, 'luukun 6 oma rivi'),
+        ("TEHTAVAT.imurit = function () {};", None, 'tehtavaa ei ole'),
+    ]
+    virheet = []
+    for lahde, odotus, mita in tapaukset:
+        osumat = kysymys_lue(lahde)
+        if odotus is None:
+            if osumat is not None:
+                virheet.append('kysymys_itsetesti: %s ei kertonut puuttumisesta'
+                               % mita)
+            continue
+        saatu = len(kysymys_tuomio(osumat))
+        if saatu != odotus:
+            virheet.append('kysymys_itsetesti: %s antoi %d, odotus %d'
+                           % (mita, saatu, odotus))
+    return virheet
+
+
 def osa1():
     virheet = []
     aja = [sys.executable, os.path.join(TANNE, 'tarina.py'), '--vain-tarkista']
@@ -409,6 +472,9 @@ def osa1():
             with open(_polku2, encoding='utf-8') as _f2:
                 _rivit2 = _f2.read().split('\n')
             virheet.extend(jono_tuomio(jono_lue(_rivit2), _t))
+    virheet.extend(kysymys_itsetesti())
+    with open(os.path.join(SIVU, 'tehtavat.js'), encoding='utf-8') as _f4:
+        virheet.extend(kysymys_tuomio(kysymys_lue(_f4.read())))
     virheet.extend(kuvajono_itsetesti())
     virheet.extend(kuvajono_tuomio(kuvapuutteet))
     # ⚠️ TARKISTIN JOTA EI AJETA EI OLE TARKISTIN. `kuvan_tila`n itsetesti
@@ -677,6 +743,58 @@ def osa3():
 
 MUTAATIOT = [
     # (nimi, tiedosto, vanha, uusi)
+
+    # P74 · luukku 7 kysyy kerran, ja paperi testaa vastauksen. Marko
+    # 7.12.2026: «ei puhuta arvaamisesta… Se on tavallaan hypoteesi, jota
+    # sitten lahdetaan testaamaan.»
+    ('kuittaus sanoo «Vastasit», ei «Arvasit»',
+     'tehtavat.js',
+     "      kerro(palaute, 'Vastasit ' + luku + '. Tarkistetaan!');",
+     "      kerro(palaute, 'Arvasit ' + luku + '. Tarkistetaan!');"),
+
+    ('valintarivi ei palaa nakyviin lopussa',
+     'tehtavat.js',
+     "    setTimeout(function () {\n      valmis('Vastasit ' + vastaus",
+     "    setTimeout(function () {\n      valinnat.style.display = '';\n"
+     "      valmis('Vastasit ' + vastaus"),
+
+    ('kuittaus kertoo lapsen oman vastauksen',
+     'tehtavat.js',
+     "      valmis('Vastasit ' + vastaus + '. Paperista puuttui '",
+     "      valmis('Paperista puuttui '"),
+
+    # P75 · sormella liu'uttaminen toimii heti, ilman 180 ms:n pitoa.
+    # Testaajapalaute 7.12.2026: «Kesti hiukan, miten ymmarran yhdistaa
+    # paperit», ja Marko: lapsi «koitti liu'uttaa». Hiirella veto alkoi
+    # heti, joten vika ei nakynyt tietokoneella — siksi jokainen naista
+    # mitataan `pointerType: 'touch'` -tapahtumilla.
+    ('luukku 7: veto alkaa ensimmaisesta liikkeesta',
+     'tehtavat.js',
+     "        if (matka > KYNNYS) { v.alkoi = true; el.classList.add('vedossa'); }",
+     "        if (matka > 9999) { v.alkoi = true; el.classList.add('vedossa'); }"),
+
+    ('luukku 6: veto alkaa ensimmaisesta liikkeesta',
+     'tehtavat.js',
+     "        if (matka > KYNNYS) aloitaVeto();     // sormi ja hiiri samalla ehdolla",
+     "        if (matka > 9999) aloitaVeto();     // sormi ja hiiri samalla ehdolla"),
+
+    # ⚠️ KOLME KOSKETUSSAANTOA OVAT CSS:SSA, EIVAT JS:SSA. Ilman niita
+    # selain ottaa eleen panorointina eika `pointermove` tule lainkaan:
+    # JS nayttaisi oikealta ja puhelin kayttaytyisi vaarin.
+    ('luukun 7 esineet eivat panoroi',
+     'kalenteri.css',
+     "  cursor:pointer;touch-action:none;\n  transition:filter .2s ease",
+     "  cursor:pointer;touch-action:manipulation;\n  transition:filter .2s ease"),
+
+    ('tomaatti ei panoroi',
+     'kalenteri.css',
+     "  background:transparent;touch-action:none;",
+     "  background:transparent;touch-action:manipulation;"),
+
+    ('luukun 4 akselilukitus on pan-y',
+     'kalenteri.css',
+     "  scroll-snap-align:start;touch-action:pan-y;",
+     "  scroll-snap-align:start;touch-action:pan-x;"),
 
     # P71 · kaikki aanet kulkevat yhden jonon kautta. Marko 7.12.2026:
     # «tämän tason ongelmia ei kyllä pitäisi pystyä syntymään.»
@@ -1018,10 +1136,10 @@ MUTAATIOT = [
     # sen sijaan kummallakin on oma vartijansa.
     ('luukussa 4 ei voi raahata',
      'tehtavat.js',
-     '        // sormi lahtee liikkeelle ennen sita, kyse oli vierityksesta.\n'
-     '        if (veto.hiiri && matka > KYNNYS) aloitaVeto();',
-     '        // sormi lahtee liikkeelle ennen sita, kyse oli vierityksesta.\n'
-     '        if (false && matka > KYNNYS) aloitaVeto();'),
+     '        // Hiiri: liike riittaa. Sormi: vaaka on veto, pysty on vieritys.\n'
+     '        if (veto.hiiri || dx > dy) aloitaVeto();',
+     '        // Hiiri: liike riittaa. Sormi: vaaka on veto, pysty on vieritys.\n'
+     '        if (false) aloitaVeto();'),
 
     ('luukussa 4 painallus aloittaa vedon',
      'tehtavat.js',
@@ -1030,23 +1148,15 @@ MUTAATIOT = [
      '      try { nappi.setPointerCapture(ev.pointerId); } catch (x) {}\n'
      '      aloitaVeto();\n      if (!veto.hiiri) {'),
 
-    ('luukussa 6 ei voi raahata',
-     'tehtavat.js',
-     '      if (!veto.alkoi) {\n'
-     '        var matka = Math.abs(ev.clientX - veto.alkuX)\n'
-     '                  + Math.abs(ev.clientY - veto.alkuY);\n'
-     '        if (veto.hiiri && matka > KYNNYS) aloitaVeto();',
-     '      if (!veto.alkoi) {\n'
-     '        var matka = Math.abs(ev.clientX - veto.alkuX)\n'
-     '                  + Math.abs(ev.clientY - veto.alkuY);\n'
-     '        if (false && matka > KYNNYS) aloitaVeto();'),
-
+    # ⚠️ «luukussa 6 ei voi raahata» POISTETTU 7.12.2026: P75 korvasi sen
+    # («luukku 6: veto alkaa ensimmaisesta liikkeesta»), joka rikkoo saman
+    # rivin tiukemmin — `matka > 9999` estaa vedon sormella JA hiirella.
     ('luukussa 6 painallus aloittaa vedon',
      'tehtavat.js',
      '      try { n.setPointerCapture(ev.pointerId); } catch (x) {}\n'
-     '      if (!veto.hiiri) {',
+     '    });',
      '      try { n.setPointerCapture(ev.pointerId); } catch (x) {}\n'
-     '      aloitaVeto();\n      if (!veto.hiiri) {'),
+     '      aloitaVeto();\n    });'),
 
     # P47 (3.12.2026): luukkujen 7 ja 8 kuvat kytkettiin, ja ilman naita
     # mutaatioita uudet vaitteet olisivat vaitteita joita ei ole koeteltu.
@@ -1237,17 +1347,10 @@ MUTAATIOT = [
      "    var ala = pala(puuttuvat, ALA_KUVA, ALA_RIVIT, 'ala');",
      "    var ala = pala([], ALA_KUVA, ALA_RIVIT, 'ala');"),
 
-    ('luukun 7 loppukysymys jaa esittamatta',
-     'tehtavat.js',
-     "      valinnat.style.display = '';\n      ohje();",
-     "      valinnat.style.display = 'none';\n      ohje();"),
-
-    ('luukun 7 kuittaus ei kerro arvausta',
-     'tehtavat.js',
-     """        valmis('Puuttui ' + LUKUSANAT[puuttuvat.length - 1]
-               + ' päivää. Sinä arvasit ' + arvaus + '.');""",
-     "        valmis('Palat yhdistetty.');"),
-
+    # ⚠️ KAKSI MUTAATIOTA POISTETTU 7.12.2026 (P74): «luukun 7
+    # loppukysymys jaa esittamatta» ja «kuittaus ei kerro arvausta»
+    # koskivat NELJATTA VAIHETTA, jota ei enaa ole — luukku kysyy kerran.
+    # Tilalla ovat listan karjen kolme P74-mutaatiota.
     ('luukun 7 lautanen heilahtaa heti',
      'tehtavat.js',
      '    }, 10000);',
@@ -1255,11 +1358,9 @@ MUTAATIOT = [
 
     ('luukussa 7 painallus aloittaa vedon',
      'tehtavat.js',
-     """      v = { x: ev.clientX, y: ev.clientY, alkoi: false,
-            hiiri: ev.pointerType === 'mouse' };""",
-     """      v = { x: ev.clientX, y: ev.clientY, alkoi: true,
-            hiiri: ev.pointerType === 'mouse' };
-      el.classList.add('vedossa');"""),
+     "      v = { x: ev.clientX, y: ev.clientY, alkoi: false };",
+     "      v = { x: ev.clientX, y: ev.clientY, alkoi: true };\n"
+     "      el.classList.add('vedossa');"),
 
     # P50 kohta 2 (Marko 3.12.2026): koottu pizza oli yhtenainen kuva,
     # eika lapsi nahnyt mista paloista han sen kokosi.
@@ -1529,6 +1630,11 @@ def mutaatiot():
             if jonovirheet:
                 print('   ✓ %s (jono-saanto huomasi)' % nimi)
                 continue
+            # Sama sääntö P74:n staattiselle vartijalle (ks. `kysymys_lue`).
+            with open(os.path.join(kohde, 'tehtavat.js'), encoding='utf-8') as _f5:
+                if kysymys_tuomio(kysymys_lue(_f5.read())):
+                    print('   ✓ %s (yksi-kysymys-saanto huomasi)' % nimi)
+                    continue
             teksti = aja_sivu(kohde, kysely)
             if teksti is None:
                 print('   ✓ %s (sivu kaatui — huomattiin)' % nimi)
