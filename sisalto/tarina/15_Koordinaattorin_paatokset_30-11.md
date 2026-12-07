@@ -674,6 +674,12 @@ Marko testasi puhelimella: siirtäminen on «putkimaista» (säiliö ottaa autom
 3. **Testi:** tyhjä localStorage, Ääni päällä, luukut 6 ja 7: alkuosa soi loppuun ja ohje sen perään. Toista hitaalla verkolla (DevTools «Slow 3G»), koska vika on ajoituksesta kiinni. Vartija: kumpi tahansa tarkistus voi valmistua ensin, ja tulos on sama.
 - **Kiertotie tänään** (koordinaattori testasi): kun luukku on auki, Ääni-napin painaminen pois ja takaisin päälle soittaa alkutarinan alusta.
 
+**P71. Äänten järjestyksen päättää yksi paikka, ja koordinaattori tarkistaa luukun heti kun sen osat ovat kalenterissa (Marko 7.12. klo 6.57: «tämän tason ongelmia ei kyllä pitäisi pystyä syntymään. Sinun pitäisi tehdä tarkistus aina heti silloin, kun se äänitiedosto ladataan kalenteriin»). Code P70:n jälkeen.**
+- **Juurisyy P68:lle ja P70:lle on sama:** kertoja, koukku ja tehtävän ohje käynnistävät kukin oman äänensä, ja `NorsuAani.soita()` katkaisee aina edellisen. Mikään ei päätä niiden järjestystä.
+1. **Code:** kaikki äänet kulkevat yhden jonon kautta, joka päättää järjestyksen (tarinapala → tehtävän ohje → … → b-osa → koukku). Mikään osa ei kutsu `soita()`:a jonon ohi. Lapsen oma napautus (eteenpäin, Ääni-nappi, kelaus) on ainoa, joka saa katkaista soivan raidan. Vartija: tehtävän ohje ei voi katkaista kertojaa, teki tiedostotarkistus kumman tahansa ensin.
+2. **Koordinaattori:** luukku tarkistetaan `56_Luukun_tarkistusprotokolla.md`:n mukaan heti kun sen kaikki osat ovat kalenterissa, ja uudelleen aina kun jokin osa muuttuu (myös Coden ääni- tai tehtävämuutos, jolloin ääniosuus ajetaan kaikille julkaistuille luukuille). Ei illalla.
+3. Tarkistuksen lopuksi Markolle lyhyt iPhone-kuunteluohje, koska koordinaattori ei kuule ääntä eikä testiselain toimi kuten Safari.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
