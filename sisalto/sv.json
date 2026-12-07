@@ -286,7 +286,7 @@
       },
       {
         "otsikko": "Lyfta ett apakort",
-        "html": "<p>Om du tillagade minst en pizza, lyft ett apakort i slutet av spelturen och följ det. Turen går medurs.</p>"
+        "html": "<p>Om du tillagade minst en pizza, lyft ett apakort i slutet av spelturen och följ det. Turen går medurs.</p><p class=\"pieni\">Ha sidan <a href=\"apinakortit.html\">Apakort</a> öppen i telefonen under spelet: tryck på kortets nummer så ser du direkt vad som händer.</p>"
       }
     ],
     "muodot_otsikko": "Tre sätt att spela",

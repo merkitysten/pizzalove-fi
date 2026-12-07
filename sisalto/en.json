@@ -292,7 +292,7 @@
       },
       {
         "otsikko": "Picking up a monkey card",
-        "html": "<p>If you made at least one pizza, pick up a monkey card at the end of your turn and follow it. The turn moves clockwise.</p>"
+        "html": "<p>If you made at least one pizza, pick up a monkey card at the end of your turn and follow it. The turn moves clockwise.</p><p class=\"pieni\">Keep the <a href=\"apinakortit.html\">Monkey cards page</a> open on your phone while you play: tap the card number to see right away what to do.</p>"
       }
     ],
     "muodot_otsikko": "Three ways to play",

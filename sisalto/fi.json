@@ -304,7 +304,7 @@
       },
       {
         "otsikko": "Apinakortin nostaminen",
-        "html": "<p>Jos valmistit vähintään yhden pizzan, nosta vuoron lopuksi apinakortti ja toimi sen mukaan. Vuoro siirtyy myötäpäivään.</p>"
+        "html": "<p>Jos valmistit vähintään yhden pizzan, nosta vuoron lopuksi apinakortti ja toimi sen mukaan. Vuoro siirtyy myötäpäivään.</p><p class=\"pieni\">Pidä <a href=\"apinakortit.html\">Apinakortit-sivu</a> auki puhelimessa pelin aikana: napauta kortin numeroa, niin näet heti mitä tehdään.</p>"
       }
     ],
     "muodot_otsikko": "Kolme tapaa pelata",
