@@ -1133,7 +1133,7 @@ def korttipeli(t, kaikki):
        s['huomio_bruno'],
        e(s['muodot_otsikko']), e(s['muodot_ingressi']), '\n'.join(muodot),
        e(s['pelaa_otsikko']), e(s['pelaa_teksti']), lang, e(t['ui']['nav_pelaa']),
-       latauslohko,
+       latauslohko + ukk(t, 'kortti'),
        ristiinmyynti(t, 'lautapeli', 'korttipelisivu'))
     return kehys(t, kaikki, 'korttipeli', s['title'], s['kuvaus'], runko)
 
@@ -1511,7 +1511,7 @@ def lautapeli(t, kaikki):
        VAAKA_W, VAAKA_H, e(s['pelaa_otsikko']), e(s['pelaa_teksti']), lang, e(t['ui']['nav_pelaa']),
        e(s['lataa_otsikko']), e(s['lataa_teksti']),
        lataukset(lauta_lataukset(lang), dict(s['lataukset'], **{a: s['lataukset'][PDF[a][1]] for a in LAUTA_OMAT.get(lang, [])}), PDF, lang),
-       ristiinmyynti(t, 'korttipeli', 'lautapelisivu'))
+       ukk(t, 'lauta') + ristiinmyynti(t, 'korttipeli', 'lautapelisivu'))
     return kehys(t, kaikki, 'lautapeli', s['title'], s['kuvaus'], runko)
 
 
@@ -2064,6 +2064,41 @@ def main():
     print('sivukartta:', hakukonetiedostot(ULOS), 'indeksoitavaa sivua')
     print('valmis:', ULOS)
 
+
+
+def ukk(t, ryhma):
+    """Staattinen «Kysymyksiä ja vastauksia» sivun loppuun (Marko 7.12.2026).
+
+    Samat kysymykset kuin Kysy Bassolta -chatissa (sisalto/basso-<kieli>.json),
+    mutta tavallisena HTML:nä: chat lataa vastaukset JavaScriptillä, eivätkä
+    kaikki hakukoneet ja tekoälyjen hakurobotit näe niitä. Ei vitsejä.
+    Mukana yleiset kysymykset + sivun oma ryhmä ('lauta' tai 'kortti'), oma ensin.
+    Lisäksi FAQPage-rakenteinen data (schema.org) samoista teksteistä.
+    Kieli ilman basso-tiedostoa tai ilman 'ukk'-avainta → ei osiota."""
+    polku = os.path.join(SISALTO, 'basso-%s.json' % t['lang'])
+    if not os.path.exists(polku):
+        return ''
+    with open(polku, encoding='utf-8') as f:
+        b = json.load(f)
+    if 'ukk' not in b:
+        return ''
+    kys = [k for k in b['kysymykset'] if k['ryhma'] in ('yleinen', ryhma)]
+    kys.sort(key=lambda k: k['ryhma'] != ryhma)
+    osat, ld = [], []
+    for k in kys:
+        vastaus = k['v'] + ((' ' + k['lisa']) if k.get('lisa') else '')
+        linkki = ''
+        if k.get('linkki'):
+            linkki = ' <a href="%s">%s</a>' % (e(k['linkki']['url']), e(k['linkki']['teksti']))
+        osat.append('<details class="muoto ukk">\n  <summary><span class="muoto__nimi">%s</span></summary>\n'
+                    '  <div class="muoto__sisus" style="padding-top:14px"><p>%s%s</p></div>\n</details>'
+                    % (e(k['k']), e(vastaus), linkki))
+        ld.append({'@type': 'Question', 'name': k['k'],
+                   'acceptedAnswer': {'@type': 'Answer', 'text': vastaus}})
+    data = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': ld},
+                      ensure_ascii=False).replace('</', '<\\/')
+    return ('<h2 id="kysymykset">%s</h2>\n%s\n<script type="application/ld+json">%s</script>\n'
+            % (e(b['ukk']['otsikko']), '\n'.join(osat), data))
 
 def pikaohje(s):
     """«Ennen ensimmäistä peliä» lyhimmillään (PAATOSLOKI 7.12.2026).
