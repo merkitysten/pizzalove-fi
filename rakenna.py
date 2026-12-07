@@ -616,6 +616,9 @@ def sivuskriptit(sivu):
         nimet.append('apinakortit.js')
     if sivu == 'lautapeli':
         nimet.append('lautakartta.js')
+    # Kysy Bassolta (PAATOSLOKI 7.12.2026): joka sivulle; skripti itse jättää
+    # napin pois kieliltä, joita ei ole sen KIELET-listassa (nyt vain fi).
+    nimet.append('kysy-basso.js')
     return ''.join('<script src="../%s" defer></script>\n' % leima(n) for n in nimet)
 
 
@@ -2017,6 +2020,11 @@ def main():
     if os.path.exists(ULOS):
         shutil.rmtree(ULOS)
     shutil.copytree(JULKINEN, ULOS)
+    # Kysy Bassolta -kysymykset: sisalto/basso-<kieli>.json → docs/kysy-basso-<kieli>.json
+    for nimi in sorted(os.listdir(SISALTO)):
+        m = re.match(r'basso-([a-z]{2,3})\.json$', nimi)
+        if m:
+            shutil.copyfile(os.path.join(SISALTO, nimi), os.path.join(ULOS, 'kysy-basso-%s.json' % m.group(1)))
 
     for k in KIELET:
         t = kaikki[k]

@@ -1,0 +1,548 @@
+{
+  "_ohje": "Kysy Bassolta -chatin kysymykset (PAATOSLOKI 7.12.2026). Ei tekoälyä eikä tallennusta: haku tehdään selaimessa. vitsi = lyhyt Basso-lause, vastaus = selkeä sääntö. Vastaukset vain säännöistä; jos sääntö muuttuu, muuta myös tänne. sanat = hakusanojen alut (pienellä).",
+  "nappi": "Kysy Bassolta",
+  "otsikko": "Kysy Bassolta",
+  "sulje": "Sulje",
+  "tervehdys": "Moi! Minä olen Basso, pizzatehtaan apina. Kysy säännöistä, niin kerron. Tai valitse alta.",
+  "haku": "Kirjoita kysymys…",
+  "haku_nappi": "Hae",
+  "osumat": "Tarkoititko tätä?",
+  "ei_osumaa": "Hmm… tätä en löydä muistiinpanoistani. Katso säännöt, tai sopikaa asia keskenänne – sekin on ihan reilu tapa!",
+  "kysy_myos": "Kysy myös",
+  "lisaa": "Näytä lisää kysymyksiä",
+  "lue_lisaa": "Lue säännöistä →",
+  "ryhmat": {
+    "yleinen": "Yleistä",
+    "lauta": "Lautapeli",
+    "kortti": "Korttipeli"
+  },
+  "kysymykset": [
+    {
+      "id": "ero",
+      "ryhma": "yleinen",
+      "k": "Mikä ero on korttipelillä ja lautapelillä?",
+      "vitsi": "Toinen on pino kortteja, toinen kokonainen pizzatehdas. Minulle kelpaa kumpi vain, kunhan lopussa on pizzaa.",
+      "v": "Korttipelissä on kolme peliä samassa pakassa: pizzat valmistetaan laskemalla kädessä olevista täytekorteista. Lautapelissä täytteet kulkevat varastosta linjastolle nopan mukaan, ja boksiin kerätään 10 erilaista pizzanpalaa.",
+      "sanat": [
+        "ero",
+        "erot",
+        "vertai",
+        "kumpi",
+        "valit",
+        "korttipel",
+        "lautapel"
+      ]
+    },
+    {
+      "id": "ika",
+      "ryhma": "yleinen",
+      "k": "Minkä ikäisille pelit sopivat?",
+      "vitsi": "Minä olen apina, ja minä pärjään. Lapset pärjäävät vielä paremmin.",
+      "v": "Molemmat pelit sopivat 6-vuotiaille yhdessä aikuisen tai isomman lapsen kanssa. Korttipelin Pizza Love ja lautapelin Salatut pizzat ovat haastavimmat, 8+. Lautapelin Nälkäisiä apinoita voi leikkiä yhdessä jo 4-vuotiaan kanssa.",
+      "sanat": [
+        "ikä",
+        "ikäi",
+        "vuotia",
+        "pieni",
+        "lapsi",
+        "lapse",
+        "taapero",
+        "aikuis"
+      ]
+    },
+    {
+      "id": "pelaajat",
+      "ryhma": "yleinen",
+      "k": "Montako pelaajaa peliin mahtuu?",
+      "vitsi": "Pizzatehtaalle mahtuu monta, mutta pöydän ääreen vähän vähemmän.",
+      "v": "Korttipeli: 2–5 pelaajaa. Lautapeli: 2–4 pelaajaa.",
+      "sanat": [
+        "montako",
+        "pelaaj",
+        "henke",
+        "monta",
+        "kaksin",
+        "yksin"
+      ]
+    },
+    {
+      "id": "kesto",
+      "ryhma": "yleinen",
+      "k": "Kauanko yksi peli kestää?",
+      "vitsi": "Pizzan syömiseen menee minulta kolme sekuntia. Pelit kestävät vähän kauemmin.",
+      "v": "Korttipeli: Pizza Party noin 5 min, Pizza Basso noin 7 min ja Pizza Love noin 15 min. Lautapeli: peruspeli noin 15–20 min, Nälkäiset apinat noin 10 min ja Salatut pizzat 20 min tai enemmän.",
+      "sanat": [
+        "kauan",
+        "kesto",
+        "kestä",
+        "aika",
+        "minuut",
+        "pitkä"
+      ]
+    },
+    {
+      "id": "bruno",
+      "ryhma": "yleinen",
+      "k": "Kuka on Bruno? Ohjeissa lukee Bruno eikä Basso.",
+      "vitsi": "Basso tässä! Nimeni vaihtui, mutta nälkä pysyi samana.",
+      "v": "Pelin apina on nykyään Basso. Vuonna 2025 painetuissa ohjeissa ja videoissa hänen nimensä on Bruno, ja korttipelin toinen peli on Pizza Bruno. Säännöt ovat samat.",
+      "sanat": [
+        "bruno",
+        "basso",
+        "nimi",
+        "apina"
+      ]
+    },
+    {
+      "id": "verkko",
+      "ryhma": "yleinen",
+      "k": "Voiko Pizza Lovea pelata verkossa?",
+      "vitsi": "Voi! Ja ruudulla pizzat eivät edes sotke pöytää.",
+      "v": "Voi. Korttipelistä Pizza Partya ja Pizza Bassoa voi pelata selaimessa, myös kavereiden kanssa jokainen omalla puhelimellaan. Lautapelistä mukana ovat Apinavaaka ja Nälkäiset apinat.",
+      "sanat": [
+        "verko",
+        "netti",
+        "selain",
+        "puhelim",
+        "online",
+        "digi",
+        "sovellu"
+      ],
+      "linkki": {
+        "teksti": "Pelaa verkossa →",
+        "url": "../play/?kieli=fi"
+      }
+    },
+    {
+      "id": "osta",
+      "ryhma": "yleinen",
+      "k": "Mistä pelin voi ostaa?",
+      "vitsi": "Pizzeriasta ei kannata kysyä. Ne myyvät vain pizzaa.",
+      "v": "Pizza Love -pelit löytyvät Merkitysten verkkokaupasta. Toinen peli samaan tilaukseen −20 %.",
+      "sanat": [
+        "osta",
+        "kauppa",
+        "hinta",
+        "tilaa",
+        "maksa",
+        "lahja"
+      ],
+      "linkki": {
+        "teksti": "Verkkokauppaan →",
+        "url": "https://merkitysten.fi/shop/?utm_source=pizzalove.fi&utm_medium=basso"
+      }
+    },
+    {
+      "id": "l-tavoite",
+      "ryhma": "lauta",
+      "k": "Mikä on lautapelin tavoite?",
+      "vitsi": "Minun tavoitteeni on syödä pizza. Teillä se on vähän monimutkaisempi:",
+      "v": "Kerää ensimmäisenä <b>10 erilaista</b> pizzanpalaa boksiisi. Paloja saat valmistamalla pelilaudalla olevia pizzoja.",
+      "sanat": [
+        "tavoit",
+        "voitta",
+        "voitaa",
+        "voittaj",
+        "mitä pelissä",
+        "loppu",
+        "päätty"
+      ],
+      "linkki": {
+        "teksti": "Lue säännöistä →",
+        "url": "lautapeli.html#peli"
+      }
+    },
+    {
+      "id": "l-tarrat",
+      "ryhma": "lauta",
+      "k": "Pitääkö kaikki tarrat liimata ennen ensimmäistä peliä?",
+      "vitsi": "Minä liimasin kerran tarran omaan otsaani. Ei kannata.",
+      "v": "Ei. Kiinnitä täytetarra yhteen nappulaan jokaista väriä. Samanväriset nappulat liikkuvat aina yhdessä tornina, joten tarra päällimmäisessä nappulassa riittää. Valmistele vielä boksit, ja sitten pelaamaan. Loput tarrat voi liimata myöhemmin.",
+      "sanat": [
+        "tarra",
+        "liima",
+        "kiinnit",
+        "ensimmäi",
+        "valmistel",
+        "kokoa",
+        "aloit"
+      ],
+      "linkki": {
+        "teksti": "Ennen ensimmäistä peliä →",
+        "url": "lautapeli.html#kokoaminen"
+      }
+    },
+    {
+      "id": "l-vaaka",
+      "ryhma": "lauta",
+      "k": "Pitääkö apinavaakaa ja punnuksia käyttää?",
+      "vitsi": "Vaaka on minun lempilaite. Silti sitä ei ole pakko käyttää.",
+      "v": "Ei. Apinavaaka ja valkoiset punnukset auttavat lasta hahmottamaan siirtoja, mutta pelaamiseen niitä ei tarvita.",
+      "sanat": [
+        "vaaka",
+        "vaa'",
+        "apinavaa",
+        "punnu",
+        "paino",
+        "valkoi"
+      ]
+    },
+    {
+      "id": "l-valmistelut",
+      "ryhma": "lauta",
+      "k": "Miten lautapeli valmistellaan?",
+      "vitsi": "Tehdas ei käynnisty itsestään. Paitsi jos joku nojaa palkeisiin.",
+      "v": "1) Pinoa täytetornit paikoilleen varastoon. 2) Sekoita pizzakortit ja vie 4 pelilaudalle, loput pakaksi. 3) Sekoita apinakortit pakaksi. 4) Anna jokaiselle tyhjä boksi.",
+      "sanat": [
+        "valmistel",
+        "aloit",
+        "alku",
+        "asettel",
+        "pystyt",
+        "kortit laudalle"
+      ],
+      "linkki": {
+        "teksti": "Lue säännöistä →",
+        "url": "lautapeli.html#valmistelulista"
+      }
+    },
+    {
+      "id": "l-vuoro",
+      "ryhma": "lauta",
+      "k": "Miten vuoro etenee lautapelissä?",
+      "vitsi": "Heitä, siirrä, pizza, apina. Minä hoidan sen apinaosuuden.",
+      "v": "1) Heitä noppaa ja siirrä nappuloita varaston ja linjaston välillä. 2) Valmista pizzoja linjaston täytteistä. 3) Jos valmistit vähintään yhden pizzan, nosta apinakortti. Sitten vuoro siirtyy myötäpäivään.",
+      "sanat": [
+        "vuoro",
+        "kulku",
+        "etene",
+        "miten pelataan",
+        "nopp",
+        "heit"
+      ],
+      "linkki": {
+        "teksti": "Lue säännöistä →",
+        "url": "lautapeli.html#peli"
+      }
+    },
+    {
+      "id": "l-siirto",
+      "ryhma": "lauta",
+      "k": "Montako nappulaa siirretään, ja miten?",
+      "vitsi": "Noppa päättää. Minä vain pumppaan.",
+      "v": "Noppa kertoo luvun, ja täytteiden arvo on niiden nappuloiden määrä. Samanväriset nappulat liikkuvat aina yhtenä tornina. Siirtoja on kolme: <b>perussiirto</b> (tuo linjastolle täyte, jonka arvo on nopan luku), <b>summasiirto</b> (tuo pienempiä täytteitä, joiden summa on nopan luku) ja <b>erotussiirto</b> (tuo isompi täyte ja vie linjastolta varastoon erotuksen suuruinen täyte).",
+      "sanat": [
+        "siirt",
+        "nappul",
+        "torni",
+        "monta nappul",
+        "perussiir",
+        "summasiir",
+        "varasto",
+        "linjasto"
+      ],
+      "linkki": {
+        "teksti": "Lue säännöistä →",
+        "url": "lautapeli.html#peli"
+      }
+    },
+    {
+      "id": "l-erotus",
+      "ryhma": "lauta",
+      "k": "Montako täytettä erotussiirrolla saa siirtää?",
+      "vitsi": "Tämä on tehtaan visaisin kysymys. Jouduin laskemaan sormilla ja varpailla.",
+      "v": "Erotussiirrossa linjastolta saa viedä varastoon <b>vain yhden täytteen</b>. Siksi suurin mahdollinen siirto on tämä: noppa näyttää 10 ja linjastolla on kala (10). Silloin kalatornin voi viedä varastoon ja tuoda varastosta tilalle täytteitä 20:n arvosta.",
+      "sanat": [
+        "erotus",
+        "vähenn",
+        "rajat",
+        "rajaton",
+        "kuinka paljon",
+        "maksimi",
+        "enintään",
+        "20",
+        "kymmen",
+        "paljon",
+        "laitta"
+      ]
+    },
+    {
+      "id": "l-eisiirtoa",
+      "ryhma": "lauta",
+      "k": "Mitä teen, jos en keksi siirtoa?",
+      "vitsi": "Minä raavin silloin päätä. Teillä on parempi keino:",
+      "v": "Muut saavat auttaa. Jos joku löytää siirron, se tehdään. Jos kukaan ei löydä, vuorosi päättyy.",
+      "sanat": [
+        "en keksi",
+        "en löydä",
+        "ei siirto",
+        "jumi",
+        "apua",
+        "auttaa",
+        "ei onnistu"
+      ]
+    },
+    {
+      "id": "l-apinakortti",
+      "ryhma": "lauta",
+      "k": "Nostetaanko apinakortti joka vuoro?",
+      "vitsi": "Me apinat emme tule kutsumatta. Vain kun leivotte pizzaa.",
+      "v": "Ei. Apinakortti nostetaan vuoron lopuksi vain, jos valmistit vuorollasi vähintään yhden pizzan.",
+      "sanat": [
+        "apinakort",
+        "nosta",
+        "joka vuoro",
+        "milloin apina"
+      ]
+    },
+    {
+      "id": "l-apinakortit",
+      "ryhma": "lauta",
+      "k": "Mitä apinakortti tarkoittaa?",
+      "vitsi": "Kortissa on numero. Minä en osaa lukea, mutta numerot osaan.",
+      "v": "Katso kortin numero ja avaa Apinakortit-sivu: napauta numeroa, niin näet heti mitä tehdään. Apinakortteja ei ole pakko käyttää.",
+      "sanat": [
+        "apinakort",
+        "kortin numero",
+        "mitä kortti",
+        "selitys",
+        "tarkoitta"
+      ],
+      "linkki": {
+        "teksti": "Apinakortit →",
+        "url": "apinakortit.html"
+      }
+    },
+    {
+      "id": "l-sama",
+      "ryhma": "lauta",
+      "k": "Saako samaa täytettä käyttää kahteen pizzaan?",
+      "vitsi": "Yhden oliivin voi syödä vain kerran. Uskokaa pois, olen yrittänyt.",
+      "v": "Ei. Voit valmistaa vuorolla useita pizzoja, mutta samaa täytettä voi käyttää vain yhteen pizzaan. Käytetyt täytteet palaavat varastoon.",
+      "sanat": [
+        "sama täyte",
+        "kahteen",
+        "monta pizzaa",
+        "useita pizz",
+        "uudelleen"
+      ]
+    },
+    {
+      "id": "l-pala",
+      "ryhma": "lauta",
+      "k": "Saanko palan, joka minulla jo on?",
+      "vitsi": "Kaksi samanlaista palaa? Se kuulostaa minun unelmaltani, mutta ei käy.",
+      "v": "Et saa. Boksiin kerätään 10 <b>erilaista</b> palaa, joten jo saatua palaa ei oteta uudelleen.",
+      "sanat": [
+        "pala",
+        "palat",
+        "sama pala",
+        "jo on",
+        "tupla",
+        "boksi"
+      ]
+    },
+    {
+      "id": "l-sydan",
+      "ryhma": "lauta",
+      "k": "Mitä lautapelin sydänpizzasta saa?",
+      "vitsi": "Sydänpizza on rakkautta. Ja yksi ylimääräinen pala.",
+      "v": "Saat täytteiden mukaiset palat ja lisäksi yhden vapaavalintaisen palan.",
+      "sanat": [
+        "sydän",
+        "sydämi",
+        "lisäpala",
+        "vapaavalint"
+      ]
+    },
+    {
+      "id": "l-pienet",
+      "ryhma": "lauta",
+      "k": "Miten lautapeliä pelataan pienten lasten kanssa?",
+      "vitsi": "Pienet apinat ovat parhaita pelikavereita.",
+      "v": "Pelatkaa Nälkäiset apinat -peliä: se on yhteistyöpeli, jossa täytetään yhteistä boksia. Voitte myös käyttää vain yhden ja kahden täytteen pizzoja ja jättää apinakortit pois.",
+      "sanat": [
+        "pieni",
+        "pienet",
+        "lapsi",
+        "lapse",
+        "helpo",
+        "helpot",
+        "nälkäi",
+        "yhteistyö"
+      ],
+      "linkki": {
+        "teksti": "Kolme tapaa pelata →",
+        "url": "lautapeli.html#muodot"
+      }
+    },
+    {
+      "id": "l-hoyry",
+      "ryhma": "lauta",
+      "k": "Mikä on lisähöyry?",
+      "vitsi": "Höyryä tulee, kun pumppaan palkeita oikein kovaa.",
+      "v": "Lisäsääntö, kun peruspeli on tuttu. Vuorosi alussa, ennen nopan heittoa, voit vaihtaa boksisi paloja puuttuviin paloihin, kunhan yhteenlaskettu arvo on sama. Luovutetut palat palaavat kasaan.",
+      "sanat": [
+        "höyry",
+        "lisähöy",
+        "lisäsään",
+        "vaikeam",
+        "taktiik",
+        "vaihta pal"
+      ]
+    },
+    {
+      "id": "k-tavoite",
+      "ryhma": "kortti",
+      "k": "Mikä on korttipelin tavoite?",
+      "vitsi": "Kolme peliä, kolme tavoitetta. Ja kaikissa on pizzaa!",
+      "v": "Pizza Party: valmista eniten pizzoja. Pizza Basso: pelaa kätesi tyhjäksi ensimmäisenä. Pizza Love: valmista kaikki omat pizzasi ennen muita.",
+      "sanat": [
+        "tavoit",
+        "voitta",
+        "voittaj",
+        "mitä pelissä",
+        "loppu",
+        "päätty"
+      ],
+      "linkki": {
+        "teksti": "Kolme tapaa pelata →",
+        "url": "korttipeli.html#muodot"
+      }
+    },
+    {
+      "id": "k-ensin",
+      "ryhma": "kortti",
+      "k": "Mikä korttipelin peleistä kannattaa pelata ensin?",
+      "vitsi": "Party! Siinä pääsee nopeimmin pizzan kimppuun.",
+      "v": "Pizza Party. Se on nopein oppia, ja siinä pelataan yhtä aikaa ilman vuoroja. Ensimmäisellä kerralla pizzan voi valmistaa millä tahansa täytekorteilla, vaikka yhdellä.",
+      "sanat": [
+        "ensin",
+        "aloit",
+        "ensimmäi",
+        "helpoin",
+        "mikä peli",
+        "party"
+      ]
+    },
+    {
+      "id": "k-laskut",
+      "ryhma": "kortti",
+      "k": "Mitä laskutoimituksia saa käyttää?",
+      "vitsi": "Kaikkia! Minä käytän lähinnä syömislaskua: pizza − pizza = 0.",
+      "v": "Kaikkia, ja niitä saa yhdistää, kunhan tulos on pizzan arvo. Esimerkiksi 5 = 4 + 1, 5 = 10 : 2 tai 5 = 2² + 1. Jokainen laskee omalla tasollaan. Voitte myös sopia, että käytetään vain yhteen- ja vähennyslaskua.",
+      "sanat": [
+        "lasku",
+        "laske",
+        "plus",
+        "miinus",
+        "kerto",
+        "jako",
+        "potenss",
+        "yhteenl",
+        "vähennysl"
+      ]
+    },
+    {
+      "id": "k-kortit",
+      "ryhma": "kortti",
+      "k": "Montako täytekorttia pizzaan saa käyttää?",
+      "vitsi": "Minä käyttäisin kaikki. Säännöt ovat tiukemmat:",
+      "v": "Riippuu pelistä. Pizza Party: mitä tahansa täytekortteja, niin monta kuin haluat, vaikka vain yksi. Pizza Basso (Basso-apinan tapa): yhtä monta <b>eri</b> täytettä kuin pizzassa on täytteitä. Pizza Love: vain pizzan oikeat täytteet.",
+      "sanat": [
+        "montako kort",
+        "monta kort",
+        "täytekort",
+        "basso-apinan",
+        "oikeat täyt",
+        "yksi kortti"
+      ],
+      "linkki": {
+        "teksti": "Kolme tapaa valmistaa pizza →",
+        "url": "korttipeli.html"
+      }
+    },
+    {
+      "id": "k-ei",
+      "ryhma": "kortti",
+      "k": "Mitä tehdään, jos kukaan ei voi valmistaa pizzaa?",
+      "vitsi": "Silloin minä yleensä syön sen. Teille on parempi sääntö:",
+      "v": "Pizza Party: käännä uusi pizzakortti vanhan päälle. Seuraavan pizzan valmistaja saa kaikki näkyvät pizzat. Pizza Basso: jos et voi tai halua valmistaa pizzaa, nosta yksi täytekortti, ja vuoro siirtyy.",
+      "sanat": [
+        "ei voi",
+        "ei pysty",
+        "kukaan ei",
+        "jumi",
+        "ei onnistu",
+        "ei valmist"
+      ]
+    },
+    {
+      "id": "k-x",
+      "ryhma": "kortti",
+      "k": "Mikä on X-kortti eli fantasiatäyte?",
+      "vitsi": "X on minun lempitäyte. Se voi olla mitä vain, myös banaani.",
+      "v": "Fantasiatäyte (X) voi olla mikä tahansa täyte. Pelissä on niitä kolme. Pizza Bassossa se on pisteissä 20.",
+      "sanat": [
+        "x",
+        "fantasia",
+        "jokeri",
+        "villi"
+      ]
+    },
+    {
+      "id": "k-yhtaaikaa",
+      "ryhma": "kortti",
+      "k": "Pizza Party: kuka saa pizzan, jos moni lyö yhtä aikaa?",
+      "vitsi": "Nopein käsi voittaa. Paitsi jos se on apinan käsi.",
+      "v": "Se, jonka kortit ovat alimmaisina.",
+      "sanat": [
+        "yhtä aikaa",
+        "samaan aikaan",
+        "lyö",
+        "nopein",
+        "kuka saa"
+      ]
+    },
+    {
+      "id": "k-pisteet",
+      "ryhma": "kortti",
+      "k": "Miten pisteet lasketaan?",
+      "vitsi": "Minä lasken pisteet pizzaviipaleina.",
+      "v": "Pizza Party: pizza on yhtä monta pistettä kuin siinä on täytteitä, ja sydänpizzasta saa yhden lisäpisteen. Pizza Basso: voittaja saa muiden kädessä olevien korttien arvojen summan (X = 20). Ensimmäisenä 100 pistettä kerännyt voittaa, tai sopikaa lyhyempi peli.",
+      "sanat": [
+        "piste",
+        "pistee",
+        "laske pist",
+        "voitta",
+        "sata",
+        "100"
+      ]
+    },
+    {
+      "id": "k-pizzaa",
+      "ryhma": "kortti",
+      "k": "Pizza Basso: mitä pitää huutaa?",
+      "vitsi": "Minun lempikohtani!",
+      "v": "Kun sinulla on enää yksi täytekortti, elehdi kuin nälkäinen Basso-apina ja huuda: ”PIZZAA!”",
+      "sanat": [
+        "huuta",
+        "pizzaa",
+        "viimei",
+        "yksi kortti"
+      ]
+    },
+    {
+      "id": "k-sydan",
+      "ryhma": "kortti",
+      "k": "Mitä korttipelin sydänpizzasta saa?",
+      "vitsi": "Sydän tarkoittaa, että pizza on tehty rakkaudella. Ja sääntö vaihtuu pelin mukaan:",
+      "v": "Pizza Party: yhden lisäpisteen. Pizza Love: anna seuraava pizzakorttisi katsomatta toiselle pelaajalle, ja hän laittaa sen pinonsa alimmaiseksi.",
+      "sanat": [
+        "sydän",
+        "sydämi",
+        "lisäpist"
+      ]
+    }
+  ]
+}
