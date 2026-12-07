@@ -480,7 +480,7 @@ Miltä maistuu siivousvuoro?
 
 *Tunnetila: epäily, seikkailunhalu, myötätunto ja ensimmäiset toivon pilkahdukset.*
 
-## 8. joulukuuta – Mahdoton vähennyslasku
+## 8. joulukuuta – Vähemmän on enemmän
 
 Basso löysi kuljetushihnalta maailman herkullisimman näköisen pizzapalan.
 

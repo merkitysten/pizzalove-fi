@@ -941,6 +941,15 @@ Marko hyväksyi; kilahduksen merkitys Markon 18.49 linjauksen mukaan («kuulosta
 4. **Teksti:** luukkuihin 1–7 ei kosketa (äänitetty). Luukut 8–20 muutetaan lukukäsikirjoitukseen ehdotuksina Markon hyväksyttäviksi, ja hyväksytyt viedään `kasikirjoitus.md`:hen.
 5. Luukun 10 ensimmäinen rivi ei saa toistaa luukun 9 viimeistä riviä.
 
+### P82 (7.12.2026 klo 18.57): luukun 8 nimi «Vähemmän on enemmän»
+
+Markon valinta. Vanha nimi «Mahdoton vähennyslasku» lupasi laskutehtävän, vaikka lapsi jakaa palan kahtia. Uusi nimi pitää Basson repliikin paradoksin ja kertoo jakamisesta.
+
+1. Tehty: `sisalto/tarina/kasikirjoitus.md`, kalenterikansion `01_Kasikirjoitus_v2.md` (vanha arkistoitu `vanhat_versiot/01_Kasikirjoitus_v2_ennen_L8_nimi_7-12.md`), lukukäsikirjoitus.
+2. **Code:** aja `tarina.py` ja `rakenna.py`, jotta nimi päivittyy `docs/joulu/tarina.js`:ään ja `julkinen/joulu/tarina.js`:ään ennen 8.12. avautumista.
+3. Luukun 8 värityskuvan alareunan nimi vaihtuu, kun värityskuva tehdään uudelleen P80:n mukaan.
+4. Luukun 8 somepostaukset tehdään uudella nimellä.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
