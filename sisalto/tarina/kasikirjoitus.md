@@ -488,21 +488,21 @@ Sen reunat olivat rapeat, juusto venyi ja keskellä oli sydämenmuotoinen tomaat
 
 Basso oli juuri haukkaamassa palaa, kun hän huomasi pienen apinan istuvan yksin portailla.
 
-Apinalla oli tyhjä lautanen.
+Apinalla oli edessään tyhjä lautanen.
 
 Basso katsoi pizzapalaansa.
 
 Sitten apinaa.
 
-Sitten taas pizzapalaansa.
+Ja sitten taas omaa pizzapalaansa.
 
 Hänen mahansa murisi niin kovaa, että Poksi luuli tehtaan kompressorin käynnistyneen.
 
-– Haluatko puolet? Basso kysyi lopulta.
+– Haluaisitko saada puolet tästä? Basso kysyi lopulta.
 
 Pieni apina nyökkäsi.
 
-– Leikkaatko sinä? Basso kysyi lyhdyn suuntaan. – Jos minä leikkaan, veikkaan, että minun puoliskostani saattaisi kumminkin tulla vähän isompi. Ehheh.
+– Leikkaisitko sinä? Basso kysyi lyhdyn suuntaan. – Katsos kun jos minä leikkaan, niin veikkaan, että minun puoliskostani saattaisi tulla vähän isompi.
 
 [[LAPSEN VUORO: Lapsi jakaa pizzapalan kahteen yhtä suureen osaan.]]
 
@@ -516,9 +516,9 @@ Samalla Basson lyhty lämpeni hieman.
 
 Pieni apina hymyili.
 
-Basso hymyili.
+Bassokin hymyili.
 
-– Poksi! Minulla on vähemmän pizzaa, mutta enemmän iloa! Eihän tässä ole mitään järkeä!
+– Poksi, nyt en ymmärrä. Vaikka minulla on vähemmän pizzaa, niin minulla on silti enemmän iloa! Eihän tässä ole nyt mitään järkeä!
 
 Poksi katseli syttynyttä valoa.
 
