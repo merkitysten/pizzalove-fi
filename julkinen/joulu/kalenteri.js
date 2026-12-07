@@ -1334,7 +1334,10 @@ function soitinOsa() {
   kuuntele.className = 'nappi soitin__kuuntele';
   kuuntele.innerHTML = kuvakeJatka() + '<span>Kuuntele</span>';
   kuuntele.addEventListener('click', function () {
-    NorsuAani.uudelleen();
+    /* ⚠️ VARAUS MYOS TASSA (P71). Tama ei aloita uutta raitaa vaan jatkaa
+       estettya kertojaa, joten se on kertojan osa — ja odottavan ohjeen
+       on odotettava sen loppuun samalla saannolla kuin muutenkin. */
+    kertojaVaraus(NorsuAani.uudelleen());
     paivitaSoitin();
   });
 
@@ -1524,6 +1527,21 @@ function kertojaVapaa(ohjeKin) {
 function kertojaKatkaise(ohjeKin) {
   kertojaVapaa(ohjeKin);
   NorsuAani.katkaise();
+}
+
+/* ---------------------------------------------------------------- P71
+   ⚠️ LAPSEN OMA NAPAUTUS ON AINOA JOKA SAA KATKAISTA SOIVAN RAIDAN
+   (Marko 7.12.2026: «tämän tason ongelmia ei kyllä pitäisi pystyä
+   syntymään»). Tama on se reitti silloin kun lapsi aloittaa JONKIN MUUN
+   raidan kuin kertojan jatkon — ja se nollaa kirjanpidon ensin, koska
+   suoraan `NorsuAani.katkaise()`a kutsuva kohta jatti varauksen voimaan
+   ja odottava ohje olisi jaanyt jonoon ikuisesti.
+   ⛔ Ala kutsu `NorsuAani.soita`a taman ohi: `tools/joulukoe.py` hylkaa
+   jokaisen aanen aloituksen jota ei ole varattu (`jono ohitettu`). */
+function lapsiSoitto(aloita) {
+  kertojaVapaa(true);
+  NorsuAani.katkaise();
+  return aloita();
 }
 
 function soitaOdottavaOhje() {
@@ -3373,12 +3391,14 @@ function koeAjo() {
     /* P68 kohta 2: estetty toisto ei saa nayttaa puuttuvalta tiedostolta. */
     vaite(koeP68.ajettu, 'P68: estetyn toiston simulaatio ei ajautunut kertaakaan');
     /* P70: ohjeaani ei katkaise kertojaa, kumpi tahansa tarkistus voittaa. */
-    vaite(koeP70tulos.length === 3,
-          'P70: kolmea tilannetta ei ajettu ('
-          + koeP70tulos.length + '/3)');
+    vaite(koeP70tulos.length === 4,
+          'P70/P71: neljaa tilannetta ei ajettu ('
+          + koeP70tulos.length + '/4)');
     koeP70tulos.forEach(function (t) {
       var kuka = t.nro === 'kesken'
                ? 'ohje kesken kertojan'
+               : t.nro === 'lapsi'
+               ? 'lapsen napautus kesken kertojan'
                : 'luukku ' + t.nro + ', '
                  + (t.ohjeEnsin ? 'ohjeen tarkistus ehti ensin'
                                 : 'kertojan tarkistus ehti ensin');
@@ -3390,6 +3410,17 @@ function koeAjo() {
       vaite(t.ohjeKohta < 0 || t.kertoja < t.ohjeKohta,
             'P70: ' + kuka + ' — ohje lahti alkutarinan edelle ['
             + t.jarjestys.join(' | ') + ']');
+      if (t.nro === 'lapsi') {
+        vaite(t.tervehdys >= 0,
+              'P71: lapsen napautus ei saanut omaa raitaansa soimaan ['
+              + t.jarjestys.join(' | ') + ']');
+        vaite(t.uusiOhje >= 0,
+              'P71: lapsen napautus jatti varauksen voimaan — sen jalkeen '
+              + 'tullut ohje ei soinut lainkaan [' + t.jarjestys.join(' | ') + ']');
+        vaite(t.ohjeKohta < 0,
+              'P71: jonossa odottanut vanha ohje soi silti ['
+              + t.jarjestys.join(' | ') + ']');
+      }
       if (t.nro === 'kesken') {
         vaite(t.ohjeKohta < 0,
               'P70: ' + kuka + ' — ohje soi vaikka kertoja oli kesken ['
@@ -6425,9 +6456,18 @@ function lisaaTervehdysNappi() {
     n.innerHTML = kuvakeAani() + '<span>Kuuntele Bassoa</span>';
     n.setAttribute('aria-label', 'Kuuntele Basson tervehdys');
     n.addEventListener('click', function () {
-      if (NorsuAani.soiko()) { NorsuAani.katkaise(); n.classList.remove('kuuntele--soi'); return; }
+      if (NorsuAani.soiko()) {
+        kertojaKatkaise(true);
+        n.classList.remove('kuuntele--soi');
+        return;
+      }
       n.classList.add('kuuntele--soi');
-      NorsuAani.soita('tervehdys').then(function () {
+      /* P71: lapsen napautus, ja se kulkee jonon kautta — ei `soita`a
+         suoraan. Aiemmin tama kutsui `NorsuAani.katkaise()`a itse, mikä
+         jätti varauksen voimaan. */
+      lapsiSoitto(function () {
+        return NorsuAani.soita('tervehdys');
+      }).then(function () {
         n.classList.remove('kuuntele--soi');
       });
     });
@@ -6638,14 +6678,53 @@ function koeP70(jatka) {
       }, 160);
     }, 40);
   }
+  /* ⚠️ NELJAS AJO: lapsen napautus nollaa kirjanpidon (P71). Ilman sita
+     `lapsiSoitto`n `kertojaVapaa(true)` olisi vaite ilman vartijaa —
+     varaus jaisi voimaan ja JOKAINEN myohempi ohje jaisi jonoon ikuisesti.
+     Oire olisi tasan P70:n oire, mutta vasta tervehdyksen jalkeen. */
+  function ajaLapsi(valmis) {
+    var jarjestys = [];
+    HTMLMediaElement.prototype.play = function () {
+      var osat = String(this.src || '').split('/');
+      jarjestys.push(osat[osat.length - 1].replace(/\.[a-z0-9]+$/i, ''));
+      return new Promise(function () {});
+    };
+    NorsuAani.onko = function () { return Promise.resolve(true); };
+    kertojaKatkaise(true);
+    tila.aani = true;
+    kertojaVaraus(NorsuAani.soita('luukku-06-a'));
+    /* ⚠️ TOINEN VARAUS LUPAUKSELLA JOKA EI RATKEA. Ilman tata kertojan
+       pito riippuu mediasta: paattomassa Chromessa raita paattyy heti
+       virheeseen, varaus vapautuu ja ohje soi — eli mittaus mittasi
+       median ajoitusta eika jonoa. Lupaus on `kertojaVaraus`in oma
+       rajapinta, joten tama on kertojan pito eika jaljitelma siita. */
+    kertojaVaraus(new Promise(function () {}));
+    apu.soitaOhje('tehtava-06-1');
+    setTimeout(function () {
+      lapsiSoitto(function () { return NorsuAani.soita('tervehdys'); });
+      apu.soitaOhje('tehtava-06-2');
+      setTimeout(function () {
+        koeP70tulos.push({ nro: 'lapsi', ohjeEnsin: false,
+                           kertoja: jarjestys.indexOf('luukku-06-a'),
+                           ohjeKohta: jarjestys.indexOf('tehtava-06-1'),
+                           tervehdys: jarjestys.indexOf('tervehdys'),
+                           uusiOhje: jarjestys.indexOf('tehtava-06-2'),
+                           jarjestys: jarjestys });
+        kertojaKatkaise(true);
+        valmis();
+      }, 160);
+    }, 60);
+  }
   aja(6, true, function () {
     aja(7, false, function () {
       ajaKesken(function () {
+      ajaLapsi(function () {
       NorsuAani.onko = alkupOnko;
       HTMLMediaElement.prototype.play = alkupPlay;
       tila.aani = aaniOli;
       kertojaKatkaise(true);
       jatka();
+      });
       });
     });
   });

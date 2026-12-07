@@ -286,6 +286,95 @@ def arkkikoe(t):
 _PUUTTUU = object()   # «ei ole» ja «en tieda» eivat saa nayttaa samalta
 
 
+# ---------------------------------------------- P71 · yksi jono
+
+# ⚠️ MIKAAN OSA EI KUTSU `soita`a JONON OHI (Marko 7.12.2026: «tämän tason
+# ongelmia ei kyllä pitäisi pystyä syntymään»). P68 ja P70 olivat sama vika
+# kahdesti: kertoja, koukku ja tehtavan ohje kaynnistivat kukin oman
+# aanensa, ja `NorsuAani.soita()` katkaisee aina edellisen.
+#
+# Tama on STAATTINEN tarkistus eika selainvaite, ja se on tarkoituksellista:
+# vika ei nay ajossa mitenkaan — se nakyy vasta kun kaksi raitaa osuu samaan
+# hetkeen oikealla laitteella oikealla verkolla. Siksi sita ei voi jattaa
+# kavelyn varaan.
+JONO_OMAT = (
+    'kertojaKatkaise',     # jono itse pysayttaa
+    'soitaOdottavaOhje',   # jonosta vapautunut ohje
+    'apuvalineet',         # `apu.soitaOhje` = jonon ohjehaara
+    'lapsiSoitto',         # lapsen napautus, kirjanpito nollattu
+)
+JONO_SUOJAT = ('kertojaVaraus(', 'lapsiSoitto(')
+
+
+def jono_lue(rivit):
+    """Aanen aloitukset ja niiden ymparoiva funktio. Palauttaa listan
+    (rivinumero, funktio, suojattu, teksti)."""
+    osumat = []
+    for i, r in enumerate(rivit):
+        if not re.search(r'NorsuAani\.(soita|jono|uudelleen)\s*\(', r):
+            continue
+        nimi = '?'
+        for j in range(i, -1, -1):
+            m = re.match(r'function ([A-Za-z0-9_]+)\s*\(', rivit[j])
+            if m:
+                nimi = m.group(1)
+                break
+        # ⚠️ KOLMEN RIVIN IKKUNA, EI KOKO FUNKTIO. `lapsiSoitto(function
+        # () { ... })` panee suojan eri riville kuin kutsun, mutta koko
+        # funktion selaaminen paastaisi lapi minka tahansa ohituksen joka
+        # sattuu olemaan saman funktion jaljempana. Ikkuna on kapea siksi,
+        # etta se on mitattu: `jono_itsetesti` ajaa molemmat — suojan
+        # kahden rivin paassa (lapi) ja ohituksen kymmenen paassa (kiinni).
+        ikkuna = rivit[max(0, i - 3):i + 1]
+        suoja = any(x in rr for rr in ikkuna for x in JONO_SUOJAT)
+        osumat.append((i + 1, nimi, suoja, r.strip()))
+    return osumat
+
+
+def jono_tuomio(osumat, tiedosto):
+    """⚠️ Rivilla oleva `kertojaVaraus(` kelpaa yksin, jotta uusi oikea
+    kutsupaikka ei vaadi listan muokkaamista — vain aito ohitus hylataan.
+    Sama ansa kuin `SALLITUT_AUKI`-listalla: lista johon lisataan
+    paastaksesi eteenpain on vakuuttaja eika valvoja."""
+    virheet = []
+    for rivi, nimi, suoja, teksti in osumat:
+        if suoja or nimi in JONO_OMAT or nimi.startswith('koe'):
+            continue
+        virheet.append('%s:%d jono ohitettu (%s): %s'
+                       % (tiedosto, rivi, nimi, teksti[:70]))
+    return virheet
+
+
+def jono_itsetesti():
+    """Hylkaako tarkistin ohituksen, ja paastaako se oikean lapi?"""
+    tapaukset = [
+        (["function soitaPala() {", "  return kertojaVaraus(NorsuAani.jono(n, 300));"],
+         0, 'varattu kutsu'),
+        (["function lisaaJotain() {", "  NorsuAani.soita('x');"],
+         1, 'suojaamaton kutsu'),
+        (["function soitaOdottavaOhje() {", "  NorsuAani.soita(o.nimi);"],
+         0, 'jonon oma haara'),
+        (["function koeP70() {", "  NorsuAani.soita('x');"],
+         0, 'koekoodi'),
+        (["function lisaaTervehdysNappi() {", "  lapsiSoitto(function () {",
+          "    return NorsuAani.soita('tervehdys');"],
+         0, 'lapsiSoitto eri rivilla'),
+        # ⚠️ IKKUNAN ULKOPUOLELLA OLEVA SUOJA EI SUOJAA. Ilman tata
+        # tapausta ikkunan leveys olisi mielivaltainen luku, jota mikaan
+        # ei pidattele — ja levea ikkuna paastaisi aidon ohituksen lapi.
+        (["function lisaaJotain() {", "  lapsiSoitto(function () { return 1; });"]
+         + ["  // valia"] * 8 + ["  NorsuAani.soita('x');"],
+         1, 'suoja kymmenen rivin paassa'),
+    ]
+    virheet = []
+    for rivit, odotus, mita in tapaukset:
+        saatu = len(jono_tuomio(jono_lue(rivit), 'koe.js'))
+        if saatu != odotus:
+            virheet.append('jono_itsetesti: %s antoi %d, odotus %d'
+                           % (mita, saatu, odotus))
+    return virheet
+
+
 def osa1():
     virheet = []
     aja = [sys.executable, os.path.join(TANNE, 'tarina.py'), '--vain-tarkista']
@@ -313,6 +402,13 @@ def osa1():
     elif '🔴' in rivit[tuomiot[0]]:
         virheet.append('tarina.js ja kasikirjoitus ovat eri mielta:\n'
                        + '\n'.join(rivit[tuomiot[0]:tuomiot[0] + 13]))
+    virheet.extend(jono_itsetesti())
+    for _t in ('kalenteri.js', 'tehtavat.js'):
+        _polku2 = os.path.join(SIVU, _t)
+        if os.path.exists(_polku2):
+            with open(_polku2, encoding='utf-8') as _f2:
+                _rivit2 = _f2.read().split('\n')
+            virheet.extend(jono_tuomio(jono_lue(_rivit2), _t))
     virheet.extend(kuvajono_itsetesti())
     virheet.extend(kuvajono_tuomio(kuvapuutteet))
     # ⚠️ TARKISTIN JOTA EI AJETA EI OLE TARKISTIN. `kuvan_tila`n itsetesti
@@ -581,6 +677,23 @@ def osa3():
 
 MUTAATIOT = [
     # (nimi, tiedosto, vanha, uusi)
+
+    # P71 · kaikki aanet kulkevat yhden jonon kautta. Marko 7.12.2026:
+    # «tämän tason ongelmia ei kyllä pitäisi pystyä syntymään.»
+    ('lapsen napautus kulkee jonon kautta',
+     'kalenteri.js',
+     "      lapsiSoitto(function () {\n        return NorsuAani.soita('tervehdys');",
+     "      (function () {\n        return NorsuAani.soita('tervehdys');"),
+
+    ('lapsen napautus nollaa kirjanpidon',
+     'kalenteri.js',
+     "function lapsiSoitto(aloita) {\n  kertojaVapaa(true);",
+     "function lapsiSoitto(aloita) {\n  if (false) kertojaVapaa(true);"),
+
+    ('estetyn kertojan jatko varaa kertojan',
+     'kalenteri.js',
+     "    kertojaVaraus(NorsuAani.uudelleen());",
+     "    NorsuAani.uudelleen();"),
 
     # P70 · ohjeaani ei katkaise kertojaa. Marko 7.12.2026: «luukku 7
     # menee suoraan siihen tehtavaan. Eli luukun alkutarinaa ei kuule».
@@ -1401,6 +1514,21 @@ def mutaatiot():
                 continue
             with open(polku, 'w', encoding='utf-8') as f:
                 f.write(s.replace(vanha, uusi, 1))
+            # ⚠️ STAATTINEN SAANTO ON VARTIJA SIINA MISSA SELAINVAITE, JA
+            # SITA ON AJETTAVA MUTANTILLA. Ilman tata kaksi P71-mutaatiota
+            # oli «ei huomattu», vaikka `osa1` hylkaa ne heti: mutaation
+            # tuomio luettiin pelkasta kavelysta, joten jonon ohitus EI
+            # ollut vartioitu — se vain nayttaytyi vartioituna.
+            jonovirheet = []
+            for _t3 in ('kalenteri.js', 'tehtavat.js'):
+                _p3 = os.path.join(kohde, _t3)
+                if os.path.exists(_p3):
+                    with open(_p3, encoding='utf-8') as _f3:
+                        jonovirheet += jono_tuomio(
+                            jono_lue(_f3.read().split('\n')), _t3)
+            if jonovirheet:
+                print('   ✓ %s (jono-saanto huomasi)' % nimi)
+                continue
             teksti = aja_sivu(kohde, kysely)
             if teksti is None:
                 print('   ✓ %s (sivu kaatui — huomattiin)' % nimi)
