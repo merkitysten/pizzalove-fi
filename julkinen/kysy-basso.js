@@ -55,7 +55,11 @@
     '.kb-loki{flex:1;overflow-y:auto;padding:12px 12px 4px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}',
     '.kb-kupla{max-width:88%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.45}',
     '.kb-basso{align-self:flex-start;background:#fff;border:1px solid var(--line,#E7DCCA);border-bottom-left-radius:4px}',
-    '.kb-basso .kb-vitsi{display:block;font-style:italic;color:var(--soft,#6E6357);margin-bottom:5px}',
+    '.kb-basso .kb-vastaus{display:block;font-weight:600}',
+    '.kb-basso .kb-lisa{display:block;margin-top:6px}',
+    '.kb-basso .kb-vitsi{display:block;font-style:italic;font-size:13px;color:var(--soft,#6E6357);margin-top:6px}',
+    '.kb-tarkemmin{display:block;margin-top:6px;padding:6px 0;border:0;background:none;color:var(--deep,#C2580C);',
+    'font:700 14px Poppins,system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}',
     '.kb-basso a{color:var(--deep,#C2580C);font-weight:700}',
     '.kb-oma{align-self:flex-end;background:var(--orange,#F47920);color:#fff;border-bottom-right-radius:4px;font-weight:600}',
     '.kb-otsake{font-size:13px;font-weight:700;color:var(--soft,#6E6357);margin:6px 2px 0}',
@@ -121,12 +125,24 @@
 
   /* ---- keskustelu ---- */
   function vieritaLoppuun() { loki.scrollTop = loki.scrollHeight; }
-  function bassoSanoo(html, vitsi) {
+  /* ⚠️ VASTAUS ENSIN, VITSI PERÄSSÄ JA TARKEMMAT TIEDOT NAPIN TAKANA.
+     🔵 Marko 7.12.2026: «Ei sitä jaksa lukea, jos on jo valmiiksi vähän
+     vihaisena hankalasta pelistä.» */
+  function bassoSanoo(html, vitsi, lisa) {
     var k = el('div', 'kb-kupla kb-basso');
-    if (vitsi) k.appendChild(el('span', 'kb-vitsi', vitsi));
-    var v = el('span');
+    var v = el('span', 'kb-vastaus');
     v.innerHTML = html;            // ⚠️ vain omasta JSONista, ei käyttäjän tekstiä
     k.appendChild(v);
+    if (lisa) {
+      var t = el('button', 'kb-tarkemmin', data.tarkemmin || 'Kerro tarkemmin');
+      t.type = 'button';
+      t.addEventListener('click', function () {
+        var l = el('span', 'kb-lisa'); l.innerHTML = lisa;
+        k.insertBefore(l, t); t.remove();
+      });
+      k.appendChild(t);
+    }
+    if (vitsi) k.appendChild(el('span', 'kb-vitsi', vitsi));
     loki.appendChild(k);
     return k;
   }
@@ -163,7 +179,7 @@
     omaKupla(kys.k);
     var html = kys.v;
     if (kys.linkki) html += '<br><a href="' + kys.linkki.url + '">' + kys.linkki.teksti + '</a>';
-    var kupla = bassoSanoo(html, kys.vitsi);
+    var kupla = bassoSanoo(html, kys.vitsi, kys.lisa);
     var lisa = data.kysymykset.filter(function (k) { return k.ryhma === kys.ryhma && !kysytyt[k.id]; }).slice(0, 3);
     if (lisa.length) sirut(data.kysy_myos, lisa, true);
     kupla.scrollIntoView({ block: 'start', behavior: 'smooth' });
