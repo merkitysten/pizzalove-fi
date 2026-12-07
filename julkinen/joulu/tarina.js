@@ -822,6 +822,10 @@ window.TARINA = {
     },
     {
      "ohje": "Anna sienet pizzoille.",
+     "valinnat": [
+      "Kyllä",
+      "Ei"
+     ],
      "sienia": 20,
      "kuivuneet": [
       2,
@@ -838,7 +842,8 @@ window.TARINA = {
       "alku": "Napauta sientä, niin se menee odottavalle pizzalle.",
       "kuivunut": "Tämä sieni on kuivunut. Sitä ei voi käyttää.",
       "kesken": "Napauta seuraavaa sientä.",
-      "valmis": "Ne riittivät! Jokainen pizza sai sienensä."
+      "kysymys": "Riittävätkö sienet?",
+      "valmis": "Ne riittivät! Jokainen pizza sai kolme sientä."
      },
      "kuittaus": "Jaoit sienet odottaville pizzoille.",
      "kuittausApu": "Kokki jakoi sienet.",

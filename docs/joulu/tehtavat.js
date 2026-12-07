@@ -2857,8 +2857,22 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
   var tayttyneet = 0;
   var ohi = false;
   var palaute = palauteKentta(paikka);
+  /* ⚠️ KYSYMYS ENNEN JAKAMISTA (P78 kohta 3, Marko 7.12.2026; sama rakenne
+     kuin luukussa 7 / P74). Lapsi vastaa KERRAN — «Riittävätkö sienet?» —
+     ja jakaminen testaa vastauksen. ⛔ Ei oikein/väärin-arviota: loppu-
+     kuittaus toistaa vain sen, mitä lapsi itse vastasi. */
+  var vaihe = 0;
+  var vastaus = null;
 
   var tuore = apu.taytteet.filter(function (t) { return t.arvo === (o.tayte || 8); })[0];
+
+  /* ⚠️ OHJEAANEN NIMI JOHDETAAN VAIHEESTA, EI KIRJOITETA KAHTEEN PAIKKAAN
+     (sama kuvio kuin luukuissa 6 ja 7): `tehtava-09-1` on kysymys,
+     `tehtava-09-2` jakaminen. Tiedostoa ei tarvitse olla olemassa — P36
+     tekee puuttuvasta aanesta hiljaisuuden. */
+  function ohje() {
+    if (apu.soitaOhje) apu.soitaOhje('tehtava-09-' + (vaihe + 1));
+  }
 
   var hylly = e('div', 'hylly');
   var sienet = [];
@@ -2896,7 +2910,6 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
       hylly.appendChild(n);
     })(i);
   }
-  paikka.appendChild(hylly);
 
   var pizzat = [];
   var rivi = e('div', 'odottajat');
@@ -2906,9 +2919,7 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
     rivi.appendChild(p);
     pizzat.push({ pohja: p, maara: 0 });
   }
-  paikka.appendChild(rivi);
   var sailo = e('div', 'odottajat-sailo sailyta');
-  paikka.appendChild(sailo);
 
   function aktiivinen() {
     for (var k = 0; k < pizzat.length; k++) {
@@ -2948,12 +2959,53 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
        vain melua. (`tiivistaVuoro` siirtää `.sailyta`-osat kuittaukseen ja
        poistaa niiden nappien toiminnan.) */
     sailo.appendChild(rivi);
-    kerro(palaute, o.vastaukset.valmis, true);
+    /* ⚠️ LOPPUKUITTAUS TOISTAA LAPSEN OMAN VASTAUKSEN, EI TUOMITSE SITA
+       (P78 kohta 3). «Vastasit kylla.» on muistutus siita mita han
+       arveli — ei arvosana. */
+    kerro(palaute, o.vastaukset.valmis
+          + (vastaus ? ' Vastasit ' + vastaus + '.' : ''), true);
     setTimeout(valmis, 1600);
   }
 
-  merkitse();
-  kerro(palaute, o.vastaukset.alku || '');
+  /* ⚠️ HYLLY JA PIZZAT KIINNITETAAN VASTA TASSA. Niin kauan kuin `.hylly`
+     ei ole DOMissa, kysymys on ruudun ainoa asia — eika kavelija (eika
+     lapsi) voi napauttaa sienta ennen kuin on vastannut. */
+  function kaynnista() {
+    paikka.appendChild(hylly);
+    paikka.appendChild(rivi);
+    paikka.appendChild(sailo);
+    merkitse();
+    kerro(palaute, o.vastaukset.alku || '');
+    ohje();
+  }
+
+  var valinnat = null;
+  if (o.valinnat && o.valinnat.length) {
+    valinnat = e('div', 'valinnat valinnat--sienet');
+    o.valinnat.forEach(function (sana) {
+      var n = e('button', 'valinta', String(sana));
+      n.type = 'button';
+      n.addEventListener('click', function () {
+        if (vaihe !== 0) return;
+        Array.prototype.slice.call(valinnat.children).forEach(function (x) {
+          x.classList.remove('valinta--valittu');
+        });
+        n.classList.add('valinta--valittu');
+        vastaus = String(sana).toLowerCase();
+        /* ⛔ EI «oikein» EIKA «vaarin» (P78 kohta 3). */
+        kerro(palaute, 'Vastasit ' + vastaus + '. Jaetaan ja katsotaan.');
+        valinnat.style.display = 'none';
+        vaihe = 1;
+        setTimeout(kaynnista, 900);
+      });
+      valinnat.appendChild(n);
+    });
+    paikka.appendChild(valinnat);
+    kerro(palaute, o.vastaukset.kysymys || '');
+    ohje();
+  } else {
+    kaynnista();
+  }
 };
 
 /* ------------------------------- 17 · kaksi täytettä, monta pizzaa */

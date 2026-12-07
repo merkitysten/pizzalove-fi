@@ -1267,7 +1267,14 @@ body{
 /* ---------- luukku 9: riittavatko sienet ---------- */
 /* ⚠️ Kuivunut sieni ei ole himmennetty tuore vaan oma kuvansa: ero on
    muodossa eikä sävyssä, kuten kuvituksessakin. */
-.hylly{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;
+/* ⚠️ VIISI SARAKETTA, EI RUUDUN LEVEYDEN MUKAAN (P78 kohta 3, Marko
+   7.12.2026: «Sienet viiteen sarakkeeseen kuten pankin hyllyilla (nyt
+   kuusi)»). `flex-wrap` paatti sarakemaaran leveydesta, joten hylly ei
+   vastannut paivan kuvaa. Sarake on 36 px = sienen 30 px + napin 3 px:n
+   pehmuste kahdelta puolelta; 5 x 36 + 4 x 6 = 204 px mahtuu kortin
+   sisareunaan (343 px:n ruudulla, P76 kohta 1). */
+.hylly{display:grid;grid-template-columns:repeat(5, 36px);gap:6px;
+  justify-content:center;margin-top:8px;
   padding:9px 7px;border-radius:14px;background:#f6efe2}
 .sieni{border:0;background:none;padding:3px;line-height:0;cursor:pointer;
   border-radius:10px;transition:opacity .2s ease,transform .2s ease}

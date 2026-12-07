@@ -1602,6 +1602,32 @@ MUTAATIOT = [
      " lautaset.classList.remove('jako__lautaset--nakyy'); }, 1500);",
      'koe=1&ruudut=1'),
 
+    # ⚠️ Luukku 9 (P78 kohta 3, 7.12.2026): kysymys ENNEN jakamista, hylly
+    # viidessa sarakkeessa, loppukuittaus toistaa lapsen vastauksen.
+    ('P78/9: kysymys poistetaan datasta',
+     'tarina.js',
+     '     "valinnat": [\n      "Kyll\u00e4",\n      "Ei"\n     ],\n',
+     '',
+     'koe=1&ruudut=1'),
+
+    ('P78/9: sienihylly kuuteen sarakkeeseen',
+     'kalenteri.css',
+     'grid-template-columns:repeat(5, 36px)',
+     'grid-template-columns:repeat(6, 36px)',
+     'koe=1&ruudut=1'),
+
+    ('P78/9: vastauksesta annetaan arvosana',
+     'tehtavat.js',
+     "        kerro(palaute, 'Vastasit ' + vastaus + '. Jaetaan ja katsotaan.');",
+     "        kerro(palaute, 'Oikein! Jaetaan ja katsotaan.');",
+     'koe=1&ruudut=1'),
+
+    ('P78/9: loppukuittaus ei toista lapsen vastausta',
+     'tehtavat.js',
+     "          + (vastaus ? ' Vastasit ' + vastaus + '.' : ''), true);",
+     "          + '', true);",
+     'koe=1&ruudut=1'),
+
     ('P77: luukun 7 yhdistetty paperi katoaa kuittauksessa',
      'tehtavat.js',
      "  var paperi = e('div', 'paperi sailyta');",

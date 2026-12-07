@@ -6547,6 +6547,57 @@ function koeAjo() {
         tehty = true;
       }
     }
+    /* ⚠️ LUUKKU 9: KYSYMYS ENNEN JAKAMISTA (P78 kohta 3). Haara on ENNEN
+       hyllyhaaraa ja tunnistaa valintarivin omasta luokastaan — ei
+       päivänumerosta. ⚠️ Ja hyllyä EI ole DOMissa ennen vastausta
+       (`kaynnista()` kiinnittää sen), joten tässä mitataan juuri se: ettei
+       lapsi voi napauttaa sientä ennen kuin on vastannut. Yleinen
+       `.valinta`-haara on ketjun lopussa, joten se ei osu tähän. */
+    /* 🔴 HAARA EI SAA OSUA KAHDESTI (mitattu 7.12.2026). Vastattu
+       valintarivi jaa DOMiin (`display: none`), joten selain loytaa sen
+       yha — ja toisella kierroksella hylly oli jo ruudulla, eli vaite
+       «hylly ennen kysymysta» hälytti omasta kavelystaan. */
+    else if (sisus.querySelector('.valinnat--sienet .valinta')
+             && !nyky.sienetVastaus) {
+      var kysRivi9 = sisus.querySelector('.valinnat--sienet');
+      /* 🔴 PALAUTE SAMASTA KORTISTA, EI OSIOSTA. Sama oppi kuin P76:n
+         toistonapissa: `sisus`ista haettu `.palaute` voi olla toisen
+         vuoron oma, ja silloin vaite mittaa vaaraa tekstia. */
+      var kortti9 = kysRivi9.closest('.vuoro') || sisus;
+      var kysPal9 = kortti9.querySelector('.palaute');
+      /* ⛔ EI `sienetMitattu = true` TASSA (mitattu 7.12.2026). Lippu
+         vastaa sienivaiheesta, ja kun se nostettiin jo kysymyksesta,
+         koko `.hylly`-haara jai saavuttamatta ilman etta yksikaan
+         vaite punertui: sarja oli vihrea koska se ei mitannut mitaan. */
+      vaite(!sisus.querySelector('.hylly'),
+            'luukku ' + paiva + ': sienihylly on ruudulla jo ennen kuin '
+            + 'lapsi on vastannut kysymykseen (P78 kohta 3)');
+      vaite(!!kysPal9 && /riittäv/i.test(kysPal9.textContent),
+            'luukku ' + paiva + ': kysymystä «Riittävätkö sienet?» ei näytetä '
+            + '— «' + ((kysPal9 || {}).textContent || '') + '»');
+      var napit9 = Array.prototype.slice.call(kysRivi9.querySelectorAll('.valinta'));
+      vaite(napit9.length === 2
+            && /kyllä/i.test(napit9[0].textContent)
+            && /^ei$/i.test(napit9[1].textContent.trim()),
+            'luukku ' + paiva + ': kysymyksen valinnat eivät ole Kyllä / Ei ('
+            + napit9.map(function (n) { return n.textContent; }).join(' · ') + ')');
+      napit9[0].click();
+      /* Kuittaus heti: ⛔ ei oikein/väärin, ja lapsen oma vastaus mukana. */
+      var jalkeen9 = kortti9.querySelector('.palaute');
+      vaite(!!jalkeen9 && /vastasit kyllä/i.test(jalkeen9.textContent),
+            'luukku ' + paiva + ': vastauksen kuittaus ei toista lapsen '
+            + 'vastausta — «' + ((jalkeen9 || {}).textContent || '') + '»');
+      vaite(!jalkeen9 || !/(väärin|oikein)/i.test(jalkeen9.textContent),
+            'luukku ' + paiva + ': vastauksesta annetaan arvosana');
+      nyky.sienetVastaus = true;
+      /* 🔴 OMA AJASTIN, EI `tehty = true` (mitattu 7.12.2026). Ketjun
+         loppu ottaa seuraavan askeleen 260 ms:n paasta, mutta hylly
+         rakennetaan vasta `setTimeout(kaynnista, 900)`:n jalkeen —
+         joten kavelija katsoi tyhjaa korttia, hyppasi avustettuun
+         etenemiseen ja luukun 9 omat vaitteet jaivat ajamatta. */
+      setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 1200);
+      return;
+    }
     else if (sisus.querySelector('.hylly')) {
       /* Luukku 9: kaksikymmentä sientä, viisi kuivunutta, viisi pizzaa.
 
@@ -6581,6 +6632,17 @@ function koeAjo() {
               + tuoreet9.length + ')');
         vaite(paloja9() === 0,
               'luukku ' + paiva + ': pizzoissa on täytteitä ennen kuin lapsi antoi yhtään');
+        /* P78 kohta 3 · hylly on viidessä sarakkeessa kuten pankin hyllyt.
+           ⚠️ Luetaan `gridTemplateColumns`ista eikä napeista: `flex-wrap`
+           antaisi oikean näköisen rivityksen vain tällä leveydellä. */
+        var sar9 = getComputedStyle(hylly9).gridTemplateColumns.trim().split(/\s+/);
+        vaite(sar9.length === 5,
+              'luukku ' + paiva + ': sienihyllyssä ei ole viittä saraketta ('
+              + sar9.length + ': ' + sar9.join(' ') + ')');
+        /* Kysymys on vastattu ennen kuin hylly on olemassa (ks. edellinen
+           haara). ⚠️ Jos tämä hälyttää, hylly syntyi ilman kysymystä. */
+        vaite(!!nyky.sienetVastaus,
+              'luukku ' + paiva + ': hylly ilmestyi ilman kysymystä (P78 kohta 3)');
         nyky.sienetVaihe = 1;
         kuivat9[0].click();          // tahallaan kuivunut: ainoa kieltäytyminen
         tehty = true;
@@ -6621,6 +6683,15 @@ function koeAjo() {
         var teksti9 = ((sisus.querySelector('.vuoro') || {}).innerText || '').toLowerCase();
         vaite(teksti9.indexOf('15') < 0 && teksti9.indexOf('viisitoista') < 0,
               'luukku ' + paiva + ': vuoro kertoo luvun, joka kuuluu tarinaan');
+        /* P78 kohta 3 · loppukuittaus toistaa lapsen oman vastauksen.
+           ⚠️ Mitataan `.palaute`sta eikä koko vuorosta: «Vastasit kyllä»
+           luetaan myös kysymysvaiheen kuittauksesta, joka on samassa
+           kortissa — ja silloin väite menisi läpi ilman loppukuittausta. */
+        var loppu9 = (hylly9.closest('.vuoro') || sisus).querySelector('.palaute');
+        vaite(!!loppu9 && /kolme sientä/i.test(loppu9.textContent)
+              && /vastasit kyllä/i.test(loppu9.textContent),
+              'luukku ' + paiva + ': loppukuittaus ei kerro kolmea sientä ja '
+              + 'lapsen vastausta — «' + ((loppu9 || {}).textContent || '') + '»');
         tehty = true;
       }
     }

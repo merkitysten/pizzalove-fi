@@ -864,6 +864,29 @@ jäi ilman sitä muutosta.** `rakenna.py` on nyt ajettu ja docs/joulu on mukana.
 3. **Tehtävä (Code):** ensin kysymys **«Riittävätkö sienet?»** valinnoin **Kyllä** / **Ei**, kuittaus «Vastasit kyllä. Jaetaan ja katsotaan.» (tai «ei»). Sitten jakaminen kuten nyt, ja loppukuittaus «Ne riittivät! Jokainen pizza sai kolme sientä. Vastasit kyllä.» (tai «ei»). Ei oikein/väärin-arviota (sama rakenne kuin P74). Sienet **viiteen sarakkeeseen** kuten pankin hyllyillä (nyt kuusi): kolme riviä hyviä, kuivuneet samoissa paikoissa kuin `tehtavat.json` `kuivuneet`. Ohjeäänet `tehtava-09-1` («Riittävätkö sienet?») ja `tehtava-09-2` («Napauta sientä, niin se menee odottavalle pizzalle.»).
 4. Värityskuva 9 tehdään uudesta päivän kuvasta (koordinaattori).
 
+✅ **P78 tehty kohta 3 (Code 7.12.).** Kysymys «Riittävätkö sienet?» (Kyllä / Ei) on tehtävän
+ensimmäinen vaihe: hylly ja pizzat kiinnitetään DOMiin vasta vastauksen jälkeen, joten lapsi ei
+voi napauttaa sientä ennen kuin on vastannut. Kuittaukset toistavat lapsen oman vastauksen eivätkä
+tuomitse sitä — «Vastasit kyllä. Jaetaan ja katsotaan.» ja «Ne riittivät! Jokainen pizza sai kolme
+sientä. Vastasit kyllä.» Hylly on **viisi saraketta** (36 px × 5 + 4 × 6 px = 204 px, mahtuu 343 px:n
+korttiin). Ohjeäänen nimi johdetaan vaiheesta (`tehtava-09-1` kysymys, `tehtava-09-2` jakaminen);
+puuttuva tiedosto on hiljaisuus, joten tehtävä toimii ennen äänityksiä. Vartijoina neljä mutaatiota
+(kysymys pois datasta · kuusi saraketta · arvosana kuittauksessa · loppukuittaus ilman lapsen
+vastausta), ja kaikki huomataan.
+
+🔴 **Ja oma virhe mitattiin matkalla: kävelijän vihreä oli tyhjä.** Kysymyshaara nosti
+kattavuuslipun `sienetMitattu` ja merkitsi askeleen tehdyksi, jolloin kävelijä otti seuraavan
+askeleen 260 ms:n päästä — mutta hylly rakennetaan `setTimeout(kaynnista, 900)`:n jälkeen. Koko
+sienivaihe jäi siis saavuttamatta, eikä yksikään väite punertunut: 📐 pakotettu `false` neljässä
+eri väitteessä (myös vanhassa «viisi kuivunutta» -väitteessä) tuotti **0 punaista ja saman luvun
+7572**. Korjaus on kaksiosainen: kysymyshaara odottaa itse 1200 ms (oma `setTimeout`, ei
+`tehty = true`), ja kattavuuslippu nostetaan vain siinä haarassa josta se vastaa. Sama oppi kuin
+CLAUDE.md:n «tyhjä mittaus näyttää vihreältä» — lippu joka täyttyy toisesta koodipolusta ei vartioi
+mitään.
+
+Leimat `kalenteri.css?v=2026120743` · `tarina.js?v=2026120744` · `tehtavat.js?v=2026120745` ·
+`kalenteri.js?v=2026120746`, ja `docs/joulu/` on mukana.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
