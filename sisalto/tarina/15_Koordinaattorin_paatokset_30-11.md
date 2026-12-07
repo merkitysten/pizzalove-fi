@@ -921,6 +921,16 @@ Leimat `kalenteri.css?v=2026120743` · `tarina.js?v=2026120744` · `tehtavat.js?
 - **Laajuus:** luukut 1–8 jäävät ennalleen (jo julkaistu). Luukusta 9 alkaen Poksi muutetaan päivän kuvaan, jälkikuvaan ja värityskuvaan osana luukun tarkistusta (`56_Luukun_tarkistusprotokolla.md` kohta B), ChatGPT:n muokkauksena «vaihda vain Poksi, pidä kaikki muu». Luukun 9 kuvat tehdään joka tapauksessa uusiksi (P78), joten ne tehdään suoraan uudella Poksilla.
 - **Muut pahvilaatikot** (esim. luukun 9 viisi pizzalaatikkoa) eivät saa näyttää Poksilta: ei sydäntä, ei keltaisia raajoja, ei punaisia hanskoja tai lenkkareita.
 
+### P80 (7.12.2026 klo 18.41): uusi Poksi koko kalenteriin, myös jo avattuihin luukkuihin
+
+Marko hyväksyi. Tarkentaa P79:ää: P79:n rajaus «luukut 1–8 ennallaan» kumotaan. Kalenterissa on yksi Poksi, `referenssit/poksi_referenssisarja_v2.png` mukainen.
+
+1. Järjestys: (a) luukku 8 päiväkuva, jälkikuva ja värityskuva ennen 8.12. avautumista; (b) luukku 9; (c) kalenterin etusivun kuva ja aloitusoppaan kuva; (d) luukut 7 → 1 takaperin, noin kaksi luukkua päivässä uusien luukkujen ohella. Jokaisesta luukusta päiväkuva, jälkikuva ja värityskuva.
+2. Kohtaus, sommittelu ja tyyli pidetään ennallaan; vain Poksi vaihdetaan. Muut laatikot eivät saa näyttää Poksilta (P79).
+3. Jokainen kuva tarkistetaan täysikokoisena (P63, P67). Vanhat kuvat arkistoidaan `vanhat_versiot/poksi_vanha/`.
+4. Jo julkaistuja somepostauksia ei muuteta. Jo tulostetut värityskuvat saavat olla vanhoja.
+5. Tarinan teksti ei muutu, ellei käsikirjoituksen läpikäynti löydä Poksin ulkonäön kuvauksia, jotka ovat ristiriidassa uuden kanssa.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
