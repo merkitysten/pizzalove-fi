@@ -496,7 +496,7 @@ Sitten apinaa.
 
 Sitten taas pizzapalaansa.
 
-Hänen mahansa murisi niin kovaa, että Poksi luuli jonkin koneen käynnistyneen.
+Hänen mahansa murisi niin kovaa, että Poksi luuli tehtaan kompressorin käynnistyneen.
 
 – Haluatko puolet? Basso kysyi lopulta.
 
@@ -530,9 +530,9 @@ Lampusta irtosi pieni kultainen kipinä, joka sujahti putkeen. Jostain syvältä
 
 Mikä putkistossa helähti?
 
-Riittääkö ilo koko tehtaalle?
+Kenen lamppu syttyy seuraavaksi?
 
-Ja mikä kone Basson mahassa käynnistyi?
+Tekeekö Basson mahassa oleva kompressori paineilmaa ja miten se pääsee ulos?
 
 *Avaa huominen luukku.*
 
