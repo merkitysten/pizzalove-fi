@@ -950,6 +950,22 @@ Markon valinta. Vanha nimi «Mahdoton vähennyslasku» lupasi laskutehtävän, v
 3. Luukun 8 värityskuvan alareunan nimi vaihtuu, kun värityskuva tehdään uudelleen P80:n mukaan.
 4. Luukun 8 somepostaukset tehdään uudella nimellä.
 
+### P83 (7.12.2026 klo 19.48): luukut 8 ja 9 kirjoitettu uudelleen Markon kanssa
+
+Marko hyväksyi lukukäsikirjoituksessa. Tekstit viety `kasikirjoitus.md`:hen ja kalenterikansion `01_Kasikirjoitus_v2.md`:hen (vanhat `vanhat_versiot/01_Kasikirjoitus_v2_ennen_L8_korjauksia_7-12.md` ja `…_ennen_L9_Loota_7-12.md`). **Code: aja `tarina.py` ja `rakenna.py`.**
+
+**Luukku 8 «Vähemmän on enemmän» (P82):** Basso pyytää lasta leikkaamaan, koska «minun puoliskostani saattaisi kumminkin tulla vähän isompi»; Basson maha muistuttaa tehtaan kompressoria; portaiden lamppu **syttyy palamaan** (ei vain välähdä); lampusta irtoaa kultainen kipinä putkeen ja kuuluu «pieni, hento helähdys» (P81: hyvä merkki, ei rahaa, ei robottia; kulkusta ei nimetä, ettei reki paljastu). Koukku: «Mikä putkistossa helähti? / Kenen lamppu syttyy seuraavaksi? / Ja mistä Basson mahan paineilma pääsee ulos?»
+
+**Luukku 9 «Lootan talte»:**
+1. Täytteet eivät ole toimijoita (Marko): kinkku- ja herkkusienihahmot poistettu. Hamstraaja on **Loota** (luukussa 3 «Parempi ottaa se talteen»; pelokas keräilijä, lempitäyte herkkusieni luukussa 20). Ahneuden merkki on violetti savu, joka pöllähtää Lootan kannen raosta (luukkujen 4–6 kaava).
+2. Paikka on **kellarin häkkivarasto** (kerrostalon häkkivaraston tapaan), ei holvi; holvi on luukun 4 pizzamiljonäärin. Lootalla on oma lukittu häkki.
+3. Juoni: Loota vie aamupäivän asioita talteen → sienisäiliö tyhjä → Poksi muistaa → Basso kysyy Lootalta → Loota avaa häkin → lapsen vuoro → kultainen valo syttyy Lootan häkin oven yläpuolelle → Loota yrittää kantaa valoa kannessaan talteen (hölmöläisten valonkanto, KLOPS ×3), kannen sisällä on pimeää, lamppu palaa yhä → perimmäisestä häkistä, «jota kukaan ei tiettävästi omistanut», kuuluu kolinaa (PIZZ-0, luukku 10).
+4. **Tehtaan kokki** (⚪, «Ohjeen mukaan!») on oma hahmonsa: kokinhattuinen apina, aina samannäköinen; kaari luukkuihin 18 («Toiveen mukaan!») ja 24.
+5. **Kuva:** Loota ja kokki, Basso lyhdyn kanssa, uusi Poksi (P79–P80); Lootan häkki verkkoseinin; hyllyllä 15 tuoretta + 5 kuivunutta herkkusientä; viisi tavallista pizzalaatikkoa ilman Poksin piirteitä; hamstraustavarat aikuisten vitsiksi: pussillinen muovipusseja, aromipesä (valkoinen styroksilaatikko), kuntopyörä jonka tangolla talvitakki ja kaulahuivi, VHS-nauhoja, C-kasettisoitin, sisäkkäiset jogurttipurkit, tyhjiä lasipurkkeja, sotkeutunut jouluvalosarja, yksinäinen sukka, kumilenkkipallo, rikkinäinen vispilä ja kolme juustohöylää, oliivi purkissa, rikkinäinen kauha, patakinnas. Ei tekstiä missään. Ei kinkku- eikä herkkusienihahmoja.
+6. Luukun 10 avausrivi ehdotettu muotoon «Seuraavana aamuna kolina kuului jo aivan läheltä» (odottaa Markoa).
+
+Huom. luukussa 5 (julkaistu) täytteet ovat hahmoja (kinkku aurinkolaseissa, kruunupäinen kala). Ei muuteta.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

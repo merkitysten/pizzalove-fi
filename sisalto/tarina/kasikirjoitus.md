@@ -536,21 +536,15 @@ Ja mistä Basson mahan paineilma pääsee ulos?
 
 *Avaa huominen luukku.*
 
-## 9. joulukuuta – Kinkun suuri pankki
+## 9. joulukuuta – Lootan talte
 
-Kinkku oli perustanut yhdessä herkkusienen kanssa täytepankin.
+Koko aamupäivän Loota oli kipittänyt tehtaan käytävillä ja vienyt asioita talteen.
 
-Pankissa oli valtavia täytevarastoja, mutta kukaan ei saanut ottaa niistä mitään.
+Yksinäisen oliivin. Rikkinäisen kauhan. Kokin toisen patakintaan.
 
-– Täytteet ovat täällä turvassa, kinkku selitti.
+– Parempi ottaa talteen, Loota mutisi joka kerta.
 
-– Miltä? Poksi kysyi.
-
-– Käyttämiseltä!
-
-Pankin hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.
-
-Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa.
+Iltapäivällä viisi pizzalaatikkoa odotti herkkusienipizzaa.
 
 – Ohjeen mukaan jokaiseen tarvitaan kolme herkkusientä, tehtaan kokki sanoi.
 
@@ -558,33 +552,61 @@ Yksi laatikko kysyi, saisiko sen pizzaan vähän lisää juustoa.
 
 – Ohjeen mukaan! kokki tiuskaisi.
 
-Herkkusieni mietti pitkään.
+Sitten kokki kurkisti sienisäiliöön. Se oli tyhjä.
 
-Lopulta se avasi varaston oven.
+– Hetkinen, Poksi sanoi. – Eikö Loota kantanut aamulla jotain ruskeaa ja pyöreää?
+
+Basso ja Poksi lähtivät etsimään Lootaa.
+
+He löysivät sen kellarin häkkivarastosta oman lukitun häkkinsä edestä. Verkon takana oli pinoittain kaikenlaista tavaraa, ja hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.
+
+– Olen tuonut ne talteen. Täällä ne ovat turvassa, Loota selitti.
+
+– Miltä? Poksi kysyi.
+
+– Käyttämiseltä!
+
+Loota yskäisi ja samalla kannen raosta pöllähti violettia savua.
+
+– Loota, mitä sinä teet kahdellakymmenellä sienellä? Basso kysyi.
+
+Loota mietti pitkään.
+
+Lopulta se avasi häkin oven.
 
 – No hyvä on. En minä oikeastaan tiedä, mitä teen näillä sienillä yksin.
 
-Riittäisivätkö jäljellä olevat sienet?
+– Riittävätkö sienet kaikille viidelle pizzalle? Basso kysyi lyhdyn suuntaan.
 
-[[LAPSEN VUORO: Lapsi jakaa käyttökelpoiset sienet odottaville pizzoille ja näkee, riittävätkö ne.]]
+[[LAPSEN VUORO: Lapsi vastaa ensin, riittävätkö sienet (Kyllä/Ei), ja jakaa sitten käyttökelpoiset sienet odottaville pizzoille (P78).]]
 
-Kun ensimmäinen pizza valmistui, pankin oven yläpuolelle syttyi kultainen valo.
+Kun ensimmäinen pizza valmistui, Lootan häkin oven yläpuolelle syttyi kultainen valo.
 
-Kinkku katsoi lamppua epäluuloisesti.
+Basson lyhty lämpeni taas hieman, ja jostain syvältä putkista kuului hento helähdys.
 
-– Voiko tuollaisia valoja laittaa pankkiin talteen?
+Loota katsoi valoa silmät loistaen.
 
-Lamppu sammui hetkeksi.
+– Wau! Tuo pitää ottaa talteen! Loota sanoi.
 
-– Ilmeisesti ei, Poksi totesi.
+Loota avasi kantensa, kauhaisi valoa sisäänsä ja painoi kannen kiinni. KLOPS!
 
-Varaston perältä kuului kolinaa.
+Sitten se kipitti hyllyjen luo ja raotti kantta varovasti.
+
+Laatikossa oli pilkkopimeää.
+
+Loota kipitti takaisin ja kauhaisi uudestaan. KLOPS! Ja vielä kerran. KLOPS!
+
+Oven yläpuolella lamppu paloi yhä yhtä kirkkaasti.
+
+– Valoa ei ilmeisesti voi ottaa talteen, Poksi totesi.
+
+Silloin häkkivaraston perimmäisestä häkistä, jota kukaan ei tiettävästi omistanut, kuului kolinaa.
 
 [[KOUKKU]]
 
-Mikä kolisee varaston perällä?
+Mikä kolisee perimmäisessä häkissä?
 
-Voiko valoa tallettaa pankkiin?
+Mitä Loota vie seuraavaksi talteen?
 
 Ja tarvitseeko kokki ohjeen lisäjuustoonkin?
 
