@@ -104,6 +104,9 @@
     '.kb-selitys p{margin:0;font-size:14.5px;line-height:1.45}',
     '.kb-selitys img{display:block;width:100%;max-height:22dvh;object-fit:contain;border-radius:9px;margin-top:8px;background:#fff}',
     '.kb-selitys-sulje{position:absolute;right:2px;top:2px;width:40px;height:40px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--soft,#6E6357)}',
+    '.kb-kuvarivi{display:flex;gap:6px;margin-top:8px}',
+    '.kb-kuvarivi img{flex:1;min-width:0;max-width:140px;height:auto;border-radius:8px;background:#fff}',
+    '.kb-selitys .kb-sbasso{display:block;margin-top:6px;font-style:italic;font-size:13.5px;color:var(--soft,#6E6357)}',
     '.kb-siru--opas{background:var(--orange,#F47920);color:#fff;border-color:var(--orange,#F47920)}',
     '@media print{.kb-nappi,.kb-paneeli{display:none!important}}'
   ].join('');
@@ -161,11 +164,19 @@
   /* ⚠️ VASTAUS ENSIN, VITSI PERÄSSÄ JA TARKEMMAT TIEDOT NAPIN TAKANA.
      🔵 Marko 7.12.2026: «Ei sitä jaksa lukea, jos on jo valmiiksi vähän
      vihaisena hankalasta pelistä.» */
-  function bassoSanoo(html, vitsi, lisa) {
+  /* Pienet kuvat vastaukseen tai selitykseen (polku kuvat/-kansiosta).
+     🔵 Marko 7.12.2026: «kuva kertoo asian selvemmin, kuin sanat». */
+  function kuvarivi(lista) {
+    var r = el('div', 'kb-kuvarivi');
+    lista.forEach(function (k) { var i = el('img'); i.src = pohja + 'kuvat/' + k.src; i.alt = k.alt || ''; r.appendChild(i); });
+    return r;
+  }
+  function bassoSanoo(html, vitsi, lisa, kuvat) {
     var k = el('div', 'kb-kupla kb-basso');
     var v = el('span', 'kb-vastaus');
     v.innerHTML = html;            // ⚠️ vain omasta JSONista, ei käyttäjän tekstiä
     k.appendChild(v);
+    if (kuvat && kuvat.length) k.appendChild(kuvarivi(kuvat));
     if (lisa) {
       var t = el('button', 'kb-tarkemmin', data.tarkemmin || 'Kerro tarkemmin');
       t.type = 'button';
@@ -212,7 +223,7 @@
     omaKupla(kys.k);
     var html = kys.v;
     if (kys.linkki) html += '<br><a href="' + kys.linkki.url + '">' + kys.linkki.teksti + '</a>';
-    var kupla = bassoSanoo(html, kys.vitsi, kys.lisa);
+    var kupla = bassoSanoo(html, kys.vitsi, kys.lisa, kys.kuvat);
     var lisa = data.kysymykset.filter(function (k) { return k.ryhma === kys.ryhma && !kysytyt[k.id]; }).slice(0, 3);
     if (lisa.length) sirut(data.kysy_myos, lisa, true);
     kupla.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -304,6 +315,8 @@
       box.appendChild(el('h4', '', kas.nimi));
       var bp = el('p'); bp.innerHTML = kas.teksti; box.appendChild(bp);
       if (kas.kuva) { var ki = el('img'); ki.src = pohja + 'kuvat/opas/' + kas.kuva; ki.alt = ''; box.appendChild(ki); }
+      if (kas.kuvat) box.appendChild(kuvarivi(kas.kuvat));
+      if (kas.basso) box.appendChild(el('span', 'kb-sbasso', kas.basso));
       var x = el('button', 'kb-selitys-sulje', '×'); x.type = 'button'; x.setAttribute('aria-label', o.sulje_selitys || 'Sulje');
       x.addEventListener('click', function () { box.remove(); a.focus(); });
       box.appendChild(x);

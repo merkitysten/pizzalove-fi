@@ -271,9 +271,9 @@
     "lauta_otsikko": "Pelilauta",
     "lauta_ohje": "Napauta laudan osaa – kerromme, mitä siinä tapahtuu.",
     "lauta_tiedot": {
-      "varasto": "Varastossa odottavat kaikki kymmenen täytettä omina väritorneinaan. Noppa kertoo, montako nappulaa siirretään varaston ja linjaston välillä, ja pizzaan käytetyt täytteet palaavat tänne.",
+      "varasto": "Varastossa odottavat kaikki kymmenen täytettä omina väritorneinaan. Noppa kertoo, montako nappulaa linjastolle tulee lisää, ja pizzaan käytetyt täytteet palaavat tänne.",
       "linjasto": "Linjastolla olevista täytteistä pizzat valmistetaan. Kun pizzakortin tarvitsemat täytteet ovat linjastolla, voit valmistaa sen pizzan.",
-      "vaaka": "Apinavaaka ja punnukset auttavat lasta hahmottamaan, montako nappulaa siirtyy. Niitä ei ole pakko käyttää.",
+      "vaaka": "Apinavaaka ja punnukset auttavat lasta hahmottamaan siirtoja. Niitä ei ole pakko käyttää.",
       "pizzat": "Pelilaudalla on neljä pizzakorttia, joita kaikki pelaajat tavoittelevat. Kortti kertoo, mitkä täytteet pizzaan tarvitaan. Kun kortti valmistuu, tilalle nostetaan pakasta uusi."
     },
     "lauta_selaa": "Selaa pizzakortteja",
@@ -297,7 +297,7 @@
     "vaiheet": [
       {
         "otsikko": "Nopan heitto ja nappuloiden siirto",
-        "html": "<p>Viimeksi pizzaa syönyt aloittaa heittämällä noppaa. Noppa kertoo, montako nappulaa siirretään varaston ja linjaston välillä. Samanväriset nappulat liikkuvat aina yhtenä tornina. Jos et löydä siirtoa, muut saavat auttaa. Jos joku löytää siirron, se tehdään. Jos kukaan ei löydä, vuorosi päättyy.</p><p class=\"pieni\">Apinavaaka ja punnukset auttavat lasta hahmottamaan siirtoja. <b>Niitä ei ole pakko käyttää.</b></p>"
+        "html": "<p>Viimeksi pizzaa syönyt aloittaa heittämällä noppaa. Noppa kertoo, montako nappulaa linjastolle tulee lisää. Samanväriset nappulat liikkuvat aina yhtenä tornina. Jos et löydä siirtoa, muut saavat auttaa. Jos joku löytää siirron, se tehdään. Jos kukaan ei löydä, vuorosi päättyy.</p><p class=\"pieni\">Apinavaaka ja punnukset auttavat lasta hahmottamaan siirtoja. <b>Niitä ei ole pakko käyttää.</b></p>"
       },
       {
         "otsikko": "Pizzan valmistaminen",
