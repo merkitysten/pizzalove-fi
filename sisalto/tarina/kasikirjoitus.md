@@ -502,7 +502,7 @@ Hänen mahansa murisi niin kovaa, että Poksi luuli jonkin koneen käynnistyneen
 
 Pieni apina nyökkäsi.
 
-– Autatko jakamaan sen tasan? Basso kysyi lyhdyn suuntaan. – Minun käpäläni tärisevät nälästä.
+– Leikkaatko sinä? Basso kysyi lyhdyn suuntaan. – Jos minä leikkaan, veikkaan, että minun puoliskostani saattaisi kumminkin tulla vähän isompi. Ehheh.
 
 [[LAPSEN VUORO: Lapsi jakaa pizzapalan kahteen yhtä suureen osaan.]]
 
@@ -510,7 +510,7 @@ Nyt kummallakin oli puoli pizzapalaa.
 
 Mutta juuri silloin tapahtui jotakin merkillistä.
 
-Portaiden yläpuolella oleva sammunut lamppu välähti kultaisena.
+Portaiden yläpuolella oleva sammunut lamppu syttyi palamaan kultaisena.
 
 Samalla Basson lyhty lämpeni hieman.
 
@@ -524,11 +524,11 @@ Poksi katseli syttynyttä valoa.
 
 – Ehkä sinä lasket väärää asiaa.
 
-Jostain putkiston sisältä kuului pieni kilahdus.
+Lampusta irtosi pieni kultainen kipinä, joka sujahti putkeen. Jostain syvältä tehtaan sisältä kuului pieni, hento helähdys.
 
 [[KOUKKU]]
 
-Mikä putkistossa kilahti?
+Mikä putkistossa helähti?
 
 Riittääkö ilo koko tehtaalle?
 
