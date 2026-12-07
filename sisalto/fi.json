@@ -246,8 +246,8 @@
     "kokoaminen_otsikko": "Ennen ensimmäistä peliä",
     "kokoaminen": "Pääset pelaamaan muutamassa minuutissa:",
     "kokoaminen_pika": [
-      "Kiinnitä täytetarra yhteen nappulaan jokaista väriä. Samanväriset nappulat liikkuvat aina yhdessä tornina, joten tarra päällimmäisessä nappulassa riittää.",
-      "Valmistele boksit: kiinnitä pienet pyöreät kaksipuoliset tarrat merkityille paikoille boksin sisään ja sulje boksi tiiviisti.",
+      "Kiinnitä täytetarra kunkin tornin päällimmäiseen nappulaan. Muihin nappuloihin ei tarvitse laittaa tarroja.",
+      "Kokoa boksit: kiinnitä pyöreät tarrat boksin kulmissa oleviin merkittyihin kohtiin ja paina osat tiiviisti yhteen.",
       "Pelatkaa!"
     ],
     "kokoaminen_myohemmin_otsikko": "Myöhemmin, jos haluatte",

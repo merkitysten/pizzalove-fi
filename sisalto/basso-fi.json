@@ -163,7 +163,7 @@
       "ryhma": "lauta",
       "k": "Pitääkö kaikki tarrat liimata ennen ensimmäistä peliä?",
       "vitsi": "Kerran liimasin tarran otsaani. Ei kannata.",
-      "v": "Ei. Yksi tarra per väri riittää: samanväriset nappulat liikkuvat aina yhdessä.",
+      "v": "Ei. Riittää, että kunkin tornin päällimmäisessä nappulassa on tarra.",
       "sanat": [
         "tarra",
         "liima",
@@ -177,7 +177,7 @@
         "teksti": "Ennen ensimmäistä peliä →",
         "url": "lautapeli.html#kokoaminen"
       },
-      "lisa": "Valmistele vielä boksit, ja sitten pelaamaan. Loput tarrat voi liimata myöhemmin."
+      "lisa": "Tornit liikkuvat aina yhdessä. Muihin nappuloihin voi laittaa tarrat myöhemmin, jos haluaa."
     },
     {
       "id": "l-vaaka",
@@ -566,7 +566,7 @@
   ],
   "tarkemmin": "Kerro tarkemmin",
   "opas": {
-    "_ohje": "Aloitusopas (Marko 7.12.2026: «Voisiko Basso toimia myös sellaisena apurina, joka johdattaa pelin aloituksessa?»). Lyhyet tekstit, yksi vaihe kerrallaan. Kuvat: julkinen/kuvat/opas/ (Markon kuvat ja videoruudut 7.12.2026). 🔵 Marko 7.12.2026: «sydänpizza sanotaan tekstissä, mutta sitä ei selitetä. Käy läpi kaikki kohdat ja tarkasta, että onko käsitteet selitetty.» → jokainen pelin käsite on linkki (data-k), joka avaa selityksen samaan vaiheeseen. Selitykset: opas.kasitteet (lähde: säännöt sisalto/fi.json + lautasaannot-fi.json).",
+    "_ohje": "Aloitusopas (Marko 7.12.2026: «Voisiko Basso toimia myös sellaisena apurina, joka johdattaa pelin aloituksessa?»). Lyhyet tekstit, yksi vaihe kerrallaan. Kuvat: julkinen/kuvat/opas/ (Markon kuvat ja videoruudut 7.12.2026). 🔵 Marko 7.12.2026: «sydänpizza sanotaan tekstissä, mutta sitä ei selitetä. Käy läpi kaikki kohdat ja tarkasta, että onko käsitteet selitetty.» → jokainen pelin käsite on linkki (data-k), joka avaa selityksen samaan vaiheeseen. Selitykset: opas.kasitteet (lähde: säännöt sisalto/fi.json + lautasaannot-fi.json). 🔵 Marko 7.12.2026: «Näissä on nyt huono suomea … 'Päällimmäiseen nappulaan' riittää.» → tekstit kirjoitettu uudelleen arkikielellä.",
     "nappi": "Aloitetaan yhdessä",
     "seuraava": "Valmis →",
     "aloita": "Aloitetaan →",
@@ -576,30 +576,30 @@
     "vaiheet": [
       {
         "otsikko": "Pizza Love -lautapeli",
-        "teksti": "Kerää ensimmäisenä <b>10 erilaista</b> <a href=\"#\" data-k=\"pala\">pizzanpalaa</a> <a href=\"#\" data-k=\"boksi\">boksiisi</a>. Pääset pelaamaan muutamassa minuutissa – minä näytän miten.",
+        "teksti": "Pelissä kerätään <a href=\"#\" data-k=\"pala\">pizzanpaloja</a> <a href=\"#\" data-k=\"boksi\">boksiin</a>. Se, joka saa ensimmäisenä 10 erilaista palaa, voittaa.",
         "kuvat": [
           {
             "src": "opas-peli.webp",
             "alt": "Pizza Love -lautapeli käynnissä: lauta, tornit, kortit ja boksi"
           }
         ],
-        "basso": "Pizzaa! Siis… aloitetaan."
+        "basso": "Näytän, miten pääset alkuun."
       },
       {
-        "otsikko": "Tarrat torneihin",
-        "teksti": "Pinoa samanväriset nappulat <a href=\"#\" data-k=\"torni\">torneiksi</a>. Kiinnitä <a href=\"#\" data-k=\"tayte\">täytetarra</a> <b>yhteen</b> nappulaan jokaista väriä ja laita se tornin päällimmäiseksi.",
+        "otsikko": "Tarrat nappuloihin",
+        "teksti": "Pinoa samanväriset nappulat <a href=\"#\" data-k=\"torni\">torneiksi</a>. Kiinnitä <a href=\"#\" data-k=\"tayte\">täytetarra</a> kunkin tornin päällimmäiseen nappulaan.",
         "kuvat": [
           {
             "src": "opas-tornit.webp",
             "alt": "Kymmenen väritornia, tarra päällimmäisessä nappulassa"
           }
         ],
-        "pieni": "Tämä tehdään vain kerran. Loput tarrat voi liimata myöhemmin.",
-        "basso": "Yksi tarra riittää – tornit kulkevat aina yhdessä."
+        "pieni": "Muihin nappuloihin ei tarvitse laittaa tarroja.",
+        "basso": "Tornit liikkuvat aina yhdessä, joten yksi tarra riittää."
       },
       {
-        "otsikko": "Boksit kuntoon",
-        "teksti": "Kiinnitä pyöreät kaksipuoliset tarrat <a href=\"#\" data-k=\"boksi\">boksin</a> kulmien merkityille paikoille ja paina boksin osat tiiviisti yhteen.",
+        "otsikko": "Boksit",
+        "teksti": "Kiinnitä pyöreät tarrat <a href=\"#\" data-k=\"boksi\">boksin</a> kulmissa oleviin merkittyihin kohtiin ja paina osat tiiviisti yhteen.",
         "kuvat": [
           {
             "src": "opas-osat.webp",
@@ -610,7 +610,7 @@
             "alt": "Tarrapaikat boksin kulmissa"
           }
         ],
-        "pieni": "Tämäkin tehdään vain kerran.",
+        "pieni": "Boksit kootaan vain kerran.",
         "linkki": {
           "teksti": "Katso video →",
           "url": "https://youtube.com/shorts/HE9301owOKI"
@@ -618,7 +618,7 @@
       },
       {
         "otsikko": "Pöytä valmiiksi",
-        "teksti": "Tornit <a href=\"#\" data-k=\"varasto\">varastoon</a>. Neljä <a href=\"#\" data-k=\"pizzakortti\">pizzakorttia</a> laudalle, loput pakaksi. <a href=\"#\" data-k=\"apinakortti\">Apinakortit</a> pakaksi. Jokaiselle tyhjä boksi ja <a href=\"#\" data-k=\"pala\">palat</a> yhteen paikkaan.",
+        "teksti": "Tornit <a href=\"#\" data-k=\"varasto\">varastoon</a>.<br>Neljä <a href=\"#\" data-k=\"pizzakortti\">pizzakorttia</a> laudalle, muut pinoon.<br><a href=\"#\" data-k=\"apinakortti\">Apinakortit</a> pinoon.<br>Jokaiselle tyhjä boksi.<br><a href=\"#\" data-k=\"pala\">Palat</a> yhteen kasaan.",
         "kuvat": [
           {
             "src": "opas-aloitus.webp",
@@ -626,80 +626,80 @@
           }
         ],
         "pieni": "<a href=\"#\" data-k=\"apinavaaka\">Apinavaakaa ja valkoisia punnuksia</a> ei tarvita.",
-        "basso": "Viimeksi pizzaa syönyt aloittaa. Minä söin äsken."
+        "basso": "Viimeksi pizzaa syönyt aloittaa."
       },
       {
-        "otsikko": "Näin vuoro menee",
-        "teksti": "<b>1.</b> Heitä noppaa ja <a href=\"#\" data-k=\"siirto\">siirrä täytteitä</a> varaston ja <a href=\"#\" data-k=\"linjasto\">linjaston</a> välillä.<br><b>2.</b> Kun <a href=\"#\" data-k=\"pizzakortti\">pizzan</a> täytteet ovat linjastolla, <a href=\"#\" data-k=\"valmistaa\">valmista pizza</a> ja ota palat boksiisi.<br><b>3.</b> Jos teit pizzan, nosta <a href=\"#\" data-k=\"apinakortti\">apinakortti</a>.",
-        "pieni": "Samanväriset nappulat liikkuvat aina yhtenä <a href=\"#\" data-k=\"torni\">tornina</a>. Noppa kertoo, montako nappulaa siirretään.",
+        "otsikko": "Vuoro",
+        "teksti": "<b>1.</b> Heitä noppaa ja <a href=\"#\" data-k=\"siirto\">siirrä täytteitä</a> varaston ja <a href=\"#\" data-k=\"linjasto\">linjaston</a> välillä.<br><b>2.</b> Jos jonkin <a href=\"#\" data-k=\"pizzakortti\">pizzan</a> kaikki täytteet ovat linjastolla, <a href=\"#\" data-k=\"valmistaa\">valmista pizza</a> ja ota palat boksiisi.<br><b>3.</b> Jos valmistit pizzan, nosta <a href=\"#\" data-k=\"apinakortti\">apinakortti</a>.",
+        "pieni": "Samanväriset nappulat siirretään aina koko <a href=\"#\" data-k=\"torni\">tornina</a>.",
         "linkki": {
           "teksti": "Apinakortit puhelimeen →",
           "url": "apinakortit.html"
         }
       },
       {
-        "otsikko": "Voittaja on…",
-        "teksti": "…se, joka saa ensimmäisenä boksiinsa <b>10 erilaista</b> palaa. <a href=\"#\" data-k=\"sydanpizza\">Sydänpizzasta</a> saa lisäksi yhden vapaavalintaisen palan.",
+        "otsikko": "Kuka voittaa?",
+        "teksti": "Se, joka saa ensimmäisenä boksiinsa 10 erilaista palaa. <a href=\"#\" data-k=\"sydanpizza\">Sydänpizzasta</a> saa yhden lisäpalan, jonka saa valita itse.",
         "kuvat": [
           {
             "src": "opas-boksi-valmis.webp",
             "alt": "Täysi boksi: kaikki kymmenen palaa paikoillaan"
           }
         ],
-        "basso": "Jos jokin mietityttää kesken pelin, kysy minulta!"
+        "basso": "Jos jokin mietityttää, kysy minulta!"
       }
     ],
     "sulje_selitys": "Sulje selitys",
     "kasitteet": {
       "boksi": {
         "nimi": "Boksi",
-        "teksti": "Pizzalaatikko, johon keräät pizzanpaloja. Jokaisella pelaajalla on oma boksi, ja se on pelin alussa tyhjä.",
+        "teksti": "Pizzalaatikko, johon palat kerätään. Jokaisella on oma boksi, ja se on alussa tyhjä.",
         "kuva": "opas-boksi-valmis.webp"
       },
       "pala": {
         "nimi": "Pala",
-        "teksti": "Kolmionmuotoinen pizzanpala. Jokaista täytettä vastaa oma palansa, ja palan numero on täytteen arvo (1–10). Boksiin kerätään 10 <b>erilaista</b> palaa."
+        "teksti": "Pizzanpala, jossa on täytteen numero 1–10. Boksiin kerätään 10 erilaista palaa."
       },
       "tayte": {
         "nimi": "Täyte",
-        "teksti": "Pelissä on 10 täytettä, jokaisella oma värinsä ja arvonsa: oliivi 1, tomaatti 2, ananas 3, juusto 4, katkarapu 5, munakoiso 6, rucola 7, sieni 8, kinkku 9 ja kala 10. <b>Täytteen arvo on sen nappuloiden määrä.</b>"
+        "teksti": "Pelissä on kymmenen täytettä: oliivi 1, tomaatti 2, ananas 3, juusto 4, katkarapu 5, munakoiso 6, rucola 7, sieni 8, kinkku 9 ja kala 10. Numero kertoo, montako nappulaa täytteellä on."
       },
       "torni": {
         "nimi": "Torni",
-        "teksti": "Saman täytteen nappulat pinona. Torni liikkuu aina kokonaisena: oliivitornissa on 1 nappula, kalatornissa 10.",
+        "teksti": "Samanväriset nappulat pinossa. Torni siirretään aina kokonaan. Oliivitornissa on yksi nappula, kalatornissa kymmenen.",
         "kuva": "opas-tornit.webp"
       },
       "varasto": {
         "nimi": "Varasto",
-        "teksti": "Laudan reunan paikat, joilla jokaisella tornilla on oma paikkansa. Peli alkaa, kun kaikki tornit ovat varastossa, ja pizzaan käytetyt täytteet palaavat sinne."
+        "teksti": "Laudan reunassa olevat paikat, joissa tornit ovat pelin alussa. Pizzaan käytetyt täytteet palautetaan varastoon."
       },
       "linjasto": {
         "nimi": "Linjasto",
-        "teksti": "Laudan keskellä kiertävä hihna, jossa jokaisella täytteellä on oma värillinen paikkansa. Pizzat valmistetaan vain linjaston täytteistä."
+        "teksti": "Laudan keskellä kiertävä hihna, jossa jokaisella täytteellä on oma paikkansa. Pizzat tehdään linjastolla olevista täytteistä."
       },
       "siirto": {
         "nimi": "Siirto",
-        "teksti": "Noppa kertoo luvun, ja siirrettävien torneiden pitää täsmätä siihen. Tuo linjastolle yksi torni, jonka arvo on luku (<b>perussiirto</b>), tai pienempiä torneja, joiden summa on luku (<b>summasiirto</b>). Voit myös tuoda isomman tornin ja viedä pienemmän pois (<b>erotussiirto</b>)."
+        "teksti": "Nopan luku kertoo, montako nappulaa siirretään. Voit tuoda linjastolle yhden tornin (perussiirto) tai monta pienempää tornia (summasiirto). Voit myös tuoda liian ison tornin, jos viet samalla linjastolta varastoon tornin, jonka numero on erotus (erotussiirto)."
       },
       "pizzakortti": {
         "nimi": "Pizzakortti",
-        "teksti": "Kortti kertoo, mitkä täytteet pizzaan tarvitaan (1–4 täytettä). Laudalla on aina neljä pizzakorttia, joita kaikki tavoittelevat. Valmistetun pizzan tilalle nostetaan pakasta uusi."
+        "teksti": "Kortista näkee, mitä täytteitä pizzaan tarvitaan. Laudalla on aina neljä pizzakorttia. Kun pizza on valmistettu, tilalle otetaan pinosta uusi."
       },
       "valmistaa": {
         "nimi": "Pizzan valmistaminen",
-        "teksti": "Kun kaikki pizzakortin täytteet ovat linjastolla, voit valmistaa pizzan: ota täytteiden palat boksiisi ja palauta käytetyt täytteet varastoon. Voit valmistaa vuorolla monta pizzaa, mutta samaa täytettä voi käyttää vain yhteen pizzaan. Palaa, joka sinulla jo on, et saa."
+        "teksti": "Kun pizzan kaikki täytteet ovat linjastolla, saat valmistaa sen. Ota täytteitä vastaavat palat boksiisi ja palauta täytteet varastoon. Samaa täytettä voi käyttää vain yhteen pizzaan, eikä samaa palaa voi saada kahdesti."
       },
       "apinakortti": {
         "nimi": "Apinakortti",
-        "teksti": "Kortti, jonka nostat vuoron lopuksi, jos valmistit vuorollasi pizzan. Se tuo peliin yllätyksen. Kortissa on numero: napauta sitä Apinakortit-sivulla, niin näet mitä tehdään. Apinakortteja ei ole pakko käyttää."
+        "teksti": "Jos valmistit vuorollasi pizzan, nostat lopuksi apinakortin. Kortin numerolla löydät ohjeen Apinakortit-sivulta. Apinakortteja ei ole pakko käyttää."
       },
       "sydanpizza": {
         "nimi": "Sydänpizza",
-        "teksti": "Pizza, jonka täytteiden arvot ovat yhteensä 10. Siitä saat täytteiden palat ja lisäksi <b>yhden vapaavalintaisen palan</b>."
+        "teksti": "Pizza, jonka täytteiden numerot ovat yhteensä 10. Siitä saa täytteiden palojen lisäksi yhden palan, jonka saa valita itse."
       },
       "apinavaaka": {
         "nimi": "Apinavaaka ja punnukset",
-        "teksti": "Laudan keskellä oleva vaaka ja valkoiset punnukset auttavat lasta näkemään, että siirto täsmää nopan lukuun. Pelaamiseen niitä ei tarvita."
+        "teksti": "Laudan keskellä oleva vaaka. Valkoisten punnusten avulla lapsen on helpompi nähdä, että siirto täsmää. Pelaamiseen niitä ei tarvita."
       }
     }
   }
