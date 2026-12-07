@@ -694,6 +694,14 @@ Marko testasi esikatselua (`?ruudut=1`) iPhonella luukussa 5: «Pääsin ensimm�
 6. **Pysyy esikatselussa** (`?ruudut=1`). Vieritettävä näkymä on oletus, kunnes Marko hyväksyy.
 - **Testijärjestys:** (a) Code rakentaa P72:n esikatseluun ja mittaa 360 × 640 ja 390 × 664: yhtään sisäkkäistä vieritysaluetta ei ole, ja jokainen tehtävän osa on saavutettavissa sivua vierittämällä. (b) Koordinaattori ajaa `56_Luukun_tarkistusprotokolla.md` kohdan D kaikille julkaistuille luukuille ruututilassa, teksti- ja äänitilassa. (c) Marko ja perhe testaavat puhelimilla; lapset käyvät pari luukkua läpi itse ilman neuvoja, Marko katsoo missä he pysähtyvät. (d) Marko hyväksyy, ja ruututilasta tulee oletus.
 
+**P73. Soitin ja Ääni- ja Teksti-napit yhdelle riville (Marko 7.12. klo 7.48: «Tässä on minusta nyt hukattu tilaa… Voisiko soitin olla kapeampi, ettei se veisi niin paljon tilaa?»). Code P72:n kanssa; koskee sekä vieritettävää näkymää että ruututilaa.**
+- **Mitattu (390 × 844, luukku 6):** `.saatimet` (Ääni, Teksti) omalla rivillään 44 px, `.soitin` omalla rivillään 44 px, ja niiden ympärillä tyhjää; kuvan alareunasta otsikkoon noin 100 px.
+1. **Yksi rivi:** [tauko/jatka] [palkki] [aika] [Ääni] [Teksti]. Ei erillistä kytkinriviä.
+2. **Napit pysyvät nykyisen kokoisina** (44 px, kosketusala vähintään 36 px, P61/raportti 49). Tila säästetään poistamalla toinen rivi ja ylimääräiset välit, ei pienentämällä nappeja. Tavoite: kuvan alareunasta otsikkoon enintään noin 50 px.
+3. **Palkki joustaa** jäljelle jäävään leveyteen. Aika pienemmällä fontilla («0:02 / 0:34»). Mahtuu 360 px:n leveydelle ilman rivitystä; mittaa.
+4. **Ääni pois:** tauko, palkki ja aika piilossa; Ääni ja Teksti jäävät samalle riville oikeaan reunaan, rivin korkeus ei muutu (sisältö ei hypi).
+5. Ääni-nappi (tila) ja soittimen tauko pysyvät erillisinä napeina (Marko 3.12., `39_Kertojan_soitin_Codelta.md`).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
