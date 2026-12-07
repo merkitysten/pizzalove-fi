@@ -387,7 +387,11 @@ body{
 /* ⚠️ `touch-action: none` ON PAKOLLINEN. Ilman sita selain tulkitsee
    sormen vedon sivun vierittamiseksi, eika raahaus toimi puhelimella
    lainkaan — ja se on juuri se tapa jonka Marko halusi mukaan. */
-.jako__pala{width:min(260px,74vw);height:auto;aspect-ratio:1/1;
+/* 🔴 `100%` EIKA `74vw` (P76 kohta 1). 📐 Mitattu 7.12.2026: 360 px:n
+   puhelimella `min(260px, 74vw)` = 260 px, ja kortin sisalle mahtuu
+   258 px — pala vuoti kortin yli. Nakymayksikko on vaara mitta kortin
+   SISALLA olevalle elementille: se ei tieda kortista mitaan. */
+.jako__pala{width:min(260px,100%);height:auto;aspect-ratio:1/1;
   touch-action:none;cursor:grab;filter:drop-shadow(0 6px 14px rgba(0,0,0,.22))}
 .jako__pala:active{cursor:grabbing}
 .jako__pala:focus-visible{outline:3px solid var(--oranssi);outline-offset:4px;
@@ -817,7 +821,11 @@ body{
 .vuoro--tehty .vuoro__merkki{display:inline-flex;align-items:center;line-height:1.3;height:21px}
 .vuoro__repliikki{grid-column:2;margin:0;font-size:14.5px;line-height:1.45;
   font-weight:600;color:var(--musta)}
-.vuoro__tuotos{grid-column:2;margin-top:7px}
+/* ⚠️ TUOTOS ON YLIMPÄNÄ JA KOKO LEVEYDELTÄ (P77 kohta 1). Tässä luki
+   `grid-column:2;margin-top:7px`, eli lapsen oma työ oli kuittauslauseen
+   ALLA ja lyhdyn verran sisennettynä. Nyt se on ensimmäisellä rivillä ja
+   kantaa itse välin lauseeseen. */
+.vuoro__tuotos{grid-column:1 / -1;margin:0 0 8px}
 /* Lapsen tuotos pienenee kuittaukseen: se on muisto, ei työkalu. */
 .vuoro__tuotos .pohja{width:120px;margin:0}
 .vuoro__tuotos .kympit{gap:7px}
@@ -1187,7 +1195,14 @@ body{
    maara. ⛔ Ei riviotsikoita eika numeroita: rakenne puhuu itse. */
 .kympit{display:flex;flex-direction:column;gap:9px;margin-top:14px;
   align-items:center}
-.kympit__rivi{display:flex;gap:7px;justify-content:center;align-items:flex-start}
+/* 🔴 `flex-wrap: wrap` (P76 kohta 1). 📐 Mitattu 7.12.2026 OIKEALLA
+   puhelinleveydella (joulukoe osa 5): nelja paikkaa on 4 x 68 + 3 x 7 =
+   293 px, ja kortin sisalle mahtuu 288 px (390 px:n puhelin) tai 258 px
+   (360 px). Rivi vuoti kortin yli 5–35 px — eika 500 px:n paattomalla
+   ajolla nakynyt mitaan. ⛔ Ala poista: `min-width` pitaa paikat samana
+   kokoisena, joten ilman rivitysta ne EIVAT voi kapeta. */
+.kympit__rivi{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;
+  align-items:flex-start}
 /* ⚠️ `min-width` PITAA RIVIN PAIKALLAAN. Tyhja paikka on pelkka pohja ja
    taytetty kantaa myos laskun («1 + 2 + 7 = 10»), joka on leveampi — ilman
    kiintea leveytta rivi hyppaisi joka loydolla. */
@@ -1328,9 +1343,17 @@ body{
    📐 Kannen kaytettava ala on y 36–76 % kuvasta, ja se rajaa paperin koon:
    31 %:n levyinen pala on 37 % korkea, eli kansi on tasan taynna. Isompi
    paperi valuisi etureunan yli. */
-.laatikko{position:relative;margin:12px -32px 0;line-height:0;
+/* ⚠️ EI NEGATIIVISTA VAAKAMARGINAALIA (P76 kohta 1, Marko 7.12.: «Tämä
+   kuva ei asetu nätisti ruudulle»). Tässä luki `margin:12px -32px 0` ja
+   alla `@media (min-width:560px)`, joka kumosi sen leveällä ruudulla —
+   eli puhelin oli se joka sai reunan yli valuvan kuvan. Negatiivinen
+   marginaali on peritty luukun 6 periaatteesta «kuva reunasta reunaan»,
+   ja se oli oikein VIERITETTÄVÄSSÄ näkymässä; P72 toi tehtävän
+   kultareunaisen kortin sisään, jolloin sama marginaali ylittää kortin
+   sisäreunan. ⛔ Älä palauta: vartija «tehtävän osa ei ylitä kortin
+   sisäreunaa» (joulukoe) menee punaiseksi. */
+.laatikko{position:relative;margin:12px 0 0;line-height:0;
   transition:opacity .45s ease, transform .45s ease}
-@media (min-width: 560px){ .laatikko{margin-left:0;margin-right:0} }
 .laatikko--pois{opacity:0;transform:scale(.96)}
 .laatikko__kuva{display:block;width:100%;height:auto;border-radius:12px}
 /* ⚠️ `none` EIKA `manipulation` (P75 kohta 1): `manipulation` sallii
@@ -1977,7 +2000,15 @@ button,input,select,textarea{font-family:inherit}
 .kiila { display: block; width: 38px; height: 38px; object-fit: contain; }
 .lautaset {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* 🔴 `minmax(0, 1fr)` EIKA `1fr` (P76 kohta 1). `1fr` on `minmax(auto, 1fr)`,
+     jossa `auto` antaa sarakkeen kasvaa SISALLON mukaan — ja lautanen johon
+     lapsi laittaa kuusi palaa venyi 105 px:sta 238 px:iin, eli koko rivi
+     ulottui 484 px:iin 398 px:n kortissa. 📐 Mitattu 7.12.2026 luotaimella:
+     tyhja rivi mahtui (561…891), ja ylivuoto syntyi vasta kun palat
+     kertyivat — siksi kerran mitattu asettelu nayttaisi vihrealta.
+     ⛔ Ala palauta `1fr`:aa: vartija «kortin sisareunan ylittaa» on juuri
+     tata varten. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   width: min(330px, 94%);
   margin: 0 auto 6px;
@@ -2496,6 +2527,22 @@ button,input,select,textarea{font-family:inherit}
 }
 .arkki--ruudut .ruutu__toisto svg{width:16px;height:16px}
 .arkki--ei-aania .ruutu__toisto{display:none}
+/* ⚠️ KAKSI MUOTOA, SAMA NAPPI (P76 kohta 2). Tarinassa nappi on tekstin
+   ALUSSA, joten `margin-top` vaihtuu alamarginaaliksi; tehtavaohjeen
+   vieressa se on pelkka kuvake, jonka KOSKETUSALUE on 44 px vaikka
+   piirretty kuvake on 20 px (⛔ ala pienenna: sormi ei osu 20 px:n
+   nappiin). `flex:0 0 auto` estaa napin kapenemisen pitkan ohjeen alla. */
+.arkki--ruudut .ruutu__toisto--alku{margin:0 0 9px}
+.arkki--ruudut .ruutu__toisto--pieni{
+  margin:0;padding:0;flex:0 0 auto;width:44px;height:44px;
+  justify-content:center;border-radius:12px
+}
+.arkki--ruudut .ruutu__toisto--pieni svg{width:20px;height:20px}
+/* Ohjerivi: teksti ja sen oma kaiutinnappi samalla rivilla. */
+.ohjerivi{display:flex;align-items:flex-start;gap:8px;margin-top:11px}
+.ohjerivi .palaute{margin-top:0;flex:1 1 auto;min-width:0}
+/* Tekstitilassa nappi on piilossa, joten rivi on pelkka ohje. */
+.arkki--ei-aania .ohjerivi{display:block}
 
 @media (prefers-reduced-motion: reduce){
   .arkki--ruudut .raita{transition:none}

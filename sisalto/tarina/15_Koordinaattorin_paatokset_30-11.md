@@ -740,6 +740,23 @@ Marko testasi esikatselua (`?ruudut=1`) iPhonella luukussa 5: «Pääsin ensimm�
 5. **Kuvakaappausgalleria ihmissilmälle.** Koe tallentaa 390 px:n kuvakaappauksen jokaisen julkaistun luukun jokaisesta osiosta ja tehtävävaiheesta yhdeksi katsottavaksi sivuksi (ei repoon julkiseksi). Koordinaattori katsoo sen ennen kuin luukku menee Markolle (protokolla D8).
 - Koordinaattorin protokollaan lisätty kohta D8: kuvakaappaukset katsotaan puhelinleveydellä, ja jokaisesta kysytään kaksi asiaa: ulottuuko jokin kortin reunan yli, ja onko jokainen nappi sen asian vieressä, jota se ohjaa.
 
+**P76 tehty kohdat 1–4 (Code 7.12.); kohta 5 (kuvakaappausgalleria) ei tehty.** Kortin
+sisäreunan ylitti **neljä** kohtaa, ei yksi: luukku 7 (`.laatikko` −32 px), luukku 15
+(`1fr` antoi lautasen venyä 105 → **238 px** kun palat kertyivät), luukku 5 (kymppirivi
+293 px, kortissa tilaa 288/258 px) ja luukku 8 (`74vw` > kortin leveys 360 px:llä).
+«Kuuntele uudelleen» on nyt ohjerivillä `.palaute`n vieressä samassa kortissa (kuvake
+20 px, kosketusala 44 px) ja tarinassa tekstin alussa; koukun sisään sitä ei saa laittaa,
+koska P18:n väite kieltää napit koukussa. ⚠️ **Nappi vaaditaan vain luukuista joilla on
+ohjeääni: 22/24 ei kutsu `soitaOhje`a lainkaan.** 🔴 **Kohdan 4 vastaus oli EI** — koe
+kavensi arkkia eikä mennyt puhelimen leveyteen, joten media-ehdon takana oleva vika oli
+sille näkymätön. Korjaus: **joulukokeen osa 5** ajaa koko läpikävelyn kehyksessä 390 ja
+360 px, ja leveys luetaan kehyksestä eikä oleteta. Se löysi heti kaksi oikeaa vikaa
+(luukut 5 ja 8), jotka osa 2 oli vihreänä koko ajan. 7 uutta mutaatiota, joista kaksi
+ajetaan kehyssivulla. Luukun 6 tomaattiin ei tarvinnut koskea (kuva on jo kortin sisällä,
+P66 kohta 6), joten ⚠️-ehto ei lauennut. Leimat `kalenteri.css?v=2026120713` (kolme
+sivua) · `tehtavat.js?v=2026120721` · `kalenteri.js?v=2026120719`. Ks.
+`61_P76_P77_tehty_Codelta.md`.
+
 **P77. Kuittaus pyyhkii tehtävän pois ennen kuin lapsi ehtii nähdä tuloksen: luukussa 7 yhdistetty paperi katoaa 1,2 s:n kuluttua (Marko 7.12. klo 11.44, kuvakaappaus kuittauksesta «Vastasit 3. Paperista puuttui neljä päivää.»: «tämä tuli nyt tosi nopeasti sen kuvan päälle, jossa siivouslista on yhdistetty. Eli ei todellakaan pysy lapsi perässä. Mikä tämän ruudun merkitys siis on?»). Luukku 7 on auki, joten kohta 1 KIIREELLINEN. Code P76:n kanssa.**
 - **Syy (koodista):** `tehtavat.js` `liitaPalat` kutsuu `valmis(...)` 1 200 ms palojen liittymisen jälkeen, ja `kalenteri.js` `tiivistaVuoro` tyhjentää kortin (`kaari.innerHTML = ''`) ja jättää lyhdyn ja yhden rivin. Yhdistettyä paperia ei ole merkitty `sailyta`-luokalla, joten sekin katoaa.
 - **Miksi tämä on väärin juuri luukussa 7:** P74:n mukaan lapsen vastaus on hypoteesi ja **paperi testaa sen**. Yhdistetty paperi on se testi. Nyt se katoaa ennen kuin lapsi ehtii laskea päivät, ja tilalle tulee lause, joka kertoo tuloksen valmiiksi. Kun lapsi on vastannut väärin, juuri silloin hänen pitää nähdä paperi rauhassa.
@@ -749,6 +766,20 @@ Marko testasi esikatselua (`?ruudut=1`) iPhonella luukussa 5: «Pääsin ensimm�
 3. **Käy läpi kaikki luukut (1–24, myös valmiina odottavat):** katoaako kuittauksessa jotain, mitä lapsi on juuri tehnyt tai mikä näyttää tehtävän tuloksen (paperi, pizza, laskettu määrä, löydetty esine)? Listaa raporttiin luukku kerrallaan: mitä jää näkyviin, mitä katoaa ja miksi. Jos jonkin luukun ratkaisu ei ole selvä, kysy Markolta äläkä päätä itse.
 4. **Vartija:** jokaisessa luukussa, jossa tehtävällä on näkyvä tulos, tulos on DOMissa ja näkyvissä kuittauksen jälkeen (luukku 7: molemmat paperin palat ja kaikki seitsemän päivää). Mutaatio: poista `sailyta` luukun 7 paperista → punainen.
 - Koordinaattorin protokollaan lisätty kohta D9: jokaisen tehtävän lopussa katsotaan, jääkö tulos näkyviin, ja ehtiikö lapsi nähdä sen ennen kuin mikään vaihtuu.
+
+**P77 tehty kohdat 1, 2 ja 4 (Code 7.12.); kohta 3 mitattu ja listattu, ja siitä jää
+kuusi Markon päätöstä.** Luukun 7 paperi sai `sailyta`-luokan, ja `tiivistaVuoro` lisää
+tuotoksen nyt **ensimmäiseksi** koko leveydeltä — lause tulee sen alle. Järjestys oli
+oma korjauksensa: ruudukon `grid-column` ei päätä järjestystä, lähdejärjestys päättää.
+Uutta ajastinta ei lisätty. 📐 **Kohta 3 mitattu: 13 tehtävää jättää tuloksensa, 11 ei.**
+Niistä viisi on vastausvalintoja (tulos on vastaus) ja kaksi päätetty jo P57:ssä
+(luukut 12 ja 18). 🔴 **Kuusi jää auki: luukut 1 (syttynyt lyhty), 4 (koottu pizza),
+6 (laskettu kuva), 8 (leikattu pizza), 11 (vaa'an asento) ja 19 (sydänpizza)** — niissä
+katoaa se minkä lapsi juuri teki. Suositus: `sailyta` luukkuihin 1, 4, 8 ja 19; 6 ja 11
+ennalleen. **En tehnyt sitä itse, koska luukut 1 ja 4 ovat auki.** ⚠️ Ja vartija oli
+ensin **sokea juuri sille mutaatiolle jota varten se on**: se johti odotuksensa samasta
+`sailyta`-luokasta jonka mutaatio poistaa, joten luokan katoaminen vei myös odotuksen.
+Korjaus on luukkukohtainen taulukko `P77_TULOS`. Ks. `61_P76_P77_tehty_Codelta.md`.
 
 ## Odottaa Markon päätöstä
 

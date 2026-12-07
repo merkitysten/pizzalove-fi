@@ -1987,7 +1987,16 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
     return el;
   }
 
-  var paperi = e('div', 'paperi');
+  /* ⚠️ `sailyta`: YHDISTETTY PAPERI JAA NAKYVIIN KUITTAUKSEEN (P77 kohta 1,
+     Marko 7.12.: «tama tuli nyt tosi nopeasti sen kuvan paalle, jossa
+     siivouslista on yhdistetty. Eli ei todellakaan pysy lapsi perassa.»).
+     Syy on P74:n oma: lapsen luku on hypoteesi ja PAPERI TESTAA SEN, joten
+     paperi on se tulos jota lapsen pitaa ehtia katsoa — eniten silloin kun
+     han vastasi vaarin. ⛔ Ala poista tata luokkaa: `tiivistaVuoro`
+     tyhjentaa kortin (`kaari.innerHTML = ''`), ja ilman luokkaa paperi
+     katoaa 1 200 ms kuluttua liittymisesta. Vartija: joulukoe
+     «luukku 7: yhdistetty paperi jaa nakyviin kuittauksen jalkeen». */
+  var paperi = e('div', 'paperi sailyta');
   paperi.appendChild(pala(o.nakyvat, YLA_KUVA, YLA_RIVIT, 'yla'));
   paikka.appendChild(paperi);
 

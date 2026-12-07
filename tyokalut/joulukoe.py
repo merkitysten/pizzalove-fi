@@ -227,15 +227,15 @@ def palvele(kansio):
 AIKAKATKAISU = ['aikakatkaisu']   # oma tuloksensa, ei None eika ''
 
 
-def aja_kerran(kansio, kysely):
+def aja_kerran(kansio, kysely, sivu='index.html', budjetti=120000):
     """Yksi Chrome-ajo. Palauttaa valmiin DOMin tai None aikakatkaisusta."""
     portti, sulje = palvele(kansio)
     try:
-        url = 'http://127.0.0.1:%d/index.html?%s' % (portti, kysely)
+        url = 'http://127.0.0.1:%d/%s?%s' % (portti, sivu, kysely)
         with chromeprofiilit.ajo() as profiili:
             komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
                        *profiili, '--window-size=390,844',
-                       '--virtual-time-budget=120000', '--dump-dom', url]
+                       '--virtual-time-budget=%d' % budjetti, '--dump-dom', url]
             try:
                 return subprocess.run(komento, capture_output=True, text=True,
                                       timeout=240).stdout
@@ -245,7 +245,8 @@ def aja_kerran(kansio, kysely):
         sulje()
 
 
-def aja_sivu(kansio, kysely='koe=1', hiljaa=False):
+def aja_sivu(kansio, kysely='koe=1', hiljaa=False, sivu='index.html',
+             budjetti=120000):
     """#koetulos-teksti · None = sivu ajoi muttei kirjoittanut tulosta
     · AIKAKATKAISU = ajo ei valmistunut, eli koetta EI mitattu.
 
@@ -256,13 +257,13 @@ def aja_sivu(kansio, kysely='koe=1', hiljaa=False):
     ymparistohairio naytaisi vartijalta. Sama saanto kuin
     `sanarivitTila`n kolmessa tuloksessa: *ei mitattavissa* ei ole
     *lapimeno*."""
-    dom = aja_kerran(kansio, kysely)
+    dom = aja_kerran(kansio, kysely, sivu, budjetti)
     if dom is None:
         # Yksi uusinta: kone voi olla hetken varattu (rinnakkainen ajo).
         if not hiljaa:
             print('   🟡 sivun ajo aikakatkaistiin (240 s) — '
                   'yritetaan kerran uudelleen')
-        dom = aja_kerran(kansio, kysely)
+        dom = aja_kerran(kansio, kysely, sivu, budjetti)
         if dom is None:
             return AIKAKATKAISU
     osuma = re.search(r'<pre id="koetulos"[^>]*>(.*?)</pre>', dom, re.S)
@@ -285,7 +286,7 @@ def aikakatkaisu_itsetesti():
     oikea = globals()['aja_kerran']
     ajot = []
     try:
-        def valesivu(_kansio, _kysely):
+        def valesivu(_kansio, _kysely, _sivu='index.html', _budjetti=0):
             ajot.append(1)
             return vastaukset.pop(0)
 
@@ -1519,6 +1520,55 @@ MUTAATIOT = [
     #    vaatisi oikeasta koodista jotain mita Marko ei enaa halua.
     #    Nyt mitataan se saanto joka on voimassa: `position:fixed`
     #    -kontrollia EI saa vieritettya nakyviin.
+    # ---- P76 ja P77 (7.12.2026): asettelu ja kuittauksen tuotos ----
+    # ⚠️ Nama viisi vartioivat sita mita Marko naki PUHELIMEN ruudulta,
+    #    eika yksikaan vanha vaite nahnyt niita: kortti on arkin sisalla,
+    #    joten 32 px kortin yli ei vierita arkkia lainkaan.
+    ('P76: tehtavan laatikko ylittaa kortin sisareunan',
+     'kalenteri.css',
+     '.laatikko{position:relative;margin:12px 0 0;line-height:0;',
+     '.laatikko{position:relative;margin:12px -32px 0;line-height:0;',
+     'koe=1&ruudut=1'),
+
+    # ⚠️ NAMA KAKSI AJETAAN KEHYSSIVULLA (`PUHELIN`): ne ovat tasmalleen
+    #    ne viat jotka 500 px:n paaton ajo EI nae. 📐 Molemmat mitattiin
+    #    7.12.2026 oikeina vikoina julkaistuista luukuista.
+    ('P76: luukun 5 kymppirivi ei rivity puhelimella',
+     'kalenteri.css',
+     '.kympit__rivi{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;',
+     '.kympit__rivi{display:flex;gap:7px;justify-content:center;',
+     'PUHELIN'),
+
+    ('P76: luukun 8 pala mitataan nakymasta eika kortista',
+     'kalenteri.css',
+     '.jako__pala{width:min(260px,100%);height:auto;aspect-ratio:1/1;',
+     '.jako__pala{width:min(260px,74vw);height:auto;aspect-ratio:1/1;',
+     'PUHELIN'),
+
+    ('P76: luukun 15 lautanen venyy sisallon mukaan',
+     'kalenteri.css',
+     'grid-template-columns: repeat(3, minmax(0, 1fr));',
+     'grid-template-columns: repeat(3, 1fr);',
+     'koe=1&ruudut=1'),
+
+    ('P76: toistonappi osion loppuun eika ohjeen viereen',
+     'kalenteri.js',
+     '    rivi.appendChild(ruutuToistoNappi(function () { ohjeNyt(osio.ohjeNimi); }, true));',
+     '    osio.sisus.appendChild(ruutuToistoNappi(function () { ohjeNyt(osio.ohjeNimi); }, true));',
+     'koe=1&ruudut=1'),
+
+    ('P77: luukun 7 yhdistetty paperi katoaa kuittauksessa',
+     'tehtavat.js',
+     "  var paperi = e('div', 'paperi sailyta');",
+     "  var paperi = e('div', 'paperi');",
+     'koe=1&ruudut=1'),
+
+    ('P77: kuittauslause tulee tuotoksen ylle',
+     'kalenteri.js',
+     '    kaari.insertBefore(laatikko, merkki);',
+     '    kaari.appendChild(laatikko);',
+     'koe=1&ruudut=1'),
+
     ('luukun 6 «Valmis» ei ole saavutettavissa vierittamalla',
      'kalenteri.css',
      '.imurit__valmis{display:block;margin:10px auto 0}',
@@ -1873,6 +1923,11 @@ def mutaatiot():
     for rivi in sarja:
         nimi, tiedosto, vanha, uusi = rivi[:4]
         kysely = rivi[4] if len(rivi) > 4 else 'koe=1'
+        # ⚠️ `PUHELIN` AJAA KEHYSSIVUN (osa 5): mutaatio joka nakyy VAIN
+        #    puhelimen leveydella ei ole mitattavissa 500 px:n ajossa.
+        #    📐 Mitattu 7.12.2026: `74vw` vuoti kortin yli 360 px:lla ja oli
+        #    taysin nakymaton tavallisessa ajossa.
+        puhelin = (kysely == 'PUHELIN')
         kansio, kohde = hiekka()
         try:
             polku = os.path.join(kohde, tiedosto)
@@ -1911,7 +1966,27 @@ def mutaatiot():
                 if portti_tuomio(portti_lue(_f7.read())):
                     print('   ✓ %s (osioportti-saanto huomasi)' % nimi)
                     continue
-            teksti = aja_sivu(kohde, kysely)
+            # ⚠️ KEHYSSIVU KOKOAA KAKSI LAPIKAVELYA, JOTEN «VIHREA» ON ERI
+            #    EHTO: molempien on oltava ✅. ⛔ Ala lue `'✅' in teksti`a
+            #    kehyssivulta — jos toinen leveys on punainen ja toinen
+            #    vihrea, teksti sisaltaa yhden ✅:n ja mutaatio nayttaisi
+            #    huomaamattomalta juuri silloin kun se huomattiin.
+            def _vihrea(t):
+                if not t or t is AIKAKATKAISU:
+                    return False
+                if puhelin:
+                    return t.count('✅') == 2 and 'luukku ' not in t
+                return '✅' in t
+
+            def _aja():
+                if not puhelin:
+                    return aja_sivu(kohde, kysely)
+                with open(os.path.join(kohde, 'koe-puhelin.html'), 'w',
+                          encoding='utf-8') as _fp:
+                    _fp.write(PUHELINSIVU)
+                return aja_sivu(kohde, 'x=1', sivu='koe-puhelin.html',
+                                budjetti=300000)
+            teksti = _aja()
             # ⛔ AIKAKATKAISU EI OLE «HUOMATTU». Ks. `aja_sivu`n kolme tulosta:
             #    ymparistohairio naytaisi muuten vartijalta.
             if teksti is AIKAKATKAISU:
@@ -1921,7 +1996,7 @@ def mutaatiot():
             if teksti is None:
                 print('   ✓ %s (sivu kaatui — huomattiin)' % nimi)
                 continue
-            if '✅' in teksti:
+            if _vihrea(teksti):
                 # 🔴 YKSI UUSINTA, JA HAILY NAKYY OMANA TULOKSENAAN.
                 # 📐 Mitattu 7.12.2026: «luukun 6 tomaatti menee siniseen
                 # keltaisen vuorolla» jai huomaamatta 4/6 rinnakkaisessa
@@ -1933,12 +2008,12 @@ def mutaatiot():
                 # ⛔ Tama ei ole lupa vaientaa: haily listataan nimella ja
                 # lasketaan erikseen, jotta sen voi korjata. Mutaatio joka
                 # EI lauennut kahdesti on yha punainen.
-                toinen = aja_sivu(kohde, kysely)
+                toinen = _aja()
                 if toinen is AIKAKATKAISU:
                     virheet.append('MUTAATIOTA EI VOITU MITATA (aikakatkaisu): '
                                    + nimi)
                     print('   🟡 %s — uusinta ei valmistunut' % nimi)
-                elif toinen is None or '✅' not in toinen:
+                elif not _vihrea(toinen):
                     hailyvat.append(nimi)
                     print('   🟡 %s — hailyva vartija (lauekesi vasta '
                           'uusinnalla)' % nimi)
@@ -2113,6 +2188,124 @@ def osa4():
     return virheet
 
 
+# ---------------------------------------------------------------- osa 5
+
+# ⚠️ KEHYSSIVU EI MENE REPOON JULKISEKSI: se kirjoitetaan hiekkalaatikkoon
+#    ajon ajaksi. Julkisessa kansiossa se olisi neljas sivu jota kukaan ei
+#    tarvitse — ja jonka leima jaisi nostamatta.
+PUHELINSIVU = """<!doctype html><html lang="fi"><head><meta charset="utf-8">
+<title>puhelinleveys</title><style>html,body{margin:0;background:#111}
+iframe{border:0;display:block}pre{color:#eee;font:12px/1.4 monospace}</style>
+</head><body><pre id="koetulos">kesken</pre><script>
+/* Lapikavely OIKEASSA puhelinleveydessa: kehys on oma asettelunakyma, joten
+   media-ehdot, `vw` ja `dvh` ratkeavat 390 px:iin eika 500 px:iin.
+   Tama EI emuloi kosketusta — se on `kosketuskoe.py`:n tyo. */
+var KOOT = [[390, 664], [360, 640]];
+var ulos = [];
+function seuraava(i) {
+  if (i >= KOOT.length) {
+    document.getElementById('koetulos').textContent = ulos.join('\\n');
+    return;
+  }
+  var k = KOOT[i];
+  var f = document.createElement('iframe');
+  f.style.width = k[0] + 'px';
+  f.style.height = k[1] + 'px';
+  f.src = 'index.html?koe=1&ruudut=1';
+  document.body.appendChild(f);
+  var kierros = 0;
+  var kello = setInterval(function () {
+    kierros++;
+    var d = null;
+    try { d = f.contentDocument; } catch (e) { d = null; }
+    var pre = d && d.getElementById('koetulos');
+    var t = (pre && pre.textContent) || '';
+    var leveys = 0;
+    try { leveys = f.contentWindow.innerWidth; } catch (e) { leveys = 0; }
+    if (/Ajettuja/.test(t)) {
+      clearInterval(kello);
+      ulos.push('--- ' + k[0] + ' x ' + k[1] + ' px · kehyksen innerWidth '
+                + leveys + ' ---');
+      ulos.push(t);
+      f.parentNode.removeChild(f);
+      seuraava(i + 1);
+    } else if (kierros > 4000) {
+      clearInterval(kello);
+      ulos.push('--- ' + k[0] + ' x ' + k[1] + ' px --- EI MITATTAVISSA: '
+                + 'kehys ei kirjoittanut tulosta (innerWidth ' + leveys + ')');
+      f.parentNode.removeChild(f);
+      seuraava(i + 1);
+    }
+  }, 100);
+}
+seuraava(0);
+</script></body></html>
+"""
+
+
+def osa5():
+    """Ajetaanko asettelukokeet TODELLA puhelimen leveydella? (P76 kohta 4)
+
+    🔴 EI AJETTU 7.12.2026 ASTI. Paaton Chrome ei mene puhelimen
+    leveyteen: `--window-size=390,844` antaa `innerWidth`in 500 px (macOS:n
+    ikkunan vahimmaisleveys), ja P73 kiersi sen KAVENTAMALLA ARKKIA. Se
+    riittaa yhden rivin mittaan muttei media-ehtoihin: `.laatikko`n
+    negatiivinen marginaali oli `@media (min-width:560px)`-ehdon takana, eli
+    juuri se ehto joka paattaa onko vika olemassa, luettiin vaaralla
+    leveydella. Marko naki vian puhelimesta; koe ei voinut nahda sita.
+
+    Tassa koko lapikavely ajetaan KEHYKSESSA, jonka leveys on 390 ja 360 px.
+    Kehys on selaimen oma asettelunakyma, joten media-ehdot ovat aidot eika
+    mitaan kavenneta kasin.
+
+    ⚠️ KOLME TULOSTA, EI KAHTA: kehys joka ei kirjoita tulosta on
+    EI MITATTAVISSA eika lapimeno — sama saanto kuin `aja_sivu`ssa."""
+    virheet = []
+    if not os.path.exists(CHROME):
+        print('Osa 5 · puhelinleveys: EI MITATTAVISSA (Chromea ei loydy)')
+        return virheet
+    kansio, kohde = hiekka()
+    try:
+        with open(os.path.join(kohde, 'koe-puhelin.html'), 'w',
+                  encoding='utf-8') as f:
+            f.write(PUHELINSIVU)
+        # Kaksi lapikavelya samassa ajossa: budjetti kaksinkertainen.
+        t = aja_sivu(kohde, 'x=1', sivu='koe-puhelin.html', budjetti=300000)
+    finally:
+        shutil.rmtree(kansio, ignore_errors=True)
+    if t is AIKAKATKAISU:
+        print('Osa 5 · puhelinleveys: EI MITATTAVISSA (ajo aikakatkaistiin)')
+        return ['osa 5: puhelinleveytta ei mitattu (aikakatkaisu)']
+    if not t:
+        print('Osa 5 · puhelinleveys: 🔴 kehyssivu ei kirjoittanut tulosta')
+        return ['osa 5: kehyssivu ei kirjoittanut tulosta']
+    if 'EI MITATTAVISSA' in t:
+        print('Osa 5 · puhelinleveys: 🔴 EI MITATTAVISSA')
+        print(t)
+        return ['osa 5: lapikavely ei valmistunut kehyksessa']
+    # Leveys luetaan kehyksesta eika oleteta: 500 px tarkoittaisi etta
+    # kehys ei rajannut mitaan ja koko osa olisi tyhja mittaus.
+    levyydet = [int(x) for x in re.findall(r'innerWidth (\d+)', t)]
+    if sorted(levyydet) != [360, 390]:
+        print('Osa 5 · puhelinleveys: 🔴 kehysten leveydet %s (odotettiin '
+              '360 ja 390)' % levyydet)
+        virheet.append('osa 5: kehyksen leveys ei ollut puhelimen leveys (%s)'
+                       % levyydet)
+    maarat = [vaitteita(o) for o in t.split('--- ') if 'Ajettuja' in o]
+    if any(m == 0 for m in maarat) or len(maarat) != 2:
+        virheet.append('osa 5: lapikavely ei ajanut vaitteita kaikissa '
+                       'leveyksissa (%s)' % maarat)
+    for rivi in t.split('\n'):
+        r = rivi.strip()
+        if r.startswith('luukku ') or r.startswith('EI MITATTAVISSA'):
+            virheet.append('osa 5 (puhelinleveys): %s' % r)
+    print('Osa 5 · puhelinleveys: %s (390 px: %s, 360 px: %s vaitetta)'
+          % ('🔴' if virheet else 'OK',
+             maarat[0] if maarat else '?',
+             maarat[1] if len(maarat) > 1 else '?'))
+    return virheet
+
+
 def main():
     if '--nimet' in sys.argv:
         virheet = nimitormaykset()
@@ -2130,6 +2323,7 @@ def main():
     virheet += v2
     virheet += osa3()
     virheet += osa4()
+    virheet += osa5()
     if '--mutaatiot' in sys.argv:
         # Ankkurit ensin: sekunnin tarkistus ennen puolen tunnin ajoa.
         virheet += ankkurit()

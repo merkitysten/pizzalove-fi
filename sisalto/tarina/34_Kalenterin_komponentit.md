@@ -122,6 +122,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ⚠️ Kalenterissa ei käytetä valmiita kuvia eikä fontin symbolimerkkejä (tyylisäännöt kohta 3). Vartija: `tyokalut/kuvakekoe.py`.
 
+- `kuvakeToisto()` — SVG koodissa
 - `kuvakeAani()` — SVG koodissa
 - `kuvakeTeksti()` — SVG koodissa
 - `kuvakeTauko()` — SVG koodissa
