@@ -757,10 +757,19 @@ function otsikkoOsa(l) {
      alakulmissa on tehtävien kohteita (luukku 2: pahvinpala oikeassa
      alakulmassa). ⚠️ Tässä luki «päivälapun rivillä» P55:een asti; lappu
      poistettiin 4.12.2026, ja palkissa ovat nyt vain kytkimet. */
+  /* ⚠️ YKSI RIVI, EI KAKSI (P73, Marko 7.12.2026: «Tässä on minusta nyt
+     hukattu tilaa… Voisiko soitin olla kapeampi»). Soitin ja kytkimet
+     ovat samassa palkissa: [tauko] [palkki] [aika] [Ääni] [Teksti].
+     📐 Mitattu 360 px:n ruudulla ennen muutosta: kaksi 44 px:n riviä ja
+     niiden välit, kuvan alareunasta otsikkoon 65 px ÄÄNETTÖMÄNÄ ja noin
+     100 px soittimen näkyessä. ⛔ Ei omaa kytkinriviä: rivi joka on
+     tyhjä aina kun mitään ei soi, on hukattua tilaa juuri siinä
+     kohdassa jossa luukku alkaa. */
   var palkki = document.createElement('div');
   palkki.className = 'ylapalkki';
+  palkki.appendChild(soitinOsa());
   palkki.appendChild(saatimetOsa());
-  s.appendChild(palkki); s.appendChild(soitinOsa()); s.appendChild(h);
+  s.appendChild(palkki); s.appendChild(h);
   kaari.appendChild(s);
   return kaari;
 }
@@ -868,7 +877,6 @@ function virta() {
    palauttaa siksi uusimman ruudun, ja siirto tehdään vain jos lapsi oli
    sen ruudussa. */
 var ruudut = null;      // { rata, pisterivi, lista, nyt, auki, suunnitelma }
-var RUUTU_REUNA = 34;   // px: tehtäväruudussa pyyhkäisy alkaa vain reunasta
 
 function ruututila() {
   try {
@@ -881,26 +889,72 @@ function ruututila() {
   } catch (x) { return false; }
 }
 
-/* Montako ruutua tässä luukussa on? Lasketaan datasta, ei DOMista. */
+/* ================================================== P72 · NELJA OSIOTA
+   Marko 7.12.2026 klo 7.16-7.46, luukun 5 iPhone-testin jalkeen: «en nae
+   taytteita enka pizzoja kaikkia… toteutus ei nyt ole kovin tyylikas».
+   Juurisyy oli P60 kohta 3 («kaikki mahtuu yhteen ruutuun»), ja P72
+   kumoaa sen: osiot ovat (1) Alku (2) Tehtava (3) Jatko (4) Varityskuva,
+   jokainen vierittyy pystysuunnassa normaalisti, eika sisakkaisia
+   vieritysalueita ole.
+
+   ⚠️ KOUKKU EI OLE OMA OSIONSA (Marko 7.27: «eiko se koukku ole sen
+   jatkon loppuosa?»). Sama koskee lisatehtavaa ja luukun 24 loppukorttia:
+   ne ovat Jatko-osion loppua.
+
+   📐 OSIOINTI LASKETAAN DATASTA, EIKA NELJA OLE OLETUS. Mitattu
+   7.12.2026 `tarina.js`:sta: 22 luukkua 24:sta on
+   `tarina · vuoro · tarina [· koukku]`, eli tasan nelja osiota — mutta
+   luukuissa 2 ja 24 on KAKSI vuoroa (2: `a · vuoro · b · vuoro · c ·
+   koukku`). Siksi raja ei ole «ensimmainen tehtava» vaan VIIMEINEN:
+   tehtavien valinen tarinaosa jaa Tehtava-osioon, ja Jatko alkaa vasta
+   viimeisen tehtavan jalkeen. Nain luukun 2 osa c on Jatkossa niin kuin
+   paatos sanoo, eivatka osiot mene epajarjestykseen.
+   ⛔ Ala tee luukulle 2 viidetta osiota: paatos sanoo nelja. */
+function viimeinenVuoro(l) {
+  var v = -1;
+  (l.osat || []).forEach(function (o, i) { if (o.laji === 'vuoro') v = i; });
+  return v;
+}
+
+function ensimmainenVuoro(l) {
+  var v = -1;
+  (l.osat || []).forEach(function (o, i) {
+    if (v < 0 && o.laji === 'vuoro') v = i;
+  });
+  return v;
+}
+
+/* Mihin osioon kohdassa `kohta` oleva tarinaosa kuuluu? */
+function tarinanOsio(l, kohta) {
+  var eka = ensimmainenVuoro(l), vika = viimeinenVuoro(l);
+  if (eka < 0 || kohta < eka) return 'alku';
+  if (kohta < vika) return 'tehtava';
+  return 'jatko';
+}
+
+/* Mitka osiot tassa luukussa on? Lasketaan datasta, ei DOMista. */
 function ruutusuunnitelma(l) {
-  var lista = [], edellinen = null, lisa = null;
-  (l.osat || []).forEach(function (o) {
-    if (o.laji === 'tarina') {
-      if (edellinen === null) lista.push('alku');
-      else if (edellinen !== 'tarina') lista.push('jalkeen');
-    } else if (o.laji === 'vuoro') {
-      lista.push('tehtava');
+  var tehtava = false, jatko = false, lisa = null, edellinen = null;
+  var vika = viimeinenVuoro(l);
+  (l.osat || []).forEach(function (o, i) {
+    if (o.laji === 'vuoro') {
+      tehtava = true;
       if (o.lisatehtava) lisa = o.lisatehtava;
     } else if (o.laji === 'koukku') {
-      lista.push('koukku');
+      jatko = true;
+    } else if (o.laji === 'tarina' && i > vika && vika >= 0) {
+      jatko = true;
     }
     edellinen = o.laji;
   });
   // Luukun loppu: nämä syntyvät `paata()`ssa eivätkä ole `osat`-listassa.
-  if (l.paiva === 24) lista.push('loppu');
+  if (l.paiva === 24) jatko = true;
   // Sama ehto kuin `lisatehtavanTarjous`issa: tehtävää jota ei ole ei
   // luvata pisterivillä.
-  if (lisa && window.TEHTAVAT && window.TEHTAVAT[lisa.laji]) lista.push('lisa');
+  if (lisa && window.TEHTAVAT && window.TEHTAVAT[lisa.laji]) jatko = true;
+  var lista = ['alku'];
+  if (tehtava) lista.push('tehtava');
+  if (jatko) lista.push('jatko');
   lista.push('varitys');
   return lista;
 }
@@ -908,7 +962,11 @@ function ruutusuunnitelma(l) {
 function ruudutAlusta(l) {
   arkki.classList.add('arkki--ruudut');
   ruudut = { rata: null, pisterivi: null, lista: [], nyt: 0, auki: 0,
-             suunnitelma: ruutusuunnitelma(l), paiva: l.paiva };
+             suunnitelma: ruutusuunnitelma(l), paiva: l.paiva,
+             /* P72: osio nimella, jotta koukku ja lisatehtava loytavat
+                Jatko-osion eivatka luo uutta. `kohde` on se osio johon
+                sisalto juuri nyt kirjoitetaan (ks. `virta`). */
+             osiot: {}, kohde: 'alku', lahtoAjastin: null };
 
   /* ⚠️ KAKSI ELEMENTTIÄ, EI YHTÄ. `.rata` on ikkuna (leveys 100 %,
      `overflow:hidden`) ja `.raita` on sen sisällä liikkuva nauha, joka
@@ -956,7 +1014,38 @@ function ruudutAlusta(l) {
 
 function ruudutLopeta() {
   arkki.classList.remove('arkki--ruudut');
+  if (ruudut && ruudut.lahtoAjastin) clearTimeout(ruudut.lahtoAjastin);
   ruudut = null;
+}
+
+/* ⚠️ OSIO HAETAAN NIMELLA, EIKA UUTTA SYNNY JOKA OSASTA (P72 kohta 1).
+   Koukku, lisatehtava ja luukun 24 loppukortti ovat Jatko-osion loppua,
+   joten ne kutsuvat tata samalla nimella kuin tarinan jalkiosa — ja
+   saavat saman osion. ⛔ Ala kutsu `ruutuUusi`ta suoraan: silloin
+   pisterivi lupaisi eri maaran vaiheita kuin luukussa on. */
+function ruutuOsio(nimi) {
+  if (!ruudut) return null;
+  if (ruudut.osiot[nimi]) {
+    ruudut.kohde = nimi;
+    /* ⚠️ «JATKA» ON AINA OSION VIIMEINEN ASIA (P72 kohta 4). Osioon voi
+       tulla lisaa sisaltoa sen jalkeen kun nappi on syntynyt: 📐 mitattu
+       luukusta 24, jossa Jatko-osio sai loppukortin JA lisatehtavan
+       tarjouksen — nappi jai niiden valiin, ja «jatka» tarkoitti
+       «ohita». Siirretaan nappi perään, kun kutsujan omat lisaykset on
+       tehty. ⛔ Ala tee tata heti: kutsuja lisaa sisaltonsa TAMAN
+       kutsun jalkeen, joten siirto olisi liian aikainen. */
+    jatkaPeraan(ruudut.osiot[nimi]);
+    return ruudut.osiot[nimi].sisus;
+  }
+  return ruutuUusi(nimi);
+}
+
+function jatkaPeraan(osio) {
+  if (!osio || !osio.jatka) return;
+  setTimeout(function () {
+    if (!osio.jatka || !osio.jatka.parentNode) return;
+    osio.jatka.parentNode.appendChild(osio.jatka);
+  }, 0);
 }
 
 /* Uusi ruutu virran päähän. Palauttaa sisältösäiliön, johon tarina ja
@@ -970,22 +1059,90 @@ function ruutuUusi(nimi) {
   s.className = 'ruutu__sisus';
   r.appendChild(s);
   ruudut.raita.appendChild(r);
-  ruudut.lista.push({ el: r, sisus: s, nimi: nimi });
+  var osio = { el: r, sisus: s, nimi: nimi, aanet: [], soitettu: false,
+               jatka: null };
+  ruudut.lista.push(osio);
+  ruudut.osiot[nimi] = osio;
+  ruudut.kohde = nimi;
   var i = ruudut.lista.length - 1;
   /* Eteenpäin ei pääse tehtäväruudusta ennen kuin tehtävä on tehty
-     (kohta 2) — mutta uusi ruutu syntyy vasta kun se on ansaittu, joten
+     (kohta 2) — mutta uusi osio syntyy vasta kun se on ansaittu, joten
      syntyminen ON avaaminen. */
   ruudut.auki = i;
   piirraPisteet();
-  // Siirrä vain jos lapsi katsoi edellistä uusinta ruutua.
-  if (i > 0 && ruudut.nyt === i - 1) ruutuSiirry(i);
-  else paivitaNuolet();
+  /* ⚠️ EI AUTOMAATTISTA SIIRTOA (P72 kohta 4). Tassa luki «siirra vain
+     jos lapsi katsoi edellista uusinta ruutua», ja silloin nakyma vaihtui
+     lapsen alta: tarinan jalkiosa syntyy heti kun tehtava on tehty.
+     Nyt edellinen osio saa **Jatka**-napin, ja lapsi paattaa itse.
+     📐 Samalla taman osion aanet jaavat odottamaan (`ruutuSiirry`):
+     ilman sita Jatko-osion kertoja alkaisi puhua Tehtava-osion paalla —
+     sama vika kuin P70:ssa, mutta eri syysta. */
+  if (i > 0) lisaaJatkaNappi(ruudut.lista[i - 1]);
+  paivitaNuolet();
   return s;
+}
+
+/* ⚠️ «JATKA» ON OSION LOPPU, EI PALKKI (P72 kohta 4). Nappi syntyy
+   silloin kun SEURAAVA osio on olemassa — siis tehtavaosioon vasta kun
+   tehtava on tehty tai ohitettu, koska Jatko-osio syntyy vasta silloin.
+   ⛔ Ei Varityskuva-osioon: se on viimeinen, ja siella on «Sulje luukku».
+   ⛔ Ei kahdesti samaan osioon. */
+function lisaaJatkaNappi(osio) {
+  if (!osio || osio.jatka) return;
+  var n = document.createElement('button');
+  n.type = 'button';
+  n.className = 'nappi ruutu__jatka';
+  n.textContent = 'Jatka';
+  n.addEventListener('click', function () {
+    var i = ruudut ? ruudut.lista.indexOf(osio) : -1;
+    if (i >= 0) ruutuSiirry(i + 1);
+  });
+  /* ⚠️ SAMAAN SÄILIÖÖN KUIN SISÄLTÖ (ks. `virta`): Alku-osiossa se on
+     `otsikkoOsa`n `.sisus`, muissa ruudun oma säiliö. Suoraan
+     `osio.sisus`iin lisättynä nappi jäi Alku-osiossa pehmusteen
+     ulkopuolelle, reunasta reunaan. */
+  (osio.el.querySelector('.sisus') || osio.sisus).appendChild(n);
+  osio.jatka = n;
+}
+
+/* ⚠️ OSION AANET ALKAVAT OSIOON TULTAESSA, EI SISALLON SYNTYESSA
+   (P72 kohta 5). Sisalto syntyy etuajassa: tarinan jalkiosa kirjoitetaan
+   heti kun tehtava on tehty, mutta lapsi on viela Tehtava-osiossa.
+   ⛔ Ala kutsu `NorsuAani.soita`a taalta jonon ohi — `soita`-funktio
+   annetaan parametrina ja se kulkee P71:n varauksen kautta.
+   ⚠️ Nykyinen osio soittaa HETI ja palauttaa lupauksensa, jotta
+   perakkaiset kertojan osat osaavat yha odottaa toisiaan (P70). */
+function osioAani(nimi, soita) {
+  if (!ruudut) return soita();
+  var osio = ruudut.osiot[nimi];
+  if (!osio) return soita();
+  var tassa = ruudut.lista[ruudut.nyt];
+  if (osio === tassa) { osio.soitettu = true; return soita(); }
+  osio.aanet.push(soita);
+  return Promise.resolve();
+}
+
+/* Soita osion odottavat aanet jarjestyksessa: «Jatko: b ja koukku
+   perakkain» (kohta 5). Kerran per osio — takaisin palatessa aani ei ala
+   itsestaan, vaan osiossa on «Kuuntele uudelleen». */
+function soitaOsionAanet(osio) {
+  if (!osio || osio.soitettu) return;
+  osio.soitettu = true;
+  var jono = osio.aanet.slice();
+  osio.aanet.length = 0;
+  (function seuraava() {
+    var f = jono.shift();
+    if (!f) return;
+    var lupaus = f();
+    if (lupaus && lupaus.then) lupaus.then(seuraava, seuraava);
+    else seuraava();
+  })();
 }
 
 function ruutuNykyinen() {
   if (!ruudut || !ruudut.lista.length) return null;
-  return ruudut.lista[ruudut.lista.length - 1].sisus;
+  var o = ruudut.osiot[ruudut.kohde];
+  return (o || ruudut.lista[ruudut.lista.length - 1]).sisus;
 }
 
 /* ⚠️ RUUDUN VAIHTO KATKAISEE ÄÄNEN (kohta 5). Kertojan raita kuuluu
@@ -997,6 +1154,19 @@ function ruutuSiirry(i, heti) {
   i = Math.max(0, Math.min(i, ruudut.auki));
   if (i === ruudut.nyt && !heti) { paivitaNuolet(); return; }
   if (i !== ruudut.nyt) kertojaKatkaise(true);
+  /* ⚠️ LAHTEVA OSIO PIDETAAN KORKEUDESSAAN LIU'UN AJAN (P72 kohta 3).
+     Osio joka ei ole nykyinen romahtaa nollaan (`.ruutu--lahtee` CSS:ssa),
+     jotta arkin korkeus on nakyvan osion korkeus — mutta jos se romahtaa
+     samalla hetkella kun liuku alkaa, ohi liukuu tyhja kaista. */
+  var lahtee = ruudut.lista[ruudut.nyt];
+  if (lahtee && i !== ruudut.nyt) {
+    lahtee.el.classList.add('ruutu--lahtee');
+    if (ruudut.lahtoAjastin) clearTimeout(ruudut.lahtoAjastin);
+    ruudut.lahtoAjastin = setTimeout(function () {
+      lahtee.el.classList.remove('ruutu--lahtee');
+      if (ruudut) ruudut.lahtoAjastin = null;
+    }, 360);
+  }
   ruudut.nyt = i;
   var rauhallinen = window.matchMedia
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1009,6 +1179,16 @@ function ruutuSiirry(i, heti) {
   piirraPisteet();
   paivitaNuolet();
   talletaRuutu();
+  jatkaPeraan(ruudut.lista[i]);
+  /* ⚠️ UUSI OSIO ALKAA ALUSTA. Arkki on se yksi vieritysalue (kohta 3),
+     joten vieritys on arkin eika ruudun — ja ilman nollausta lapsi
+     saapuisi uuteen osioon keskelle sita, koska selain pitaa
+     vierityskohdan. */
+  if (arkki && arkki.scrollTop) arkki.scrollTop = 0;
+  /* ⚠️ VAIN ETEENPAIN TULTAESSA, JA VAIN KERRAN. `heti` on luukun
+     avaaminen muistettuun osioon: silloinkin osion aanet saavat alkaa,
+     koska lapsi NAKEE sen osion. */
+  soitaOsionAanet(ruudut.lista[i]);
 }
 
 function paivitaNuolet() {
@@ -1055,25 +1235,20 @@ function muistettuRuutu(paiva) {
   return typeof i === 'number' && i > 0 ? i : 0;
 }
 
-/* ⚠️ PYYHKÄISY EI SAA SEKOITTUA TEHTÄVÄN VETOIHIN (kohta 4). Luukussa 4
-   siirretään paloja, luukussa 7 paperia — ja sama ele vaihtaisi ruudun.
-   Tehtäväruudussa pyyhkäisy alkaa siksi vain ruudun reunasta; muualla
-   ruutu vaihtuu pisteistä tai nuolista. Muissa ruuduissa pyyhkäisy toimii
-   mistä tahansa.
-   ⚠️ Pystysuunta voittaa: ruudun sisältö voi vierittyä, eikä vieritys
-   saa vaihtaa vaihetta. */
+/* ⛔ TEHTAVARUUDUSSA EI PYYHKAISYA LAINKAAN (P72 kohta 4). Luukussa 4
+   siirretaan paloja, luukussa 7 paperia, ja sama ele vaihtaisi ruudun.
+   ⚠️ TASSA LUKI «pyyhkaisy alkaa vain ruudun reunasta» (P60), JA SE
+   KUMOUTUI: reuna on se kaista jossa peukalo lepaa, ja luukun 4 palarivi
+   ulottuu reunaan asti. Tehtavaruudusta paastaan eteenpain **Jatka**-
+   napista, pisteista ja nuolista — ei eleesta.
+   ⚠️ Pystysuunta voittaa muissakin ruuduissa: osio vierittyy pystyyn
+   (kohta 3), eika vieritys saa vaihtaa vaihetta. */
 function ruudutPyyhkaisy(rata) {
   var alkuX = 0, alkuY = 0, seurataan = false, vaaka = false, id = null;
   rata.addEventListener('pointerdown', function (e) {
     if (!ruudut || e.isPrimary === false) return;
     var ruutu = ruudut.lista[ruudut.nyt];
-    var tehtavassa = ruutu && ruutu.el.classList.contains('ruutu--tehtava');
-    if (tehtavassa) {
-      var r = rata.getBoundingClientRect();
-      var reunalla = (e.clientX - r.left) < RUUTU_REUNA
-                  || (r.right - e.clientX) < RUUTU_REUNA;
-      if (!reunalla) return;
-    }
+    if (ruutu && ruutu.el.classList.contains('ruutu--tehtava')) return;
     seurataan = true; vaaka = false; id = e.pointerId;
     alkuX = e.clientX; alkuY = e.clientY;
   });
@@ -1569,10 +1744,11 @@ function lisaaTarina(html) {
      oman. Ehto luetaan uusimman ruudun SISÄLLÖSTÄ eikä `nyky.kohta`sta:
      luukun 24 varapolku siirtää kohtaa taaksepäin, eikä ruutujako saa
      riippua siitä laskurista. */
-  if (ruudut) {
-    var edel = ruutuNykyinen();
-    if (edel && edel.querySelector('.vuoro, .koukku')) ruutuUusi('jalkeen');
-  }
+  /* ⚠️ OSIO LASKETAAN DATASTA, EI DOMISTA (P72). Tassa luki «jos uusimman
+     ruudun sisalto on vuoro tai koukku, tee uusi ruutu», ja se tuotti
+     luukulle 2 viisi ruutua. Nyt osio on `tarinanOsio`n paatos, joten
+     tehtavien valinen osa b jaa Tehtava-osioon ja c menee Jatkoon. */
+  if (ruudut && nyky) ruutuOsio(tarinanOsio(nyky.luukku, nyky.kohta));
   var d = document.createElement('div');
   d.className = 'tarina tarina--uusi';
   d.innerHTML = korvaaPaikkamerkit(html);
@@ -1594,6 +1770,10 @@ function lisaaTarina(html) {
      Äänilokissa se näkyi kolmena rivinä: ▶ c · ✂ c · ▶ koukku. Lapselle se
      näytti siltä, että tarina hyppäsi tehtävästä suoraan loppukysymyksiin. */
   if (ruudut) ruutuToisto(virta(), function () { soitaPala(jarjestys); });
+  if (ruudut) {
+    return osioAani(ruudut.kohde, function () { return soitaPala(jarjestys); })
+      .then(naytaVuoroKuuntelussa);
+  }
   return soitaPala(jarjestys).then(naytaVuoroKuuntelussa);
 }
 
@@ -1654,7 +1834,8 @@ function naytaVuoroKuuntelussa() {
 
 /* P18 · kertojan koukkukysymykset luukun lopussa. */
 function lisaaKoukku(html) {
-  if (ruudut) ruutuUusi('koukku');
+  /* Koukku on Jatko-osion loppuosa (P72 kohta 1), ei oma osionsa. */
+  if (ruudut) ruutuOsio('jatko');
   var d = document.createElement('div');
   d.className = 'koukku tarina--uusi';
   d.innerHTML = korvaaPaikkamerkit(html);
@@ -1674,7 +1855,10 @@ function lisaaKoukku(html) {
        `soita` kertoo paluuarvossa, LOPPUIKO raita vai keskeytyikö se —
        ilman sita puuttuva tiedosto nayttaisi loppuun kuunnellulta. */
     var paivaNyt = nyky.luukku.paiva;
-    kertojaVaraus(NorsuAani.soita(NorsuAani.koukunAani(paivaNyt)))
+    var koukunSoitto = function () {
+      return kertojaVaraus(NorsuAani.soita(NorsuAani.koukunAani(paivaNyt)));
+    };
+    (ruudut ? osioAani('jatko', koukunSoitto) : koukunSoitto())
       .then(function (loppuun) {
       /* ⚠️ KELATTU KUUNTELU EI OLE «KUUNNELTU LOPPUUN» (Marko 3.12.2026).
          Palkin vetäminen loppuun täyttäisi muuten saman ehdon kuin
@@ -1687,7 +1871,7 @@ function lisaaKoukku(html) {
 }
 
 function lisaaVuoro(o) {
-  if (ruudut) ruutuUusi('tehtava');
+  if (ruudut) ruutuOsio('tehtava');
   var kaari = document.createElement('section');
   kaari.className = 'vuoro';
   kaari.setAttribute('aria-label', 'Sinun vuorosi');
@@ -2201,7 +2385,7 @@ function paata() {
       + '<p class="loppukortti__nimi">'
       + '<a href="https://merkitysten.fi" target="_blank" rel="noopener" aria-label="Merkitysten">'
       + '<img src="kuvat/merkitysten-logo.svg" alt="" width="314" height="110"></a></p>';
-    if (ruudut) ruutuUusi('loppu');
+    if (ruudut) ruutuOsio('jatko');     // P72: loppukortti on Jatkon loppua
     virta().appendChild(kortti);
   }
 
@@ -2210,7 +2394,7 @@ function paata() {
   /* Värityskuva ja «Sulje luukku» ovat luukun viimeinen ruutu (P60
      kohta 1.6). ⛔ Älä yhdistä tätä koukkuun: koukkukysymykset jäävät
      mieleen huomiseen, eikä niiden viereen kuulu tulostusnappi. */
-  if (ruudut) ruutuUusi('varitys');
+  if (ruudut) ruutuOsio('varitys');
   var loppu = document.createElement('div');
   loppu.className = 'vuoro__apu vuoro__apu--loppu';
   varityskuva(loppu);
@@ -2312,7 +2496,9 @@ function lisatehtavanTarjous() {
   if (!window.TEHTAVAT[lisa.laji]) return;
 
   var paiva = nyky.luukku.paiva;
-  if (ruudut) ruutuUusi('lisa');
+  /* P72 kohta 1: lisatehtava on «samassa kohdassa kuin vieritettavassa
+     nakymassa», eli Jatko-osion lopussa — ei oma osionsa. */
+  if (ruudut) ruutuOsio('jatko');
   var rivi = document.createElement('div');
   rivi.className = 'lisatehtava';
 
@@ -2431,19 +2617,18 @@ function vierita(e, kohdistus) {
      olisivat eri mieltä siitä, mikä vaihe on menossa. Vieritetään siis
      vain ruudun omaa pystysuuntaa. */
   if (ruudut) {
-    /* ⚠️ VIERITETTÄVÄ LAATIKKO ETSITÄÄN, EI OLETETA. Ensimmäisessä
-       ruudussa vierittyy tarinapaneeli (`.sisus`) ja kuva pysyy
-       paikallaan (kohta 3); muissa ruuduissa vierittyy ruudun oma
-       säiliö. Kiinteä valitsin vieritti väärää laatikkoa, ja päiväkuva
-       katosi ruudun yläpuolelle heti ensimmäisellä tarinaosalla. */
-    var pesa = e.parentNode;
-    while (pesa && pesa.nodeType === 1 && !pesa.classList.contains('ruutu')) {
-      var yv = getComputedStyle(pesa).overflowY;
-      if ((yv === 'auto' || yv === 'scroll')
-          && pesa.scrollHeight > pesa.clientHeight + 1) break;
-      pesa = pesa.parentNode;
-    }
-    if (!pesa || pesa.nodeType !== 1 || pesa.classList.contains('ruutu')) return;
+    /* ⚠️ VIERITETTAVA LAATIKKO ON ARKKI, EI RUUDUN SISUS (P72 kohta 3).
+       🔴 TASSA ETSITTIIN 7.12.2026 ASTI «ensimmainen esi-isa jolla on
+       `overflow-y:auto`» ja palattiin tyhjin kasin jos sellaista ei
+       loytynyt `.ruutu`un asti. P72 poisti sisakkaiset vieritysalueet,
+       joten ehto ei enaa osunut yhteenkaan laatikkoon — eika mikaan
+       vierittynyt. 📐 Mitattu: luukkujen 4 ja 6 kuittaus jai ruudun
+       ylapuolelle (−20 ja −45 px) vaikka arkissa oli 1 148 px
+       vieritettavaa. ⛔ Ala palauta hakua: yksi vieritysalue on nyt
+       saanto, ja haku loytaisi uudelleen vain sellaisen jota ei pitaisi
+       olla. */
+    var pesa = arkki;
+    if (!pesa || pesa.scrollHeight <= pesa.clientHeight + 1) return;
     var r = e.getBoundingClientRect(), pr = pesa.getBoundingClientRect();
     var kohde = pesa.scrollTop + (r.top - pr.top)
       - (kohdistus === 'start' ? 8 : Math.max(0, (pr.height - r.height) / 2));
@@ -2490,6 +2675,35 @@ function apuvalineet() {
        kuin ääniä on äänitetty. */
     soitaOhje: function (nimi) {
       if (!tila.aani || !nimi) return Promise.resolve(false);
+      /* ⚠️ RUUTUTILASSA OHJE ON TEHTAVA-OSION AANI (P72 kohta 5). Tehtava
+         syntyy heti kun tarinan alkuosa on luettu, mutta lapsi on viela
+         Alku-osiossa — ja ilman tata ohje puhuisi paivakuvan paalla.
+         ⛔ Ala siirra kutsua tehtavan sisalla: tehtava ei tieda osioista,
+         ja sama vika syntyisi uudelleen jokaisessa uudessa tehtavassa. */
+      if (ruudut) {
+        ohjeToisto(nimi);
+        return osioAani('tehtava', function () { return ohjeNyt(nimi); });
+      }
+      return ohjeNyt(nimi);
+    }
+  };
+
+  /* ⚠️ MYOS TEHTAVAOSIOSSA ON «KUUNTELE UUDELLEEN» (P72 kohta 5): osioon
+     palatessa aani ei ala itsestaan, joten ohjeen on saatava kuulla
+     uudelleen. ⛔ Ei nappia per vaihe: yksi nappi, joka soittaa SEN
+     ohjeen joka on nyt voimassa — muuten tehtavan loppuun kertyisi
+     rivi vanhentuneita ohjeita. */
+  function ohjeToisto(nimi) {
+    var osio = ruudut && ruudut.osiot['tehtava'];
+    if (!osio) return;
+    osio.ohjeNimi = nimi;
+    if (osio.toisto) return;
+    osio.toisto = true;
+    ruutuToisto(osio.sisus, function () { ohjeNyt(osio.ohjeNimi); });
+  }
+
+  /* Ohjeen soitto ilman osioporttia: kertoja ensin (P70 kohta 1). */
+  function ohjeNyt(nimi) {
       return NorsuAani.onko(nimi).then(function (on) {
         if (!on) return false;
         /* P70 kohta 1: kertoja ensin. ⚠️ Vain UUSIN ohje jaa jonoon —
@@ -2503,8 +2717,7 @@ function apuvalineet() {
         }
         return NorsuAani.soita(nimi);
       });
-    }
-  };
+  }
 }
 
 /* ⚠️ `close` EI TULE HETI. Selain lähettää sen omana tehtävänään, siis
@@ -3315,6 +3528,26 @@ function koeAjo() {
         vaite(!kytkin.hasAttribute('aria-pressed'),
               'taukonappi esittaytyy kytkimena (aria-pressed)');
       }
+      /* ⚠️ P73: SOITIN JA KYTKIMET OVAT YHDELLA RIVILLA (Marko 7.12.2026:
+         «Tässä on minusta nyt hukattu tilaa»). Mitataan RAKENNE ja
+         KORKEUS, ei ulkonaoa: kaksi 44 px:n rivia nayttaisi samalta
+         CSS:ssa mutta kaksinkertaistaisi palkin. */
+      var palkki73 = sisus.querySelector('.ylapalkki');
+      vaite(!!palkki73 && rivi.parentNode === palkki73,
+            'soitin ei ole yläpalkissa — kytkinrivi on palannut (P73 kohta 1)');
+      vaite(sisus.querySelectorAll('.soitin').length === 1,
+            'luukussa on ' + sisus.querySelectorAll('.soitin').length
+            + ' soitinta, ei yksi');
+      if (palkki73) {
+        vaite(!!palkki73.querySelector('.saatimet'),
+              'Ääni- ja Teksti-napit eivät ole samalla rivillä soittimen kanssa');
+      }
+      /* ⚠️ MITAT MITATAAN AVATUSTA LUUKUSTA, EI TASTA. 📐 Ensimmainen
+         versioni mittasi tassa, ja kaikki kolme nappia olivat 0 x 0 px:
+         arkki ei ole auki, joten asettelua ei ole olemassa. Tyhja mittaus
+         nayttaa talta kuin kutistunut nappi — siksi geometria on
+         `palkkiMahtuu`issa, jota `toimi` kutsuu joka luukusta, ja sille
+         on oma «ei mitattu kertaakaan» -vaite. */
     }
     soitinMitattu = true;
   }
@@ -3334,6 +3567,11 @@ function koeAjo() {
     vaite(lyhtyMitattu, 'lyhdyn kuvaa ja sytytysta ei mitattu kertaakaan');
     vaite(lisaMitattu, 'lisätehtävän tarjousta ei mitattu kertaakaan');
     vaite(jatkaMitattu, 'muutoshetken «Jatka»-napin paikkaa ei mitattu kertaakaan');
+    /* ⚠️ VAIN RUUTUTILASSA: vieritettavassa nakymassa osioita ei ole,
+       eika puuttuvaa nappia voi vaatia. */
+    if (ruudut) vaite(osioJatkaMitattu,
+          'osion «Jatka»-nappia ei mitattu kertaakaan (P72 kohta 4)');
+    vaite(palkkiMitattu, 'yläpalkin mittoja ei mitattu kertaakaan (P73)');
     var kuunneltuja = Object.keys(kuunteluMitatut);
     vaite(kuunneltuja.length > 0,
           'kuuntelutilan tehtävänäkymää ei mitattu kertaakaan');
@@ -4145,6 +4383,8 @@ function koeAjo() {
   var lyhtyMitattu = false;
   var lisaMitattu = false;
   var jatkaMitattu = false;
+  var osioJatkaMitattu = false;   // P72: osion oma «Jatka» (ei muutoshetken)
+  var palkkiMitattu = false;      // P73: ylapalkin mitat avatusta luukusta
   /* ⚠️ LUUKKU KERRALLAAN, EI YKSI KOKO KAVELYSTA. Tassa oli yksi lippu
      ja ehto `paiva === 2`, eli aanitilan asettelua mitattiin TASAN YHDESTA
      luukusta. 📐 6.12.2026: P68 oli nimenomaan aanitilan vika, jonka Marko
@@ -4274,11 +4514,208 @@ function koeAjo() {
   /* Yksi askel = yksi napautus. Jatkaa kunnes luukku on koettu tai
      askeleita on liikaa (silloin jokin tehtävä ei etene — ja se näkyy
      ylempänä «ei päässyt loppuun» -väitteenä). */
+  /* P73: yläpalkki avatussa luukussa — yksi rivi, napit 44 px, ei
+     rivitystä, ja kuvan alareunasta otsikkoon enintään 60 px. */
+  function palkkiMahtuu(paiva) {
+    var palkki73 = sisus.querySelector('.ylapalkki');
+    var rivi = sisus.querySelector('.soitin');
+    if (!palkki73 || !rivi || !arkki.open) return;
+    if (!palkki73.getBoundingClientRect().width) return;
+    /* 🔴 MITATAAN TASAN KERRAN, EI JOKA LUUKUSTA. 📐 Mitattu 7.12.2026:
+       luukkukohtainen salpa (`data-koe-p73`) maksoi KOLME luukun 6
+       mutaatiota — «tehtava ei mahdu ruutuun», «tomaatti menee siniseen
+       keltaisen vuorolla» ja «vaara vuoro moittii lasta». Ne eivat
+       kaatuneet vaan jaivat AJAMATTA: mittaus ottaa `arkki--ei-aania`n
+       pois ja kapeuttaa arkin 336 px:iin, ja luukun 6 vedot menevat siita
+       eri tilaan. Sama hinta jonka aanitilan mittaus maksoi 6.12. —
+       ⛔ ALA LAAJENNA TATA USEAMPAAN LUUKKUUN AJAMATTA
+       `--mutaatiot --vain="luukun 6"`: kattavuuden kasvattaminen voi
+       maksaa olemassa olevia vartijoita, ja hinta nakyy VAIN mutaatiossa.
+       Palkki on sama komponentti joka luukussa, joten yksi riittaa. */
+    if (palkkiMitattu) return;
+    palkkiMitattu = true;
+    /* ⚠️ SOITIN NAKYVIIN MITTAUKSEN AJAKSI: piilossa oleva soitin ei vie
+       tilaa, joten piilotettuna rivitysmittaus olisi tyhja. */
+    var piiloon = rivi.classList.contains('soitin--piilossa');
+    if (piiloon) rivi.classList.remove('soitin--piilossa');
+    /* 🔴 JA AANI- JA TEKSTI-NAPIT OVAT PIILOSSA KOKO KOKEEN AJAN. Paaton
+       selain ei soita mitaan, joten arkki saa `arkki--ei-aania`n, joka
+       piilottaa `.saatimet`in — ja rivi, jota P73 koskee, ei ollut
+       mitattavissa lainkaan. 📐 Mitattu 7.12.2026: uralle jai 88 px
+       366 px:n arkissa, vaikka kolmen napin kanssa rivi ylivuotaa.
+       Mittauksen ajaksi luokka otetaan pois: lapsi jolla aani on paalla
+       nakee taman rivin. ⛔ Ala mittaa ilman tata — se on tyhja mittaus
+       joka nayttaa vihrealta. */
+    var eiAania = arkki.classList.contains('arkki--ei-aania');
+    if (eiAania) arkki.classList.remove('arkki--ei-aania');
+    var aika73 = rivi.querySelector('.soitin__aika');
+    var vanhaAika = aika73 ? aika73.textContent : '';
+    if (aika73) aika73.textContent = '0:02 / 0:34';
+    /* 🔴 PAATON SELAIN EI MENE PUHELIMEN LEVEYTEEN: `--window-size=390,844`
+       antaa `innerWidth`in 500 px (mitattu 7.12.2026; macOS:n ikkunan
+       vahimmaisleveys). Siksi rivin mitat mitataan KAHDELLA PUHELIMEN
+       LEVEYDELLA kapeuttamalla arkkia itseaan — 390 ja 360 px miinus
+       arkin oma 24 px:n marginaali. 📐 Ilman tata mutaatio joka
+       kasvatti ajan fontin 2,4 rem:iin MENI LAPI: 500 px:n ruudulla
+       uralle jai 198 px, vaikka puhelimella se kuivui nollaan.
+       ⛔ Ala mittaa pelkalla ikkunan leveydella: se ei ole se leveys
+       jolla luukkua luetaan. */
+    var vanhaLeveys = arkki.style.width;
+    [366, 336].forEach(function (lev) {
+      arkki.style.width = lev + 'px';
+      var pr = palkki73.getBoundingClientRect();
+      vaite(palkki73.scrollWidth <= palkki73.clientWidth + 1,
+            'luukku ' + paiva + ': yläpalkki rivittyy ' + lev
+            + ' px:n arkissa (' + palkki73.scrollWidth + ' > '
+            + palkki73.clientWidth + ')');
+      vaite(pr.height <= 56,
+            'luukku ' + paiva + ': yläpalkki on ' + Math.round(pr.height)
+            + ' px korkea ' + lev + ' px:n arkissa — kaksi riviä (P73 kohta 1)');
+      /* ⛔ Napit eivat pienene (P73 kohta 2): tila otetaan toiselta
+         rivilta, ei kosketusalueelta. */
+      Array.prototype.slice.call(palkki73.querySelectorAll('.saadin'))
+        .forEach(function (b) {
+          var br = b.getBoundingClientRect();
+          if (!br.width) return;        // piilossa oleva ei ole kutistunut
+          vaite(br.height >= 43.5 && br.width >= 43.5,
+                'luukku ' + paiva + ': yläpalkin nappi kutistui ('
+                + Math.round(br.width) + ' × ' + Math.round(br.height)
+                + ' px, pitää olla 44) ' + lev + ' px:n arkissa');
+        });
+      /* ⚠️ URA EI SAA KUIVUA NOLLAAN (P73 kohta 3: «palkki joustaa»).
+         📐 Mitattu 7.12.2026: ura on 119 px 390 px:n puhelimella ja
+         77 px ruututilassa 360 px:lla. Ja tama on se vaite jota ensin
+         EI ollut: `.soitin` joustaa (`flex:1 1 auto; min-width:0`),
+         joten rivi ei ylivuoda — ura vain katoaa. Ylivuotovaite ei siis
+         kata kelauksen katoamista. */
+      var ura = palkki73.querySelector('.soitin__ura');
+      if (ura) {
+        vaite(ura.getBoundingClientRect().width >= 56,
+              'luukku ' + paiva + ': kelausura kapeni '
+              + Math.round(ura.getBoundingClientRect().width)
+              + ' px:iin ' + lev + ' px:n arkissa (vähintään 56)');
+      }
+    });
+    arkki.style.width = vanhaLeveys;
+    var kuva73 = sisus.querySelector('.paivakuva');
+    var ots73 = sisus.querySelector('.otsikko');
+    if (kuva73 && ots73 && kuva73.getBoundingClientRect().height) {
+      var vali73 = ots73.getBoundingClientRect().top
+                 - kuva73.getBoundingClientRect().bottom;
+      vaite(vali73 <= 60,
+            'luukku ' + paiva + ': kuvan alareunasta otsikkoon '
+            + Math.round(vali73) + ' px (enintään 60, P73 kohta 2)');
+    }
+    if (aika73) aika73.textContent = vanhaAika;
+    if (piiloon) rivi.classList.add('soitin--piilossa');
+    if (eiAania) arkki.classList.add('arkki--ei-aania');
+  }
+
   function toimi(paiva, askel, valmis) {
     if (koettu(paiva) || askel > 60) { setTimeout(valmis, 120); return; }
+    /* ⚠️ RUUTUTILASSA KAVELIJA PAINAA «JATKA» KUTEN LAPSI (P72 kohta 4).
+       🔴 TASSA EI OLLUT MITAAN 7.12.2026 ASTI, KOSKA P60:SSA NAKYMA
+       SIIRTYI ITSESTAAN. P72 poisti automaattisen siirron — ja kavelija
+       jai Alku-osioon ja teki tehtavan ROMAHTANEESSA osiossa
+       (`height:0`). Oire ei ollut «osio ei vaihtunut» vaan neljä
+       sisaltovirhetta aivan muualla: luukun 4 pala ei paatynyt pizzaan
+       ja luukun 6 lasku hyvaksyi vaaran maaran. 📐 Mitattu: kuittaus
+       oli −20 px ruudun ylapuolella, `nyt=0`, osio `ruutu--tehtava`.
+       ⛔ Ala «korjaa» tata siirtamalla kavelija osioon suoraan
+       (`ruutuSiirry`): nappi on se jota lapsi painaa, ja kutsu ei ole
+       napautus (sama saanto kuin Norsun pelipolkukokeessa). */
+    if (ruudut && ruudut.lista.length) {
+      var osioNyt = ruudut.lista[ruudut.nyt];
+      if (osioNyt && osioNyt.jatka && ruudut.nyt < ruudut.auki) {
+        if (!osioNyt.jatka.getAttribute('data-koe-jatka')) {
+          osioNyt.jatka.setAttribute('data-koe-jatka', '1');
+          /* ⛔ EI `jatkaMitattu`: se on MUUTOSHETKEN napin lippu, ja sen
+             paalle kirjoittaminen vaientaisi vaitteen «muutoshetken
+             Jatka-napin paikkaa ei mitattu kertaakaan». Sama nimi, eri
+             nappi. */
+          osioJatkaMitattu = true;
+          var jr72 = osioNyt.jatka.getBoundingClientRect();
+          vaite(jr72.height >= 44,
+                'luukku ' + paiva + ': osion «Jatka» on liian matala ('
+                + Math.round(jr72.height) + ' px, vähintään 44)');
+          /* Nappi on osion LOPUSSA: sen jalkeen ei tule sisaltoa. */
+          var viim = osioNyt.jatka.parentNode.lastElementChild;
+          vaite(viim === osioNyt.jatka,
+                'luukku ' + paiva + ': «Jatka» ei ole osion viimeinen asia ('
+                + ((viim && viim.className) || '?') + ')');
+          /* ⚠️ PISTERIVI LUPAA KOKO LUUKUN, EI VAIN SYNTYNEITA OSIOITA
+             (P72 kohta 2). Tulevat pisteet ovat himmeita JA `disabled`:
+             pelkka himmennys nayttaisi samalta mutta paastaisi lapsen
+             osioon jota ei ole. */
+          /* ⛔ EI `uudet()`: se suodattaa `disabled`-elementit pois, ja
+             juuri lukitut pisteet ovat se mita tassa mitataan. 📐 Ensin
+             kirjoitin `uudet`illa, ja vaite huusi 24 luukusta «2
+             pistetta, suunnitelmassa 4» taysin oikeasta koodista. */
+          var pisteet = Array.prototype.slice
+            .call(sisus.querySelectorAll('.pisterivi .piste'));
+          vaite(pisteet.length === ruudut.suunnitelma.length,
+                'luukku ' + paiva + ': pisterivilla ' + pisteet.length
+                + ' pistetta, suunnitelmassa ' + ruudut.suunnitelma.length);
+          var lukossa = pisteet.filter(function (x) { return x.disabled; });
+          vaite(lukossa.length === Math.max(0, pisteet.length - ruudut.auki - 1),
+                'luukku ' + paiva + ': lukittuja pisteita ' + lukossa.length
+                + ', pitaisi olla '
+                + Math.max(0, pisteet.length - ruudut.auki - 1));
+          /* ⚠️ OSION AANET EIVAT OLE ALKANEET ENNEN KUIN OSIOON ON TULTU
+             (P72 kohta 5). Mitataan `soitettu`, koska se asettuu myos
+             aanettomana — muuten vaite olisi mitattavissa vain silloin
+             kun aanet ovat kaytossa, eli melkein ei koskaan kokeessa. */
+          var seuraava = ruudut.lista[ruudut.nyt + 1];
+          vaite(!seuraava || seuraava.soitettu === false,
+                'luukku ' + paiva + ': seuraavan osion aanet alkoivat ennen '
+                + 'kuin osioon tultiin');
+          /* ⚠️ VAIN TEHTAVAN OMAT IKKUNAT SAAVAT VIERITTYA (P72 kohta 3).
+             📐 Luukun 4 paletti ja luukun 1 etsintakuva ovat tehtavan
+             ikkunoita myos julkisessa nakymassa; kolmas vieritysalue
+             tarkoittaisi etta ruututila loi sen itse. */
+          var pesat = [];
+          Array.prototype.slice.call(arkki.querySelectorAll('*'))
+            .forEach(function (x) {
+              var yy = getComputedStyle(x).overflowY;
+              if ((yy === 'auto' || yy === 'scroll')
+                  && x.scrollHeight > x.clientHeight + 1
+                  && !x.classList.contains('palarivi')
+                  && !x.classList.contains('etsinta')) {
+                pesat.push((x.className || x.tagName).split(' ')[0]);
+              }
+            });
+          vaite(pesat.length === 0,
+                'luukku ' + paiva + ': arkin sisalla on sisakkainen '
+                + 'vieritysalue (' + pesat.join(', ') + ')');
+          /* ⛔ TEHTAVAOSIOSSA PYYHKAISY EI VAIHDA OSIOTA (P72 kohta 4).
+             📐 Luukussa 4 siirretaan paloja ja luukussa 7 paperia; sama
+             ele vaihtaisi osion kesken vedon. */
+          if (osioNyt.nimi === 'tehtava') {
+            var ennenOsio = ruudut.nyt;
+            var rata72 = arkki.querySelector('.rata');
+            var pyyh = function (tyyppi, x) {
+              rata72.dispatchEvent(new PointerEvent(tyyppi, {
+                clientX: x, clientY: 200, bubbles: true, cancelable: true,
+                pointerId: 9, pointerType: 'touch', isPrimary: true
+              }));
+            };
+            pyyh('pointerdown', 300);
+            pyyh('pointermove', 180);
+            pyyh('pointerup', 120);
+            vaite(ruudut.nyt === ennenOsio,
+                  'luukku ' + paiva + ': pyyhkaisy vaihtoi osiota '
+                  + 'tehtavaruudussa (' + ennenOsio + ' -> ' + ruudut.nyt + ')');
+          }
+        }
+        osioNyt.jatka.click();
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 420);
+        return;
+      }
+    }
     kymppikuva(paiva);
     pohjakuvaOikein(paiva);
     kylttiMahtuu(paiva);
+    palkkiMahtuu(paiva);
     var iloinen = sisus.querySelector('.vuoro:not(.vuoro--tehty) .palaute--iloinen');
     if (iloinen && iloinen.textContent.trim().length > 3) {
       viimeRepliikki = iloinen.textContent.trim();
@@ -6179,7 +6616,30 @@ function koeAjo() {
            ohi jaaminen on normaalia eika vika. ⛔ Ala mittaa korkeutta
            `scrollHeight`illa: ruutu ei vierity (`overflow:hidden`), joten
            ylivuoto EI nay vierityksena vaan leikkautumisena. */
-        var ruutu6 = kehysRuutu(lasiPun);
+        /* 🔴 P72 KUMOSI TAMAN VAITTEEN PERUSTAN (kohta 3: «ei yhden ruudun
+           pakkoa»), JA SE ON ERI ASIA KUIN ETTA VAITE OLISI VAARA.
+           Alkuperainen muoto oli «tehtava mahtuu ruutuun»; nyt tehtava
+           SAA olla korkeampi kuin ruutu, kun se on vierittamalla
+           saavutettavissa. Siksi kontrolli vieritetaan ensin nakyviin ja
+           vasta sitten mitataan — ja mitattava asia on
+           SAAVUTETTAVUUS, ei mahtuminen. ⛔ Ala palauta vanhaa muotoa:
+           se hylkaisi oikean koodin heti kun luukku on puhelimen
+           ruutua korkeampi. */
+        var ruutu6 = ruudut ? null : kehysRuutu(lasiPun);
+        if (ruudut) {
+          [valmisN, sisus.querySelector('.imurit__lasku')].forEach(function (el) {
+            if (!el) return;
+            if (el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+            var r6 = el.getBoundingClientRect();
+            vaite(r6.top >= 0 && r6.bottom <= window.innerHeight + 1,
+                  'luukku ' + paiva + ': '
+                  + ((el.className || '').split(' ')[0] || 'kontrolli')
+                  + ' ei ole saavutettavissa vierittamalla ('
+                  + Math.round(r6.top) + '..' + Math.round(r6.bottom)
+                  + ', ruutu ' + window.innerHeight + ', P72 kohta 3)');
+          });
+          arkki.scrollTop = 0;
+        }
         if (ruutu6) {
           /* ⚠️ VERTAILUKOHTA ON IKKUNA, EI RUUDUN OMA LAATIKKO. 📐 Mitattu
              4.12.2026: `.ruutu` kasvaa sisaltonsa mukana, joten ruudun

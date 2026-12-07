@@ -39,7 +39,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.62rem` | 1 | `.todiste` |
 | `.68rem` | 1 | `.aikajana__paat` |
 | `.72rem` | 2 | `.soitin__aika`, `.vaaka__kuppi .tayte__arvo` |
-| `.78rem` | 2 | `.soitin__aika`, `.todisteet__teksti` |
+| `.78rem` | 1 | `.todisteet__teksti` |
 | `1em` | 1 | `.kyltti__rivi--painettu` |
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
 | `10.5px` | 1 | `.kympit .valmispizza__lasku` |
@@ -130,15 +130,5 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ## 6 · Poikkeamat säännöistä
 
-⚠️ 9 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
-
-- `.arkki--ruudut .etsinta` on määritelty 6 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.arkki--ruudut .kivikehys` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.arkki--ruudut .kympit` on määritelty 5 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.arkki--ruudut .kympit .pohja--mini` on määritelty 3 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.arkki--ruudut .resepti` on määritelty 4 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.arkki--ruudut .taytteet` on määritelty 5 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.arkki--ruudut .tehtavalyhty` on määritelty 3 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.arkki--ruudut .vuoro` on määritelty 4 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.arkki--ruudut .vuoro .pohja:not(.pohja--mini)` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+Ei poikkeamia.
 

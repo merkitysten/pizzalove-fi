@@ -773,7 +773,10 @@ body{
 .kuvapari img{transition:opacity .9s ease}
 .kuvapari img.piilossa{position:absolute;inset:0;opacity:0}
 
-.sisus{padding:16px 22px 0}
+/* ⚠️ 8 px EIKÄ 16 (P73 kohta 2): «tila säästetään poistamalla toinen rivi
+   ja ylimääräiset välit». Yläpalkki on `.sisus`in ensimmäinen lapsi, ja
+   sen yläpuolella oleva väli on kuvan ja luukun otsikon välissä. */
+.sisus{padding:6px 22px 0}
 /* ⚠️ `.paivamerkki` (oranssi pylpyrä «4. joulukuuta») poistettiin P55:ssä
    4.12.2026. Luukun tunniste on nyt otsikon alussa oma spaninsa, ilman
    taustalaatikkoa. ⛔ Älä palauta oranssia päivämäärälappuun
@@ -781,7 +784,10 @@ body{
 .luukkutunnus{color:var(--kulta-tumma);font-weight:800}
 .osamerkki{display:inline-block;margin-left:7px;font-size:11.5px;font-weight:700;
   color:#9a8d7c;letter-spacing:.04em;text-transform:uppercase}
-.otsikko{font-size:clamp(19px,2.6vw,25px);line-height:1.18;margin:9px 0 0}
+/* Otsikon ylaväli 4 px (P73 kohta 2): yläpalkki on sen yläpuolella, ja
+   tavoite on kuvan alareunasta otsikkoon noin 50 px. 📐 44 (napit, eivät
+   pienene) + 6 (`.sisus`) + 4 = 54 px, kun ennen oli noin 100. */
+.otsikko{font-size:clamp(19px,2.6vw,25px);line-height:1.18;margin:4px 0 0}
 
 .tarina{margin-top:13px;font-size:16px;line-height:1.6}
 .tarina p{margin:0 0 .72em}
@@ -1527,7 +1533,12 @@ body{
 @media (max-width:520px){
   .palkki{padding-top:calc(6px + env(safe-area-inset-top,0px));gap:9px}
   .lyhty{width:32px;height:52px}
-  .sisus{padding:14px 16px 0}
+  /* ⚠️ YLAVALI 6 px MYOS TASSA (P73 kohta 2). 📐 Mitattu 7.12.2026:
+     muutin `.sisus`in 16 → 6 px, ja puhelimella mikaan ei muuttunut —
+     tama lohko (`max-width:520px`) kirjoitti 14 px:n paalle, ja juuri se
+     on se leveys jolla luukkua luetaan. Sama asia kahdessa paikassa, ja
+     korjaus osui toiseen. ⛔ Vaakapehmuste 16 px jaa. */
+  .sisus{padding:6px 16px 0}
   .vuoro{margin:16px 0 0}
 }
 
@@ -1550,12 +1561,17 @@ body{
    ALKUUN: mitattuna Aani ja Teksti olivat x=28 ja x=78 eli vasemmassa
    reunassa, vaikka P55 sanoo ne oikealle. Mikaan ei kaatunut. */
 .ylapalkki{display:flex;align-items:center;justify-content:flex-end;
-  gap:10px}
+  gap:6px}
 /* ⏸ KERTOJAN SOITIN (Marko 3.12.2026): tauko, jatko ja kelaus.
    Oma rivinsä yläpalkin alla — ei kuvan päälle, koska kuvan alakulmissa
    on tehtävien kohteita, eikä tarinan sekaan, koska se on luukun
    hallintaa eikä kerrontaa. Piilossa kun mitään ei soi. */
-.soitin{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+/* ⚠️ SOITIN ON OSA YLÄPALKKIA (P73 kohta 1), EI OMA RIVINSÄ. `flex:1`
+   antaa sille sen mikä jää Ääni- ja Teksti-nappien jälkeen (kohta 3), ja
+   `min-width:0` sallii urakentän kapenemisen — ilman sitä flex-lapsen
+   vähimmäisleveys on sen sisältö, ja rivi rivittyisi 360 px:llä. */
+.soitin{display:flex;align-items:center;gap:6px;margin:0;
+  flex:1 1 auto;min-width:0}
 .soitin--piilossa{display:none}
 .soitin__kytkin{flex:0 0 auto}
 /* Ura on 44 px korkea kosketusalue, jonka sisällä viiva on ohut —
@@ -1574,12 +1590,11 @@ body{
   background:#f6c862;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .soitin__ura:focus-visible{outline:3px solid #f6c862;outline-offset:2px;
   border-radius:6px}
-.soitin__aika{flex:0 0 auto;min-width:76px;text-align:right;
-  font-variant-numeric:tabular-nums;font-size:.78rem;
-  color:rgba(246,200,98,.85)}
-@media (max-width:360px){
-  .soitin__aika{min-width:0;font-size:.72rem}
-}
+/* Aika pienemmällä fontilla (P73 kohta 3): «0:02 / 0:34» mahtuu 360 px:n
+   riville ilman rivitystä. ⛔ Napit eivät pienene (kohta 2). */
+.soitin__aika{flex:0 0 auto;min-width:0;text-align:right;
+  font-variant-numeric:tabular-nums;font-size:.72rem;
+  color:rgba(246,200,98,.85);white-space:nowrap}
 .saatimet{display:flex;gap:6px;flex:0 0 auto}
 .saadin{display:inline-flex;align-items:center;justify-content:center;
   width:44px;height:44px;border:0;padding:0;background:none;box-shadow:none;
@@ -2338,81 +2353,106 @@ button,input,select,textarea{font-family:inherit}
   text-align: center;
 }
 
-/* ================================================ P60 · LUUKKU RUUDUIKSI */
-/* Marko 4.12.2026: luukun osat ovat kuin karusellijulkaisun kuvia, ja
-   jokainen kuva ja tehtävä mahtuu yhteen ruutuun.
+/* ========================================= P60 + P72 · LUUKKU RUUDUIKSI */
+/* Marko 4.12.2026: luukun osat ovat kuin karusellijulkaisun kuvia.
+   Marko 7.12.2026 (P72): neljä osiota, ei yhden ruudun pakkoa, Jatka-nappi.
 
-   ⚠️ ESIKATSELU (P60 kohta 9): kaikki on `.arkki--ruudut`in alla, joten
-   vieritettävä näkymä pysyy muuttumattomana siihen asti kun Marko
-   hyväksyy tämän puhelimella. ⛔ Älä siirrä näitä sääntöjä pois luokan
-   alta ennen hyväksyntää.
+   ⚠️ ESIKATSELU (P60 kohta 9, P72 kohta 6): kaikki on `.arkki--ruudut`in
+   alla, joten vieritettävä näkymä pysyy muuttumattomana siihen asti kun
+   Marko hyväksyy tämän puhelimella. ⛔ Älä siirrä näitä sääntöjä pois
+   luokan alta ennen hyväksyntää.
 
-   ⚠️ KORKEUS ON `dvh`, EI `vh`. Puhelimen osoitepalkki muuttaa `vh`:n
-   merkitystä kesken vierityksen, ja silloin viimeinen ruutu jäisi
-   palkin alle juuri siellä missä «Sulje luukku» on. */
+   🔴 TÄSSÄ OLI 7.12.2026 ASTI `height:100dvh` JA SEITSEMÄN KIERROSTA
+   `dvh`-KATTOJA, JA P72 KOHTA 3 KUMOSI NE. Marko 7.12. klo 7.16–7.46:
+   yhden ruudun pakko pakotti tehtävän mahtumaan, ja mahduttaminen tehtiin
+   kattamalla jokainen pitkä lista omaan vieritysalueeseensa — arkki
+   vieritti, ruutu vieritti ja lista vieritti, kolme sisäkkäistä aluetta
+   samalla sormella. ⛔ EI SISÄKKÄISIÄ VIERITYSALUEITA: arkki vierittyy
+   (`.arkki{overflow:auto}`), eikä mikään sen sisällä vierity pystyyn.
+   ⛔ Ei `dvh`-kattoja. Jos tehtävä on korkeampi kuin ruutu, sitä
+   vieritetään — sitä ei kutisteta. */
 .arkki--ruudut{
-  width:100vw;max-width:620px;height:100dvh;max-height:100dvh;
-  border-radius:0;overflow:hidden
+  /* ⚠️ EI OMAA KORKEUTTA: `.arkki`in oma `max-height:90vh;overflow:auto`
+     jää voimaan, ja se on se yksi vieritysalue. */
+  overflow-x:hidden
 }
-.arkki--ruudut .arkki__sisus{
-  padding:0;height:100%;display:flex;flex-direction:column;position:relative
-}
-.arkki--ruudut .rata{
-  flex:1 1 auto;min-height:0;overflow:hidden;position:relative
-}
+.arkki--ruudut .arkki__sisus{padding:0 0 4px;position:relative}
+/* ⚠️ `.rata` LEIKKAA VAIN VAAKASUUNNASSA. `overflow:hidden` molempiin
+   suuntiin katkaisisi osion, joka on korkeampi kuin ruutu — ja juuri sitä
+   P72 kohta 3 kieltää. `clip` pystysuunnassa olisi sama vika. */
+/* ⚠️ `overflow:hidden` ON TASSA OIKEIN, VAIKKA SE KUULOSTAA KOHDAN 3
+   VASTAISELTA. Rata ei saa omaa korkeutta, joten sen sisalto ei koskaan
+   ylivuoda pystysuunnassa — vieritettavaa ei ole, ja arkki jaa ainoaksi
+   vieritysalueeksi (vartija osa 2 mittaa taman nimilistalla).
+   🔴 KOKEILIN `overflow-x:clip;overflow-y:visible`, JA SE RIKKOI
+   RAAHAUKSEN. `hidden` + `visible` ei ole sallittu pari (CSS pakottaa
+   `visible`n arvoksi `auto`), joten `clip` nayttaa oikealta valinnalta —
+   mutta 📐 mitattu 7.12.2026: `clip`-alueen sisalla
+   `document.elementFromPoint` palautti **null** keskella ruutua
+   (luukku 4, pizza 141..239, ikkuna 701), eika raahattu pala paatynyt
+   pizzaan. Sama osuma on lapsen sormen osuma. ⛔ Ala vaihda tata
+   `clip`iin: se nayttaa siistimmalta ja rikkoo vedot. */
+.arkki--ruudut .rata{overflow:hidden;position:relative}
 /* ⚠️ NAUHA ON `width:100%`, EI RUUTUJEN YHTEISLEVEYS. Silloin
    `translateX(-100%)` on tasan yksi ruutu, eikä siirtymä riipu siitä
    montako ruutua luukussa on. Ruudut vuotavat nauhan oikealle puolelle,
-   ja `.rata` leikkaa ne. */
+   ja `.rata` leikkaa ne.
+   ⚠️ `align-items:flex-start` + romahtavat osiot: nauhan korkeus on
+   NÄKYVÄN osion korkeus. Ilman sitä jokainen osio venyisi korkeimman
+   mittaiseksi, ja värityskuvan alle jäisi tehtävän korkuinen tyhjä. */
 .arkki--ruudut .raita{
-  display:flex;align-items:stretch;width:100%;height:100%;
+  display:flex;align-items:flex-start;width:100%;
   will-change:transform;
   transition:transform .32s cubic-bezier(.33,.1,.25,1)
 }
-.arkki--ruudut .ruutu{
-  flex:0 0 100%;width:100%;min-width:100%;min-height:0;
-  display:flex;flex-direction:column
-}
-/* ⚠️ VIERITYS ON RUUDUN SISÄLLÄ, EI SIVULLA. Tarinateksti voi olla
-   pidempi kuin ruutu (luukku 2), ja silloin vierittyy vain tekstipaneeli
-   — kuva, pisterivi ja napit pysyvät paikallaan (kohta 3). */
-.arkki--ruudut .ruutu__sisus{
-  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
-  -webkit-overflow-scrolling:touch;padding:0 22px 14px;
-  overscroll-behavior-y:contain
-}
-/* Ruutu 1: kuva on kiiinteä, teksti vierittyy sen alla. */
-/* ⚠️ ENSIMMÄISESSÄ RUUDUSSA VIERITTYY VAIN TARINAPANEELI (kohta 3):
-   kuva ja kytkimet pysyvät paikallaan. Siksi ruudun oma säiliö EI
-   vierity — jos se vierittyisi, päiväkuva katoaisi ylös heti. */
-.arkki--ruudut .ruutu--alku .ruutu__sisus{padding:0;overflow:hidden}
-/* ⚠️ Ensimmäisen ruudun oma `.sisus` (otsikko ja tarina) vierittyy
-   kuvan alla, eikä koko ruutu. */
-.arkki--ruudut .ruutu--alku .ruutu__sisus > div{
-  display:flex;flex-direction:column;height:100%;min-height:0
-}
-.arkki--ruudut .paivakuva{
-  flex:0 1 auto;min-height:0;max-height:44dvh;
-  border-radius:0;object-fit:cover
-}
-.arkki--ruudut .paivakuva--koko{max-height:none}
-.arkki--ruudut .sisus{padding:12px 22px 0}
-.arkki--ruudut .ruutu--alku .sisus{flex:1 1 auto;min-height:0;overflow-y:auto}
+.arkki--ruudut .ruutu{flex:0 0 100%;width:100%;min-width:100%}
+/* ⚠️ `--lahtee` ON SIIRTYMÄN AJAN (JS poistaa sen). Ilman sitä
+   lähtevä osio romahtaisi nollaan samalla hetkellä kun liuku alkaa, ja
+   lapsi näkisi tyhjän kaistan liukuvan ohi. */
+.arkki--ruudut .ruutu:not(.ruutu--nyt):not(.ruutu--lahtee){height:0;overflow:hidden}
+/* ⚠️ VAAKAPEHMUSTE ON SAMA 22 px KUIN `.sisus`issa — JA VAIN YHDESSÄ
+   KERROKSESSA. Alku-osiossa pehmuste tulee `otsikkoOsa`n omasta
+   `.sisus`ista (päiväkuva on tarkoituksella reunasta reunaan), muissa
+   osioissa ruudun omasta säiliöstä. ⛔ Ei molempiin: silloin tehtävä
+   kaventuisi 44 px. */
+/* 🔴 KAKSI VIERITYSALUETTA JAA, JA SE ON P72 KOHDAN 3 MITATTU RAJA.
+   Poistin ensin myos naiden katot (`.palarivi` 250 px, `.etsinta` 54vh),
+   koska kohta 3 sanoo «ei sisakkaisia vieritysalueita». 📐 Mitattu
+   7.12.2026 390 x 664 -ruudulla: luukun 4 palarivi venyi 764 px:n
+   korkeaksi (28 palaa), pizzat olivat 136..358 ja alimmat palat
+   1 100 px:n kohdalla — lapsen pitaisi raahata pala yli ruudun mitan,
+   mika on sormella mahdotonta. Katto EI siis ole yhden ruudun pakon
+   seuraus vaan P50:n oma paatos: paletti pysyy kohteen vieressa.
+   Sama koskee luukun 1 etsintakuvaa, jota pannoidaan ikkunassa.
+   ⚠️ Molemmat ovat TEHTAVAN OMIA IKKUNOITA, ja ne ovat olemassa myos
+   julkisessa vieritettavassa nakymassa — ruututila ei siis luo yhtaan
+   uutta vieritysaluetta. Vartija pitaa niista nimilistaa (osa 2),
+   joten kolmas hälyttäisi. ⛔ Ala poista katkoa mittaamatta raahausta. */
+.arkki--ruudut .ruutu__sisus{padding:0 22px 10px}
+.arkki--ruudut .ruutu--alku .ruutu__sisus{padding:0 0 10px}
+.arkki--ruudut .sisus{padding:6px 22px 0}
 .arkki--ruudut .vuoro{margin-top:12px}
 .arkki--ruudut .tarina{margin-top:10px}
 
+/* ---------- Jatka (P72 kohta 4) ---------- */
+/* ⚠️ OSION LOPUSSA, EI PALKISSA. Nappi on osion viimeinen asia, joten
+   se löytyy vierittämällä loppuun — ja silloin lapsi on myös nähnyt
+   osion loppuun. ⛔ Ei `position:sticky`: kelluva Jatka lupaisi, että
+   eteenpäin pääsee ennen kuin osio on luettu. */
+.arkki--ruudut .ruutu__jatka{display:block;width:100%;margin:16px 0 8px}
+
 /* ---------- pisterivi (kohta 2) ---------- */
-/* ⚠️ PISTEET OVAT NAPPEJA, EIVÄT KORISTEITA. Kosketusalue on 30 px,
-   piirretty piste 8 px — sama ero kuin sulkunapissa (44 / 32). */
+/* ⚠️ PISTEET OVAT NAPPEJA, EIVÄT KORISTEITA. Kosketusalue on 36 px,
+   piirretty piste 8 px — sama ero kuin sulkunapissa (44 / 32).
+   ⚠️ `sticky bottom` EIKÄ kiinteä palkki: rivi pysyy näkyvissä myös
+   pitkässä osiossa, mutta se on virtauksessa eikä sisällön päällä
+   (sama sääntö kuin Norsun RUUTUSARAKE). */
 .arkki--ruudut .pisterivi{
-  flex:0 0 auto;display:flex;justify-content:center;align-items:center;
+  position:sticky;bottom:0;z-index:3;
+  display:flex;justify-content:center;align-items:center;
   gap:2px;padding:2px 0 calc(env(safe-area-inset-bottom, 0px) + 4px);
-  background:#fffdf8
+  background:#fffdf8;box-shadow:0 -6px 12px -8px rgba(26,16,48,.35)
 }
-/* ⚠️ 36 PX EIKÄ 30 (P62 kohta 9). Piirretty piste on 8 px, mutta sormen
-   ala on nappi — ja luukkujen oma raja on 36 px, joten navigaatio ei saa
-   olla sitä pienempi. 📐 Seitsemän pistettä × 36 px + välit mahtuu
-   360 px:n ruutuun (luukun 2 seitsemän ruutua on eniten mitä on). */
 .arkki--ruudut .piste{
   width:36px;height:36px;border:0;background:none;padding:0;
   position:relative;cursor:pointer;font-size:0;line-height:0
@@ -2461,81 +2501,3 @@ button,input,select,textarea{font-family:inherit}
   .arkki--ruudut .raita{transition:none}
 }
 
-/* ---------- tehtävä mahtuu ruutuun (P60 kohta 3) ---------- */
-/* ⚠️ MITOITUS RUUDUN KORKEUDEN MUKAAN, EI LEVEYDEN. Vieritettävässä
-   näkymässä tehtävä sai olla niin korkea kuin halusi; ruudussa se ei saa.
-   📐 Mitattu 4.12.2026 360 × 640 -puhelimella ENNEN näitä sääntöjä:
-   yksitoista luukkua 24:stä ylivuoti, pahimmat 5 (507 px), 21 (359 px)
-   ja 1 (346 px). Luvut on mitattu uudelleen jokaisen muutoksen jälkeen,
-   eikä yhtäkään näistä arvoista ole valittu silmämääräisesti.
-   ⛔ Kosketuskohteet eivät pienene: täytenapit, zoomnapit ja palat
-   pysyvät entisinä, ja tila otetaan kuvista ja väleistä. */
-.arkki--ruudut .etsinta{max-height:30dvh}
-/* ⚠️ `.pohja--mini` EI KUULU TÄHÄN. 📐 Ensimmäinen versioni oli
-   `.arkki--ruudut .pohja`, joka on samaa tarkkuutta kuin komponentin oma
-   `.hyllyt__paikka .pohja--mini{width:100%}` — ja koska se on tiedostossa
-   myöhemmin, se voitti hiljaa: luukun 21 reen pizzat kutistuivat ja
-   täytteet valuivat kuorelle (129 % säteestä). Tämä on tasan se
-   CSS-järjestysansa, josta tämä tiedosto varoittaa — ja sen löysi
-   itsetesti ruututilassa, ei silmä. */
-.arkki--ruudut .vuoro .pohja:not(.pohja--mini){width:min(176px,46%);margin-top:10px}
-.arkki--ruudut .vuoro .pohja--pieni:not(.pohja--mini){width:min(150px,40%)}
-.arkki--ruudut .taytteet{gap:6px;margin-top:9px}
-.arkki--ruudut .palarivi{max-height:26dvh;margin-top:10px}
-.arkki--ruudut .kympit{gap:6px;margin-top:9px}
-.arkki--ruudut .kympit .pohja--mini{width:46px}
-.arkki--ruudut .tehtavalyhty{width:104px}
-.arkki--ruudut .vuoro__ohje{margin-bottom:6px}
-/* ⚠️ PITKÄ VALIKOIMA VIERITTYY SISÄLTÄÄN, EI VENYTÄ RUUTUA. Täytepaletti,
-   hyllyrivistö, jono ja todistepakka ovat listoja, joiden pituus tulee
-   datasta — niitä ei voi mitoittaa pienemmäksi ilman että kosketuskohde
-   menee alle 36 px:n. Sama kuvio on jo luukun 4 palarivissä (P50), joten
-   tämä ei ole uusi ratkaisu vaan sen laajennus.
-   ⛔ Älä pienennä `.tayte`a, `.palaa` tai muita nappeja mahtumisen takia. */
-.arkki--ruudut .taytteet{max-height:22dvh;overflow-y:auto;padding:2px}
-.arkki--ruudut .hyllyt{max-height:34dvh;overflow-y:auto}
-.arkki--ruudut .odottajat{max-height:26dvh;overflow-y:auto}
-.arkki--ruudut .todisteet__pakka{max-height:24dvh;overflow-y:auto}
-.arkki--ruudut .todisteet__kysymykset{max-height:30dvh;overflow-y:auto}
-.arkki--ruudut .resepti{margin-top:9px}
-/* Kolmas mittauskierros: viisi luukkua ylivuoti yhä (1 · 4 · 5 · 11 · 16). */
-.arkki--ruudut .etsinta{max-height:26dvh}
-.arkki--ruudut .tehtavalyhty{width:92px}
-.arkki--ruudut .kympit{max-height:26dvh;overflow-y:auto}
-.arkki--ruudut .kympit .pohja--mini{width:42px}
-.arkki--ruudut .resepti{max-height:30dvh;overflow-y:auto}
-.arkki--ruudut .vuoro{padding-top:12px;padding-bottom:12px}
-/* Neljäs kierros: 1 (99 px) · 4 (8) · 5 (133) · 16 (2). Luukussa 1 tila
-   otetaan lyhdystä eikä etsintäkuvasta — lyhty on edistymisen mittari,
-   kuva on se jossa lapsi työskentelee. */
-.arkki--ruudut .tehtavalyhty{width:74px}
-.arkki--ruudut .taytteet{max-height:17dvh}
-.arkki--ruudut .kympit{max-height:21dvh}
-.arkki--ruudut .kympit .pohja--mini{width:38px}
-.arkki--ruudut .vuoro{padding-top:11px;padding-bottom:11px}
-.arkki--ruudut .palaute{margin-top:7px}
-/* Viides kierros: tila otetaan apuriveiltä, koska ne ovat JOKAISESSA
-   tehtävässä — yksi sääntö auttaa kaikkia neljää jäljellä olevaa.
-   ⛔ Napit itse eivät pienene, vain niiden ympärillä oleva väli. */
-.arkki--ruudut .vuoro__apu{margin-top:9px;gap:7px}
-.arkki--ruudut .vuoro{margin-top:10px}
-.arkki--ruudut .etsinta__ohje{margin-top:4px}
-.arkki--ruudut .etsinta__saatimet{margin-top:5px}
-/* Kuudes kierros: enää luukut 1 (46 px) ja 5 (51 px). */
-.arkki--ruudut .etsinta{max-height:23dvh}
-.arkki--ruudut .kivikehys{margin-bottom:0}
-.arkki--ruudut .kympit{max-height:18dvh}
-.arkki--ruudut .taytteet{max-height:15dvh}
-.arkki--ruudut .vuoro .pohja:not(.pohja--mini){width:min(140px,38%)}
-/* Seitsemäs ja viimeinen kierros: 1 (27 px) ja 5 (13 px). */
-.arkki--ruudut .etsinta{max-height:21dvh}
-.arkki--ruudut .kympit{max-height:17dvh}
-/* Viimeinen hienosäätö, ja sen jälkeen mittaus pidemmällä odotuksella:
-   luukun 16 luku heilui 0 ja 50 px:n välillä, koska reseptikuva latautuu
-   myöhemmin kuin muu tehtävä — lyhyt odotus mittasi sen puuttuvana. */
-.arkki--ruudut .etsinta{max-height:20dvh}
-.arkki--ruudut .taytteet{max-height:14dvh}
-.arkki--ruudut .resepti{max-height:26dvh}
-.arkki--ruudut .etsinta{margin-top:8px}
-.arkki--ruudut .resepti{max-height:24dvh}
-.arkki--ruudut .kivikehys{margin-top:2px}

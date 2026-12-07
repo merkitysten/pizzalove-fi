@@ -196,18 +196,39 @@ def kuvajono_tuomio(kuvapuutteet, jono=None, nyt=None, hiljaa=False):
     return virheet
 
 
+class Palvelin(socketserver.ThreadingTCPServer):
+    """⚠️ RINNAKKAINEN JA SULKEUTUVA — kumpikin mitatusta syysta.
+
+    📐 7.12.2026: mutaatiosarja (129) aikakatkaistiin KAHDESTI eri
+    kohdassa, molemmat `?koe=1`-sivulla, ja yksin ajettuna sama mutaatio
+    lapaisi 12 sekunnissa. Vanha `TCPServer` palveli yhden pyynnon
+    kerrallaan, eika `server_close`a kutsuttu lainkaan: jokainen ajo
+    jatti kuuntelevan sockettinsa auki, ja 129 ajoa jatti 129.
+    ⛔ Ala palauta `TCPServer`ia: Chrome avaa rinnakkaisia yhteyksia, ja
+    sarjallinen palvelin tekee yhdesta hidastelusta koko sivun pysahdyksen."""
+    daemon_threads = True
+    allow_reuse_address = True
+
+
 def palvele(kansio):
     """Portti 0 = kayttojarjestelma valitsee.
     ⚠️ Kiintea portti osuisi toisen istunnon palvelimeen."""
     kasittelija = lambda *a, **k: Hiljainen(*a, directory=kansio, **k)
-    palvelin = socketserver.TCPServer(('127.0.0.1', 0), kasittelija)
-    palvelin.allow_reuse_address = True
+    palvelin = Palvelin(('127.0.0.1', 0), kasittelija)
     threading.Thread(target=palvelin.serve_forever, daemon=True).start()
-    return palvelin.server_address[1], palvelin.shutdown
+
+    def sulje():
+        palvelin.shutdown()
+        palvelin.server_close()
+
+    return palvelin.server_address[1], sulje
 
 
-def aja_sivu(kansio, kysely='koe=1'):
-    """Palauttaa #koetulos-tekstin, tai None jos koe ei ajautunut."""
+AIKAKATKAISU = ['aikakatkaisu']   # oma tuloksensa, ei None eika ''
+
+
+def aja_kerran(kansio, kysely):
+    """Yksi Chrome-ajo. Palauttaa valmiin DOMin tai None aikakatkaisusta."""
     portti, sulje = palvele(kansio)
     try:
         url = 'http://127.0.0.1:%d/index.html?%s' % (portti, kysely)
@@ -215,16 +236,82 @@ def aja_sivu(kansio, kysely='koe=1'):
             komento = [CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
                        *profiili, '--window-size=390,844',
                        '--virtual-time-budget=120000', '--dump-dom', url]
-            tulos = subprocess.run(komento, capture_output=True, text=True,
-                                   timeout=240)
+            try:
+                return subprocess.run(komento, capture_output=True, text=True,
+                                      timeout=240).stdout
+            except subprocess.TimeoutExpired:
+                return None
     finally:
         sulje()
-    osuma = re.search(r'<pre id="koetulos"[^>]*>(.*?)</pre>', tulos.stdout, re.S)
+
+
+def aja_sivu(kansio, kysely='koe=1', hiljaa=False):
+    """#koetulos-teksti · None = sivu ajoi muttei kirjoittanut tulosta
+    · AIKAKATKAISU = ajo ei valmistunut, eli koetta EI mitattu.
+
+    ⚠️ KOLME TULOSTA, EI KAHTA. 📐 Aikakatkaisu palautti ennen
+    7.12.2026 poikkeuksen, joka kaatoi koko sarjan kesken (kahdesti) —
+    ja houkutteleva korjaus olisi palauttaa `None`, jonka
+    mutaatiosarja lukee «sivu kaatui, mutaatio huomattiin». Silloin
+    ymparistohairio naytaisi vartijalta. Sama saanto kuin
+    `sanarivitTila`n kolmessa tuloksessa: *ei mitattavissa* ei ole
+    *lapimeno*."""
+    dom = aja_kerran(kansio, kysely)
+    if dom is None:
+        # Yksi uusinta: kone voi olla hetken varattu (rinnakkainen ajo).
+        if not hiljaa:
+            print('   🟡 sivun ajo aikakatkaistiin (240 s) — '
+                  'yritetaan kerran uudelleen')
+        dom = aja_kerran(kansio, kysely)
+        if dom is None:
+            return AIKAKATKAISU
+    osuma = re.search(r'<pre id="koetulos"[^>]*>(.*?)</pre>', dom, re.S)
     if not osuma:
         return None
     teksti = re.sub(r'<[^>]+>', '', osuma.group(1))
     return (teksti.replace('&amp;', '&').replace('&lt;', '<')
                   .replace('&gt;', '>').replace('&quot;', '"'))
+
+
+def aikakatkaisu_itsetesti():
+    """Kolme tulosta todistettuna, ei luettuna.
+
+    ⚠️ ILMAN TATA `aja_sivu`n kolmijako on pelkka lupaus. 📐 Vanha koodi
+    heitti aikakatkaisusta poikkeuksen, ja houkutteleva korjaus olisi
+    ollut palauttaa None — jonka mutaatiosarja lukee «huomattiin». Tama
+    ajaa kaikki kolme haaraa oikealla funktiolla, Chromea kayttamatta.
+    """
+    virheet = []
+    oikea = globals()['aja_kerran']
+    ajot = []
+    try:
+        def valesivu(_kansio, _kysely):
+            ajot.append(1)
+            return vastaukset.pop(0)
+
+        globals()['aja_kerran'] = valesivu
+        hyva = '<pre id="koetulos">Ajettuja vaitteita: 7\n✅ OK</pre>'
+
+        vastaukset = [None, None]
+        if aja_sivu('x', hiljaa=True) is not AIKAKATKAISU:
+            virheet.append('itsetesti: kaksi aikakatkaisua ei tuottanut '
+                           'AIKAKATKAISU-tulosta')
+        if len(ajot) != 2:
+            virheet.append('itsetesti: uusintaa ei yritetty kertaalleen (%d ajoa)'
+                           % len(ajot))
+
+        del ajot[:]
+        vastaukset = [None, hyva]
+        tulos = aja_sivu('x', hiljaa=True)
+        if tulos is AIKAKATKAISU or tulos is None or '✅' not in tulos:
+            virheet.append('itsetesti: uusinta ei palauttanut onnistunutta ajoa')
+
+        vastaukset = ['<html>ei tulosta</html>']
+        if aja_sivu('x', hiljaa=True) is not None:
+            virheet.append('itsetesti: tulokseton sivu ei palauttanut Nonea')
+    finally:
+        globals()['aja_kerran'] = oikea
+    return virheet
 
 
 def hiekka():
@@ -438,6 +525,50 @@ def kysymys_itsetesti():
     return virheet
 
 
+# ---------------------------------------------------- P72 kohta 5: osioportti
+# ⚠️ OSION AANET ALKAVAT OSIOON TULTAESSA, EIVAT SISALLON SYNTYESSA.
+#    Tata ei voi mitata selaimessa ilman aania: `NorsuAani.onko` palauttaa
+#    hiljaisuuden, ja koko kutsu ohittuu. Siksi vartija on staattinen —
+#    sama ratkaisu kuin P71:n jonosaannossa ja P74:n yhden kysymyksen
+#    saannossa. ⛔ Ei «onko osioAani olemassa»: se olisi tosi myos silloin
+#    kun yksikaan kutsupaikka ei kayta sita.
+PORTIT = [
+    ("tarinan aani", "osioAani(ruudut.kohde, function () { return soitaPala(jarjestys); })"),
+    ("koukun aani", "osioAani('jatko', koukunSoitto)"),
+    ("tehtavan ohje", "osioAani('tehtava', function () { return ohjeNyt(nimi); })"),
+]
+
+
+def portti_lue(lahde):
+    """None = saantoa ei voi mitata (osioAani-funktiota ei ole lainkaan)."""
+    if 'function osioAani(' not in lahde:
+        return None
+    return [nimi for nimi, kuvio in PORTIT if lahde.count(kuvio) != 1]
+
+
+def portti_tuomio(puuttuvat):
+    if puuttuvat is None:
+        return ['osioportin saantoa ei mitattu: `osioAani` puuttuu kokonaan']
+    if puuttuvat:
+        return ['osion aani ei kulje osioportin kautta: ' + ', '.join(puuttuvat)
+                + ' (P72 kohta 5)']
+    return []
+
+
+def portti_itsetesti():
+    virheet = []
+    pohja = 'function osioAani(nimi, soita) {}\n' + '\n'.join(k for _, k in PORTIT)
+    if portti_tuomio(portti_lue(pohja)):
+        virheet.append('portti-itsetesti: ehja lahde hylattiin')
+    rikki = pohja.replace("osioAani('jatko', koukunSoitto)",
+                          'kertojaVaraus(koukunSoitto())')
+    if not portti_tuomio(portti_lue(rikki)):
+        virheet.append('portti-itsetesti: puuttuva koukun portti ei huomattu')
+    if not portti_tuomio(portti_lue('ei mitaan')):
+        virheet.append('portti-itsetesti: puuttuva osioAani ei huomattu')
+    return virheet
+
+
 def osa1():
     virheet = []
     aja = [sys.executable, os.path.join(TANNE, 'tarina.py'), '--vain-tarkista']
@@ -475,6 +606,10 @@ def osa1():
     virheet.extend(kysymys_itsetesti())
     with open(os.path.join(SIVU, 'tehtavat.js'), encoding='utf-8') as _f4:
         virheet.extend(kysymys_tuomio(kysymys_lue(_f4.read())))
+    virheet.extend(portti_itsetesti())
+    virheet.extend(aikakatkaisu_itsetesti())
+    with open(os.path.join(SIVU, 'kalenteri.js'), encoding='utf-8') as _f6:
+        virheet.extend(portti_tuomio(portti_lue(_f6.read())))
     virheet.extend(kuvajono_itsetesti())
     virheet.extend(kuvajono_tuomio(kuvapuutteet))
     # ⚠️ TARKISTIN JOTA EI AJETA EI OLE TARKISTIN. `kuvan_tila`n itsetesti
@@ -675,6 +810,11 @@ def osa2():
         print('Osa 2 · sivu: EI MITATTAVISSA (Chromea ei loydy: %s)' % CHROME)
         return virheet, None
     teksti = aja_sivu(SIVU)
+    if teksti is AIKAKATKAISU:
+        virheet.append('sivun ajo ei valmistunut kahdesti 240 s:ssa — '
+                       'koetta EI mitattu (ei lapimeno)')
+        print('Osa 2 · sivu: 🔴 ajo aikakatkaistiin')
+        return virheet, None
     if teksti is None:
         virheet.append('sivun itsetesti ei ajautunut lainkaan (#koetulos puuttuu)')
         print('Osa 2 · sivu: 🔴 itsetesti ei ajautunut')
@@ -694,6 +834,11 @@ def osa2():
     # ⛔ Ala poista tata ennen kuin ruututila on joko julkaistu tai
     # purettu: silloin vieritettava nakyma olisi vartioitu ja ruututila ei.
     teksti2 = aja_sivu(SIVU, 'koe=1&ruudut=1')
+    if teksti2 is AIKAKATKAISU:
+        virheet.append('ruututilan ajo ei valmistunut kahdesti 240 s:ssa — '
+                       'koetta EI mitattu (ei lapimeno)')
+        print('Osa 2 · sivu: 🔴 ruututilan ajo aikakatkaistiin')
+        return virheet, None
     n2 = vaitteita(teksti2) if teksti2 else 0
     if teksti2 is None:
         virheet.append('ruututilan itsetesti ei ajautunut lainkaan')
@@ -723,6 +868,11 @@ def osa3():
         print('Osa 3 · varasto: EI MITATTAVISSA (Chromea ei loydy)')
         return virheet
     teksti = aja_sivu(SIVU, OSA3_KYSELY)
+    if teksti is AIKAKATKAISU:
+        virheet.append('varastovartijan ajo ei valmistunut kahdesti 240 s:ssa — '
+                       'koetta EI mitattu (ei lapimeno)')
+        print('Osa 3 · varasto: 🔴 ajo aikakatkaistiin')
+        return virheet
     if teksti is None:
         virheet.append('varastovartija ei ajautunut lainkaan (#koetulos puuttuu)')
         print('Osa 3 · varasto: 🔴 vartija ei ajautunut')
@@ -742,7 +892,105 @@ def osa3():
 # ---------------------------------------------------------------- mutaatiot
 
 MUTAATIOT = [
-    # (nimi, tiedosto, vanha, uusi)
+    # (nimi, tiedosto, vanha, uusi[, kysely])
+
+    # ---------------------------------------------------------------- P73
+    # Soitin ja Aani/Teksti yhdella rivilla. Marko 7.12.2026 klo 7.48:
+    # «Tassa on minusta nyt hukattu tilaa.» ⚠️ Nama mitataan molemmissa
+    # nakymissa, joten oletuskysely (`koe=1`) riittaa.
+    ('P73: soitin omalle rivilleen (kytkinrivi palaa)',
+     'kalenteri.js',
+     '  palkki.appendChild(soitinOsa());\n  palkki.appendChild(saatimetOsa());'
+     '\n  s.appendChild(palkki); s.appendChild(h);',
+     '  palkki.appendChild(saatimetOsa());'
+     '\n  s.appendChild(palkki); s.appendChild(soitinOsa()); s.appendChild(h);'),
+
+    ('P73: ylapalkin nappi kutistuu tilan saastamiseksi',
+     'kalenteri.css',
+     '.saadin{display:inline-flex;align-items:center;justify-content:center;'
+     '\n  width:44px;height:44px;',
+     '.saadin{display:inline-flex;align-items:center;justify-content:center;'
+     '\n  width:36px;height:36px;'),
+
+    ('P73: aika isolla fontilla tyontaa palkin yli reunan',
+     'kalenteri.css',
+     '  color:rgba(246,200,98,.85);white-space:nowrap}',
+     '  color:rgba(246,200,98,.85);white-space:nowrap;font-size:2.4rem;'
+     'min-width:190px}'),
+
+    ('P73: kuvan alareunasta otsikkoon kasvaa kahden rivin mitta',
+     'kalenteri.css',
+     '  .sisus{padding:6px 16px 0}',
+     '  .sisus{padding:46px 16px 0}'),
+    # ---------------------------------------------------------------- P72
+    # Luukun ruututila uusiksi: nelja osiota, ei yhden ruudun pakkoa,
+    # Jatka-nappi. Marko 7.12.2026 klo 7.16-7.46. ⚠️ JOKAINEN NAISTA
+    # AJETAAN `koe=1&ruudut=1`, koska vieritettava nakyma ei tunne osioita
+    # lainkaan — oletuskyselylla mutaatio menisi lapi aina.
+    ('P72: osion «Jatka»-nappi puuttuu',
+     'kalenteri.js',
+     '  if (i > 0) lisaaJatkaNappi(ruudut.lista[i - 1]);',
+     '  if (i > 9999) lisaaJatkaNappi(ruudut.lista[i - 1]);',
+     'koe=1&ruudut=1'),
+
+    ('P72: nakyma siirtyy itsestaan seuraavaan osioon',
+     'kalenteri.js',
+     '  if (i > 0) lisaaJatkaNappi(ruudut.lista[i - 1]);\n  paivitaNuolet();',
+     '  if (i > 0) lisaaJatkaNappi(ruudut.lista[i - 1]);\n  ruutuSiirry(i);'
+     '\n  paivitaNuolet();',
+     'koe=1&ruudut=1'),
+
+    ('P72: tulevat pisteet eivat ole lukossa',
+     'kalenteri.js',
+     '    p.disabled = i > ruudut.auki;',
+     '    p.disabled = false;',
+     'koe=1&ruudut=1'),
+
+    ('P72: pisterivi lupaa vain syntyneet osiot',
+     'kalenteri.js',
+     '  var kaikki = Math.max(ruudut.suunnitelma.length, ruudut.lista.length);',
+     '  var kaikki = ruudut.lista.length;',
+     'koe=1&ruudut=1'),
+
+    ('P72: tehtavaruudussa pyyhkaisy vaihtaa osiota',
+     'kalenteri.js',
+     "    if (ruutu && ruutu.el.classList.contains('ruutu--tehtava')) return;",
+     '    if (ruutu && false) return;',
+     'koe=1&ruudut=1'),
+
+    ('P72: osion aanet alkavat heti sisallon syntyessa',
+     'kalenteri.js',
+     '  if (osio === tassa) { osio.soitettu = true; return soita(); }',
+     '  if (true) { osio.soitettu = true; return soita(); }',
+     'koe=1&ruudut=1'),
+
+    ('P72: tehtavan ohje ei kulje osioportin kautta',
+     'kalenteri.js',
+     "        return osioAani('tehtava', function () { return ohjeNyt(nimi); });",
+     '        return ohjeNyt(nimi);  // portti pois',
+     'koe=1&ruudut=1'),
+
+    ('P72: «Jatka» ei siirry osion peraan',
+     'kalenteri.js',
+     '    jatkaPeraan(ruudut.osiot[nimi]);',
+     '    void 0;',
+     'koe=1&ruudut=1'),
+
+    # 📐 Mitattu 7.12.2026: `overflow-x:clip` nayttaa oikealta (se ei
+    # pakota toista akselia `auto`ksi) mutta `elementFromPoint` palauttaa
+    # sen sisalta **null**, ja raahaus rikkoutuu. Lapsen sormi osuu samaan.
+    ('P72: rata leikkaa `clip`illa ja raahaus rikkoutuu',
+     'kalenteri.css',
+     '.arkki--ruudut .rata{overflow:hidden;position:relative}',
+     '.arkki--ruudut .rata{overflow-x:clip;overflow-y:visible;position:relative}',
+     'koe=1&ruudut=1'),
+
+    ('P72: sisakkainen vieritysalue palaa ruudun sisukseen',
+     'kalenteri.css',
+     '.arkki--ruudut .ruutu__sisus{padding:0 22px 10px}',
+     '.arkki--ruudut .ruutu__sisus{padding:0 22px 10px;max-height:50dvh;'
+     'overflow-y:auto}',
+     'koe=1&ruudut=1'),
 
     # P74 · luukku 7 kysyy kerran, ja paperi testaa vastauksen. Marko
     # 7.12.2026: «ei puhuta arvaamisesta… Se on tavallaan hypoteesi, jota
@@ -1249,10 +1497,18 @@ MUTAATIOT = [
     # 📐 Mitattu 4.12.2026: ilman tata kaksi eri mutaatiota (kymmenkertainen
     # laskurivi ja 900 px:n marginaali) menivat molemmat lapi, ja luin sita
     # ensin vaitteen viaksi. Vaite oli kunnossa — sita ei vain ajettu.
-    ('luukun 6 tehtava ei mahdu ruutuun',
+    # 🔴 TAMA MUTAATIO VAIHTUI 7.12.2026, KOSKA SEN VAITTEEN PERUSTA
+    #    KUMOUTUI. Vanha muoto kasvatti marginaalin 900 px:iin ja mittasi
+    #    «tehtava mahtuu ruutuun» (P66 kohta 6) — P72 kohta 3 poisti yhden
+    #    ruudun pakon, joten 900 px:n valikin on vierittamalla
+    #    saavutettavissa ja mutaatio MENI LAPI. ⛔ Ala palauta sita: se
+    #    vaatisi oikeasta koodista jotain mita Marko ei enaa halua.
+    #    Nyt mitataan se saanto joka on voimassa: `position:fixed`
+    #    -kontrollia EI saa vieritettya nakyviin.
+    ('luukun 6 «Valmis» ei ole saavutettavissa vierittamalla',
      'kalenteri.css',
      '.imurit__valmis{display:block;margin:10px auto 0}',
-     '.imurit__valmis{display:block;margin:900px auto 0}',
+     '.imurit__valmis{display:block;margin:10px auto 0;position:fixed;top:-900px}',
      'koe=1&ruudut=1'),
 
     ('luukun 6 valittu luku ei paady laskuriviin',
@@ -1635,7 +1891,18 @@ def mutaatiot():
                 if kysymys_tuomio(kysymys_lue(_f5.read())):
                     print('   ✓ %s (yksi-kysymys-saanto huomasi)' % nimi)
                     continue
+            # Sama P72 kohdan 5 osioportille (ks. `portti_lue`).
+            with open(os.path.join(kohde, 'kalenteri.js'), encoding='utf-8') as _f7:
+                if portti_tuomio(portti_lue(_f7.read())):
+                    print('   ✓ %s (osioportti-saanto huomasi)' % nimi)
+                    continue
             teksti = aja_sivu(kohde, kysely)
+            # ⛔ AIKAKATKAISU EI OLE «HUOMATTU». Ks. `aja_sivu`n kolme tulosta:
+            #    ymparistohairio naytaisi muuten vartijalta.
+            if teksti is AIKAKATKAISU:
+                virheet.append('MUTAATIOTA EI VOITU MITATA (aikakatkaisu): ' + nimi)
+                print('   🟡 %s — ajo ei valmistunut, mutaatio jai mittaamatta' % nimi)
+                continue
             if teksti is None:
                 print('   ✓ %s (sivu kaatui — huomattiin)' % nimi)
                 continue
