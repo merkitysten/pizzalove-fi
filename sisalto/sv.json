@@ -226,7 +226,17 @@
       "lataa": "Regler för utskrift"
     },
     "kokoaminen_otsikko": "Före första spelet",
-    "kokoaminen": "I lådan finns ett klistermärkesark och fyra boxar som monteras en gång. Det tar en stund, och sedan är spelet alltid redo.",
+    "kokoaminen": "Ni kan börja spela på några minuter:",
+    "kokoaminen_pika": [
+      "Sätt ett fyllningsklistermärke på en pjäs av varje färg. Pjäser av samma färg flyttas alltid tillsammans som ett torn, så det räcker med klistermärket på den översta pjäsen.",
+      "Förbered boxarna: fäst de små runda dubbelhäftande klistermärkena på de markerade ställena inuti boxen och stäng den ordentligt.",
+      "Börja spela!"
+    ],
+    "kokoaminen_myohemmin_otsikko": "Senare, om ni vill",
+    "kokoaminen_myohemmin": [
+      "Sätt klistermärken på resten av fyllningspjäserna.",
+      "Apvågen och de vita vikterna hjälper barnet att uppfatta dragen. De behövs inte för att spela."
+    ],
     "videot": {
       "HE9301owOKI": "Montera boxarna",
       "RbLfhUyXHKw": "Klistermärken på brickorna",

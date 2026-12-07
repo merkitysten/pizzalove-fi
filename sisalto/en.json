@@ -232,7 +232,17 @@
       "lataa": "Printable rules"
     },
     "kokoaminen_otsikko": "Before your first game",
-    "kokoaminen": "The box contains a sticker sheet and four boxes that are assembled once. It takes a moment, and after that the game is always ready to play.",
+    "kokoaminen": "You can start playing in a few minutes:",
+    "kokoaminen_pika": [
+      "Put a topping sticker on one piece of each colour. Pieces of the same colour always move together as a tower, so a sticker on the top piece is enough.",
+      "Prepare the boxes: attach the small round double-sided stickers to the marked spots inside each box and close it tightly.",
+      "Start playing!"
+    ],
+    "kokoaminen_myohemmin_otsikko": "Later, if you like",
+    "kokoaminen_myohemmin": [
+      "Add the rest of the topping stickers.",
+      "The monkey scales and the white weights help a child grasp the moves. You don't need them to play."
+    ],
     "videot": {
       "HE9301owOKI": "Assembling the boxes",
       "RbLfhUyXHKw": "Stickers on the pieces",

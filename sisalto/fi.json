@@ -244,7 +244,17 @@
       "lataa": "Ohjeet paperilla"
     },
     "kokoaminen_otsikko": "Ennen ensimmäistä peliä",
-    "kokoaminen": "Laatikossa on tarra-arkki ja neljä boksia, jotka kootaan kerran. Se vie hetken, ja sen jälkeen peli on aina valmis.",
+    "kokoaminen": "Pääset pelaamaan muutamassa minuutissa:",
+    "kokoaminen_pika": [
+      "Kiinnitä täytetarra yhteen nappulaan jokaista väriä. Samanväriset nappulat liikkuvat aina yhdessä tornina, joten tarra päällimmäisessä nappulassa riittää.",
+      "Valmistele boksit: kiinnitä pienet pyöreät kaksipuoliset tarrat merkityille paikoille boksin sisään ja sulje boksi tiiviisti.",
+      "Pelatkaa!"
+    ],
+    "kokoaminen_myohemmin_otsikko": "Myöhemmin, jos haluatte",
+    "kokoaminen_myohemmin": [
+      "Kiinnitä loput täytetarrat.",
+      "Apinavaaka ja valkoiset punnukset auttavat lasta hahmottamaan siirtoja. Pelaamiseen niitä ei tarvita."
+    ],
     "videot": {
       "HE9301owOKI": "Boksien kokoaminen",
       "RbLfhUyXHKw": "Tarrat nappuloihin",

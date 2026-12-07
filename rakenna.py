@@ -1444,6 +1444,7 @@ def lautapeli(t, kaikki):
 <h2 id="kokoaminen">%s</h2>
 <p>%s</p>
 %s
+%s
 
 <h2 id="peli">%s</h2>
 <!-- ⚠️ LAUDALLA ON OMA OTSIKKONSA (Marko 23.11.2026: «"Näin peli toimii" on
@@ -1498,7 +1499,7 @@ def lautapeli(t, kaikki):
 %s
 %s
 ''' % (e(s['h1']), e(s['ingressi']), tiedot, hyppy,
-       e(s['kokoaminen_otsikko']), e(s['kokoaminen']), kok,
+       e(s['kokoaminen_otsikko']), e(s['kokoaminen']), pikaohje(s), kok,
        e(s['peli_otsikko']), e(s.get('lauta_otsikko', '')), lautakartta(s, t),
        e(s['voittaminen_otsikko']), opasmountti('voitto', t), s['voittaminen'],
        e(s['valmistelut_otsikko']), opasmountti('valmistelut', t), valm,
@@ -2054,6 +2055,23 @@ def main():
         out.write('')
     print('sivukartta:', hakukonetiedostot(ULOS), 'indeksoitavaa sivua')
     print('valmis:', ULOS)
+
+
+def pikaohje(s):
+    """«Ennen ensimmäistä peliä» lyhimmillään (PAATOSLOKI 7.12.2026).
+    🔵 Marko 7.12.2026: «nopein tapa aloittaa peli on laittaa tarrat vain 10
+    täytenappulaan … Sitten boksien valmistelu ja pelaamaan. Valkoisia
+    punnuksia ei ole pakko käyttää.» Syy: Vuoden peli -raadit 2025 ja 2026,
+    lautapelin heikoin kohta oli valmistelu ja säännöt (yksi raati: 1,5 h).
+    Kielet ilman avaimia saavat vanhan kappaleen sellaisenaan."""
+    if not s.get('kokoaminen_pika'):
+        return ''
+    h = '<ol class="lista">%s</ol>' % ''.join('<li>%s</li>' % e(x) for x in s['kokoaminen_pika'])
+    if s.get('kokoaminen_myohemmin'):
+        h += '\n<h3>%s</h3>\n<ul class="lista">%s</ul>' % (
+            e(s['kokoaminen_myohemmin_otsikko']),
+            ''.join('<li>%s</li>' % e(x) for x in s['kokoaminen_myohemmin']))
+    return h
 
 
 if __name__ == '__main__':
