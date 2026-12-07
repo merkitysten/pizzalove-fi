@@ -4909,7 +4909,20 @@ function koeAjo() {
        ⛔ Ala poista tata taulukkoa: ilman sita «poista sailyta» on
        hiljainen muutos. Uusi luukku jonka tehtavalla on nakyva tulos
        lisataan tanne (P77 kohta 3). */
-    var P77_TULOS = { 7: '.paperi' };
+    /* ⚠️ VAIN NE LUUKUT JOTKA KAVELIJA VIE LOPPUUN TULEVAT MITATUIKSI
+       (1, 2, 4, 5, 6, 7, 24). Luukkujen 8, 11 ja 19 rivit ovat tassa
+       odottamassa, ja ne alkavat mitata samana hetkena kun kavelija
+       oppii tekemaan niiden tehtavan — ⛔ ala poista niita siksi etta ne
+       eivat viela laukea. */
+    var P77_TULOS = {
+      1: '.kivikehys',      // syttynyt lyhty ja loydetyt kivet
+      4: '.pizzat',         // paloista koottu pizza
+      6: '.imurit',         // laskettu kuva merkintoineen
+      7: '.paperi',         // yhdistetty siivouslista
+      8: '.jako',           // leikattu pizza
+      11: '.vaaka',         // vaa'an ASENTO on tehtavan ainoa palaute
+      19: '.pohja--sydan'   // koristeltu sydanpizza
+    };
     if (P77_TULOS[paiva]) {
       var k7 = sisus.querySelector('.vuoro--tehty:not([data-koe-p77])');
       if (k7) {

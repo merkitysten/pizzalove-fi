@@ -831,6 +831,11 @@ body{
 .vuoro__tuotos .kympit{gap:7px}
 .vuoro__tuotos .valmispizza__lasku{font-size:11px}
 .vuoro__tuotos .pohja--mini{width:56px}
+/* ⚠️ `sticky` EI KUULU KUITTAUKSEEN. Luukun 4 pizzarivi on tehtavassa
+   `position:sticky`, jotta kohteet pysyvat nakyvissa kun lapsi vierittaa
+   palalistaa. Kuittauksessa se on muisto eika tyokalu, ja tarttuva
+   elementti leijuisi tarinan paalla. */
+.vuoro__tuotos .pizzat{position:static;background:none;padding:0}
 /* `padding-right`: sulkunappi on sticky ja leijuu vieritetyn sisallon
    paalla, joten otsikko jattaa sille tilaa (P41.4). */
 .vuoro__ohje{font-size:15px;line-height:1.45;font-weight:700;

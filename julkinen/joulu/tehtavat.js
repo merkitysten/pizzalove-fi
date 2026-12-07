@@ -471,7 +471,7 @@ TEHTAVAT.kertomus = function (paikka) {
 /* ---------------------------------------------- 1 · lyhdyn valokivet */
 TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
   var loydetyt = [];
-  var kehys = e('div', 'kivikehys');
+  var kehys = e('div', 'kivikehys sailyta');
   /* ⚠️ OIKEA LYHTY, EI PIIRRETTYÄ RUUDUKKOA (P31, Marko 1.12.2026). Sama
      lyhty on yläpalkissa ja tarinassa: kaksi eri kuvaa samasta esineestä on
      lapselle kaksi eri esinettä. Jo paikallaan olevat kivet ovat maalattu
@@ -952,7 +952,7 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
   palat.forEach(function (p) { p.kierto = Math.round(arpa(p.id * 29 + 3) * 360); });
 
   var rivi = e('div', 'palarivi');
-  var pizzat = e('div', 'pizzat');
+  var pizzat = e('div', 'pizzat sailyta');
 
   /* ⚠️ `clipPath` TARVITSEE OMAN TUNNUKSEN. Naita on ruudulla kymmenia yhta
      aikaa, ja sama tunnus kahdesti leikkaisi molemmat ensimmaisen mukaan —
@@ -1593,7 +1593,7 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
   ];
   var LASI_Y1 = 0.555, LASI_Y2 = 0.860;
 
-  var kehys = e('div', 'imurit');
+  var kehys = e('div', 'imurit sailyta');
   var kuva = document.createElement('img');
   kuva.className = 'imurit__kuva';
   kuva.src = 'kuvat/' + (o.kuva || 'luukku-06-imurit.webp');
@@ -2255,7 +2255,7 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
 
   var palaute = palauteKentta(paikka);
 
-  var kehys = e('div', 'jako');
+  var kehys = e('div', 'jako sailyta');
   var lava = svg('svg', { viewBox: '0 0 100 100', class: 'jako__pala' });
   lava.setAttribute('role', 'slider');
   lava.setAttribute('tabindex', '0');
@@ -2940,7 +2940,7 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(paikka);
   var kupit = o.kupit || { vasen: [18, 70], oikea: [82, 70] };
 
-  var kehys = e('div', 'vaaka');
+  var kehys = e('div', 'vaaka sailyta');
   var jalusta = e('img', 'vaaka__jalusta');
   jalusta.src = 'kuvat/' + (/\.webp$/.test(o.jalustakuva || '')
                             ? o.jalustakuva : 'luukku-11-vaaka.webp');
@@ -3298,7 +3298,7 @@ TEHTAVAT.sydan = function (paikka, o, luukku, valmis, apu) {
   var ohi = false;
   var palaute = palauteKentta(paikka);
 
-  var pohja = pizzaPohja('pohja--sydan');
+  var pohja = pizzaPohja('pohja--sydan sailyta');
   /* ⚠️ SYDÄNPOHJA ON OMA KUVANSA (tyylisääntö 7b): taikinasta muotoiltu
      sydän ei ole pyöreä pizza, eikä muotoa tehdä CSS:llä ympäristä pohjasta. */
   if (o.pohjakuva) {

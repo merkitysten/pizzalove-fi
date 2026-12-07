@@ -753,8 +753,8 @@ sille näkymätön. Korjaus: **joulukokeen osa 5** ajaa koko läpikävelyn kehyk
 360 px, ja leveys luetaan kehyksestä eikä oleteta. Se löysi heti kaksi oikeaa vikaa
 (luukut 5 ja 8), jotka osa 2 oli vihreänä koko ajan. 7 uutta mutaatiota, joista kaksi
 ajetaan kehyssivulla. Luukun 6 tomaattiin ei tarvinnut koskea (kuva on jo kortin sisällä,
-P66 kohta 6), joten ⚠️-ehto ei lauennut. Leimat `kalenteri.css?v=2026120713` (kolme
-sivua) · `tehtavat.js?v=2026120721` · `kalenteri.js?v=2026120719`. Ks.
+P66 kohta 6), joten ⚠️-ehto ei lauennut. Leimat `kalenteri.css?v=2026120715` (kolme
+sivua) · `tehtavat.js?v=2026120722` · `kalenteri.js?v=2026120723`. Ks.
 `61_P76_P77_tehty_Codelta.md`.
 
 **P77. Kuittaus pyyhkii tehtävän pois ennen kuin lapsi ehtii nähdä tuloksen: luukussa 7 yhdistetty paperi katoaa 1,2 s:n kuluttua (Marko 7.12. klo 11.44, kuvakaappaus kuittauksesta «Vastasit 3. Paperista puuttui neljä päivää.»: «tämä tuli nyt tosi nopeasti sen kuvan päälle, jossa siivouslista on yhdistetty. Eli ei todellakaan pysy lapsi perässä. Mikä tämän ruudun merkitys siis on?»). Luukku 7 on auki, joten kohta 1 KIIREELLINEN. Code P76:n kanssa.**
@@ -767,16 +767,20 @@ sivua) · `tehtavat.js?v=2026120721` · `kalenteri.js?v=2026120719`. Ks.
 4. **Vartija:** jokaisessa luukussa, jossa tehtävällä on näkyvä tulos, tulos on DOMissa ja näkyvissä kuittauksen jälkeen (luukku 7: molemmat paperin palat ja kaikki seitsemän päivää). Mutaatio: poista `sailyta` luukun 7 paperista → punainen.
 - Koordinaattorin protokollaan lisätty kohta D9: jokaisen tehtävän lopussa katsotaan, jääkö tulos näkyviin, ja ehtiikö lapsi nähdä sen ennen kuin mikään vaihtuu.
 
-**P77 tehty kohdat 1, 2 ja 4 (Code 7.12.); kohta 3 mitattu ja listattu, ja siitä jää
-kuusi Markon päätöstä.** Luukun 7 paperi sai `sailyta`-luokan, ja `tiivistaVuoro` lisää
+**P77 tehty kohdat 1–4 (Code 7.12.).** Luukun 7 paperi sai `sailyta`-luokan, ja `tiivistaVuoro` lisää
 tuotoksen nyt **ensimmäiseksi** koko leveydeltä — lause tulee sen alle. Järjestys oli
 oma korjauksensa: ruudukon `grid-column` ei päätä järjestystä, lähdejärjestys päättää.
 Uutta ajastinta ei lisätty. 📐 **Kohta 3 mitattu: 13 tehtävää jättää tuloksensa, 11 ei.**
 Niistä viisi on vastausvalintoja (tulos on vastaus) ja kaksi päätetty jo P57:ssä
-(luukut 12 ja 18). 🔴 **Kuusi jää auki: luukut 1 (syttynyt lyhty), 4 (koottu pizza),
-6 (laskettu kuva), 8 (leikattu pizza), 11 (vaa'an asento) ja 19 (sydänpizza)** — niissä
-katoaa se minkä lapsi juuri teki. Suositus: `sailyta` luukkuihin 1, 4, 8 ja 19; 6 ja 11
-ennalleen. **En tehnyt sitä itse, koska luukut 1 ja 4 ovat auki.** ⚠️ Ja vartija oli
+(luukut 12 ja 18). **Kuusi luukkua tehtiin Markon kysymyksen jälkeen: 1 (syttynyt
+lyhty), 4 (koottu pizza), 6 (laskettu kuva), 8 (leikattu pizza), 11 (vaa'an asento) ja
+19 (sydänpizza).** Suositin ensin neljää, ja Marko kysyi *«Miksei kaikkia kuutta
+kannattaisi? Mikä on perustelu?»* — 📐 **mittaus kumosi perusteluni:** kuittauskortti on
+luukussa 1 **288 px** ja luukussa 6 **287 px**, kun jo tuotannossa oleva luukku 5 on
+532 px. Ainoa kustannusargumenttini oli siis väärä, ja luukun 11 oma kommentti sanoo
+*«vaa'an ASENTO on ainoa palaute»* eli asento **on** tulos. ⚠️ Kävelijä vie loppuun vain
+luukut 1, 2, 4, 5, 6, 7 ja 24, joten **luukkujen 8, 11 ja 19 vartijarivit odottavat
+eivätkä vielä mittaa mitään.** ⚠️ Ja vartija oli
 ensin **sokea juuri sille mutaatiolle jota varten se on**: se johti odotuksensa samasta
 `sailyta`-luokasta jonka mutaatio poistaa, joten luokan katoaminen vei myös odotuksen.
 Korjaus on luukkukohtainen taulukko `P77_TULOS`. Ks. `61_P76_P77_tehty_Codelta.md`.

@@ -1,10 +1,10 @@
 # P76 ja P77 tehty — Code 7.12.2026
 
-Lyhyesti: **P76 kohdat 1–4 tehty, kohta 5 ei** (ks. §7). **P77 kohdat 1, 2 ja 4 tehty,
-kohta 3 mitattu ja listattu — kuusi luukkua odottaa Markon päätöstä** (§6).
+Lyhyesti: **P76 kohdat 1–4 tehty, kohta 5 ei** (ks. §7). **P77 kohdat 1–4 tehty** — kohdan 3
+kuusi luukkua tehtiin Markon kysymyksen jälkeen, ja perusteluni kumoutui mittauksessa (§6).
 
-Leimat: `kalenteri.css?v=2026120713` (kolme sivua) · `tehtavat.js?v=2026120721` ·
-`kalenteri.js?v=2026120719`.
+Leimat: `kalenteri.css?v=2026120715` (kolme sivua) · `tehtavat.js?v=2026120722` ·
+`kalenteri.js?v=2026120723`.
 
 ---
 
@@ -169,12 +169,50 @@ ole selvä, kysy Markolta äläkä päätä itse»*). Mitattu, mikä katoaa:
 | 19 | koristeli sydänpizzan | valmis sydänpizza |
 
 Neljä niistä (pizza · laskettu määrä · löydetty esine) on **P77:n omassa esimerkkilistassa**,
-joten suositukseni on lisätä `sailyta` luukkuihin **1, 4, 8, 19** ja jättää **6** (määrä on
-lauseessa) ja **11** (asento on tila, ei esine) ennalleen. ⚠️ **En tehnyt sitä, koska
-luukut 1 ja 4 ovat auki ja muutos näkyisi lapsille heti.** Sano sana, niin se on
-viidentoista minuutin työ — vartija (§5) on jo olemassa ja `P77_TULOS`-taulukkoon
-lisätään rivi per luukku.
+Marko kysyi: *«Miksei kaikkia kuutta kannattaisi? Mikä on perustelu?»*
 
+### 🔴 Päätös: kaikki kuusi — ja perusteluni kumoutui mittauksessa
+
+Suositin ensin neljää (**1, 4, 8, 19**) ja jättäisin **6**:n (määrä on jo lauseessa) ja
+**11**:n (asento on tila eikä esine). **Perusteluni oli päättely, ei mittaus.** Mittasin
+kuittauskortin korkeuden 390 px:n puhelimella:
+
+| luukku | kuittauskortti `sailyta`lla | |
+|---|---|---|
+| 1 | **288 px** (tuotos 290 × 231) | |
+| 6 | **287 px** (tuotos 290 × 205) | |
+| 5 (jo tuotannossa) | 532 px | **lähes kaksinkertainen** |
+| 7 (juuri lisätty) | 443 px | |
+
+Ainoa kustannusargumenttini — *kortti kasvaa liikaa* — on siis väärä: luukut 1 ja 6
+jäisivät **pienemmiksi kuin kaksi jo hyväksyttyä**. Ja luukun 11 kohdalla päättelyni
+osoitti väärään suuntaan: tehtävän oma kommentti sanoo *«vaa'an ASENTO on ainoa
+palaute»*, eli asento **on** se tulos jota P77 tarkoittaa. Kun perustelu ei kestä
+mittausta, suositusta ei puolusteta.
+
+**Kaikki kuusi tehty**, ja `P77_TULOS`-taulukko kattaa ne:
+
+| luukku | säilytetty | valitsin |
+|---|---|---|
+| 1 | syttynyt lyhty ja löydetyt kivet | `.kivikehys` |
+| 4 | paloista koottu pizza | `.pizzat` |
+| 6 | laskettu kuva merkintöineen | `.imurit` |
+| 8 | leikattu pizza | `.jako` |
+| 11 | vaa'an asento | `.vaaka` |
+| 19 | koristeltu sydänpizza | `.pohja--sydan` |
+
+⚠️ **Mitä tämä EI kata:** kävelijä vie loppuun vain luukut 1, 2, 4, 5, 6, 7 ja 24, joten
+**luukkujen 8, 11 ja 19 rivit ovat vartijassa odottamassa eivätkä vielä mittaa mitään.**
+Ne alkavat mitata sinä hetkenä kun kävelijä oppii tekemään niiden tehtävän. Sanon tämän
+ääneen, koska rivi taulukossa näyttää samalta kuin vartioitu rivi.
+
+Yksi sivuseikka joka olisi mennyt pieleen itsestään: luukun 4 pizzarivi on tehtävässä
+`position:sticky` (kohteet pysyvät näkyvissä kun lapsi vierittää palalistaa), ja
+kuittauksessa se olisi leijunut tarinan päällä → `.vuoro__tuotos .pizzat{position:static}`.
+
+📐 Mutaatiot: luukun 1 ja luukun 4 `sailyta` pois → **molemmat punaisia**. Luukuille 8, 11
+ja 19 ei kirjoitettu mutaatiota, koska kävelijä ei vielä aja niitä — mutaatio joka ei voi
+laueta olisi vartija ilman vikaa jota vartioida.
 ## 7 · Mitä EI tehty
 
 🔴 **P76 kohta 5 · kuvakaappausgalleria.** Ei tehty. Syy: päätön Chrome ottaa `--screenshot`

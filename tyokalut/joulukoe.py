@@ -1563,6 +1563,18 @@ MUTAATIOT = [
      "  var paperi = e('div', 'paperi');",
      'koe=1&ruudut=1'),
 
+    ('P77: luukun 1 syttynyt lyhty katoaa kuittauksessa',
+     'tehtavat.js',
+     "e('div', 'kivikehys sailyta')",
+     "e('div', 'kivikehys')",
+     'koe=1&ruudut=1'),
+
+    ('P77: luukun 4 koottu pizza katoaa kuittauksessa',
+     'tehtavat.js',
+     "e('div', 'pizzat sailyta')",
+     "e('div', 'pizzat')",
+     'koe=1&ruudut=1'),
+
     ('P77: kuittauslause tulee tuotoksen ylle',
      'kalenteri.js',
      '    kaari.insertBefore(laatikko, merkki);',
