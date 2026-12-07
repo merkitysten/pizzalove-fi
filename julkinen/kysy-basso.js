@@ -251,6 +251,8 @@
     /* Tila sivun loppuun, ettei kelluva nappi peitä alatunnisteen viimeistä riviä. */
     var tila = el('div'); tila.style.height = '76px'; tila.setAttribute('aria-hidden', 'true');
     document.body.appendChild(tila);
+    /* Suora linkki oppaaseen, esim. «Tilaus valmis» -viestistä: lautapeli.html#aloitusopas */
+    if (location.hash === '#aloitusopas') avaa(function () { naytaOpas(0); });
   }
 
   function avaa(jalkeen) {
