@@ -2656,6 +2656,15 @@ def main():
         if a == '--galleria' or a.startswith('--galleria='):
             return galleria(galleria_luukut(a.partition('=')[2]))
     virheet = nimitormaykset()
+    # ⚠️ ANKKURIT KUULUVAT HALPAAN AJOON, EI VAIN MUTAATIOSARJAAN.
+    #    📐 Mitattu 8.12.2026: `--ankkurit` kestaa 0,13 s, kun koko
+    #    mutaatiosarja kestaa 9 min 4 s (151 mutaatiota). Ajautunut ankkuri
+    #    on vaite ilman vartijaa, ja se LOYTYI aiemmin vasta sen yhdeksan
+    #    minuutin ajon alusta — eli kaytannossa vain silloin kun joku
+    #    paatti ajaa raskaan sarjan. Nyt se loytyy joka ajolla.
+    #    ⛔ Tama EI korvaa mutaatiosarjaa: ankkuri voi osua koodiin eika
+    #    koe silti huomaa muutosta. Ks. `ankkurit`in oma varoitus.
+    virheet += ankkurit()
     virheet += list(osa1())
     v2, _ = osa2()
     virheet += v2
@@ -2663,8 +2672,6 @@ def main():
     virheet += osa4()
     virheet += osa5()
     if '--mutaatiot' in sys.argv:
-        # Ankkurit ensin: sekunnin tarkistus ennen puolen tunnin ajoa.
-        virheet += ankkurit()
         virheet += mutaatiot()
     # ⚠️ PUNAINEN ILMAN SYYTA EI OLE MITTAUS. Virhetekstit jaivat 30.11.2026
     #    asti tulostamatta: koe sanoi «🔴 2 virhetta» eika kertonut kumpaa,
