@@ -966,6 +966,15 @@ Marko hyväksyi lukukäsikirjoituksessa. Tekstit viety `kasikirjoitus.md`:hen ja
 
 Huom. luukussa 5 (julkaistu) täytteet ovat hahmoja (kinkku aurinkolaseissa, kruunupäinen kala). Ei muuteta.
 
+### P84 (7.12.2026 klo 22.20): värityskuva jälkikuvasta, kokin ilme, kuvien tarkistuslista
+
+Markon havainnot luukkujen 8 ja 9 kuvista.
+
+1. **Värityskuva tehdään luukusta 8 alkaen jälkikuvasta**, ei päiväkuvasta. Värityskuva tulee luukun lopussa, joten jälkikuva ei paljasta mitään, ja iloinen hetki on mukavampi värittää. Luukut 1–7 jäävät ennalleen, kunnes ne tehdään uudelleen P80:n mukaan; silloin myös niiden värityskuva jälkikuvasta.
+2. **Tehtaan kokki** (apina, kokinhattu, esiliina) ei ole koskaan ilkeä eikä surullinen: päiväkuvissa tiukka ja keskittynyt (kulmat kurtussa, suu suora viiva), jälkikuvissa tyytyväinen hymy.
+3. **Kuvien tarkistuslista lisäksi P63/P67:ään:** kenen suuntaan kukin hahmo katsoo ja sopiiko se tarinaan; montako valoa palaa ja vastaako se tekstiä (yksi jakaminen = yksi lamppu); onko jälkikuvan lamppu päiväkuvassa sammuneena samalla paikalla; ettei mikään hehku siellä, missä tarinan mukaan on pimeää (Lootan kansi luukussa 9).
+4. Luukun 8 ja 9 kuvat korjattu näiden mukaan 7.12. illalla.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

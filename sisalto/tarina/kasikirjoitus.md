@@ -540,7 +540,7 @@ Ja mistä Basson mahan paineilma pääsee ulos?
 
 Koko aamupäivän Loota oli kipittänyt tehtaan käytävillä ja vienyt asioita talteen.
 
-Yksinäisen oliivin. Rikkinäisen kauhan. Kokin toisen patakintaan.
+Vanhoja kasetteja ja rikkinäisen kauhan. Kokin toisen patakintaan.
 
 – Parempi ottaa talteen, Loota mutisi joka kerta.
 
@@ -568,7 +568,7 @@ He löysivät sen kellarin häkkivarastosta oman lukitun häkkinsä edestä. Ver
 
 Loota yskäisi ja samalla kannen raosta pöllähti violettia savua.
 
-– Loota, mitä sinä teet kahdellakymmenellä sienellä? Basso kysyi.
+– Loota! Mitä sinä teet kahdellakymmenellä sienellä? Basso kysyi.
 
 Loota mietti pitkään.
 
@@ -580,35 +580,37 @@ Lopulta se avasi häkin oven.
 
 [[LAPSEN VUORO: Lapsi vastaa ensin, riittävätkö sienet (Kyllä/Ei), ja jakaa sitten käyttökelpoiset sienet odottaville pizzoille (P78).]]
 
-Kun ensimmäinen pizza valmistui, Lootan häkin oven yläpuolelle syttyi kultainen valo.
+Kun viimeinenkin pizza oli saanut sienensä, Lootan häkin oven yläpuolelle syttyi kultainen valo.
 
-Basson lyhty lämpeni taas hieman, ja jostain syvältä putkista kuului hento helähdys.
+Basson lyhty lämpeni. Ja jostain syvältä putkista kuului jälleen hento helähdys.
 
 Loota katsoi valoa silmät loistaen.
 
-– Wau! Tuo pitää ottaa talteen! Loota sanoi.
+– Wau, tuo pitää ottaa talteen! Loota sanoi.
 
 Loota avasi kantensa, kauhaisi valoa sisäänsä ja painoi kannen kiinni. KLOPS!
 
-Sitten se kipitti hyllyjen luo ja raotti kantta varovasti.
+Sitten se kipitti häkkinsä perälle tyhjän sienihyllyn eteen ja raotti kantta varovasti.
 
-Laatikossa oli pilkkopimeää.
+Laatikossa oli kuitenkin pilkkopimeää.
 
 Loota kipitti takaisin ja kauhaisi uudestaan. KLOPS! Ja vielä kerran. KLOPS!
 
 Oven yläpuolella lamppu paloi yhä yhtä kirkkaasti.
 
-– Valoa ei ilmeisesti voi ottaa talteen, Poksi totesi.
+– Valoa ei näemmä voi ottaa talteen, Poksi totesi.
 
-Silloin häkkivaraston perimmäisestä häkistä, jota kukaan ei tiettävästi omistanut, kuului kolinaa.
+– Niinpä, Basso säesti.
+
+Silloin häkkivaraston perimmäisestä häkistä, siis siitä häkistä, jota kukaan ei tiettävästi omistanut, kuului kolinaa.
 
 [[KOUKKU]]
 
 Mikä kolisee perimmäisessä häkissä?
 
-Mitä Loota vie seuraavaksi talteen?
+Saako kokki koskaan toista patakintaansa takaisin?
 
-Ja tarvitseeko kokki ohjeen lisäjuustoonkin?
+Onko Taltessa kaikki tarpeellista?
 
 *Avaa huominen luukku.*
 
