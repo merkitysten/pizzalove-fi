@@ -1442,7 +1442,7 @@ def lautapeli(t, kaikki):
 <h1>%s</h1>
 <p class="ingressi">%s</p>
 <ul class="pelin-tiedot">%s</ul>
-<nav class="hyppylinkit">%s</nav>
+%s<nav class="hyppylinkit">%s</nav>
 
 <h2 id="kokoaminen">%s</h2>
 <p>%s</p>
@@ -1501,7 +1501,7 @@ def lautapeli(t, kaikki):
 <p>%s</p>
 %s
 %s
-''' % (e(s['h1']), e(s['ingressi']), tiedot, hyppy,
+''' % (e(s['h1']), e(s['ingressi']), tiedot, opasnappi(s), hyppy,
        e(s['kokoaminen_otsikko']), e(s['kokoaminen']), pikaohje(s), kok,
        e(s['peli_otsikko']), e(s.get('lauta_otsikko', '')), lautakartta(s, t),
        e(s['voittaminen_otsikko']), opasmountti('voitto', t), s['voittaminen'],
@@ -2114,10 +2114,21 @@ def pikaohje(s):
         h += '\n<h3>%s</h3>\n<ul class="lista">%s</ul>' % (
             e(s['kokoaminen_myohemmin_otsikko']),
             ''.join('<li>%s</li>' % e(x) for x in s['kokoaminen_myohemmin']))
-    if s.get('kokoaminen_opas'):
-        # Basson aloitusopas (julkinen/kysy-basso.js kuuntelee data-basso-opas-napit).
-        h += '\n<p><button type="button" class="nappi" data-basso-opas>%s</button></p>' % e(s['kokoaminen_opas'])
     return h
+
+
+def opasnappi(s):
+    """Aloitusoppaan nappi lautapelisivun ylös, heti pelin tietojen alle.
+    🔵 Marko 8.12.2026: «Eikös se aloita yhdessä basson kanssa pitäisi olla
+    ylempänä sivulla? Jos asiakas ei tiedä mikä tai kuka basso on, niin onko
+    tuo vähän huono ja pitkä otsikko? Lisäksi siinä napissa on nuoli, jota ei
+    yleensä olla käytetty näissä.» → nappi sivun alkuun (ennen oli «Ennen
+    ensimmäistä peliä» -luvun lopussa), teksti ilman Bassoa ja ilman nuolta.
+    ⚠️ Sivuston napeissa ei käytetä nuolia. julkinen/kysy-basso.js kuuntelee
+    data-basso-opas-napit; kielet ilman avainta eivät saa nappia."""
+    if not s.get('kokoaminen_opas'):
+        return ''
+    return '<p><button type="button" class="nappi" data-basso-opas>%s</button></p>\n' % e(s['kokoaminen_opas'])
 
 
 if __name__ == '__main__':
