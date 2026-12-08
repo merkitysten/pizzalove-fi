@@ -3552,6 +3552,7 @@ function koeAjo() {
   var luukku7LoppuMitattu = false;
   var luukku7LaskuMitattu = false;
   var imuritKiintioMitattu = false;
+  var imuritVuoroMitattu = false;
   var imuritLoppuMitattu = false;
   /* ⚠️ SIVU EI SAA VIERITTYA VAAKASUUNNASSA. Mitattu 30.11.2026: P21:n
      taysleveassa palkissa taustan 4 %:n ylivenytys teki 1 440 px:n
@@ -3841,6 +3842,8 @@ function koeAjo() {
     vaite(luukku7LoppuMitattu, 'luukun 7 kuittausta ei mitattu kertaakaan (P74)');
     vaite(imuritMitattu, 'luukun 6 säiliöitä ei mitattu kertaakaan (P62)');
     vaite(imuritKiintioMitattu, 'luukun 6 kiintiötä ei mitattu kertaakaan (P62)');
+    vaite(imuritVuoroMitattu,
+          'luukun 6 väärää vuoroa ei mitattu kertaakaan (P62 kohta 3)');
     /* P68 kohta 2: estetty toisto ei saa nayttaa puuttuvalta tiedostolta. */
     vaite(koeP68.ajettu, 'P68: estetyn toiston simulaatio ei ajautunut kertaakaan');
     /* P70: ohjeaani ei katkaise kertojaa, kumpi tahansa tarkistus voittaa. */
@@ -7327,6 +7330,10 @@ function koeAjo() {
         pk('pointerdown', rN.left + rN.width / 2, rN.top + rN.height / 2);
         pk('pointermove', kx, ky);
         pk('pointerup', kx, ky);
+        /* Pudotus ratkeaa `elementFromPoint`illa, joten osuma on
+           mitattavissa samalla tavalla kuin tehtava sen lukee. */
+        var alla6 = document.elementFromPoint(kx, ky);
+        return !!(alla6 && alla6.closest('.imurit__lasi') === sLasi);
       };
       /* ⚠️ KAVELY LUKEE LASKURIVIA, EI SISAISTA VAIHETTA (P66 kohta 1).
          Rivi on se, jonka LAPSI nakee, ja se on samalla ainoa ulospain
@@ -7440,11 +7447,28 @@ function koeAjo() {
           { bubbles: true, pointerType: 'touch', pointerId: 7 }));
         vaite(!document.querySelector('.tomaatti-haamu'),
               'luukku ' + paiva + ': peruttu veto jätti haamun ruudulle');
-        /* ⚠️ OIKEA SÄILIÖ, VÄÄRÄ VUORO (P62 kohta 3). Raahaus siniseen
-           keltaisen vuorolla ei siirrä mitään, ja palaute toistaa sen
-           ohjeen joka on juuri nyt voimassa — ⛔ ei moitetta: lapsi ei
-           tehnyt virhettä vaan ehti edelle. */
-        raahaa(lasiPun.querySelector('.tomaatti'), lasiSin);
+      }
+      /* ⚠️ OIKEA SÄILIÖ, VÄÄRÄ VUORO (P62 kohta 3). Raahaus siniseen
+         keltaisen vuorolla ei siirrä mitään, ja palaute toistaa sen
+         ohjeen joka on juuri nyt voimassa — ⛔ ei moitetta: lapsi ei
+         tehnyt virhettä vaan ehti edelle.
+         🔴 OMA LOHKONSA JA OMA EHTONSA (mitattu 8.12.2026). Tämä oli
+         `!imuritMitattu`-lohkon sisällä, eli ensimmäisellä askeleella —
+         ja silloin säiliöt ovat vielä **0 px korkeita**, joten pudotus
+         osui tyhjään, `yrita()`a ei kutsuttu lainkaan ja väite
+         «tomaatti meni siniseen» oli tosi ilman että mitään mitattiin.
+         📐 Mitattu: kävelyssä `sin=110x0`, oikealla sivulla `146x110`.
+         Vika oli siis MITTAUSHETKESSÄ, ei tuotteessa. */
+      if (!imuritVuoroMitattu && lasiSin.getBoundingClientRect().height >= 1
+          && lasiPun.querySelector('.tomaatti')) {
+        imuritVuoroMitattu = true;
+        var osui6 = raahaa(lasiPun.querySelector('.tomaatti'), lasiSin);
+        /* ⛔ TYHJÄ VETO EI KELPAA MITTAUSTULOKSEKSI. Ilman tätä väitettä
+           «tomaatti ei mennyt siniseen» on tosi myös silloin kun veto ei
+           osunut mihinkään — ja juuri niin oli käynyt. */
+        vaite(osui6,
+              'luukku ' + paiva + ': veto ei osunut siniseen säiliöön, joten '
+              + 'väärää vuoroa ei mitattu');
         vaite(kplP(lasiSin) === 0,
               'luukku ' + paiva + ': tomaatti meni siniseen keltaisen vuorolla');
         vaite(palI().indexOf('keltaiseen') >= 0,

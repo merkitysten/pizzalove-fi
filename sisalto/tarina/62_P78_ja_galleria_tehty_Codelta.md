@@ -247,3 +247,45 @@ mukana**. Molemmissa lopputulos on sama: vihreä, joka ei mittaa sitä mitä se 
 Täyden sarjan jäljellä olevat kaksi ovat luukussa 6, ja ne on mitattu vanhoiksi (§6):
 «väärä vuoro moittii lasta» (hailyva) ja «tomaatti menee siniseen keltaisen vuorolla»
 (ei huomata). Luukku 6 on toisen istunnon työn alla, joten en koskenut siihen.
+
+## 10 · Luukun 6 kaksi vartijaa korjattu — eikä tuotteessa ollut vikaa
+
+§6 jätti luukun 6 kaksi vartijaa auki ja arveli syyksi animaation. **Arvaus oli väärä, ja
+mittaus kertoi sen.**
+
+Pysäytin kävelyn ja kysyin, kutsutaanko `yrita()`a lainkaan:
+
+```
+DIAG sin=0 kutsut=[]
+```
+
+Ei kutsuta. Veto ei siis osunut mihinkään — ja silloin väite «tomaatti ei mennyt
+siniseen» on **tosi ilman että mitään mitataan.** Syy löytyi mittaamalla säiliöiden
+laatikot:
+
+| | kävelyssä | oikealla sivulla |
+|---|---|---|
+| punainen | 112 × **0** px | 148 × 110 px |
+| keltainen | 110 × **0** px | 146 × 110 px |
+| sininen | 110 × **0** px | 146 × 110 px |
+
+Oikean sivun luvut mittasin selaimessa (`?kaikki=1&paiva=6`), ja siellä pudotus osuu
+säiliöön. **Vika oli siis mittaushetkessä, ei tuotteessa:** testi raahasi ensimmäisellä
+askeleella, jolloin säiliöt ovat vielä nollan korkuisia, `elementFromPoint` osui tyhjään
+eikä `yrita()` koskaan saanut kutsua.
+
+**Kolme korjausta:**
+
+| | |
+|---|---|
+| `raahaa` palauttaa **osuiko pudotus** (`elementFromPoint` samalla tavalla kuin tehtävä sen lukee) | tyhjä veto ei voi enää näyttää vihreältä |
+| väärän vuoron koe on **oma lohkonsa**, joka odottaa että säiliöllä on laatikko | mittaus tehdään vasta kun on mitä mitata |
+| uusi kattavuuslippu `imuritVuoroMitattu` | jos koe ei kerran ajanut, se sanotaan ääneen |
+
+Tulos: **luukun 6 yhdeksän mutaatiota, yhdeksän huomattua** — myös se joka oli hailyva.
+Hailyvyys katosi samalla, koska mittaus ei enää osu puoliksi valmiiseen asetteluun.
+
+> **Kolmas tämän vuorokauden vihreä joka ei mitannut mitään.** Luukussa 9 lippu nousi
+> väärästä koodipolusta, luukussa 7 toisen luukun ruudulta, ja luukussa 6 vedosta joka ei
+> osunut mihinkään. Yhteinen nimittäjä ei ole huolimattomuus vaan se, että **väite joka
+> ei voi epäonnistua näyttää täsmälleen samalta kuin väite joka pitää.**

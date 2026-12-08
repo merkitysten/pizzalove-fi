@@ -998,7 +998,23 @@ kahteen — joten mutaatio, joka poistaa luukun 7 mittauksesta, jätti yhä kolm
 📐 Luku mitattiin hiekkalaatikossa, ei arvattu. Lattia on nyt 4, ja se on **lattia**: uusi
 äänitetty luukku nostaa kattavuutta eikä riko tätä, mutta kadonnut mittaus huomataan.
 *Vartija jonka odotus on kirjoitettu lukuna löystyy aina siihen suuntaan johon todellisuus
-kasvaa, eikä kukaan huomaa — koska mikään ei muutu punaiseksi.* Leima `kalenteri.js?v=2026120803`.
+kasvaa, eikä kukaan huomaa — koska mikään ei muutu punaiseksi.*
+
+🔴 **Ja kolmas samana päivänä: luukun 6 väärän vuoron vartija ei mitannut mitään.** Kaksi luukun 6
+mutaatiota oli ollut punaisia (toinen hailyvä, toinen ei lauennut lainkaan), ja arvelin syyksi
+animaation. **Arvaus oli väärä.** Mitattuna: `yrita()`a ei kutsuttu kertaakaan, koska testi raahasi
+tomaatin ensimmäisellä askeleella — ja silloin säiliöt ovat vielä **0 px korkeita**
+(kävelyssä `110 × 0`, oikealla sivulla `146 × 110`, mitattu selaimessa `?kaikki=1&paiva=6`).
+Pudotus osui tyhjään, eikä väite «tomaatti ei mennyt siniseen» voinut epäonnistua. **Vika oli
+mittaushetkessä, ei tuotteessa** — lapsen pudotus osuu säiliöön normaalisti. Korjattu kolmessa
+osassa (veto kertoo osuiko · koe odottaa että säiliöllä on laatikko · oma kattavuuslippu), ja nyt
+luukun 6 yhdeksästä mutaatiosta huomataan yhdeksän, hailyvyys mukaan lukien.
+Leima `kalenteri.js?v=2026120804`.
+
+📐 **Kolme vihreää samana vuorokautena, joista yksikään ei mitannut mitään:** luukussa 9 lippu
+nousi väärästä koodipolusta, luukussa 7 toisen luukun ruudulta, luukussa 6 vedosta joka ei osunut
+mihinkään. Yhteinen nimittäjä ei ole huolimattomuus vaan se, että **väite joka ei voi
+epäonnistua näyttää täsmälleen samalta kuin väite joka pitää.**
 
 ## Odottaa Markon päätöstä
 
