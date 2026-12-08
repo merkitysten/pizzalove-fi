@@ -24,7 +24,7 @@ Taustalla: `../Hankehakemukset/pizzalove_fi_TOIMEKSIANTO.md`.
 | `julkinen/joulu/` | **livenä oleva pulmakalenteri (3.11.2026).** Ei kosketa ennen kuin uusi hyväksytään |
 | `tyokalut/joulupulmat.py` | `/joulu/`:n pulmien generaattori. Raaka-aine myös minipeliluukuille 11, 16, 19, 20 ja 24 |
 | `tyokalut/joulupizzamysteeri.py` | **parkissa.** 29.11.2026 aamun tarinakalenteri («joulupizzan resepti on kadonnut»), jonka v2-käsikirjoitus korvasi samana päivänä. Ei koskaan ollut livenä |
-| `docs/` | valmis sivusto, jonka GitHub Pages julkaisee. **Älä muokkaa käsin.** |
+| `docs/` | valmis sivusto, jonka `rakenna.py` tekee. **Ei gitissä (8.12.2026):** GitHub Actions rakentaa ja julkaisee sen jokaisesta pushista. Älä muokkaa käsin. |
 | `julkinen/play/` | peli. **Lähde on `../pizzaparty/`** — älä muokkaa täällä, ks. alla. |
 
 ## Muutoksen tekeminen
@@ -240,7 +240,8 @@ GitHub-tili: **merkitysten**. Repo: **merkitysten/pizzalove-fi** (julkinen).
 1. GitHub Desktop → File → Add local repository → valitse tämä kansio →
    **Publish repository**. Poista rasti kohdasta *Keep this code private*.
 2. github.com/merkitysten/pizzalove-fi → Settings → Pages → Source:
-   *Deploy from a branch*, haara `main`, kansio `/docs` → Save.
+   **GitHub Actions** (`.github/workflows/julkaise.yml`). ⚠️ Alun perin tässä oli
+   *Deploy from a branch* / `/docs`; se ei enää toimi, koska `docs/` ei ole gitissä (8.12.2026).
 3. Muutaman minuutin päästä testiosoite: **https://merkitysten.github.io/pizzalove-fi/**
    Testaa puhelimella: kielet, videot, PDF:t ja Pizza Party (myös moninpeli,
    kun uusi huone.php on palvelimella).

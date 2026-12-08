@@ -4,3 +4,5 @@ __pycache__/
 .claude/
 .latojakoe-*.html
 _tyotiedostot/
+# Valmis sivusto: GitHub Actions rakentaa sen jokaisesta pushista (julkaise.yml). Ei gitissä 8.12.2026 alkaen.
+docs/

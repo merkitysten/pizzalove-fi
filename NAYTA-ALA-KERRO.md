@@ -297,7 +297,9 @@ tiedostoa**, vaikka ne olisivat eri sivuilla.
    tiedostoja käsin. Vanhat täysikokoiset kopiot `julkinen/kuvat/`-juuressa
    (pizza-31, pizza-54, tayte-2, tayte-3, tayte-10, tayte-x) ovat sivun muiden
    kuvien käytössä; demoihin otetaan `kortti/`-kansion 240 px:n versiot.
-6. **Aja `python3 rakenna.py` ja katso `git status` ennen committia.** Jos
+6. **Aja `python3 rakenna.py` ja katso `git status` ennen committia.** `docs/` ei
+   ole gitissä 8.12.2026 alkaen (GitHub Actions rakentaa sen), joten sen muutokset
+   eivät näy `git status`:ssa eikä niitä committoida. Ennen sitä: jos
    `docs/`:ssa on muutoksia joita et tehnyt, ne ovat toisen istunnon työtä — älä
    committoi niitä. (Mitattu 16.11.2026: pelkkä uudelleenrakennus ilman yhtäkään
    koodimuutosta muutti 23 sivua; ks. jaettu muistiinpano
@@ -333,7 +335,7 @@ worktreen tai vuoron.
 - **Kaikki `../pizzaparty`-muutokset ↔ apinakorttianimaatio.** Yksi istunto
   kerrallaan siinä repossa. Koskee L4:ää, jos se tehdään pelin koodilla.
 - **`docs/`-rakennus.** Kuka tahansa joka ajaa `rakenna.py`:n, näkee kaikkien
-  muutokset. Ks. sääntö 6.2 / 6.
+  muutokset. Ks. sääntö 6.2 / 6. (8.12.2026: `docs/` ei enää ole gitissä.)
 
 ---
 
