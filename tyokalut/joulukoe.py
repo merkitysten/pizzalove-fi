@@ -1642,6 +1642,14 @@ MUTAATIOT = [
      "      pys.textContent = 'PYSAYTETTY luukku ' + paiva",
      "      pys.textContent = 'luukku ' + paiva"),
 
+    # P74 kohta 3: luukun 7 loppukuittaus. ⚠️ Tama mutaatio on olemassa
+    # koska vartija oli LAKANNUT AJAMASTA luukussa 7 (mitattu 8.12.2026)
+    # ja kattavuuslippu nousi luukussa 13 — vihrea ilman mittausta.
+    ('P74/7: loppukuittaus ei kerro lapsen omaa vastausta',
+     'tehtavat.js',
+     "      valmis('Vastasit ' + vastaus + '. Paperista puuttui '",
+     "      valmis('Paperista puuttui '"),
+
     ('P77: luukun 7 yhdistetty paperi katoaa kuittauksessa',
      'tehtavat.js',
      "  var paperi = e('div', 'paperi sailyta');",

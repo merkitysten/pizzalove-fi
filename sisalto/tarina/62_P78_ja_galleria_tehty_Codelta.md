@@ -157,3 +157,93 @@ vielä matkalla. Vihreä tarkoittaa silloin «ehdin ensin», ei «sääntö pit�
 kirjoittajaa samassa tiedostossa on oma vikansa. Korjaus on silti selvä: väitteen on
 odotettava siirtymän loppua (`transitionend` tai sama 1200 ms:n kuvio jota luukun 9
 kysymyshaara nyt käyttää) sen sijaan että se luetaan heti.
+
+---
+
+# 8.12.2026 · tarina.py ja rakenna.py ajettu — ja yksi vartija oli lakannut ajamasta
+
+Luukun 8 uusi otsikko («Vähemmän on enemmän»), uudet tekstit ja äänet sekä luukun 9 uusi
+tarina («Lootan talte») ovat nyt sivulla. Leimat `tarina.js?v=2026120801` ·
+`kalenteri.js?v=2026120803`, `docs/joulu/` mukana.
+
+## 7 · Luukun 7 lopputarkistus ei ollut ajanut kertaakaan
+
+Ajon jälkeen koe oli punainen oudolla viestillä:
+
+```
+luukku 13: valintarivi palasi näkyviin — sama kysymys kysytään kahdesti
+```
+
+Luukku 13 **on** valintatehtävä, jonka napit kuuluu näkyä. Viesti oli siis väärä — mutta
+syy ei ollut.
+
+📐 **Mitattu, ei päätelty.** Ajoin saman kokeen irrallisessa työpuussa commitissa `HEAD`
+(ennen `tarina.py`:tä) ja se oli siellä yhtä punainen, eli ajo ei aiheuttanut sitä.
+Sitten pysäytin kävelyn luukun 7 jokaiseen askeleeseen (`?pysayta=7-N`, eilen
+rakennettu galleriakytkin) ja luin tilan askel askeleelta:
+
+```
+askel 3  laatikko=1 kesken=1 tehty=0
+askel 4  laatikko=0 kesken=1 tehty=0
+askel 6  laatikko=0 kesken=1 tehty=1   ← tässä vaitteiden pitäisi ajaa
+```
+
+Ketju eteni askeleella 6 **«Jatka»-haaraan**, joka on ketjussa ylempänä kuin luukun 7
+loppuhaara. Loppuhaara ei siis ajanut luukussa 7 kertaakaan.
+
+**Ja se pysyi vihreänä, koska tila vuoti.** `luukku7Kesken` nollattiin vain siinä
+haarassa joka luki sen, ja haaran ehto on `.laatikko` **tai** tuo muuttuja — joten
+vanhentunut arvo kaappasi seuraavan luukun jolla ei ole laatikkoa (13) ja luki **sen**
+ruutua luukun 7 säännöillä. Samalla se nosti kattavuuslipun `luukku7LoppuMitattu`.
+
+> **Kattavuuslippu vakuutti luukun 7 lopusta, jota ei oltu mitattu — toisen luukun
+> ruudulta.** Sama vikaluokka kuin oma `sienetMitattu`ni eilen, eri suunnasta.
+
+Kun vuodon tukki, koe sanoi suoraan: *«luukun 7 kuittausta ei mitattu kertaakaan (P74)»*.
+
+**Kolme korjausta, ja jokainen vastaa omaan osaansa:**
+
+| | |
+|---|---|
+| `luukku7Kesken = null` jokaisen luukun alussa | tila ei vuoda seuraavaan luukkuun |
+| ehto `!kaappi && luukku7Kesken` → `luukku7Kesken` | P77 kohta 1 antoi paperille `sailyta`-luokan, eli laatikko **ei enää katoa** |
+| väitteet omaksi funktiokseen, kutsu **ketjun alussa** | «Jatka» ei enää voita niitä |
+
+Uusi mutaatio `P74/7: loppukuittaus ei kerro lapsen omaa vastausta` todistaa että
+tarkistus nyt ajaa — ilman sitä korjaus olisi lupaus.
+
+⚠️ **Ja milloin tämä meni rikki:** samana päivänä kun se kirjoitettiin. P74:n
+lopputarkistus syntyi 7.12. aamulla, ja P77 kohta 1 (`sailyta`) laskeutui samana
+iltapäivänä. Vartija ehti olla aidosti voimassa muutaman tunnin.
+
+## 8 · Toinen vartija oli löystynyt hiljaa: kuuntelutilan kattavuus
+
+Täysi mutaatiosarja (151) nosti kolmannen punaisen, ja sekin oli vanha vartija eikä uusi
+vika: *«kuuntelutila mitataan vain yhdestä luukusta»* meni läpi.
+
+📐 **Mitattu, ei päätelty.** Nostin odotuksen hiekkalaatikossa 99:ään ja luin listan:
+
+```
+kuuntelutila mitattiin vain 4/99 luukusta (2,7,8,9)
+```
+
+Kattavuus oli siis **kasvanut** kahdesta neljään, koska luukkujen 8 ja 9 äänet saapuivat.
+Odotus (`KUUNTELU_ODOTUS`) jäi kahteen — ja mutaatio, joka poistaa luukun 7 mittauksesta,
+jätti yhä kolme. Vartija oli siis löystynyt täsmälleen sen verran kuin kattavuus kasvoi.
+
+> **Vartija jonka odotus on kirjoitettu lukuna löystyy aina siihen suuntaan, johon
+> todellisuus kasvaa — eikä kukaan huomaa, koska mikään ei muutu punaiseksi.**
+
+Nostin lattian neljään ja kirjoitin viereen, että se on **lattia**: uusi äänitetty luukku
+nostaa kattavuutta eikä riko tätä, mutta kadonnut mittaus huomataan. Mutaatio menee nyt
+punaiseksi.
+
+⚠️ Tämä on sama kuvio kuin luvussa 7, vain toisin päin. Siellä kattavuuslippu nousi
+**väärästä paikasta**; täällä se nousi oikeasta paikasta, mutta **odotus ei seurannut
+mukana**. Molemmissa lopputulos on sama: vihreä, joka ei mittaa sitä mitä se lupaa.
+
+## 9 · Mitä jäi punaiseksi
+
+Täyden sarjan jäljellä olevat kaksi ovat luukussa 6, ja ne on mitattu vanhoiksi (§6):
+«väärä vuoro moittii lasta» (hailyva) ja «tomaatti menee siniseen keltaisen vuorolla»
+(ei huomata). Luukku 6 on toisen istunnon työn alla, joten en koskenut siihen.

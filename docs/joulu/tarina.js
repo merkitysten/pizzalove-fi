@@ -775,7 +775,7 @@ window.TARINA = {
   },
   {
    "paiva": 8,
-   "otsikko": "Mahdoton vähennyslasku",
+   "otsikko": "Vähemmän on enemmän",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-08.webp",
    "kuvaJalkeen": "luukku-08-jalkeen.webp",
@@ -785,7 +785,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Basso löysi kuljetushihnalta maailman herkullisimman näköisen pizzapalan.</p><p>Sen reunat olivat rapeat, juusto venyi ja keskellä oli sydämenmuotoinen tomaatti.</p><p>Basso oli juuri haukkaamassa palaa, kun hän huomasi pienen apinan istuvan yksin portailla.</p><p>Apinalla oli tyhjä lautanen.</p><p>Basso katsoi pizzapalaansa.</p><p>Sitten apinaa.</p><p>Sitten taas pizzapalaansa.</p><p>Hänen mahansa murisi niin kovaa, että Poksi luuli jonkin koneen käynnistyneen.</p><p>– Haluatko puolet? Basso kysyi lopulta.</p><p>Pieni apina nyökkäsi.</p><p>– Autatko jakamaan sen tasan? Basso kysyi lyhdyn suuntaan. – Minun käpäläni tärisevät nälästä.</p>"
+     "html": "<p>Basso löysi kuljetushihnalta maailman herkullisimman näköisen pizzapalan.</p><p>Sen reunat olivat rapeat, juusto venyi ja keskellä oli sydämenmuotoinen tomaatti.</p><p>Basso oli juuri haukkaamassa palaa, kun hän huomasi pienen apinan istuvan yksin portailla.</p><p>Apinalla oli edessään tyhjä lautanen.</p><p>Basso katsoi pizzapalaansa.</p><p>Sitten apinaa.</p><p>Ja sitten taas omaa pizzapalaansa.</p><p>Hänen mahansa murisi niin kovaa, että Poksi luuli tehtaan kompressorin käynnistyneen.</p><p>– Haluaisitko saada puolet tästä? Basso kysyi lopulta.</p><p>Pieni apina nyökkäsi.</p><p>– Leikkaisitko sinä? Basso kysyi lyhdyn suuntaan. – Katsos kun jos minä leikkaan, niin veikkaan, että minun puoliskostani saattaisi tulla vähän isompi.</p>"
     },
     {
      "ohje": "Leikkaa pala niin, että molemmat saavat yhtä paljon.",
@@ -798,27 +798,27 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Nyt kummallakin oli puoli pizzapalaa.</p><p>Mutta juuri silloin tapahtui jotakin merkillistä.</p><p>Portaiden yläpuolella oleva sammunut lamppu välähti kultaisena.</p><p>Samalla Basson lyhty lämpeni hieman.</p><p>Pieni apina hymyili.</p><p>Basso hymyili.</p><p>– Poksi! Minulla on vähemmän pizzaa, mutta enemmän iloa! Eihän tässä ole mitään järkeä!</p><p>Poksi katseli syttynyttä valoa.</p><p>– Ehkä sinä lasket väärää asiaa.</p><p>Jostain putkiston sisältä kuului pieni kilahdus.</p>"
+     "html": "<p>Nyt kummallakin oli puoli pizzapalaa.</p><p>Mutta juuri silloin tapahtui jotakin merkillistä.</p><p>Portaiden yläpuolella oleva sammunut lamppu syttyi palamaan kultaisena.</p><p>Samalla Basson lyhty lämpeni hieman.</p><p>Pieni apina hymyili.</p><p>Bassokin hymyili.</p><p>– Poksi, nyt en ymmärrä. Vaikka minulla on vähemmän pizzaa, niin minulla on silti enemmän iloa! Eihän tässä ole nyt mitään järkeä!</p><p>Poksi katseli syttynyttä valoa.</p><p>– Ehkä sinä lasket väärää asiaa.</p><p>Lampusta irtosi pieni kultainen kipinä, joka sujahti putkeen. Jostain syvältä tehtaan sisältä kuului pieni, hento helähdys.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Mikä putkistossa kilahti?</p><p>Riittääkö ilo koko tehtaalle?</p><p>Ja mikä kone Basson mahassa käynnistyi?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Mikä putkistossa helähti?</p><p>Kenen lamppu syttyy seuraavaksi?</p><p>Ja mistä Basson mahan paineilma pääsee ulos?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
   {
    "paiva": 9,
-   "otsikko": "Kinkun suuri pankki",
+   "otsikko": "Lootan talte",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-09.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-09-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Kinkku oli perustanut yhdessä herkkusienen kanssa täytepankin.</p><p>Pankissa oli valtavia täytevarastoja, mutta kukaan ei saanut ottaa niistä mitään.</p><p>– Täytteet ovat täällä turvassa, kinkku selitti.</p><p>– Miltä? Poksi kysyi.</p><p>– Käyttämiseltä!</p><p>Pankin hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.</p><p>Samaan aikaan viisi pizzalaatikkoa odotti herkkusienipizzaa.</p><p>– Ohjeen mukaan jokaiseen tarvitaan kolme herkkusientä, tehtaan kokki sanoi.</p><p>Yksi laatikko kysyi, saisiko sen pizzaan vähän lisää juustoa.</p><p>– Ohjeen mukaan! kokki tiuskaisi.</p><p>Herkkusieni mietti pitkään.</p><p>Lopulta se avasi varaston oven.</p><p>– No hyvä on. En minä oikeastaan tiedä, mitä teen näillä sienillä yksin.</p><p>Riittäisivätkö jäljellä olevat sienet?</p>"
+     "html": "<p>Koko aamupäivän Loota oli kipittänyt tehtaan käytävillä ja vienyt asioita talteen.</p><p>Vanhoja kasetteja ja rikkinäisen kauhan. Kokin toisen patakintaan.</p><p>– Parempi ottaa talteen, Loota mutisi joka kerta.</p><p>Iltapäivällä viisi pizzalaatikkoa odotti herkkusienipizzaa.</p><p>– Ohjeen mukaan jokaiseen tarvitaan kolme herkkusientä, tehtaan kokki sanoi.</p><p>Yksi laatikko kysyi, saisiko sen pizzaan vähän lisää juustoa.</p><p>– Ohjeen mukaan! kokki tiuskaisi.</p><p>Sitten kokki kurkisti sienisäiliöön. Se oli tyhjä.</p><p>– Hetkinen, Poksi sanoi. – Eikö Loota kantanut aamulla jotain ruskeaa ja pyöreää?</p><p>Basso ja Poksi lähtivät etsimään Lootaa.</p><p>He löysivät sen kellarin häkkivarastosta oman lukitun häkkinsä edestä. Verkon takana oli pinoittain kaikenlaista tavaraa, ja hyllyillä oli kaksikymmentä herkkusientä. Viisi niistä oli jo kuivunut käyttökelvottomiksi.</p><p>– Olen tuonut ne talteen. Täällä ne ovat turvassa, Loota selitti.</p><p>– Miltä? Poksi kysyi.</p><p>– Käyttämiseltä!</p><p>Loota yskäisi ja samalla kannen raosta pöllähti violettia savua.</p><p>– Loota! Mitä sinä teet kahdellakymmenellä sienellä? Basso kysyi.</p><p>Loota mietti pitkään.</p><p>Lopulta se avasi häkin oven.</p><p>– No hyvä on. En minä oikeastaan tiedä, mitä teen näillä sienillä yksin.</p><p>– Riittävätkö sienet kaikille viidelle pizzalle? Basso kysyi lyhdyn suuntaan.</p>"
     },
     {
      "ohje": "Anna sienet pizzoille.",
@@ -852,11 +852,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Kun ensimmäinen pizza valmistui, pankin oven yläpuolelle syttyi kultainen valo.</p><p>Kinkku katsoi lamppua epäluuloisesti.</p><p>– Voiko tuollaisia valoja laittaa pankkiin talteen?</p><p>Lamppu sammui hetkeksi.</p><p>– Ilmeisesti ei, Poksi totesi.</p><p>Varaston perältä kuului kolinaa.</p>"
+     "html": "<p>Kun viimeinenkin pizza oli saanut sienensä, Lootan häkin oven yläpuolelle syttyi kultainen valo.</p><p>Basson lyhty lämpeni. Ja jostain syvältä putkista kuului jälleen hento helähdys.</p><p>Loota katsoi valoa silmät loistaen.</p><p>– Wau, tuo pitää ottaa talteen! Loota sanoi.</p><p>Loota avasi kantensa, kauhaisi valoa sisäänsä ja painoi kannen kiinni. KLOPS!</p><p>Sitten se kipitti häkkinsä perälle tyhjän sienihyllyn eteen ja raotti kantta varovasti.</p><p>Laatikossa oli kuitenkin pilkkopimeää.</p><p>Loota kipitti takaisin ja kauhaisi uudestaan. KLOPS! Ja vielä kerran. KLOPS!</p><p>Oven yläpuolella lamppu paloi yhä yhtä kirkkaasti.</p><p>– Valoa ei näemmä voi ottaa talteen, Poksi totesi.</p><p>– Niinpä, Basso säesti.</p><p>Silloin häkkivaraston perimmäisestä häkistä, siis siitä häkistä, jota kukaan ei tiettävästi omistanut, kuului kolinaa.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Mikä kolisee varaston perällä?</p><p>Voiko valoa tallettaa pankkiin?</p><p>Ja tarvitseeko kokki ohjeen lisäjuustoonkin?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Mikä kolisee perimmäisessä häkissä?</p><p>Saako kokki koskaan toista patakintaansa takaisin?</p><p>Onko Taltessa kaikki tarpeellista?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

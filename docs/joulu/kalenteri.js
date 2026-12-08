@@ -2943,7 +2943,15 @@ function koeAjo() {
      kattavuuden kasvattaminen voi maksaa jo olemassa olevia vartijoita,
      ja hinta nakyy VAIN mutaatiossa. */
   var KUUNTELU_OHI = [1, 3, 4, 5, 6];
-  var KUUNTELU_ODOTUS = 2;
+  /* 📐 LATTIA, MITATTU — EI ARVATTU (8.12.2026). Luukkujen 8 ja 9 aanet
+     saapuivat, ja mitattu kattavuus nousi 2:sta neljaan (luukut 2, 7, 8,
+     9). Odotusta ei nostettu samalla, joten vartija loystyi hiljaa:
+     mutaatio joka poisti luukun 7 mittauksesta lapaisi, koska jaljelle
+     jai yha kolme. ⚠️ Luku on LATTIA: uusi aanitetty luukku nostaa
+     kattavuutta eika riko tata, mutta kadonnut mittaus huomataan.
+     ⛔ Ala laske tata «paastaksesi eteenpain» — silloin se mittaa vain
+     sita mita juuri nyt sattuu toimimaan. */
+  var KUUNTELU_ODOTUS = 4;
   var koePalautaAani = koeAaniHiljaiseksi();
 
   // 1 · data
@@ -3989,6 +3997,17 @@ function koeAjo() {
     // ⚠️ Repliikki kuuluu omaan luukkuunsa: ilman nollausta edellisen luukun
     //    vastausta etsittäisiin seuraavan luukun arkista.
     viimeRepliikki = null;
+    /* 🔴 LUUKUN 7 TILA EI SAA VUOTAA SEURAAVIIN LUUKKUIHIN (mitattu
+       8.12.2026). `luukku7Kesken` nollattiin vain siina haarassa joka
+       luki sen, ja haaran ehto on `.laatikko` TAI tama muuttuja — joten
+       jos haara ei ehtinyt ajaa luukussa 7, se kaappasi seuraavan
+       luukun jolla ei ole laatikkoa ja luki SEN ruutua luukun 7
+       saannoilla. 📐 Oire: «luukku 13: valintarivi palasi nakyviin»,
+       vaikka luukku 13 on valintatehtava jonka napit KUULUU nakya. Ja
+       pahempi puoli oli hiljainen: `luukku7LoppuMitattu` nousi siina
+       samassa, eli kattavuuslippu vakuutti luukun 7 lopusta jota ei
+       oltu mitattu — sama vikaluokka kuin `sienetMitattu` 7.12. */
+    luukku7Kesken = null;
     par.get = function (k) { return k === 'kaikki' ? '1' : haku.call(par, k); };
     avaaLuukku(paiva);
     par.get = haku;
@@ -5101,6 +5120,42 @@ function koeAjo() {
     }
   }
 
+  /* 🔴 LUUKUN 7 LOPPU MITATAAN KETJUN ALUSSA, EI HAARASSA (mitattu
+     8.12.2026). 📐 Haara oli ketjussa niin alhaalla, etta «Jatka» voitti
+     sen heti kun vuoro oli tehty — eli P74:n lopputarkistus ei ajanut
+     luukussa 7 kertaakaan. Vihreana se pysyi vain siksi, etta vanhentunut
+     `luukku7Kesken` kaappasi luukun 13 ja nosti kattavuuslipun siella.
+     ⚠️ Tama EI ole oma askeleensa: se mittaa ja antaa kavelyn jatkua. */
+  function luukku7Lopetus(paiva) {
+    if (!luukku7Kesken
+        || !luukku7Kesken.classList.contains('vuoro--tehty')) return;
+    luukku7LoppuMitattu = true;
+    /* ⛔ EI TOISTA VALINTARIVIÄ (P74 kohta 5). Rivi on DOMissa yhä
+       (`display:none`), joten ehto on NÄKYVYYS: `uudet()` suodattaa
+       piilotetut pois.
+       ⚠️ TÄMÄ LUETAAN VASTA KUN VUORO ON TEHTY, EI HETI. 📐 Rivi
+       ilmestyisi samalla 1,2 s:n ajastimella kuin kuittaus, ja
+       kävelijän askel tulee 300 ms:n välein — heti luettuna väite
+       olisi vihreä myös silloin kun rivi palaa, eli sokea juuri
+       sille mutaatiolle jota vastaan se on. */
+    vaite(uudet('.valinta').length === 0,
+          'luukku ' + paiva + ': valintarivi palasi näkyviin — sama '
+          + 'kysymys kysytään kahdesti');
+    var t7 = luukku7Kesken.textContent;
+    vaite(/Vastasit\s*4/.test(t7) && /puuttui nelj/i.test(t7),
+          'luukku 7: kuittaus ei kerro sekä lapsen vastausta että '
+          + 'paperista puuttuneita päiviä | nähty: '
+          + t7.replace(/\s+/g, ' ').slice(-120));
+    /* ⛔ SANA «ARVATA» EI ESIINNY LUUKUSSA MISSÄÄN MUODOSSA (P74
+       kohta 4). Luetaan koko luukun teksti, ei vain kuittaus: ohje,
+       palaute ja vuorot ovat kaikki lapsen nähtävissä. */
+    vaite(!/arva/i.test(sisus.innerText || ''),
+          'luukku 7: sana «arvata» esiintyy luukun tekstissä: '
+          + (((sisus.innerText || '').match(/[^.!?]*arva[^.!?]*/i)
+              || [''])[0]).trim().slice(0, 90));
+    luukku7Kesken = null;
+  }
+
   function toimi(paiva, askel, valmis) {
     /* ⚠️ PYSAHDYS ENNEN KOETTUA: `koettu` paastaa luukun lapi heti, joten
        taman jalkeen ei olisi mitaan nakyvissa. Ja `valmis`ia EI kutsuta —
@@ -5117,6 +5172,9 @@ function koeAjo() {
       return;
     }
     if (koettu(paiva) || askel > 60) { setTimeout(valmis, 120); return; }
+    /* Luukun 7 loppu mitataan ENNEN ketjua: «Jatka» voittaa sen ketjussa
+       heti kun vuoro on tehty. Tama ei kuluta askelta eika ohita mitaan. */
+    luukku7Lopetus(paiva);
     /* ⚠️ RUUTUTILASSA KAVELIJA PAINAA «JATKA» KUTEN LAPSI (P72 kohta 4).
        🔴 TASSA EI OLLUT MITAAN 7.12.2026 ASTI, KOSKA P60:SSA NAKYMA
        SIIRTYI ITSESTAAN. P72 poisti automaattisen siirron — ja kavelija
@@ -7054,7 +7112,15 @@ function koeAjo() {
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 400);
         return;                          // odota laatikkoa
       }
-      if (!kaappi && luukku7Kesken) {
+      /* 🔴 EHTO EI SAA OLLA «LAATIKKO KATOSI» (mitattu 8.12.2026). Tassa
+         luki `!kaappi && luukku7Kesken`, ja P77 kohta 1 antoi paperille
+         `sailyta`-luokan — eli laatikko EI enaa katoa, ja koko luukun 7
+         lopputarkistus lakkasi ajamasta samana paivana kun se
+         kirjoitettiin. Vihreana se pysyi vain siksi, etta vanhentunut
+         `luukku7Kesken` kaappasi luukun 13 ja nosti kattavuuslipun
+         siella. Oikea ehto on muuttuja itse: se asetetaan vain luukussa
+         7 ja nollataan jokaisen luukun alussa. */
+      if (luukku7Kesken) {
         /* ⚠️ TEHTÄVÄ PÄÄTTYY KUITTAUKSEEN, EI TOISEEN KYSYMYKSEEN (P74
            kohta 3). Tässä luki «VAIHE 4 ON KYSYMYS (Marko 14.16.)» ja
            kävelijä vastasi saman kysymyksen uudelleen — se oli juuri se
@@ -7063,33 +7129,7 @@ function koeAjo() {
            ⚠️ HAARA PITÄÄ LUUKUN, KUNNES VUORO ON TEHTY: kuittaus tulee
            1,2 s palojen liittymisen jälkeen, ja ilman tätä ketju valuisi
            loppuun ja kävelijä painaisi «Ohita tehtävä». */
-        if (luukku7Kesken.classList.contains('vuoro--tehty')) {
-          luukku7LoppuMitattu = true;
-          /* ⛔ EI TOISTA VALINTARIVIÄ (P74 kohta 5). Rivi on DOMissa yhä
-             (`display:none`), joten ehto on NÄKYVYYS: `uudet()` suodattaa
-             piilotetut pois.
-             ⚠️ TÄMÄ LUETAAN VASTA KUN VUORO ON TEHTY, EI HETI. 📐 Rivi
-             ilmestyisi samalla 1,2 s:n ajastimella kuin kuittaus, ja
-             kävelijän askel tulee 300 ms:n välein — heti luettuna väite
-             olisi vihreä myös silloin kun rivi palaa, eli sokea juuri
-             sille mutaatiolle jota vastaan se on. */
-          vaite(uudet('.valinta').length === 0,
-                'luukku ' + paiva + ': valintarivi palasi näkyviin — sama '
-                + 'kysymys kysytään kahdesti');
-          var t7 = luukku7Kesken.textContent;
-          vaite(/Vastasit\s*4/.test(t7) && /puuttui nelj/i.test(t7),
-                'luukku 7: kuittaus ei kerro sekä lapsen vastausta että '
-                + 'paperista puuttuneita päiviä | nähty: '
-                + t7.replace(/\s+/g, ' ').slice(-120));
-          /* ⛔ SANA «ARVATA» EI ESIINNY LUUKUSSA MISSÄÄN MUODOSSA (P74
-             kohta 4). Luetaan koko luukun teksti, ei vain kuittaus: ohje,
-             palaute ja vuorot ovat kaikki lapsen nähtävissä. */
-          vaite(!/arva/i.test(sisus.innerText || ''),
-                'luukku 7: sana «arvata» esiintyy luukun tekstissä: '
-                + (((sisus.innerText || '').match(/[^.!?]*arva[^.!?]*/i)
-                    || [''])[0]).trim().slice(0, 90));
-          luukku7Kesken = null;
-        }
+        luukku7Lopetus(paiva);
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 300);
         return;                          // odota kuittausta, älä ohita
       }

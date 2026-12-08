@@ -975,6 +975,31 @@ Markon havainnot luukkujen 8 ja 9 kuvista.
 3. **Kuvien tarkistuslista lisäksi P63/P67:ään:** kenen suuntaan kukin hahmo katsoo ja sopiiko se tarinaan; montako valoa palaa ja vastaako se tekstiä (yksi jakaminen = yksi lamppu); onko jälkikuvan lamppu päiväkuvassa sammuneena samalla paikalla; ettei mikään hehku siellä, missä tarinan mukaan on pimeää (Lootan kansi luukussa 9).
 4. Luukun 8 ja 9 kuvat korjattu näiden mukaan 7.12. illalla.
 
+✅ **tarina.py ja rakenna.py ajettu (Code 8.12.).** Luukun 8 uusi otsikko «Vähemmän on enemmän»,
+uudet tekstit ja äänet sekä luukun 9 uusi tarina «Lootan talte» ja jälkikuva ovat sivulla.
+Leimat `tarina.js?v=2026120801` · `kalenteri.js?v=2026120803`, `docs/joulu/` mukana.
+
+🔴 **Ja ajo paljasti, että luukun 7 lopputarkistus (P74) ei ollut ajanut kertaakaan.** Koe oli
+punainen viestillä «luukku 13: valintarivi palasi näkyviin», vaikka luukku 13 on valintatehtävä
+jonka napit kuuluu näkyä. 📐 Mitattu irrallisessa työpuussa: punainen jo ennen ajoa, eli ajo ei
+aiheuttanut sitä. Syy: kävelijän muuttuja `luukku7Kesken` nollattiin vain siinä haarassa joka luki
+sen, ja haaran ehto oli «laatikko **tai** tuo muuttuja» — joten vanhentunut arvo kaappasi
+luukun 13 ja luki **sen** ruutua luukun 7 säännöillä. Samalla se nosti kattavuuslipun, eli
+**lippu vakuutti luukun 7 lopusta jota ei oltu mitattu.** Sama vikaluokka kuin eilisen
+`sienetMitattu`. Ja rikki se meni samana päivänä kun se kirjoitettiin: P74:n tarkistus syntyi
+7.12. aamulla, P77 kohta 1 (`sailyta`, paperi jää näkyviin) iltapäivällä — eikä loppuhaara enää
+koskaan nähnyt «laatikko katosi» -tilaa. Korjattu kolmessa osassa (tila nollataan luukuittain ·
+ehto on muuttuja eikä laatikon katoaminen · väitteet ketjun alkuun, koska «Jatka» voitti ne), ja
+uusi mutaatio `P74/7` todistaa että tarkistus nyt ajaa.
+
+🔴 **Ja sama kuvio toisin päin: kuuntelutilan vartija oli löystynyt hiljaa.** Luukkujen 8 ja 9
+äänet nostivat mitatun kattavuuden kahdesta neljään (luukut 2, 7, 8, 9), mutta odotus jäi
+kahteen — joten mutaatio, joka poistaa luukun 7 mittauksesta, jätti yhä kolme ja meni läpi.
+📐 Luku mitattiin hiekkalaatikossa, ei arvattu. Lattia on nyt 4, ja se on **lattia**: uusi
+äänitetty luukku nostaa kattavuutta eikä riko tätä, mutta kadonnut mittaus huomataan.
+*Vartija jonka odotus on kirjoitettu lukuna löystyy aina siihen suuntaan johon todellisuus
+kasvaa, eikä kukaan huomaa — koska mikään ei muutu punaiseksi.* Leima `kalenteri.js?v=2026120803`.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
