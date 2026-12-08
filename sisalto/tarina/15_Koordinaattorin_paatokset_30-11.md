@@ -1030,3 +1030,36 @@ epäonnistua näyttää täsmälleen samalta kuin väite joka pitää.**
 - **Luukun 19 sydänpohja:** koordinaattori tilaa kuvan ChatGPT:ltä (tyhjä ja paistettu). Älä lisää sitä Coden kuvatilauksiin.
 
 Koordinaattori päivittää tämän tiedoston, kun päätökset tulevat.
+
+---
+
+### ✅ 8.12.2026 — Tarkistuksen ja sivuston tehokkuus mitattu (Marko kysyi)
+
+**Tarkistuksen kesto, mitattu:**
+
+| ajo | kesto | mita se kattaa |
+|---|---|---|
+| `--ankkurit` | **0,13 s** | osuuko jokainen 151 mutaatiota koodiin |
+| tavallinen `joulukoe.py` | **10,6 s** | data, 2 lapikavelya, varasto, tulostus, 2 puhelinleveytta |
+| `--vain=<rajaus>` | **~20 s** | yhden luukun mutaatiot |
+| `--mutaatiot` koko sarja | **9 min 4 s** | 151 mutaatiota, ~3,6 s/kpl |
+
+**Tehty:** ankkuritarkistus siirrettiin halpaan ajoon (`27be4f2`). Se ajettiin ennen vain
+`--mutaatiot`in alussa, eli vain kun joku maksoi 9 minuuttia. Hinta 0,7 s/ajo.
+
+**Sivuston rakenne, mitattu:** koodi 837 kt raakana → **270 kt pakattuna** (GitHub Pages
+tarjoilee gzipilla). Ensilatauksen kuvat ~540 kt. Kaikki kuvat ovat jo WebP, aanet m4a.
+Skriptit ovat `</body>`:n edella, joten ne eivat estä ensimaalausta. Aanet ja luukkukuvat
+haetaan vasta tarvittaessa (`aani.js` kayttaa yhta uudelleenkaytettavaa `Audio`-oliota,
+luukkukuva haetaan luukun avauksessa) — 51 Mt:n kansiosta ensilataus koskee ~1,4 Mt.
+
+**Korjattu:** `merkitysten-logo-valkoinen.svg` oli index.html:ssa kahdella eri
+valimuistiavaimella (rivi 116 ilman leimaa, rivi 363 leimalla), joten sama tiedosto
+haettiin kahdesti ja rivi 116 olisi tarjoillut vanhaa logoa leiman noston jalkeen (`1771ce1`).
+
+🟡 **EI tehty, Markon paatos:** mutaatiosarjan rinnakkaistaminen (8 ydinta → arvio 9 min
+≈ 2 min). Koodissa on tasta mitattu varoitus 7.12.2026: luukun 6 vartija jai huomaamatta
+**4/6 rinnakkaisessa ajossa** mutta 1/5 perakkaisessa, koska kuorman alla animoitu siirto
+luetaan ennen kuin se on DOMissa. Rinnakkaisuus siis nopeuttaa ja samalla heikentaa
+vartijoita. Luukun 6 oma ajoitusriippuvuus on nyt poistettu (`ea6ba4c`), mutta muita ei ole
+kayty lapi.
