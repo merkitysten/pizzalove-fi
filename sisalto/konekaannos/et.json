@@ -221,5 +221,705 @@
   "ristiin_otsikko": "Järgmisena: Pizza Love® lauamäng",
   "ristiin_teksti": "Sama pitsamaailm mängulaual: valmista pitsakarpide lemmikpitsasid ja kogu esimesena 10 erinevat viilu. Kolm mänguviisi, ka koostöömänguna.",
   "ristiin_saannot": "Lauamängu reeglid"
+ },
+ "lauta": {
+  "saannot": {
+   "title": "Pizza Love® lauamäng – reeglid",
+   "h1": "Pizza Love® lauamäng",
+   "alaotsikko": "Auravalt lõbus peremäng – armastusest pitsa vastu",
+   "ingressi": "Valmista pitsakarpide lemmikpitsasid ja kogu esimesena 10 erinevat lõiku. Nii võidad!",
+   "tiedot": [
+    "2–4 mängijat",
+    "6+",
+    "3 mänguviisi",
+    "10–20 min või rohkem"
+   ],
+   "iskulause": "IGA PITSA LOEB",
+   "qr_teksti": "Reeglid ja<br>videod veebis",
+   "videot": "Lisateave ja videod aadressil",
+   "oikeudet": "Pizza Love® ja Merkitysten® on Merkitysten Oy registreeritud kaubamärgid. Kõik õigused kaitstud.",
+   "tarina_otsikko": "Mängu lugu",
+   "tarina": "Pitsakarpidel on alati olnud südantlõhestav mure: nad armastavad pitsasid, kuid ei oska neid ise valmistada! Nutikad ahvid kuulsid murest. Kuna nemadki armastavad pitsat – omal moel –, pakkusid nad lihtsa lahenduse: pitsatehase, kus katteid vedav imuseade töötab lõõtsa pumbates. Ühe väikese tingimusega: karbid jagavad valmis pitsade auravalt mahlaseid lõike ahvidega. Kokkulepe sündis ja nii ehitasid ahvid pitsatehase, kus iga pitsa loeb. Aga ettevaatust: miski ei tühjenda sinu karpi teenitud lõikudest kiiremini kui sinu enda korisev kõht…",
+   "osat_otsikko": "Mängu osad",
+   "sisalto": "Mängulaud · 10 katet (55 nuppu) · 10 vihti · Merkitysten® täring · 42 pitsakaarti · 33 ahvikaarti · 4 karpi · juhend · kleepsuleht",
+   "osat": [
+    {
+     "otsikko": "Karbid ja lõigud",
+     "kuva": "boite-pleine",
+     "html": "Igal mängijal on mängu alguses tühi karp, kuhu ta kogub lõike. Lõike kogutakse pitsasid valmistades."
+    },
+    {
+     "otsikko": "Katted",
+     "kuva": "tours",
+     "html": "Mängus on 55 värvilist kattenuppu, mis moodustavad mängu 10 erinevat katet. Sama värvi katteid käsitletakse alati koos, <b>nii et nende arv on selle katte väärtus.</b> Sa ei saa näiteks võtta ainult üht pruuni šampinjoninuppu, vaid kõiki šampinjoninuppe liigutatakse korraga."
+    },
+    {
+     "otsikko": "Ladu ja liin",
+     "kuva": null,
+     "html": "Katted on alati oma kohal kas laos või liinil. Pitsasid saab valmistada ainult liinil olevate katetega. Numbrid on näha katte kohal laos ja karbi lõikudel."
+    },
+    {
+     "otsikko": "Pitsakaardid",
+     "kuva": null,
+     "html": "Mängus on 42 erinevat pitsakaarti. Pitsadel on üks, kaks, kolm või neli katet. Iga pitsa väärtus on vahemikus 1–10."
+    },
+    {
+     "otsikko": "Ahvikaardid",
+     "kuva": null,
+     "html": "Ahvikaardid toovad mängu juhust, lugusid ja auravaid tundeid ning arendavad mängijate matemaatilist mõtlemist. Ahvikaart tõmmatakse korra lõpus, kui mängija on oma korra jooksul valmistanud ühe või mitu pitsat."
+    },
+    {
+     "otsikko": "Ahvikaal ja vihid",
+     "kuva": null,
+     "html": "Mängulaua keskel olev ahvikaal ja 10 valget vihinuppu aitavad katteid lao ja liini vahel liigutada. <b>Neid ei pea kasutama.</b>"
+    }
+   ],
+   "taytteet_otsikko": "10 katet ja nende väärtused",
+   "taytteet": [
+    "oliiv",
+    "tomat",
+    "ananass",
+    "sinihallitusjuust",
+    "krevett",
+    "baklažaan",
+    "rukola",
+    "šampinjon",
+    "sink",
+    "kala"
+   ],
+   "leima_torni": "TORN<br>=<br>ARV",
+   "leima_lapsille": "LASTELE",
+   "ennen_otsikko": "Enne esimest mängu",
+   "ennen": [
+    "Karpide ettevalmistamine: kinnita ümmargused kahepoolsed kleepsud karbi sees märgitud kohtadele ja sulge karp tihedalt.",
+    "Kinnita kleepsud 1–10 valgetele vihinuppudele.",
+    "Kinnita kattekleepsud kattenuppudele värvi järgi.",
+    "NB! Mänguga on kaasas üks valge varunupp. Sellele kleebitakse valge kleeps."
+   ],
+   "ennen_video": "Videod näitavad, kuidas seda teha (QR-kood üleval).",
+   "valmistelut_otsikko": "Mängu ettevalmistus",
+   "valmistelut": [
+    "Laota iga värvi nupud tornideks oma kohtadele lattu.",
+    "Igaüks võtab karbi ja tühjendab selle. Pane kõik lõigud hunnikusse käeulatusse.",
+    "Sega pitsakaardid ja pane 4 mängulauale pildipool üleval. Ülejäänud kaardid jäävad lauale pakiks.",
+    "Sega ahvikaardid ja pane need pakiks lauale."
+   ],
+   "vuoro_otsikko": "Korra kulg",
+   "vuoro": "Mängija, kes sõi viimati pitsat, alustab täringu veeretamisega. Tee oma korral sammud 1–3 järjekorras, seejärel kord vahetub. Kord liigub päripäeva.",
+   "vaiheet": [
+    "Täringu veeretamine ja nuppude liigutamine",
+    "Pitsa valmistamine",
+    "Ahvikaardi tõmbamine"
+   ],
+   "perusmuoto": "Need on põhimängu reeglid. Näljased ahvid ja Salajased pitsad muudavad vaid mõnda reeglit (lk 4).",
+   "siirto_otsikko": "1. Täringu veeretamine ja nuppude liigutamine",
+   "siirto": "Veereta täringut. <b>Täring määrab, kui palju liinil olevate katete väärtus käigu jooksul suureneb.</b> Katteid liigutatakse lao ja liini vahel alati terve torn korraga. Käiku saab teha kolmel viisil. Näidetes on täringuga veeretatud kolm.",
+   "tavat": [
+    {
+     "kirjain": "A",
+     "otsikko": "Põhikäik – „võrdne“",
+     "html": "Too liinile täringu arvule vastav kate.",
+     "kuvat": [
+      "deplacement-a"
+     ],
+     "kuvateksti": [
+      "Ananass (3) liinile: 3 = 3."
+     ]
+    },
+    {
+     "kirjain": "B",
+     "otsikko": "Summakäik – „lisame väikesi katteid“",
+     "html": "Too laost täringu arvust väiksemaid katteid, kuni parempoolsel kaalukausil on õige hulk katteid.",
+     "kuvat": [
+      "deplacement-b"
+     ],
+     "kuvateksti": [
+      "Oliiv (1) ja tomat (2) liinile: 3 = 1 + 2."
+     ]
+    },
+    {
+     "kirjain": "C",
+     "otsikko": "Lahutuskäik – „lahutame katteid“",
+     "html": "Too laost täringu arvust suuremaid katteid ja eemalda liinilt vahega võrdne kate.",
+     "kuvat": [
+      "deplacement-c1",
+      "deplacement-c2",
+      "deplacement-c3"
+     ],
+     "kuvateksti": [
+      "Krevett (5) on liiga palju: 3 < 5.",
+      "Liinil olev tomat (2) vihtide peale: 3 + 2 = 5.",
+      "Krevett liinile, tomat lattu: 3 = 5 − 2."
+     ]
+    }
+   ],
+   "huomautukset_otsikko": "Märkused",
+   "huomautukset": [
+    "Põhikäiku (A) <b>ei saa ühendada</b> teiste käikudega.",
+    "Lahutuskäigus (C) saad liinilt eemaldada ainult <b>ühe</b> katte.",
+    "Summakäiku (B) ja lahutuskäiku (C) saab ühendada. Näide, kui täringul tuli 3: tomat (2) ja rukola (7) liinile, baklažaan (6) lattu. 3 = (2 + 7) − 6"
+   ],
+   "vinkki_otsikko": "Nõuanne",
+   "vinkki": "Kui eemaldad liinilt suure väärtusega katte, saad laost tuua rohkem väikesi katteid.",
+   "ei_siirtoa_otsikko": "Käiku pole?",
+   "ei_siirtoa": "Kui sa ei leia käiku, võivad teised aidata. Kui keegi leiab käigu, see tehakse. Kui keegi ei leia, sinu kord lõpeb: ilma käiguta pitsat ei valmistata.",
+   "vaaka_otsikko": "Ahvikaal",
+   "vaaka": "Kaal näitab käiku vihtide ja tornidega. See aitab lapsel käiku mõista.",
+   "vaaka_valmistelu": "Enne mängu: laota vihid numbrite järjekorras (1, 2, 3…) ahvikaalu vasakule poolele.",
+   "kirjaset": {
+    "singes": {
+     "title": "Näljased ahvid – Pizza Love® lauamäng – mängujuhend",
+     "h1": "Näljased ahvid",
+     "alaotsikko": "Pizza Love® lauamäng · koostöömäng",
+     "ingressi": "Mängige koos ja täitke ühine karp 10 erineva lõiguga: see on lihtsaim viis Pizza Love'i mängimist alustada!",
+     "tiedot": [
+      "1–4 mängijat",
+      "alates 4 aastast koos täiskasvanuga",
+      "koostöömäng",
+      "u 10 min"
+     ],
+     "tarina": "Pitsakarpidel on alati olnud südantlõhestav mure: nad armastavad pitsasid, kuid ei oska neid ise valmistada! Nutikad ahvid kuulsid murest ja pakkusid lihtsa lahenduse: pitsatehase, kus katteid vedav imuseade töötab lõõtsa pumbates. Ühe väikese tingimusega: karbid jagavad pitsade auravalt mahlaseid lõike ahvidega. Teie ülesanne on valmistada karpide lemmikpitsasid ja teenida lõike oma ühisesse karpi. Aga näljasena on raske oodata: te sööte kõik oma lõigud kohe ära, kui karpi uusi ei ilmu. Kas kõht saab täis või jääte nälga? See sõltub teie sooritusest…",
+     "osat": [
+      {
+       "otsikko": "Üks ühine karp",
+       "kuva": "boite-pleine",
+       "html": "Mängijatel on mängu alguses üks ühine tühi karp, kuhu mängijad koguvad lõike. Lõike kogutakse pitsasid valmistades. Mängu võidate, kui täidate karbi 10 erineva lõiguga."
+      },
+      {
+       "otsikko": "Katted",
+       "kuva": "tours",
+       "html": "Mängus on 55 värvilist kattenuppu, mis moodustavad mängu 10 erinevat katet. Sama värvi katteid käsitletakse alati koos, <b>nii et nende arv on selle katte väärtus.</b> Sa ei saa näiteks võtta ainult üht pruuni šampinjoninuppu, vaid kõiki šampinjoninuppe liigutatakse korraga."
+      },
+      {
+       "otsikko": "Ladu ja liin",
+       "kuva": null,
+       "html": "Katted on alati oma kohal kas laos või liinil. Pitsasid saab valmistada ainult liinil olevate katetega. Numbrid on näha katte kohal laos ja karbi lõikudel."
+      },
+      {
+       "otsikko": "Pitsakaardid",
+       "kuva": null,
+       "html": "Mängus kasutatakse 10 ühe kattega pitsakaarti. Pitsa väärtus on selle katte väärtus: 1–10."
+      },
+      {
+       "otsikko": "Ahvikaardid",
+       "kuva": null,
+       "html": "Mänguviisis Näljased ahvid ahvikaarte ei kasutata."
+      },
+      {
+       "otsikko": "Ahvikaal ja vihid",
+       "kuva": null,
+       "html": "Mängulaua keskel olev ahvikaal ja 10 valget vihinuppu aitavad katteid lao ja liini vahel liigutada. <b>Neid ei pea kasutama.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Viige katted oma kohtadele mängulaual olevasse lattu.",
+      "Mängijad võtavad ühise karbi ja tühjendavad selle lõikudest. Pange lõigud ühte kohta, kust neid on mugav kasutada.",
+      "Mängu Näljased ahvid mängitakse ühe kattega pitsadega. Otsige välja 10 ühe kattega pitsakaarti ja segage need. Pange neli mängulauale pitsapool üleval; ülejäänud jäävad pakiks.",
+      "Ahvikaarte ei kasutata."
+     ],
+     "vuoro": "Mängija, kes sõi viimati pitsat, alustab täringu veeretamisega. Mängijad veeretavad kordamööda täringut ja püüavad koos pitsasid valmistada. Seejärel vahetub täringu veeretaja. Kord liigub päripäeva.",
+     "vaiheet": [
+      "Täringu veeretamine ja nuppude liigutamine",
+      "Pitsa valmistamine"
+     ],
+     "perusmuoto": "",
+     "ei_siirtoa": "Kui sa ei leia käiku, võivad teised aidata. Kui keegi leiab käigu, see tehakse. Kui keegi ei leia, kord lõpeb.",
+     "pizza_otsikko": "2. Pitsa valmistamine",
+     "pizza_vaiheet": [
+      "<b>Kasutage kate</b>: viige see pitsa peale.",
+      "<b>Teenige lõik</b>: pange kattele vastav lõik oma ühisesse karpi.",
+      "<b>Viige kasutatud kate lattu tagasi</b> kohe.",
+      "<b>Tõmmake pakist uus pitsa</b>: valmistatud pitsa eemaldatakse mängust ja asemele tõmmatakse uus. Võite selle kohe valmistada, kui liinil on sellele sobiv kate."
+     ],
+     "pizza_saannot": [
+      "Võite korra jooksul valmistada mitu pitsat, kui liinil on nende jaoks piisavalt katteid.",
+      "Katet saab korra jooksul kasutada ainult <b>ühe pitsa</b> jaoks."
+     ],
+     "sydan_otsikko": "Kalapitsa (10)",
+     "sydan": "Kalapitsa väärtus on 10: selle eest saab ühe vabalt valitud lisalõigu. Tunned selle ära sellest ikoonist.",
+     "esimerkki": "Liinil on sink ja oliiv: võite valmistada singipitsa.",
+     "esimerkki_palat": [
+      [
+       9
+      ]
+     ],
+     "ei_pizzaa": "Mäng lõpeb, kui karp saab täis või kui teil ei õnnestu korra jooksul pitsat valmistada."
+    },
+    "secretes": {
+     "title": "Salajased pitsad – Pizza Love® lauamäng – mängujuhend",
+     "h1": "Salajased pitsad",
+     "alaotsikko": "Pizza Love® lauamäng · põnev ja strateegiline",
+     "ingressi": "Salajased pitsad on põnev ja strateegiline viis Pizza Love'i mängida, sest teised ei tea, milliseid pitsasid sa kavatsed valmistada. Täida oma karp esimesena 10 erineva lõiguga, siis võidad!",
+     "tiedot": [
+      "2–4 mängijat",
+      "8+",
+      "põnev ja strateegiline",
+      "20 min või rohkem"
+     ],
+     "osat": [
+      {
+       "otsikko": "Karbid ja lõigud",
+       "kuva": "boite-pleine",
+       "html": "Igal mängijal on mängu alguses tühi karp, kuhu mängija kogub lõike. Lõike kogutakse pitsasid valmistades. Võidab mängija, kes täidab esimesena oma karbi 10 erineva lõiguga."
+      },
+      {
+       "otsikko": "Katted",
+       "kuva": "tours",
+       "html": "Mängus on 55 värvilist kattenuppu, mis moodustavad mängu 10 erinevat katet. Sama värvi katteid käsitletakse alati koos, <b>nii et nende arv on selle katte väärtus.</b> Sa ei saa näiteks võtta ainult üht pruuni šampinjoninuppu, vaid kõiki šampinjoninuppe liigutatakse korraga."
+      },
+      {
+       "otsikko": "Ladu ja liin",
+       "kuva": null,
+       "html": "Katted on alati oma kohal kas laos või liinil. Pitsasid saab valmistada ainult liinil olevate katetega. Numbrid on näha katte kohal laos ja karbi lõikudel."
+      },
+      {
+       "otsikko": "Pitsakaardid",
+       "kuva": null,
+       "html": "Mängus on 42 erinevat pitsakaarti. Pitsadel on üks, kaks, kolm või neli katet. Iga pitsa väärtus on vahemikus 1–10. Lisaks on igaühel käes kaks salajast pitsat."
+      },
+      {
+       "otsikko": "Ahvikaardid",
+       "kuva": null,
+       "html": "Ahvikaardid toovad mängu juhust, lugusid ja auravaid tundeid ning arendavad mängijate matemaatilist mõtlemist. Ahvikaart tõmmatakse, kui oled oma korra alguses valmistanud vähemalt ühe pitsa."
+      },
+      {
+       "otsikko": "Ahvikaal ja vihid",
+       "kuva": null,
+       "html": "Mängulaua keskel olev ahvikaal ja 10 valget vihinuppu aitavad katteid lao ja liini vahel liigutada. <b>Neid ei pea kasutama.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Vii katted oma kohtadele mängulaual olevasse lattu.",
+      "Iga mängija võtab endale oma karbi ja tühjendab selle lõikudest. Pange lõigud ühte kohta, kust neid on mugav kasutada.",
+      "Sega kõik pitsakaardid. Pane neli kaarti mängulauale pitsapool üleval ja jaga igale mängijale kaks salajast pitsat. Oma salajasi pitsasid võib mängija ise vaadata, kuid teistele neid näidata ei tasu. Ülejäänud kaardid jäetakse lauale pakiks.",
+      "Sega ahvikaardid ja pane need pakiks lauale."
+     ],
+     "vuoro": "Mängija, kes sõi viimati pitsat, alustab täringu veeretamisega. Tee oma korral sammud 1–3 järjekorras, seejärel kord vahetub. Kord liigub päripäeva.",
+     "vaiheet": [
+      "Pitsa valmistamine",
+      "Ahvikaardi tõmbamine",
+      "Täringu veeretamine ja nuppude liigutamine"
+     ],
+     "perusmuoto": "Mänguviisis Salajased pitsad valmistatakse pitsad kohe korra alguses.",
+     "pizza_otsikko": "1. Pitsa valmistamine",
+     "pizza": "Valmista oma korra alguses liini katetega pitsasid: mängulaua pitsasid või oma salajasi pitsasid.",
+     "pizza_vaiheet": [
+      "<b>Kasuta katted</b>: vii vajalikud katted pitsade peale.",
+      "<b>Teeni lõigud karpi</b>: saad oma karpi valmistatud pitsa katetele vastavad lõigud. Kui sul on juba üks või mitu selle pitsa katet karbis olemas, neid lõike sa ei saa.",
+      "<b>Vii kasutatud katted lattu tagasi</b> kohe.",
+      "<b>Tõmba pakist uus pitsa</b>: eemalda valmistatud pitsad mängust ja tõmba uued mängu, mängulauale või kätte. Võid need kohe valmistada, kui liinil on neile sobivad katted."
+     ],
+     "ei_pizzaa": "Kui sa ei valmista oma korra alguses ühtki pitsat, veereta täringut ja liiguta katteid liinile. Seejärel läheb kord järgmisele mängijale.",
+     "apina_otsikko": "2. Ahvikaardi tõmbamine",
+     "apina": "Kui said valmistada vähemalt ühe pitsa, tõmba ahvikaart ja toimi selle järgi. Pärast ahvikaardi tõmbamist ei tohi sa samal korral uusi pitsasid valmistada. Kaardid on selgitatud leheküljel 5.",
+     "siirto_otsikko": "3. Täringu veeretamine ja nuppude liigutamine",
+     "siirto": "Lõpeta oma kord täringu veeretamisega. <b>Liini väärtus suureneb täringu arvu võrra.</b> Selleks liiguta katteid lao ja liini vahel, alati terve torn korraga. Käiku saab teha kolmel viisil. Näidetes tuli täringul 3.",
+     "kaikille": "Mängu saab lihtsamaks teha, jättes ahvikaardid välja. Võite isegi oma reeglid välja mõelda.",
+     "kortit_ingressi": "Kui valmistasid oma korra alguses vähemalt ühe pitsa, tõmba ahvikaart. Otsi üles kaardi number ja toimi selle järgi.",
+     "kortit_yleista": "Hoitav kaart kuulub mängijale, kes selle tõmbas."
+    }
+   },
+   "vaaka_vaiheet": [
+    "Täring määrab, kui palju liini väärtus suureneb.",
+    "Jäta ahvikaalu vasakule poolele täringu arvu jagu vihte. Pane ülejäänud vihid oma korra lõpuni kõrvale.",
+    "Moodusta kaks ühekõrgust torni, tuues katteid kaalule (A, B või C). Vasakule poolele tuuakse katteid ainult lahutuskäigus (C).",
+    "Vii parema poole katted liinile ja vasaku poole katted lattu.",
+    "Pane vihid oma kohale tagasi."
+   ],
+   "pizza_otsikko": "2. Pitsa valmistamine",
+   "pizza": "Pitsad valmistatakse alati liinil olevate katetega.",
+   "pizza_vaiheet": [
+    "<b>Kasuta katted</b>: vii vajalikud katted pitsade peale.",
+    "<b>Teeni lõigud karpi</b>: saad oma karpi valmistatud pitsa katetele vastavad lõigud. Kui sul on juba üks või mitu selle pitsa katet karbis olemas, neid lõike sa ei saa.",
+    "<b>Vii kasutatud katted lattu tagasi</b> kohe.",
+    "<b>Tõmba pakist uus pitsa</b>: valmistatud pitsa eemaldatakse mängust ja asemele tõmmatakse uus. Võid selle kohe valmistada, kui liinil on sellele sobivad katted."
+   ],
+   "pizza_saannot": [
+    "Võid valmistada mitu pitsat, kui liinil on katteid kõigi jaoks piisavalt.",
+    "Sama katet saab korra jooksul kasutada ainult <b>ühe pitsa</b> valmistamiseks."
+   ],
+   "esimerkki_otsikko": "Näide",
+   "esimerkki": "Selles näites saad liinil olevate katetega valmistada kaks pitsat: singipitsa ning oliivi-ananassi-krevetipitsa.",
+   "sydan_otsikko": "Südamepitsa",
+   "sydan": "Südamepitsa katete väärtus kokku on 10. Kui valmistad sellise pitsa, saad oma karpi ühe vabalt valitud lisalõigu! Südamepitsad tunned ära sellest ikoonist:",
+   "ei_pizzaa": "Kui sa ei valmista oma korra jooksul ühtki pitsat, sinu kord lõpeb ja läheb järgmisele. Ahvikaarti sel juhul ei tõmmata.",
+   "apina_otsikko": "3. Ahvikaardi tõmbamine",
+   "apina": "Kui sul õnnestus valmistada üks või mitu pitsat, tõmba korra lõpus üks ahvikaart ja toimi selle juhise järgi. Kaardid ja neile vastavad juhised on nummerdatud: selgitused on leheküljel 5.",
+   "erityis_otsikko": "Erilised olukorrad liinil",
+   "erityis": "Pinge kasvab, kui liin on peaaegu täis. Siis on oht, et põhjustad toidukao — või parimal juhul korraldad pitsapeo!",
+   "havikki_otsikko": "Toidukadu – liinilt eemaldatakse katteid",
+   "havikki": "Toidukadu tekib, kui veeretad täringuga suurema arvu, kui on laos olevate katete väärtus kokku. Siis liinile katteid üldse ei lisata, vaid liinilt viiakse täringu näidatud arvu jagu katteid lattu.",
+   "havikki_lista": [
+    "Katted eemaldatakse käikudega A, B ja C.",
+    "Kaotad oma karbist lõigud, mis vastavad liinilt eemaldatud katetele.",
+    "Kui sul neid lõike karbis pole, sa neid ei kaota."
+   ],
+   "juhla_otsikko": "Pitsapidu – saad uue korra",
+   "juhla": "Kui täidad oma veeretusega liini, toimub pitsapidu! Pitsapeo korraldanud ehk täringut veeretanud mängija saab kohe pärast oma korda mängida uue korra.",
+   "valinnaiset_otsikko": "Valikulised reeglid",
+   "kaikille_otsikko": "Pizza Love sobib kõigile",
+   "kaikille": "Ühe ja kahe kattega pitsadega mängides sobib Pizza Love mängimiseks koos juba 4–5-aastaste lastega. Mängu saab ka lihtsustada, jättes ahvikaardid välja. Mängumehaanika võimaldab ka oma reegleid välja mõelda.",
+   "hoyry_otsikko": "Lisaaur – lõikude vahetamine",
+   "hoyry": "Lisa mängule taktikat ja kiirust. Oma korra alguses, enne täringu veeretamist, võid vahetada oma karbis olevaid lõike puuduvate lõikude vastu: lõikude väärtusi kokku liites võid vahetada omavahel lõigud, mille väärtus kokku on sama. Loovutatud lõigud pannakse teiste lõikude kõrvale. Võtke lisaaur kasutusele, kui põhimäng on tuttav.",
+   "hoyry_esimerkit": [
+    {
+     "lasku": "1 + 9 = 10",
+     "teksti": "Oliiv ja sink kala vastu."
+    },
+    {
+     "lasku": "9 = 4 + 5",
+     "teksti": "Sink sinihallitusjuustu ja kreveti vastu."
+    }
+   ],
+   "muodot_otsikko": "Veel kaks mänguviisi",
+   "muodot_ingressi": "Täringu veeretamine, katete liigutamine ja pitsa valmistamine käivad nagu põhimängus. Siin on see, mis muutub.",
+   "apinat": {
+    "nimi": "Näljased ahvid",
+    "kuvaus": "Koostöömäng · alates 4 aastast koos täiskasvanuga · u 10 min · ka üksi",
+    "ingressi": "Lihtsaim viis alustada. Mängite koos ja täidate ühist karpi. Aga näljastel ahvidel on raske oodata: kui uusi lõike ei tule, söövad nad kõik ära!",
+    "osat": [
+     {
+      "otsikko": "Mängu ettevalmistus",
+      "html": "<ul class=\"lista\"><li>Üks ühine karp kõigile.</li><li>Võtke 10 ühe kattega pitsakaarti, segage need ja pange 4 mängulauale. Ülejäänud on pakk.</li><li>Ahvikaarte ei kasutata.</li></ul>"
+     },
+     {
+      "otsikko": "Kord",
+      "html": "<p>Üks mängija veeretab täringut ja liigutab katteid. Valmistate pitsad koos ja panete lõigud ühisesse karpi. Kalapitsast (10) saab ühe vabalt valitud lisalõigu. Siis läheb täring päripäeva järgmisele.</p>"
+     },
+     {
+      "otsikko": "Mängu lõpp",
+      "html": "<p>Mäng lõpeb, kui karp saab täis või kui te ei valmista korra jooksul ühtki pitsat. Siis lugege karbis olevad lõigud kokku:</p>"
+     }
+    ],
+    "pisteet": [
+     [
+      "1–3 lõiku",
+      "AARGH! Tühi kõht."
+     ],
+     [
+      "4–6 lõiku",
+      "Ee… Mida me siis sööme?"
+     ],
+     [
+      "7–9 lõiku",
+      "Nämm. Paar lõiku oleks veel maitsenud."
+     ],
+     [
+      "10 lõiku",
+      "Ongi kõik – Ahvi lemmikpitsa!"
+     ]
+    ],
+    "huom": "Mõnikord ei saa pärast esimest veeretust ühtki pitsat valmistada. Siis võite jätkata: veeretage uuesti ja liigutage uusi katteid."
+   },
+   "salatut": {
+    "nimi": "Salajased pitsad",
+    "kuvaus": "Põnev ja strateegiline · 8+ · 20 min või rohkem",
+    "ingressi": "Igaühel on kaks salajast pitsat: keegi ei tea, milliseid pitsasid sa kavatsed valmistada. Võidab see, kes täidab esimesena oma karbi 10 erineva lõiguga.",
+    "osat": [
+     {
+      "otsikko": "Mängu ettevalmistus",
+      "html": "<p>Sega pitsakaardid, pane 4 mängulauale ja jaga igaühele 2 salajast pitsat. Võid oma pitsasid vaadata, kuid neid ei tasu näidata. Ülejäänud kaardid on pakk.</p>"
+     },
+     {
+      "otsikko": "Kord – teises järjekorras!",
+      "html": "<ol class=\"lista\"><li><b>Pitsa valmistamine</b> korra alguses liini katetega: mängulaua pitsa või mõni sinu salajastest pitsadest. Asenda valmistatud pitsa pakist võetud kaardiga, mängulauale või kätte.</li><li><b>Ahvikaardi tõmbamine</b>, kui valmistasid vähemalt ühe pitsa. Pärast ahvikaarti sa samal korral enam pitsasid ei valmista.</li><li><b>Täringu veeretamine ja nuppude liigutamine.</b> Siis läheb kord järgmisele.</li></ol><p>Kui sa ei valmista oma korra alguses ühtki pitsat, veereta täringut ja liiguta katteid, siis läheb kord järgmisele.</p>"
+     },
+     {
+      "otsikko": "Salajase pitsa vahetamine",
+      "html": "<p>Oma korral võid vahetada ühe oma salajastest pitsadest. See maksab ühe vabalt valitud lõigu sinu karbist (tasuta, kui su karp on tühi).</p><ol class=\"lista\"><li>Pane pitsa, millest loobud, paki alla.</li><li>Tõmba pakist kaks pealmist kaarti ja vali neist üks.</li><li>Pane teine paki alla.</li></ol>"
+     },
+     {
+      "otsikko": "Variant",
+      "html": "<p>Jagage igaühele 7 salajast pitsat. Võidab see, kes valmistab esimesena kõik oma salajased pitsad.</p>"
+     }
+    ]
+   },
+   "kortit_otsikko": "Ahvikaardid 01–33",
+   "kortit_huom": "Leia oma kaart numbri järgi.",
+   "kortit_verkossa": "Kõik kaardid ka veebis animeeritult:",
+   "guide": {
+    "lisez": "LOE MIND",
+    "nimi": "ALUSTUSJUHEND",
+    "voitto_otsikko": "MÄNGU VÕITMINE",
+    "voitto": [
+     "Võida, kogudes esimesena <b>10 erinevat</b> lõiku oma karpi (A).",
+     "Valmista pitsasid (B), et saada katetele vastavad lõigud oma karpi (C).",
+     "Südamepitsast (D) saad ühe vabalt valitud lisalõigu."
+    ],
+    "valmistelut_otsikko": "MÄNGU ETTEVALMISTUS",
+    "valmistelut": [
+     "Enne esimest mängu: kinnita kleepsud nuppudele ja valmista karbid ette (vt juhendit).",
+     "Laota värvilised kattetornid (E) oma kohtadele lattu (F).",
+     "Sega ja pane 4 pitsakaarti mängulauale (B). Pane ülejäänud pitsakaardid pakiks lauale.",
+     "Sega ja pane ahvikaardid (G) pakiks lauale.",
+     "Anna igale mängijale tühi karp (A)."
+    ],
+    "vaiheet": [
+     {
+      "otsikko": "1. TÄRINGU VEERETAMINE JA NUPPUDE LIIGUTAMINE",
+      "kohdat": [
+       "Viimati pitsat söönud mängija alustab täringu veeretamisega.",
+       "Täring määrab, kui palju nuppe (E) liigutatakse.",
+       "Nuppe liigutatakse lao (F) ja liini (H) vahel.",
+       "Sama värvi nupud liiguvad alati ühe tornina.",
+       "Käiku saab teha kolmel viisil (vt juhendit).",
+       "Ahvikaal ja vihid (I) aitavad lastel käike mõista. <b>Neid ei pea kasutama.</b>",
+       "Kui sa ei saa käiku teha, sinu kord lõpeb."
+      ]
+     },
+     {
+      "otsikko": "2. PITSA VALMISTAMINE",
+      "kohdat": [
+       "Liinil (H) peavad olema pitsa (B) jaoks vajalikud katted (E).",
+       "Võid korra jooksul valmistada mitu pitsat.",
+       "Katet saab korra jooksul kasutada ainult ühe pitsa jaoks.",
+       "Vii kasutatud katted lattu (F) tagasi.",
+       "Kogu lõigud oma karpi (C).",
+       "Tõmba pakist uus pitsakaart mängulauale."
+      ]
+     },
+     {
+      "otsikko": "3. AHVIKAARDI TÕMBAMINE",
+      "kohdat": [
+       "Kui valmistasid vähemalt ühe pitsa (B), tõmba korra lõpus üks ahvikaart (G) ja toimi selle järgi.",
+       "Kord liigub päripäeva."
+      ]
+     }
+    ]
+   },
+   "vaaka_peli_otsikko": "Õpi mängima!",
+   "vaaka_peli": "Skanni kood ja mängi oma telefonis.",
+   "linjasto_nimi": "Liin",
+   "vaaka_kuvateksti": "Summakäik: 3 = 1 + 2",
+   "linjasto_teksti": "Kui katet kasutatakse, liigub terve torn.",
+   "varasto_nimi": "Ladu",
+   "lahde": "Konekaannos suomesta ja englannista (tyokalut/kaannalauta.py).",
+   "osoite": "https://pizzalove.fi/et/board-game.html",
+   "kortit_osoite": "https://pizzalove.fi/et/monkey-cards",
+   "vaaka_peli_osoite": "https://pizzalove.fi/play/apinavaaka.html?kieli=et&tila=harjoitus"
+  },
+  "kortit": {
+   "title": "Pizza Love® lauamäng: ahvikaardid 01–33",
+   "kuvaus": "Kõik 33 Pizza Love® lauamängu ahvikaarti ja nende juhised. Leia kaart numbri järgi.",
+   "h1": "Ahvikaardid",
+   "ingressi": "Kui valmistasid oma korra ajal vähemalt ühe pitsa, tõmba korra lõpus ahvikaart. Leia kaardi number ja tee nii, nagu kaart ütleb.",
+   "kaytto": "Ahvikaarte kasutatakse põhimängus ja Salapitsades, mitte Näljastes ahvides. Mängu saab lihtsamaks teha, kui ahvikaardid kõrvale jätta.",
+   "takaisin": "Lauamäng",
+   "linkki": "Ahvikaardid 01–33",
+   "hae": "Kaardi number",
+   "huom": "NB!",
+   "tarkennus": "Täpsustus",
+   "yleista": "Sinu kord lõpeb ahvikaardi tõmbamisega. Järgmine mängija veeretab täringut ja liigutab katteid enne pitsade valmistamist. Hoitav kaart kuulub mängijale, kes selle tõmbas.",
+   "kortit": [
+    {
+     "n": 1,
+     "nimi": "Vau, kui õhuke ja krõbe pitsapõhi!",
+     "ohje": "Veereta täringut ja mängi uus kord."
+    },
+    {
+     "n": 2,
+     "nimi": "Lõõtsad on vabad!",
+     "ohje": "Too üks kate laost liinile ja kui soovid, vii üks kate liinilt ära."
+    },
+    {
+     "n": 3,
+     "nimi": "Katetega on midagi kahtlast.",
+     "ohje": "Liida täringu arvule üks.",
+     "huom": "Kaarti võib hoida ja mängida ükskõik kelle korra ajal.",
+     "tarkennus": "Mängi kohe pärast täringu veeretamist."
+    },
+    {
+     "n": 4,
+     "nimi": "Katetega on midagi kahtlast.",
+     "ohje": "Lahuta täringu arvust üks.",
+     "huom": "Kaarti võib hoida ja mängida ükskõik kelle korra ajal.",
+     "tarkennus": "Mängi kohe pärast täringu veeretamist. Arv võib olla 0, siis katteid ei liigutata."
+    },
+    {
+     "n": 5,
+     "nimi": "Liinile on vaja rohkem katteid!",
+     "ohje": "Veereta täringut kaks korda – lisa mõlemal korral liinile katteid. Pitsasid valmistatakse alles pärast mõlemat veeretust.",
+     "huom": "Kaarti võib hoida ja mängida ükskõik kelle korra ajal.",
+     "tarkennus": "Mängija, kelle kord on, veeretab täringut uuesti."
+    },
+    {
+     "n": 6,
+     "nimi": "Karbikontroll!",
+     "ohje": "Mängijad saavad või kaotavad tükke: Kui sa juhid, kaotad ühe tüki. Kui oled keskel, saad ühe tüki. Kui oled viimane, saad kaks tükki.",
+     "huom": "Kaart mõjub kohe kõigile mängijatele. Mängijad saavad tükid ise valida.",
+     "tarkennus": "Kõige rohkem tükke: sa juhid. Kõige vähem: oled viimane. Kui kõigil on sama palju, saab igaüks ühe."
+    },
+    {
+     "n": 7,
+     "nimi": "Maitse, kui hea!",
+     "ohje": "Anna oma karbist üks tükk teisele mängijale.",
+     "huom": "Tükk peab saajale olema uus.",
+     "tarkennus": "Anna tükk, mida saajal veel ei ole."
+    },
+    {
+     "n": 8,
+     "nimi": "Lõõtsa pumpamine väsitab.",
+     "ohje": "Puhka üks veeretusring.",
+     "tarkennus": "Jätad oma järgmise veeretuskorra vahele."
+    },
+    {
+     "n": 9,
+     "nimi": "Karbid lähevad segamini!",
+     "ohje": "Mängijate karbid vahetavad omanikku päripäeva."
+    },
+    {
+     "n": 10,
+     "nimi": "Karbid lähevad segamini!",
+     "ohje": "Mängijate karbid vahetavad omanikku vastupäeva."
+    },
+    {
+     "n": 11,
+     "nimi": "Vaheldus värskendab.",
+     "ohje": "Mängu suund muutub.",
+     "huom": "Kahekesi mängides saad kohe uue korra."
+    },
+    {
+     "n": 12,
+     "nimi": "Karbid vahetuvad!",
+     "ohje": "Vaheta oma karp ükskõik millise mängijaga."
+    },
+    {
+     "n": 13,
+     "nimi": "Söögipaus! Ahvid söövad oma tükke.",
+     "ohje": "Kõigi mängijate tükke vähendatakse kaardil näidatud arvu järgi.",
+     "huom": "Kui mängijal on üks tükk, seda ära ei võeta.",
+     "tarkennus": "2–3 tükki: kaotad 1. 4–5 tükki: kaotad 2. 6–7 tükki: kaotad 3. 8–9 tükki: kaotad 4."
+    },
+    {
+     "n": 14,
+     "nimi": "Keegi pole imurit hooldanud ja see jäi kinni.",
+     "ohje": "Kõik liini katted lähevad lattu."
+    },
+    {
+     "n": 15,
+     "nimi": "Pitsapidu!",
+     "ohje": "Kõik katted lähevad liinile.",
+     "huom": "Võid oma korda jätkata ja pitsasid valmistada. Pärast valmistamist tõmbad uue ahvikaardi.",
+     "tarkennus": "Kui valmistad pitsasid, tõmba lõpus uus ahvikaart."
+    },
+    {
+     "n": 16,
+     "nimi": "Lõõtsad jonnivad.",
+     "ohje": "Väikseimad katted lähevad lattu. Eemalda liinilt katteid, alustades väikseimast, nii palju, kui on mängijaid.",
+     "tarkennus": "Näiteks kolme mängijaga mängus läheb lattu kolm väikseimat katet."
+    },
+    {
+     "n": 17,
+     "nimi": "Lõõtsad teevad trikke.",
+     "ohje": "Suurimad katted lähevad lattu. Eemalda liinilt katteid, alustades suurimast, nii palju, kui on mängijaid.",
+     "tarkennus": "Näiteks kolme mängijaga mängus läheb lattu kolm suurimat katet."
+    },
+    {
+     "n": 18,
+     "nimi": "On aeg pumbata!",
+     "ohje": "Liini väärtus suureneb ühe võrra. Liiguta liini ja lao vahel katteid, mida soovid.",
+     "tarkennus": "Liini katete summa suureneb ühe võrra. Näide: ananass (3) + tomat (2) = 5. Too oliiv (1) liinile, siis on summa 6."
+    },
+    {
+     "n": 19,
+     "nimi": "Jälle on aeg pumbata!",
+     "ohje": "Liini väärtus väheneb ühe võrra. Liiguta liini ja lao vahel katteid, mida soovid.",
+     "tarkennus": "Liini katete summa väheneb ühe võrra. Näide: ananass (3) + tomat (2) = 5. Vaheta tomat oliivi (1) vastu, siis on summa 4."
+    },
+    {
+     "n": 20,
+     "nimi": "Köhid ja vajutad samal ajal lõõtsa.",
+     "ohje": "Kõik paaritud katted vahetavad kohta liini ja lao vahel.",
+     "tarkennus": "Paaritud: 1, 3, 5, 7 ja 9."
+    },
+    {
+     "n": 21,
+     "nimi": "Aevastad ja astud kogemata lõõtsale.",
+     "ohje": "Kõik paaris katted vahetavad kohta liini ja lao vahel.",
+     "tarkennus": "Paaris: 2, 4, 6, 8 ja 10."
+    },
+    {
+     "n": 22,
+     "nimi": "Puhked naerma ja veered lõõtsa peal.",
+     "ohje": "Kõik kolmega jaguvad katted vahetavad kohta liini ja lao vahel.",
+     "tarkennus": "Kolmega jaguvad: 3, 6 ja 9."
+    },
+    {
+     "n": 23,
+     "nimi": "Sul pääseb üks väike pauk, mis mõjutab samal ajal ka imuri survet.",
+     "ohje": "Kõik viiega jaguvad katted vahetavad kohta liini ja lao vahel.",
+     "tarkennus": "Viiega jaguvad: 5 ja 10."
+    },
+    {
+     "n": 24,
+     "nimi": "Sind huvitavad eriti väikesed katted.",
+     "ohje": "Väikesed katted vahetavad kohta liini ja lao vahel.",
+     "tarkennus": "Väikesed: 1–5."
+    },
+    {
+     "n": 25,
+     "nimi": "Oi, kuidas sa armastad suuri katteid.",
+     "ohje": "Suured katted vahetavad kohta liini ja lao vahel.",
+     "tarkennus": "Suured: 6–10."
+    },
+    {
+     "n": 26,
+     "nimi": "Sa ei suuda kuidagi pumpamist lõpetada!",
+     "ohje": "Kõik katted vahetavad kohta liini ja lao vahel.",
+     "tarkennus": "Kui liin oli tühi, tuleb pitsapidu: jätka oma korda nagu kaardi 15 puhul."
+    },
+    {
+     "n": 27,
+     "nimi": "Sul on tahtejõudu!",
+     "ohje": "Saad ahvikaardi mõju tühistada.",
+     "huom": "Kaarti võib hoida ja mängida ükskõik kelle korra ajal.",
+     "tarkennus": "Mängi kohe, kui keegi tõmbab ahvikaardi. Selle mõju tühistatakse."
+    },
+    {
+     "n": 28,
+     "nimi": "Pitsakarbid on sulle tänulikud.",
+     "ohje": "Saad ühe lisatüki, mille võid ise valida!"
+    },
+    {
+     "n": 29,
+     "nimi": "Oled pitsast hulluks läinud!",
+     "ohje": "Liini katted vahetuvad kaardi piltide järgi.",
+     "huom": "Katetega ei juhtu midagi, kui mõlemad katted on liinil.",
+     "tarkennus": "Paarid: oliiv–sink, tomat–šampinjon, ananass–rukola, sinihallitusjuust–baklažaan, krevett–kala. Paar vahetab kohta, kui üks on liinil ja teine laos."
+    },
+    {
+     "n": 30,
+     "nimi": "Sinu meelest on pitsa kõige tähtsam.",
+     "ohje": "Valmista pitsa kas enne või pärast täringu veeretamist.",
+     "huom": "Kaarti võib hoida ja mängida hiljem.",
+     "tarkennus": "Võid valmistada pitsasid nii enne täringu veeretamist kui ka pärast seda."
+    },
+    {
+     "n": 31,
+     "nimi": "Toidukadedus!",
+     "ohje": "Mängijad saavad valida tüki eelmiselt mängijalt.",
+     "huom": "Alustab mängija, kelle kord oli. Tükk peab olema uus. Kui uut tükki ei ole, jääb mängija ilma. Mängija peab siiski andma ühe oma tüki järgmisele.",
+     "tarkennus": "Võta eelmiselt mängijalt tükk, mida sul veel ei ole. Tükid pannakse karpi alles siis, kui kõik on valinud."
+    },
+    {
+     "n": 32,
+     "nimi": "Pitsakarpide seas oled legend!",
+     "ohje": "Saad kaks lisatükki!"
+    },
+    {
+     "n": 33,
+     "nimi": "Oi! Pitsapagarit tabas nälg.",
+     "ohje": "Kaotad kõik oma tükid."
+    }
+   ]
+  },
+  "tiedostot": {
+   "regles": "pizza-love-board-game-rules-et.pdf",
+   "guide": "pizza-love-board-game-getting-started-et.pdf",
+   "singes": "pizza-love-board-game-hungry-monkeys-et.pdf",
+   "secretes": "pizza-love-board-game-secret-pizzas-et.pdf"
+  },
+  "malli": "claude-opus-5-5",
+  "luotu": "2026-12-09T16:46:26Z"
  }
 }
