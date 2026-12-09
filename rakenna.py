@@ -2096,7 +2096,13 @@ def konekieli_lautapeli(k, d, kaikki):
     from urllib.parse import quote
     t = copy.deepcopy(kaikki['en'])
     t['lang'], t['nimi'] = k, d['nimi']
-    t['lautapeli'] = dict(t['lautapeli'], **kone_lauta_teksti(d))
+    kone = kone_lauta_teksti(d)
+    t['lautapeli'] = dict(t['lautapeli'], **kone)
+    # 🔴 9.12.2026 (koordinaattori): jos kielen omat lautapeli-PDF:t puuttuvat,
+    # `lauta_lataukset` palaa painettuun pikaohjeeseen, jonka nimi on vain
+    # englannin `lataukset`issa. Ilman tata yhdistamista koko julkaisu kaatui
+    # KeyErroriin 'pikaohje' (Julkaise-ajot 189-194, 9.12. klo 16.50 alkaen).
+    t['lautapeli']['lataukset'] = dict(kaikki['en']['lautapeli'].get('lataukset', {}), **kone.get('lataukset', {}))
     # Latausnimet: sivupohja hakee laatikon ohjeiden nimet `lataukset`ista
     # kielen omilla avaimilla, joten englannin jaannokset eivat haittaa.
     t['ui'] = dict(t['ui'], **d.get('ui', {}))
