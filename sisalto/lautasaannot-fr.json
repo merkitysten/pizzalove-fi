@@ -1,9 +1,9 @@
 {
-  "lahde": "Painettu pitkä ohje (FI/EN, 2025), Nälkäiset apinat ja Salatut pizzat (FI/EN, 12/2025), lautapelin pikaohje (lukittu 17.5.2026) ja Markon apinakorttitarkennukset (25.10.2026). Ks. lautasaannot.py.",
+  "lahde": "⚠️ RANSKA EI OLE ALKUPERAINEN LAHDE (Marko 9.12.2026): se tehtiin englannin, ruotsin ja suomen avulla. Pohjana painettu pitka ohje (FI/EN, 2025), Nalkaiset apinat ja Salatut pizzat (FI/EN, 12/2025), lautapelin pikaohje (lukittu 17.5.2026) ja Markon apinakorttitarkennukset (25.10.2026). 69 kenttaa kirjoitettu uudelleen 9.12.2026 sen suomen mukaan, joka tulee nyt PAINETUSTA alkuperaislahteesta — ranska kantoi samaa vinoumaa kuin suomi ja englanti ennen korjausta («aident les enfants a visualiser», «Mets sur la chaine» painetun «Prends dans la reserve» tilalla). Painetussa ohjeessa ei ole ranskankielisia sivuja, joten tama on kaannos eika digitointi. ⛔ ennen[0..2] on PIKA-ALOITUS (Marko 9.12.2026, commit eb08b13) eika kaannos suomesta. Natiivitarkistus puuttuu. Ks. lautasaannot.py.",
   "title": "Jeu de plateau Pizza Love® – règles du jeu",
   "h1": "Jeu de plateau Pizza Love®",
   "alaotsikko": "Un jeu familial délicieusement drôle – pour l’amour de la pizza",
-  "ingressi": "Prépare les pizzas préférées des boîtes à pizza et sois le premier à réunir 10 parts différentes dans ta boîte !",
+  "ingressi": "Prépare les pizzas préférées des boîtes à pizza et collecte 10 parts différentes avant les autres. C’est comme ça que tu gagnes !",
   "tiedot": [
     "2 à 4 joueurs",
     "dès 6 ans",
@@ -16,39 +16,39 @@
   "videot": "Plus d’informations et de vidéos sur",
   "oikeudet": "Pizza Love® et Merkitysten® sont des marques déposées de Merkitysten Oy. Tous droits réservés.",
   "tarina_otsikko": "L’histoire",
-  "tarina": "Les boîtes à pizza ont depuis toujours un problème qui leur brise le cœur : elles adorent les pizzas, mais ne savent pas les préparer ! Les singes, qui adorent eux aussi la pizza – à leur façon –, ont proposé une solution simple : une usine à pizza, où un système d’aspiration actionné par un soufflet transporte les ingrédients. À une petite condition… que les boîtes partagent avec eux leurs parts toutes chaudes et fondantes. Marché conclu ! Dans cette usine, chaque pizza compte. Mais attention : rien ne vide ta boîte plus vite que ton propre ventre qui gargouille…",
+  "tarina": "Les boîtes à pizza ont depuis toujours un problème qui leur brise le cœur : elles adorent les pizzas, mais elles ne savent pas les préparer ! Des singes ingénieux ont entendu parler du problème et, comme eux aussi adorent la pizza – à leur manière –, ils ont proposé une solution simple : une usine à pizzas où un système d’aspiration transporte les ingrédients, actionné par des soufflets. À une petite condition : que les boîtes partagent avec les singes les parts brûlantes et juteuses des pizzas préparées. L’accord fut conclu, et les singes ont construit une usine à pizzas où chaque pizza compte. Mais attention : rien ne retire de ta boîte les parts déjà gagnées plus vite que ton propre ventre qui gargouille…",
   "osat_otsikko": "Le matériel",
   "sisalto": "Plateau de jeu · 10 ingrédients (55 pions) · 10 poids · dé Merkitysten® · 42 cartes pizza · 33 cartes singe · 4 boîtes · règles · planche d’autocollants",
   "osat": [
     {
       "otsikko": "Boîtes et parts",
       "kuva": "boite-pleine",
-      "html": "Au début, chaque joueur a une boîte vide. On y réunit des parts en préparant des pizzas."
+      "html": "Au début de la partie, chaque joueur a une boîte vide dans laquelle il collecte des parts. Les parts se gagnent en préparant des pizzas."
     },
     {
       "otsikko": "Ingrédients",
       "kuva": "tours",
-      "html": "Les 55 pions colorés forment les 10 ingrédients. Les pions de même couleur se déplacent toujours ensemble, en une seule tour. <b>Le nombre de pions est la valeur de l’ingrédient.</b> Tu ne peux donc pas prendre un seul pion champignon : tous les champignons bougent en même temps."
+      "html": "Le jeu contient 55 pions d’ingrédients colorés qui forment les 10 ingrédients du jeu. Les ingrédients de la même couleur se manipulent toujours ensemble, <b>leur nombre forme donc la valeur de cet ingrédient.</b> Tu ne peux pas prendre un seul pion champignon marron : tous les pions champignons se déplacent en même temps."
     },
     {
       "otsikko": "Réserve et chaîne",
       "kuva": null,
-      "html": "Chaque ingrédient est toujours à sa place, soit dans la réserve, soit sur la chaîne. Seuls les ingrédients de la chaîne servent à préparer des pizzas. La valeur de chaque ingrédient est indiquée à sa place dans la réserve et sur les parts."
+      "html": "Les ingrédients sont toujours à leur place, soit dans la réserve, soit sur la chaîne. Seuls les ingrédients de la chaîne permettent de préparer des pizzas. Les nombres sont indiqués à la place de l’ingrédient dans la réserve et sur les parts de la boîte."
     },
     {
       "otsikko": "Cartes pizza",
       "kuva": null,
-      "html": "42 pizzas différentes, avec un, deux, trois ou quatre ingrédients. La valeur d’une pizza est la somme de ses ingrédients : de 1 à 10."
+      "html": "Le jeu contient 42 cartes pizza différentes. Les pizzas ont un, deux, trois ou quatre ingrédients. La valeur de chaque pizza est comprise entre 1 et 10."
     },
     {
       "otsikko": "Cartes singe",
       "kuva": null,
-      "html": "Elles apportent du hasard, des histoires et des émotions fortes. On en pioche une à la fin de son tour, si l’on a préparé au moins une pizza."
+      "html": "Les cartes singe apportent du hasard, des histoires et des émotions brûlantes, et elles développent la pensée mathématique des joueurs. On pioche une carte singe à la fin du tour si on a réussi à préparer au moins une pizza pendant son tour."
     },
     {
       "otsikko": "Balance des singes et poids",
       "kuva": null,
-      "html": "La balance au milieu du plateau et les 10 poids blancs aident les enfants à visualiser les déplacements. <b>Tu n’es pas obligé de les utiliser.</b>"
+      "html": "La balance des singes au milieu du plateau et les 10 poids blancs aident à déplacer les ingrédients entre la réserve et la chaîne. <b>Tu n’es pas obligé de les utiliser.</b>"
     }
   ],
   "taytteet_otsikko": "Les 10 ingrédients et leur valeur",
@@ -81,7 +81,7 @@
     "Mélange les cartes singe et pose-les en pioche sur la table."
   ],
   "vuoro_otsikko": "Déroulement d’un tour",
-  "vuoro": "Le dernier joueur à avoir mangé de la pizza commence. À ton tour, fais les étapes 1 à 3 dans l’ordre. Puis c’est au joueur suivant, dans le sens des aiguilles d’une montre.",
+  "vuoro": "Le joueur qui a mangé une pizza en dernier commence en lançant le dé. À ton tour, fais les étapes 1 à 3 dans l’ordre, puis le tour change. Le tour passe dans le sens des aiguilles d’une montre.",
   "vaiheet": [
     "Lancer le dé et déplacer les pions",
     "Préparer une pizza",
@@ -89,12 +89,12 @@
   ],
   "perusmuoto": "Ces règles sont celles du jeu de base. Les modes « Singes affamés » et « Pizzas secrètes » ne changent que quelques règles (page 4).",
   "siirto_otsikko": "1. Lancer le dé et déplacer les pions",
-  "siirto": "Lance le dé. <b>La valeur de la chaîne augmente du nombre indiqué par le dé.</b> Pour cela, déplace des ingrédients entre la réserve et la chaîne, toujours une tour entière à la fois. Il y a trois façons de le faire. Dans les exemples, le dé montre 3.",
+  "siirto": "Lance le dé. <b>Le dé détermine de combien la valeur des ingrédients de la chaîne augmente pendant le déplacement.</b> Les ingrédients se déplacent entre la réserve et la chaîne toujours par tour entière, et le déplacement peut se faire de trois manières différentes. Dans les exemples, le dé montre trois.",
   "tavat": [
     {
       "kirjain": "A",
       "otsikko": "Déplacement de base – « égal à »",
-      "html": "Mets sur la chaîne l’ingrédient qui a la valeur du dé.",
+      "html": "Mets sur la chaîne l’ingrédient qui correspond à la valeur du dé.",
       "kuvat": [
         "deplacement-a"
       ],
@@ -105,7 +105,7 @@
     {
       "kirjain": "B",
       "otsikko": "Déplacement somme – « on ajoute de petits ingrédients »",
-      "html": "Mets sur la chaîne des ingrédients plus petits que le dé, jusqu’à ce que leur somme soit égale au dé.",
+      "html": "Prends dans la réserve des ingrédients plus petits que la valeur du dé, jusqu’à ce que la cymbale de droite porte le bon nombre d’ingrédients.",
       "kuvat": [
         "deplacement-b"
       ],
@@ -116,7 +116,7 @@
     {
       "kirjain": "C",
       "otsikko": "Déplacement différence – « on retire des ingrédients »",
-      "html": "Mets sur la chaîne des ingrédients plus grands que le dé, et remets dans la réserve un ingrédient de la chaîne égal à la différence.",
+      "html": "Prends dans la réserve des ingrédients plus grands que la valeur du dé et retire de la chaîne un ingrédient égal à la différence.",
       "kuvat": [
         "deplacement-c1",
         "deplacement-c2",
@@ -132,11 +132,11 @@
   "huomautukset_otsikko": "Remarques",
   "huomautukset": [
     "Le déplacement de base (A) <b>ne se combine</b> avec aucun autre.",
-    "Dans le déplacement différence (C), tu ne retires qu’<b>un seul</b> ingrédient de la chaîne.",
+    "Dans le déplacement différence (C), tu ne peux retirer de la chaîne qu’<b>un seul</b> ingrédient.",
     "Les déplacements somme (B) et différence (C) peuvent se combiner. Exemple avec un 3 : la tomate (2) et la roquette (7) vont sur la chaîne, l’aubergine (6) retourne dans la réserve. 3 = (2 + 7) − 6"
   ],
   "vinkki_otsikko": "Astuce",
-  "vinkki": "Quand tu retires de la chaîne un ingrédient de grande valeur, tu peux apporter plusieurs petits ingrédients de la réserve.",
+  "vinkki": "Quand tu retires de la chaîne un ingrédient de grande valeur, tu peux prendre dans la réserve davantage de petits ingrédients.",
   "ei_siirtoa_otsikko": "Pas de déplacement ?",
   "ei_siirtoa": "Si tu ne trouves pas de déplacement, les autres peuvent t’aider. Si quelqu’un en trouve un, on le fait. Si personne n’en trouve, ton tour se termine : sans déplacement, pas de pizza.",
   "vaaka_otsikko": "La balance des singes",
@@ -151,38 +151,38 @@
   "pizza_otsikko": "2. Préparer une pizza",
   "pizza": "Les pizzas se préparent toujours avec les ingrédients de la chaîne.",
   "pizza_vaiheet": [
-    "<b>Utilise les ingrédients</b> : pose les ingrédients nécessaires sur la pizza.",
-    "<b>Gagne les parts</b> : mets dans ta boîte les parts des ingrédients de la pizza. Tu ne reçois pas une part que tu as déjà.",
-    "<b>Remets les ingrédients utilisés</b> dans la réserve, tout de suite.",
-    "<b>Pioche une nouvelle carte pizza</b> : la pizza préparée quitte le jeu et une nouvelle carte prend sa place sur le plateau. Tu peux la préparer tout de suite si ses ingrédients sont sur la chaîne."
+    "<b>Utilise les ingrédients</b> : place les ingrédients nécessaires sur les pizzas.",
+    "<b>Gagne les parts pour ta boîte</b> : tu gagnes dans ta boîte les parts correspondant aux ingrédients de la pizza préparée. Si tu as déjà un ou plusieurs ingrédients de la pizza dans ta boîte, tu ne reçois pas ces parts.",
+    "<b>Remets aussitôt les ingrédients utilisés dans la réserve.</b>",
+    "<b>Pioche une nouvelle pizza</b> : la pizza préparée quitte le jeu et une nouvelle prend sa place. Tu peux la préparer tout de suite si les bons ingrédients sont sur la chaîne."
   ],
   "pizza_saannot": [
-    "Tu peux préparer plusieurs pizzas pendant ton tour, s’il y a assez d’ingrédients sur la chaîne.",
-    "Chaque ingrédient ne sert qu’à <b>une seule pizza</b> par tour."
+    "Tu peux préparer plusieurs pizzas s’il y a assez d’ingrédients sur la chaîne pour toutes.",
+    "Un même ingrédient ne peut servir qu’à préparer <b>une seule pizza</b> par tour."
   ],
   "esimerkki_otsikko": "Exemple",
-  "esimerkki": "Sur la chaîne, il y a le jambon, l’olive, l’ananas et la crevette. Tu peux préparer deux pizzas : une pizza jambon et une pizza olive-ananas-crevette.",
+  "esimerkki": "Dans cet exemple, les ingrédients de la chaîne te permettent de préparer deux pizzas : le jambon, et olive-ananas-crevette.",
   "sydan_otsikko": "Pizza cœur",
-  "sydan": "Les ingrédients d’une pizza cœur valent 10 en tout. Elle te donne une part en plus, au choix. Tu la reconnais à ce symbole.",
-  "ei_pizzaa": "Si tu ne prépares aucune pizza, ton tour se termine et tu ne pioches pas de carte singe.",
+  "sydan": "Les ingrédients d’une pizza cœur valent 10 au total. Quand tu prépares une telle pizza, tu gagnes dans ta boîte une part supplémentaire de ton choix ! Tu reconnais les pizzas cœur à ce symbole :",
+  "ei_pizzaa": "Si tu ne prépares aucune pizza pendant ton tour, le tour se termine et passe au joueur suivant. Dans ce cas, tu ne pioches pas de carte singe.",
   "apina_otsikko": "3. Piocher une carte singe",
-  "apina": "Si tu as préparé au moins une pizza, pioche une carte singe à la fin de ton tour et fais ce qu’elle dit. Les cartes sont numérotées : leurs explications sont en page 5.",
+  "apina": "Si tu as réussi à préparer une ou plusieurs pizzas, pioche à la fin de ton tour une carte singe et suis son instruction. Les cartes et les instructions correspondantes sont numérotées : les explications sont à la page 5.",
   "erityis_otsikko": "Situations particulières sur la chaîne",
-  "erityis": "Quand la chaîne est presque pleine, ça devient palpitant : tu risques le gaspillage… ou, avec de la chance, une fête de la pizza !",
+  "erityis": "La tension monte quand la chaîne est presque pleine. Tu risques alors de provoquer du gaspillage — ou, dans le meilleur des cas, d’organiser une fête de la pizza !",
   "havikki_otsikko": "Gaspillage – des ingrédients quittent la chaîne",
-  "havikki": "Si le dé montre plus que la valeur totale des ingrédients de la réserve, aucun ingrédient ne va sur la chaîne. À la place, des ingrédients de la chaîne retournent dans la réserve, selon le nombre du dé.",
+  "havikki": "Il y a gaspillage si tu lances un nombre plus grand que la valeur totale des ingrédients de la réserve. Dans ce cas, aucun ingrédient n’est ajouté sur la chaîne : au contraire, des ingrédients sont retirés de la chaîne vers la réserve selon le nombre indiqué par le dé.",
   "havikki_lista": [
-    "On les retire avec les déplacements A, B et C.",
-    "Tu perds les parts de ta boîte qui correspondent aux ingrédients retirés.",
-    "Si tu n’as pas ces parts, tu ne perds rien."
+    "Les ingrédients se retirent à l’aide des déplacements A, B et C.",
+    "Tu perds de ta boîte les parts correspondant aux ingrédients retirés de la chaîne.",
+    "Si tu n’as pas ces parts dans ta boîte, tu ne les perds pas."
   ],
   "juhla_otsikko": "Fête de la pizza – un nouveau tour",
-  "juhla": "Si ton lancer remplit la chaîne, c’est la fête de la pizza ! Après ton tour, tu rejoues tout de suite.",
+  "juhla": "Si ton lancer remplit la chaîne, c’est la fête de la pizza ! Le joueur qui a organisé la fête, c’est-à-dire celui qui a lancé le dé, joue aussitôt un nouveau tour après le sien.",
   "valinnaiset_otsikko": "Règles optionnelles",
   "kaikille_otsikko": "Pizza Love pour tous",
-  "kaikille": "Avec seulement les pizzas à un ou deux ingrédients, on peut jouer ensemble dès 4–5 ans. Pour un jeu plus simple, laissez aussi les cartes singe de côté. Vous pouvez même inventer vos propres règles.",
+  "kaikille": "Avec seulement des pizzas à un et deux ingrédients, Pizza Love se joue déjà avec des enfants de 4 à 5 ans. Tu peux aussi simplifier le jeu en laissant les cartes singe de côté. La mécanique permet également d’inventer vos propres règles.",
   "hoyry_otsikko": "À toute vapeur – échanger des parts",
-  "hoyry": "De la tactique et de la vitesse en plus. Au début de ton tour, avant de lancer le dé, tu peux échanger des parts de ta boîte contre des parts qui te manquent : la valeur totale doit être la même. Les parts rendues retournent dans le tas. Utilisez cette règle quand vous connaissez bien le jeu de base.",
+  "hoyry": "Ajoute de la tactique et de la vitesse au jeu. Au début de ton tour, avant de lancer le dé, tu peux échanger des parts de ta boîte contre des parts qui te manquent : en additionnant la valeur des parts, tu peux échanger des parts de même valeur totale. Les parts cédées sont posées à côté des autres parts. Utilisez « à toute vapeur » quand le jeu de base est familier.",
   "hoyry_esimerkit": [
     {
       "lasku": "1 + 9 = 10",
@@ -228,7 +228,7 @@
       ],
       [
         "10 parts",
-        "Ça y est – la pizza préférée du singe !"
+        "Ça y est – la Pizza préférée du singe !"
       ]
     ],
     "huom": "Parfois, on ne peut préparer aucune pizza après le premier lancer. Vous pouvez alors continuer : relancez le dé et déplacez de nouveaux ingrédients."
@@ -323,58 +323,58 @@
         "jeu coopératif",
         "env. 10 min"
       ],
-      "tarina": "Les boîtes à pizza ont depuis toujours un problème qui leur brise le cœur : elles adorent les pizzas, mais ne savent pas les préparer ! Les singes, qui adorent eux aussi la pizza – à leur façon –, ont proposé une solution simple : une usine à pizza, où un système d’aspiration actionné par un soufflet transporte les ingrédients. À une petite condition… que les boîtes partagent avec eux leurs parts toutes chaudes et fondantes. Marché conclu ! Dans cette usine, chaque pizza compte. Vous croyez que remplir une boîte ensemble, c’est facile ? Pas si vite ! Attendre le ventre vide, c’est dur : si aucune nouvelle part n’arrive, vous mangez toutes vos parts. Ventre plein ou petit creux ? Ça dépend de vous…",
+      "tarina": "Les boîtes à pizza ont depuis toujours un problème qui leur brise le cœur : elles adorent les pizzas, mais elles ne savent pas les préparer ! Des singes ingénieux ont entendu parler du problème et ont proposé une solution simple : une usine à pizzas où un système d’aspiration transporte les ingrédients, actionné par des soufflets. À une petite condition : que les boîtes partagent avec les singes les parts brûlantes et juteuses des pizzas. Votre mission est de préparer les pizzas préférées des boîtes et de gagner des parts pour votre boîte commune. Mais attendre le ventre vide, c’est difficile : vous mangez toutes vos parts dès qu’il n’en arrive plus de nouvelles dans la boîte. Vos ventres seront-ils pleins ou resterez-vous sur votre faim ? Cela dépend de votre performance…",
       "osat": [
         {
           "otsikko": "Une boîte commune",
           "kuva": "boite-pleine",
-          "html": "Tous les joueurs remplissent ensemble une seule boîte. On y réunit des parts en préparant des pizzas."
+          "html": "Au début de la partie, les joueurs ont une seule boîte vide commune dans laquelle ils collectent des parts. Les parts se gagnent en préparant des pizzas. On gagne la partie en remplissant la boîte avec 10 parts différentes."
         },
         {
           "otsikko": "Ingrédients",
           "kuva": "tours",
-          "html": "Les 55 pions colorés forment les 10 ingrédients. Les pions de même couleur se déplacent toujours ensemble, en une seule tour. <b>Le nombre de pions est la valeur de l’ingrédient.</b> Tu ne peux donc pas prendre un seul pion champignon : tous les champignons bougent en même temps."
+          "html": "Le jeu contient 55 pions d’ingrédients colorés qui forment les 10 ingrédients du jeu. Les ingrédients de la même couleur se manipulent toujours ensemble, <b>leur nombre forme donc la valeur de cet ingrédient.</b> Tu ne peux pas prendre un seul pion champignon marron : tous les pions champignons se déplacent en même temps."
         },
         {
           "otsikko": "Réserve et chaîne",
           "kuva": null,
-          "html": "Chaque ingrédient est toujours à sa place, soit dans la réserve, soit sur la chaîne. Seuls les ingrédients de la chaîne servent à préparer des pizzas. La valeur de chaque ingrédient est indiquée à sa place dans la réserve et sur les parts."
+          "html": "Les ingrédients sont toujours à leur place, soit dans la réserve, soit sur la chaîne. Seuls les ingrédients de la chaîne permettent de préparer des pizzas. Les nombres sont indiqués à la place de l’ingrédient dans la réserve et sur les parts de la boîte."
         },
         {
           "otsikko": "Cartes pizza",
           "kuva": null,
-          "html": "On utilise seulement les 10 cartes pizza à un seul ingrédient. La valeur d’une pizza est celle de son ingrédient : de 1 à 10."
+          "html": "Le jeu utilise 10 cartes pizza à un seul ingrédient. La valeur d’une pizza est la valeur de son ingrédient : 1 à 10."
         },
         {
           "otsikko": "Cartes singe",
           "kuva": null,
-          "html": "On ne les utilise pas dans Singes affamés."
+          "html": "Les cartes singe ne sont pas utilisées dans le mode Singes affamés."
         },
         {
           "otsikko": "Balance des singes et poids",
           "kuva": null,
-          "html": "La balance au milieu du plateau et les 10 poids blancs aident les enfants à visualiser les déplacements. <b>Tu n’es pas obligé de les utiliser.</b>"
+          "html": "La balance des singes au milieu du plateau et les 10 poids blancs aident à déplacer les ingrédients entre la réserve et la chaîne. <b>Tu n’es pas obligé de les utiliser.</b>"
         }
       ],
       "valmistelut": [
-        "Empile les pions de chaque couleur en tours, à leur place dans la réserve.",
-        "Prenez une seule boîte, commune à tous, et videz-la. Mettez toutes les parts en tas, à portée de main.",
-        "Cherchez les 10 cartes pizza à un seul ingrédient et mélangez-les. Posez-en 4 sur le plateau, face visible. Les autres forment la pioche.",
+        "Mets les ingrédients à leur place dans la réserve du plateau.",
+        "Les joueurs prennent la boîte commune et la vident de ses parts. Posez les parts en un seul endroit, facile à atteindre.",
+        "Les Singes affamés se jouent avec des pizzas à un seul ingrédient. Cherchez 10 cartes pizza à un ingrédient et mélangez-les. Posez-en quatre sur le plateau, face pizza visible ; les autres forment la pioche.",
         "On n’utilise pas les cartes singe."
       ],
-      "vuoro": "Le dernier joueur à avoir mangé de la pizza commence. À son tour, un joueur lance le dé et déplace les ingrédients. Ensuite, vous préparez les pizzas ensemble. Puis le dé passe au joueur suivant, dans le sens des aiguilles d’une montre.",
+      "vuoro": "Le joueur qui a mangé une pizza en dernier commence en lançant le dé. Les joueurs lancent le dé à tour de rôle et cherchent ensemble à préparer des pizzas. Ensuite, celui qui lance le dé change. Le lancer passe dans le sens des aiguilles d’une montre.",
       "vaiheet": [
         "Lancer le dé et déplacer les pions",
-        "Préparer les pizzas ensemble"
+        "Préparer une pizza"
       ],
       "perusmuoto": "",
       "ei_siirtoa": "Si tu ne trouves pas de déplacement, les autres peuvent t’aider. Si quelqu’un en trouve un, on le fait. Si personne n’en trouve, le tour se termine.",
-      "pizza_otsikko": "2. Préparer les pizzas ensemble",
+      "pizza_otsikko": "2. Préparer une pizza",
       "pizza_vaiheet": [
         "<b>Utilisez l’ingrédient</b> : posez-le sur la pizza.",
-        "<b>Gagnez la part</b> : mettez la part de l’ingrédient dans la boîte commune.",
-        "<b>Remettez l’ingrédient</b> dans la réserve, tout de suite.",
-        "<b>Piochez une nouvelle carte pizza</b> : la pizza préparée quitte le jeu et une nouvelle carte prend sa place sur le plateau. Vous pouvez la préparer tout de suite si son ingrédient est sur la chaîne."
+        "<b>Gagnez la part</b> : mettez la part correspondant à l’ingrédient dans votre boîte commune.",
+        "<b>Remettez aussitôt l’ingrédient utilisé dans la réserve.</b>",
+        "<b>Piochez une nouvelle pizza</b> : la pizza préparée quitte le jeu et une nouvelle prend sa place. Vous pouvez la préparer tout de suite si le bon ingrédient est sur la chaîne."
       ],
       "pizza_saannot": [
         "Vous pouvez préparer plusieurs pizzas pendant un tour, s’il y a assez d’ingrédients sur la chaîne.",
@@ -388,13 +388,13 @@
           9
         ]
       ],
-      "ei_pizzaa": "Si vous ne préparez aucune pizza pendant un tour, la partie se termine."
+      "ei_pizzaa": "La partie se termine quand la boîte est pleine ou quand vous ne réussissez pas à préparer une pizza pendant le tour."
     },
     "secretes": {
       "title": "Pizzas secrètes – jeu de plateau Pizza Love® – règles du jeu",
       "h1": "Pizzas secrètes",
       "alaotsikko": "Jeu de plateau Pizza Love® · palpitant et stratégique",
-      "ingressi": "Prépare les pizzas du plateau et tes pizzas secrètes, et sois le premier à réunir 10 parts différentes dans ta boîte ! Personne ne sait quelles pizzas tu vas préparer.",
+      "ingressi": "Pizzas secrètes est une façon passionnante et stratégique de jouer à Pizza Love, car les autres ne savent pas quelles pizzas tu vas préparer. Remplis ta boîte avant les autres avec 10 parts différentes et tu gagnes !",
       "tiedot": [
         "2 à 4 joueurs",
         "dès 8 ans",
@@ -405,41 +405,41 @@
         {
           "otsikko": "Boîtes et parts",
           "kuva": "boite-pleine",
-          "html": "Au début, chaque joueur a une boîte vide. On y réunit des parts en préparant des pizzas."
+          "html": "Au début de la partie, chaque joueur a une boîte vide dans laquelle il collecte des parts. Les parts se gagnent en préparant des pizzas. Le premier joueur à remplir sa boîte avec 10 parts différentes gagne."
         },
         {
           "otsikko": "Ingrédients",
           "kuva": "tours",
-          "html": "Les 55 pions colorés forment les 10 ingrédients. Les pions de même couleur se déplacent toujours ensemble, en une seule tour. <b>Le nombre de pions est la valeur de l’ingrédient.</b> Tu ne peux donc pas prendre un seul pion champignon : tous les champignons bougent en même temps."
+          "html": "Le jeu contient 55 pions d’ingrédients colorés qui forment les 10 ingrédients du jeu. Les ingrédients de la même couleur se manipulent toujours ensemble, <b>leur nombre forme donc la valeur de cet ingrédient.</b> Tu ne peux pas prendre un seul pion champignon marron : tous les pions champignons se déplacent en même temps."
         },
         {
           "otsikko": "Réserve et chaîne",
           "kuva": null,
-          "html": "Chaque ingrédient est toujours à sa place, soit dans la réserve, soit sur la chaîne. Seuls les ingrédients de la chaîne servent à préparer des pizzas. La valeur de chaque ingrédient est indiquée à sa place dans la réserve et sur les parts."
+          "html": "Les ingrédients sont toujours à leur place, soit dans la réserve, soit sur la chaîne. Seuls les ingrédients de la chaîne permettent de préparer des pizzas. Les nombres sont indiqués à la place de l’ingrédient dans la réserve et sur les parts de la boîte."
         },
         {
           "otsikko": "Cartes pizza",
           "kuva": null,
-          "html": "42 pizzas différentes, avec un, deux, trois ou quatre ingrédients. La valeur d’une pizza est la somme de ses ingrédients : de 1 à 10. Chaque joueur a aussi deux pizzas secrètes dans sa main."
+          "html": "Le jeu contient 42 cartes pizza différentes. Les pizzas ont un, deux, trois ou quatre ingrédients. La valeur de chaque pizza est comprise entre 1 et 10. Chaque joueur a en plus deux pizzas secrètes en main."
         },
         {
           "otsikko": "Cartes singe",
           "kuva": null,
-          "html": "Elles apportent du hasard, des histoires et des émotions fortes. On en pioche une à la fin de son tour, si l’on a préparé au moins une pizza."
+          "html": "Les cartes singe apportent du hasard, des histoires et des émotions brûlantes, et elles développent la pensée mathématique des joueurs. On pioche une carte singe si on a préparé au moins une pizza au début de son tour."
         },
         {
           "otsikko": "Balance des singes et poids",
           "kuva": null,
-          "html": "La balance au milieu du plateau et les 10 poids blancs aident les enfants à visualiser les déplacements. <b>Tu n’es pas obligé de les utiliser.</b>"
+          "html": "La balance des singes au milieu du plateau et les 10 poids blancs aident à déplacer les ingrédients entre la réserve et la chaîne. <b>Tu n’es pas obligé de les utiliser.</b>"
         }
       ],
       "valmistelut": [
-        "Empile les pions de chaque couleur en tours, à leur place dans la réserve.",
-        "Chaque joueur prend une boîte et la vide. Mets toutes les parts en tas, à portée de main.",
-        "Mélange toutes les cartes pizza. Pose-en 4 sur le plateau, face visible, et donne 2 pizzas secrètes à chaque joueur. Tu peux regarder les tiennes, mais mieux vaut ne pas les montrer. Les autres forment la pioche.",
+        "Mets les ingrédients à leur place dans la réserve du plateau.",
+        "Chaque joueur prend sa propre boîte et la vide de ses parts. Posez les parts en un seul endroit, facile à atteindre.",
+        "Mélange toutes les cartes pizza. Pose quatre cartes sur le plateau, face pizza visible, et distribue deux pizzas secrètes à chaque joueur. Chacun peut regarder les siennes, mais il vaut mieux ne pas les montrer. Les autres cartes restent sur la table comme pioche.",
         "Mélange les cartes singe et pose-les en pioche sur la table."
       ],
-      "vuoro": "Le dernier joueur à avoir mangé de la pizza commence en lançant le dé. À ton tour, fais les étapes 1 à 3 dans l’ordre. Puis c’est au joueur suivant, dans le sens des aiguilles d’une montre.",
+      "vuoro": "Le joueur qui a mangé une pizza en dernier commence en lançant le dé. À ton tour, fais les étapes 1 à 3 dans l’ordre, puis le tour change. Le tour passe dans le sens des aiguilles d’une montre.",
       "vaiheet": [
         "Préparer une pizza",
         "Piocher une carte singe",
@@ -449,14 +449,14 @@
       "pizza_otsikko": "1. Préparer une pizza",
       "pizza": "Au début de ton tour, prépare des pizzas avec les ingrédients de la chaîne : les pizzas du plateau ou tes pizzas secrètes.",
       "pizza_vaiheet": [
-        "<b>Utilise les ingrédients</b> : pose les ingrédients nécessaires sur la pizza.",
-        "<b>Gagne les parts</b> : mets dans ta boîte les parts des ingrédients de la pizza. Tu ne reçois pas une part que tu as déjà.",
-        "<b>Remets les ingrédients utilisés</b> dans la réserve, tout de suite.",
-        "<b>Pioche une nouvelle carte pizza</b> : la pizza préparée quitte le jeu et une nouvelle carte prend sa place, sur le plateau ou dans ta main. Tu peux la préparer tout de suite si ses ingrédients sont sur la chaîne."
+        "<b>Utilise les ingrédients</b> : place les ingrédients nécessaires sur les pizzas.",
+        "<b>Gagne les parts pour ta boîte</b> : tu gagnes dans ta boîte les parts correspondant aux ingrédients de la pizza préparée. Si tu as déjà un ou plusieurs ingrédients de la pizza dans ta boîte, tu ne reçois pas ces parts.",
+        "<b>Remets aussitôt les ingrédients utilisés dans la réserve.</b>",
+        "<b>Pioche une nouvelle pizza</b> : retire du jeu les pizzas préparées et pioche de nouvelles pizzas, sur le plateau ou en main. Tu peux les préparer tout de suite si les bons ingrédients sont sur la chaîne."
       ],
-      "ei_pizzaa": "Si tu ne prépares aucune pizza au début de ton tour, lance le dé et déplace des ingrédients, puis c’est au joueur suivant.",
+      "ei_pizzaa": "Si tu ne prépares aucune pizza au début de ton tour, lance le dé et déplace des ingrédients sur la chaîne. Ensuite, le tour passe au joueur suivant.",
       "apina_otsikko": "2. Piocher une carte singe",
-      "apina": "Si tu as préparé au moins une pizza, pioche une carte singe et fais ce qu’elle dit. Après la carte singe, tu ne prépares plus de pizza pendant ce tour. Les cartes sont expliquées en page 5.",
+      "apina": "Si tu as réussi à préparer au moins une pizza, pioche une carte singe et suis son instruction. Après avoir pioché une carte singe, tu ne peux plus préparer de nouvelles pizzas pendant le même tour. Les cartes sont expliquées à la page 5.",
       "siirto_otsikko": "3. Lancer le dé et déplacer les pions",
       "siirto": "Pour finir ton tour, lance le dé. <b>La valeur de la chaîne augmente du nombre indiqué par le dé.</b> Pour cela, déplace des ingrédients entre la réserve et la chaîne, toujours une tour entière à la fois. Il y a trois façons de le faire. Dans les exemples, le dé montre 3.",
       "kaikille": "Pour un jeu plus simple, laissez les cartes singe de côté. Vous pouvez même inventer vos propres règles.",
