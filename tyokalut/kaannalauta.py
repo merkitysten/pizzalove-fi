@@ -32,12 +32,15 @@ kulu on mitattava eika arvattava.
 LAHTEET
   sisalto/lautasaannot-fi.json  suomi: peruskentat PAINETUN pitkan ohjeen
                                 suomenkielisilta sivuilta (2-8, 9.12.2026),
-                                guide lukitusta pikaohjeesta.
-                                ⚠️ kirjaset on YHA ranskasta tullutta
-                                takaisinkaannosta, vaikka vihkosilla on oma
-                                suomenkielinen alkuperaisteksti (Nalkaiset
-                                apinat s. 2-6, Salatut pizzat s. 2-8)
+                                guide lukitusta pikaohjeesta, kirjaset
+                                painetuista vihkosista (Nalkaiset apinat
+                                s. 2-6, Salatut pizzat s. 2-8, 9.12.2026).
+                                ⚠️ Vihkosten jaetut lohkot otetaan PITKASTA
+                                ohjeesta, jotta kolmatta sanamuotoa ei synny;
+                                secretes perii tarinan perussaannoista
   sisalto/lautasaannot-en.json  englanti painetun pitkan ohjeen sivuilta 16-22
+                                ja vihkosten englanninkielisilta sivuilta
+                                (12-16 ja 16-22)
   sisalto/apinakortit-{fi,en}.json  samat kortit kuin sivulla ja laatikon lapulla
   sisalto/SANASTO.md            «Lautapelin sanasto» (en-sarake) + kieltolista
 
