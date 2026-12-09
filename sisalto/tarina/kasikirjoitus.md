@@ -590,7 +590,7 @@ Loota katsoi valoa silmät loistaen.
 
 Loota avasi kantensa, kauhaisi valoa sisäänsä ja painoi kannen kiinni. KLOPS!
 
-Sitten se kipitti häkkinsä perälle tyhjän sienihyllyn eteen ja raotti kantta varovasti.
+Sitten se kipitti häkkinsä perälle tyhjän hyllyn eteen ja raotti kantta varovasti.
 
 Laatikossa oli kuitenkin pilkkopimeää.
 
