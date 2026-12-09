@@ -765,13 +765,38 @@ function otsikkoOsa(l) {
      100 px soittimen näkyessä. ⛔ Ei omaa kytkinriviä: rivi joka on
      tyhjä aina kun mitään ei soi, on hukattua tilaa juuri siinä
      kohdassa jossa luukku alkaa. */
-  var palkki = document.createElement('div');
-  palkki.className = 'ylapalkki';
-  palkki.appendChild(soitinOsa());
-  palkki.appendChild(saatimetOsa());
-  s.appendChild(palkki); s.appendChild(h);
+  /* ⚠️ RUUTUTILASSA PALKKI EI SYNNY TÄÄLLÄ (ks. `palkkiOsa`): koko
+     `otsikkoOsa` menee ruutuun 1, ja palkki kuuluu karusellin kehykseen
+     jotta se näkyy joka ruudussa. */
+  if (!ruututila()) s.appendChild(palkkiOsa(false));
+  s.appendChild(h);
   kaari.appendChild(s);
   return kaari;
+}
+
+/* ⚠️ PALKKI ON OMA FUNKTIONSA, KOSKA SE SYNTYY KAHTEEN ERI PAIKKAAN
+   (Marko 9.12.2026, puhelimella: «tulee ruutu, jossa kuuluu ääni, mutta ei
+   näy kuvaa tai soitinta tai mitään. Pelkkä jatka-nappi.»). Palkki syntyi
+   `otsikkoOsa`ssa, ja ruututilassa `otsikkoOsa` menee kokonaan ruutuun 1 —
+   eli soitin ja Ääni/Teksti-kytkimet olivat olemassa yhdessä ruudussa
+   24:stä. Vieritettävässä näkymässä palkki pysyy tasan siellä missä se on
+   aina ollut, otsikon yläpuolella; ruututilassa `ruudutAlusta` tekee sen
+   kehykseen, `.rata`n yläpuolelle, jossa se on saman verran otsikon
+   yläpuolella mutta ei liiku ruutujen mukana.
+   📐 Mitattu 390×844 kuuntelutilassa: Jatko-osio oli 84 px korkea ja
+   sisälsi pelkän «Jatka»-napin. Teksti on kuuntelutilassa piilossa, joten
+   ilman palkkia osiossa ei ollut yhtään näkyvää asiaa.
+   ⚠️ TÄMÄ ON YHÄ SE YKSI PALKKI (P73), EI PALKKI PER RUUTU. Siksi
+   `otsikkoOsa` jättää sen pois juuri silloin kun `ruudutAlusta` tekee sen:
+   ⛔ kahta palkkia ei saa olla yhtä aikaa, koska kahden eri kappaleen
+   pitäminen samassa tahdissa (toisto, aika, kytkimien tila) on juuri se
+   vika jota kukaan ei huomaa ruudulta. */
+function palkkiOsa(kehys) {
+  var palkki = document.createElement('div');
+  palkki.className = 'ylapalkki' + (kehys ? ' ylapalkki--kehys' : '');
+  palkki.appendChild(soitinOsa());
+  palkki.appendChild(saatimetOsa());
+  return palkki;
 }
 
 /* Putki: tarina → lapsen vuoro → tarina. Yksi vaihe kerrallaan, ja
@@ -966,7 +991,11 @@ function ruudutAlusta(l) {
              /* P72: osio nimella, jotta koukku ja lisatehtava loytavat
                 Jatko-osion eivatka luo uutta. `kohde` on se osio johon
                 sisalto juuri nyt kirjoitetaan (ks. `virta`). */
-             osiot: {}, kohde: 'alku', lahtoAjastin: null };
+             osiot: {}, kohde: 'alku', lahtoAjastin: null,
+             /* P72 kohta 4 + Marko 9.12.2026: tosi silloin kun seuraavan
+                osion syntyminen johtuu lapsen omasta napautuksesta (ks.
+                `ruutuUusi`). Kuluu kerralla pois. */
+             lapsiPainoi: false };
 
   /* ⚠️ KAKSI ELEMENTTIÄ, EI YHTÄ. `.rata` on ikkuna (leveys 100 %,
      `overflow:hidden`) ja `.raita` on sen sisällä liikkuva nauha, joka
@@ -981,6 +1010,11 @@ function ruudutAlusta(l) {
   rata.appendChild(raita);
   ruudut.rata = rata;
   ruudut.raita = raita;
+  /* Yksi palkki, ja ruututilassa se on kehyksessä eikä ruudussa (ks.
+     `palkkiOsa`). ⚠️ ENNEN `rata`A: palkki on karusellin yläpuolella niin
+     kuin se on vieritettävässä näkymässä otsikon yläpuolella, ja koska
+     vieritys on arkin eikä ruudun, se pysyy paikallaan ruutua vaihtaessa. */
+  sisus.appendChild(palkkiOsa(true));
   sisus.appendChild(rata);
 
   var rivi = document.createElement('nav');
@@ -1079,7 +1113,39 @@ function ruutuUusi(nimi) {
      📐 Samalla taman osion aanet jaavat odottamaan (`ruutuSiirry`):
      ilman sita Jatko-osion kertoja alkaisi puhua Tehtava-osion paalla —
      sama vika kuin P70:ssa, mutta eri syysta. */
-  if (i > 0) lisaaJatkaNappi(ruudut.lista[i - 1]);
+  /* ⚠️ LAPSEN OMA NAPPI VIE SUORAAN ETEENPÄIN (Marko 9.12.2026: «Yksi
+     nappi: vie suoraan eteenpäin»). Tämä EI riko yllä olevaa kieltoa:
+     kielletty on AUTOMAATTINEN siirto, jossa «näkymä vaihtui lapsen alta».
+     Tässä lapsi juuri painoi tehtävän «Jatka»-nappia, ja siirto on sen
+     napin vastaus — ei tapahtuma jota hän ei pyytänyt.
+     🔴 ILMAN TÄTÄ LAPSI NÄKI SAMAN KUITTAUKSEN KAHDESTI: tehtävän oma
+     «Jatka» kuittasi tuloksen, ja perään ilmestyi toinen «Jatka» joka
+     vasta siirsi karusellia. Marko puhelimella: «Tässä tuli pari kertaa
+     tuo lähes sama ruutu, että sienet riittivät.»
+     ⚠️ ALKU → TEHTÄVÄ JÄÄ NAPIN TAAKSE, EIKÄ SE OLE EPÄJOHDONMUKAISUUS.
+     Tehtävä-osio syntyy luukun avautuessa ilman että lapsi painoi mitään,
+     joten siihen siirtyminen olisi juuri se automaattinen siirto jonka
+     P72 kohta 4 kieltää. Lippu on siksi lapsen napautuksen lippu eikä
+     «onko seuraava osio» -lippu.
+     📐 Tarkistettu 9.12.2026, että `vuoroValmis` saavutetaan aina
+     napautuksesta: tehtävien kuusi suoraa `valmis()`-kutsua
+     (`tehtavat.js` 848, 922, 1573, 2251, 2781, 3878) ovat kaikki
+     click-käsittelijän sisällä, ja `ohita()` tulee varmistuskortin
+     napista.
+     ⛔ Älä siirrä tätä `ruutuSiirry`-kutsua sisällön rakentamisen jälkeen
+     «varmuuden vuoksi»: osio on jo `ruudut.lista`ssa ja `auki` on
+     asetettu, eikä `ruutuSiirry` rakenna sisältöä, joten rekursiota ei
+     ole. Sisältö kirjoittuu heti perään samassa tahdissa, ja koska osio on
+     silloin nykyinen, `osioAani` soittaa kertojan siinä osiossa jota lapsi
+     katsoo — juuri niin kuin kohta 5 vaatii. */
+  if (i > 0) {
+    if (ruudut.lapsiPainoi) {
+      ruudut.lapsiPainoi = false;
+      ruutuSiirry(i);
+    } else {
+      lisaaJatkaNappi(ruudut.lista[i - 1]);
+    }
+  }
   paivitaNuolet();
   return s;
 }
@@ -2143,6 +2209,9 @@ function vuoroValmis(kaari, kuittaus, teko) {
   // juuri siinä kohdassa, jossa lapsi teki kaiken oikein.
   if (!nyky) return;
   if (kaari.classList.contains('vuoro--tehty')) return;
+  /* Lapsen napautus päätti vuoron, joten ruututilassa seuraava osio saa
+     tulla heti näkyviin (ks. `ruutuUusi`). */
+  if (ruudut) ruudut.lapsiPainoi = true;
   tiivistaVuoro(kaari, kuittaus, teko);
   jatkaVuorosta();
 }
@@ -3774,6 +3843,14 @@ function koeAjo() {
           'osion «Jatka»-nappia ei mitattu kertaakaan (P72 kohta 4)');
     if (ruudut) vaite(kertojaLahdeMitattu,
           'kertojan lahdetta ei mitattu kertaakaan (P72: soitaNykyinen)');
+    if (ruudut) vaite(yksiNappiMitattu,
+          'Tehtava-osion «Jatka»-napin puuttumista ei mitattu kertaakaan — '
+          + 'syntyiko Jatko-osio lainkaan? (yksi nappi, 9.12.2026)');
+    if (ruudut) vaite(palkkiKehysMitattu,
+          'ylapalkin paikkaa karusellissa ei mitattu kertaakaan');
+    if (ruudut) vaite(palkkiMuuallaMitattu,
+          'ylapalkkia ei mitattu kertaakaan muualla kuin ruudussa 1 — '
+          + 'juuri siella se katosi (9.12.2026)');
     vaite(palkkiMitattu, 'yläpalkin mittoja ei mitattu kertaakaan (P73)');
   /* ⚠️ KOLME «EI MITATTU KERTAAKAAN» -VAITETTA. Jokainen ylla oleva
      vartija on ehdollinen (ruututila, palautekentta, sailytettava tuotos),
@@ -4626,6 +4703,9 @@ function koeAjo() {
   var lisaMitattu = false;
   var jatkaMitattu = false;
   var osioJatkaMitattu = false;   // P72: osion oma «Jatka» (ei muutoshetken)
+  var yksiNappiMitattu = false;   // 9.12.2026: Tehtava-osiossa EI omaa «Jatka»a
+  var palkkiKehysMitattu = false; // 9.12.2026: palkki karusellin kehyksessa
+  var palkkiMuuallaMitattu = false; // ...ja nakyvissa muussa kuin ruudussa 1
   var kertojaLahdeMitattu = false; // P72: mista soitaNykyinen etsii raidan
   var palkkiMitattu = false;      // P73: ylapalkin mitat avatusta luukusta
   var asetteluMitattu = false;    // P76 kohta 3: kortin sisareuna
@@ -5182,6 +5262,73 @@ function koeAjo() {
     luukku7Kesken = null;
   }
 
+  /* ⚠️ RUUTUTILAN RUNKO MITATAAN JOKA ASKELEELLA, EI VAIN JATKA-NAPIN
+     KOHDALLA. Molemmat alla olevat viat olivat sellaisia, etta kavelija
+     kavi luukun lapi vihreana ja Marko naki ne puhelimella ensimmaisella
+     silmayksella. Ne eivat olleet sisaltovirheita vaan runkovirheita:
+     vaara elementti vaarassa sailiossa.
+     ⛔ Ala siirra naita `osioNyt.jatka`-haaran sisaan: se haara ajetaan
+     vain silloin kun osiossa ON Jatka-nappi, ja kumpikin naista mittaa
+     nimenomaan tilaa jossa nappia ei ole tai ei pida olla. */
+  function ruututilanRunko(paiva) {
+    if (!ruudut) return;
+
+    /* ⚠️ YKSI NAPPI, EI KAHTA (Marko 9.12.2026: «Yksi nappi: vie suoraan
+       eteenpain»). Tehtavan oma «Jatka» kuittaa tuloksen JA siirtaa
+       karusellia, joten Tehtava-osioon ei saa jaada toista «Jatka»a.
+       🔴 NAIN SE NAKYI: lapsi painoi Jatkaa, kuittaus tiivistyi, ja
+       perakkain tuli kaksi lahes samanlaista ruutua.
+       📐 Mitattu 390x844 ennen korjausta: Tehtava-osio 661 px -> 335 px
+       samalla sisallolla, ja osion alimpana toinen «Jatka».
+       ⚠️ MITTAUS VASTA KUN SEURAAVA OSIO ON AUKI. Ennen sita napin
+       puuttuminen ei kerro mitaan — nappi syntyy vasta kun seuraava osio
+       syntyy, eli vaite olisi vihrea myos rikkinaisesta koodista. */
+    var teht = ruudut.osiot.tehtava;
+    if (teht && ruudut.auki > ruudut.lista.indexOf(teht)) {
+      yksiNappiMitattu = true;
+      vaite(!teht.jatka && !teht.el.querySelector('.ruutu__jatka'),
+            'luukku ' + paiva + ': Tehtava-osiossa on oma «Jatka»-nappi, '
+            + 'vaikka tehtavan oma nappi vie jo eteenpain — lapsi nakee '
+            + 'saman kuittauksen kahdesti');
+    }
+
+    /* ⚠️ PALKKI ON KARUSELLIN KEHYKSESSA, EI RUUDUN SISALLA (Marko
+       9.12.2026 puhelimella: «tulee ruutu, jossa kuuluu aani, mutta ei nay
+       kuvaa tai soitinta tai mitaan. Pelkka jatka-nappi.»).
+       🔴 JUURISYY OLI SAILIO EIKA TYYLI: palkki syntyi `otsikkoOsa`ssa, ja
+       ruututilassa koko `otsikkoOsa` menee ruutuun 1 — eli soitin ja
+       Aani/Teksti-kytkimet olivat olemassa yhdessa ruudussa 24:sta, ja
+       muissa romahtaneen ruudun sisalla (`height:0`).
+       📐 Mitattu 390x844 kuuntelutilassa: Jatko-osio oli 84 px korkea ja
+       sisalsi pelkan «Jatka»-napin. */
+    var palkit = sisus.querySelectorAll('.ylapalkki');
+    palkkiKehysMitattu = true;
+    vaite(palkit.length === 1,
+          'luukku ' + paiva + ': ylapalkkeja on ' + palkit.length
+          + ', pitaa olla tasan yksi (P73: soitin ja kytkimet samassa '
+          + 'palkissa, ja se palkki on yksi)');
+    vaite(!sisus.querySelector('.rata .ylapalkki'),
+          'luukku ' + paiva + ': ylapalkki on radan sisalla eli ruudussa — '
+          + 'silloin se katoaa kaikista muista ruuduista');
+    /* 🔴 JA TOINEN PUOLIKAS: PALKIN PITAA NAKYA MYOS MUUALLA KUIN
+       RUUDUSSA 1. Pelkka «ei radan sisalla» olisi vihrea myos silloin kun
+       palkki on kehyksessa mutta nollakorkuinen tai piilossa, ja juuri
+       nakymattomyys oli se mita Marko naki. */
+    if (ruudut.nyt > 0 && palkit.length) {
+      var pr = palkit[0].getBoundingClientRect();
+      palkkiMuuallaMitattu = true;
+      vaite(pr.width > 0 && pr.height > 0,
+            'luukku ' + paiva + ': ylapalkki on 0-kokoinen ruudussa '
+            + ruudut.nyt + ' (' + Math.round(pr.width) + 'x'
+            + Math.round(pr.height) + ' px)');
+      vaite(pr.bottom <= Math.ceil(ruudut.rata.getBoundingClientRect().top),
+            'luukku ' + paiva + ': ylapalkki ei ole radan ylapuolella '
+            + '(palkin alareuna ' + Math.round(pr.bottom) + ' px, radan '
+            + 'ylareuna ' + Math.round(ruudut.rata.getBoundingClientRect().top)
+            + ' px)');
+    }
+  }
+
   function toimi(paiva, askel, valmis) {
     /* ⚠️ PYSAHDYS ENNEN KOETTUA: `koettu` paastaa luukun lapi heti, joten
        taman jalkeen ei olisi mitaan nakyvissa. Ja `valmis`ia EI kutsuta —
@@ -5201,6 +5348,7 @@ function koeAjo() {
     /* Luukun 7 loppu mitataan ENNEN ketjua: «Jatka» voittaa sen ketjussa
        heti kun vuoro on tehty. Tama ei kuluta askelta eika ohita mitaan. */
     luukku7Lopetus(paiva);
+    ruututilanRunko(paiva);
     /* ⚠️ RUUTUTILASSA KAVELIJA PAINAA «JATKA» KUTEN LAPSI (P72 kohta 4).
        🔴 TASSA EI OLLUT MITAAN 7.12.2026 ASTI, KOSKA P60:SSA NAKYMA
        SIIRTYI ITSESTAAN. P72 poisti automaattisen siirron — ja kavelija

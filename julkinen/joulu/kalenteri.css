@@ -2528,6 +2528,13 @@ button,input,select,textarea{font-family:inherit}
 .arkki--ruudut .ruutu__sisus{padding:0 22px 10px}
 .arkki--ruudut .ruutu--alku .ruutu__sisus{padding:0 0 10px}
 .arkki--ruudut .sisus{padding:6px 22px 0}
+/* ⚠️ KEHYKSEN PALKKI TARVITSEE OMAN PEHMUSTEEN. Kehyksessä palkki on
+   `#arkkiSisus`in lapsi, ja sen pehmuste on ruututilassa `0 0 4px` — ruudun
+   oma `.sisus` on `6px 22px 0`. Ilman tätä palkki venyi reunasta reunaan,
+   eli kytkimet olivat eri kohdassa kuin kaikki muu luukun sisältö.
+   ⛔ Ei rakenteellista valitsinta (`.arkki--ruudut > #arkkiSisus >`): oma
+   luokka kertoo tarkoituksen eikä hajoa jos kehyksen rakenne muuttuu. */
+.ylapalkki--kehys{padding:6px 22px 0}
 .arkki--ruudut .vuoro{margin-top:12px}
 .arkki--ruudut .tarina{margin-top:10px}
 

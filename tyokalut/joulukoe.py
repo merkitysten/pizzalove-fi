@@ -921,9 +921,10 @@ MUTAATIOT = [
     ('P73: soitin omalle rivilleen (kytkinrivi palaa)',
      'kalenteri.js',
      '  palkki.appendChild(soitinOsa());\n  palkki.appendChild(saatimetOsa());'
-     '\n  s.appendChild(palkki); s.appendChild(h);',
-     '  palkki.appendChild(saatimetOsa());'
-     '\n  s.appendChild(palkki); s.appendChild(soitinOsa()); s.appendChild(h);'),
+     '\n  return palkki;',
+     "  var oma = document.createElement('div');\n  oma.style.width = '100%';"
+     '\n  oma.appendChild(soitinOsa());\n  palkki.appendChild(oma);'
+     '\n  palkki.appendChild(saatimetOsa());\n  return palkki;'),
 
     ('P73: ylapalkin nappi kutistuu tilan saastamiseksi',
      'kalenteri.css',
@@ -947,17 +948,59 @@ MUTAATIOT = [
     # Jatka-nappi. Marko 7.12.2026 klo 7.16-7.46. ⚠️ JOKAINEN NAISTA
     # AJETAAN `koe=1&ruudut=1`, koska vieritettava nakyma ei tunne osioita
     # lainkaan — oletuskyselylla mutaatio menisi lapi aina.
+    # ⚠️ NAMA KAKSI ANKKUROITIIN UUDELLEEN 9.12.2026: `ruutuUusi`n haara
+    #    jakautui kahtia, kun lapsen oma napautus alkoi vieda suoraan
+    #    eteenpain. Vanha ankkuri `if (i > 0) lisaaJatkaNappi(...)` ei ole
+    #    enaa olemassa, ja ilman uudelleenankkurointia molemmat mutaatiot
+    #    olisivat kaatuneet «ankkuri ei osu» -virheeseen — eli vartija olisi
+    #    ollut hiljaa juuri siita kohdasta jota muutin.
     ('P72: osion «Jatka»-nappi puuttuu',
      'kalenteri.js',
-     '  if (i > 0) lisaaJatkaNappi(ruudut.lista[i - 1]);',
-     '  if (i > 9999) lisaaJatkaNappi(ruudut.lista[i - 1]);',
+     '      lisaaJatkaNappi(ruudut.lista[i - 1]);',
+     '      void 0;  // nappi pois',
      'koe=1&ruudut=1'),
 
-    ('P72: nakyma siirtyy itsestaan seuraavaan osioon',
+    # Automaattinen siirto on yha kielletty (P72 kohta 4). Ero vanhaan on,
+    # etta kielto koskee nyt siirtoa JOTA LAPSI EI PYYTANYT: `if (true)`
+    # siirtaa myos Alku -> Tehtava, joka syntyy luukun avautuessa.
+    ('P72: nakyma siirtyy itsestaan, vaikka lapsi ei painanut',
      'kalenteri.js',
-     '  if (i > 0) lisaaJatkaNappi(ruudut.lista[i - 1]);\n  paivitaNuolet();',
-     '  if (i > 0) lisaaJatkaNappi(ruudut.lista[i - 1]);\n  ruutuSiirry(i);'
-     '\n  paivitaNuolet();',
+     '    if (ruudut.lapsiPainoi) {',
+     '    if (true) {',
+     'koe=1&ruudut=1'),
+
+    # 🔴 TAMA ON SE VIKA JONKA MARKO NAKI 9.12.2026: tehtavan oma «Jatka»
+    #    kuittasi tuloksen, ja perassa oli toinen «Jatka» joka vasta siirsi
+    #    karusellia. `if (false)` palauttaa tasan sen tilan.
+    ('9.12.2026: Tehtava-osioon jaa toinen «Jatka»-nappi',
+     'kalenteri.js',
+     '    if (ruudut.lapsiPainoi) {',
+     '    if (false) {',
+     'koe=1&ruudut=1'),
+
+    # 🔴 JA TOINEN MARKON VIKA: palkki jai ruutuun 1, eli 23 ruudussa
+    #    24:sta ei ollut soitinta eika kytkimia. Kuuntelutilassa osio oli
+    #    84 px korkea ja sisalsi pelkan «Jatka»-napin.
+    ('9.12.2026: soitinpalkki jaa ruutuun 1, ei karusellin kehykseen',
+     'kalenteri.js',
+     '  sisus.appendChild(palkkiOsa(true));\n  sisus.appendChild(rata);',
+     '  sisus.appendChild(rata);',
+     'koe=1&ruudut=1'),
+
+    # ⛔ Kahta palkkia ei saa olla yhta aikaa (P73): kahden kappaleen
+    #    pitaminen samassa tahdissa on vika jota kukaan ei huomaa ruudulta.
+    ('9.12.2026: palkki syntyy kahteen paikkaan yhta aikaa',
+     'kalenteri.js',
+     '  if (!ruututila()) s.appendChild(palkkiOsa(false));',
+     '  s.appendChild(palkkiOsa(false));',
+     'koe=1&ruudut=1'),
+
+    # Kehyksen palkki tarvitsee oman pehmusteensa, koska se on
+    # `#arkkiSisus`in lapsi (`0 0 4px`) eika ruudun `.sisus`in (`6px 22px`).
+    ('9.12.2026: kehyksen palkki venyy reunasta reunaan',
+     'kalenteri.css',
+     '.ylapalkki--kehys{padding:6px 22px 0}',
+     '.ylapalkki--kehys{padding:0}',
      'koe=1&ruudut=1'),
 
     ('P72: tulevat pisteet eivat ole lukossa',
