@@ -160,3 +160,55 @@ hiljaisia (P36). Alun ennuste `tehtava-09-1` säilyy ennallaan.
 - **Ohjeteksti «Anna sienet pizzoille.»** (`tehtavat.json`, luukku 9 `ohje`) on edelleen
   vanhasta tehtävästä ja näkyy kortin otsikkorivinä molemmissa vaiheissa. Jätettiin
   ennalleen, koska P86 ei sitä mainitse ja se on julkisen luukun kanssa yhteinen.
+
+---
+
+## 10 · Markon puhelintesti 9.12.2026 klo 9.13–9.14 ja sen korjaus
+
+Marko testasi molemmat linkit puhelimella. Tehtävä itsessään toimi — *«Sienitehtävä
+itsessään toimi nyt paremmin, jopa ihan hyvin»* — mutta yksi vika löytyi:
+
+> «Tulosruutu meni liian nopeasti sen jälkeen kun oli sienet laitettu pizzojen päälle
+> (molemmissa versioissa).»
+
+**Syy oli `setTimeout(valmis, 1600)` `pizzalle()`:n lopussa.** Lapsen oma lasku
+`15 : 3 = 5` syntyy ruudulle juuri sillä sekunnilla, jona vuoro tiivistyy
+kuittaukseksi. Teon tulos ehti näkyä vilaukselta — eli täsmälleen se vika, jonka
+**P57 kohta 2** on jo kerran ratkaissut holvissa: *«lopputulos jää, kunnes lapsi itse
+jatkaa»*, ja saman päätöksen lopussa lukee *«Tarkista sama kaikista tehtävistä, joissa
+lopputulos näytetään ja sitten jatketaan ajastimella»*. Tämä tehtävä oli uusi eikä siis
+ollut tuossa tarkistuksessa mukana.
+
+Korjaus on sama kuin holvissa ja säkeissä: **ajastin pois, «Jatka»-nappi lopputuloksen
+alle.** P86 kohta 5 («loppu ennallaan») ei ole ristiriidassa: se koskee kuittauksen
+sanoja, ei sitä kuka päättää milloin jatketaan.
+
+### Miksi väite ei kelvannut sellaisenaan
+
+Ensimmäinen versio vartijan väitteestä napautti napin samalla hetkellä kun se tarkisti
+sen olemassaolon. **Se ei olisi voinut epäonnistua:** jos ajastin palaisi, nappi olisi
+olemassa juuri sillä sekunnilla ja katoaisi vasta 1,6 s myöhemmin. Mutaatio olisi mennyt
+läpi vihreänä. Kävelijän askelväli on 260 ms, joten pelkkä «palaa seuraavassa askelessa»
+ei riitä sekään.
+
+Nyt kävely odottaa **2 200 ms** ja tarkistaa vasta sitten, että nappi ja rivi
+`15 : 3 = 5` ovat yhä ruudulla. Ja koska palannut ajastin veisi koko `.hylly--vaiheet`
+-haaran DOMista ennen kuin kävelijä palaa — jolloin yksikään haaran sisäinen väite ei
+ehtisi puhua — kysymys kysytään myös **kävelyn lopussa kattavuuslippuna**: tuliko
+luukun 9 «Jatka»-nappia koskaan painettua? Mutaatio `P57/9` palauttaa tasan sen
+ajastimen joka tässä oli, ja se huomataan.
+
+Samalla lisättiin väite siitä, että **lopputulos mahtuu yhteen näkymään**: laskun
+yläreunasta napin alareunaan mitattu korkeus on enintään ruudun korkeus. Nappi ei auta,
+jos lapsen oma lasku on sillä hetkellä ruudun yläpuolella. Väite on vihreä kaikissa
+osan 5 puhelinkehyksissä.
+
+**Mitattu:** ankkurit OK (160) · joulukoe OK · mutaatiot 13/13 luukussa 9
+(`--vain='/9:'`), uusi `P57/9` mukana.
+
+### Ruututilasta
+
+Marko: *«Näissä ruutuversioissa ei ole kuvia vaan pelkät pop-upit. Pitäydytään
+toistaiseksi siinä vieritettävässä versiossa.»* Tätä **ei korjattu tässä** — se koskee
+ruututilaa (P60) yleisesti eikä luukun 9 sienitehtävää, ja Marko rajasi testin
+vieritettävään näkymään. Jää omaksi työkseen.

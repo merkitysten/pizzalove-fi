@@ -1709,6 +1709,14 @@ MUTAATIOT = [
      '  if (true) {',
      'koe=1&ruudut=1'),
 
+    # P57 kohta 2 (Marko 9.12.2026 puhelimella): lopputulos jaa, kunnes lapsi
+    # jatkaa. Mutaatio palauttaa tasmalleen sen ajastimen joka tassa oli.
+    ('P57/9: lopputulos katoaa ajastimella, ei lapsen tahdissa',
+     'tehtavat.js',
+     '    kerro(palaute, loppu, true);',
+     '    kerro(palaute, loppu, true); setTimeout(valmis, 1600);',
+     'koe=1&ruudut=1&sienet=1'),
+
     # P76 kohta 5: galleria on vartioitava, koska se ajetaan kasin.
     # Tyhja galleria nayttaa samalta kuin «ei vikoja».
     ('P76/5: kavelya ei voi pysayttaa kuvakaappausta varten',

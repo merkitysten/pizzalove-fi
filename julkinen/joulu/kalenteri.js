@@ -3827,6 +3827,16 @@ function koeAjo() {
             ? 'luukun 9 esikatselutehtävää (?sienet=1) ei mitattu kertaakaan'
             : 'luukun 9 julkista tehtävää ei mitattu kertaakaan — '
               + 'onko esikatselu vuotanut lipun ulkopuolelle? (P86 kohta 0)');
+    /* 🔴 TÄMÄ ON SE VÄITE, JOKA HUOMAA PALANNEEN AJASTIMEN. Jos lopputulos
+       katoaa itsestään, koko `.hylly--vaiheet`-haara on jo poissa DOMista kun
+       kävelijä palaa — eikä yksikään haaran sisäinen väite ehdi puhua.
+       Siksi kysymys on täällä: tuliko nappia koskaan painettua? */
+    if (ESIKATSELU9) {
+      vaite(sienet9JatkaMitattu,
+            'luukun 9 lopputuloksen «Jatka»-nappia ei painettu kertaakaan — '
+            + 'katosiko lopputulos ajastimella ennen kuin lapsi ehti katsoa? '
+            + '(P57 kohta 2)');
+    }
     vaite(vaakaMitattu, 'luukun 11 vaakaa ei mitattu kertaakaan');
     vaite(avausMitattu, 'luukkujen 12 ja 18 avaamista ei mitattu kertaakaan');
     vaite(lautasMitattu, 'luukun 15 lautasia ei mitattu kertaakaan');
@@ -4659,6 +4669,7 @@ function koeAjo() {
      ilman lippua, `sienetVanhaMitattu` jaisi epatodeksi ja sarja punertuu. */
   var sienetVanhaMitattu = false;
   var sienetVaiheetMitattu = false;
+  var sienet9JatkaMitattu = false;   // P57: luukun 9 lopputuloksen «Jatka» painettu
   var ESIKATSELU9 = par.get('sienet') === '1';
   /* 🖼️ KUVAKAAPPAUSGALLERIA (P76 kohta 5). `?koe=1&pysayta=9-3` kavelee
      aivan normaalisti ja JAA SEISOMAAN luukun 9 kolmanteen askeleeseen,
@@ -7003,7 +7014,7 @@ function koeAjo() {
         nyky.sienetVaihetta = 6;
         tehty = true;
       }
-      else {
+      else if (vaiheV === 6) {
         vaite(taydetV() === 5,
               'luukku ' + paiva + ': viisi pizzaa ei saanut kolmea sientä ('
               + taydetV() + ') — menikö vedetty sieni perille?');
@@ -7026,8 +7037,64 @@ function koeAjo() {
               + 'vastausta — «' + palV() + '»');
         vaite(!/(väärin|oikein)/i.test(palV()),
               'luukku ' + paiva + ': loppukuittaus antaa arvosanan — «' + palV() + '»');
+        /* ⚠️ P57 · LOPPUTULOS JÄÄ RUUDULLE, KUNNES LAPSI ITSE JATKAA.
+           Tässä oli `setTimeout(valmis, 1600)`, ja Marko mittasi sen puhelimella
+           9.12.2026: «Tulosruutu meni liian nopeasti sen jälkeen kun oli sienet
+           laitettu pizzojen päälle.» Väite on kolmiosainen, koska ajastin voi
+           palata kolmella tavalla: nappi katoaa, nappi jää mutta hautautuu
+           keskelle, tai nappi jää mutta lapsen oma lasku on sillä hetkellä
+           ruudun ulkopuolella. */
+        var jatka9v = Array.prototype.slice.call(korttiV.querySelectorAll('button'))
+          .filter(function (b) { return b.textContent === 'Jatka' && !b.disabled; })[0];
+        vaite(!!jatka9v, 'luukku ' + paiva + ': viidennen pizzan jälkeen ei ole '
+              + '«Jatka»-nappia — katoaako lopputulos ajastimella? (P57 kohta 2)');
+        vaite(!jatka9v || jatka9v.parentNode.lastElementChild === jatka9v,
+              'luukku ' + paiva + ': «Jatka» ei ole lopputuloksen jälkeen '
+              + 'viimeisenä (P57)');
+        /* 🔴 LOPPUTULOS MAHTUU YHTEEN NÄKYMÄÄN. Nappi ei auta, jos lapsen oma
+           lasku on sillä hetkellä ruudun yläpuolella. Mitataan laskun yläreunasta
+           napin alareunaan, eli koko se mitä lapsi katsoo. */
+        var laskuV = korttiV.querySelector('.sienilasku');
+        if (jatka9v && laskuV) {
+          var tulosKorkeus = jatka9v.getBoundingClientRect().bottom
+                             - laskuV.getBoundingClientRect().top;
+          vaite(tulosKorkeus <= window.innerHeight,
+                'luukku ' + paiva + ': lopputulos on ' + Math.round(tulosKorkeus)
+                + ' px korkea, ruutu ' + window.innerHeight + ' px — lapsi ei näe '
+                + 'omaa laskuaan ja pizzojaan yhtä aikaa (P57 kohta 2)');
+        }
+        /* ⚠️ ODOTUS ON PAKKO, EI KOHTELIAISUUTTA. Jos napauttaisin napin
+           tässä ja nyt, palannut `setTimeout(valmis, 1600)` ei näkyisi
+           mitenkään: nappi on olemassa juuri tällä sekunnilla ja katoaisi
+           vasta sen jälkeen — väite menisi läpi ja mittaisi tyhjää.
+           Kavelijan askelvali on 260 ms, joten odotus kuluu seuraavissa
+           askelissa. (Sama oppi kuin luukussa 4, P57.) */
+        nyky.sienet9Odota = Date.now() + 2200;
+        nyky.sienetVaihetta = 7;
         tehty = true;
       }
+      else if (vaiheV === 7) {
+        if (Date.now() < (nyky.sienet9Odota || 0)) { tehty = true; }
+        else {
+          /* 🔴 YHÄ PAIKALLAAN YLI KAHDEN SEKUNNIN JÄLKEEN. */
+          var jatka9b = Array.prototype.slice.call(korttiV.querySelectorAll('button'))
+            .filter(function (b) { return b.textContent === 'Jatka' && !b.disabled; })[0];
+          vaite(!!jatka9b, 'luukku ' + paiva + ': lopputulos ja «Jatka» katosivat '
+                + 'kahdessa sekunnissa — onko ajastin palannut? (P57 kohta 2)');
+          vaite(rivitV()[1] === '15 : 3 = 5',
+                'luukku ' + paiva + ': lapsen oma lasku ei ole enää ruudulla kahden '
+                + 'sekunnin jälkeen — «' + rivitV()[1] + '» (P57 kohta 2)');
+          nyky.sienetVaihetta = 8;
+          if (jatka9b) {
+            jatkoMitattu = true;
+            sienet9JatkaMitattu = true;
+            jatka9b.click();
+          }
+          tehty = true;
+        }
+      }
+      /* Nappia on painettu; vuoro tiivistyy kuittaukseksi omassa tahdissaan. */
+      else { tehty = true; }
     }
     else if (sisus.querySelector('.hylly')) {
       /* Luukku 9: kaksikymmentä sientä, viisi kuivunutta, viisi pizzaa.

@@ -3266,7 +3266,21 @@ TEHTAVAT.sienetVaiheet = function (paikka, o, luukku, valmis, apu) {
     var loppu = V.valmis || '';
     if (vastaus) loppu += ' Vastasit ' + vastaus + '.';
     kerro(palaute, loppu, true);
-    setTimeout(valmis, 1600);
+    /* ⚠️ EI AJASTINTA (P57 kohta 2). Tässä luki `setTimeout(valmis, 1600)`, ja
+       Marko mittasi sen puhelimella 9.12.2026: «Tulosruutu meni liian nopeasti
+       sen jälkeen kun oli sienet laitettu pizzojen päälle.» Lapsen oma lasku
+       `15 : 3 = 5` syntyy ruudulle juuri sillä sekunnilla, jona vuoro
+       tiivistyy kuittaukseksi — teon tulos ehti näkyä vilaukselta. P57 kohta 2
+       sanoo tämän koko kalenterista: lopputulos jää, kunnes lapsi itse jatkaa.
+       Sama ratkaisu kuin holvissa (`TEHTAVAT.lukko`) ja säkeissä. */
+    var jatkoNappi = e('button', 'nappi', 'Jatka');
+    jatkoNappi.type = 'button';
+    jatkoNappi.addEventListener('click', function () {
+      jatkoNappi.disabled = true;
+      valmis();
+    });
+    paikka.appendChild(jatkoNappi);
+    jatkoNappi.focus();
   }
 
   /* ---- veto sieneltä pizzalle (P86 kohta 3, P75 kohta 1) ----
