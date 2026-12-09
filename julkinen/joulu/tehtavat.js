@@ -91,24 +91,6 @@ function arpa(siemen) {
   return ((x % 233280) / 233280);
 }
 
-/* ⚠️ ESIKATSELULIPPU, EI KEHITTÄJÄTILA (P86 kohta 0, Marko 9.12.2026 klo 7.49:
-   «se päivittyy ensin jonnekin minun oman linkin taakse»). Uusi tehtävä on
-   osoitteessa `?sienet=1`, ja julkinen luukku pysyy sillä aikaa ennallaan.
-
-   ⛔ LIPPU EI TARTU LAITTEESEEN, toisin kuin `?ruudut=1`. Jos se
-   muistettaisiin localStoragessa, kerran linkkiä avannut puhelin saisi uuden
-   tehtävän myös ILMAN lippua — ja silloin «julkinen luukku on yhä vanha» ei
-   enää pitäisi paikkaansa sillä laitteella. Esikatselu kestää päiviä, ei
-   kalenterin loppuun, joten linkki saa olla pidempi.
-   ⚠️ SAMA `par`-OLIO KUIN `paivat.js`:ssä: kävelijä korvaa sen `get`in, eikä
-   tämä lippu saa jäädä korvauksen ulkopuolelle. */
-function esikatselu(nimi) {
-  try {
-    var p = window.JOULUPAIVA && window.JOULUPAIVA.par;
-    return !!p && p.get(nimi) === '1';
-  } catch (x) { return false; }
-}
-
 function tayteKuva(t, koko) {
   if (t.kuva) {
     var k = e('img', 'tayte__kuva');
@@ -2900,189 +2882,19 @@ TEHTAVAT.toive = function (paikka, o, luukku, valmis, apu) {
   paivita();
 };
 
-/* ----------------------------------- 9 · riittävätkö sienet */
-/* ⚠️ VASTAUS SYNTYY SIITÄ, ETTÄ HYLLY TYHJENEE JUURI JA JUURI. Viisitoista
-   käyttökelpoista sientä ja viisi pizzaa, joista jokainen tarvitsee kolme —
-   se riittää tasan. ⛔ Siksi ruudulla ei ole laskuria eikä «jäljellä N»:
-   lapsi näkee hyllyn tyhjenevän samalla kun viimeinen pizza täyttyy.
-   ⚠️ KUIVUNUT SIENI JÄÄ HYLLYYN. Jos se katoaisi napautuksesta, hylly
-   tyhjenisi kokonaan eikä ero käyttökelpoisen ja kuivuneen välillä näkyisi
-   lopussa. Nyt viisi kuivunutta jää paikalleen — ne ovat se, mikä ei
-   riittänyt.
-   ⚠️ ERO ON MUODOSSA EIKÄ SÄVYSSÄ (mitattu kuvituksesta): tuore on sileä
-   kupu, kuivunut ryppyinen. Siksi kuivunut on oma kuvansa eikä himmennetty
-   tuore — himmennys olisi koodilla piirretty ero. */
-TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
-  /* ⚠️ ESIKATSELU MENEE OMAAN FUNKTIOON, EI TÄMÄN HAARAAN (P86 kohta 0).
-     Tämän tehtävän pedagogiikka on PÄINVASTAINEN kuin esikatselun: täällä
-     kuivunut sieni JÄÄ hyllyyn, koska se on ainoa jälki siitä mikä ei
-     riittänyt, eikä ruudulla ole laskua joka kertoisi sen. Yksi funktio
-     kahdella lipulla olisi kaksi tehtävää samassa kirjanpidossa, ja
-     sellaisessa toisen korjaus rikkoo toisen ilman että kukaan huomaa. */
-  if (esikatselu('sienet')) {
-    return TEHTAVAT.sienetVaiheet(paikka, o, luukku, valmis, apu);
-  }
-  var PER = o.perPizza || 3;
-  var kuivuneet = o.kuivuneet || [];
-  var maara = o.sienia || 20;
-  var pizzoja = o.pizzoja || 5;
-  var kaytetty = [];                 // indeksit, jotka on annettu pizzalle
-  var tayttyneet = 0;
-  var ohi = false;
-  var palaute = palauteKentta(paikka);
-  /* ⚠️ KYSYMYS ENNEN JAKAMISTA (P78 kohta 3, Marko 7.12.2026; sama rakenne
-     kuin luukussa 7 / P74). Lapsi vastaa KERRAN — «Riittävätkö sienet?» —
-     ja jakaminen testaa vastauksen. ⛔ Ei oikein/väärin-arviota: loppu-
-     kuittaus toistaa vain sen, mitä lapsi itse vastasi. */
-  var vaihe = 0;
-  var vastaus = null;
+/* ----------------------------------- 9 · riittävätkö sienet (P86) */
+/* ⚠️ TÄMÄ OLI ESIKATSELULIPUN `?sienet=1` TAKANA, ja samalla paikalla oli
+   vanha sienitehtävä. Marko testasi tämän puhelimella 9.12.2026 klo 9.13
+   («Sienitehtävä itsessään toimi nyt paremmin, jopa ihan hyvin») ja päätti
+   samana päivänä: «Ota esikatselulippu pois, sienitehtävä kaikille.»
+   ⛔ VANHA RUNKO JA `esikatselu`-APURI ON POISTETTU, ei jätetty lipun taakse:
+   kaksi tehtävää samassa kirjanpidossa tarkoittaa, että toisen korjaus rikkoo
+   toisen ilman että kukaan huomaa, ja saavuttamaton koodi ei mittaudu
+   kertaakaan. Lipun oma mittaus (⛔ lippu ei saa tarttua laitteeseen, toisin
+   kuin `?ruudut=1`) on tiedostossa
+   `sisalto/tarina/65_P86_lippu_pois_Codelta.md`, jotta seuraava esikatselu ei
+   toista virhettä.
 
-  var tuore = apu.taytteet.filter(function (t) { return t.arvo === (o.tayte || 8); })[0];
-
-  /* ⚠️ OHJEAANEN NIMI JOHDETAAN VAIHEESTA, EI KIRJOITETA KAHTEEN PAIKKAAN
-     (sama kuvio kuin luukuissa 6 ja 7): `tehtava-09-1` on kysymys,
-     `tehtava-09-2` jakaminen. Tiedostoa ei tarvitse olla olemassa — P36
-     tekee puuttuvasta aanesta hiljaisuuden. */
-  function ohje() {
-    if (apu.soitaOhje) apu.soitaOhje('tehtava-09-' + (vaihe + 1));
-  }
-
-  var hylly = e('div', 'hylly');
-  var sienet = [];
-  for (var i = 0; i < maara; i++) {
-    (function (nro) {
-      var kuivunut = kuivuneet.indexOf(nro) >= 0;
-      var n = e('button', 'sieni' + (kuivunut ? ' sieni--kuivunut' : ''));
-      n.type = 'button';
-      n.setAttribute('aria-label', kuivunut ? 'Kuivunut herkkusieni' : 'Herkkusieni');
-      if (kuivunut) {
-        /* ⚠️ TILATTU MUTTA SAAPUMATON KUVA: `tarina.py` korvaa arvon
-           webp-nimellä vasta kun lähdekuva on olemassa, ja huutaa siihen
-           asti. Siihen asti osoitetaan silti SIIHEN nimeen, jonka kuva saa
-           — jolloin tehtävä toimii sinä hetkenä kun kuva saapuu, eikä
-           kukaan joudu muistamaan tätä kohtaa. */
-        var kuva = e('img', 'sieni__kuva');
-        kuva.src = 'kuvat/' + (/\.webp$/.test(o.kuivunutkuva || '')
-                               ? o.kuivunutkuva : 'luukku-09-kuivunut.webp');
-        kuva.alt = '';
-        n.appendChild(kuva);
-      } else if (tuore) {
-        n.appendChild(tayteKuva(tuore, 30));
-      }
-      n.addEventListener('click', function () {
-        if (ohi) return;
-        if (kuivunut) {
-          n.classList.add('sieni--huomattu');
-          kerro(palaute, o.vastaukset.kuivunut);
-          return;
-        }
-        if (n.classList.contains('sieni--annettu')) return;
-        anna(n, nro);
-      });
-      sienet.push(n);
-      hylly.appendChild(n);
-    })(i);
-  }
-
-  var pizzat = [];
-  var rivi = e('div', 'odottajat');
-  for (var j = 0; j < pizzoja; j++) {
-    var p = pizzaPohja('pohja--mini');
-    p.setAttribute('aria-label', 'Pizza odottaa sieniä');
-    rivi.appendChild(p);
-    pizzat.push({ pohja: p, maara: 0 });
-  }
-  var sailo = e('div', 'odottajat-sailo sailyta');
-
-  function aktiivinen() {
-    for (var k = 0; k < pizzat.length; k++) {
-      if (pizzat[k].maara < PER) return pizzat[k];
-    }
-    return null;
-  }
-
-  function merkitse() {
-    var a = aktiivinen();
-    pizzat.forEach(function (x) {
-      x.pohja.classList.toggle('pohja--vuorossa', x === a && !ohi);
-    });
-  }
-
-  function anna(nappi, nro) {
-    var a = aktiivinen();
-    if (!a) return;
-    nappi.classList.add('sieni--annettu');
-    nappi.disabled = true;
-    kaytetty.push(nro);
-    a.maara += 1;
-    /* Palojen määrä = annettujen sienten määrä: pizzan voi laskea kuvasta. */
-    var arvot = [];
-    for (var m = 0; m < a.maara; m++) arvot.push(o.tayte || 8);
-    levitaPohjalle(a.pohja, apu.taytteet, arvot, 23 + pizzat.indexOf(a) * 9, 'kappale');
-    if (a.maara === PER) tayttyneet += 1;
-    merkitse();
-    if (tayttyneet < pizzoja) {
-      kerro(palaute, o.vastaukset.kesken || '');
-      return;
-    }
-    ohi = true;
-    merkitse();
-    /* ⚠️ VALMIIT PIZZAT JÄÄVÄT KUITTAUKSEEN, HYLLY EI. Viisi täyttä pizzaa
-       on se, mitä lapsi sai aikaan; kaksikymmentä nappia kuittauksessa olisi
-       vain melua. (`tiivistaVuoro` siirtää `.sailyta`-osat kuittaukseen ja
-       poistaa niiden nappien toiminnan.) */
-    sailo.appendChild(rivi);
-    /* ⚠️ LOPPUKUITTAUS TOISTAA LAPSEN OMAN VASTAUKSEN, EI TUOMITSE SITA
-       (P78 kohta 3). «Vastasit kylla.» on muistutus siita mita han
-       arveli — ei arvosana. */
-    kerro(palaute, o.vastaukset.valmis
-          + (vastaus ? ' Vastasit ' + vastaus + '.' : ''), true);
-    lopeta(paikka, valmis);
-  }
-
-  /* ⚠️ HYLLY JA PIZZAT KIINNITETAAN VASTA TASSA. Niin kauan kuin `.hylly`
-     ei ole DOMissa, kysymys on ruudun ainoa asia — eika kavelija (eika
-     lapsi) voi napauttaa sienta ennen kuin on vastannut. */
-  function kaynnista() {
-    paikka.appendChild(hylly);
-    paikka.appendChild(rivi);
-    paikka.appendChild(sailo);
-    merkitse();
-    kerro(palaute, o.vastaukset.alku || '');
-    ohje();
-  }
-
-  var valinnat = null;
-  if (o.valinnat && o.valinnat.length) {
-    valinnat = e('div', 'valinnat valinnat--sienet');
-    o.valinnat.forEach(function (sana) {
-      var n = e('button', 'valinta', String(sana));
-      n.type = 'button';
-      n.addEventListener('click', function () {
-        if (vaihe !== 0) return;
-        Array.prototype.slice.call(valinnat.children).forEach(function (x) {
-          x.classList.remove('valinta--valittu');
-        });
-        n.classList.add('valinta--valittu');
-        vastaus = String(sana).toLowerCase();
-        /* ⛔ EI «oikein» EIKA «vaarin» (P78 kohta 3). */
-        kerro(palaute, 'Vastasit ' + vastaus + '. Jaetaan ja katsotaan.');
-        valinnat.style.display = 'none';
-        vaihe = 1;
-        setTimeout(kaynnista, 900);
-      });
-      valinnat.appendChild(n);
-    });
-    paikka.appendChild(valinnat);
-    kerro(palaute, o.vastaukset.kysymys || '');
-    ohje();
-  } else {
-    kaynnista();
-  }
-};
-
-/* ------------------------------- 9b · sienet kahdessa vaiheessa (P86) */
-/* ⚠️ ESIKATSELU: tähän pääsee vain `?sienet=1`-lipulla (ks. `esikatselu`).
    Marko 9.12.2026 klo 7.43: «Se sienten vieminen pizzojen päälle on hyvin
    putkimainen. Eli riittää, että sieniä vain painelee.» Vanhassa tehtävässä
    sieni meni automaattisesti ensimmäiselle vajaalle pizzalle, kolmen sienen
@@ -3109,8 +2921,12 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
    eikä arvioi lasta.
 
    ⚠️ KUVIA EI PIIRRETÄ KOODILLA (P47): kuivunut sieni on `luukku-09-kuivunut.webp`
-   ja tuore `tayte-08`, samat kuvat kuin julkisessa luukussa. */
-TEHTAVAT.sienetVaiheet = function (paikka, o, luukku, valmis, apu) {
+   ja tuore `tayte-08`.
+   ⚠️ ERO ON MUODOSSA EIKÄ SÄVYSSÄ (mitattu kuvituksesta, siirretty tähän
+   poistetun vanhan tehtävän kommentista): tuore on sileä kupu, kuivunut
+   ryppyinen. Siksi kuivunut on oma kuvansa eikä himmennetty tuore — himmennys
+   olisi koodilla piirretty ero. */
+TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
   var PER = o.perPizza || 3;
   var kuivuneet = o.kuivuneet || [];
   var maara = o.sienia || 20;

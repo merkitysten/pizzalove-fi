@@ -147,10 +147,11 @@ hiljaisia (P36). Alun ennuste `tehtava-09-1` säilyy ennallaan.
 
 ## 9 · Mikä jäi auki
 
-- **Lippua ei poisteta tässä.** Se poistuu ja uudesta tulee oletus vasta kun Marko on
-  testannut puhelimella ja hyväksynyt — erillinen työ. Silloin poistetaan myös
-  `TEHTAVAT.sienet`in vanha runko, sen mutaatiot (`P78/9`-sarja), osan 2 kolmas kävely
-  ja osan 5 ylimääräiset kehykset, koska ne mittaisivat samaa kahdesti.
+- ~~**Lippua ei poisteta tässä.**~~ **Tehty 9.12.2026** (Marko: «Ota esikatselulippu
+  pois, sienitehtävä kaikille»). Uusi tehtävä on luukku 9, vanha runko ja koko lippu on
+  poistettu, samoin osan 2 kolmas kävely ja osan 5 kaksi kehystä. Kaksi väitettä
+  siirrettiin poistetusta haarasta uuteen — ilman siirtoa yksi mutaatio olisi muuttunut
+  vihreäksi. Koko työ: `65_P86_lippu_pois_Codelta.md`.
 - **Aito sormi puuttuu.** Veto on mitattu `pointerType: 'touch'`
   -tapahtumilla päättömässä selaimessa ja asettelu oikeilla leveyksillä, mutta oikeaa
   kosketusnäyttöä ei ole ollut käytössä. Tämä on juuri se, mitä Marko testaa.

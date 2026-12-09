@@ -860,28 +860,14 @@ def osa2():
         virheet.append('ruututilan itsetesti ajoi 0 vaitetta')
     elif '✅' not in teksti2:
         virheet.append('ruututilan itsetesti punainen:\n' + teksti2.strip())
-    # ⚠️ KOLMAS KAVELY: LUUKUN 9 ESIKATSELU (P86 kohta 0). Uusi sienitehtava
-    # on `?sienet=1`-lipun takana, ja ilman tata ajoa se olisi esikatselu
-    # ILMAN VARTIJAA — kaksi kaveltya nakymaa olisi vartioitu ja kolmas ei.
-    # ⛔ Ala poista tata ennen kuin lippu on purettu (uusi tehtava oletukseksi)
-    # tai esikatselu hylatty. Silloin `sienet=1` ei enaa vaihda mitaan, ja
-    # luukun 9 oma haara mittaa saman kuin kaksi ensimmaista ajoa.
-    teksti3 = aja_sivu(SIVU, 'koe=1&ruudut=1&sienet=1')
-    if teksti3 is AIKAKATKAISU:
-        virheet.append('luukun 9 esikatselun ajo ei valmistunut kahdesti 240 s:ssa '
-                       '— koetta EI mitattu (ei lapimeno)')
-        print('Osa 2 · sivu: 🔴 esikatselun ajo aikakatkaistiin')
-        return virheet, None
-    n3 = vaitteita(teksti3) if teksti3 else 0
-    if teksti3 is None:
-        virheet.append('luukun 9 esikatselun itsetesti ei ajautunut lainkaan')
-    elif n3 == 0:
-        virheet.append('luukun 9 esikatselun itsetesti ajoi 0 vaitetta')
-    elif '✅' not in teksti3:
-        virheet.append('luukun 9 esikatselu punainen:\n' + teksti3.strip())
-    print('Osa 2 · sivu: %s (%d vaitetta selaimessa, ruututilassa %d, '
-          'luukun 9 esikatselussa %d)'
-          % ('🔴' if virheet else 'OK', n, n2, n3))
+    # 📐 TAALLA OLI KOLMAS KAVELY `?sienet=1`-lipulla 9.12.2026 asti:
+    # luukun 9 uusi sienitehtava oli esikatselulipun takana, ja ilman omaa
+    # ajoa se olisi ollut esikatselu ILMAN VARTIJAA. Marko poisti lipun
+    # («Ota esikatselulippu pois, sienitehtava kaikille»), joten uusi tehtava
+    # kavellaan nyt naissa kahdessa ajossa — kolmas olisi mitannut saman
+    # kahdesti.
+    print('Osa 2 · sivu: %s (%d vaitetta selaimessa, ruututilassa %d)'
+          % ('🔴' if virheet else 'OK', n, n2))
     for v in virheet:
         print('   ' + v)
     return virheet, n
@@ -1649,57 +1635,60 @@ MUTAATIOT = [
      'grid-template-columns:repeat(6, 36px)',
      'koe=1&ruudut=1'),
 
+    # 📐 NAMA KAKSI ANKKURIA SIIRTYIVAT 9.12.2026 poistetun vanhan
+    # sienitehtavan rungosta uuteen. Vaite on sama, rivi eri.
     ('P78/9: vastauksesta annetaan arvosana',
      'tehtavat.js',
-     "        kerro(palaute, 'Vastasit ' + vastaus + '. Jaetaan ja katsotaan.');",
-     "        kerro(palaute, 'Oikein! Jaetaan ja katsotaan.');",
+     "        kerro(palaute, 'Vastasit ' + vastaus + '. Nyt katsotaan.');",
+     "        kerro(palaute, 'Oikein! Nyt katsotaan.');",
      'koe=1&ruudut=1'),
 
     ('P78/9: loppukuittaus ei toista lapsen vastausta',
      'tehtavat.js',
-     "          + (vastaus ? ' Vastasit ' + vastaus + '.' : ''), true);",
-     "          + '', true);",
+     "    if (vastaus) loppu += ' Vastasit ' + vastaus + '.';",
+     '    if (false) { loppu += 0; }',
      'koe=1&ruudut=1'),
 
-    # ⚠️ Luukun 9 ESIKATSELU (P86, 9.12.2026): kaksi vaihetta, kaksi
-    # laskurivia jotka syntyvat lapsen teoista. Nama viisi ajetaan
-    # `?sienet=1`-lipulla; kuudes ajetaan ILMAN sita, ja juuri se mittaa
-    # ettei esikatselu vuoda julkiseen luukkuun.
+    # ⚠️ Luukku 9 (P86, 9.12.2026): kaksi vaihetta, kaksi laskurivia
+    # jotka syntyvat lapsen teoista. 📐 Nama ajettiin 9.12.2026 asti
+    # `?sienet=1`-lipulla, ja seitsemas mittasi ettei esikatselu vuoda
+    # julkiseen luukkuun. Lippu on purettu, uusi tehtava on luukku 9, joten
+    # lippu laheni kyselysta ja vuotomutaatio kokonaan.
     ('P86/9: kuivuneen poisto ei kasvata laskua',
      'tehtavat.js',
      '    poistettu += 1;',
      '    poistettu += 0;',
-     'koe=1&ruudut=1&sienet=1'),
+     'koe=1&ruudut=1'),
 
     ('P86/9: tuore sieni poistuu hyllylta vaiheessa 1',
      'tehtavat.js',
      "        if (vaihe === 1) { kerro(palaute, V.tuore || ''); return; }",
      '        if (vaihe === 1) { poista(n); return; }',
-     'koe=1&ruudut=1&sienet=1'),
+     'koe=1&ruudut=1'),
 
     ('P86/9: neljas sieni menee samalle pizzalle',
      'tehtavat.js',
      "    if (kohde.maara >= PER) { kerro(palaute, V.liikaa || ''); return; }",
      "    if (kohde.maara > 99) { kerro(palaute, V.liikaa || ''); return; }",
-     'koe=1&ruudut=1&sienet=1'),
+     'koe=1&ruudut=1'),
 
     ('P86/9: jakolasku syntyy ennen viidetta pizzaa',
      'tehtavat.js',
      '    rivi2.textContent = tayttyneet === pizzoja',
      '    rivi2.textContent = tayttyneet >= 1',
-     'koe=1&ruudut=1&sienet=1'),
+     'koe=1&ruudut=1'),
 
     ('P86/9: veto alkaa vasta pidon jalkeen',
      'tehtavat.js',
      '        if (matka > KYNNYS) aloitaVeto();   // sormi ja hiiri samalla ehdolla',
      '        if (matka > 9999) aloitaVeto();   // sormi ja hiiri samalla ehdolla',
-     'koe=1&ruudut=1&sienet=1'),
+     'koe=1&ruudut=1'),
 
     ('P86/9: laskurivit eivat jaa kuittaukseen',
      'tehtavat.js',
      "    lasku.classList.add('sailyta');     // rivi on nyt valmis lause, ks. ylla",
      "    lasku.classList.add('sailytaXX');",
-     'koe=1&ruudut=1&sienet=1'),
+     'koe=1&ruudut=1'),
 
     # 🔴 MITATTU VIKA, EI KUVITELTU (9.12.2026, selaimesta): veto kutsui
     # `valitse`a, joka on kaksisuuntainen — jo valitun sienen vetaminen
@@ -1709,15 +1698,6 @@ MUTAATIOT = [
      'tehtavat.js',
      '      aseta(oma, omaNro);',
      '      valitse(oma, omaNro);',
-     'koe=1&ruudut=1&sienet=1'),
-
-    # 🔴 TAMA ON ESIKATSELUN EHTO (P86 kohta 0, Marko 9.12. klo 7.49).
-    # Ilman lippua lapsen pitaa saada VANHA tehtava; jos portti vuotaa,
-    # julkinen luukku 9 vaihtuu kesken joulukuun ilman etta kukaan pyysi.
-    ('P86/9: esikatselu vuotaa julkiseen luukkuun ilman lippua',
-     'tehtavat.js',
-     "  if (esikatselu('sienet')) {",
-     '  if (true) {',
      'koe=1&ruudut=1'),
 
     # P57 kohta 2 (Marko 9.12.2026 puhelimella): lopputulos jaa, kunnes lapsi
@@ -1726,7 +1706,7 @@ MUTAATIOT = [
      'tehtavat.js',
      '    kerro(palaute, loppu, true);',
      '    kerro(palaute, loppu, true); setTimeout(valmis, 1600);',
-     'koe=1&ruudut=1&sienet=1'),
+     'koe=1&ruudut=1'),
 
     # P57 kohta 2 · YHTEINEN LOPETUS (Marko 9.12.2026: «Laita se kaikkiin»).
     # Yksi apuri, yksi mutaatio: tama rikkoo lopetuksen KAIKISSA luukuissa
@@ -2434,17 +2414,18 @@ iframe{border:0;display:block}pre{color:#eee;font:12px/1.4 monospace}</style>
 /* Lapikavely OIKEASSA puhelinleveydessa: kehys on oma asettelunakyma, joten
    media-ehdot, `vw` ja `dvh` ratkeavat 390 px:iin eika 500 px:iin.
    Tama EI emuloi kosketusta — se on `kosketuskoe.py`:n tyo. */
-/* ⚠️ KOLMAS KEHYS ON LUUKUN 9 ESIKATSELU (P86 kohta 7, Marko 9.12.2026:
-   «kosketuksella 360 x 640 ja 390 x 664»). Uuden tehtavan hylly, kaksi
-   laskurivia ja viisi pizzaa ovat se kokonaisuus, jonka mahtuminen puhelimeen
-   on epavarmaa — ja ilman tata kehysta sen asettelu mitattaisiin vain
-   500 px:n levealla paattomalla ikkunalla. Kapeampi (360) on se, joka
-   ratkaisee: jos siihen mahtuu, 390:aan mahtuu myos. */
+/* ⚠️ KOLMAS KEHYS ON VIERITETTAVA NAKYMA, EI RUUTUTILA (P86 kohta 7,
+   Marko 9.12.2026: «kosketuksella 360 x 640 ja 390 x 664»). Luukun 9 hylly,
+   kaksi laskuriviä ja viisi pizzaa ovat se kokonaisuus, jonka mahtuminen
+   puhelimeen on epavarmaa, ja Marko katsoo sita nimenomaan vieritettavassa
+   versiossa («Pitaydytaan toistaiseksi siinä vieritettävässä versiossa»).
+   Kapeampi (360) on se, joka ratkaisee: jos siihen mahtuu, 390:aan mahtuu.
+   📐 Tassa oli 9.12.2026 asti VIISI kehysta, koska luukun 9 uusi
+   tehtava oli `?sienet=1`-lipun takana ja piti kavella omilla kehyksillaan.
+   Lipun purkauduttua kehykset 3 ja 4 olivat sanasta sanaan samat kuin 1 ja 2. */
 var KOOT = [[390, 664, 'index.html?koe=1&ruudut=1'],
             [360, 640, 'index.html?koe=1&ruudut=1'],
-            [390, 664, 'index.html?koe=1&ruudut=1&sienet=1'],
-            [360, 640, 'index.html?koe=1&ruudut=1&sienet=1'],
-            [360, 640, 'index.html?koe=1&sienet=1']];
+            [360, 640, 'index.html?koe=1']];
 var ulos = [];
 function seuraava(i) {
   if (i >= KOOT.length) {
@@ -2531,28 +2512,27 @@ def osa5():
     # Leveys luetaan kehyksesta eika oleteta: 500 px tarkoittaisi etta
     # kehys ei rajannut mitaan ja koko osa olisi tyhja mittaus.
     levyydet = [int(x) for x in re.findall(r'innerWidth (\d+)', t)]
-    if sorted(levyydet) != [360, 360, 360, 390, 390]:
+    if sorted(levyydet) != [360, 360, 390]:
         print('Osa 5 · puhelinleveys: 🔴 kehysten leveydet %s (odotettiin '
-              '390, 360, 390, 360 ja 360)' % levyydet)
+              '390, 360 ja 360)' % levyydet)
         virheet.append('osa 5: kehyksen leveys ei ollut puhelimen leveys (%s)'
                        % levyydet)
-    # ⚠️ VIISI KEHYSTA, EI KAHTA (P86 kohta 7): luukun 9 esikatselu
-    # kaydaan lapi molemmilla leveyksilla ruututilassa JA vieritettavassa
+    # ⚠️ KOLME KEHYSTA, EI KAHTA (P86 kohta 7): kalenteri kaydaan lapi
+    # molemmilla leveyksilla ruututilassa JA kapeimmalla vieritettavassa
     # nakymassa. Tyhja kehys on EI MITATTAVISSA eika lapimeno, joten
     # kehysten maara tarkistetaan.
     maarat = [vaitteita(o) for o in t.split('--- ') if 'Ajettuja' in o]
-    if any(m == 0 for m in maarat) or len(maarat) != 5:
+    if any(m == 0 for m in maarat) or len(maarat) != 3:
         virheet.append('osa 5: lapikavely ei ajanut vaitteita kaikissa '
                        'leveyksissa (%s)' % maarat)
     for rivi in t.split('\n'):
         r = rivi.strip()
         if r.startswith('luukku ') or r.startswith('EI MITATTAVISSA'):
             virheet.append('osa 5 (puhelinleveys): %s' % r)
-    print('Osa 5 · puhelinleveys: %s (390 px: %s, 360 px: %s · '
-          'luukun 9 esikatselu ruututilassa 390/360 px: %s/%s, '
+    print('Osa 5 · puhelinleveys: %s (ruututilassa 390 px: %s, 360 px: %s · '
           'vieritettavassa 360 px: %s vaitetta)'
           % ('🔴' if virheet else 'OK',
-             *[(maarat[i] if len(maarat) > i else '?') for i in range(5)]))
+             *[(maarat[i] if len(maarat) > i else '?') for i in range(3)]))
     return virheet
 
 
