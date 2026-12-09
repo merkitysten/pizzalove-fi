@@ -72,6 +72,8 @@ import chromeprofiilit                    # noqa: E402
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 PELIVALINTA = os.path.join(TANNE, 'julkinen', 'play', 'pelivalinta.js')
 
+MAC = sys.platform == 'darwin'
+
 ORANSSI = '#EE7203'
 MUSTA = '#1A1A1A'
 LEIMA = '#F36717'      # painetun pikaohjeen leimojen vari (mitattu 300 dpi:sta)
@@ -114,6 +116,78 @@ KIELET = {
 }
 
 
+KONEKAANNOS = os.path.join(TANNE, 'sisalto', 'konekaannos')
+
+
+def _lataa_konekaannokset():
+    """Konekaannetyt kielet samaan KIELET-taulukkoon (toimeksianto 9.12.2026 A.5).
+
+    ⚠️ Sisalto on kielen OMASSA tiedostossa `sisalto/konekaannos/xx.json`
+    avaimen `lauta` alla, ei omassa lautasaannot-xx.json:issa — yksi tiedosto
+    kielta kohden, yksi lukko (ks. tyokalut/kaannalauta.py).
+    ⚠️ Ihmisen tarkastama kieli voittaa aina: jos koodi on jo KIELET:ssa,
+    konekaannos ohitetaan. Sama sopimus kuin korttisaannot.py:ssa.
+    ⚠️ `lauta`-avaimen puuttuminen EI ole virhe: kieli on kaannetty ennen
+    9.12.2026 ja odottaa taydennysajoa (kaanna.py --lauta-taydenna)."""
+    if not os.path.isdir(KONEKAANNOS):
+        return
+    for nimi in sorted(os.listdir(KONEKAANNOS)):
+        if not nimi.endswith('.json'):
+            continue
+        try:
+            d = json.load(open(os.path.join(KONEKAANNOS, nimi), encoding='utf-8'))
+        except (ValueError, OSError) as v:
+            print('⚠️  %s ei auennut (%s) — ohitetaan' % (nimi, v))
+            continue
+        koodi, lauta = d.get('kieli'), d.get('lauta')
+        if not koodi or not isinstance(lauta, dict) or koodi in KIELET:
+            continue
+        KIELET[koodi] = dict(lauta.get('tiedostot') or {}, kone=True)
+
+
+def sisalto(kieli):
+    """(saannot, apinakortit) kielelle, ihmisen tarkastamalle tai konekaannetylle."""
+    k = KIELET[kieli]
+    if k.get('kone'):
+        d = json.load(open(os.path.join(KONEKAANNOS, kieli + '.json'), encoding='utf-8'))
+        return d['lauta']['saannot'], d['lauta']['kortit']
+    return (json.load(open(os.path.join(TANNE, 'sisalto', k['lahde']), encoding='utf-8')),
+            json.load(open(os.path.join(TANNE, 'sisalto', k['kortit']), encoding='utf-8')))
+
+
+def tekstisuunta(kieli):
+    """'rtl' tai 'ltr' SAMASTA lahteesta kuin sivusto ja korttiarkki
+    (rakenna.suunta_tiedoista) — ei omaa kielilistaa, joka ajautuisi erilleen.
+    Marko 18.11.2026: vain tekstin suunta, asettelua ei peilata."""
+    if not KIELET[kieli].get('kone'):
+        return 'ltr'
+    sys.path.insert(0, TANNE)
+    import rakenna as rk
+    d = json.load(open(os.path.join(KONEKAANNOS, kieli + '.json'), encoding='utf-8'))
+    return rk.suunta_tiedoista(d)
+
+
+def lippu_html(kieli):
+    """Pyorea lippu, tai pelkka kielikoodi jos lippua ei ole.
+
+    ⚠️ PUUTTUVA LIPPU EI SAA KAATAA EIKA RIKKOA SIVUA. Lippua ei ole, jos kieli
+    ei ole yhden maan kieli (ar) tai jos flag-icons-lahdetta ei ollut ajossa
+    (kaanna.lippu kertoo sen lokiin). Ennen tata puuttuva tiedosto jai
+    `<img>`-tagiksi, joka latoi rikkinaisen kuvan otsakkeeseen."""
+    k = KIELET[kieli]
+    if 'lippu' in k:
+        sin, val, pun = k['lippu']
+        return ('<svg viewBox="0 0 30 30"><clipPath id="ympyra"><circle cx="15" cy="15" r="15"/></clipPath>'
+                '<g clip-path="url(#ympyra)"><rect width="10" height="30" fill="%s"/>'
+                '<rect x="10" width="10" height="30" fill="%s"/><rect x="20" width="10" height="30" fill="%s"/>'
+                '</g></svg>' % (sin, val, pun))
+    if os.path.exists(os.path.join(TANNE, 'julkinen', 'kuvat', 'liput', kieli + '.svg')):
+        return ('<img src="julkinen/kuvat/liput/%s.svg" alt="" style="width:6mm;height:6mm;'
+                'border-radius:50%%;display:block">' % kieli)
+    return '<span class="lippukoodi">%s</span>' % kieli.upper()
+
+
+
 # 🔵 Marko 13.11.2026: «Käännä myös lisäpelimuotojen ohjeet» → omat PDF:t
 # Nälkäisille apinoille ja Salatuille pizzoille, kuten laatikon erilliset
 # vihkoset (PIZZALOVE_Nälkäiset apinat_kaikki kielet_2.12.2025.pdf ja
@@ -138,6 +212,9 @@ RAKENTEET = {
                  ('siirto', 1), ('vaaka', 0),
                  ('erityis', 1), ('koti', 0), ('kortit', 1), ('alatunniste', 0)],
 }
+
+
+_lataa_konekaannokset()
 
 
 def e(s):
@@ -175,33 +252,22 @@ def viiri(iskulause):
                   lambda t: t.group(1) + e(iskulause) + t.group(2), svg)
 
 
-LATIN = ('U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, '
-         'U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, '
-         'U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD')
-LATIN_EXT = ('U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, '
-             'U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, '
-             'U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF')
-DDIN = ('U+0000-00FF, U+0152-0153, U+0160-0161, U+0178, U+017D-017E, '
-        'U+2000-206F, U+20AC, U+2122')
-# Samat OFL-kirjasimet kuin korttisaannot.py:ssa (perustelu siella).
-KIRJASIMET = '''
-  @font-face {{ font-family: Otsikko; font-weight: 700;
-    src: url(paperi/fontit/barlow-condensed-700-ext.woff2); unicode-range: {ext} }}
-  @font-face {{ font-family: Otsikko; font-weight: 700;
-    src: url(julkinen/play/fontit/d-din-condensed-700.woff2); unicode-range: {ddin} }}
-  @font-face {{ font-family: Viiri; font-weight: 900;
-    src: url(paperi/fontit/nunito-900-latin-ext.woff2); unicode-range: {ext} }}
-  @font-face {{ font-family: Viiri; font-weight: 900;
-    src: url(paperi/fontit/nunito-900-latin.woff2); unicode-range: {latin} }}
-  @font-face {{ font-family: Teksti; font-weight: 400;
-    src: url(paperi/fontit/source-sans-3-400-latin-ext.woff2); unicode-range: {ext} }}
-  @font-face {{ font-family: Teksti; font-weight: 400;
-    src: url(paperi/fontit/source-sans-3-400-latin.woff2); unicode-range: {latin} }}
-  @font-face {{ font-family: Teksti; font-weight: 700;
-    src: url(paperi/fontit/source-sans-3-700-latin-ext.woff2); unicode-range: {ext} }}
-  @font-face {{ font-family: Teksti; font-weight: 700;
-    src: url(paperi/fontit/source-sans-3-700-latin.woff2); unicode-range: {latin} }}
-'''.format(ext=LATIN_EXT, latin=LATIN, ddin=DDIN)
+# ⚠️ KIRJASIMET YHDESTA LAHTEESTA (korttisaannot.py). 📐 Mitattu 9.12.2026:
+# tassa oli sama kahdeksan @font-face -saannon lohko kuin korttisaannoissa,
+# MERKKI MERKILTA sama — ja sen lisaksi korttisaannoissa on arabian Tajawal
+# (Marko 19.11.2026), jota tassa ei ollut. Konekaannetyt kielet latovat siis
+# arabian laitteen varafontista, ja sama teksti tuli kahdella koneella 13-15 %
+# eri levyisena. Kopion poisto ei ole siistimista: se on se korjaus.
+from korttisaannot import ARAB, DDIN, KIRJASIMET, LATIN, LATIN_EXT   # noqa: E402,F401
+
+# Kirjoitusjarjestelmat joita repo ei pakkaa mukaan (CJK, devanagari, kyrillinen,
+# hangul, thai...): nimetaan Noton perheet, jotta CI:n `fonts-noto-core` ja
+# `fonts-noto-cjk` valitaan AINA samoin eika laitteen oman listan mukaan.
+# ⚠️ Macilla naita ei ole asennettuna, joten paikallinen tuloste eroaa CI:n
+# tulosteesta naiden kielten osalta — sivumaara mitataan siksi CI:ssa.
+VARAKIRJASIMET = ("'Noto Sans', 'Noto Sans CJK JP', 'Noto Sans CJK KR', "
+                  "'Noto Sans CJK SC', 'Noto Sans Devanagari', 'Noto Sans Thai', "
+                  "'Noto Sans Hebrew', 'Noto Sans Arabic'")
 
 # QR piirretaan sivulla repon omalla koodaajalla (julkinen/play/qr.js).
 QR_SKRIPTI = '''<script src="julkinen/play/qr.js"></script>
@@ -306,7 +372,7 @@ def kortit_html(a, kieli='fr'):
 YHTEINEN_CSS = '''
 {kirjasimet}
   * {{ box-sizing: border-box; margin: 0; padding: 0 }}
-  body {{ font-family: Teksti, 'Helvetica Neue', Arial, sans-serif; color: {musta};
+  body {{ font-family: Teksti, {varat}, 'Helvetica Neue', Arial, sans-serif; color: {musta};
           background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact }}
   b {{ font-weight: 700 }}
   img {{ display: block }}
@@ -318,7 +384,7 @@ YHTEINEN_CSS = '''
 
 
 PAA = '''<!doctype html>
-<html lang="{kieli}"><meta charset="utf-8"><title>{title}</title>
+<html lang="{kieli}" data-suunta="{suunta}"><meta charset="utf-8"><title>{title}</title>
 <style>
 {yhteinen}
   @page {{ size: A4; margin: 6mm 7mm 5mm }}
@@ -349,7 +415,7 @@ PAA = '''<!doctype html>
         margin: 2.6mm 0 .9mm; break-after: avoid }}
   .palkki {{ background: {musta}; color: #fff; margin: 0 0 1.6mm; padding: 1.1mm 2.2mm .8mm }}
   p {{ margin-bottom: 1.3mm }}
-  ul.lista, ol.lista {{ margin: 0 0 1.2mm 4.2mm }}
+  ul.lista, ol.lista {{ margin: 0 0 1.2mm; margin-inline-start: 4.2mm }}
   ul.lista li, ol.lista li {{ margin-bottom: .6mm }}
   .pieni {{ font-size: 7.6pt; opacity: .8 }}
   .ruudukko {{ display: grid; column-gap: 6mm }}
@@ -369,7 +435,8 @@ PAA = '''<!doctype html>
   .osa h3 {{ margin-top: 0 }}
   .osa {{ margin-bottom: 2mm }}
   .osa-kuva {{ width: 100%; margin-bottom: 1mm }}
-  .pieni-kuva {{ width: 19mm; float: right; margin: 0 0 .5mm 2mm }}
+  .pieni-kuva {{ width: 19mm; float: inline-end; margin: 0 0 .5mm;
+                 margin-inline-start: 2mm }}
   .kuvapaikka {{ position: relative; margin: 0 0 1mm }}
   .kuvapaikka .osa-kuva {{ width: 78%; margin-top: 3mm }}
   .leima.torni {{ width: 21mm; height: 21mm; right: 0; top: -1mm }}
@@ -451,7 +518,8 @@ PAA = '''<!doctype html>
   .m-osa {{ margin-bottom: 1.6mm }}
   .m-lisa {{ margin-top: 3mm }}
   .pisteet table {{ border-collapse: collapse; width: 100%; font-size: 8.4pt; margin-bottom: 1.6mm }}
-  .pisteet th {{ text-align: left; white-space: nowrap; padding: .9mm 2mm .9mm 0; vertical-align: top;
+  .pisteet th {{ text-align: start; white-space: nowrap; padding: .9mm 0; vertical-align: top;
+                 padding-inline-end: 2mm;
                  font: 700 9pt/1.2 Otsikko, sans-serif; text-transform: uppercase; color: {oranssi} }}
   .pisteet td {{ padding: .9mm 0; vertical-align: top }}
   .pisteet tr + tr {{ border-top: .2mm solid #d6d6d6 }}
@@ -474,6 +542,24 @@ PAA = '''<!doctype html>
             display: flex; flex-direction: column; gap: .6mm }}
   footer .oikeudet {{ white-space: nowrap }}
   footer b {{ color: {oranssi} }}
+  /* ---- oikealta vasemmalle kirjoitettavat kielet (Marko 18.11.2026) ----------
+     «Älä käännä koko asettelua, vain tekstin suunta.» SAMA SOPIMUS kuin
+     sivustolla (julkinen/tyyli.css) ja korttiarkissa (koteloarkki.py): ensin
+     teksti rtl:ksi, sitten takaisin ltr:ksi ne kohdat joiden JARJESTYS on
+     sisaltoa eika kielta. Toinen saanto voittaa TARKKUUDELLA ([lang]) eika
+     jarjestyksella — tassa repossa jarjestykseen nojaava saanto on kaatanut
+     viisi korjausta yhdessa paivassa (ks. CLAUDE.md, css-jarjestys).
+     ⚠️ direction PERIYTYY, joten rtl:n saava li vie mukanaan flex-lastensa
+     jarjestyksen. Siksi .apinakortti ja .palat ovat listassa.
+     ⚠️ Laskut on pakko lukita: UAX #9:n saanto N1 kohtelee numeroita oikealta
+     vasemmalle, joten «3 = 5 − 2» kaantyisi rtl-kappaleessa — ja tama on
+     matikkapeli, jossa kaava on SISALTOA.
+     ⛔ Numerovaleja («2–4 pelaajaa») EI eristeta: niiden kuuluu kaantya
+     arabiassa (W3C i18n, strings-and-bidi). */
+  html[data-suunta="rtl"] :is(h1, h2, h3, p, li, ul, ol, td, th, figcaption) {{ direction: rtl }}
+  html[data-suunta="rtl"][lang] :is(.kaava, .palat, .palat *, .apinakortti,
+      .taytteet, .vaiheet, .tiedot, a) {{ direction: ltr }}
+  html[data-suunta="rtl"][lang] .apinakortti .teksti {{ direction: rtl }}
 </style>
 '''
 
@@ -602,6 +688,28 @@ BLOKIT = {
 
 # 🔵 Marko 13.11.2026: sydänpizzojen (arvo 10) kuvake on halaava pizzalaatikko
 # sydämineen (julkinen/play/kuvat/halaus.webp), ei pelkkä sydän.
+def eristykset(html):
+    """Tunnisteet ja laskut <bdi>:hin — RUNGOSSA, ei <title>:ssa.
+
+    🔵 Toimeksianto 9.12.2026 (A.5, rtl). ⚠️ SAMA KEINO JA SAMA RAJAUS KUIN
+    MUUALLA: `rakenna.eristatunnisteet` (verkkosivut) ja `koteloarkki.py`
+    (painettu arkki) — ei kolmatta toteutusta, joka ajautuisi erilleen.
+    ⛔ EI <title>:een: siella markup nakyisi merkkeina.
+
+    📐 Miksi tama tarvitaan vaikka CSS lukitsee `.kaava`n ja `.palat`in
+    ltr:ksi: lukitus kattaa vain ne lohkot joilla on luokka. `Pizza Love®`,
+    `01–33` ja leipatekstin sisaiset laskut (`3 = 3`) ovat tavallisessa
+    kappaleessa, ja UAX #9:n saanto N1 kaantaisi ne arabiankielisessa
+    virkkeessa. Mitattu 9.12.2026: 9 eristamatonta regles-HTML:ssa, 8 singes,
+    9 secretes — vartija `tyokalut/rtlkoe.py` (lautakoe)."""
+    sys.path.insert(0, TANNE)
+    import rakenna as rk
+    paa, erotin, runko = html.partition('</title>')
+    if not erotin:
+        return rk.eristatunnisteet(html)
+    return paa + erotin + rk.eristatunnisteet(runko)
+
+
 def regles_html(kieli, s, a, rakenne):
     k = KIELET[kieli]
     taytteet = ''.join(
@@ -660,9 +768,10 @@ def regles_html(kieli, s, a, rakenne):
     s = dict(s, apinat=dict(s['apinat'], kuva_alle='<img class="apina-koko" src="julkinen/kuvat/basso-syo.webp" alt="">'))
 
     v = dict(
-        kieli=kieli, title=e(s['title']), musta=MUSTA, oranssi=ORANSSI, viiva=VIIVA,
+        kieli=kieli, suunta=tekstisuunta(kieli), title=e(s['title']), musta=MUSTA, oranssi=ORANSSI, viiva=VIIVA,
         qrmm=QR_MM,
-        yhteinen=YHTEINEN_CSS.format(kirjasimet=KIRJASIMET, musta=MUSTA, leima=LEIMA),
+        yhteinen=YHTEINEN_CSS.format(kirjasimet=KIRJASIMET, musta=MUSTA, leima=LEIMA,
+                                      varat=VARAKIRJASIMET),
         viiri=viiri(s['iskulause']), h1=e(s['h1']), alaotsikko=e(s['alaotsikko']),
         ingressi=e(s['ingressi']),
         tiedot=''.join('<li>%s</li>' % e(x) for x in s['tiedot']),
@@ -725,7 +834,8 @@ def regles_html(kieli, s, a, rakenne):
     osat = []
     for nimi, vaihto in rakenne:
         osat.append(('<div class="sivunvaihto"></div>' if vaihto else '') + BLOKIT[nimi].format(**v))
-    return (PAA.format(**v) + '\n'.join(osat) + '\n' + v['qr_skripti'] + '\n</html>')
+    return eristykset(PAA.format(**v) + '\n'.join(osat) + '\n'
+                       + v['qr_skripti'] + '\n</html>')
 
 
 def osat_html(osat, s):
@@ -756,17 +866,9 @@ def guide_html(kieli, s):
         % ((x - (d + 8) / 2) * px, (y - (d + 8) / 2) * px, (d + 8) * px, (d + 8) * px, t)
         for t, x, y, d in leimat)
     vaiheet = ''.join('<h3>%s</h3>%s' % (e(v['otsikko']), lista(v['kohdat'])) for v in g['vaiheet'])
-    if 'lippu' in k:
-        sin, val, pun = k['lippu']
-        lippu = ('<svg viewBox="0 0 30 30"><clipPath id="ympyra"><circle cx="15" cy="15" r="15"/></clipPath>'
-                 '<g clip-path="url(#ympyra)"><rect width="10" height="30" fill="%s"/>'
-                 '<rect x="10" width="10" height="30" fill="%s"/><rect x="20" width="10" height="30" fill="%s"/>'
-                 '</g></svg>' % (sin, val, pun))
-    else:
-        lippu = ('<img src="julkinen/kuvat/liput/%s.svg" alt="" style="width:6mm;height:6mm;'
-                 'border-radius:50%%;display:block">' % kieli)
-    return '''<!doctype html>
-<html lang="{kieli}"><meta charset="utf-8"><title>{title}</title>
+    lippu = lippu_html(kieli)
+    return eristykset('''<!doctype html>
+<html lang="{kieli}" data-suunta="{suunta}"><meta charset="utf-8"><title>{title}</title>
 <style>
 {yhteinen}
   @page {{ size: 210mm 210mm; margin: 0 }}
@@ -778,6 +880,8 @@ def guide_html(kieli, s):
   .nimi {{ margin-left: auto; display: flex; align-items: center; gap: 2.6mm;
            font: 700 15pt/1 Otsikko, sans-serif; color: #fff; letter-spacing: .01em }}
   .nimi svg {{ width: 6mm; height: 6mm; display: block }}
+  .lippukoodi {{ font: 700 11pt/1 Otsikko, sans-serif; letter-spacing: .04em;
+                 opacity: .85 }}
   .logo {{ height: 6.8mm; margin-left: 12mm }}
   .kuvat {{ position: absolute; left: 0; top: {otsake_mm:.2f}mm; width: {sarake_mm:.2f}mm }}
   .kuvat > img {{ width: 100% }}
@@ -796,6 +900,13 @@ def guide_html(kieli, s):
   .paneeli h3 {{ color: {leima}; margin-top: 2.6mm }}
   .paneeli h3:first-child {{ margin-top: 0 }}
   .paneeli ul.lista li::before {{ background: #fff }}
+  /* rtl: sama sopimus kuin saannoissa — teksti kaantyy, asettelu ei.
+     Kuvasarake pysyy vasemmalla ja otsakepalkki ennallaan: ne ovat PAINETUN
+     pikaohjeen asettelu, eivat kielta. */
+  html[data-suunta="rtl"] :is(h3, p, li, ul) {{ direction: rtl }}
+  html[data-suunta="rtl"][lang] :is(.otsake, .otsake *, .leima, .leima *) {{ direction: ltr }}
+  html[data-suunta="rtl"] ul.lista li {{ padding-inline-start: 3mm; padding-left: 0 }}
+  html[data-suunta="rtl"] ul.lista li::before {{ inset-inline-start: .4mm; left: auto }}
 </style>
 <div class="otsake"><span class="lisez">{lisez}</span>
   <span class="nimi">{lippu}{nimi}</span><img class="logo" src="paperi/lauta/logo-pizzalove.webp" alt="Pizza Love"></div>
@@ -806,25 +917,24 @@ def guide_html(kieli, s):
   <div class="paneeli">{vaiheet}</div>
 </div>
 </html>'''.format(
-        kieli=kieli, title=e(s['title']),
-        yhteinen=YHTEINEN_CSS.format(kirjasimet=KIRJASIMET, musta=MUSTA, leima=LEIMA),
+        kieli=kieli, suunta=tekstisuunta(kieli), title=e(s['title']),
+        yhteinen=YHTEINEN_CSS.format(kirjasimet=KIRJASIMET, musta=MUSTA, leima=LEIMA,
+                                      varat=VARAKIRJASIMET),
         otsake_mm=170 * px, sarake_mm=1270 * px, otsake_tausta=OTSAKE_TAUSTA, leima=LEIMA,
         lisez=e(g['lisez']), nimi=e(g['nimi']), lippu=lippu, leimat=leimat_html,
         voitto_otsikko=e(g['voitto_otsikko']), voitto=lista(g['voitto']),
         valmistelut_otsikko=e(g['valmistelut_otsikko']), valmistelut=lista(g['valmistelut']),
-        vaiheet=vaiheet)
+        vaiheet=vaiheet))
 
 
 def tulosta(html_polku, pdf_polku):
     """Macilla Chrome kuten muut generaattorit, muualla Playwright."""
     if os.path.exists(CHROME):
-        with chromeprofiilit.ajo() as profiili:
-            subprocess.run([CHROME, '--headless', '--disable-gpu', *profiili,
-                            '--no-pdf-header-footer',
-                            '--allow-file-access-from-files',
-                            '--print-to-pdf=' + pdf_polku,
-                            'file://' + html_polku], check=True,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # 🔴 EI `check=True`: Chrome 158 poistuu Macilla rc=2 myos onnistuessaan
+        # (mitattu 9.12.2026). Tulos luetaan PDF:sta — ks. chromeprofiilit.py.
+        chromeprofiilit.tulosta_pdf(CHROME, ['--no-pdf-header-footer',
+                                             '--allow-file-access-from-files',
+                                             'file://' + html_polku], pdf_polku)
         return
     from playwright.sync_api import sync_playwright
     from korttisaannot import avaa_selain   # yksi lahde selaimen valinnalle
@@ -839,11 +949,17 @@ def tulosta(html_polku, pdf_polku):
 
 def pakkaa(pdf):
     """Kuvat JPEGiksi kohtuulliseen tarkkuuteen (Philibertin 2 Mt raja).
-    Ilman pymupdf:aa tiedosto jaa ennalleen ja kokokoe kertoo tuloksen."""
+    → True jos pakattiin, False jos pymupdf puuttuu.
+
+    ⚠️ PALUUARVO ON PAKKO LUKEA. 📐 Mitattu 9.12.2026: ilman pymupdf:aa saksan
+    neljaa PDF:aa oli 2,6–8,1 Mt ja kokokoe sanoi nelja kertaa «🔴 YLI 2 Mt»,
+    vaikka samat tiedostot ovat pakattuina 0,6–1,6 Mt. Punainen tarkoitti siis
+    «ei mitattavissa», ei «liian suuri» — ja ne nayttavat rivilla samalta.
+    """
     try:
         import pymupdf
     except ImportError:
-        return
+        return False
     d = pymupdf.open(pdf)
     d.rewrite_images(dpi_threshold=320, dpi_target=260, quality=84, lossy=True,
                      lossless=True, bitonal=False, color=True, gray=True)
@@ -851,21 +967,111 @@ def pakkaa(pdf):
     d.save(tmp, garbage=4, deflate=True)
     d.close()
     os.replace(tmp, pdf)
+    return True
+
+
+PURKAJA = ['']          # mika purkaja tuotti viimeisen tekstin
+# Purkajat jotka sailyttavat LUKUJARJESTYKSEN. Quartz ei kuulu joukkoon:
+# 📐 mitattu 9.12.2026 puolankielisesta regles-PDF:sta. Kaksirivinen otsikko
+# «B) LERPAMUNAJŁ – ”NAJŁOTYK KTÓSZE / ZĄDNIBIEW”» luettiin niin, etta toisen
+# palstan A)-otsikko tuli rivien VALIIN — pymupdf ja pdftotext lukevat saman
+# PDF:n oikein (A/B/C kaikki loytyvat). Sisalto oli siis kunnossa ja vain
+# havaitsija liian karkea.
+TARKAT_PURKAJAT = ('pdftotext', 'pymupdf')
 
 
 def teksti(pdf):
+    """PDF:n teksti kokeille. Tarkin purkaja ensin; `PURKAJA[0]` kertoo kumpi.
+
+    ⚠️ JARJESTYS ON MITATTU EIKA ARVATTU (9.12.2026). Tassa oli Quartz ensin
+    Macilla, ja se tuotti VAARAN 🔴:n kaksirivisesta otsikosta (ks.
+    TARKAT_PURKAJAT). Nyt Quartz on viimeinen: se on yha ainoa joka toimii
+    talla koneella ilman asennuksia, mutta sen tulos on merkitty epatarkaksi,
+    jotta koe osaa erottaa «puuttuu» ja «ei mitattavissa».
+
+    ⚠️ Macin purkaja on sama kuin korttisaannot.py:ssa (PDF_TEKSTI) — EI kopio,
+    koska kaksi toteutusta ajautuisi erilleen.
+    ⚠️ Purkajat EIVAT anna samaa tekstia (ligatuurit, diakriitit, rtl-jarjestys).
+    """
+    PURKAJA[0] = ''
     try:
-        return subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout
+        t = subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout
+        if t.strip():
+            PURKAJA[0] = 'pdftotext'
+            return t
     except FileNotFoundError:
+        pass
+    try:
         import pymupdf
+    except ImportError:
+        pass
+    else:
+        PURKAJA[0] = 'pymupdf'
         return ''.join(p.get_text() for p in pymupdf.open(pdf))
+    if MAC:
+        from korttisaannot import PDF_TEKSTI       # yksi lahde purkajalle
+        ajuri = os.path.join(TANNE, '.lautasaannot-pdfteksti.js')
+        with open(ajuri, 'w', encoding='utf-8') as f:
+            f.write(PDF_TEKSTI % pdf)
+        ulos = subprocess.run(['osascript', '-l', 'JavaScript', ajuri],
+                              capture_output=True, text=True)
+        os.unlink(ajuri)
+        PURKAJA[0] = 'quartz'
+        # osascript kirjoittaa console.login stderriin
+        return ulos.stderr if len(ulos.stderr) > len(ulos.stdout) else ulos.stdout
+    return ''
 
 
 def norm(s):
-    s = re.sub(r'<[^>]+>', '', s).replace(' ', ' ')
+    s = re.sub(r'<[^>]+>', '', s).replace('\u00a0', ' ')
     for a, b in {'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl'}.items():
         s = s.replace(a, b)
     return re.sub(r'\s+', '', html.unescape(s)).lower()
+
+
+def rivityksen_takana(o, t, vahintaan=4):
+    """Tosi, jos otsikko `o` on tekstissa `t` KAHTENA osana muttei yhtena.
+
+    📐 MIKSI TAMA EI KATSO PURKAJAA (mitattu 9.12.2026). Ensimmainen versio
+    salli taman vain «epatarkalle» purkajalle, koska puolan kaksirivinen
+    otsikko luettiin Quartzilla sekaisin mutta pymupdf:lla oikein. Japanin ajo
+    kumosi sen: pymupdf ei loytanyt 44 otsikkoa 75:sta, ja syy oli sama —
+    Chrome katkaisee CJK-rivin MISTA TAHANSA kohdasta, joten otsikko rivittyy
+    paljon useammin, ja kahden palstan sivulla toisen palstan rivi tulee
+    puoliskojen valiin. Kyse ei siis ole purkajasta vaan PDF:n rivityksesta.
+
+    ⚠️ Siksi jakokohtaa EI rajata valilyonteihin: japanissa katkos osuu sanan
+    sisaan. Molempien puoliskojen on oltava vahintaan `vahintaan` merkkia,
+    jottei lyhyt otsikko loydy sattumalta kahtena tavuna."""
+    n = norm(o)
+    if len(n) < 2 * vahintaan:
+        return False          # liian lyhyt: kahtena osana loytyminen ei todista mitaan
+    for i in range(vahintaan, len(n) - vahintaan + 1):
+        if n[:i] in t and n[i:] in t:
+            return True
+    return False
+
+
+def puuttuvat(otsikot, t, nimi=''):
+    """Puuttuvat otsikot ja TUOMIO: 🔴 puuttuu · 🟡 ei mitattavissa · [] OK.
+
+    ⚠️ KOLME TILAA EIKA KAKSI (CLAUDE.md, «tuntematon ei ole nolla»): otsikko
+    jonka purkaja nakee kahtena osana EI ole puuttuva otsikko — mutta sita ei
+    saa myoskaan kirjata lapimenoksi, koska jarjestysta ei voi todeta."""
+    etu = (nimi + ': ') if nimi else ''
+    puuttuu = [o for o in otsikot if norm(o) not in t]
+    if not puuttuu:
+        return []
+    rivitys = [o for o in puuttuu if rivityksen_takana(o, t)]
+    puuttuu = [o for o in puuttuu if o not in rivitys]
+    if rivitys:
+        print('🟡 %s%d otsikkoa EI MITATTAVISSA: ne ovat PDF:ssa kahdessa '
+              'osassa (rivitys + palstat, purkaja %s). Sisalto on, jarjestys ei '
+              'todettavissa.' % (etu, len(rivitys), PURKAJA[0] or 'ei purkajaa'))
+        print('   Ensimmainen: %r' % rivitys[0])
+    if puuttuu:
+        print('🔴 %sPUUTTUU PDF:STA: %s' % (etu, puuttuu))
+    return puuttuu
 
 
 def sisaltokoe(pdf, s, a):
@@ -877,9 +1083,7 @@ def sisaltokoe(pdf, s, a):
     for m in ('apinat', 'salatut'):
         otsikot += [s[m]['nimi']] + [o['otsikko'] for o in s[m]['osat']]
     otsikot += [k['nimi'] for k in a['kortit']]
-    puuttuu = [o for o in otsikot if norm(o) not in t]
-    if puuttuu:
-        print('🔴 PUUTTUU PDF:STA:', puuttuu)
+    if puuttuvat(otsikot, t):
         return False
     print('Sisaltokoe: %d otsikkoa ja korttia loytyi — OK' % len(otsikot))
     return True
@@ -895,9 +1099,7 @@ def kirjaskoe(pdf, s, a, laji):
     if laji == 'secretes':
         otsikot += [o['otsikko'] for o in s['salatut']['osat'][2:]] + [s['apina_otsikko'],
                     s['erityis_otsikko'], s['hoyry_otsikko']] + [k['nimi'] for k in a['kortit']]
-    puuttuu = [o for o in otsikot if norm(o) not in t]
-    if puuttuu:
-        print('🔴 %s: PUUTTUU PDF:STA: %s' % (laji, puuttuu))
+    if puuttuvat(otsikot, t, laji):
         return False
     print('Sisaltokoe %s: %d lukua loytyi — OK' % (laji, len(otsikot)))
     return True
@@ -930,8 +1132,7 @@ def sivuja(pdf):
 
 def tee(kieli):
     k = KIELET[kieli]
-    s = json.load(open(os.path.join(TANNE, 'sisalto', k['lahde']), encoding='utf-8'))
-    a = json.load(open(os.path.join(TANNE, 'sisalto', k['kortit']), encoding='utf-8'))
+    s, a = sisalto(kieli)
     korjaa = ranska if kieli == 'fr' else (lambda x: x)
     virhe = 0 if sanastokoe(kieli, s) else 1
     tehtavat = [('regles', s)] + [(x, dict(s, **s['kirjaset'][x])) for x in ('singes', 'secretes')]
@@ -944,11 +1145,20 @@ def tee(kieli):
             f.write(kaavat(korjaa(tee_html())))
         tulosta(sivu, kohde)
         os.unlink(sivu)
-        pakkaa(kohde)
+        pakattu = pakkaa(kohde)
         n, koko = sivuja(kohde), os.path.getsize(kohde)
         print('%s  (%.0f kt, %d sivua)' % (kohde, koko / 1024, n))
         if koko > KOKO_KATTO:
-            print('🔴 YLI 2 Mt: Philibert ei ota liitetta vastaan.')
+            if pakattu:
+                print('🔴 YLI 2 Mt: Philibert ei ota liitetta vastaan.')
+                virhe = 1
+            else:
+                print('⚠️  KOKOA EI MITATTU: pymupdf puuttuu, joten PDF on pakkaamaton '
+                      '(%.1f Mt). Pakattuna se on noin viidennes.' % (koko / 1e6))
+        if not pakattu and os.environ.get('CI'):
+            # CI:ssa pakkaamaton PDF on vika: sita ei voi lahettaa Philibertille
+            # eika julkaista. Paikallisesti riittaa yllaoleva varoitus.
+            print('🔴 pymupdf puuttuu ajoympariston asennuksesta — PDF jai pakkaamatta.')
             virhe = 1
         if laji == 'regles':
             if n > SIVU_KATTO:

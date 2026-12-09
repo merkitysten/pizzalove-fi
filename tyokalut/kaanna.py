@@ -29,6 +29,7 @@ käännöstä ei tehdä uudelleen (paitsi --uudelleen, vain Markon käsiajona).
 """
 
 import datetime
+import functools
 import json
 import os
 import re
@@ -326,7 +327,10 @@ def tagit(s):
     return sorted(re.findall(r'<\s*(/?[a-z0-9]+)((?:\s+class="[^"]*")?)', s))
 
 
-def vertaa(lahde, kaannos, polku, virheet):
+def vertaa(lahde, kaannos, polku, virheet, ei_kaanneta=EI_KAANNETA):
+    """Rakenne, luvut ja HTML-tagit lahdetta vasten. `ei_kaanneta` on avainlista,
+    jonka arvot on kopioitava sellaisenaan — lautapelilla se on eri (kuva, kuvat,
+    kirjain, lasku, esimerkki_palat, n), ks. tyokalut/kaannalauta.py."""
     if isinstance(lahde, dict):
         if not isinstance(kaannos, dict):
             virheet.append('%s: pitää olla objekti' % polku); return
@@ -338,10 +342,10 @@ def vertaa(lahde, kaannos, polku, virheet):
             virheet.append('%s: ylimääräiset avaimet %s' % (polku, yli))
         for a in lahde:
             if a in kaannos:
-                if a in EI_KAANNETA and kaannos[a] != lahde[a]:
+                if a in ei_kaanneta and kaannos[a] != lahde[a]:
                     virheet.append('%s.%s: ei saa kääntää (pitää olla %r)' % (polku, a, lahde[a]))
                 else:
-                    vertaa(lahde[a], kaannos[a], '%s.%s' % (polku, a), virheet)
+                    vertaa(lahde[a], kaannos[a], '%s.%s' % (polku, a), virheet, ei_kaanneta)
     elif isinstance(lahde, (list, tuple)):
         # ⚠️ MYOS TUPLE. `kielet.kaavio` on korttisaannot.KIELET:ssa tuple, ja
         # pelkka `list`-ehto putosi sen lapi: kentta jai ILMAN YHTAAN
@@ -350,9 +354,27 @@ def vertaa(lahde, kaannos, polku, virheet):
         if not isinstance(kaannos, (list, tuple)) or len(kaannos) != len(lahde):
             virheet.append('%s: listan pituus pitää olla %d' % (polku, len(lahde))); return
         for i, (x, y) in enumerate(zip(lahde, kaannos)):
-            vertaa(x, y, '%s[%d]' % (polku, i), virheet)
+            vertaa(x, y, '%s[%d]' % (polku, i), virheet, ei_kaanneta)
+    elif isinstance(lahde, bool):
+        if kaannos is not lahde:
+            virheet.append('%s: pitää olla %r' % (polku, lahde))
+    elif isinstance(lahde, (int, float)):
+        # ⚠️ LUKU EI OLE KAANNETTAVA ARVO, ja ilman tata haaraa se ei saanut
+        # YHTAAN tarkistusta: int putosi dict/list/str-ehtojen lapi hiljaa.
+        # 📐 Mitattu 9.12.2026: korttipelin lahteessa on 0 lukuarvoa (tama ei
+        # siis muuta korttipelia lainkaan), lautapelin lahteessa 34 —
+        # apinakorttien numerot n (33) ja esimerkin palaluku.
+        if kaannos != lahde or isinstance(kaannos, bool):
+            virheet.append('%s: luvun pitää olla %r (nyt %r)' % (polku, lahde, kaannos))
     elif isinstance(lahde, str):
-        if not isinstance(kaannos, str) or not kaannos.strip():
+        if not isinstance(kaannos, str):
+            virheet.append('%s: pitää olla merkkijono' % polku); return
+        if not lahde.strip():
+            # Tyhja lahde = tyhja kaannos (lautapelin kirjaset.singes.perusmuoto).
+            if kaannos.strip():
+                virheet.append('%s: pitää olla tyhjä kuten lähteessä' % polku)
+            return
+        if not kaannos.strip():
             virheet.append('%s: tyhjä' % polku); return
         if polku == 'kielet.vaihto':
             # Luvut saa kirjoittaa sanoin («nelosensa»), mutta kaava säilyy.
@@ -729,6 +751,92 @@ def toistokoe(koodi, kerrat=None):
     return tk.tuomio(tk.vertaile(ajot))
 
 
+# ------------------------------------------------------- vaihe 2: lautapeli
+# 🔵 Marko 9.12.2026: sama pyynto tuottaa myos lautapelin saannot ja oman
+# sivun — mutta «lautapelin epaonnistuminen EI saa estaa korttipelin
+# julkaisua». Siksi tama on OMA vaiheensa oman virheenkasittelynsa takana:
+# korttipeli on jo tallennettu ja `uusi=1` kirjattu ennen kuin tata kutsutaan.
+# ⚠️ Moduuli ladataan vasta tassa (laiska import): korttipelin vaihe ei lataa
+# lautapelin koodista riviakaan, joten riippumattomuus on rakenne eika lupaus.
+def lautavaihe(koodi, tuloste=''):
+    """→ (uusi, viesti). uusi=1 jos lautapeli syntyi. ⚠️ EI nosta poikkeusta."""
+    try:
+        import kaannalauta as kl
+    except ImportError as v:
+        return 0, 'lautapelin moduulia ei voitu ladata: %s' % v
+    if kl.on_jo(koodi):
+        print('%sLautapeli: on jo (%s.json sisaltaa avaimen lauta)' % (tuloste, koodi))
+        return 0, ''
+    try:
+        saannot, kortit, virheet = kl.kaanna(
+            koodi, kysy, json_vastauksesta,
+            functools.partial(vertaa, ei_kaanneta=kl.EI_KAANNETA),
+            kieli, MALLI, tuloste=tuloste)
+    except SystemExit as v:
+        return 0, 'lautapelin kaannos keskeytyi: %s' % (v.code if v.code else 'tuntematon syy')
+    except Exception as v:                               # noqa: BLE001
+        return 0, 'lautapelin kaannos kaatui: %s: %s' % (type(v).__name__, v)
+    if virheet:
+        return 0, 'lautapelin kaannos hylattiin (%s): %s' % (
+            hylkays_tunniste(virheet), ' · '.join(virheet[:3]))
+    print('%sLautapeli tallennettu: %s' % (tuloste, kl.tallenna(koodi, saannot, kortit, MALLI)))
+    return 1, ''
+
+
+def lauta_vastaus(koodi, saannot_tiedosto, kortit_tiedosto):
+    """Valmiit vastaukset tiedostoista — EI API-kutsuja, ei kuluja.
+
+    🔵 Toimeksianto 9.12.2026 («Testaus ennen julkaisua»): koko ketju on
+    ajettavissa ilman maksullista ajoa, yksi latinalainen ja yksi muu kieli.
+    Sama tarkistus kuin oikeassa ajossa, joten lapimeno tarkoittaa samaa."""
+    import kaannalauta as kl
+    tulokset, virheet = {}, []
+    for osa, tiedosto in (('saannot', saannot_tiedosto), ('kortit', kortit_tiedosto)):
+        tulos = json_vastauksesta(open(tiedosto, encoding='utf-8').read())
+        omat = kl.tarkista(osa, tulos, functools.partial(vertaa, ei_kaanneta=kl.EI_KAANNETA))
+        print('lautapeli/%s: %d virhetta' % (osa, len(omat)))
+        virheet += ['%s: %s' % (osa, v) for v in omat]
+        tulokset[osa] = tulos
+    if virheet:
+        print('🔴 LAUTAPELI HYLATTY:\n- ' + '\n- '.join(virheet[:60]))
+        return 1
+    print('Lautapeli tallennettu:',
+          kl.tallenna(koodi, tulokset['saannot'], tulokset['kortit'], MALLI))
+    return 0
+
+
+def lauta_taydenna():
+    """A.7: lautapeli jo olemassa oleville konekaannoksille — YKSI KIELI AJOSSA.
+
+    ⚠️ Raja ei ole varotoimi vaan mitattu: haarassa `konekaannokset` on 10
+    konekaannettya kielta (ar, et, hi, ja, ko, pl, ru, se, tr, vi), ja
+    lautapelin teksti on noin kolme kertaa korttipelin. Kaikki kerralla olisi
+    yksi ajo, joka maksaa kymmenkertaisesti sen mita yksi pyynto maksaa — eika
+    kukaan ole pyytanyt sita. Yoajo (cron) ottaa yhden kielen kerrallaan."""
+    try:
+        import kaannalauta as kl
+    except ImportError as v:
+        raise SystemExit('Lautapelin moduulia ei voitu ladata: %s' % v)
+    jaljessa = [n[:-5] for n in sorted(os.listdir(KONEKAANNOS))
+                if n.endswith('.json') and not kl.on_jo(n[:-5])] if os.path.isdir(KONEKAANNOS) else []
+    if not jaljessa:
+        print('Lautapeli: jokaisella konekaannoksella on jo lautapeli.')
+        ulos(uusi=0)
+        return 0
+    koodi = jaljessa[0]
+    print('Lautapelin taydennys: %s (jaljessa %d: %s)'
+          % (koodi, len(jaljessa), ', '.join(jaljessa)))
+    uusi, viesti_ = lautavaihe(koodi)
+    if viesti_:
+        print('::error::%s (%s)' % (viesti_, koodi))
+        tulos_ulos('hylatty', viesti_)
+        ulos(koodi=koodi, uusi=0)
+        return 1
+    ulos(koodi=koodi, uusi=uusi)
+    tulos_ulos('valmis')
+    return 0
+
+
 def main():
     if '--toisto' in sys.argv:
         argit = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -736,12 +844,23 @@ def main():
             raise SystemExit('Käyttö: kaanna.py --toisto <kielikoodi> [--kerrat N]')
         kerrat = int(sys.argv[sys.argv.index('--kerrat') + 1]) if '--kerrat' in sys.argv else None
         return toistokoe(argit[0].strip().lower(), kerrat)
+    if '--lauta-taydenna' in sys.argv:
+        return lauta_taydenna()
+    if '--lauta-vastaus' in sys.argv:
+        i = sys.argv.index('--lauta-vastaus')
+        argit = [a for a in sys.argv[1:i] if not a.startswith('--')]
+        if len(argit) != 1 or len(sys.argv) < i + 3:
+            raise SystemExit('Käyttö: kaanna.py <kielikoodi> --lauta-vastaus '
+                             '<saannot.json> <kortit.json>')
+        return lauta_vastaus(argit[0].strip().lower(), sys.argv[i + 1], sys.argv[i + 2])
     if '--taydenna' in sys.argv:
         return taydenna(sys.argv[sys.argv.index('--vastaus') + 1] if '--vastaus' in sys.argv else None)
     argit = [a for i, a in enumerate(sys.argv[1:], 1)
              if not a.startswith('--') and sys.argv[i - 1] != '--vastaus']
     if len(argit) != 1:
-        raise SystemExit('Käyttö: kaanna.py <kielikoodi> [--vastaus tiedosto] [--uudelleen]')
+        raise SystemExit('Käyttö: kaanna.py <kielikoodi> [--vastaus tiedosto] [--uudelleen]\n'
+                         '       kaanna.py --lauta-taydenna          lautapeli yhdelle jäljessä olevalle\n'
+                         '       kaanna.py <kielikoodi> --lauta-vastaus <saannot.json> <kortit.json>')
     koodi, tagi, en_nimi, oma, kirjoitus, alue = kieli(argit[0].strip())
     if koodi in IHMISEN_TARKASTAMAT:
         raise SystemExit('%s on jo ihmisen tarkastama kieli — konekäännöstä ei tehdä.' % koodi)
@@ -749,7 +868,12 @@ def main():
     polku = os.path.join(KONEKAANNOS, koodi + '.json')
     if os.path.exists(polku) and '--uudelleen' not in sys.argv:
         print('ON JO: %s on käännetty (%s). Uutta pyyntöä samalle kielelle ei tehdä.' % (koodi, polku))
-        ulos(koodi=koodi, uusi=0)
+        # ⚠️ Lautapeli voi silti puuttua (kieli kaannettiin ennen 9.12.2026).
+        # Pyynto on kielen, ei asiakirjan: taydennetaan ilman uutta pyyntoa.
+        lauta_uusi, lauta_virhe = lautavaihe(koodi)
+        if lauta_virhe:
+            print('::error::%s (%s)' % (lauta_virhe, koodi))
+        ulos(koodi=koodi, uusi=lauta_uusi)
         return 0
     if '--vastaus' not in sys.argv:
         raja = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=1)
@@ -774,7 +898,16 @@ def main():
         return 1
     print('Tallennettu:', tallenna(koodi, tulos))
     lippu(koodi, kirjoitus, alue)
+    # ⚠️ KORTTIPELI ON TASSA JO VALMIS JA TALLENNETTU. Vaihe 2 ei saa muuttaa
+    # sita eika estaa julkaisua: virhe kirjataan ajon yhteenvetoon (::error::)
+    # ja tulokseen, mutta paluuarvo pysyy nollana ja `uusi=1` kirjataan.
+    lauta_uusi, lauta_virhe = lautavaihe(koodi)
     ulos(koodi=koodi, uusi=1)
+    if lauta_virhe:
+        print('::error::%s (%s) — korttipeli julkaistaan silti' % (lauta_virhe, koodi))
+        tulos_ulos('valmis', 'lautapeli: ' + lauta_virhe)
+        return 0
+    print('Lautapeli: %s' % ('uusi' if lauta_uusi else 'oli jo'))
     tulos_ulos('valmis')
     return 0
 

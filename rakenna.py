@@ -33,9 +33,29 @@ OSOITE = 'https://pizzalove.fi'
 KONEKIELET = {}
 KONEKAANNOS = os.path.join(SISALTO, 'konekaannos')
 KONE_SIVU = 'card-game'
+# 🔵 Toimeksianto 9.12.2026 (A.6): konekaannetylla kielella on nyt myos
+# lautapelisivu, «ei suomenkielisia sivunimia». Englannin omat nimet ovat jo
+# LAUTAPELI_SIVU['en'] ja APINAKORTIT_SIVU['en'], mutta `sivutiedosto` palautti
+# puuttuvalle kielelle SUOMEN oletuksen ('lautapeli.html') — siksi nama ovat
+# omina vakioina ja oletus luetaan niista.
+KONE_LAUTA_SIVU = 'board-game'
+KONE_KORTIT_SIVU = 'monkey-cards'
 # Puuttuvan kielen nappi (sivu.js) lähettää pyynnön tähän. PHP-skripti
 # käynnistää GitHubin konekäännösajon (palvelin/kaannospyynto.php). Ei talletusta.
 PYYNTO_OSOITE = 'https://varainhankinta.merkitysten.fi/kaannos/pyynto.php'
+# 🔵 Toimeksianto 9.12.2026 (osa B): valinnainen sahkoposti pyyntolomakkeeseen.
+# 🔴 OSOITE EI KULJE PALVELIMEMME KAUTTA: selain lahettaa sen SUORAAN HubSpotin
+# julkiseen lomakerajapintaan (ei salaisuutta, siksi tama saa olla sivulla).
+# Muoto 'portaali/lomakkeen-guid'. Lomake tehdaan HubSpotin kayttoliittymassa
+# (Cowork), ei tassa.
+#
+# ⛔ KENTTA EI ILMESTY SIVULLE ENNEN KUIN MOLEMMAT NAMA ON ASETETTU. Syy on
+# tarkoituksellinen: markkinointilupa ilman tietosuojaselostetta on lupaus jota
+# ei voi lunastaa, ja puolivalmis lupakysymys on pahempi kuin ei kenttaa.
+# Tietosuojaseloste ja kaupan markkinointimaininta eivat ole Coden tekemia
+# (toimeksianto: «eivat ole minun»).
+HUBSPOT_LOMAKE = ''          # esim. '148247061/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+TIETOSUOJA_OSOITE = ''       # esim. 'https://merkitysten.fi/tietosuoja'
 # Oikealta vasemmalle kirjoitettavat kielet.
 # ⚠️ TÄSSÄ OLI 18.11.2026 ASTI KIELIKOODILISTA, JOTA EI KÄYTETTY MISSÄÄN — neljäs
 # kopio samasta tiedosta (kaanna.py, sivu.js, kielet.json). Suunta johdetaan nyt
@@ -289,6 +309,30 @@ LAUTA_OMAT = {
 }
 
 
+# 🔵 Toimeksianto 9.12.2026 (A.6): konekaannetyn kielen nelja lautapeli-PDF:aa
+# latauslistaan. Nimet luetaan kaannoksesta (`lauta.tiedostot`, kaannalauta.py)
+# eika kirjoiteta tanne uudelleen — kasin yllapidetty lista vanhenisi juuri silla
+# kielella joka lisattiin viimeksi.
+LAUTA_LAJIT = (('lauta_saannot', 'regles'), ('lauta_opas', 'guide'),
+               ('lauta_apinat', 'singes'), ('lauta_salatut', 'secretes'))
+
+
+def _rekisteroi_kone_lautapdf():
+    for k, d in KONEKIELET.items():
+        tiedostot = (d.get('lauta') or {}).get('tiedostot') or {}
+        if not tiedostot:
+            continue
+        omat = []
+        for tunnus, laji in LAUTA_LAJIT:
+            if laji not in tiedostot:
+                continue
+            avain = '%s_%s' % (tunnus, k)
+            PDF[avain] = ('pdf/' + tiedostot[laji], tunnus)
+            omat.append(avain)
+        if omat:
+            LAUTA_OMAT[k] = omat
+
+
 def lauta_lataukset(lang):
     omat = [a for a in LAUTA_OMAT.get(lang, [])
             if os.path.exists(os.path.join(JULKINEN, PDF[a][0]))]
@@ -439,6 +483,11 @@ def ylaosa(t, sivu, kaikki):
         ('kysymys', ui.get('pyynto_kysymys', 'Want the Pizza Love card game rules in %s?'
                            ' We’ll make them now – machine-translated, free.')),
         ('kylla', ui.get('pyynto_kylla', 'Yes, please')),
+        ('sposti', ui.get('pyynto_sposti', 'Email (optional)')),
+        ('spostiselite', ui.get('pyynto_sposti_selite',
+                                'We’ll send you a link when the rules are ready.')),
+        ('markkinointi', ui.get('pyynto_markkinointi',
+                                'I’d like to hear about Pizza Love by email.')),
         ('tekeilla', ui.get('pyynto_tekeilla', 'Thank you! The rules in %s will be ready in about'
                             ' three minutes, and will then appear in the language menu.')),
         ('valmis', ui.get('pyynto_valmis', 'Your language is ready!')),
@@ -471,8 +520,9 @@ def ylaosa(t, sivu, kaikki):
 
 def sivutiedosto(sivu, lang):
     return {'etusivu': '', 'korttipeli': KORTTIPELI_SIVU.get(lang, KONE_SIVU) + '.html',
-            'lautapeli': LAUTAPELI_SIVU.get(lang, 'lautapeli') + '.html',
-            'apinakortit': APINAKORTIT_SIVU.get(lang, 'apinakortit') + '.html', 'essen': 'essen-2026.html'}[sivu]
+            'lautapeli': LAUTAPELI_SIVU.get(lang, KONE_LAUTA_SIVU) + '.html',
+            'apinakortit': APINAKORTIT_SIVU.get(lang, KONE_KORTIT_SIVU) + '.html',
+            'essen': 'essen-2026.html'}[sivu]
 
 
 def omat_linkit(h, lang):
@@ -633,8 +683,9 @@ def kehys(t, kaikki, sivu, title, kuvaus, runko):
 %s<script src="../%s" defer></script>
 </body>
 </html>
-''' % (lang + '" data-suunta="%s" data-kielet="%s" data-pyynto="%s'
-               % (suunta(lang), ','.join(KIELET + sorted(KONEKIELET)), PYYNTO_OSOITE), e(title), e(kuvaus), leima('tyyli.css'), OSOITE, lang, sivutiedosto(sivu, lang), alt, e(title), e(kuvaus), OSOITE, lang, OSOITE, lang, sivutiedosto(sivu, lang), LOKAALIT.get(lang, lang.replace('-', '_')),
+''' % (lang + '" data-suunta="%s" data-kielet="%s" data-pyynto="%s" data-hubspot="%s" data-tietosuoja="%s'
+               % (suunta(lang), ','.join(KIELET + sorted(KONEKIELET)), PYYNTO_OSOITE,
+                  e(HUBSPOT_LOMAKE), e(TIETOSUOJA_OSOITE)), e(title), e(kuvaus), leima('tyyli.css'), OSOITE, lang, sivutiedosto(sivu, lang), alt, e(title), e(kuvaus), OSOITE, lang, OSOITE, lang, sivutiedosto(sivu, lang), LOKAALIT.get(lang, lang.replace('-', '_')),
        eristatunnisteet(ylaosa(t, sivu, kaikki)), eristatunnisteet(runko),
        eristatunnisteet(alaosa(t)),
        # Pizzakeittiön aritmetiikka on PELIN oma (julkinen/play/laskin.js), ei
@@ -1963,7 +2014,98 @@ def konekieli_sivu(k, d, kaikki):
     for sivu in ('index.html', 'essen-2026.html'):
         h = h.replace('href="%s"' % sivu, 'href="../en/%s"' % sivu)
     for sivu in ('lautapeli', 'apinakortit'):
-        h = re.sub(r'href="%s\.html(?=["#?])' % sivu, 'href="../en/%s' % sivutiedosto(sivu, 'en'), h)
+        # 🔵 A.6 (9.12.2026): lautapelisivu on nyt omalla kielella, JOS lautapeli
+        # on kaannetty. ⚠️ Ehto on `lauta`-avain eika kielilista: muuten valikko
+        # veisi englantiin sivulta joka on olemassa kohdekielella.
+        oma = sivu == 'lautapeli' and d.get('lauta')
+        h = re.sub(r'href="%s\.html(?=["#?])' % sivu,
+                   'href="%s' % sivutiedosto(sivu, k) if oma
+                   else 'href="../en/%s' % sivutiedosto(sivu, 'en'), h)
+    h = h.replace('../play/?kieli=%s' % k, '../play/?kieli=en')
+    aihe = quote('Pizza Love – käännösvirhe / translation error (%s)' % k)
+    ilmoitus = ('<div class="konekaannos" lang="%s"><p><strong>%s</strong> '
+                '<a href="mailto:%s?subject=%s">%s</a></p></div>'
+                % (k, e(d['kielet']['konekaannos_merkinta']), SAHKOPOSTI, aihe,
+                   e(d.get('ilmoita_virhe') or 'Report a translation error')))
+    return h.replace('<main id="sisalto">', '<main id="sisalto">\n' + ilmoitus, 1)
+
+
+def kone_lauta_teksti(d):
+    """Konekaannetyn kielen lautapelisivun tekstit PAINETUISTA saannoista.
+
+    🔵 Toimeksianto 9.12.2026 (A.6). ⚠️ LAHDE ON `lauta.saannot`, EI sivuston
+    oma `lautapeli`-lohko: kaannos kattaa painetut saannot, ei verkkosivun
+    tekstejä. Ne ovat eri sisaltoa, ja kolmas API-kutsu sivutekstien
+    kaantamiseksi olisi kolmas kulu ja kolmas hylkayssyy.
+
+    Sopimus on SAMA kuin korttipelisivulla: kohdekielta siella mista se on
+    kaannetty, englantia muualla, ja ylhaalla merkinta «konekaannos». Siksi
+    tama palauttaa vain ne avaimet jotka se osaa tayttaa — puuttuva avain jaa
+    englanniksi eika kaada sivua.
+
+    ⚠️ LAATIKON OHJEET MERKITAAN (FI · SV · EN). 📐 Mitattu 18.11.2026
+    (rakenna.korttipeli_pdf): turkin arkki jai syntymatta, ja nappi tarjosi
+    hiljaa suomi–ruotsi–englanti-arkkia — «tiedosto jota han ei osaa lukea,
+    ilman selitysta». Nama kolme PDF:aa OVAT laatikon kolmikielisia ohjeita,
+    joten merkinta on pakko nakya. Se on kielineutraali eika vaadi kaannosta.
+    """
+    S = d['lauta']['saannot']
+    G = S['guide']
+    KB = S['kirjaset']
+    t = {
+        'title': S['title'], 'kuvaus': S['ingressi'], 'h1': S['h1'],
+        'ingressi': S['ingressi'], 'tiedot': S['tiedot'],
+        'voittaminen_otsikko': G['voitto_otsikko'],
+        'voittaminen': '<p>%s</p>' % ' '.join(G['voitto']),
+        'valmistelut_otsikko': G['valmistelut_otsikko'],
+        'valmistelut': G['valmistelut'],
+        'vuoro_otsikko': S['vuoro_otsikko'],
+        'muodot_otsikko': S['muodot_otsikko'],
+        'muodot_ingressi': S['muodot_ingressi'],
+    }
+    # Vuoron kolme vaihetta: otsikko saantojen listasta (se on tavallista
+    # tekstia), kohdat pikaohjeesta (siella ne ovat lyhyina).
+    t['vaiheet'] = [{'otsikko': nimi,
+                     'html': '<ul class="lista">%s</ul>'
+                             % ''.join('<li>%s</li>' % e(x) for x in v['kohdat'])}
+                    for nimi, v in zip(S['vaiheet'], G['vaiheet'])]
+    t['muodot'] = [
+        {'nimi': S['h1'], 'kuvaus': ' · '.join(S['tiedot']),
+         'html': '<p>%s</p>' % e(S['perusmuoto'])},
+        {'nimi': S['apinat']['nimi'], 'kuvaus': S['apinat']['kuvaus'],
+         'html': '<p>%s</p>' % e(S['apinat']['ingressi'])},
+        {'nimi': S['salatut']['nimi'], 'kuvaus': S['salatut']['kuvaus'],
+         'html': '<p>%s</p>' % e(S['salatut']['ingressi'])},
+    ]
+    kolmikielinen = ' (FI · SV · EN)'
+    t['lataukset'] = {
+        'lauta_saannot': S['title'],
+        'lauta_opas': G['nimi'],
+        'lauta_apinat': KB['singes']['title'],
+        'lauta_salatut': KB['secretes']['title'],
+        'peruspeli': S['h1'] + kolmikielinen,
+        'apinat': S['apinat']['nimi'] + kolmikielinen,
+        'salatut': S['salatut']['nimi'] + kolmikielinen,
+    }
+    return t
+
+
+def konekieli_lautapeli(k, d, kaikki):
+    """Konekaannetyn kielen lautapelisivu xx/board-game.html (A.6, 9.12.2026).
+    Sama sivupohja kuin englanniksi; tekstit `kone_lauta_teksti`sta."""
+    from urllib.parse import quote
+    t = copy.deepcopy(kaikki['en'])
+    t['lang'], t['nimi'] = k, d['nimi']
+    t['lautapeli'] = dict(t['lautapeli'], **kone_lauta_teksti(d))
+    # Latausnimet: sivupohja hakee laatikon ohjeiden nimet `lataukset`ista
+    # kielen omilla avaimilla, joten englannin jaannokset eivat haittaa.
+    t['ui'] = dict(t['ui'], **d.get('ui', {}))
+    h = lautapeli(t, kaikki)
+    for sivu in ('index.html', 'essen-2026.html'):
+        h = h.replace('href="%s"' % sivu, 'href="../en/%s"' % sivu)
+    # Apinakorttisivua ei ole konekielella: linkit englantiin.
+    h = re.sub(r'href="apinakortit\.html(?=["#?])', 'href="../en/%s' % sivutiedosto('apinakortit', 'en'), h)
+    h = re.sub(r'href="lautapeli\.html(?=["#?])', 'href="%s' % sivutiedosto('lautapeli', k), h)
     h = h.replace('../play/?kieli=%s' % k, '../play/?kieli=en')
     aihe = quote('Pizza Love – käännösvirhe / translation error (%s)' % k)
     ilmoitus = ('<div class="konekaannos" lang="%s"><p><strong>%s</strong> '
@@ -2087,12 +2229,23 @@ def main():
             if sivutiedosto(sivu, k) != sivu + '.html':
                 with open(os.path.join(ULOS, k, sivu + '.html'), 'w', encoding='utf-8') as out:
                     out.write(korttipeli_ohjaus(k, sivutiedosto(sivu, k)[:-5]))
+    _rekisteroi_kone_lautapdf()
     for k, d in KONEKIELET.items():
         os.makedirs(os.path.join(ULOS, k), exist_ok=True)
         with open(os.path.join(ULOS, k, KONE_SIVU + '.html'), 'w', encoding='utf-8') as out:
             out.write(konekieli_sivu(k, d, kaikki))
         with open(os.path.join(ULOS, k, 'index.html'), 'w', encoding='utf-8') as out:
             out.write(konekieli_ohjaus(k))
+        # 🔵 A.6: lautapelisivu vain jos lautapeli on kaannetty. ⚠️ EHTO ON
+        # `lauta`-AVAIN EIKA KIELILISTA: kaannos tehdaan kieli kerrallaan, ja
+        # korttipeli julkaistaan vaikka lautapeli olisi jaanyt kesken.
+        if d.get('lauta'):
+            with open(os.path.join(ULOS, k, KONE_LAUTA_SIVU + '.html'), 'w', encoding='utf-8') as out:
+                out.write(konekieli_lautapeli(k, d, kaikki))
+            # Vanha xx/lautapeli.html on painetuissa QR-koodeissa (ranskan
+            # 13.11. painos) — ohjaussivu kuten ihmisen tarkastamilla kielilla.
+            with open(os.path.join(ULOS, k, 'lautapeli.html'), 'w', encoding='utf-8') as out:
+                out.write(korttipeli_ohjaus(k, KONE_LAUTA_SIVU))
     if KONEKIELET:
         print('konekäännökset:', ', '.join(sorted(KONEKIELET)))
     os.makedirs(os.path.join(ULOS, 'varainhankinta'), exist_ok=True)

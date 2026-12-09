@@ -90,7 +90,11 @@ jobs:
           python-version: '3.12'
 
       - name: Työkalut
-        run: pip install -q langcodes language_data pillow playwright
+        # ⚠️ pymupdf on PAKOLLINEN lautapelin ohjeille: ilman sita PDF jaa
+        # pakkaamatta (3–8 Mt) eika mahdu Philibertin 2 Mt:n liitteeseen.
+        # `lautasaannot.py` kaataa ajon, jos se puuttuu CI:ssa — hiljaa
+        # pakkaamaton PDF olisi pahempi kuin punainen ajo.
+        run: pip install -q langcodes language_data pillow playwright pymupdf
 
       # ⚠️ OMA ASKEL, EI käännösaskeleen sisällä (Marko 16.11.2026). Tässä luki
       # npm pack käännösaskeleessa, jossa on «if: kieli != kaikki» — eli
@@ -176,6 +180,16 @@ jobs:
         if: ${{ !inputs.toistokoe }}
         run: python3 tyokalut/kaanna.py --taydenna
 
+      # 🔵 Toimeksianto 9.12.2026 (A.7): aiemmin kaannetyt kielet saavat
+      # lautapelin ohjeet jalkikateen, YKSI KIELI KERRALLAAN. ⚠️ Maksaa kaksi
+      # API-kutsua, joten `continue-on-error`: taydennys ei saa kaataa ajoa
+      # jonka korttipeli on jo kunnossa.
+      - name: Täydennä lautapeli aiempaan käännökseen (Claude API)
+        id: lautataydennys
+        if: ${{ !inputs.toistokoe && env.KAANNA == '' }}
+        continue-on-error: true
+        run: python3 tyokalut/kaanna.py --lauta-taydenna
+
       - name: Mitä tehdään
         id: tulos
         # ⚠️ Toistokoe-ajossa ei tehdä mitään jatkoa: ilman tätä «kaikki» +
@@ -255,6 +269,42 @@ jobs:
         # (ks. `julkaise`-työn ehto) — se vain näkyy.
         run: python3 tyokalut/latojakoe.py
 
+      # 🔵 Toimeksianto 9.12.2026 (A.5/A.6): lautapelin nelja PDF:aa niille
+      # kielille joiden kaannoksessa on `lauta`-avain.
+      #
+      # 🔴 LAUTAPELIN VIKA EI SAA ESTAA KORTTIPELIN JULKAISUA. Se on koko
+      # toimeksiannon ehto: korttipeli on talla hetkella jo tallennettu
+      # haaraan (askel «Tallenna käännös heti»), ja tama askel tulee sen
+      # jalkeen. Punainen merkitaan lopussa, kuten arkeilla.
+      # ⚠️ Sama kuvio kuin arkeilla: yksi kieli ei kaada muita, ja
+      # `lautasaannot.py` poistaa itse kattonsa ylittavan PDF:n.
+      - name: Lautapelin ohjeet (PDF)
+        id: lauta
+        if: steps.tulos.outputs.uusi == '1'
+        run: |
+          virheita=0
+          for k in ${{ steps.tulos.outputs.koodit }}; do
+            if ! python3 -c "import json,sys; d=json.load(open('sisalto/konekaannos/%s.json' % sys.argv[1])); sys.exit(0 if d.get('lauta') else 1)" "$k" 2>/dev/null; then
+              continue
+            fi
+            if python3 lautasaannot.py "$k" > "$RUNNER_TEMP/lauta-$k.log" 2>&1; then
+              cat "$RUNNER_TEMP/lauta-$k.log"
+            else
+              cat "$RUNNER_TEMP/lauta-$k.log"
+              echo "::error::lautapelin ohjeet $k epäonnistuivat"
+              grep -E '^(🔴|🟡|   )' "$RUNNER_TEMP/lauta-$k.log" | head -14 \
+                | while IFS= read -r rivi; do echo "::error::$k $rivi"; done
+              virheita=$((virheita + 1))
+            fi
+          done
+          echo "virheita=$virheita" >> "$GITHUB_OUTPUT"
+
+      # Halpa vartija: tunnisteiden eristys ja tekstin suunta lautapelin
+      # ohjeissa (ei selainmittausta — ks. tyokalut/rtlkoe.py, lautakoe).
+      - name: Lautapelin ohjeiden rtl-tarkistus
+        if: steps.tulos.outputs.uusi == '1'
+        run: python3 -c "import sys; sys.path[:0]=['.','tyokalut']; import rtlkoe; v=rtlkoe.lautakoe(); [print('::error::rtl ' + r) for r in v]; sys.exit(1 if v else 0)"
+
       - name: Sivusto (kielen oma sivu) ja arkit
         id: arkit
         if: steps.tulos.outputs.uusi == '1'
@@ -303,6 +353,14 @@ jobs:
         run: |
           echo "🔴 Käännös ($KAANNA) ei onnistunut — kieli on jonossa (konekaannos-jono.json"
           echo "   haarassa konekaannokset) ja yritetään uudelleen seuraavassa yöajossa."
+          exit 1
+
+      # Punainen vasta tässä — korttipeli on jo tallennettu ja julkaistaan.
+      - name: Epäonnistuiko lautapelin ohje?
+        if: always() && steps.lauta.outputs.virheita != '' && steps.lauta.outputs.virheita != '0'
+        run: |
+          echo "🔴 ${{ steps.lauta.outputs.virheita }} kielen lautapeliohjeet epäonnistuivat."
+          echo "   Korttipeli julkaistiin silti. Ks. lokin «::error::lautapelin ohjeet» -rivit."
           exit 1
 
       # Punainen vasta tässä, jotta onnistuneet arkit ehtivät tallentua.

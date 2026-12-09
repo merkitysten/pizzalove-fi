@@ -230,6 +230,9 @@
     kysymys: teksti('kysymys', 'Want the Pizza Love card game rules in %s?'
                     + ' We’ll make them now – machine-translated, free.'),
     kylla: teksti('kylla', 'Yes, please'),
+    sposti: teksti('sposti', 'Email (optional)'),
+    spostiSelite: teksti('spostiselite', 'We’ll send you a link when the rules are ready.'),
+    markkinointi: teksti('markkinointi', 'I’d like to hear about Pizza Love by email.'),
     tekeilla: teksti('tekeilla', 'Thank you! The rules in %s will be ready in about three'
                      + ' minutes, and will then appear in the language menu.'),
     valmis: teksti('valmis', 'Your language is ready!'),
@@ -273,6 +276,91 @@
       if (kulunut < LOPETUS) setTimeout(odota, KYSELYVALI);
     }
     odota();
+  }
+
+  /* -------------------------------------------- sähköposti (osa B, 9.12.2026)
+     🔵 Toimeksianto 9.12.2026: pyyntöön valinnainen sähköposti ja ERILLINEN,
+     EI valmiiksi rastitettu markkinointilupa.
+
+     🔴 OSOITE EI KULJE MEIDÄN PALVELIMEN KAUTTA. Se menee selaimesta SUORAAN
+     HubSpotin julkiseen lomakerajapintaan. kaannospyynto.php ei näe sitä, se
+     ei ole GitHubin ajon syöte eikä se päädy lokiin — pyyntö lähtee yhä
+     pelkkänä kielikoodina. Siksi myös valmistumisilmoituksen voi lähettää
+     vain HubSpot: me emme tiedä kenelle.
+
+     ⚠️ LOHKO EI SYNNY ENNEN KUIN KAKSI ASIAA ON ASETETTU: HubSpotin lomake
+     (data-hubspot) JA tietosuojaselosteen osoite (data-tietosuoja). Puolivalmis
+     lupakysymys olisi pahempi kuin ei kenttää: markkinointilupa ilman
+     selostetta on lupaus jota ei voi lunastaa. Molemmat ovat yksi vakio
+     rakenna.py:ssä (HUBSPOT_LOMAKE, TIETOSUOJA_OSOITE).
+
+     ⚠️ Lähetys ei saa kaataa pyyntöä: käännös on jo käynnissä, eikä HubSpotin
+     virhe muuta sitä. Siksi .catch() vaikenee — ja siksi lähetys tehdään VASTA
+     kun pyyntö onnistui. */
+  var HUBSPOT = html.getAttribute('data-hubspot') || '';
+  var TIETOSUOJA = html.getAttribute('data-tietosuoja') || '';
+
+  function spostiLohko() {
+    if (!HUBSPOT || !TIETOSUOJA) return null;
+    var lohko = document.createElement('div');
+    lohko.className = 'kielipyynto__sposti';
+    var kentta = document.createElement('input');
+    kentta.type = 'email';
+    kentta.className = 'kielipyynto__kentta';
+    kentta.autocomplete = 'email';
+    kentta.placeholder = T.sposti;
+    kentta.setAttribute('aria-label', T.sposti);
+    var selite = document.createElement('p');
+    selite.className = 'kielipyynto__selite';
+    selite.textContent = T.spostiSelite;
+    var rivi = document.createElement('label');
+    rivi.className = 'kielipyynto__lupa';
+    var rasti = document.createElement('input');
+    rasti.type = 'checkbox';
+    /* ⛔ EI `checked`. Lupa on annettava itse, ei jäätävä päälle. */
+    var teksti = document.createElement('span');
+    teksti.textContent = T.markkinointi + ' ';
+    var linkki = document.createElement('a');
+    linkki.href = TIETOSUOJA;
+    linkki.target = '_blank';
+    linkki.rel = 'noopener';
+    linkki.textContent = TIETOSUOJA.replace(/^https?:\/\//, '');
+    teksti.appendChild(linkki);
+    rivi.append(rasti, teksti);
+    lohko.append(kentta, selite, rivi);
+    return {
+      el: lohko,
+      /* Lähettää vain jos osoite on annettu JA selain pitää sitä kelvollisena. */
+      laheta: function (k) {
+        var arvo = (kentta.value || '').trim();
+        if (!arvo || (kentta.checkValidity && !kentta.checkValidity())) return;
+        var osat = HUBSPOT.split('/');
+        if (osat.length !== 2) return;
+        fetch('https://api.hsforms.com/submissions/v3/integration/submit/' +
+              encodeURIComponent(osat[0]) + '/' + encodeURIComponent(osat[1]), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: [{ name: 'email', value: arvo },
+                     /* Pyydetty kieli mukaan, jotta HubSpot osaa lähettää
+                        ilmoituksen oikeasta kielestä — me emme voi. */
+                     { name: 'pizzalove_kaannoskieli', value: k }],
+            legalConsentOptions: {
+              consent: {
+                consentToProcess: true,
+                text: T.spostiSelite,
+                communications: [{
+                  value: !!rasti.checked,
+                  subscriptionTypeId: 0,
+                  text: T.markkinointi
+                }]
+              }
+            }
+          })
+        }).catch(function () {});
+        kentta.disabled = rasti.disabled = true;
+      }
+    };
   }
 
   function pyyda(k, tila) {
@@ -343,11 +431,17 @@
     sulje.className = 'kielipyynto__sulje'; sulje.type = 'button';
     sulje.setAttribute('aria-label', T.sulje); sulje.textContent = '×';
     sulje.onclick = function () { laatikko.remove(); };
-    laatikko.append(kappale, nappi, sulje);
+    var sposti = spostiLohko();
+    laatikko.append(kappale);
+    if (sposti) laatikko.append(sposti.el);
+    laatikko.append(nappi, sulje);
     main.insertBefore(laatikko, main.firstChild);
     nappi.onclick = function () {
       nappi.disabled = true;
       pyyda(k, function (mita, sivu) {
+        if (mita === 'tekeillä' || mita === 'valmis') {
+          if (sposti) { sposti.laheta(k); sposti = null; }
+        }
         if (mita === 'valmis') {
           kappale.textContent = '';
           var a = document.createElement('a'); a.href = sivu; a.lang = k;
@@ -593,6 +687,8 @@
     kohta.appendChild(merkki);
   }
 
+  var spostiPaneeli = null;
+
   /* Pyyntö hakemistosta: rivin nappi vaihtuu tilaksi, ja valmistuessaan
      linkiksi — sama pyyda(), sama odotus, sama linkki kuin bannerissa. */
   function riviPyyda(nappi) {
@@ -602,6 +698,10 @@
     tila.textContent = korvaa(T.tekeilla, n);
     pyyda(k, function (mita, sivu) {
       var merkki = kohta.querySelector('.valitsin__tekeilla');
+      if ((mita === 'tekeillä' || mita === 'valmis') && spostiPaneeli) {
+        spostiPaneeli.laheta(k);
+        spostiPaneeli = null;      /* kerran per paneeli, ei joka rivillä */
+      }
       if (mita === 'valmis') {
         if (merkki) merkki.remove();
         var a = document.createElement('a');
@@ -702,8 +802,14 @@
       '<input class="valitsin__kentta" type="search" autocomplete="off" spellcheck="false" placeholder="' +
       p(T.haku) + '" aria-label="' + p(T.haku) + '">' +
       '<p class="valitsin__tila" role="status" aria-live="polite"></p>' +
+      '<div class="valitsin__sposti"></div>' +
       '<ul class="valitsin__lista"></ul>';
     document.body.appendChild(dlg);
+    /* ⚠️ YKSI LOHKO KOKO HAKEMISTOLLE, ei yksi per rivi: rivejä on yli sata,
+       ja sadan sähköpostikentän listasta ei saisi selvää. Osoite kirjoitetaan
+       kerran, ja se lähtee sen kielen mukana jonka riviä painetaan. */
+    spostiPaneeli = spostiLohko();
+    if (spostiPaneeli) dlg.querySelector('.valitsin__sposti').appendChild(spostiPaneeli.el);
     kentta = dlg.querySelector('.valitsin__kentta');
     lista = dlg.querySelector('.valitsin__lista');
     tila = dlg.querySelector('.valitsin__tila');

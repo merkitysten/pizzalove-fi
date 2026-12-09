@@ -15,6 +15,19 @@
  *  4. Lähettää lyhyen ilmoituksen (kielikoodi), jos asetuksissa on osoite.
  * Ei tallenna mitään. (Huom: palvelimen oma pääsyloki on webhotellin asia.)
  *
+ * 🔴 SÄHKÖPOSTI EI KULJE TÄMÄN SKRIPTIN KAUTTA (toimeksianto 9.12.2026, osa B).
+ * Pyyntölomakkeessa on 9.12.2026 alkaen VALINNAINEN sähköpostikenttä ja siitä
+ * erillinen, EI valmiiksi rastitettu markkinointilupa — mutta selain lähettää
+ * osoitteen SUORAAN HubSpotin julkiseen lomakerajapintaan (julkinen/sivu.js,
+ * `spostiLohko`). Tämä skripti saa yhä pelkän {"kieli": "ja"}:n.
+ *   · Älä lisää tänne sähköpostikenttää, vaikka runko sisältäisi sellaisen:
+ *     osoite ei ole GitHubin ajon syöte eikä sitä saa kirjata mihinkään.
+ *   · Yllä oleva «Yksi nappi, ei sähköpostikenttää» on siis muuttunut
+ *     lomakkeella MUTTEI TÄÄLLÄ. Markon 16.11. linjaus «ei tietokantaa, ei
+ *     lokia, ei IP:tä, ei evästettä» pätee tähän skriptiin sanatarkasti.
+ *   · Valmistumisilmoituksen voi siksi lähettää VAIN HubSpot: me emme tiedä
+ *     kenelle. Kohdan 4 ilmoitus on ylläpidon oma (pelkkä kielikoodi).
+ *
  * Asetukset: <kotikansio>/pizzalove-kaannos/config.php (EI sivuston kansioon, koska
  * nginx tarjoilee sivuston kansiosta tiedostoja ohi .htaccessin). Ks. LUE-MINUT.md.
  * ⚠️ Palvelin on PHP 7.3: ei nuolifunktioita, ei tyypitettyjä ominaisuuksia.

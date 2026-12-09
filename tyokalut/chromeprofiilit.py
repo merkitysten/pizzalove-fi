@@ -4,6 +4,20 @@
     python3 tyokalut/chromeprofiilit.py            itsetesti (tilapaishakemistossa)
     python3 tyokalut/chromeprofiilit.py --siivoa    poista yli 10 min vanhat oikeasta hakemistosta
 
+Sisaltaa myos `tulosta_pdf()`, koska PDF:n tulostus on sama kaynnistys.
+
+🔴 MITATTU 9.12.2026, Chrome 158.0.8127.108 tamalla Macilla: `--print-to-pdf`
+kirjoittaa PDF:n oikein ja **poistuu silti aina rc=2**
+(«Teardown watchdog expired; recording dump and terminating»). Kolme ajoa samasta
+sivusta: rc=2, 13 385 tavua, `%PDF-` … `%%EOF` joka kerta — tiedosto on ehja.
+⚠️ Ja rc=2 tulee MYOS silloin kun mitaan ei synny (puuttuva sivu, kirjoituskielto),
+joten **paluuarvo ei erota onnistumista epaonnistumisesta tassa Chromessa.**
+Erottava signaali on tiedosto itse: olemassa, alkaa `%PDF-`, paattyy `%%EOF`.
+Epaonnistuessa tiedostoa ei ole lainkaan.
+
+⛔ ALA KAYTA `check=True`a suoraan: silloin jokainen ajo kaatuu Macilla. ⛔ Ala myoskaan
+jata paluuarvoa kokonaan huomiotta: silloin tyhja tai katkennut PDF menisi lapi hiljaa.
+
 📐 MITATTU 4.12.2026: `~/Library/Caches/Google/Chrome-headless/` oli **19 Gt ja 1 697**
 `scoped_dir*`-hakemistoa 30.11. alkaen, ja **levy tayttyi** (vapaana 264 Mt) kesken P57:n —
 Bash ei enaa kaynnistanyt komentoja. Jokainen paaton kaynnistys jattaa yhden profiilin eika
@@ -37,6 +51,7 @@ se poistetaan vasta kun Chrome on jo paattynyt, eika kukaan muu tieda sen nimea.
 """
 import contextlib
 import os
+import subprocess
 import shutil
 import sys
 import tempfile
@@ -116,6 +131,50 @@ def ajo(siivoa_ensin=True):
         shutil.rmtree(oma, ignore_errors=True)
 
 
+def tulosta_pdf(chrome, liput, pdf, aikakatko=300):
+    """Yksi paaton Chrome-ajo, joka tulostaa PDF:n. Palauttaa PDF:n polun.
+
+        chromeprofiilit.tulosta_pdf(CHROME, ['--no-pdf-header-footer', url], kohde)
+
+    `liput` ovat Chromen omat liput ja URL; `--headless`, `--disable-gpu`,
+    profiili ja `--print-to-pdf` tulevat tasta. Ks. moduulin alun mittaus:
+    paluuarvo ei kerro tassa Chromessa mitaan, joten tulos luetaan tiedostosta.
+    """
+    if os.path.exists(pdf):
+        os.unlink(pdf)
+    with ajo() as profiili:
+        try:
+            t = subprocess.run([chrome, '--headless', '--disable-gpu', *profiili,
+                                '--print-to-pdf=' + pdf, *liput],
+                               capture_output=True, timeout=aikakatko)
+        except subprocess.TimeoutExpired:
+            raise SystemExit('🔴 Chrome ei valmistunut %d sekunnissa: %s' % (aikakatko, pdf))
+    syy = pdf_puute(pdf)
+    if syy:
+        virhe = (t.stderr or b'').decode('utf-8', 'replace').strip().splitlines()
+        raise SystemExit('🔴 PDF ei syntynyt (%s, Chrome rc=%d): %s\n   %s'
+                         % (syy, t.returncode, pdf, '\n   '.join(virhe[-3:])))
+    return pdf
+
+
+def pdf_puute(pdf):
+    """None, jos PDF on ehja; muuten lyhyt syy. Erotteluperuste, ks. moduulin alku."""
+    try:
+        with open(pdf, 'rb') as f:
+            alku = f.read(5)
+            f.seek(0, os.SEEK_END)
+            koko = f.tell()
+            f.seek(max(0, koko - 1024))
+            loppu = f.read()
+    except OSError:
+        return 'ei tiedostoa'
+    if alku != b'%PDF-':
+        return 'ei ala %PDF-'
+    if b'%%EOF' not in loppu:
+        return 'ei paaty %%EOF:iin'
+    return None
+
+
 def itsetesti():
     """Vanha lahtee, tuore jaa, muu kuin profiili jaa, oma profiili ei jata jalkea."""
     juuri = tempfile.mkdtemp(prefix='pl-chromeprofiilit-')
@@ -154,6 +213,24 @@ def itsetesti():
         except RuntimeError:
             pass
         tulos['poistuu myos poikkeuksessa'] = not os.path.exists(polku2)
+
+        # pdf_puute(): ehja lapi, kolme vikaa kiinni (tulosta_pdf nojaa tahan)
+        ehja = os.path.join(juuri, 'ehja.pdf')
+        with open(ehja, 'wb') as f:
+            f.write(b'%PDF-1.4\n' + b'x' * 2000 + b'\n%%EOF\n')
+        tulos['ehja pdf lapi'] = pdf_puute(ehja) is None
+        katkennut = os.path.join(juuri, 'katkennut.pdf')
+        with open(katkennut, 'wb') as f:
+            f.write(b'%PDF-1.4\n' + b'x' * 2000)
+        tulos['katkennut pdf kiinni'] = pdf_puute(katkennut) == 'ei paaty %%EOF:iin'
+        vaara = os.path.join(juuri, 'vaara.pdf')
+        with open(vaara, 'wb') as f:
+            f.write(b'<html>virhesivu</html>')
+        tulos['html pdf:n nimella kiinni'] = pdf_puute(vaara) == 'ei ala %PDF-'
+        tulos['puuttuva pdf kiinni'] = pdf_puute(os.path.join(juuri, 'ei.pdf')) == 'ei tiedostoa'
+        tyhja = os.path.join(juuri, 'tyhja.pdf')
+        open(tyhja, 'wb').close()
+        tulos['tyhja pdf kiinni'] = pdf_puute(tyhja) == 'ei ala %PDF-'
     finally:
         shutil.rmtree(juuri, ignore_errors=True)
     for nimi, ok in tulos.items():

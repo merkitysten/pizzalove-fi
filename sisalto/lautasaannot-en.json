@@ -1,0 +1,475 @@
+{
+  "lahde": "Painetun pitkan ohjeen englanninkieliset sivut + lukittu pikaohje (Pikaohje_kaannokset_v7.md) + sisalto/en.json. Konekaannosten lahde englanniksi.",
+  "title": "Pizza Love® board game – rules",
+  "h1": "Pizza Love® board game",
+  "alaotsikko": "A sizzlingly fun family game – for the love of pizza",
+  "ingressi": "Make the pizza boxes’ favourite pizzas and be the first to collect 10 different slices in your box!",
+  "tiedot": [
+    "2–4 players",
+    "6+",
+    "3 ways to play",
+    "10–20 min or more"
+  ],
+  "iskulause": "EVERY PIZZA COUNTS",
+  "osoite": "https://pizzalove.fi/en/board-game.html",
+  "qr_teksti": "Rules and<br>videos online",
+  "videot": "More information and videos at",
+  "oikeudet": "Pizza Love® and Merkitysten® are registered trademarks of Merkitysten Oy. All rights reserved.",
+  "tarina_otsikko": "Story of the game",
+  "tarina": "Pizza boxes have always had a heartbreaking problem: they love pizzas, but they cannot make pizza themselves! The monkeys, who love pizza too – in their own way – came up with a simple solution: a pizza factory where a suction system powered by pumping bellows transports the toppings. With one small condition… that the boxes share their steaming hot and juicy slices with the monkeys. They reached an agreement! In this factory, every pizza counts. But watch out: nothing empties your box faster than your own rumbling stomach…",
+  "osat_otsikko": "Game components",
+  "sisalto": "Game board · 10 toppings (55 pieces) · 10 weights · Merkitysten® dice · 42 pizza cards · 33 monkey cards · 4 boxes · instructions · sticker sheet",
+  "osat": [
+    {
+      "otsikko": "Boxes and slices",
+      "kuva": "boite-pleine",
+      "html": "At the beginning of the game, each player has an empty box. Slices are collected in it by making pizzas."
+    },
+    {
+      "otsikko": "Toppings",
+      "kuva": "tours",
+      "html": "The 55 colourful pieces make up the 10 toppings. Pieces of the same colour always move together, as one tower. <b>The number of pieces is the value of the topping.</b> So you cannot take just one mushroom piece: all the mushrooms move at the same time."
+    },
+    {
+      "otsikko": "Storage and line",
+      "kuva": null,
+      "html": "Every topping is always in its own place, either in the storage or on the line. Pizzas are made only with the toppings on the line. The value of a topping is shown at its place in the storage and on the slices."
+    },
+    {
+      "otsikko": "Pizza cards",
+      "kuva": null,
+      "html": "42 different pizzas, with one, two, three or four toppings. The value of a pizza is the sum of its toppings: 1–10."
+    },
+    {
+      "otsikko": "Monkey cards",
+      "kuva": null,
+      "html": "They bring randomness, storytelling and sizzling emotions to the game. A monkey card is picked up at the end of the turn, if you made at least one pizza."
+    },
+    {
+      "otsikko": "Monkey scales and weights",
+      "kuva": null,
+      "html": "The scales in the middle of the board and the 10 white weights help children visualise the moves. <b>They do not need to be used.</b>"
+    }
+  ],
+  "taytteet_otsikko": "The 10 toppings and their values",
+  "taytteet": [
+    "olive",
+    "tomato",
+    "pineapple",
+    "blue cheese",
+    "shrimp",
+    "aubergine",
+    "rocket",
+    "mushroom",
+    "ham",
+    "fish"
+  ],
+  "leima_torni": "TOWER<br>=<br>NUMBER",
+  "leima_lapsille": "FOR KIDS",
+  "ennen_otsikko": "Before the first game",
+  "ennen": [
+    "Prepare the boxes: attach the small round double-sided stickers to the marked spots inside the box and close the box tightly.",
+    "Stick the stickers 1–10 on the white weights.",
+    "Stick the topping stickers on the pieces of the same colour.",
+    "One spare white piece is included: stick the white sticker on it."
+  ],
+  "ennen_video": "The videos show how it is done (QR code above).",
+  "valmistelut_otsikko": "Game preparations",
+  "valmistelut": [
+    "Stack the pieces of each colour into towers, in their places in the storage.",
+    "Each player takes a box and empties it. Put all the slices in a pile, within easy reach.",
+    "Shuffle the pizza cards and place 4 on the board, face up. The rest form the deck on the table.",
+    "Shuffle the monkey cards and place them as a deck on the table."
+  ],
+  "vuoro_otsikko": "Taking a turn",
+  "vuoro": "The player who last ate pizza starts. On your turn, do steps 1–3 in order. Then the turn moves to the next player, clockwise.",
+  "vaiheet": [
+    "Rolling the dice and moving the pieces",
+    "Pizza making",
+    "Picking up a monkey card"
+  ],
+  "perusmuoto": "These are the rules of the basic game. Hungry Monkeys and Secret Pizzas change only a few rules (page 4).",
+  "siirto_otsikko": "1. Rolling the dice and moving the pieces",
+  "siirto": "Roll the dice. <b>The value of the line increases by the number on the dice.</b> To do that, move toppings between the storage and the line, always a whole tower at a time. The move can be made in three ways. In the examples, the dice shows 3.",
+  "tavat": [
+    {
+      "kirjain": "A",
+      "otsikko": "Basic move – “equal to”",
+      "html": "Bring to the line the topping whose value is the number on the dice.",
+      "kuvat": [
+        "deplacement-a"
+      ],
+      "kuvateksti": [
+        "Pineapple (3) to the line: 3 = 3."
+      ]
+    },
+    {
+      "kirjain": "B",
+      "otsikko": "Sum move – “adding smaller toppings”",
+      "html": "Bring to the line toppings smaller than the number on the dice, until their sum is the number on the dice.",
+      "kuvat": [
+        "deplacement-b"
+      ],
+      "kuvateksti": [
+        "Olive (1) and tomato (2) to the line: 3 = 1 + 2."
+      ]
+    },
+    {
+      "kirjain": "C",
+      "otsikko": "Difference move – “removing toppings”",
+      "html": "Bring to the line toppings larger than the number on the dice, and take from the line to the storage a topping equal to the difference.",
+      "kuvat": [
+        "deplacement-c1",
+        "deplacement-c2",
+        "deplacement-c3"
+      ],
+      "kuvateksti": [
+        "Shrimp (5) is too much: 3 < 5.",
+        "The tomato (2) from the line on top of the weights: 3 + 2 = 5.",
+        "Shrimp to the line, tomato to the storage: 3 = 5 − 2."
+      ]
+    }
+  ],
+  "huomautukset_otsikko": "Notes",
+  "huomautukset": [
+    "Other moves <b>cannot be combined</b> with the basic move (A).",
+    "In the difference move (C) you remove only <b>one</b> topping from the line.",
+    "The sum move (B) and the difference move (C) can be combined. Example, when the dice shows 3: tomato (2) and rocket (7) to the line, aubergine (6) to the storage. 3 = (2 + 7) − 6"
+  ],
+  "vinkki_otsikko": "Tip",
+  "vinkki": "When you remove a high-value topping from the line, you can bring several smaller toppings from the storage.",
+  "ei_siirtoa_otsikko": "No move?",
+  "ei_siirtoa": "If you cannot find a move, the others may help. If someone finds one, it is made. If no one does, your turn ends: without a move no pizza is made.",
+  "vaaka_otsikko": "Monkey scales",
+  "vaaka": "The scales show the move with the weights and the towers. They help a child understand the move.",
+  "vaaka_valmistelu": "Before the game: stack the weights in numerical order (1, 2, 3…) to the left of the monkey scales.",
+  "vaaka_vaiheet": [
+    "The dice determines how much the value of the line increases.",
+    "Leave the number of weights shown on the dice on the left side of the monkey scales. Put the remaining weights aside until your turn is over.",
+    "Create two towers of equal height by bringing toppings to the scales (A, B or C). Toppings are brought to the left side only in the difference move (C).",
+    "Take the toppings on the right side to the line and the toppings on the left side to the storage.",
+    "Put the weights back in their place."
+  ],
+  "pizza_otsikko": "2. Pizza making",
+  "pizza": "Pizzas are always made with the toppings on the line.",
+  "pizza_vaiheet": [
+    "<b>Use the toppings</b>: put the toppings you need on the pizza.",
+    "<b>Earn the slices</b>: put the slices of the pizza’s toppings in your box. You do not get a slice you already have.",
+    "<b>Return the used toppings</b> to the storage, straight away.",
+    "<b>Draw a new pizza card</b>: the pizza you made leaves the game and a new card takes its place on the board. You can make it straight away if its toppings are on the line."
+  ],
+  "pizza_saannot": [
+    "You can make several pizzas per turn, if there are enough toppings on the line.",
+    "Each topping can only be used for <b>one pizza</b> per turn."
+  ],
+  "esimerkki_otsikko": "Example",
+  "esimerkki": "On the line there are ham, olive, pineapple and shrimp. You can make two pizzas: the ham pizza and the olive–pineapple–shrimp pizza.",
+  "sydan_otsikko": "Heart pizza",
+  "sydan": "The combined value of a heart pizza’s toppings is 10. It gives you one extra slice of your choice. You recognise it by this symbol.",
+  "ei_pizzaa": "If you make no pizza, your turn ends and you do not pick up a monkey card.",
+  "apina_otsikko": "3. Picking up a monkey card",
+  "apina": "If you made at least one pizza, pick up a monkey card at the end of your turn and follow it. The cards are numbered: they are explained on page 5.",
+  "erityis_otsikko": "Special situations on the line",
+  "erityis": "When the line is almost full, the tension rises: you can cause food waste… or, with a bit of luck, throw a pizza party!",
+  "havikki_otsikko": "Food waste – toppings are removed from the line",
+  "havikki": "If the number on the dice is higher than the combined value of the toppings in the storage, no toppings are brought to the line. Instead, toppings are taken from the line to the storage, as many as the number on the dice.",
+  "havikki_lista": [
+    "The toppings are removed with the moves A, B and C.",
+    "You lose the slices matching the toppings removed from your box.",
+    "If you do not have those slices, you lose nothing."
+  ],
+  "juhla_otsikko": "Pizza party – you get another turn",
+  "juhla": "If your roll fills the line, you throw a pizza party! You get another turn right after yours.",
+  "valinnaiset_otsikko": "Optional rules",
+  "kaikille_otsikko": "Pizza Love is for everyone",
+  "kaikille": "With only one- and two-topping pizzas, you can play together with 4- to 5-year-olds. You can also make the game easier by leaving the monkey cards out. You can even invent your own rules.",
+  "hoyry_otsikko": "Extra sizzle – swapping slices",
+  "hoyry": "More tactics and more speed. At the start of your turn, before rolling the dice, you can swap slices in your box for slices you are missing: the combined value must be the same. The slices you give up go back to the pile. Take extra sizzle into use once the basic game is familiar.",
+  "hoyry_esimerkit": [
+    {
+      "lasku": "1 + 9 = 10",
+      "teksti": "Olive and ham for fish."
+    },
+    {
+      "lasku": "9 = 4 + 5",
+      "teksti": "Ham for blue cheese and shrimp."
+    }
+  ],
+  "muodot_otsikko": "Two other ways to play",
+  "muodot_ingressi": "Rolling the dice, moving the toppings and making pizzas work as in the basic game. Here is what changes.",
+  "apinat": {
+    "nimi": "Hungry Monkeys",
+    "kuvaus": "Cooperative game · from 4 years with an adult · approx. 10 min · also solo",
+    "ingressi": "The easiest way to start. You play together and fill a shared box. But hungry monkeys find it hard to wait: if no new slices arrive, they eat everything!",
+    "osat": [
+      {
+        "otsikko": "Game preparations",
+        "html": "<ul class=\"lista\"><li>One shared box for everyone.</li><li>Take the 10 one-topping pizza cards, shuffle them and place 4 on the board. The rest are the deck.</li><li>The monkey cards are not used.</li></ul>"
+      },
+      {
+        "otsikko": "A turn",
+        "html": "<p>One player rolls the dice and moves the toppings. You make the pizzas together and put the slices in the shared box. The fish pizza (10) gives one extra slice of your choice. Then the dice passes to the next player, clockwise.</p>"
+      },
+      {
+        "otsikko": "End of the game",
+        "html": "<p>The game ends when the box is full or when you make no pizza during a turn. Then count the slices in the box:</p>"
+      }
+    ],
+    "pisteet": [
+      [
+        "1–3 slices",
+        "AARGH! Empty stomach."
+      ],
+      [
+        "4–6 slices",
+        "Umm… what shall we eat then?"
+      ],
+      [
+        "7–9 slices",
+        "Yum. A few more slices would have been nice."
+      ],
+      [
+        "10 slices",
+        "That’s it – the monkey’s favourite pizza!"
+      ]
+    ],
+    "huom": "Sometimes no pizza can be made after the first roll. You may then carry on: roll again and move new toppings."
+  },
+  "salatut": {
+    "nimi": "Secret Pizzas",
+    "kuvaus": "Exciting and strategic · 8+ · 20 min or more",
+    "ingressi": "Everyone has two secret pizzas: no one knows which pizzas you are going to make. The first to fill their box with 10 different slices wins.",
+    "osat": [
+      {
+        "otsikko": "Game preparations",
+        "html": "<p>Shuffle the pizza cards, place 4 on the board and give 2 secret pizzas to each player. You may look at your own, but it is better not to show them. The rest of the cards are the deck.</p>"
+      },
+      {
+        "otsikko": "A turn – in a different order!",
+        "html": "<ol class=\"lista\"><li><b>Pizza making</b> at the start of your turn, with the toppings on the line: a pizza from the board or one of your secret pizzas. Replace the pizza you made with a card from the deck, on the board or in your hand.</li><li><b>Picking up a monkey card</b>, if you made at least one pizza. After the monkey card you make no more pizzas on that turn.</li><li><b>Rolling the dice and moving the pieces.</b> Then the turn moves to the next player.</li></ol><p>If you make no pizza at the start of your turn, roll the dice and move toppings, then the turn moves to the next player.</p>"
+      },
+      {
+        "otsikko": "Swapping a secret pizza",
+        "html": "<p>On your turn you can swap one of your secret pizzas. It costs one slice of your choice from your box (free if your box is empty).</p><ol class=\"lista\"><li>Put the pizza you give up at the bottom of the deck.</li><li>Draw the top two cards from the deck and choose one of them.</li><li>Put the other at the bottom of the deck.</li></ol>"
+      },
+      {
+        "otsikko": "Variant",
+        "html": "<p>Give 7 secret pizzas to each player. The first to make all their secret pizzas wins.</p>"
+      }
+    ]
+  },
+  "kortit_otsikko": "Monkey cards 01–33",
+  "kortit_huom": "Find your card by its number.",
+  "kortit_verkossa": "All the cards online too, with animations:",
+  "kortit_osoite": "https://pizzalove.fi/en/monkey-cards",
+  "guide": {
+    "lisez": "READ ME",
+    "nimi": "GETTING STARTED",
+    "voitto_otsikko": "WINNING THE GAME",
+    "voitto": [
+      "Win by being the first to collect <b>10 different</b> slices in your box (A).",
+      "Make pizzas (B) to earn matching slices for your box (C).",
+      "A heart pizza (D) gives you one extra slice of your choice."
+    ],
+    "valmistelut_otsikko": "GAME PREPARATIONS",
+    "valmistelut": [
+      "Before the first game: stick the stickers on the pieces and prepare the boxes (see instructions).",
+      "Stack the colourful topping towers (E) in the storage (F).",
+      "Shuffle and place 4 pizza cards on the board (B). Place the remaining pizza cards as a deck on the table.",
+      "Shuffle and place the monkey cards (G) as a deck on the table.",
+      "Give each player an empty box (A)."
+    ],
+    "vaiheet": [
+      {
+        "otsikko": "1. ROLLING THE DICE AND MOVING THE PIECES",
+        "kohdat": [
+          "The player who last ate pizza starts by rolling the dice.",
+          "The dice determines how many pieces (E) are moved.",
+          "Pieces are moved between the storage (F) and the line (H).",
+          "Same-coloured pieces always move as one tower.",
+          "The move can be made in three ways (see instructions).",
+          "The monkey scales and weights (I) help children visualise the moves. <b>They do not need to be used.</b>",
+          "If you cannot make a move, your turn ends."
+        ]
+      },
+      {
+        "otsikko": "2. PIZZA MAKING",
+        "kohdat": [
+          "Pizzas (B) are made with the toppings (E) on the line (H).",
+          "You can make several pizzas per turn.",
+          "Each topping can only be used for one pizza per turn.",
+          "Return the used toppings to the storage (F).",
+          "Collect slices into your box (C).",
+          "Draw a new pizza card from the deck to the board."
+        ]
+      },
+      {
+        "otsikko": "3. PICKING UP A MONKEY CARD",
+        "kohdat": [
+          "If you made at least one pizza (B), pick up a monkey card (G) at the end of your turn and follow it.",
+          "The turn moves clockwise."
+        ]
+      }
+    ]
+  },
+  "kirjaset": {
+    "singes": {
+      "title": "Hungry Monkeys – Pizza Love® board game – rules",
+      "h1": "Hungry Monkeys",
+      "alaotsikko": "Pizza Love® board game · a cooperative game",
+      "ingressi": "Play together and fill a shared box with 10 different slices: it is the easiest way to start playing Pizza Love!",
+      "tiedot": [
+        "1–4 players",
+        "from 4 years with an adult",
+        "cooperative game",
+        "approx. 10 min"
+      ],
+      "tarina": "Pizza boxes have always had a heartbreaking problem: they love pizzas, but they cannot make pizza themselves! The monkeys, who love pizza too – in their own way – came up with a simple solution: a pizza factory where a suction system powered by pumping bellows transports the toppings. With one small condition… that the boxes share their steaming hot and juicy slices with them. They reached an agreement! In this factory, every pizza counts. You might think that filling a box together is easy? Not so fast! Waiting on an empty stomach is hard: if no new slices arrive, you eat all your slices. Full stomach or still hungry? That depends on you…",
+      "osat": [
+        {
+          "otsikko": "One shared box",
+          "kuva": "boite-pleine",
+          "html": "All the players fill one and the same box. Slices are collected in it by making pizzas."
+        },
+        {
+          "otsikko": "Toppings",
+          "kuva": "tours",
+          "html": "The 55 colourful pieces make up the 10 toppings. Pieces of the same colour always move together, as one tower. <b>The number of pieces is the value of the topping.</b> So you cannot take just one mushroom piece: all the mushrooms move at the same time."
+        },
+        {
+          "otsikko": "Storage and line",
+          "kuva": null,
+          "html": "Every topping is always in its own place, either in the storage or on the line. Pizzas are made only with the toppings on the line. The value of a topping is shown at its place in the storage and on the slices."
+        },
+        {
+          "otsikko": "Pizza cards",
+          "kuva": null,
+          "html": "Only the 10 one-topping pizza cards are used. The value of a pizza is the value of its topping: 1–10."
+        },
+        {
+          "otsikko": "Monkey cards",
+          "kuva": null,
+          "html": "They are not used in Hungry Monkeys."
+        },
+        {
+          "otsikko": "Monkey scales and weights",
+          "kuva": null,
+          "html": "The scales in the middle of the board and the 10 white weights help children visualise the moves. <b>They do not need to be used.</b>"
+        }
+      ],
+      "valmistelut": [
+        "Stack the pieces of each colour into towers, in their places in the storage.",
+        "Take one box, shared by everyone, and empty it. Put all the slices in a pile, within easy reach.",
+        "Find the 10 one-topping pizza cards and shuffle them. Place 4 on the board, face up. The rest form the deck.",
+        "The monkey cards are not used."
+      ],
+      "vuoro": "The player who last ate pizza starts. On their turn, a player rolls the dice and moves the toppings. Then you make the pizzas together. Then the dice passes to the next player, clockwise.",
+      "vaiheet": [
+        "Rolling the dice and moving the pieces",
+        "Making the pizzas together"
+      ],
+      "perusmuoto": "",
+      "ei_siirtoa": "If you cannot find a move, the others may help. If someone finds one, it is made. If no one does, the turn ends.",
+      "pizza_otsikko": "2. Making the pizzas together",
+      "pizza_vaiheet": [
+        "<b>Use the topping</b>: put it on the pizza.",
+        "<b>Earn the slice</b>: put the slice of the topping in the shared box.",
+        "<b>Return the topping</b> to the storage, straight away.",
+        "<b>Draw a new pizza card</b>: the pizza you made leaves the game and a new card takes its place on the board. You can make it straight away if its topping is on the line."
+      ],
+      "pizza_saannot": [
+        "You can make several pizzas per turn, if there are enough toppings on the line.",
+        "Each topping can only be used for <b>one pizza</b> per turn."
+      ],
+      "sydan_otsikko": "Fish pizza (10)",
+      "sydan": "The fish pizza is worth 10: it gives one extra slice of your choice. You recognise it by this symbol.",
+      "esimerkki": "On the line there are ham and olive: you can make the ham pizza.",
+      "esimerkki_palat": [
+        [
+          9
+        ]
+      ],
+      "ei_pizzaa": "If you make no pizza during a turn, the game ends."
+    },
+    "secretes": {
+      "title": "Secret Pizzas – Pizza Love® board game – rules",
+      "h1": "Secret Pizzas",
+      "alaotsikko": "Pizza Love® board game · exciting and strategic",
+      "ingressi": "Make the pizzas on the board and your own secret pizzas, and be the first to collect 10 different slices in your box! No one knows which pizzas you are going to make.",
+      "tiedot": [
+        "2–4 players",
+        "8+",
+        "exciting and strategic",
+        "20 min or more"
+      ],
+      "osat": [
+        {
+          "otsikko": "Boxes and slices",
+          "kuva": "boite-pleine",
+          "html": "At the beginning, each player has an empty box. Slices are collected in it by making pizzas."
+        },
+        {
+          "otsikko": "Toppings",
+          "kuva": "tours",
+          "html": "The 55 colourful pieces make up the 10 toppings. Pieces of the same colour always move together, as one tower. <b>The number of pieces is the value of the topping.</b> So you cannot take just one mushroom piece: all the mushrooms move at the same time."
+        },
+        {
+          "otsikko": "Storage and line",
+          "kuva": null,
+          "html": "Every topping is always in its own place, either in the storage or on the line. Pizzas are made only with the toppings on the line. The value of a topping is shown at its place in the storage and on the slices."
+        },
+        {
+          "otsikko": "Pizza cards",
+          "kuva": null,
+          "html": "42 different pizzas, with one, two, three or four toppings. The value of a pizza is the sum of its toppings: 1–10. Each player also has two secret pizzas in their hand."
+        },
+        {
+          "otsikko": "Monkey cards",
+          "kuva": null,
+          "html": "They bring randomness, storytelling and sizzling emotions to the game. One is picked up at the end of the turn, if you made at least one pizza."
+        },
+        {
+          "otsikko": "Monkey scales and weights",
+          "kuva": null,
+          "html": "The scales in the middle of the board and the 10 white weights help children visualise the moves. <b>They do not need to be used.</b>"
+        }
+      ],
+      "valmistelut": [
+        "Stack the pieces of each colour into towers, in their places in the storage.",
+        "Each player takes a box and empties it. Put all the slices in a pile, within easy reach.",
+        "Shuffle all the pizza cards. Place 4 on the board, face up, and give 2 secret pizzas to each player. You may look at your own, but it is better not to show them. The rest form the deck.",
+        "Shuffle the monkey cards and place them as a deck on the table."
+      ],
+      "vuoro": "The player who last ate pizza starts by rolling the dice. On your turn, do steps 1–3 in order. Then it is the next player’s turn, clockwise.",
+      "vaiheet": [
+        "Pizza making",
+        "Picking up a monkey card",
+        "Rolling the dice and moving the pieces"
+      ],
+      "perusmuoto": "In Secret Pizzas, the pizzas are made at the start of your turn.",
+      "pizza_otsikko": "1. Pizza making",
+      "pizza": "At the start of your turn, make pizzas with the toppings on the line: the pizzas on the board or your secret pizzas.",
+      "pizza_vaiheet": [
+        "<b>Use the toppings</b>: put the toppings you need on the pizza.",
+        "<b>Earn the slices</b>: put the slices of the pizza’s toppings in your box. You do not get a slice you already have.",
+        "<b>Return the used toppings</b> to the storage, straight away.",
+        "<b>Draw a new pizza card</b>: the pizza you made leaves the game and a new card takes its place, on the board or in your hand. You can make it straight away if its toppings are on the line."
+      ],
+      "ei_pizzaa": "If you make no pizza at the start of your turn, roll the dice and move toppings, then it is the next player’s turn.",
+      "apina_otsikko": "2. Picking up a monkey card",
+      "apina": "If you made at least one pizza, pick up a monkey card and follow it. After the monkey card you make no more pizzas on that turn. The cards are explained on page 5.",
+      "siirto_otsikko": "3. Rolling the dice and moving the pieces",
+      "siirto": "To finish your turn, roll the dice. <b>The value of the line increases by the number on the dice.</b> To do that, move toppings between the storage and the line, always a whole tower at a time. The move can be made in three ways. In the examples, the dice shows 3.",
+      "kaikille": "For an easier game, leave the monkey cards out. You can even invent your own rules.",
+      "kortit_ingressi": "If you made at least one pizza at the start of your turn, pick up a monkey card. Find the card’s number and follow it.",
+      "kortit_yleista": "A card you may keep belongs to the player who picked it up."
+    }
+  },
+  "vaaka_peli_otsikko": "Learn to play!",
+  "vaaka_peli": "Scan the code and play on your phone.",
+  "vaaka_peli_osoite": "https://pizzalove.fi/play/apinavaaka.html?kieli=en&tila=harjoitus",
+  "linjasto_nimi": "Line",
+  "vaaka_kuvateksti": "Sum move: 3 = 1 + 2",
+  "linjasto_teksti": "When a topping is used, the whole tower moves.",
+  "varasto_nimi": "Storage"
+}

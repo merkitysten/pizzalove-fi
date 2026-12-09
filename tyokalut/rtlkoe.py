@@ -680,6 +680,69 @@ def mutaatiokoe():
 
 
 # ---------------------------------------------------------------------- main
+# ----------------------------------------------------------- lautapelin ohjeet
+# 🔵 Toimeksianto 9.12.2026 (A.5): «RTL + latojakoe naille myos».
+#
+# ⚠️ LATOJAKOE EI SOVELLU, eika se ole unohdus. `tyokalut/latojakoe.py` vartioi
+# `koteloarkki.py`:n PALSTAKATKOJA (laatikot pakataan ruutuihin JavaScriptilla).
+# Lautapelin ohjeet eivat pakkaa mitaan: niiden vastine on sivumaaran ja koon
+# katto (`lautasaannot.SIVU_KATTO`, `KOKO_KATTO`), joka on jo olemassa ja
+# ajetaan joka kerta. Siksi tassa ovat vain ne kaksi tarkistusta joita
+# lautapelilla EI ollut: tunnisteiden eristys ja tekstin suunnan saannot.
+#
+# ⚠️ EI SELAINMITTAUSTA. Arkille se tehdaan, koska arkki on YKSI pakattu sivu.
+# Lautapelin ohjeet ovat nelja monisivuista asiakirjaa kielta kohden, ja
+# jokainen Chrome-ajo maksaa minuutteja. Tama on siis halpa tarkistus eika
+# arkkikokeen vertainen — ja se sanotaan tassa aaneen, jottei kattavuutta
+# luulla suuremmaksi kuin se on.
+LAUTA_KIELI = 'fr'      # lautapelin ohjeiden alkuperainen kieli (KIELET:ssa ei ole fi:ta)
+
+
+def lauta_htmlt(kieli=LAUTA_KIELI):
+    """(nimi, html) jokaiselle lautapelin asiakirjalle. Suunta pakotetaan
+    rtl:ksi, jotta saannot ovat mitattavissa myos kielella jolla niita ei
+    vielä ole — saannot ovat CSS:ssa eivatka riipu kielesta."""
+    sys.path.insert(0, TANNE)
+    import lautasaannot as ls
+    alkup = ls.tekstisuunta
+    ls.tekstisuunta = lambda k: 'rtl'
+    try:
+        s, a = ls.sisalto(kieli)
+        ulos = [('lautasaannot/regles', ls.regles_html(kieli, s, a, ls.RAKENTEET['regles'])),
+                ('lautasaannot/guide', ls.guide_html(kieli, s))]
+        for laji in ('singes', 'secretes'):
+            ulos.append(('lautasaannot/' + laji,
+                         ls.regles_html(kieli, dict(s, **s['kirjaset'][laji]), a,
+                                        ls.RAKENTEET[laji])))
+        return ulos
+    finally:
+        ls.tekstisuunta = alkup
+
+
+def lautakoe(htmlt=None, hiljaa=False):
+    """Lautapelin ohjeet: tunnisteet eristetty JA suunnan saannot voimassa."""
+    virheet = []
+    for nimi, html in (htmlt if htmlt is not None else lauta_htmlt()):
+        paljaat = arkki_tunnisteet(html)
+        if paljaat:
+            virheet.append('%s: %d eristamatonta tunnistetta tai laskua (%s)'
+                           % (nimi, len(paljaat), ' · '.join(paljaat[:4])))
+        tagi = re.search(r'<html[^>]*>', html)
+        if not tagi or 'data-suunta=' not in tagi.group(0):
+            virheet.append('%s: <html>:lta puuttuu data-suunta — saanto ei voi '
+                           'astua voimaan' % nimi)
+        # Teksti rtl:ksi JA ne lohkot takaisin ltr:ksi joiden jarjestys on
+        # sisaltoa. Molemmat tarvitaan: pelkka ensimmainen kaantaisi kaavat.
+        if 'data-suunta="rtl"] :is(' not in html:
+            virheet.append('%s: tekstin suunnan saanto puuttuu CSS:sta' % nimi)
+        if '[lang] :is(' not in html:
+            virheet.append('%s: ltr-lukitus puuttuu — kaavat ja numerot '
+                           'kaantyisivat (UAX #9 N1)' % nimi)
+        if not hiljaa:
+            print('  %-30s eristamattomia: %d' % (nimi, len(paljaat)))
+    return virheet
+
+
 def main():
     if not os.path.exists(CHROME):
         print('Chromea ei loydy: %s — EI MITATTAVISSA' % CHROME)
@@ -703,6 +766,8 @@ def main():
     v, h = arkkikoe()
     virheet += v
     huomiot += h
+    print('Lautapelin ohjeet (halpa tarkistus, ei selainmittausta):')
+    virheet += lautakoe()
 
     print()
     for r in huomiot:

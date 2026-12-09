@@ -880,6 +880,23 @@ ol.vaiheet h3{margin:6px 0 6px}
 .kielipyynto p{margin:0;flex:1 1 260px}
 .kielipyynto .nappi{margin:0}
 .kielipyynto__sulje{border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--soft);padding:4px 8px}
+/* Valinnainen sähköposti + erillinen markkinointilupa (toimeksianto 9.12.2026,
+   osa B). ⚠️ Lohko syntyy VAIN jos HubSpotin lomake ja tietosuojaseloste on
+   asetettu (rakenna.HUBSPOT_LOMAKE, TIETOSUOJA_OSOITE) — siksi näitä sääntöjä
+   ei näe sivulla ennen sitä.
+   ⚠️ `flex-basis:100%`: kenttä omalle rivilleen, jotta nappi ei jää kentän
+   viereen kapealla ruudulla — bannerin oma `flex-wrap` siirtäisi sen muuten
+   arvaamattomasti. */
+.kielipyynto__sposti{flex:1 1 100%;display:flex;flex-direction:column;gap:6px}
+.kielipyynto__kentta{width:100%;max-width:320px;padding:9px 12px;border-radius:10px;
+  border:1px solid var(--line2);background:#fff;font:inherit;color:var(--deep)}
+.kielipyynto__selite{margin:0;font-size:.88rem;color:var(--soft)}
+.kielipyynto__lupa{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;
+  color:var(--soft);cursor:pointer;line-height:1.35}
+.kielipyynto__lupa input{margin:2px 0 0;flex:none}
+.kielipyynto__lupa a{color:var(--deep);text-decoration:underline}
+.valitsin__sposti:empty{display:none}
+.valitsin__sposti .kielipyynto__sposti{margin:0 0 10px}
 
 /* Kielihakemisto: kielivalikon viimeisen rivin avaama valitsin (sivu.js osa 4).
    Marko 16.11.2026: «Onko siellä joku hakemisto maittain ja liputtain?» */
