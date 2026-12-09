@@ -964,10 +964,19 @@ MUTAATIOT = [
      # Oletuskyselylla tama mutaatio oli vihrea, koska vaitetta ei ajettu.
      'koe=1&ruudut=1'),
 
-    ('P87: luukun 10 vertailu latistuu yhdeksi riviksi',
+    ('P87: luukun 10 lopun pizzat eivat erotu toisistaan',
      'tehtavat.js',
-     "      var pari = e('div', 'vertailu__pari');",
-     "      var pari = e('div', 'vertailu__rivi');"),
+     "      var valmis10 = e('div', 'vertailu__valmis');",
+     "      var valmis10 = e('div', 'vertailu__rivi');"),
+
+    # P87 B.5 (9.12. klo 23.37): robotin kalapizzat poistettiin lopusta.
+    # Ilman tata mutaatiota niiden palaaminen ei kaataisi mitaan: arvot
+    # olisivat yha oikeat, vain pizzoja olisi kaksinkertainen maara.
+    ('P87: robotin kalapizzat palaavat luukun 10 loppuun',
+     'tehtavat.js',
+     "      valmis10.appendChild(valmisPizza(l.toivotut.slice()));",
+     "      valmis10.appendChild(valmisPizza(l.toivotut.slice()));\n"
+     "      valmis10.appendChild(valmisPizza(o.robotti || [10]));"),
 
     ('P87: luukun 10 vertailussa lukee eri arvoja',
      'tehtavat.js',
@@ -1075,8 +1084,38 @@ MUTAATIOT = [
     #    84 px korkea ja sisalsi pelkan «Jatka»-napin.
     ('9.12.2026: soitinpalkki jaa ruutuun 1, ei karusellin kehykseen',
      'kalenteri.js',
-     '  sisus.appendChild(palkkiOsa(true));\n  sisus.appendChild(rata);',
-     '  sisus.appendChild(rata);',
+     "  alaosa.appendChild(palkkiOsa(true));",
+     "  void 0;  // palkkia ei synny kehykseen",
+     'koe=1&ruudut=1'),
+
+    # P89 (9.12. klo 23.31): palkki on kehyksen ALAREUNASSA, pisterivin
+    # ylapuolella. Kolme eri tapaa rikkoa se, kolme eri vaitetta.
+    # 🔴 TAMA MUTAATIO KANTAA MYOS P89 KOHDAN 2 (X-vaitteen). 📐 Mitattu
+    #    ajamalla se kasin: alaosa radan ylapuolella tuottaa 494 osumaa
+    #    jarjestysvaitteeseen JA 270 osumaa «nappi «Tekstit» on sulkemisen
+    #    X:n alla» -vaitteeseen — eli tasan se mita Marko naki iPhonella.
+    #    ⚠️ Kokeilin ensin `position:sticky;top:0` -mutaatiota olettaen,
+    #    etta se painaa palkin X:n alle; se EI tee sita vaan pudottaa
+    #    palkin taitteen alle (nakyvyysvaite). Siksi tama on kirjattu:
+    #    X-vaite ei ole koriste, mutta sen kaataa vain jarjestys.
+    ('P89: alaosa palaa radan ylapuolelle',
+     'kalenteri.js',
+     '  sisus.appendChild(alaosa);',
+     '  sisus.insertBefore(alaosa, ruudut.rata);',
+     'koe=1&ruudut=1'),
+
+    ('P89: soitinpalkki valahtaa pisterivin alle',
+     'kalenteri.js',
+     "  alaosa.appendChild(palkkiOsa(true));",
+     "  setTimeout(function () { alaosa.appendChild(palkkiOsa(true)); }, 0);",
+     'koe=1&ruudut=1'),
+
+    # 🔴 Tama on se puolikas jota jarjestys ei kata: ilman kiinnitysta
+    #    palkki on radan perassa mutta taitteen alla — olemassa, nakymatta.
+    ('P89: kehyksen alaosa ei pysy nakyvissa',
+     'kalenteri.css',
+     '  position:sticky;bottom:0;z-index:3;background:#fffdf8;',
+     '  position:static;z-index:3;background:#fffdf8;',
      'koe=1&ruudut=1'),
 
     # 🔴 LUUKUN 24 UMPIKUJA. Ilman lipun laskemista «Hetkinen»-rivi vie
@@ -1101,8 +1140,32 @@ MUTAATIOT = [
     # `#arkkiSisus`in lapsi (`0 0 4px`) eika ruudun `.sisus`in (`6px 22px`).
     ('9.12.2026: kehyksen palkki venyy reunasta reunaan',
      'kalenteri.css',
-     '.ylapalkki--kehys{padding:6px 22px 0}',
+     '.ylapalkki--kehys{padding:0 22px 6px}',
      '.ylapalkki--kehys{padding:0}',
+     'koe=1&ruudut=1'),
+
+    # P89 kohta 5 (9.12. klo 23.38): jatko-ruutu oli tyhja Tekstit pois
+    # -tilassa. Kolme tapaa rikkoa: kuva pois, varareitti poikki, kuva
+    # tekstin alle.
+    ('P89: jatko-ruudusta katoaa kuva',
+     'kalenteri.js',
+     "    s.appendChild(jk);",
+     "    void 0;  // kuvaa ei lisata",
+     'koe=1&ruudut=1'),
+
+    # 🔴 Varareitti on kaytossa HETI: `kuvaJalkeen` puuttuu luukuista 3 ja
+    #    11-24. Ilman sita ne nayttaisivat `kuvat/undefined`.
+    ('P89: jatko-ruudun varareitti katkeaa (ei paivakuvaa)',
+     'kalenteri.js',
+     "    jk.src = 'kuvat/' + (nyky.luukku.kuvaJalkeen || nyky.luukku.kuva);",
+     "    jk.src = 'kuvat/' + nyky.luukku.kuvaJalkeen;",
+     'koe=1&ruudut=1'),
+
+    ('P89: jatko-ruudun kuva ei ole ruudun ylin asia',
+     'kalenteri.js',
+     "    s.appendChild(jk);\n  }\n  r.appendChild(s);",
+     "    setTimeout(function () { s.appendChild(jk); }, 0);\n  }\n"
+     "  r.appendChild(s);",
      'koe=1&ruudut=1'),
 
     ('P72: tulevat pisteet eivat ole lukossa',
@@ -2568,8 +2631,15 @@ iframe{border:0;display:block}pre{color:#eee;font:12px/1.4 monospace}</style>
    📐 Tassa oli 9.12.2026 asti VIISI kehysta, koska luukun 9 uusi
    tehtava oli `?sienet=1`-lipun takana ja piti kavella omilla kehyksillaan.
    Lipun purkauduttua kehykset 3 ja 4 olivat sanasta sanaan samat kuin 1 ja 2. */
+/* ⚠️ NELJAS KEHYS 390 x 844 (P89 kohta 4, Marko 9.12.2026 klo 23.31).
+   Se on Markon oman iPhonen korkeus, ja se on tassa eri syysta kuin
+   leveydet: KORKEUS ratkaisee, mahtuuko kehyksen alaosa (soitinpalkki +
+   pisterivi) nakyviin ilman vieritysta. 📐 Mitattu: 664 px:n ruudulla
+   palkki asettui 539-589 px:iin; lyhyemmalla ruudulla se olisi
+   ensimmainen asia joka jaa taitteen alle. */
 var KOOT = [[390, 664, 'index.html?koe=1&ruudut=1'],
             [360, 640, 'index.html?koe=1&ruudut=1'],
+            [390, 844, 'index.html?koe=1&ruudut=1'],
             [360, 640, 'index.html?koe=1']];
 var ulos = [];
 function seuraava(i) {
@@ -2590,12 +2660,16 @@ function seuraava(i) {
     try { d = f.contentDocument; } catch (e) { d = null; }
     var pre = d && d.getElementById('koetulos');
     var t = (pre && pre.textContent) || '';
-    var leveys = 0;
-    try { leveys = f.contentWindow.innerWidth; } catch (e) { leveys = 0; }
+    var leveys = 0, korkeus = 0;
+    try {
+      leveys = f.contentWindow.innerWidth;
+      korkeus = f.contentWindow.innerHeight;
+    } catch (e) { leveys = 0; korkeus = 0; }
     if (/Ajettuja/.test(t)) {
       clearInterval(kello);
       ulos.push('--- ' + k[0] + ' x ' + k[1] + ' px · ' + k[2]
-                + ' · kehyksen innerWidth ' + leveys + ' ---');
+                + ' · kehyksen innerWidth ' + leveys
+                + ' innerHeight ' + korkeus + ' ---');
       ulos.push(t);
       f.parentNode.removeChild(f);
       seuraava(i + 1);
@@ -2657,27 +2731,35 @@ def osa5():
     # Leveys luetaan kehyksesta eika oleteta: 500 px tarkoittaisi etta
     # kehys ei rajannut mitaan ja koko osa olisi tyhja mittaus.
     levyydet = [int(x) for x in re.findall(r'innerWidth (\d+)', t)]
-    if sorted(levyydet) != [360, 360, 390]:
+    # ⚠️ KORKEUS ON MUKANA (P89 kohta 4): nelja kehysta, joista yksi on
+    # 390 x 844. Pelkka leveyslista ei erottaisi sita kolmannesta.
+    korkeudet = [int(x) for x in re.findall(r'innerHeight (\d+)', t)]
+    if sorted(levyydet) != [360, 360, 390, 390]:
         print('Osa 5 · puhelinleveys: 🔴 kehysten leveydet %s (odotettiin '
-              '390, 360 ja 360)' % levyydet)
+              '390, 360, 390 ja 360)' % levyydet)
         virheet.append('osa 5: kehyksen leveys ei ollut puhelimen leveys (%s)'
                        % levyydet)
-    # ⚠️ KOLME KEHYSTA, EI KAHTA (P86 kohta 7): kalenteri kaydaan lapi
-    # molemmilla leveyksilla ruututilassa JA kapeimmalla vieritettavassa
-    # nakymassa. Tyhja kehys on EI MITATTAVISSA eika lapimeno, joten
-    # kehysten maara tarkistetaan.
+    if korkeudet and 844 not in korkeudet:
+        virheet.append('osa 5: 390 x 844 -kehys puuttuu — P89 kohta 4 '
+                       'vaatii myos Markon oman puhelimen korkeuden (%s)'
+                       % korkeudet)
+    # ⚠️ NELJA KEHYSTA, EI KOLMEA (P86 kohta 7 + P89 kohta 4): kalenteri
+    # kaydaan lapi molemmilla leveyksilla ruututilassa, Markon oman
+    # puhelimen korkeudella JA kapeimmalla vieritettavassa nakymassa.
+    # Tyhja kehys on EI MITATTAVISSA eika lapimeno, joten maara
+    # tarkistetaan.
     maarat = [vaitteita(o) for o in t.split('--- ') if 'Ajettuja' in o]
-    if any(m == 0 for m in maarat) or len(maarat) != 3:
+    if any(m == 0 for m in maarat) or len(maarat) != 4:
         virheet.append('osa 5: lapikavely ei ajanut vaitteita kaikissa '
                        'leveyksissa (%s)' % maarat)
     for rivi in t.split('\n'):
         r = rivi.strip()
         if r.startswith('luukku ') or r.startswith('EI MITATTAVISSA'):
             virheet.append('osa 5 (puhelinleveys): %s' % r)
-    print('Osa 5 · puhelinleveys: %s (ruututilassa 390 px: %s, 360 px: %s · '
-          'vieritettavassa 360 px: %s vaitetta)'
+    print('Osa 5 · puhelinleveys: %s (ruututilassa 390x664: %s, 360x640: %s, '
+          '390x844: %s · vieritettavassa 360 px: %s vaitetta)'
           % ('🔴' if virheet else 'OK',
-             *[(maarat[i] if len(maarat) > i else '?') for i in range(3)]))
+             *[(maarat[i] if len(maarat) > i else '?') for i in range(4)]))
     return virheet
 
 

@@ -901,8 +901,8 @@ window.TARINA = {
       },
       {
        "toivotut": [
-        4,
-        4
+        2,
+        6
        ],
        "laatikkokuva": "luukku-10-laatikko-3.webp"
       }

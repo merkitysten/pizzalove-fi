@@ -1448,7 +1448,10 @@ body{
 .luku10--valittu{background:#f1e7d8}
 
 /* Laatikon oma pizza ja robotin sille tekemä kalapizza rinnakkain. */
-.vertailu__pari{display:flex;gap:14px;justify-content:center;
+/* P87 B.5 (9.12. klo 23.37): yksi laatikon pizza, ei robotin kalapizzaa
+   viereen. Luokka vaihtui `vertailu__pari` -> `vertailu__valmis`, jotta
+   nimi ei lupaa paria jota ei ole. */
+.vertailu__valmis{display:flex;justify-content:center;
   align-items:flex-start}
 .lasku10__rivi{display:flex;flex-wrap:wrap;align-items:center;
   justify-content:center;gap:4px;margin:0;font-weight:800;font-size:16px}
@@ -2620,7 +2623,14 @@ button,input,select,textarea{font-family:inherit}
    eli kytkimet olivat eri kohdassa kuin kaikki muu luukun sisältö.
    ⛔ Ei rakenteellista valitsinta (`.arkki--ruudut > #arkkiSisus >`): oma
    luokka kertoo tarkoituksen eikä hajoa jos kehyksen rakenne muuttuu. */
-.ylapalkki--kehys{padding:6px 22px 0}
+/* P89: palkki on nyt kehyksen ALAREUNASSA, joten pehmuste on alapuolella.
+   Yläreunan 6 px jäisi kuvan ja palkin väliin turhana rakona. */
+.ylapalkki--kehys{padding:0 22px 6px}
+/* P89 kohta 5: jatko-ruudun kuva. Sama ilme kuin alku-ruudun päiväkuvalla,
+   mutta ei napautettava eikä id:llistä — suurennus kuuluu alku-ruutuun. */
+.jatkokuva{display:block;width:100%;height:auto;background:#eee6d9;
+  border-radius:18px;max-height:46vh;object-fit:cover;
+  object-position:center 28%;margin-bottom:10px}
 .arkki--ruudut .vuoro{margin-top:12px}
 .arkki--ruudut .tarina{margin-top:10px}
 
@@ -2637,11 +2647,16 @@ button,input,select,textarea{font-family:inherit}
    ⚠️ `sticky bottom` EIKÄ kiinteä palkki: rivi pysyy näkyvissä myös
    pitkässä osiossa, mutta se on virtauksessa eikä sisällön päällä
    (sama sääntö kuin Norsun RUUTUSARAKE). */
+/* P89: kehyksen alaosa = soitinpalkki + pisterivi, yhtenä kiinnittyvänä
+   lohkona. Kiinnitys on TÄSSÄ eikä pisterivissä, jotta palkki pysyy
+   näkyvissä pitkässäkin ruudussa (ks. `ruudutAlusta`n mitattu kommentti). */
+.arkki--ruudut .kehysala{
+  position:sticky;bottom:0;z-index:3;background:#fffdf8;
+  box-shadow:0 -6px 12px -8px rgba(26,16,48,.35)
+}
 .arkki--ruudut .pisterivi{
-  position:sticky;bottom:0;z-index:3;
   display:flex;justify-content:center;align-items:center;
-  gap:2px;padding:2px 0 calc(env(safe-area-inset-bottom, 0px) + 4px);
-  background:#fffdf8;box-shadow:0 -6px 12px -8px rgba(26,16,48,.35)
+  gap:2px;padding:2px 0 calc(env(safe-area-inset-bottom, 0px) + 4px)
 }
 .arkki--ruudut .piste{
   width:36px;height:36px;border:0;background:none;padding:0;

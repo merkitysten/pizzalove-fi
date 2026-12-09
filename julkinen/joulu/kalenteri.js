@@ -1025,17 +1025,34 @@ function ruudutAlusta(l) {
   ruudut.rata = rata;
   ruudut.raita = raita;
   /* Yksi palkki, ja ruututilassa se on kehyksessä eikä ruudussa (ks.
-     `palkkiOsa`). ⚠️ ENNEN `rata`A: palkki on karusellin yläpuolella niin
-     kuin se on vieritettävässä näkymässä otsikon yläpuolella, ja koska
-     vieritys on arkin eikä ruudun, se pysyy paikallaan ruutua vaihtaessa. */
-  sisus.appendChild(palkkiOsa(true));
+     `palkkiOsa`). ⚠️ KEHYKSEN ALAREUNASSA, RUUTUPISTEIDEN YLÄPUOLELLA
+     (P89, Marko 9.12.2026 klo 23.31 iPhonella: palkki oli kuvan
+     yläpuolella ja sulkemisen X peitti Teksti-napin). Järjestys on siis
+     `rata` → palkki → pisterivi, jolloin kuva on ruudun ylin asia eikä
+     mikään ole X:n alla. Koska vieritys on arkin eikä ruudun, palkki
+     pysyy paikallaan ruutua vaihtaessa niin kuin ennenkin.
+     ⚠️ Tämä on yhä SE YKSI PALKKI (P73), ei palkki per ruutu. */
   sisus.appendChild(rata);
+
+  /* 🔴 PALKKI JA PISTEET SAMAAN KIINNITTYVÄÄN ALAOSAAN. 📐 Mitattu heti
+     P89:n ensimmäisessä yrityksessä: pelkkä järjestyksen vaihto (rata →
+     palkki → pisterivi) vei palkin taitteen alle, koska `.pisterivi` on
+     `position:sticky; bottom:0` ja palkki jäi tavalliseen virtaukseen
+     radan perään — palkin alareuna oli 1002 px kun ruutu on 664 px.
+     Palkki olisi siis ollut olemassa mutta näkymättä, eli juuri se vika
+     josta P73 ja c07f73c syntyivät. ⛔ Älä tee palkista omaa
+     `sticky bottom:0` -elementtiään: kaksi samaan reunaan kiinnittyvää
+     menisi päällekkäin. */
+  var alaosa = document.createElement('div');
+  alaosa.className = 'kehysala';
+  alaosa.appendChild(palkkiOsa(true));
 
   var rivi = document.createElement('nav');
   rivi.className = 'pisterivi';
   rivi.setAttribute('aria-label', 'Luukun vaiheet');
   ruudut.pisterivi = rivi;
-  sisus.appendChild(rivi);
+  alaosa.appendChild(rivi);
+  sisus.appendChild(alaosa);
 
   /* Nuolet ovat tabletille ja tietokoneelle (kohta 2). Kosketusnäytöllä
      ne vain peittäisivät sisältöä, ja CSS piilottaa ne silloin. */
@@ -1105,6 +1122,27 @@ function ruutuUusi(nimi) {
   r.setAttribute('aria-roledescription', 'vaihe');
   var s = document.createElement('div');
   s.className = 'ruutu__sisus';
+  /* 🔴 JATKO-RUUTU EI SAA OLLA TYHJÄ (P89 kohta 5, Marko 9.12.2026 klo
+     23.38, luukku 10, iPhone, ruututila, Tekstit pois: «Tästä viimeisestä
+     tarinasta puuttuu kuva»). 📐 Mitattu: jatko-ruudussa oli 0 kuvaa.
+     Jälkeen-kuva näkyy vain hetken siirtymänä («Katso mitä tapahtui»),
+     joten tekstit pois -tilassa ruudussa ei ollut yhtään näkyvää asiaa ja
+     jäljelle jäi pelkkä palkki.
+     ⚠️ VARAREITTI ON KÄYTÖSSÄ HETI, EI TEOREETTINEN: 📐 mitattu 9.12.2026,
+     `kuvaJalkeen` on vain luukuilla 1, 2, 4–10. Luukku 3 ja kaikki luukut
+     11–24 ottavat päiväkuvan, joka on kaikilla 24:llä. ⛔ Älä poista
+     varareittiä «koska kuvat kyllä tulevat» — ilman sitä joulukuun loput
+     luukut näyttäisivät tyhjää ruutua.
+     ⛔ Ei omaa id:tä: `#paivakuva` on alku-ruudun kuvalla, ja kahta samaa
+     id:tä ei saa olla. Ei myöskään napautettava: suurennus kuuluu
+     alku-ruudun kuvaan (P47: ei uutta grafiikkaa, vanhat kuvat). */
+  if (nimi === 'jatko' && nyky && nyky.luukku) {
+    var jk = document.createElement('img');
+    jk.className = 'jatkokuva';
+    jk.alt = nyky.luukku.otsikko || '';
+    jk.src = 'kuvat/' + (nyky.luukku.kuvaJalkeen || nyky.luukku.kuva);
+    s.appendChild(jk);
+  }
   r.appendChild(s);
   ruudut.raita.appendChild(r);
   /* `toistot`: taman osion kertojaosat uudelleensoittoa varten — soitin
@@ -3871,6 +3909,8 @@ function koeAjo() {
     if (ruudut) vaite(yksiNappiMitattu,
           'Tehtava-osion «Jatka»-napin puuttumista ei mitattu kertaakaan — '
           + 'syntyiko Jatko-osio lainkaan? (yksi nappi, 9.12.2026)');
+    if (ruudut) vaite(jatkoKuvaMitattu,
+          'jatko-ruudun kuvaa ei mitattu kertaakaan (P89 kohta 5)');
     if (ruudut) vaite(palkkiKehysMitattu,
           'ylapalkin paikkaa karusellissa ei mitattu kertaakaan');
     if (ruudut) vaite(palkkiMuuallaMitattu,
@@ -4743,6 +4783,7 @@ function koeAjo() {
   var yksiNappiMitattu = false;   // 9.12.2026: Tehtava-osiossa EI omaa «Jatka»a
   var luukku24NappiMitattu = false; // ...paitsi luukussa 24, jossa se ON pakko
   var palkkiKehysMitattu = false; // 9.12.2026: palkki karusellin kehyksessa
+  var jatkoKuvaMitattu = false;  // P89 kohta 5
   var palkkiMuuallaMitattu = false; // ...ja nakyvissa muussa kuin ruudussa 1
   var kertojaLahdeMitattu = false; // P72: mista soitaNykyinen etsii raidan
   var palkkiMitattu = false;      // P73: ylapalkin mitat avatusta luukusta
@@ -5388,11 +5429,97 @@ function koeAjo() {
             'luukku ' + paiva + ': ylapalkki on 0-kokoinen ruudussa '
             + ruudut.nyt + ' (' + Math.round(pr.width) + 'x'
             + Math.round(pr.height) + ' px)');
-      vaite(pr.bottom <= Math.ceil(ruudut.rata.getBoundingClientRect().top),
-            'luukku ' + paiva + ': ylapalkki ei ole radan ylapuolella '
-            + '(palkin alareuna ' + Math.round(pr.bottom) + ' px, radan '
-            + 'ylareuna ' + Math.round(ruudut.rata.getBoundingClientRect().top)
-            + ' px)');
+      /* 🔴 KAANNETTY P89:SSA (9.12.2026 klo 23.31): palkki on kehyksen
+         ALAREUNASSA, pisterivin ylapuolella. Marko testasi iPhonella:
+         ylhaalla palkki tyonsi kuvan alas ja sulkemisen X peitti
+         Teksti-napin.
+         ⚠️ SIJAINTI ON JARJESTYS + NAKYVYYS, EI «RADAN ALAPUOLELLA».
+         📐 Mitattu: palkki ja pisterivi ovat kiinnittyva alaosa
+         (`.kehysala`, `position:sticky`), joten ne ovat tarkoituksella
+         radan ALAPAAN PAALLA kun ruudun sisalto on ruutua korkeampi
+         (palkin ylareuna 539 px, radan alareuna 952 px). Geometrinen
+         «radan alapuolella» oli siis vaara vaite, ei loydos. */
+      vaite(!!(ruudut.rata.compareDocumentPosition(palkit[0])
+               & Node.DOCUMENT_POSITION_FOLLOWING),
+            'luukku ' + paiva + ': ylapalkki ei ole radan jaljessa — '
+            + 'se on palannut kehyksen ylareunaan (P89 kohta 1)');
+      /* 🔴 JA NAKYVISSA ILMAN VIERITYSTA. Tama on se puolikas, jota
+         jarjestys ei kata: palkki, joka on radan perassa mutta ei
+         kiinnittynyt, valahtaa taitteen alle ja on olemassa nakymatta —
+         juuri se vika josta P73 ja c07f73c syntyivat. */
+      vaite(pr.bottom <= window.innerHeight + 1 && pr.top >= -1,
+            'luukku ' + paiva + ': ylapalkki ei nay ilman vieritysta '
+            + '(ylareuna ' + Math.round(pr.top) + ' px, alareuna '
+            + Math.round(pr.bottom) + ' px, ruutu '
+            + window.innerHeight + ' px)');
+      /* 🔴 P89 KOHTA 5: JATKO-RUUTU EI SAA OLLA TYHJA. Marko 9.12. klo
+         23.38 (luukku 10, iPhone, ruututila, Tekstit pois): «Tasta
+         viimeisesta tarinasta puuttuu kuva.» 📐 Mitattu: jatko-ruudussa
+         oli 0 kuvaa, joten tekstien ollessa pois ruudussa ei ollut
+         yhtaan nakyvaa asiaa ja jaljelle jai pelkka palkki.
+         ⚠️ NELJA VAITETTA, KOSKA KOLME NIISTA VOISI OLLA VIHREITA
+         ERIKSEEN: kuva voi olla olemassa mutta 0-kokoinen, oikean
+         kokoinen mutta `kuvat/undefined` (varareitin katketessa), tai
+         oikea mutta sijoitettu tekstin alle. */
+      var r89 = ruudut.lista[ruudut.nyt];
+      if (r89 && r89.nimi === 'jatko') {
+        jatkoKuvaMitattu = true;
+        var jk89 = r89.sisus.querySelector('.jatkokuva');
+        vaite(!!jk89,
+              'luukku ' + paiva + ': jatko-ruudussa ei ole kuvaa — '
+              + 'Tekstit pois -tilassa ruutu olisi tyhja (P89 kohta 5)');
+        if (jk89) {
+          var jr89 = jk89.getBoundingClientRect();
+          vaite(jr89.width > 0 && jr89.height > 0,
+                'luukku ' + paiva + ': jatko-ruudun kuva on 0-kokoinen ('
+                + Math.round(jr89.width) + 'x' + Math.round(jr89.height)
+                + ' px)');
+          /* 🔴 VARAREITTI ON KAYTOSSA HETI: `kuvaJalkeen` puuttuu
+             luukuista 3 ja 11-24, jotka ottavat paivakuvan. Ilman tata
+             vaitetta katkennut varareitti nayttaisi `kuvat/undefined`,
+             eli rikkinaisen kuvan, ja se huomattaisiin vasta 11.12. */
+          vaite(/\.webp$/.test(jk89.getAttribute('src') || ''),
+                'luukku ' + paiva + ': jatko-ruudun kuvan osoite ei ole '
+                + 'kuva: ' + jk89.getAttribute('src'));
+          vaite(r89.sisus.firstElementChild === jk89,
+                'luukku ' + paiva + ': jatko-ruudun kuva ei ole ruudun '
+                + 'ylin asia (P89 kohta 1)');
+        }
+      }
+      if (ruudut.pisterivi) {
+        var pisR = ruudut.pisterivi.getBoundingClientRect();
+        vaite(pr.bottom <= Math.ceil(pisR.top) + 1,
+              'luukku ' + paiva + ': ylapalkki ei ole pisterivin '
+              + 'ylapuolella (palkin alareuna ' + Math.round(pr.bottom)
+              + ' px, pisterivin ylareuna ' + Math.round(pisR.top) + ' px)');
+      }
+      /* 🔴 P89 KOHTA 2: MIKAAN EI OLE X:N ALLA. Marko naki Teksti-napin
+         sulkemisnapin alla. Tama mitataan jokaisella leveydella, koska
+         juuri kapea ruutu tyontaa kytkimet oikeaan ylakulmaan.
+         ⚠️ VAIN KEHYKSEN OMAT PYSYVAT NAPIT (palkki ja pisterivi), ei
+         ruudun sisalto. 📐 Mitattu: laajempi versio tasta huusi luukun 4
+         pizzanapeista, jotka VIERIVAT X:n ali — se on vierittyvan
+         nakyman normaali toiminta, ei vika. Kehyksen napit sen sijaan
+         ovat aina samassa kohdassa, joten niiden osuminen X:n alle on
+         pysyva este juuri niin kuin Marko sen naki. */
+      var xNappi = document.querySelector('.arkki__sulku button');
+      if (xNappi) {
+        var xr = xNappi.getBoundingClientRect();
+        Array.prototype.forEach.call(
+          sisus.querySelectorAll('.ylapalkki button, .pisterivi button'),
+          function (b) {
+            if (b === xNappi || b.disabled) return;
+            var br = b.getBoundingClientRect();
+            if (!br.width || !br.height) return;
+            var peittyy = br.left < xr.right && br.right > xr.left
+                       && br.top < xr.bottom && br.bottom > xr.top;
+            vaite(!peittyy,
+                  'luukku ' + paiva + ': nappi «'
+                  + (b.getAttribute('aria-label') || b.textContent).trim()
+                  + '» on sulkemisen X:n alla leveydella '
+                  + window.innerWidth + ' px');
+          });
+      }
     }
   }
 
@@ -7475,7 +7602,7 @@ function koeAjo() {
       }
     }
     else if (sisus.querySelector('.kupla10')
-             || sisus.querySelector('.vertailu__pari')) {
+             || sisus.querySelector('.vertailu__valmis')) {
       /* Luukku 10 (P87 B, 22.45): lapsi kuuntelee toiveen ja laskee arvon.
 
          ⚠️ OMA HAARA ENNEN LUUKKUA 5. Ilman tätä kävely putoaisi
@@ -7483,8 +7610,8 @@ function koeAjo() {
          `.pohja--toive`a — sitä ei tässä luukussa ole, joten kävelijä
          napauttaisi oliivia ikuisesti eikä mikään kaatuisi.
 
-         ⚠️ EHDOSSA ON MYÖS `.vertailu__pari`: kupla poistetaan kun kolmas
-         laatikko on valmis, ja ilman tätä loppuvertailun väite jäisi
+         ⚠️ EHDOSSA ON MYÖS `.vertailu__valmis`: kupla poistetaan kun
+         kolmas laatikko on valmis, ja ilman tätä lopun väite jäisi
          kokonaan mittaamatta — kävely vain jatkaisi muualta. */
       var kupla10 = sisus.querySelector('.kupla10');
       var saadut10 = function () {
@@ -7496,7 +7623,7 @@ function koeAjo() {
         return p ? p.querySelectorAll('.pohja__tayte').length : -1;
       };
       var parit10 = function () {
-        return sisus.querySelectorAll('.vertailu__pari').length;
+        return sisus.querySelectorAll('.vertailu__valmis').length;
       };
       var nappi10 = function (a) {
         return taytteet.filter(function (x) {
@@ -7541,24 +7668,23 @@ function koeAjo() {
         /* Kolmas laatikko on valmis: loppuvertailu. */
         if (!kolmeParia10) {
           kolmeParia10 = true;
-          /* ⚠️ KOLME PARIA, EI YHTÄ RIVIÄ (P87 B.5): jokaisen laatikon oma
-             pizza ja sen vieressä robotin sille tekemä kalapizza. Arvot
-             10 ja 10, 6 ja 10, 8 ja 10 — ja juuri se järjestys on väite:
-             ensimmäisessä parissa arvo on sama mutta pizza eri, kahdessa
-             muussa robotti ei kuunnellut edes lukua. ⛔ Pelkkä pizzojen
-             määrä ei riitä: jos arvot olisivat kaikki kymmenen, luukun
-             koko havainto olisi kadonnut. */
+          /* ⚠️ KOLME LAATIKON PIZZAA, EI ENEMPÄÄ EIKÄ VÄHEMPÄÄ (P87 B.5,
+             muutettu 9.12. klo 23.37). Arvot 10, 6 ja 8 — juuri eri, ja
+             juuri siksi mitattu: jos kaikki olisivat kymmenen, luukun
+             koko havainto olisi kadonnut. ⛔ KALAPIZZOJA EI SAA OLLA:
+             MÄÄRÄ on osa väitettä eivätkä vain arvot, sillä robotin
+             pizzan palaaminen viereen näyttäisi arvojen puolesta
+             oikealta. */
           vaite(parit10() === 3,
-                'luukku 10: loppuvertailussa ei ole kolmea paria ('
+                'luukku 10: lopussa ei ole kolmea pizzaa ('
                 + parit10() + ')');
           var arvot10 = [];
           Array.prototype.forEach.call(
             sisus.querySelectorAll('.vertailu .valmispizza__lasku'),
             function (k) { arvot10.push(k.textContent.trim()); });
-          vaite(arvot10.join('|')
-                  === 'arvo 10|arvo 10|arvo 6|arvo 10|arvo 8|arvo 10',
-                'luukku 10: parien arvot eivät ole 10 ja 10, 6 ja 10, '
-                + '8 ja 10: ' + arvot10.join(' · '));
+          vaite(arvot10.join('|') === 'arvo 10|arvo 6|arvo 8',
+                'luukku 10: lopun arvot eivät ole 10, 6 ja 8: '
+                + arvot10.join(' · '));
           vaite(pal10().trim() === '',
                 'luukku 10: valmiin työn päälle jäi tekstiä: ' + pal10());
         }
@@ -7621,9 +7747,9 @@ function koeAjo() {
           }
           tehty = true;
         } else if (saadut10() < toivotut10.length) {
-          /* ⚠️ `toivotut[saadut]` EIKÄ «ensimmäinen puuttuva»: laatikon 3
-             toive on 4 ja 4, ja juuri kahden saman antaminen on se kohta,
-             jonka edellinen toteutus teki mahdottomaksi. */
+          /* ⚠️ `toivotut[saadut]` EIKÄ «ensimmäinen puuttuva»: järjestys
+             on osa toivetta, ja juuri tämä kohta teki edellisen
+             toteutuksen kolmannesta laatikosta mahdottoman. */
           var seur10 = toivotut10[saadut10()];
           var n10 = nappi10(seur10);
           vaite(!!n10, 'luukku 10: täytettä arvolla ' + seur10

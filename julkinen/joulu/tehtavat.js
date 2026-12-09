@@ -3113,10 +3113,14 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
     laatikkokuva.classList.add('laatikko10__kuva--sulkee');
     setTimeout(function () {
       if (ohi) return;
-      var pari = e('div', 'vertailu__pari');
-      pari.appendChild(valmisPizza(l.toivotut.slice()));
-      pari.appendChild(valmisPizza(o.robotti || [10]));
-      vertailu.appendChild(pari);
+      /* ⛔ EI ROBOTIN KALAPIZZOJA (P87 B.5, muutettu 9.12. klo 23.37).
+         Marko: «Miksi tässä on nuo kalapizzatkin?» Ilman selittävää
+         tekstiä kalapizza laatikon pizzan vieressä ei aukea lapselle, ja
+         teksti taas on juuri se mitä tästä luukusta poistettiin. Tarinan
+         loppu ja robotin «VIRHE» kertovat saman asian. */
+      var valmis10 = e('div', 'vertailu__valmis');
+      valmis10.appendChild(valmisPizza(l.toivotut.slice()));
+      vertailu.appendChild(valmis10);
       kohta += 1;
       pizzalla = [];
       vaihe = 1;
