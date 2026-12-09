@@ -131,6 +131,30 @@ function tayteNappi(t, naytaArvo) {
   return n;
 }
 
+/* 🔴 PIZZAN PAIKKA LASKETAAN KUVAN TODELLISESTA ALASTA, EI SÄILIÖSTÄ.
+   📐 Mitattu 10.12.2026: kolme laatikkokuvaa ovat eri muotoisia
+   (331x400, 281x310, 415x480) ja `object-fit:contain` jättää kullekin
+   eri kokoiset tyhjät reunat yhteisessä 29/34-kehyksessä. Pelkillä
+   säiliön prosenteilla pizza istui laatikossa 1 mutta leijui laatikossa
+   2 ja valui laatikon 3 reunan yli.
+   ⚠️ Osuudet (27 %, 56 %, 46 %) ovat KUVAN omia ja mitattu kaikista
+   kolmesta: avoimen laatikon pohja on jokaisessa noin x 18-85 %,
+   y 65-95 %. ⛔ Jos laatikkokuvat vaihtuvat, mittaa pohja uudelleen —
+   älä säädä näitä silmämääräisesti. */
+function asetaLaatikkoPizza(kuva, pizza) {
+  var k = kuva.getBoundingClientRect();
+  if (!k.width || !k.height || !kuva.naturalWidth) return;
+  var suhdeKehys = k.width / k.height;
+  var suhdeKuva = kuva.naturalWidth / kuva.naturalHeight;
+  var leveys = suhdeKuva > suhdeKehys ? k.width : k.height * suhdeKuva;
+  var korkeus = suhdeKuva > suhdeKehys ? k.width / suhdeKuva : k.height;
+  var x = (k.width - leveys) / 2;
+  var y = (k.height - korkeus) / 2;
+  pizza.style.left = (x + leveys * 0.27) + 'px';
+  pizza.style.top = (y + korkeus * 0.56) + 'px';
+  pizza.style.width = (leveys * 0.46) + 'px';
+}
+
 /* Pizzapohja, jolle täytteet levitetään. ⚠️ Aspect-ratio 1:1 ja täytteet
    absoluuttisesti — aiemmin pohja venyi soikeaksi, kun täytteitä lisättiin. */
 function pizzaPohja(luokka) {
@@ -2932,15 +2956,74 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
 
   var palaute = palauteKentta(paikka);
 
+  /* ---- JÄRJESTYS: TOIVE YLIMMÄKSI (P90 A.1) ----
+     Marko 10.12.2026 iPhonella: «Pitäisikö tuo toivekuva olla ylinnä?
+     Nyt kuvaa joutuu scrollaamaan paljon.»
+     🔴 TÄSSÄ LUKI PÄINVASTOIN, JA SYY OLI MITATTU: kymmenen NIMELLISTÄ
+     täytenappia oli 390 px:n ruudulla noin 700 px korkea, joten nappien
+     yläpuolinen kupla olisi ollut eri näkymässä kuin painettu nappi
+     eikä lapsi olisi nähnyt kuplan himmenevän.
+     ⚠️ JÄRJESTYKSEN KÄÄNTÖ ON TURVALLINEN VAIN YHDESSÄ A.2:N KANSSA:
+     tiiviit napit (kuva + arvo, viisi rivissä) ovat kaksi riviä, eivät
+     kymmentä. ⛔ Älä palauta nimiä nappeihin palauttamatta myös
+     järjestystä — muuten vanha mitattu vika palaa. */
+  var kupla = e('div', 'kupla10');
+  kupla.setAttribute('role', 'img');
+  paikka.appendChild(kupla);
+
+  /* ⚠️ LAATIKKO ON KEHYS, EI PELKKÄ KUVA (P90 A.4): valmis pizza liukuu
+     laatikon pohjalle ja jää sinne näkyviin. Pizza asetetaan kuvan
+     päälle absoluuttisesti, joten kuvalla on oltava oma `relative`
+     -säiliö. ⛔ Laatikkoa eikä sen pohjaa piirretä koodilla (P47):
+     tilatuissa laatikkokuvissa on valmiina tyhjä pohja. */
+  var laatikko = e('div', 'laatikko10');
+  var laatikkokuva = e('img', 'laatikko10__kuva');
+  laatikkokuva.alt = 'Pizzalaatikko odottaa pizzaansa linjaston päässä.';
+  laatikko.appendChild(laatikkokuva);
+  /* 🔴 `visibility` EIKÄ `hidden`-ATTRIBUUTTI. Vartija huomasi heti:
+     pizzan siirto lasketaan tämän paikan suorakulmiosta, ja `hidden`
+     tekee siitä 0 x 0 px — jolloin koko laskenta ohitettiin hiljaa ja
+     pizza ei liikkunut minnekään. `visibility:hidden` vie saman tilan
+     mutta ei näy. */
+  /* ⚠️ `pizzaPohja` EIKÄ `e('div', …)`: pelkkä div sai täytteet mutta ei
+     pizzan pohjaa, ja laatikossa näkyi vain irrallisia täytteitä
+     tyhjän päällä. Pohjan taustakuvan asettaa `pohja`-luokka. */
+  var laatikkoPizza = pizzaPohja('laatikko10__pizza laatikko10__pizza--piilossa');
+  laatikko.appendChild(laatikkoPizza);
+  paikka.appendChild(laatikko);
+  /* ⚠️ VASTA KUN KUVA ON LADANNUT: ennen sitä `naturalWidth` on 0 ja
+     pizzan paikka jäisi laskematta. Laatikkokuva vaihtuu joka
+     laatikossa, joten `load` osuu kolmesti. */
+  var asetaTyopizza = function () {
+    asetaLaatikkoPizza(laatikkokuva, laatikkoPizza);
+  };
+  laatikkokuva.addEventListener('load', asetaTyopizza);
+  if (window.ResizeObserver) {
+    new ResizeObserver(asetaTyopizza).observe(laatikkokuva);
+  }
+
+  /* ⚠️ OMA KOKOLUOKKA `pohja10`: `.pohja--pieni` on neljän tehtävän
+     yhteinen (190 px), ja sen kutistaminen olisi muuttanut kolmea muuta
+     luukkua. 📐 Mitattu syy, ks. `pohja10` CSS:ssä. */
+  var pohja = pizzaPohja('pohja--pieni pohja10');
+  paikka.appendChild(pohja);
+
   /* ---- vaihe 1: täytenapit ----
-     ⚠️ NAPIT ENSIN, KUPLA JA LAATIKKO NIIDEN ALLE. 📐 Mitattu: kymmenen
-     täytenappia on 390 px:n ruudulla noin 700 px korkea, joten nappien
-     YLÄPUOLELLA oleva kupla olisi eri näkymässä kuin nappi jota
-     painetaan — eikä lapsi näkisi kuplan himmenevän. */
-  var taytteet = e('div', 'taytteet');
+     ⚠️ OMA LUOKKA `tayte10`, EI YHTEINEN `tayte` (P90 A.2:n oma ehto).
+     📐 Mitattu: `tayteNappi` on yksi apuri, mutta nappirivin rakentaa
+     KAHDEKSAN eri tehtävää (`apu.taytteet.forEach` 10 kohdassa), joten
+     yhteisen `tayte`-luokan muuttaminen olisi muuttanut seitsemää muuta
+     tehtävää huomaamatta. ⛔ Tämä on tämän repon toistuvin vikaluokka:
+     yhteisen apurin muuttaminen yhden luukun palautteen takia. */
+  var taytteet = e('div', 'taytteet taytteet10');
   var napit = {};
   apu.taytteet.forEach(function (t) {
-    var n = tayteNappi(t, true);
+    var n = e('button', 'tayte10');
+    n.type = 'button';
+    n.appendChild(tayteKuva(t, 30));
+    n.appendChild(e('span', 'tayte10__arvo', String(t.arvo)));
+    /* ⚠️ NIMI EI KATOA RUUDUNLUKIJALTA vaikka se katoaa ruudulta. */
+    n.setAttribute('aria-label', t.nimi + ', arvo ' + t.arvo);
     n.addEventListener('click', function () {
       if (ohi || vaihe !== 1) return;
       napautaTayte(t.arvo);
@@ -2950,18 +3033,6 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
   });
   paikka.appendChild(taytteet);
 
-  /* ---- puhekupla: toive kuvina ---- */
-  var kupla = e('div', 'kupla10');
-  kupla.setAttribute('role', 'img');
-  paikka.appendChild(kupla);
-
-  var laatikkokuva = e('img', 'laatikko10__kuva');
-  laatikkokuva.alt = 'Pizzalaatikko odottaa pizzaansa linjaston päässä.';
-  paikka.appendChild(laatikkokuva);
-
-  var pohja = pizzaPohja('pohja--pieni');
-  paikka.appendChild(pohja);
-
   /* ---- vaihe 2: lasku ja kolme numeronappia ---- */
   var lasku = e('p', 'lasku10__rivi');
   lasku.hidden = true;
@@ -2970,14 +3041,32 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
   luvut.hidden = true;
   paikka.appendChild(luvut);
 
-  var vertailu = e('div', 'kympit vertailu sailyta');
+  /* ⛔ EI `sailyta`-LUOKKAA (P90 A.6). Kolme laatikkoa ovat tehtävän
+     loppunäkymä, eivät tarinan väliin jäävä kuva: kun lapsi painaa
+     Jatka, tehtävä tiivistyy yhdeksi riviksi. Marko 10.12.2026:
+     «Miksi koukkukysymysten kohdalla tulee vielä uudelleen nuo pizzat
+     kuvaan?» */
+  var vertailu = e('div', 'kympit vertailu');
   paikka.appendChild(vertailu);
 
-  function valmisPizza(arvot) {
+  /* P90 A.5: avoin laatikko, sen pohjalla oma pizza, arvo alla.
+     ⛔ Laatikko on tilattu kuva (P47), ja se on SAMA kuva jossa lapsi
+     teki pizzan — niin kuin pizza jäisi juuri siihen laatikkoon. */
+  function valmisPizza(arvot, laatikkoKuvaNimi) {
     var k = e('div', 'valmispizza');
-    var p = pizzaPohja('pohja--mini');
+    var kehys = e('div', 'laatikko10 laatikko10--mini');
+    var kuva = e('img', 'laatikko10__kuva');
+    kuva.src = 'kuvat/' + laatikkoKuvaNimi;
+    kuva.alt = 'Laatikko, jonka pohjalla on sen toivoma pizza.';
+    kehys.appendChild(kuva);
+    var p = pizzaPohja('laatikko10__pizza');
     levitaPohjalle(p, apu.taytteet, arvot, summa(arvot) * 7 + 3);
-    k.appendChild(p);
+    kehys.appendChild(p);
+    var asetaMini = function () { asetaLaatikkoPizza(kuva, p); };
+    if (kuva.complete) asetaMini();
+    kuva.addEventListener('load', asetaMini);
+    if (window.ResizeObserver) new ResizeObserver(asetaMini).observe(kuva);
+    k.appendChild(kehys);
     k.appendChild(e('span', 'valmispizza__lasku', 'arvo ' + summa(arvot)));
     return k;
   }
@@ -3106,32 +3195,61 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
     var l = nyt();
     lukuOdottaa = true;
     piirraLasku(summa(toiveet()));
-    /* «Kansi sulkeutuu pizzan ympärille»: pizza kutistuu laatikkoon ja
-       laatikko sykähtää. ⛔ Suljettua laatikkoa ei ole kuvana eikä sitä
-       piirretä koodilla (P47). */
-    pohja.classList.add('pohja--sulkeutuu');
+    /* P90 A.4: PIZZA LIUKUU LAATIKON POHJALLE JA JÄÄ SINNE NÄKYVIIN.
+       Marko 10.12.2026: «Sehän voisi mennä ja se olisi kiva lisä.»
+       ⚠️ SIIRTO LASKETAAN, EI ARVATA. Työpizza on omalla rivillään ja
+       laatikon pohja kuvan sisällä, joten matka riippuu ruudun
+       leveydestä ja siitä, onko lasku näkyvissä. Kahden suorakulmion
+       erotus on ainoa tapa, joka pitää kaikilla leveyksillä.
+       ⛔ Ei DOM-siirtoa kesken siirtymän: elementin siirtäminen toiseen
+       vanhempaan nollaa transformin, ja pizza hyppäisi. */
+    var pr10 = pohja.getBoundingClientRect();
+    var sr10 = laatikkoPizza.getBoundingClientRect();
+    if (pr10.width && sr10.width) {
+      var skaala10 = sr10.width / pr10.width;
+      pohja.style.transformOrigin = 'top left';
+      pohja.style.transform = 'translate(' + (sr10.left - pr10.left) + 'px,'
+        + (sr10.top - pr10.top) + 'px) scale(' + skaala10 + ')';
+    }
+    pohja.classList.add('pohja--laskeutuu');
     laatikkokuva.classList.add('laatikko10__kuva--sulkee');
+    /* Pizza on perillä: se piirretään laatikon pohjalle ja työpizza
+       palaa omalle paikalleen tyhjänä seuraavaa laatikkoa varten. */
     setTimeout(function () {
       if (ohi) return;
+      laatikkoPizza.classList.remove('laatikko10__pizza--piilossa');
+      levitaPohjalle(laatikkoPizza, apu.taytteet, l.toivotut.slice(), 17);
+      pohja.classList.remove('pohja--laskeutuu');
+      pohja.style.transform = '';
+      pohja.style.transformOrigin = '';
+      /* ⚠️ `levitaPohjalle` TYHJALLA LISTALLA, EI `textContent = ''`:
+         tyhjan pohjan on naytettava `pizzapohja-tyhja.webp`:ta, ja sen
+         vaihtaa vain levitys itse. Vartija huomasi taman heti: «pohjassa
+         on 0 palaa, mutta taustakuva ei ole pizzapohja-tyhja.webp». */
+      levitaPohjalle(pohja, apu.taytteet, [], 17);
+    }, 620);
+    setTimeout(function () {
+      if (ohi) return;
+      laatikkoPizza.classList.add('laatikko10__pizza--piilossa');
+      levitaPohjalle(laatikkoPizza, apu.taytteet, [], 17);
       /* ⛔ EI ROBOTIN KALAPIZZOJA (P87 B.5, muutettu 9.12. klo 23.37).
          Marko: «Miksi tässä on nuo kalapizzatkin?» Ilman selittävää
          tekstiä kalapizza laatikon pizzan vieressä ei aukea lapselle, ja
          teksti taas on juuri se mitä tästä luukusta poistettiin. Tarinan
          loppu ja robotin «VIRHE» kertovat saman asian. */
       var valmis10 = e('div', 'vertailu__valmis');
-      valmis10.appendChild(valmisPizza(l.toivotut.slice()));
+      valmis10.appendChild(valmisPizza(l.toivotut.slice(), l.laatikkokuva));
       vertailu.appendChild(valmis10);
       kohta += 1;
       pizzalla = [];
       vaihe = 1;
       lukuOdottaa = false;
-      pohja.classList.remove('pohja--sulkeutuu');
       laatikkokuva.classList.remove('laatikko10__kuva--sulkee');
       if (kohta >= laatikot.length) {
         ohi = true;
         taytteet.remove();
         kupla.remove();
-        laatikkokuva.remove();
+        laatikko.remove();
         pohja.remove();
         lasku.remove();
         luvut.remove();
@@ -3144,7 +3262,11 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
       luvut.hidden = true;
       piirra();
       vieritaNakyviin(kupla, 'nearest');
-    }, 1100);
+      /* 📐 1600 ms EIKÄ 1100: pizza on perillä 620 ms:n kohdalla, ja
+         P90 A.4 vaatii että se JÄÄ näkyviin laatikossa ennen seuraavaa
+         laatikkoa. Ilman omaa hetkeä lasku ja uusi laatikko tulisivat
+         päälle juuri siinä sekunnissa, jossa lapsi katsoo tulostaan. */
+    }, 1600);
   }
 
   function piirra() {

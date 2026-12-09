@@ -3909,6 +3909,8 @@ function koeAjo() {
     if (ruudut) vaite(yksiNappiMitattu,
           'Tehtava-osion «Jatka»-napin puuttumista ei mitattu kertaakaan — '
           + 'syntyiko Jatko-osio lainkaan? (yksi nappi, 9.12.2026)');
+    if (ruudut) vaite(alapehmusteMitattu,
+          'ruudun alapehmustetta ei mitattu kertaakaan (P90 A.7)');
     if (ruudut) vaite(jatkoKuvaMitattu,
           'jatko-ruudun kuvaa ei mitattu kertaakaan (P89 kohta 5)');
     if (ruudut) vaite(palkkiKehysMitattu,
@@ -4784,6 +4786,7 @@ function koeAjo() {
   var luukku24NappiMitattu = false; // ...paitsi luukussa 24, jossa se ON pakko
   var palkkiKehysMitattu = false; // 9.12.2026: palkki karusellin kehyksessa
   var jatkoKuvaMitattu = false;  // P89 kohta 5
+  var alapehmusteMitattu = false;  // P90 A.7
   var palkkiMuuallaMitattu = false; // ...ja nakyvissa muussa kuin ruudussa 1
   var kertojaLahdeMitattu = false; // P72: mista soitaNykyinen etsii raidan
   var palkkiMitattu = false;      // P73: ylapalkin mitat avatusta luukusta
@@ -5461,6 +5464,25 @@ function koeAjo() {
          ERIKSEEN: kuva voi olla olemassa mutta 0-kokoinen, oikean
          kokoinen mutta `kuvat/undefined` (varareitin katketessa), tai
          oikea mutta sijoitettu tekstin alle. */
+      /* 🔴 RUUDUN VIIMEINEN ASIA EI SAA JAADA KIINNITTYVAN ALAOSAN ALLE
+         (P90 A.7). 📐 Mitattu 390 x 664: alaosa on noin 125 px, ja ilman
+         ruudun omaa alapehmustetta luukun 10 koko taytenappirivi
+         (523-645 px) oli pysyvasti sen alla — lapsi olisi napauttanut
+         palkkia nappien sijaan. ⚠️ Pehmuste mitataan tyylista eika
+         vierittamalla: vieritys kesken kavelyn muuttaisi juuri sita
+         tilaa, jota muut vaitteet lukevat. */
+      var nytR = ruudut.lista[ruudut.nyt];
+      var alaosaEl = sisus.querySelector('.kehysala');
+      if (nytR && nytR.sisus && alaosaEl) {
+        alapehmusteMitattu = true;
+        var pb = parseFloat(
+          window.getComputedStyle(nytR.sisus).paddingBottom) || 0;
+        var ah = alaosaEl.getBoundingClientRect().height;
+        vaite(pb >= ah - 2,
+              'luukku ' + paiva + ': ruudun alapehmuste on ' + Math.round(pb)
+              + ' px mutta kehyksen alaosa ' + Math.round(ah)
+              + ' px — ruudun loppu jaa palkin alle');
+      }
       var r89 = ruudut.lista[ruudut.nyt];
       if (r89 && r89.nimi === 'jatko') {
         jatkoKuvaMitattu = true;
@@ -7625,9 +7647,16 @@ function koeAjo() {
       var parit10 = function () {
         return sisus.querySelectorAll('.vertailu__valmis').length;
       };
+      /* ⚠️ `.tayte10` EIKÄ `.tayte` (P90 A.2): luukulla 10 on omat tiiviit
+         napit, jotta yhteisen `tayte`-luokan muuttaminen ei muuttaisi
+         seitsemää muuta tehtävää. Kävelijän yleinen `taytteet`-lista on
+         siis tässä luukussa tyhjä, ja nappi haetaan omalla valitsimella. */
       var nappi10 = function (a) {
-        return taytteet.filter(function (x) {
-          return (x.getAttribute('aria-label') || '').indexOf('arvo ' + a) > 0;
+        return Array.prototype.slice.call(
+          sisus.querySelectorAll('.tayte10')
+        ).filter(function (x) {
+          var m = x.querySelector('.tayte10__arvo');
+          return m && m.textContent.trim() === String(a);
         })[0];
       };
       var luvut10 = function () {
@@ -7857,11 +7886,18 @@ function koeAjo() {
                   + summaTeksti10() + ')');
             vaite(parit10() === pariOli10,
                   'luukku 10: pari ilmestyi ennen kannen sulkeutumista');
-            /* ⚠️ «KANSI SULKEUTUU PIZZAN YMPÄRILLE» (P87 B.4). Suljettua
-               laatikkoa ei ole kuvana, joten sulkeutuminen on liikettä —
-               ja liike, jota mikään ei mittaa, katoaa huomaamatta. */
-            vaite(!!sisus.querySelector('.pohja--sulkeutuu'),
-                  'luukku 10: pizza ei sulkeudu laatikkoon');
+            /* ⚠️ «PIZZA LIUKUU LAATIKON POHJALLE» (P90 A.4). Liike, jota
+               mikään ei mittaa, katoaa huomaamatta — ja tässä myös
+               siirron LASKENTA voi hajota ilman että mikään näyttää
+               rikkinäiseltä, joten mitataan myös että transform on
+               asetettu eikä vain luokka. */
+            var las10 = sisus.querySelector('.pohja--laskeutuu');
+            vaite(!!las10, 'luukku 10: pizza ei liu\'u laatikon pohjalle');
+            if (las10) {
+              vaite(/translate/.test(las10.style.transform || ''),
+                    'luukku 10: pizzan siirtoa ei laskettu ('
+                    + (las10.style.transform || 'tyhjä') + ')');
+            }
           }
           tehty = true;
         }

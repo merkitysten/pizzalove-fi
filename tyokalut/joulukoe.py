@@ -974,9 +974,12 @@ MUTAATIOT = [
     # olisivat yha oikeat, vain pizzoja olisi kaksinkertainen maara.
     ('P87: robotin kalapizzat palaavat luukun 10 loppuun',
      'tehtavat.js',
-     "      valmis10.appendChild(valmisPizza(l.toivotut.slice()));",
-     "      valmis10.appendChild(valmisPizza(l.toivotut.slice()));\n"
-     "      valmis10.appendChild(valmisPizza(o.robotti || [10]));"),
+     "      valmis10.appendChild(valmisPizza(l.toivotut.slice(), "
+     "l.laatikkokuva));",
+     "      valmis10.appendChild(valmisPizza(l.toivotut.slice(), "
+     "l.laatikkokuva));\n"
+     "      valmis10.appendChild(valmisPizza(o.robotti || [10], "
+     "l.laatikkokuva));"),
 
     ('P87: luukun 10 vertailussa lukee eri arvoja',
      'tehtavat.js',
@@ -989,10 +992,20 @@ MUTAATIOT = [
      '    laatikkokuva.hidden = false;',
      '    laatikkokuva.hidden = true;'),
 
-    ('P87: luukussa 10 kansi ei sulkeudu pizzan ymparille',
+    ('P90: luukussa 10 pizza ei liu\'u laatikon pohjalle',
      'tehtavat.js',
-     "    pohja.classList.add('pohja--sulkeutuu');",
-     "    pohja.classList.remove('pohja--sulkeutuu');"),
+     "    pohja.classList.add('pohja--laskeutuu');",
+     "    pohja.classList.remove('pohja--laskeutuu');"),
+
+    # 🔴 Siirto LASKETAAN kahden suorakulmion erotuksena, koska matka
+    #    riippuu ruudun leveydesta. Ilman tata mutaatiota kiintea arvo
+    #    nayttaisi oikealta 390 px:lla ja vaaralta 360 px:lla.
+    ('P90: luukun 10 pizzan siirtoa ei lasketa',
+     'tehtavat.js',
+     "      pohja.style.transform = 'translate(' + (sr10.left - pr10.left) "
+     "+ 'px,'",
+     "      pohja.style.transform = '' || ('x(' + (sr10.left - pr10.left) "
+     "+ 'px,'"),
 
     ('P87: luukun 10 vanha ohje jaa valmiin tyon paalle',
      'tehtavat.js',
@@ -1012,7 +1025,7 @@ MUTAATIOT = [
     ('P87: luukussa 10 piilotus ei piilota (edellisen laatikon napit jaavat)',
      'kalenteri.css',
      '.luvut10[hidden],.kupla10[hidden],.taytteet[hidden],\n'
-     '.lasku10__rivi[hidden]{display:none}',
+     '.taytteet10[hidden],.lasku10__rivi[hidden]{display:none}',
      '.lasku10__rivi[hidden]{display:none}'),
 
     # ---------------------------------------------------------------- P73
@@ -1229,9 +1242,19 @@ MUTAATIOT = [
 
     ('P72: sisakkainen vieritysalue palaa ruudun sisukseen',
      'kalenteri.css',
-     '.arkki--ruudut .ruutu__sisus{padding:0 22px 10px}',
+     '.arkki--ruudut .ruutu__sisus{padding:0 22px\n'
+     '  calc(135px + env(safe-area-inset-bottom, 0px))}',
      '.arkki--ruudut .ruutu__sisus{padding:0 22px 10px;max-height:50dvh;'
      'overflow-y:auto}',
+     'koe=1&ruudut=1'),
+
+    # 🔴 P90 A.7: ilman alapehmustetta ruudun viimeinen asia jaa pysyvasti
+    #    kiinnittyvan alaosan alle (luukussa 10 koko taytenappirivi).
+    ('P90: ruudun alapehmuste katoaa kehyksen alaosan alta',
+     'kalenteri.css',
+     '.arkki--ruudut .ruutu__sisus{padding:0 22px\n'
+     '  calc(135px + env(safe-area-inset-bottom, 0px))}',
+     '.arkki--ruudut .ruutu__sisus{padding:0 22px 10px}',
      'koe=1&ruudut=1'),
 
     # P74 · luukku 7 kysyy kerran, ja paperi testaa vastauksen. Marko

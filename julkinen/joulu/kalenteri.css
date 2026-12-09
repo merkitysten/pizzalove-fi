@@ -1408,8 +1408,26 @@ body{
    Kolme laatikkokuvaa ovat eri muotoisia (331x400, 281x310, 415x480),
    joten yhteinen suhde ja `object-fit:contain` pitävät jokaisen
    vääristämättä. */
-.laatikko10__kuva{display:block;margin:0 auto 10px;width:100%;
-  max-width:188px;aspect-ratio:29/34;height:auto;object-fit:contain}
+/* 🔴 LAATIKKO JA PIZZA MAHTUVAT YHDESSÄ NAPPIEN KANSSA RUUDULLE.
+   📐 Mitattu 390 x 664 heti P90 A.1:n jälkeen: kupla 62 px, laatikko
+   220 px, pizzapohja 179 px ja napit 122 px tekivät 808 px — napit
+   alkoivat 636 px:stä eli taitteen alta, ja lapsi olisi napauttanut
+   täytettä näkemättä kuplaa. Järjestyksen kääntäminen siirsi vanhan
+   ongelman vain toiseen päähän. Laatikko 188 -> 132 px ja pizza
+   190 -> 132 px: koko tehtävä mahtuu 664 px:iin.
+   ⛔ Älä suurenna näitä katsomatta samalla nappirivin yläreunaa. */
+.laatikko10{position:relative;width:100%;max-width:132px;margin:0 auto 8px}
+.pohja10{width:min(132px,46%)}
+.laatikko10__kuva{display:block;width:100%;
+  aspect-ratio:29/34;height:auto;object-fit:contain}
+/* 🔴 PIZZAN PAIKKA LAATIKON POHJALLA (P90 A.4). Osuudet ovat MITATTUJA
+   laatikkokuvasta `luukku-10-laatikko-1.webp` (331 x 400): avoimen
+   laatikon pohja on kuvassa noin x 18-92 %, y 65-96 %, ja pyoreä pizza
+   istuu siihen keskitettynä. ⛔ Ala arvaa naita uudelleen jos
+   laatikkokuvat vaihtuvat — mittaa pohja uudestaan kuvasta. */
+.laatikko10__pizza{position:absolute;left:27%;top:56%;width:46%;
+  aspect-ratio:1;border-radius:50%;z-index:1}
+.laatikko10--mini{max-width:120px;margin:0 auto}
 /* Väärä täyte: laatikko heilahtaa lempeästi. ⛔ Ei tekstiä, ei «väärin». */
 @keyframes laatikko10Heila{0%,100%{transform:rotate(0)}
   25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
@@ -1417,16 +1435,36 @@ body{
 @keyframes laatikko10Sulkee{0%{transform:scale(1)}50%{transform:scale(1.06)}
   100%{transform:scale(1)}}
 .laatikko10__kuva--sulkee{animation:laatikko10Sulkee .9s ease}
-/* «Kansi sulkeutuu pizzan ympärille»: pizza kutistuu laatikkoon. */
-.pohja--sulkeutuu{transition:transform .9s ease,opacity .9s ease;
-  transform:translateY(-34px) scale(.3);opacity:0}
+/* P90 A.4: pizza liukuu laatikon pohjalle. Siirto ja skaalaus tulevat
+   JS:sta mitattuina (kahden suorakulmion erotus), tasta vain kesto —
+   ⛔ ala kirjoita matkaa tanne: se riippuu ruudun leveydesta. */
+.pohja--laskeutuu{transition:transform .6s cubic-bezier(.3,.7,.3,1)}
 
-/* Lasku `3 + 7 = ?`. */
+/* Lasku `3 + 7 = ?`. 🔴 SAMAA KOKOA KUIN NUMERONAPIT JA IRTI PIZZASTA
+   (P90 A.3). Marko 10.12.2026: «symbolikieli on nyt tosi pienellä … ja
+   liian lähellä pizzaa». Fonttikoko on sama 24 px kuin `.luku10`:ssa,
+   jotta kysymys ja vastausvaihtoehdot ovat yhtä luettavia. */
 .lasku10__rivi{display:flex;flex-wrap:wrap;align-items:center;
-  justify-content:center;gap:4px;margin:10px 0 0;font-weight:800;
-  font-size:17px}
-.lasku10__osa{display:inline-flex;align-items:center;gap:3px}
-.lasku10__summa{color:#17893f;min-width:24px;text-align:center}
+  justify-content:center;gap:7px;margin:22px 0 0;font-weight:800;
+  font-size:24px}
+.lasku10__osa{display:inline-flex;align-items:center;gap:5px}
+.lasku10__summa{color:#17893f;min-width:30px;text-align:center}
+
+/* 🔴 TIIVIIT TAYTENAPIT, VAIN LUUKULLE 10 (P90 A.2). Marko 10.12.2026:
+   nimet veivat tilan ja kuplaa joutui vierittamaan. Viisi nappia
+   rivissa, kaksi rivia. ⚠️ OMA LUOKKA `tayte10`, EI YHTEINEN `tayte`:
+   📐 mitattu, etta nappirivin rakentaa kahdeksan eri tehtavaa, joten
+   yhteisen luokan muuttaminen olisi muuttanut seitsemaa muuta luukkua.
+   🔴 Kosketuskohde vahintaan 44 px myos tiiviina. */
+.taytteet10{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
+  justify-items:stretch;margin:12px 0 0}
+.tayte10{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;min-height:52px;padding:4px 2px;
+  border:2px solid #e3d6c2;border-radius:12px;background:#fff;
+  color:#4a3d2e;cursor:pointer;font-family:inherit}
+.tayte10__arvo{font-weight:800;font-size:15px;line-height:1}
+.tayte10:focus-visible{outline:2px solid #17893f;outline-offset:2px}
+.taytteet10[hidden]{display:none}
 
 /* Kolme numeronappia. 🔴 Vähintään 44 px kosketuskohteena: nämä ovat
    lyhyitä nappeja, ja lyhyt nappi on helppo tehdä liian pieneksi. */
@@ -1440,7 +1478,10 @@ body{
    ⛔ Älä poista: sama koskee jokaista luokkaa, joka asettaa `display`in
    ja jota piilotetaan `hidden`illä. */
 .luvut10[hidden],.kupla10[hidden],.taytteet[hidden],
-.lasku10__rivi[hidden]{display:none}
+.taytteet10[hidden],.lasku10__rivi[hidden]{display:none}
+/* ⚠️ `visibility`, EI `display:none`: paikka on mitattava myös silloin
+   kun se ei näy (ks. `tehtavat.js`, pizzan siirron laskenta). */
+.laatikko10__pizza--piilossa{visibility:hidden}
 .luku10{min-width:64px;min-height:56px;font-size:24px;font-weight:800;
   border:2px solid #e3d6c2;border-radius:14px;background:#fff;color:#4a3d2e;
   cursor:pointer;font-family:inherit}
@@ -1453,23 +1494,12 @@ body{
    nimi ei lupaa paria jota ei ole. */
 .vertailu__valmis{display:flex;justify-content:center;
   align-items:flex-start}
-.lasku10__rivi{display:flex;flex-wrap:wrap;align-items:center;
-  justify-content:center;gap:4px;margin:0;font-weight:800;font-size:16px}
-.lasku10__osa{display:inline-flex;align-items:center;gap:3px}
-/* Lapsen itse laittama tayte on nappi: sita napauttamalla se lahtee
-   pois. Nappi ei saa nayttaa nappirivin taytenapilta, joten se on
-   muuten tavallinen luku ja kuva — vain kohdistusreunus kertoo. */
-/* 🔴 KOSKETUSKOHDE VAHINTAAN 36 px. Mitattu vartijalla 9.12.2026:
-   ilman `min-height`ia nappi oli 38 x 20 px — luettava mutta ei osuttava.
-   `line-height` pitaa luvun samalla rivilla kuvan kanssa. */
-.lasku10__osa--oma{border:0;padding:0 4px;background:none;font:inherit;
-  color:inherit;cursor:pointer;border-radius:6px;min-width:36px;
-  min-height:36px;justify-content:center}
-.lasku10__osa--oma[disabled]{cursor:default;opacity:1}
-.lasku10__osa--oma:focus-visible{outline:2px solid #17893f;outline-offset:2px}
-.lasku10__osa--tyhja{min-width:22px;height:22px;justify-content:center;
-  border-radius:6px;background:#f1e7d8;color:#8a7c6a}
-.lasku10__summa{color:#17893f}
+/* ⛔ TASSA OLI PAALLEKKAINEN KOPIO `.lasku10__rivi`-saannosta (font-size
+   16px, margin 0), joka voitti ylla olevan ja mitatoi sen kokonaan —
+   sekä kolme kuollutta saantoa (`--oma`, `--tyhja`) luukun 10 vanhasta
+   poistonapista, jota ei ole ollut sitten 9.12. Poistettu P90 A.3:n
+   yhteydessa: kaksi saantoa samalle luokalle on juuri se tilanne, jossa
+   tyylin muuttaminen ei nayta muuttavan mitaan. */
 
 /* ---------- luukku 6: imurisäiliöt (P62, Marko 4.12.2026) ---------- */
 /* ⚠️ LAPSI SIIRTÄÄ TOMAATIT ITSE. Ennen tätä kone imi ne animaationa ja
@@ -2614,7 +2644,16 @@ button,input,select,textarea{font-family:inherit}
    julkisessa vieritettavassa nakymassa — ruututila ei siis luo yhtaan
    uutta vieritysaluetta. Vartija pitaa niista nimilistaa (osa 2),
    joten kolmas hälyttäisi. ⛔ Ala poista katkoa mittaamatta raahausta. */
-.arkki--ruudut .ruutu__sisus{padding:0 22px 10px}
+/* 🔴 ALAPEHMUSTE = KEHYKSEN ALAOSAN KORKEUS (P89 + P90 A.7).
+   📐 Mitattu 390 x 664: kiinnittyvä alaosa (soitinpalkki 539-589 px ja
+   pisterivi 589-664 px) on noin 125 px, ja ilman tätä pehmustetta
+   ruudun viimeinen asia jää pysyvästi sen alle — luukussa 10 se oli
+   täytenappirivi (523-645 px). Sisältö kulkee palkin ali vieritettäessä
+   niin kuin ennenkin, mutta sen LOPPUUN pääsee nyt aina.
+   ⛔ Älä korvaa tätä `margin`illa: pehmusteen on oltava vierityksen
+   sisällä, muuten se ei kasvata vieritettävää aluetta. */
+.arkki--ruudut .ruutu__sisus{padding:0 22px
+  calc(135px + env(safe-area-inset-bottom, 0px))}
 .arkki--ruudut .ruutu--alku .ruutu__sisus{padding:0 0 10px}
 .arkki--ruudut .sisus{padding:6px 22px 0}
 /* ⚠️ KEHYKSEN PALKKI TARVITSEE OMAN PEHMUSTEEN. Kehyksessä palkki on

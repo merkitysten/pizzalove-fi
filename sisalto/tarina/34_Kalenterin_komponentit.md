@@ -51,15 +51,15 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
 | `14px` | 4 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
-| `15px` | 10 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
+| `15px` | 11 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
-| `16px` | 7 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
-| `17px` | 2 | `.tarina h3`, `.lasku10__rivi` |
+| `16px` | 6 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
+| `17px` | 1 | `.tarina h3` |
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
 | `22px` | 1 | `.opastus h2` |
-| `24px` | 1 | `.luku10` |
+| `24px` | 2 | `.lasku10__rivi`, `.luku10` |
 | `26px` | 1 | `.tulostusnakyma__sulje` |
 | `max(13px, calc(var(--luukku) * .44))` | 1 | `.luukku` |
 | `clamp(19px,2.6vw,25px)` | 1 | `.otsikko` |
@@ -134,9 +134,5 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ## 6 · Poikkeamat säännöistä
 
-⚠️ 3 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
-
-- `.lasku10__osa` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.lasku10__rivi` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
-- `.lasku10__summa` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+Ei poikkeamia.
 
