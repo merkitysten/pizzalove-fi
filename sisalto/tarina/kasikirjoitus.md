@@ -620,7 +620,7 @@ Seuraavana aamuna Basso ja Poksi palasivat häkkivarastoon. Kolina kuului jo aiv
 
 KLONK! KLONK! PIIP!
 
-Perimmäisestä häkistä kolisteli esiin vanha pizzarobotti P1-ZZ4. Se oli herännyt vuosien unestaan.
+Perimmäisestä häkistä kolisteli esiin vanha pizzarobotti P1-ZZ4. Se oli käynnistynyt, koska oli saanut virtapiikin, oltuaan pitkään käyttämättömänä.
 
 – TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA.
 
@@ -650,11 +650,11 @@ Seuraava laatikko hyppäsi linjastolle odottamaan pizzaansa.
 
 – Minä toivoisin ananasta ja…
 
-– ARVO?
+– SANO PIZZAN ARVO?
 
-– No, yhteensä kymmenen, mutta…
+– Mikä arvo? En minä tiedä…
 
-– KYMMENEN. KALA: KYMMENEN. SAMA ARVO. SEURAAVA!
+– KYMMENEN. MINÄ TIEDÄN. KALA ON KYMMENEN. SEURAAVA!
 
 Samoin kävi kahdelle seuraavalle laatikolle. Kukaan ei ehtinyt kertoa toivettaan loppuun, ja jokainen sai kalapizzan.
 
@@ -662,25 +662,25 @@ Basso ja Poksi katsoivat toisiaan epäuskoisina.
 
 – Tehdäänkö laatikoille juuri ne pizzat, joita ne toivoo? Basso kysyi lyhdyn suuntaan.
 
-[[LAPSEN VUORO: Lapsi täydentää kolmen laatikon keskeneräiset toiveet toiveiksi: ananas + ? = 10, oliivi + ? = 6 ja kaksi samanlaista, ? + ? = 8 (P87).]]
+[[LAPSEN VUORO: Laatikot kertovat lapselle toiveensa loppuun vihjeinä, ja lapsi täydentää pizzat: ananas ja rucola, oliivi ja katkarapu, kaksi sinihomejuustoa. Laskut syntyvät vasta pizzan valmistuttua (P87 B).]]
 
-Laatikot sulkivat hymyillen kantensa pizzojensa ympärille ja tunsivat, miten pizzan lämpö levisi heidän sisällään. Basson lyhtykin lämpeni hieman.
+Laatikot sulkivat hymyillen kantensa pizzojensa ympärille ja tunsivat, miten pizzan lämpö levisi heidän sisällään. Sama lämpö tuntui tarttuvan Basson lyhtyynkin.
 
-– Näetkö? Sama arvo ei tarkoita samaa pizzaa! Basso sanoi robotille.
+– Näetkö? Nyt pizzoille löytyy ottajia! Basso sanoi robotille.
 
 P1-ZZ4:n päässä alkoi vilkkua punainen valo.
 
-– MATEMAATTISESTI SAMA. MAULLISESTI... VIRHE. VIRHE!
+– MATEMAATTINEN ARVO RATKAISEE. MAKU ON MAKUASIA... VIRHE. VIRHE!
 
 Robotti jäi jumiin.
 
 [[KOUKKU]]
 
-Saadaanko jumittunut robotti taas liikkeelle?
+Onko P1-ZZ4:lla pakkomielle kymppiin?
 
-Miksi P1-ZZ4 tekee kalapizzoja?
+Voiko mielipideasioista riidellä?
 
-Ja kuka syö kaikki ne kalapizzat?
+Miten niin munakoiso on liian pieni?
 
 *Avaa huominen luukku.*
 
