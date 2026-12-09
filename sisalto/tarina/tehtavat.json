@@ -567,7 +567,7 @@
         "robotinNimi": "Robotin pizza",
         "laatikonNimi": "Laatikon pizza",
         "vastaukset": {
-          "arvo": "– MATEMAATTISESTI SAMA, PIZZ-0 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään.",
+          "arvo": "– MATEMAATTISESTI SAMA, P1-ZZ4 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään.",
           "toive": "Laatikko katsoi pizzaansa pitkään."
         },
         "kuittaus": "Teit laatikon toivoman pizzan.",
@@ -893,12 +893,12 @@
           }
         ],
         "vastaukset": {
-          "arvo": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, PIZZ-0 ilmoitti.",
-          "tayte": "– Oikea täyte. Arvo ei ole vielä kymmenen, PIZZ-0 ilmoitti.",
+          "arvo": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, P1-ZZ4 ilmoitti.",
+          "tayte": "– Oikea täyte. Arvo ei ole vielä kymmenen, P1-ZZ4 ilmoitti.",
           "valmis": "Kolme laatikkoa sai juuri sen, mitä toivoi."
         },
         "kuittaus": "Teit kolme erilaista pizzaa, joilla on sama arvo.",
-        "kuittausApu": "PIZZ-0 teki pizzat Poksin neuvolla."
+        "kuittausApu": "P1-ZZ4 teki pizzat Poksin neuvolla."
       }
     ],
     "21": [

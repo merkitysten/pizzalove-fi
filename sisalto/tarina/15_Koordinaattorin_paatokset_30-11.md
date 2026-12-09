@@ -1039,6 +1039,31 @@ Marko 9.12. klo 7.43: «Se sienten vieminen pizzojen päälle on hyvin putkimain
 6. **Äänet:** uusi tehtävä **ei soita** nykyistä `tehtava-09-2`:ta («Napauta sientä, niin se menee odottavalle pizzalle»), koska se ei enää pidä paikkaansa. Vaiheiden 1 ja 2 ohjeet äänitetään (aanet/00_Aanitettavat_korjaukset.md), ja siihen asti vaiheet ovat ilman ääntä (P36).
 7. **Testi:** kosketuksella 360 × 640 ja 390 × 664, vieritettävä näkymä ja ruututila. Vartija mittaa: kuivuneen poisto kasvattaa laskua, tuore ei poistu vaiheessa 1, neljäs sieni samalle pizzalle ei mene, `15 : 3 = 5` syntyy vasta viidennen pizzan täyttyessä, julkinen luukku ilman lippua on yhä vanha tehtävä.
 
+### P87 (9.12.2026 klo 18.00): luukku 10 uudelleen, robotin nimi P1-ZZ4, laatikot eivät syö. Code tekee tehtävän TÄNÄÄN
+
+Marko kävi luukun 10 läpi lukukäsikirjoituksessa 9.12. klo 16.55–17.49. Teksti on hyväksytty ja viety `kasikirjoitus.md`:hen ja kalenterikansion `01_Kasikirjoitus_v2.md`:hen. Luukku aukeaa 10.12. aamulla.
+
+**A. Maailman säännöt (pätevät koko kalenterissa):**
+1. **Robotin nimi on P1-ZZ4** (Marko 17.33; ennen PIZZ-0). Kirjoitettuna siitä voi lukea sanan PIZZA. Nimi on vaihdettu `kasikirjoitus.md`:hen kaikkiin luukkuihin, `tehtavat.json`:iin ja `tehtavat-en.json`:iin sekä lukukäsikirjoitukseen. **Code:** vaihda nimi kaikkialle, missä koodi tai data sitä käyttää (`tyokalut/tarina.py`, `tarina.js` syntyy uudelleen, mahdolliset robottiäänen tunnistukset). Ääneen luetaan merkki kerrallaan.
+2. **Laatikot eivät syö pizzaa** (Marko 17.39): ne sulkevat pizzan sisäänsä, «halaavat» sitä ja rakastavat sen lämpöä. **Apinat syövät.** Tämä koskee kaikkia tekstejä, kuvia ja kuittauksia.
+3. **Tilauspaikka on linjasto, ei tiski** (Marko 17.42): laatikot odottavat pizzaansa linjaston päässä.
+4. **Robotin kaari:** P1-ZZ4 tekee pizzoja luvuille eikä syöjille. Luukussa 10 se ei kuuntele (keskeyttää laatikot), luukussa 20 se oppii kuuntelemaan. Marko 17.25: «sen merkitys on tehdä niitä pizzoja, joita laatikot haluavat, ei mitä hän haluaa… Pitää kuunnella sitä toista, jotta voi auttaa.» Tätä ei sanota tarinassa ääneen.
+
+**B. Luukun 10 tehtävä: kolme laatikkoa, kymppiparit** (Marko 17.20: «pitäisi tulla [useampi pizza], ettei vain yhtä»; 17.49: «kymppiparejahan tässä tehdään, joten pizzasta puuttuu aina yksi tai useampi täyte… Pitää käyttää tarinan kuvituksia»). Korvaa nykyisen `laji: toive` -tehtävän (yksi pizza, ei päättelyä).
+1. **Kolme laatikkoa peräkkäin**, kukin oman keskeneräisen toiveensa kanssa (robotti keskeytti ne). Ruudulla laatikon kuva, sen keskeneräinen repliikki ja lasku:
+   - Laatikko 1: «Ananasta ja…» · `3 + ? = 10` → 7 rucola
+   - Laatikko 2: «Munakoisoa ja…» · `6 + ? = 10` → 4 sinihomejuusto
+   - Laatikko 3: «Kahta samanlaista…» · `? + ? = 10` → 5 + 5 katkarapu
+   Laskussa tunnettu täyte näkyy täytekuvana ja lukuna, puuttuva kysymysmerkkinä. Kysymysmerkkejä on yhtä monta kuin puuttuvia täytteitä.
+2. **Lapsi täydentää** napauttamalla täytenappeja (arvot näkyvät, laskuluukku). Valittu täyte menee laatikon pizzalle ja kysymysmerkin paikalle; uudelleen napautus ottaa sen pois. Jos summa ei ole 10, lasku näyttää todellisen summan (esim. `3 + 6 = 9`), eikä mitään muuta tapahdu: ⛔ ei «väärin», ei «puuttuu vielä X» (se on vastaus). Laatikossa 3 kelpaa vain kaksi samaa täytettä.
+3. **Kun lasku on 10**, lasku täydentyy (`3 + 7 = 10`), pizza siirtyy laatikon sisään ja seuraava laatikko tulee vuoroon. Kaikki laskut jäävät näkyviin.
+4. **Lopuksi vertailu:** robotin kalapizza (yksi kala, arvo 10) ja laatikoiden kolme pizzaa rinnakkain, kunkin alla «arvo 10». Sama arvo, neljä eri pizzaa. Kuittaukseen jäävät laskut ja pizzat.
+5. **Kuvitus (100 % sääntö):** pizzapohja `pizzapohja.webp`/`pizzapohja-tyhja.webp` ja täytteet `tayte-NN.webp` ovat olemassa. **Laatikoiden kuvat tilaa koordinaattori:** `luukku-10-laatikko-1.webp`, `-2.webp`, `-3.webp` (kolme erilaista odottavaa laatikkoa, kansi auki). Kunnes ne ovat `julkinen/joulu/kuvat/`-kansiossa, tehtävä saa näyttää laatikon paikalla vain tekstin, ei koodilla piirrettyä laatikkoa. Kysymysmerkki ja lasku ovat ruututekstiä.
+6. **Tekstit:** ohje «Täydennä laatikoiden pizzat. Jokaisen toiveen arvo on kymmenen.» Kuittaus «Täydensit laatikoiden toiveet.», kuittausApu «Poksi täydensi laatikoiden toiveet.» Ääni `tehtava-10-1` (ohje) äänitetään; siihen asti ilman ääntä (P36).
+7. **Testi ennen aamua:** kosketuksella 360 × 640 ja 390 × 664, vieritettävä näkymä ja ruututila. Vartija: väärä summa ei vie eteenpäin, oikea vie, laatikossa 3 kaksi eri täytettä (esim. 4 + 6) ei kelpaa, loppuvertailu näyttää neljä pizzaa. Code antaa Markolle linkin `https://pizzalove.fi/joulu/?paiva=10`.
+
+**C. Kuvat (koordinaattori):** uusi päiväkuva (uusi Poksi, Basso lyhdyn kanssa P81, kokki tiukka mutta ei ilkeä P84, robotti linjastolla, kalapizzapinot, laatikot jonossa) ja jälkeen-kuva (laatikot kansi kiinni pizzojensa ympärillä, robotin päässä punainen valo, kalapizzapinot). Värityskuva jälkeen-kuvasta (P84).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

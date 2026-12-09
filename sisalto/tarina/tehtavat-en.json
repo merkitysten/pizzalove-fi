@@ -549,7 +549,7 @@
    "en": ""
   },
   "luukut.10.0.vastaukset.arvo": {
-   "fi": "– MATEMAATTISESTI SAMA, PIZZ-0 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään.",
+   "fi": "– MATEMAATTISESTI SAMA, P1-ZZ4 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään.",
    "en": ""
   },
   "luukut.10.0.vastaukset.toive": {
@@ -865,11 +865,11 @@
    "en": ""
   },
   "luukut.20.0.vastaukset.arvo": {
-   "fi": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, PIZZ-0 ilmoitti.",
+   "fi": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, P1-ZZ4 ilmoitti.",
    "en": ""
   },
   "luukut.20.0.vastaukset.tayte": {
-   "fi": "– Oikea täyte. Arvo ei ole vielä kymmenen, PIZZ-0 ilmoitti.",
+   "fi": "– Oikea täyte. Arvo ei ole vielä kymmenen, P1-ZZ4 ilmoitti.",
    "en": ""
   },
   "luukut.20.0.vastaukset.valmis": {
@@ -881,7 +881,7 @@
    "en": ""
   },
   "luukut.20.0.kuittausApu": {
-   "fi": "PIZZ-0 teki pizzat Poksin neuvolla.",
+   "fi": "P1-ZZ4 teki pizzat Poksin neuvolla.",
    "en": ""
   },
   "luukut.21.0.ohje": {

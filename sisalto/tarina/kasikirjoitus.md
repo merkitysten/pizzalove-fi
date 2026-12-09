@@ -614,29 +614,31 @@ Onko Taltessa kaikki tarpeellista?
 
 *Avaa huominen luukku.*
 
-## 10. joulukuuta – PIZZ-0 ottaa ohjat
+## 10. joulukuuta – P1-ZZ4 ottaa ohjat
 
-Varaston perältä kuului kolinaa.
+Seuraavana aamuna Basso ja Poksi palasivat häkkivarastoon. Kolina kuului jo aivan läheltä.
 
 KLONK! KLONK! PIIP!
 
-Vanha pizzarobotti PIZZ-0 oli herännyt vuosien unestaan.
+Perimmäisestä häkistä kolisteli esiin vanha pizzarobotti P1-ZZ4. Se oli herännyt vuosien unestaan.
 
 – TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA.
 
-– Hienoa! Basso huudahti.
+– Hienoa! Nyt tehdas saa apua! Basso huudahti.
 
-Robotti tutki täytteitä.
+Robotti kolisteli suoraan kuljetushihnan ääreen ja tutki täytteitä.
 
 – KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA!
 
-Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkästään korkeimman lukuarvon täytteitä.
+Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkkää kalaa, kinkkua ja herkkusieniä.
 
-Yksi laatikko yritti tilata tomaattipizzan.
+Pizzoja valmistui pinoittain, eikä kukaan ollut pyytänyt niistä yhtäkään.
 
-– TOMAATTI: KAKSI. LIIAN PIENI.
+Yksi laatikko yritti tilata munakoisopizzan.
 
-– Mutta se on lempitäytteeni!
+– MUNAKOISO: KUUSI. LIIAN PIENI.
+
+– Mutta se on minun lempitäytteeni!
 
 – MIELIPIDE HYLÄTTY.
 
@@ -644,17 +646,29 @@ Tehtaan kokki nyökkäsi hyväksyvästi.
 
 – Ohjeen mukaan!
 
-Toinen laatikko toivoi ananasta ja rucolaa. Niiden yhteinen arvo oli kymmenen.
+Seuraava laatikko hyppäsi linjastolle odottamaan pizzaansa.
 
-Robotti tarjosi tilalle kalaa, sillä senkin arvo oli kymmenen.
+– Minä toivoisin ananasta ja…
 
-Laatikko katsoi kalaa. Kala katsoi laatikkoa. Kumpikaan ei näyttänyt tyytyväiseltä.
+– ARVO?
 
-[[LAPSEN VUORO: Lapsi tekee laatikolle sen toivoman ananas- ja rucolapizzan ja vertaa sitä robotin kalapizzaan.]]
+– No, yhteensä kymmenen, mutta…
 
-– Sama arvo ei tarkoita samaa pizzaa! Basso huusi.
+– KYMMENEN. KALA: KYMMENEN. SAMA ARVO. SEURAAVA!
 
-PIZZ-0:n päässä alkoi vilkkua punainen valo.
+Samoin kävi kahdelle seuraavalle laatikolle. Kukaan ei ehtinyt kertoa toivettaan loppuun, ja jokainen sai kalapizzan.
+
+Basso ja Poksi katsoivat toisiaan epäuskoisina.
+
+– Tehdäänkö laatikoille juuri ne pizzat, joita ne toivoo? Basso kysyi lyhdyn suuntaan.
+
+[[LAPSEN VUORO: Lapsi täydentää kolmen laatikon keskeneräiset toiveet kymppipareiksi: ananas + ? = 10, munakoiso + ? = 10 ja kaksi samanlaista, ? + ? = 10 (P87).]]
+
+Laatikot sulkivat hymyillen kantensa pizzojensa ympärille ja tunsivat, miten pizzan lämpö levisi heidän sisällään. Basson lyhtykin lämpeni hieman.
+
+– Näetkö? Sama arvo ei tarkoita samaa pizzaa! Basso sanoi robotille.
+
+P1-ZZ4:n päässä alkoi vilkkua punainen valo.
 
 – MATEMAATTISESTI SAMA. MAULLISESTI... VIRHE. VIRHE!
 
@@ -662,17 +676,17 @@ Robotti jäi jumiin.
 
 [[KOUKKU]]
 
-Saadaanko robotti liikkeelle?
+Saadaanko jumittunut robotti taas liikkeelle?
 
-Onko roboteilla lempitäytettä?
+Miksi P1-ZZ4 tekee kalapizzoja?
 
-Ja miksi kala on niin loukkaantunut?
+Ja kuka syö kaikki ne kalapizzat?
 
 *Avaa huominen luukku.*
 
 ## 11. joulukuuta – Kaikkea ei voi punnita
 
-PIZZ-0 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.
+P1-ZZ4 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.
 
 Se rakensi valtavan pizzavaa'an.
 
@@ -696,7 +710,7 @@ Basso antoi sille oliivin.
 
 Laatikko halasi oliivia niin onnellisena, että sen kansi melkein irtosi.
 
-PIZZ-0 yritti mitata laatikon iloa vaa'alla.
+P1-ZZ4 yritti mitata laatikon iloa vaa'alla.
 
 Vaaka ei liikkunut lainkaan.
 
@@ -710,7 +724,7 @@ Basso naputti robotin metallista päätä.
 
 – Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa.
 
-PIZZ-0 jäi miettimään.
+P1-ZZ4 jäi miettimään.
 
 Sen kyljessä syttyi pieni sydämenmuotoinen valo.
 
@@ -1108,7 +1122,7 @@ Viimeinenkin lukko aukesi.
 
 Tehtaan putkissa kulki kultainen valonvälähdys.
 
-PIZZ-0 tarkasteli mittareitaan.
+P1-ZZ4 tarkasteli mittareitaan.
 
 – VAROITUS. EPÄTAVALLISTA LÄMPÖTILAN NOUSUA.
 
@@ -1166,9 +1180,9 @@ Pahvi leikkasi sydänpizzasta palan ja ojensi sen Bassolle.
 
 Pizzan reunasta levisi pieni kultainen kipinä.
 
-## 20. joulukuuta – PIZZ-0 oppii kuuntelemaan
+## 20. joulukuuta – P1-ZZ4 oppii kuuntelemaan
 
-PIZZ-0 oli edelleen sitä mieltä, että kaikkien pitäisi saada samanlainen pizza.
+P1-ZZ4 oli edelleen sitä mieltä, että kaikkien pitäisi saada samanlainen pizza.
 
 – YKSI RESEPTI. YKSI PIZZA. YKSI TÄYDELLINEN LOPPUTULOS.
 
@@ -1190,7 +1204,7 @@ Robotti sai uuden tehtävän: sen piti valmistaa kolmelle laatikolle erilaiset p
 
 Muutaman putkiston räjähdyksen jälkeen pizzat valmistuivat.
 
-PIZZ-0 tarkasteli tyytyväisiä laatikoita.
+P1-ZZ4 tarkasteli tyytyväisiä laatikoita.
 
 – UUSI HAVAINTO: SAMANARVOINEN EI TARKOITA SAMANLAISTA.
 
@@ -1242,7 +1256,7 @@ Poksi vilkaisi piirustusta.
 
 Basso veti ensimmäisestä vivusta.
 
-PIZZ-0 lensi varaston poikki ja putosi lahjapakettikasaan.
+P1-ZZ4 lensi varaston poikki ja putosi lahjapakettikasaan.
 
 – LENTOKOE: OSITTAIN ONNISTUNUT.
 
@@ -1250,7 +1264,7 @@ PIZZ-0 lensi varaston poikki ja putosi lahjapakettikasaan.
 
 Rekeen mahtui kaksikymmentäneljä pizzaa. Kaikki näytti viimein olevan valmista joulua varten.
 
-Sitten PIZZ-0 ilmoitti huolestuttavan uutisen.
+Sitten P1-ZZ4 ilmoitti huolestuttavan uutisen.
 
 – TILAUKSIA ON ENEMMÄN KUIN PIZZOJA.
 
@@ -1346,7 +1360,7 @@ Sitten molemmat katsoivat lyhtyä.
 
 Pahvi asetti joululakin Basson päähän.
 
-PIZZ-0 käynnisti pizzareen moottorin.
+P1-ZZ4 käynnisti pizzareen moottorin.
 
 Kansi sitoi suuren punaisen rusetin Poksin ympärille.
 
@@ -1394,7 +1408,7 @@ Hän ei halunnut jättää ketään ilman.
 
 Hän ripusti lyhtynsä reen keulaan. Lyhty oli kerännyt valoa koko joulukuun, ja nyt se näytti tietä.
 
-PIZZ-0 käynnisti palkeet.
+P1-ZZ4 käynnisti palkeet.
 
 PUH! PUH! PUH!
 
@@ -1494,7 +1508,7 @@ Hän ei enää laskenut, kuinka paljon hänelle itselleen jäi.
 
 Hän tiesi, että hänellä oli tarpeeksi.
 
-PIZZ-0 tulosti vielä viimeisen laskelmansa.
+P1-ZZ4 tulosti vielä viimeisen laskelmansa.
 
 **JAETTU ILO: KASVAA.**
 
