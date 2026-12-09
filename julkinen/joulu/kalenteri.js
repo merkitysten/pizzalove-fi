@@ -3034,7 +3034,15 @@ function koeAjo() {
      kattavuutta eika riko tata, mutta kadonnut mittaus huomataan.
      ⛔ Ala laske tata «paastaksesi eteenpain» — silloin se mittaa vain
      sita mita juuri nyt sattuu toimimaan. */
-  var KUUNTELU_ODOTUS = 4;
+  /* 📐 NOSTETTU 4 -> 5 (9.12.2026). Luukun 10 ohjeaani saapui, ja mitattu
+     kattavuus nousi luukkuihin 2, 7, 8, 9 ja 10. Lattia jai hetkeksi
+     neljaan, ja juuri silloin mutaatio «kuuntelutila mitataan vain yhdesta
+     luukusta» (joka poistaa luukun 7 mittauksesta) LAPAISI: jaljelle jai
+     yha nelja. Vartija loystyi siis hiljaa saman lisayksen seurauksena,
+     joka paransi kattavuutta — tasan se, mista alla oleva kommentti
+     varoittaa. Mitattu nostamalla luku 99:aan ja lukemalla vaitteen
+     tulostama lista, ei arvaamalla. */
+  var KUUNTELU_ODOTUS = 5;
   var koePalautaAani = koeAaniHiljaiseksi();
 
   // 1 · data
