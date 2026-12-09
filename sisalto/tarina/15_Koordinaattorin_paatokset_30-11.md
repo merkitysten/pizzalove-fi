@@ -1016,6 +1016,16 @@ nousi väärästä koodipolusta, luukussa 7 toisen luukun ruudulta, luukussa 6 v
 mihinkään. Yhteinen nimittäjä ei ole huolimattomuus vaan se, että **väite joka ei voi
 epäonnistua näyttää täsmälleen samalta kuin väite joka pitää.**
 
+### P85 (9.12.2026 klo 7.30): luukun 9 kysymys on ennuste, ei tietokysymys
+
+Marko 9.12. klo 7.22: «Riittävätkö sienet?» Kyllä/Ei-nappien yllä kuulosti lopulliselta kysymykseltä, johon pitäisi jo tietää vastaus. Lapsi ei voi vielä tietää: hyllyllä on kaksikymmentä sientä, mutta viisi on kuivunut, ja vasta jakaminen näyttää, riittääkö viisitoista viidelle pizzalle.
+
+1. **Ruudun kysymys on nyt «Mitä luulet, riittävätkö sienet kaikille?»** `sisalto/tarina/tehtavat.json` (luukku 9, `vastaukset.kysymys`) ja `julkinen/joulu/tarina.js`. Leima `tarina.js?v=2026120901` (`julkinen/joulu/index.html`).
+2. **Basson repliikki tarinassa ei muutu** («Riittävätkö sienet kaikille viidelle pizzalle? Basso kysyi lyhdyn suuntaan.»), koska se on äänitetty ja Basso kysyy sen lapselta.
+3. **Ääni `tehtava-09-1` sanoo vielä «Riittävätkö sienet?».** Marko äänittää uuden repliikin «Mitä luulet, riittävätkö sienet kaikille?», ja koordinaattori leikkaa sen samalla tavalla kuin muut tehtäväohjeet.
+4. **Sama periaate jatkossa:** kun lapsi vastaa ennen kuin toiminta näyttää vastauksen, kysymys muotoillaan ennusteeksi («Mitä luulet…»), kuten luukuissa 12 ja 21. Kuittaus toistaa vain lapsen oman vastauksen, ei arvioi sitä oikeaksi tai vääräksi (P78).
+5. `kalenteri.js`:n tarkistus `/riittäv/` täsmää yhä uuteen kysymykseen.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
