@@ -1080,6 +1080,7 @@ Marko 23.31: «Juu siirretään se sinne alas. Kokeillaan sitä.»
 1. **Ruututilassa palkki on kehyksen alareunassa**, ruutupisteiden yläpuolella, ja näkyy edelleen jokaisessa ruudussa (P73: yksi palkki). Kuva on ruudun ylin asia.
 2. **Mikään ei ole X:n alla.** X ei peitä yhtäkään nappia millään leveydellä 360–430 px.
 3. Vieritettävä näkymä ei muutu.
+5. **Lisätty 9.12. klo 23.40: tarinan loppuosan ruudussa (`ruutu--jatko`) on kuva.** Marko 23.38 (luukku 10, iPhone, ruututila, Tekstit pois): «Tästä viimeisestä tarinasta puuttuu kuva.» Mitattu: jatko-ruudussa on 0 kuvaa; jälkeen-kuva näkyy vain hetken siirtymänä («Katso mitä tapahtui»), joten kun tekstit ovat pois, ruutu on tyhjä ja näkyy pelkkä palkki. Jatko-ruudun ylimpänä on luukun jälkeen-kuva (`luukku-NN-jalkeen.webp`) samalla tavalla kuin alku-ruudussa päiväkuva; jos jälkeen-kuvaa ei ole, päiväkuva. Koskee kaikkia luukkuja. Testiin: jokainen ruutu Tekstit pois -tilassa näyttää kuvan tai tehtävän, ei koskaan pelkkää palkkia.
 4. **Testi:** 360 × 640, 390 × 664 ja 390 × 844 ruututilassa, jokaisessa ruudussa luukuissa 1–10: palkki näkyy, on pisteiden yläpuolella, ei peitä tehtävän nappeja eikä jää X:n alle. Linkki Markolle puhelimella testattavaksi.
 
 ## Odottaa Markon päätöstä
