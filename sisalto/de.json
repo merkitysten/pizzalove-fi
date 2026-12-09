@@ -241,15 +241,15 @@
     },
     "lauta": {
       "varasto": "Lager",
-      "linjasto": "Linie",
+      "linjasto": "Band",
       "vaaka": "Affenwaage",
       "pizzat": "Pizzakarten"
     },
     "lauta_otsikko": "Das Spielbrett",
     "lauta_ohje": "Tippe auf einen Teil des Spielbretts – wir erklären, was dort passiert.",
     "lauta_tiedot": {
-      "varasto": "Im Lager warten alle zehn Beläge in eigenen Farbtürmen. Der Würfel sagt, wie viele Spielsteine zwischen Lager und Linie wandern, und die für eine Pizza benutzten Beläge kommen hierher zurück.",
-      "linjasto": "Die Pizzas werden aus den Belägen auf der Linie zubereitet. Sobald die Beläge einer Pizzakarte auf der Linie liegen, kannst du diese Pizza zubereiten.",
+      "varasto": "Im Lager warten alle zehn Beläge in eigenen Farbtürmen. Der Würfel sagt, wie viele Spielsteine zwischen Lager und Band wandern, und die für eine Pizza benutzten Beläge kommen hierher zurück.",
+      "linjasto": "Die Pizzas werden aus den Belägen auf dem Band zubereitet. Sobald die Beläge einer Pizzakarte auf dem Band liegen, kannst du diese Pizza zubereiten.",
       "vaaka": "Die Affenwaage und die Gewichte helfen dem Kind zu begreifen, wie viele Spielsteine wandern. Man muss sie nicht benutzen.",
       "pizzat": "Auf dem Spielbrett liegen vier Pizzakarten, die alle zubereiten wollen. Die Karte zeigt, welche Beläge die Pizza braucht. Ist eine Karte fertig, wird eine neue nachgezogen."
     },
@@ -305,12 +305,16 @@
       }
     ],
     "lataa_otsikko": "Regeln zum Ausdrucken",
-    "lataa_teksti": "Die vollständigen Regeln aller Spielvarianten auf Finnisch, Schwedisch und Englisch.",
+    "lataa_teksti": "Die vollständigen Regeln auf Deutsch, eine Startanleitung zum Ausdrucken und eigene Regeln für Hungrige Affen und Geheime Pizzas. Die Regeln aus der Schachtel (auf Finnisch, Schwedisch und Englisch) findest du auch hier.",
     "lataukset": {
       "pikaohje": "Kurzanleitung (zum Ausdrucken)",
-      "peruspeli": "Grundspiel – vollständige Anleitung",
-      "apinat": "Hungrige Affen – vollständige Anleitung",
-      "salatut": "Geheime Pizzas – vollständige Anleitung"
+      "peruspeli": "Grundspiel – Regeln aus der Schachtel (FI · SV · EN)",
+      "apinat": "Hungrige Affen – Regeln aus der Schachtel (FI · SV · EN)",
+      "salatut": "Geheime Pizzas – Regeln aus der Schachtel (FI · SV · EN)",
+      "lauta_saannot": "Spielregeln auf Deutsch",
+      "lauta_opas": "Startanleitung auf Deutsch (zum Ausdrucken)",
+      "lauta_apinat": "Hungrige Affen – Regeln auf Deutsch",
+      "lauta_salatut": "Geheime Pizzas – Regeln auf Deutsch"
     },
     "pelaa_otsikko": "Affenwaage",
     "pelaa_teksti": "Lerne die Waage des Brettspiels online kennen: Füttere hungrige Affen und hilf Basso bei Rätseln.",

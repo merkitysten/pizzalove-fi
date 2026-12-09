@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Lautapelin saannot ja aloitusopas PDF:na, kieli kerrallaan (nyt: ranska).
+"""Lautapelin saannot ja aloitusopas PDF:na, kieli kerrallaan (fr, sk, de).
+
+🔵 Marko 9.12.2026: slovakki ja saksa (sk ennen de:ta). Sama runko ja samat
+avaimet kuin ranskassa; teksti kaannetty suomen tarkistusversiosta
+(lautasaannot-fi.json) peilaten painetun ohjeen ruotsiin ja englantiin.
+Termit: sisalto/SANASTO.md, osio «Lautapelin sanasto»; sanastokoe()
+kaataa ajon, jos kielletty termi on tekstissa.
 
 🔵 Marko 13.11.2026: «Tee lautapeliin ranskankieliset ohjeet. — — Pidä
 mielessä brändin ulkoasu. Käytä lähteenä alkuperäisiä suomen- ja
@@ -85,6 +91,25 @@ KIELET = {
         'singes': 'pizza-love-jeu-de-plateau-singes-affames-fr.pdf',
         'secretes': 'pizza-love-jeu-de-plateau-pizzas-secretes-fr.pdf',
         'lippu': ('#002654', '#FFFFFF', '#CE1126'),
+    },
+    # 🔵 Marko 9.12.2026: «saksa ja slovakia ovat kiireellisimmät. Jopa
+    # slovakia ennen saksaa.» Lippu sivuston omasta lipputiedostosta
+    # (julkinen/kuvat/liput/<kieli>.svg), ei uutta piirrosta.
+    'sk': {
+        'lahde': 'lautasaannot-sk.json',
+        'kortit': 'apinakortit-sk.json',
+        'regles': 'pizza-love-stolova-hra-pravidla-sk.pdf',
+        'guide': 'pizza-love-stolova-hra-uvodny-navod-sk.pdf',
+        'singes': 'pizza-love-stolova-hra-hladne-opice-sk.pdf',
+        'secretes': 'pizza-love-stolova-hra-tajne-pizze-sk.pdf',
+    },
+    'de': {
+        'lahde': 'lautasaannot-de.json',
+        'kortit': 'apinakortit-de.json',
+        'regles': 'pizza-love-brettspiel-regeln-de.pdf',
+        'guide': 'pizza-love-brettspiel-startanleitung-de.pdf',
+        'singes': 'pizza-love-brettspiel-hungrige-affen-de.pdf',
+        'secretes': 'pizza-love-brettspiel-geheime-pizzas-de.pdf',
     },
 }
 
@@ -724,11 +749,15 @@ def guide_html(kieli, s):
         % ((x - (d + 8) / 2) * px, (y - (d + 8) / 2) * px, (d + 8) * px, (d + 8) * px, t)
         for t, x, y, d in leimat)
     vaiheet = ''.join('<h3>%s</h3>%s' % (e(v['otsikko']), lista(v['kohdat'])) for v in g['vaiheet'])
-    sin, val, pun = k['lippu']
-    lippu = ('<svg viewBox="0 0 30 30"><clipPath id="ympyra"><circle cx="15" cy="15" r="15"/></clipPath>'
-             '<g clip-path="url(#ympyra)"><rect width="10" height="30" fill="%s"/>'
-             '<rect x="10" width="10" height="30" fill="%s"/><rect x="20" width="10" height="30" fill="%s"/>'
-             '</g></svg>' % (sin, val, pun))
+    if 'lippu' in k:
+        sin, val, pun = k['lippu']
+        lippu = ('<svg viewBox="0 0 30 30"><clipPath id="ympyra"><circle cx="15" cy="15" r="15"/></clipPath>'
+                 '<g clip-path="url(#ympyra)"><rect width="10" height="30" fill="%s"/>'
+                 '<rect x="10" width="10" height="30" fill="%s"/><rect x="20" width="10" height="30" fill="%s"/>'
+                 '</g></svg>' % (sin, val, pun))
+    else:
+        lippu = ('<img src="julkinen/kuvat/liput/%s.svg" alt="" style="width:6mm;height:6mm;'
+                 'border-radius:50%%;display:block">' % kieli)
     return '''<!doctype html>
 <html lang="{kieli}"><meta charset="utf-8"><title>{title}</title>
 <style>
@@ -867,6 +896,27 @@ def kirjaskoe(pdf, s, a, laji):
     return True
 
 
+def sanastokoe(kieli, s):
+    """Kielletyt termit (sisalto/SANASTO.md, «Ei käytetä lautapelin säännöissä»)
+    eivat saa esiintya kielen saantoteksteissa — yksi termi yhdelle asialle."""
+    polku = os.path.join(TANNE, 'sisalto', 'SANASTO.md')
+    rivit = open(polku, encoding='utf-8').read().split('## Ei käytetä lautapelin säännöissä', 1)
+    if len(rivit) < 2:
+        return True
+    kielletyt = []
+    for r in rivit[1].splitlines():
+        m = re.match(r'^- \*\*(\w+):\*\* (.+)$', r.strip())
+        if m and m.group(1) == kieli:
+            kielletyt = [x.strip() for x in m.group(2).split(',') if x.strip()]
+    teksti_ = re.sub(r'<[^>]+>', ' ', json.dumps(s, ensure_ascii=False))
+    loydot = [t for t in kielletyt if re.search(r'(?<!\w)' + re.escape(t), teksti_, re.I)]
+    if loydot:
+        print('🔴 SANASTO: kielletty termi tekstissa:', loydot)
+        return False
+    print('Sanastokoe: %d kiellettya termia, ei yhtaan tekstissa — OK' % len(kielletyt))
+    return True
+
+
 def sivuja(pdf):
     return len(re.findall(rb'/Type\s*/Page[^s]', open(pdf, 'rb').read()))
 
@@ -876,7 +926,7 @@ def tee(kieli):
     s = json.load(open(os.path.join(TANNE, 'sisalto', k['lahde']), encoding='utf-8'))
     a = json.load(open(os.path.join(TANNE, 'sisalto', k['kortit']), encoding='utf-8'))
     korjaa = ranska if kieli == 'fr' else (lambda x: x)
-    virhe = 0
+    virhe = 0 if sanastokoe(kieli, s) else 1
     tehtavat = [('regles', s)] + [(x, dict(s, **s['kirjaset'][x])) for x in ('singes', 'secretes')]
     for laji, sx in tehtavat + [('guide', s)]:
         tee_html = ((lambda sx=sx, laji=laji: regles_html(kieli, sx, a, RAKENTEET[laji]))

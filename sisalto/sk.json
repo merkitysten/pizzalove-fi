@@ -305,12 +305,16 @@
       }
     ],
     "lataa_otsikko": "Pravidlá na vytlačenie",
-    "lataa_teksti": "Úplné pravidlá všetkých spôsobov hry vo fínčine, švédčine a angličtine.",
+    "lataa_teksti": "Úplné pravidlá v slovenčine, úvodný návod na vytlačenie a samostatné pravidlá pre Hladné opice a Tajné pizze. Nájdete tu aj pravidlá z krabice (vo fínčine, švédčine a angličtine).",
     "lataukset": {
       "pikaohje": "Stručný návod (na vytlačenie)",
-      "peruspeli": "Základná hra – úplné pravidlá",
-      "apinat": "Hladné opice – úplné pravidlá",
-      "salatut": "Tajné pizze – úplné pravidlá"
+      "peruspeli": "Základná hra – pravidlá z krabice (FI · SV · EN)",
+      "apinat": "Hladné opice – pravidlá z krabice (FI · SV · EN)",
+      "salatut": "Tajné pizze – pravidlá z krabice (FI · SV · EN)",
+      "lauta_saannot": "Pravidlá hry v slovenčine",
+      "lauta_opas": "Úvodný návod v slovenčine (na vytlačenie)",
+      "lauta_apinat": "Hladné opice – pravidlá v slovenčine",
+      "lauta_salatut": "Tajné pizze – pravidlá v slovenčine"
     },
     "pelaa_otsikko": "Opičia váha",
     "pelaa_teksti": "Spoznajte váhu zo stolovej hry online: kŕmte hladné opice a pomôžte Bassovi riešiť hádanky.",

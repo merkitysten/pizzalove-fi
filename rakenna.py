@@ -247,6 +247,15 @@ PDF = {
     'lauta_opas_fr': ('pdf/pizza-love-jeu-de-plateau-guide-fr.pdf', 'lauta_opas'),
     'lauta_apinat_fr': ('pdf/pizza-love-jeu-de-plateau-singes-affames-fr.pdf', 'lauta_apinat'),
     'lauta_salatut_fr': ('pdf/pizza-love-jeu-de-plateau-pizzas-secretes-fr.pdf', 'lauta_salatut'),
+    # 🔵 Marko 9.12.2026: slovakki ja saksa (lautasaannot.py sk / de).
+    'lauta_saannot_sk': ('pdf/pizza-love-stolova-hra-pravidla-sk.pdf', 'lauta_saannot'),
+    'lauta_opas_sk': ('pdf/pizza-love-stolova-hra-uvodny-navod-sk.pdf', 'lauta_opas'),
+    'lauta_apinat_sk': ('pdf/pizza-love-stolova-hra-hladne-opice-sk.pdf', 'lauta_apinat'),
+    'lauta_salatut_sk': ('pdf/pizza-love-stolova-hra-tajne-pizze-sk.pdf', 'lauta_salatut'),
+    'lauta_saannot_de': ('pdf/pizza-love-brettspiel-regeln-de.pdf', 'lauta_saannot'),
+    'lauta_opas_de': ('pdf/pizza-love-brettspiel-startanleitung-de.pdf', 'lauta_opas'),
+    'lauta_apinat_de': ('pdf/pizza-love-brettspiel-hungrige-affen-de.pdf', 'lauta_apinat'),
+    'lauta_salatut_de': ('pdf/pizza-love-brettspiel-geheime-pizzas-de.pdf', 'lauta_salatut'),
 }
 
 # 🔵 Marko 13.11.2026: lautapelille ranskankieliset saannot ja aloitusopas.
@@ -255,6 +264,8 @@ PDF = {
 # korvaa oman kielen aloitusopas.
 LAUTA_OMAT = {
     'fr': ['lauta_saannot_fr', 'lauta_opas_fr', 'lauta_apinat_fr', 'lauta_salatut_fr'],
+    'sk': ['lauta_saannot_sk', 'lauta_opas_sk', 'lauta_apinat_sk', 'lauta_salatut_sk'],
+    'de': ['lauta_saannot_de', 'lauta_opas_de', 'lauta_apinat_de', 'lauta_salatut_de'],
 }
 
 

@@ -1,0 +1,473 @@
+{
+  "lahde": "Käännetty suomenkielisen tarkistusversion (lautasaannot-fi.json) ja ranskankielisen rakenteen (lautasaannot-fr.json) pohjalta 9.12.2026, peilaten painetun ohjeen ruotsiin ja englantiin. Termit: SANASTO.md, Lautapelin sanasto. Puhuttelu du, ryhmälle ihr. Natiivitarkistus puuttuu.",
+  "title": "Pizza Love® Brettspiel – Spielregeln",
+  "h1": "Pizza Love® Brettspiel",
+  "alaotsikko": "Ein dampfend lustiges Familienspiel – aus Liebe zur Pizza",
+  "ingressi": "Bereite die Lieblingspizzas der Pizzakartons zu und sammle als Erster 10 verschiedene Stücke in deiner Box!",
+  "tiedot": [
+    "2–4 Spieler",
+    "ab 6 Jahren",
+    "3 Spielvarianten",
+    "10–20 Min. oder länger"
+  ],
+  "iskulause": "JEDE PIZZA ZÄHLT",
+  "osoite": "https://pizzalove.fi/de/lautapeli.html",
+  "qr_teksti": "Regeln und<br>Videos online",
+  "videot": "Mehr Infos und Videos unter",
+  "oikeudet": "Pizza Love® und Merkitysten® sind eingetragene Marken der Merkitysten Oy. Alle Rechte vorbehalten.",
+  "tarina_otsikko": "Die Geschichte",
+  "tarina": "Die Pizzakartons haben seit jeher ein herzzerreißendes Problem: Sie lieben Pizza, können sie aber nicht selbst zubereiten! Die Affen, die Pizza auch lieben – auf ihre Art –, schlugen eine einfache Lösung vor: eine Pizzafabrik, in der eine Saugmaschine mit Blasebalg die Beläge transportiert. Unter einer kleinen Bedingung … dass die Kartons ihre dampfend heißen, saftigen Stücke mit den Affen teilen. Abgemacht! In dieser Fabrik zählt jede Pizza. Aber Vorsicht: Nichts leert deine Box schneller als dein eigener knurrender Magen …",
+  "osat_otsikko": "Spielmaterial",
+  "sisalto": "Spielbrett · 10 Beläge (55 Spielsteine) · 10 Gewichte · Merkitysten®-Würfel · 42 Pizzakarten · 33 Affenkarten · 4 Boxen · Spielregeln · Stickerbogen",
+  "osat": [
+    {
+      "otsikko": "Boxen und Stücke",
+      "kuva": "boite-pleine",
+      "html": "Zu Beginn hat jeder Spieler eine leere Box. Darin sammelst du Stücke, indem du Pizzas zubereitest."
+    },
+    {
+      "otsikko": "Beläge",
+      "kuva": "tours",
+      "html": "Die 55 bunten Spielsteine bilden die 10 Beläge des Spiels. Gleichfarbige Spielsteine bewegen sich immer zusammen, als ein Turm. <b>Die Anzahl der Spielsteine ist der Wert des Belags.</b> Du kannst also nicht nur einen Champignon-Spielstein nehmen: Alle Champignons bewegen sich gleichzeitig."
+    },
+    {
+      "otsikko": "Lager und Band",
+      "kuva": null,
+      "html": "Jeder Belag ist immer an seinem Platz, entweder im Lager oder auf dem Band. Pizzas werden nur mit den Belägen auf dem Band zubereitet. Der Wert jedes Belags steht an seinem Platz im Lager und auf den Stücken."
+    },
+    {
+      "otsikko": "Pizzakarten",
+      "kuva": null,
+      "html": "42 verschiedene Pizzas mit einem, zwei, drei oder vier Belägen. Der Wert einer Pizza ist die Summe ihrer Beläge: 1 bis 10."
+    },
+    {
+      "otsikko": "Affenkarten",
+      "kuva": null,
+      "html": "Sie bringen Zufall, Geschichten und starke Gefühle ins Spiel. Du ziehst eine am Ende deines Zuges, wenn du mindestens eine Pizza zubereitet hast."
+    },
+    {
+      "otsikko": "Affenwaage und Gewichte",
+      "kuva": null,
+      "html": "Die Waage in der Mitte des Spielbretts und die 10 weißen Gewichte helfen Kindern, die Züge zu verstehen. <b>Sie müssen nicht verwendet werden.</b>"
+    }
+  ],
+  "taytteet_otsikko": "Die 10 Beläge und ihre Werte",
+  "taytteet": [
+    "Olive",
+    "Tomate",
+    "Ananas",
+    "Blauschimmelkäse",
+    "Garnele",
+    "Aubergine",
+    "Rucola",
+    "Champignon",
+    "Schinken",
+    "Fisch"
+  ],
+  "leima_torni": "TURM<br>=<br>ZAHL",
+  "leima_lapsille": "FÜR<br>KINDER",
+  "ennen_otsikko": "Vor dem ersten Spiel",
+  "ennen": [
+    "Bereite die Boxen vor: Klebe die kleinen runden, doppelseitigen Sticker an die markierten Stellen in der Box und schließe die Box fest.",
+    "Klebe die Sticker 1–10 auf die weißen Gewichte.",
+    "Klebe die Belag-Sticker auf die Spielsteine in derselben Farbe.",
+    "Ein weißer Spielstein ist zusätzlich dabei: Klebe den weißen Sticker darauf."
+  ],
+  "ennen_video": "Videos zeigen, wie es geht (QR-Code oben).",
+  "valmistelut_otsikko": "Spielvorbereitung",
+  "valmistelut": [
+    "Staple die Spielsteine jeder Farbe zu Türmen an ihren Platz im Lager.",
+    "Jeder nimmt eine Box und leert sie. Lege alle Stücke griffbereit auf einen Haufen.",
+    "Mische die Pizzakarten und lege 4 offen auf das Spielbrett. Die übrigen Karten bleiben als Stapel auf dem Tisch.",
+    "Mische die Affenkarten und lege sie als Stapel auf den Tisch."
+  ],
+  "vuoro_otsikko": "Der Spielzug",
+  "vuoro": "Wer zuletzt Pizza gegessen hat, beginnt. In deinem Zug machst du die Schritte 1–3 der Reihe nach. Dann ist der nächste Spieler im Uhrzeigersinn dran.",
+  "vaiheet": [
+    "Würfeln und Spielsteine bewegen",
+    "Pizza zubereiten",
+    "Eine Affenkarte ziehen"
+  ],
+  "perusmuoto": "Das sind die Regeln des Grundspiels. Hungrige Affen und Geheime Pizzas ändern nur einige Regeln (Seite 4).",
+  "siirto_otsikko": "1. Würfeln und Spielsteine bewegen",
+  "siirto": "Würfle. <b>Der Wert auf dem Band steigt um die Würfelzahl.</b> Bewege dafür Beläge zwischen Lager und Band, immer einen ganzen Turm auf einmal. Dafür gibt es drei Arten von Zügen. In den Beispielen zeigt der Würfel 3.",
+  "tavat": [
+    {
+      "kirjain": "A",
+      "otsikko": "Grundzug – „gleich“",
+      "html": "Bringe einen Belag auf das Band, dessen Wert die Würfelzahl ist.",
+      "kuvat": [
+        "deplacement-a"
+      ],
+      "kuvateksti": [
+        "Ananas (3) auf das Band: 3 = 3."
+      ]
+    },
+    {
+      "kirjain": "B",
+      "otsikko": "Summenzug – „kleine Beläge dazu“",
+      "html": "Bringe Beläge, die kleiner als die Würfelzahl sind, auf das Band, bis ihre Summe die Würfelzahl ergibt.",
+      "kuvat": [
+        "deplacement-b"
+      ],
+      "kuvateksti": [
+        "Olive (1) und Tomate (2) auf das Band: 3 = 1 + 2."
+      ]
+    },
+    {
+      "kirjain": "C",
+      "otsikko": "Differenzzug – „Beläge abziehen“",
+      "html": "Bringe Beläge, die größer als die Würfelzahl sind, auf das Band, und bringe vom Band einen Belag ins Lager, dessen Wert der Differenz entspricht.",
+      "kuvat": [
+        "deplacement-c1",
+        "deplacement-c2",
+        "deplacement-c3"
+      ],
+      "kuvateksti": [
+        "Die Garnele (5) ist zu viel: 3 < 5.",
+        "Die Tomate (2) vom Band auf die Gewichte: 3 + 2 = 5.",
+        "Garnele auf das Band, Tomate ins Lager: 3 = 5 − 2."
+      ]
+    }
+  ],
+  "huomautukset_otsikko": "Hinweise",
+  "huomautukset": [
+    "Der Grundzug (A) <b>lässt sich nicht</b> mit anderen Zügen kombinieren.",
+    "Beim Differenzzug (C) nimmst du nur <b>einen</b> Belag vom Band.",
+    "Summenzug (B) und Differenzzug (C) lassen sich kombinieren. Beispiel mit einer 3: Tomate (2) und Rucola (7) auf das Band, Aubergine (6) ins Lager. 3 = (2 + 7) − 6"
+  ],
+  "vinkki_otsikko": "Tipp",
+  "vinkki": "Wenn du einen Belag mit großem Wert vom Band nimmst, kannst du mehrere kleine Beläge aus dem Lager holen.",
+  "ei_siirtoa_otsikko": "Kein Zug möglich?",
+  "ei_siirtoa": "Wenn du keinen Zug findest, dürfen die anderen helfen. Findet jemand einen, wird er gemacht. Findet niemand einen, endet dein Zug: Ohne Zug gibt es keine Pizza.",
+  "vaaka_otsikko": "Die Affenwaage",
+  "vaaka": "Die Waage zeigt den Zug mit Gewichten und Türmen. So verstehen Kinder ihn leichter.",
+  "vaaka_vaiheet": [
+    "Der Würfel bestimmt, um wie viel der Wert auf dem Band steigt.",
+    "Lass links auf der Affenwaage so viele Gewichte, wie der Würfel zeigt. Lege die übrigen Gewichte bis zum Ende deines Zuges beiseite.",
+    "Baue zwei gleich hohe Türme, indem du Beläge auf die Waage bringst (A, B oder C). Links kommen nur beim Differenzzug (C) Beläge dazu.",
+    "Bringe die Beläge von rechts auf das Band und die Beläge von links ins Lager.",
+    "Lege die Gewichte an ihren Platz zurück."
+  ],
+  "pizza_otsikko": "2. Pizza zubereiten",
+  "pizza": "Pizzas werden immer mit den Belägen auf dem Band zubereitet.",
+  "pizza_vaiheet": [
+    "<b>Beläge verwenden</b>: Lege die nötigen Beläge auf die Pizza.",
+    "<b>Stücke bekommen</b>: Lege die Stücke der Pizzabeläge in deine Box. Ein Stück, das du schon hast, bekommst du nicht.",
+    "<b>Verwendete Beläge</b> sofort ins Lager zurückbringen.",
+    "<b>Neue Pizzakarte ziehen</b>: Die zubereitete Pizza verlässt das Spiel, und eine neue Karte kommt an ihren Platz auf dem Spielbrett. Du kannst sie sofort zubereiten, wenn ihre Beläge auf dem Band liegen."
+  ],
+  "pizza_saannot": [
+    "Du kannst in deinem Zug mehrere Pizzas zubereiten, wenn genug Beläge auf dem Band liegen.",
+    "Jeder Belag darf pro Zug nur für <b>eine Pizza</b> verwendet werden."
+  ],
+  "esimerkki_otsikko": "Beispiel",
+  "esimerkki": "Auf dem Band liegen Schinken, Olive, Ananas und Garnele. Du kannst zwei Pizzas zubereiten: eine Schinkenpizza und eine Olive-Ananas-Garnelen-Pizza.",
+  "sydan_otsikko": "Herzpizza",
+  "sydan": "Die Beläge einer Herzpizza sind zusammen 10 wert. Sie bringt dir ein zusätzliches Stück nach Wahl. Du erkennst sie an diesem Symbol.",
+  "ei_pizzaa": "Wenn du keine Pizza zubereitest, endet dein Zug, und du ziehst keine Affenkarte.",
+  "apina_otsikko": "3. Eine Affenkarte ziehen",
+  "apina": "Wenn du mindestens eine Pizza zubereitet hast, ziehe am Ende deines Zuges eine Affenkarte und befolge sie. Die Karten sind nummeriert: Ihre Erklärungen findest du auf Seite 5.",
+  "erityis_otsikko": "Besondere Situationen auf dem Band",
+  "erityis": "Wenn das Band fast voll ist, wird es spannend: Du riskierst Verschwendung … oder mit Glück eine Pizzaparty!",
+  "havikki_otsikko": "Verschwendung – Beläge verlassen das Band",
+  "havikki": "Zeigt der Würfel mehr als den Gesamtwert der Beläge im Lager, kommen keine Beläge auf das Band. Stattdessen gehen Beläge im Wert der Würfelzahl vom Band zurück ins Lager.",
+  "havikki_lista": [
+    "Die Beläge werden mit den Zügen A, B und C entfernt.",
+    "Du verlierst die Stücke in deiner Box, die zu den entfernten Belägen passen.",
+    "Hast du diese Stücke nicht, verlierst du nichts."
+  ],
+  "juhla_otsikko": "Pizzaparty – ein neuer Zug",
+  "juhla": "Wenn dein Wurf das Band füllt, gibt es eine Pizzaparty! Nach deinem Zug bist du sofort noch einmal dran.",
+  "valinnaiset_otsikko": "Zusatzregeln",
+  "kaikille_otsikko": "Pizza Love für alle",
+  "kaikille": "Nur mit Pizzas mit einem oder zwei Belägen könnt ihr schon mit 4- bis 5-Jährigen zusammen spielen. Ohne Affenkarten wird das Spiel ebenfalls leichter. Ihr könnt sogar eigene Regeln erfinden.",
+  "hoyry_otsikko": "Volldampf – Stücke tauschen",
+  "hoyry": "Mehr Taktik und Tempo. Zu Beginn deines Zuges, vor dem Würfeln, kannst du Stücke aus deiner Box gegen fehlende Stücke tauschen: Der Gesamtwert muss gleich sein. Abgegebene Stücke kommen zurück auf den Haufen. Nutzt diese Regel, wenn ihr das Grundspiel gut kennt.",
+  "hoyry_esimerkit": [
+    {
+      "lasku": "1 + 9 = 10",
+      "teksti": "Olive und Schinken gegen Fisch."
+    },
+    {
+      "lasku": "9 = 4 + 5",
+      "teksti": "Schinken gegen Blauschimmelkäse und Garnele."
+    }
+  ],
+  "muodot_otsikko": "Zwei weitere Spielvarianten",
+  "muodot_ingressi": "Würfeln, Beläge bewegen und Pizzas zubereiten funktioniert wie im Grundspiel. Hier steht, was sich ändert.",
+  "apinat": {
+    "nimi": "Hungrige Affen",
+    "kuvaus": "Kooperatives Spiel · ab 4 Jahren mit Erwachsenen · ca. 10 Min. · auch allein",
+    "ingressi": "Der leichteste Einstieg. Ihr spielt zusammen und füllt eine gemeinsame Box. Aber hungrige Affen können schlecht warten: Wenn keine neuen Stücke kommen, essen sie alles auf!",
+    "osat": [
+      {
+        "otsikko": "Spielvorbereitung",
+        "html": "<ul class=\"lista\"><li>Eine gemeinsame Box für alle.</li><li>Nehmt die 10 Pizzakarten mit nur einem Belag, mischt sie und legt 4 auf das Spielbrett. Die übrigen bilden den Stapel.</li><li>Affenkarten werden nicht verwendet.</li></ul>"
+      },
+      {
+        "otsikko": "Ein Zug",
+        "html": "<p>Ein Spieler würfelt und bewegt die Beläge. Gemeinsam bereitet ihr die Pizzas zu und legt die Stücke in die gemeinsame Box. Die Fischpizza (10) bringt ein zusätzliches Stück nach Wahl. Dann geht der Würfel im Uhrzeigersinn an den nächsten Spieler.</p>"
+      },
+      {
+        "otsikko": "Spielende",
+        "html": "<p>Das Spiel endet, wenn die Box voll ist oder wenn ihr in einem Zug keine Pizza zubereitet. Zählt dann die Stücke in der Box:</p>"
+      }
+    ],
+    "pisteet": [
+      [
+        "1–3 Stücke",
+        "AARGH! Leerer Bauch."
+      ],
+      [
+        "4–6 Stücke",
+        "Äh … Was essen wir jetzt?"
+      ],
+      [
+        "7–9 Stücke",
+        "Mmh. Ein paar Stücke mehr wären lecker gewesen."
+      ],
+      [
+        "10 Stücke",
+        "Geschafft – die Lieblingspizza des Affen!"
+      ]
+    ],
+    "huom": "Manchmal kann man nach dem ersten Wurf keine Pizza zubereiten. Dann dürft ihr weitermachen: Würfelt noch einmal und bewegt neue Beläge."
+  },
+  "salatut": {
+    "nimi": "Geheime Pizzas",
+    "kuvaus": "Spannend und strategisch · ab 8 Jahren · 20 Min. oder länger",
+    "ingressi": "Jeder hat zwei geheime Pizzas: Niemand weiß, welche Pizzas du zubereiten willst. Wer seine Box zuerst mit 10 verschiedenen Stücken füllt, gewinnt.",
+    "osat": [
+      {
+        "otsikko": "Spielvorbereitung",
+        "html": "<p>Mische die Pizzakarten, lege 4 auf das Spielbrett und gib jedem 2 geheime Pizzas. Du darfst deine ansehen, zeigst sie aber besser nicht. Die übrigen Karten bilden den Stapel.</p>"
+      },
+      {
+        "otsikko": "Ein Zug – in anderer Reihenfolge!",
+        "html": "<ol class=\"lista\"><li><b>Pizza zubereiten</b> zu Beginn deines Zuges mit den Belägen auf dem Band: eine Pizza auf dem Spielbrett oder eine deiner geheimen Pizzas. Ersetze jede zubereitete Pizza durch eine Karte vom Stapel, auf dem Spielbrett oder auf der Hand.</li><li><b>Eine Affenkarte ziehen</b>, wenn du mindestens eine Pizza zubereitet hast. Nach der Affenkarte bereitest du in diesem Zug keine Pizza mehr zu.</li><li><b>Würfeln und Spielsteine bewegen.</b> Dann ist der nächste Spieler dran.</li></ol><p>Wenn du zu Beginn deines Zuges keine Pizza zubereitest, würfle und bewege Beläge, dann ist der nächste Spieler dran.</p>"
+      },
+      {
+        "otsikko": "Eine geheime Pizza tauschen",
+        "html": "<p>In deinem Zug kannst du eine deiner geheimen Pizzas tauschen. Das kostet ein Stück nach Wahl aus deiner Box (kostenlos, wenn deine Box leer ist).</p><ol class=\"lista\"><li>Lege die Pizza, die du abgibst, unter den Stapel.</li><li>Nimm die zwei obersten Karten vom Stapel und behalte eine davon.</li><li>Lege die andere unter den Stapel.</li></ol>"
+      },
+      {
+        "otsikko": "Variante",
+        "html": "<p>Gebt jedem 7 geheime Pizzas. Wer zuerst alle seine geheimen Pizzas zubereitet, gewinnt.</p>"
+      }
+    ]
+  },
+  "kortit_otsikko": "Die Affenkarten 01–33",
+  "kortit_huom": "Finde deine Karte über ihre Nummer.",
+  "vaaka_valmistelu": "Vor dem Spiel: Staple die Gewichte der Reihe nach (1, 2, 3 …) auf die linke Seite der Affenwaage.",
+  "vaaka_peli_otsikko": "Lerne das Spiel!",
+  "vaaka_peli": "Scanne den Code und spiele auf deinem Handy.",
+  "vaaka_peli_osoite": "https://pizzalove.fi/play/apinavaaka.html?kieli=de&tila=harjoitus",
+  "linjasto_nimi": "Band",
+  "vaaka_kuvateksti": "Summenzug: 3 = 1 + 2",
+  "linjasto_teksti": "Wird ein Belag verwendet, bewegt sich der ganze Turm.",
+  "varasto_nimi": "Lager",
+  "guide": {
+    "lisez": "LIES MICH",
+    "nimi": "STARTANLEITUNG",
+    "voitto_otsikko": "SPIELZIEL",
+    "voitto": [
+      "Sammle als Erster <b>10 verschiedene</b> Stücke in deiner Box (A).",
+      "Bereite Pizzas auf dem Spielbrett (B) zu, dann bekommst du die passenden Stücke für deine Box (C).",
+      "Eine Herzpizza (D) bringt dir ein zusätzliches Stück nach Wahl."
+    ],
+    "valmistelut_otsikko": "SPIELVORBEREITUNG",
+    "valmistelut": [
+      "Vor dem ersten Spiel: Klebe die Sticker auf die Spielsteine und bereite die Boxen vor (siehe Spielregeln).",
+      "Staple die Spielsteine jeder Farbe zu Türmen (E) an ihren Platz im Lager (F).",
+      "Mische die Pizzakarten und lege 4 auf das Spielbrett (B). Lege die übrigen Pizzakarten als Stapel auf den Tisch.",
+      "Mische die Affenkarten (G) und lege sie als Stapel auf den Tisch.",
+      "Gib jedem Spieler eine leere Box (A)."
+    ],
+    "vaiheet": [
+      {
+        "otsikko": "1. WÜRFELN UND SPIELSTEINE BEWEGEN",
+        "kohdat": [
+          "Wer zuletzt Pizza gegessen hat, beginnt und würfelt.",
+          "Der Würfel bestimmt, wie viele Spielsteine (E) bewegt werden.",
+          "Die Spielsteine werden zwischen Lager (F) und Band (H) bewegt.",
+          "Gleichfarbige Spielsteine bewegen sich immer zusammen, als ein Turm.",
+          "Es gibt drei Arten von Zügen (siehe Spielregeln).",
+          "Die Affenwaage und die Gewichte (I) helfen Kindern, die Züge zu verstehen. <b>Sie müssen nicht verwendet werden.</b>",
+          "Kannst du keinen Zug machen, endet dein Zug."
+        ]
+      },
+      {
+        "otsikko": "2. PIZZA ZUBEREITEN",
+        "kohdat": [
+          "Die Beläge (E) der Pizza (B) müssen auf dem Band (H) liegen.",
+          "Du kannst in deinem Zug mehrere Pizzas zubereiten.",
+          "Jeder Belag darf pro Zug nur für eine Pizza verwendet werden.",
+          "Bringe die verwendeten Beläge ins Lager (F) zurück.",
+          "Lege die Stücke in deine Box (C).",
+          "Lege eine neue Pizzakarte vom Stapel auf das Spielbrett."
+        ]
+      },
+      {
+        "otsikko": "3. EINE AFFENKARTE ZIEHEN",
+        "kohdat": [
+          "Wenn du mindestens eine Pizza (B) zubereitet hast, ziehe am Ende deines Zuges eine Affenkarte (G) und befolge sie.",
+          "Dann ist der nächste Spieler im Uhrzeigersinn dran."
+        ]
+      }
+    ]
+  },
+  "kirjaset": {
+    "singes": {
+      "title": "Hungrige Affen – Pizza Love® Brettspiel – Spielregeln",
+      "h1": "Hungrige Affen",
+      "alaotsikko": "Pizza Love® Brettspiel · ein kooperatives Spiel",
+      "ingressi": "Spielt zusammen und füllt eine gemeinsame Box mit 10 verschiedenen Stücken: der leichteste Einstieg in Pizza Love!",
+      "tiedot": [
+        "1–4 Spieler",
+        "ab 4 Jahren mit Erwachsenen",
+        "kooperatives Spiel",
+        "ca. 10 Min."
+      ],
+      "tarina": "Die Pizzakartons haben seit jeher ein herzzerreißendes Problem: Sie lieben Pizza, können sie aber nicht selbst zubereiten! Die Affen, die Pizza auch lieben – auf ihre Art –, schlugen eine einfache Lösung vor: eine Pizzafabrik, in der eine Saugmaschine mit Blasebalg die Beläge transportiert. Unter einer kleinen Bedingung … dass die Kartons ihre dampfend heißen, saftigen Stücke mit den Affen teilen. Abgemacht! In dieser Fabrik zählt jede Pizza. Ihr glaubt, gemeinsam eine Box zu füllen ist leicht? Nicht so schnell! Mit leerem Bauch wartet es sich schlecht: Wenn keine neuen Stücke kommen, esst ihr alle eure Stücke auf. Voller Bauch oder kleiner Hunger? Das liegt an euch …",
+      "osat": [
+        {
+          "otsikko": "Eine gemeinsame Box",
+          "kuva": "boite-pleine",
+          "html": "Alle Spieler füllen zusammen eine einzige Box. Darin sammelt ihr Stücke, indem ihr Pizzas zubereitet."
+        },
+        {
+          "otsikko": "Beläge",
+          "kuva": "tours",
+          "html": "Die 55 bunten Spielsteine bilden die 10 Beläge des Spiels. Gleichfarbige Spielsteine bewegen sich immer zusammen, als ein Turm. <b>Die Anzahl der Spielsteine ist der Wert des Belags.</b> Du kannst also nicht nur einen Champignon-Spielstein nehmen: Alle Champignons bewegen sich gleichzeitig."
+        },
+        {
+          "otsikko": "Lager und Band",
+          "kuva": null,
+          "html": "Jeder Belag ist immer an seinem Platz, entweder im Lager oder auf dem Band. Pizzas werden nur mit den Belägen auf dem Band zubereitet. Der Wert jedes Belags steht an seinem Platz im Lager und auf den Stücken."
+        },
+        {
+          "otsikko": "Pizzakarten",
+          "kuva": null,
+          "html": "Es werden nur die 10 Pizzakarten mit einem einzigen Belag verwendet. Der Wert einer Pizza ist der Wert ihres Belags: 1 bis 10."
+        },
+        {
+          "otsikko": "Affenkarten",
+          "kuva": null,
+          "html": "Bei Hungrige Affen werden sie nicht verwendet."
+        },
+        {
+          "otsikko": "Affenwaage und Gewichte",
+          "kuva": null,
+          "html": "Die Waage in der Mitte des Spielbretts und die 10 weißen Gewichte helfen Kindern, die Züge zu verstehen. <b>Sie müssen nicht verwendet werden.</b>"
+        }
+      ],
+      "valmistelut": [
+        "Staple die Spielsteine jeder Farbe zu Türmen an ihren Platz im Lager.",
+        "Nehmt eine einzige Box für alle und leert sie. Legt alle Stücke griffbereit auf einen Haufen.",
+        "Sucht die 10 Pizzakarten mit nur einem Belag heraus und mischt sie. Legt 4 offen auf das Spielbrett. Die übrigen bilden den Stapel.",
+        "Affenkarten werden nicht verwendet."
+      ],
+      "vuoro": "Wer zuletzt Pizza gegessen hat, beginnt. Wer dran ist, würfelt und bewegt die Beläge. Dann bereitet ihr die Pizzas gemeinsam zu. Danach geht der Würfel im Uhrzeigersinn an den nächsten Spieler.",
+      "vaiheet": [
+        "Würfeln und Spielsteine bewegen",
+        "Pizzas gemeinsam zubereiten"
+      ],
+      "perusmuoto": "",
+      "ei_siirtoa": "Wenn du keinen Zug findest, dürfen die anderen helfen. Findet jemand einen, wird er gemacht. Findet niemand einen, endet der Zug.",
+      "pizza_otsikko": "2. Pizzas gemeinsam zubereiten",
+      "pizza_vaiheet": [
+        "<b>Den Belag verwenden</b>: Legt ihn auf die Pizza.",
+        "<b>Das Stück bekommen</b>: Legt das Stück des Belags in die gemeinsame Box.",
+        "<b>Den Belag</b> sofort ins Lager zurückbringen.",
+        "<b>Neue Pizzakarte ziehen</b>: Die zubereitete Pizza verlässt das Spiel, und eine neue Karte kommt an ihren Platz auf dem Spielbrett. Ihr könnt sie sofort zubereiten, wenn ihr Belag auf dem Band liegt."
+      ],
+      "pizza_saannot": [
+        "Ihr könnt in einem Zug mehrere Pizzas zubereiten, wenn genug Beläge auf dem Band liegen.",
+        "Jeder Belag darf pro Zug nur für <b>eine Pizza</b> verwendet werden."
+      ],
+      "sydan_otsikko": "Fischpizza (10)",
+      "sydan": "Die Fischpizza ist 10 wert: Sie bringt ein zusätzliches Stück nach Wahl. Du erkennst sie an diesem Symbol.",
+      "esimerkki": "Auf dem Band liegen Schinken und Olive: Ihr könnt die Schinkenpizza zubereiten.",
+      "esimerkki_palat": [
+        [
+          9
+        ]
+      ],
+      "ei_pizzaa": "Wenn ihr in einem Zug keine Pizza zubereitet, endet das Spiel."
+    },
+    "secretes": {
+      "title": "Geheime Pizzas – Pizza Love® Brettspiel – Spielregeln",
+      "h1": "Geheime Pizzas",
+      "alaotsikko": "Pizza Love® Brettspiel · spannend und strategisch",
+      "ingressi": "Bereite die Pizzas auf dem Spielbrett und deine geheimen Pizzas zu und sammle als Erster 10 verschiedene Stücke in deiner Box! Niemand weiß, welche Pizzas du zubereiten willst.",
+      "tiedot": [
+        "2–4 Spieler",
+        "ab 8 Jahren",
+        "spannend und strategisch",
+        "20 Min. oder länger"
+      ],
+      "osat": [
+        {
+          "otsikko": "Boxen und Stücke",
+          "kuva": "boite-pleine",
+          "html": "Zu Beginn hat jeder Spieler eine leere Box. Darin sammelst du Stücke, indem du Pizzas zubereitest."
+        },
+        {
+          "otsikko": "Beläge",
+          "kuva": "tours",
+          "html": "Die 55 bunten Spielsteine bilden die 10 Beläge des Spiels. Gleichfarbige Spielsteine bewegen sich immer zusammen, als ein Turm. <b>Die Anzahl der Spielsteine ist der Wert des Belags.</b> Du kannst also nicht nur einen Champignon-Spielstein nehmen: Alle Champignons bewegen sich gleichzeitig."
+        },
+        {
+          "otsikko": "Lager und Band",
+          "kuva": null,
+          "html": "Jeder Belag ist immer an seinem Platz, entweder im Lager oder auf dem Band. Pizzas werden nur mit den Belägen auf dem Band zubereitet. Der Wert jedes Belags steht an seinem Platz im Lager und auf den Stücken."
+        },
+        {
+          "otsikko": "Pizzakarten",
+          "kuva": null,
+          "html": "42 verschiedene Pizzas mit einem, zwei, drei oder vier Belägen. Der Wert einer Pizza ist die Summe ihrer Beläge: 1 bis 10. Jeder Spieler hat außerdem zwei geheime Pizzas auf der Hand."
+        },
+        {
+          "otsikko": "Affenkarten",
+          "kuva": null,
+          "html": "Sie bringen Zufall, Geschichten und starke Gefühle ins Spiel. Du ziehst eine in deinem Zug, wenn du mindestens eine Pizza zubereitet hast."
+        },
+        {
+          "otsikko": "Affenwaage und Gewichte",
+          "kuva": null,
+          "html": "Die Waage in der Mitte des Spielbretts und die 10 weißen Gewichte helfen Kindern, die Züge zu verstehen. <b>Sie müssen nicht verwendet werden.</b>"
+        }
+      ],
+      "valmistelut": [
+        "Staple die Spielsteine jeder Farbe zu Türmen an ihren Platz im Lager.",
+        "Jeder nimmt eine Box und leert sie. Lege alle Stücke griffbereit auf einen Haufen.",
+        "Mische alle Pizzakarten. Lege 4 offen auf das Spielbrett und gib jedem 2 geheime Pizzas. Du darfst deine ansehen, zeigst sie aber besser nicht. Die übrigen bilden den Stapel.",
+        "Mische die Affenkarten und lege sie als Stapel auf den Tisch."
+      ],
+      "vuoro": "Wer zuletzt Pizza gegessen hat, beginnt. In deinem Zug machst du die Schritte 1–3 der Reihe nach. Dann ist der nächste Spieler im Uhrzeigersinn dran.",
+      "vaiheet": [
+        "Pizza zubereiten",
+        "Eine Affenkarte ziehen",
+        "Würfeln und Spielsteine bewegen"
+      ],
+      "perusmuoto": "Bei Geheime Pizzas werden die Pizzas gleich zu Beginn des Zuges zubereitet.",
+      "pizza_otsikko": "1. Pizza zubereiten",
+      "pizza": "Bereite zu Beginn deines Zuges Pizzas mit den Belägen auf dem Band zu: Pizzas auf dem Spielbrett oder deine geheimen Pizzas.",
+      "pizza_vaiheet": [
+        "<b>Beläge verwenden</b>: Lege die nötigen Beläge auf die Pizza.",
+        "<b>Stücke bekommen</b>: Lege die Stücke der Pizzabeläge in deine Box. Ein Stück, das du schon hast, bekommst du nicht.",
+        "<b>Verwendete Beläge</b> sofort ins Lager zurückbringen.",
+        "<b>Neue Pizzakarte ziehen</b>: Die zubereitete Pizza verlässt das Spiel, und eine neue Karte kommt an ihren Platz, auf das Spielbrett oder auf deine Hand. Du kannst sie sofort zubereiten, wenn ihre Beläge auf dem Band liegen."
+      ],
+      "ei_pizzaa": "Wenn du zu Beginn deines Zuges keine Pizza zubereitest, würfle und bewege Beläge, dann ist der nächste Spieler dran.",
+      "apina_otsikko": "2. Eine Affenkarte ziehen",
+      "apina": "Wenn du mindestens eine Pizza zubereitet hast, ziehe eine Affenkarte und befolge sie. Nach der Affenkarte bereitest du in diesem Zug keine Pizza mehr zu. Die Karten werden auf Seite 5 erklärt.",
+      "siirto_otsikko": "3. Würfeln und Spielsteine bewegen",
+      "siirto": "Zum Schluss deines Zuges würfelst du. <b>Der Wert auf dem Band steigt um die Würfelzahl.</b> Bewege dafür Beläge zwischen Lager und Band, immer einen ganzen Turm auf einmal. Dafür gibt es drei Arten von Zügen. In den Beispielen zeigt der Würfel 3.",
+      "kaikille": "Ohne Affenkarten wird das Spiel leichter. Ihr könnt sogar eigene Regeln erfinden.",
+      "kortit_ingressi": "Wenn du zu Beginn deines Zuges mindestens eine Pizza zubereitet hast, ziehe eine Affenkarte. Suche die Nummer der Karte und tu, was dort steht.",
+      "kortit_yleista": "Eine Karte zum Aufbewahren gehört dem, der sie gezogen hat."
+    }
+  }
+}

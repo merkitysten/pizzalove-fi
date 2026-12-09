@@ -70,3 +70,68 @@ Pelimuotojen numerot #1, #2, #3 säilyvät.
 - **de:** «Zusatzregeln» = valinnaiset säännöt. Vaihtoehto «Optionale Regeln».
 - **nl:** onko tekstissä riittävästi flaamia, vai tarvitaanko Belgiaan oma versio? Belgian jälleenmyyjät ovat hollanninkielisiä.
 - **es, nl: pelimuotojen nimien isot kirjaimet.** Nyt «Monos Hambrientos», «Pizzas Secretas», «Balanza de Monos» ja «Hongerige Apen», «Geheime Pizza’s». Kummankin kielen normi on yleensä iso alkukirjain vain ensimmäiseen sanaan («Monos hambrientos», «Hongerige apen»). Pidetäänkö nimiä tuotenimiä (isot kirjaimet) vai muutetaanko? Muutos koskisi myös verkkopeliä.
+
+---
+
+# Lautapelin sanasto (9.12.2026)
+
+Lisätty, kun lautapelin säännöt käännettiin slovakiksi ja saksaksi (Marko 9.12.2026: «saksa ja slovakia ovat kiireellisimmät»).
+**fi, sv, en** ovat painetusta pitkästä ohjeesta ja lukitusta pikaohjeesta
+(`Pizza Loven -kehitys ja uudet tuotteet/Lauta- ja korttipelin ohjeet/CLAUDE.md`, jossa myös perustelut).
+**fr** on 13.11.2026 tehdyistä ranskankielisistä säännöistä. **de, sk** on sivuston teksteistä
+(`de.json`, `sk.json`, `apinakortit-*.json`, verkkopeli `play/apinavaaka`). Uusi kieli peilataan suomeen, ruotsiin ja englantiin.
+
+Sama pala saa eri nimen eri kehyksessä, ja se on tarkoituksellista (ks. CLAUDE.md, brand-arkkitehtuuri):
+**nappula** = siirreltävä pala (vaihe 1), **täyte** = pizzan ainesosa (vaihe 2), **torni** = pinottu täyte, korkeus = luku.
+
+| fi | en | sv | de | fr | sk |
+|---|---|---|---|---|---|
+| boksi | box | box | Box | boîte | krabica |
+| pala | slice | bit | Stück | part | kúsok |
+| nappula | piece | bricka | Spielstein | pion | figúrka |
+| täyte | topping | fyllning | Belag | ingrédient | prísada |
+| (täyte)torni | (topping) tower | (fyllnings)torn | (Belag)turm | tour | veža |
+| varasto | storage | lager | Lager | réserve | sklad |
+| linjasto | line | linje | Band | chaîne | linka |
+| noppa | dice | tärning | Würfel | dé | kocka |
+| pelilauta | game board | spelbräde | Spielbrett | plateau | herný plán |
+| pizzakortti | pizza card | pizzakort | Pizzakarte | carte pizza | karta pizze |
+| apinakortti | monkey card | apakort | Affenkarte | carte singe | opičia karta |
+| apinavaaka | monkey scales | apavåg | Affenwaage | balance des singes | opičia váha |
+| punnus | weight | vikt | Gewicht | poids | závažie |
+| pizzalaatikko (tarinan hahmo) | pizza box | pizzalåda | Pizzakarton | boîte à pizza | krabica na pizzu |
+| siirto | move | flytt | Zug | déplacement | presun |
+| perussiirto (A) | basic move | basflytt | Grundzug | déplacement de base | základný presun |
+| summasiirto (B) | sum move | summaflytt | Summenzug | déplacement somme | súčtový presun |
+| erotussiirto (C) | difference move | skillnadsflytt | Differenzzug | déplacement différence | rozdielový presun |
+| hävikki | food waste | svinn | Verschwendung | gaspillage | plytvanie |
+| pizzapartyt | pizza party | pizzaparty | Pizzaparty | fête de la pizza | pizza párty |
+| lisähöyry | extra sizzle | extra rykande | Volldampf | à toute vapeur | plná para |
+| sydänpizza | heart pizza | hjärtpizza | Herzpizza | pizza cœur | srdcová pizza |
+| Nälkäiset apinat | Hungry Monkeys | Hungriga apor | Hungrige Affen | Singes affamés | Hladné opice |
+| Salatut pizzat | Secret Pizzas | Hemliga pizzor | Geheime Pizzas | Pizzas secrètes | Tajné pizze |
+| leima: TORNI = LUKU | TOWER = NUMBER | TORN = TAL | TURM = ZAHL | TOUR = NOMBRE | VEŽA = ČÍSLO |
+| leima: LAPSILLE | FOR KIDS | FÖR BARN | FÜR KINDER | POUR LES ENFANTS | PRE DETI |
+| LUE MINUT | READ ME | LÄS MIG | LIES MICH | LISEZ-MOI | PREČÍTAJTE SI MA |
+| ALOITUSOPAS | GETTING STARTED | STARTGUIDE | STARTANLEITUNG | GUIDE DE DÉMARRAGE | ÚVODNÝ NÁVOD |
+
+Puhuttelu kuten korttipelissä: **de** du (ryhmälle ihr), **sk** vy koko ohjeessa.
+Leima «LUKU» = luku, jonka näet tornin korkeudesta, ei lukumäärä: de **ZAHL** (ei Anzahl), sk **ČÍSLO** (ei počet).
+
+## Ratkaisut (9.12.2026)
+
+- **sk «presun», ei «ťah», siirrolle.** «Ťah» on vuoro, ja säännöissä puhutaan koko ajan molemmista. Verkkopeli sanoo nyt
+  «Základný/Súčtový/Rozdielový ťah» → muutettava peliin «presun».
+- **sk «krabica», ei «škatuľa».** Sivu ja apinakortit sanovat krabica; verkkopeli «Spoločná škatuľa» → muutettava.
+- **de «Band», ei «Linie».** Apinakortit (26 kertaa) ja sivun vuorokuvaus sanovat Band (liukuhihna, sopii tarinan
+  pizzatehtaaseen). Sivun pelilautakuva ja verkkopeli sanovat Linie → muutettava.
+- **de «Belag», ei «Zutat».** Sivu, sanasto ja apinakortit sanovat Belag; verkkopeli sanoo Zutat → muutettava.
+- **de siirtojen nimet verkkopelin mukaan** (Grundzug, Summenzug, Differenzzug). «Zug» on myös vuoro, joten yleinen
+  siirtäminen kirjoitetaan verbillä («Beläge bewegen»), ei substantiivilla.
+
+## Ei käytetä lautapelin säännöissä
+
+`lautasaannot.py` kaataa ajon, jos jokin näistä on kielen `lautasaannot-xx.json`:ssa (sanan alku, isot ja pienet samat).
+
+- **sk:** škatuľ, základný ťah, súčtový ťah, rozdielový ťah
+- **de:** Zutat, Linie, Spielfigur, Belagkarte

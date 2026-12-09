@@ -1,0 +1,473 @@
+{
+  "lahde": "Preložené zo suomenkielisen tarkistusversion (lautasaannot-fi.json) ja ranskankielisen rakenteen (lautasaannot-fr.json) pohjalta 9.12.2026, peilaten painetun ohjeen ruotsiin ja englantiin. Termit: SANASTO.md, Lautapelin sanasto. Puhuttelu vy. Natiivitarkistus puuttuu.",
+  "title": "Stolová hra Pizza Love® – pravidlá hry",
+  "h1": "Stolová hra Pizza Love®",
+  "alaotsikko": "Horúco zábavná rodinná hra – z lásky k pizzi",
+  "ingressi": "Pripravte obľúbené pizze krabíc na pizzu a ako prvý nazbierajte do svojej krabice 10 rôznych kúskov!",
+  "tiedot": [
+    "2–4 hráči",
+    "od 6 rokov",
+    "3 spôsoby hry",
+    "10–20 min alebo viac"
+  ],
+  "iskulause": "KAŽDÁ PIZZA SA POČÍTA",
+  "osoite": "https://pizzalove.fi/sk/lautapeli.html",
+  "qr_teksti": "Pravidlá a<br>videá online",
+  "videot": "Viac informácií a videí nájdete na",
+  "oikeudet": "Pizza Love® a Merkitysten® sú registrované ochranné známky spoločnosti Merkitysten Oy. Všetky práva vyhradené.",
+  "tarina_otsikko": "Príbeh hry",
+  "tarina": "Krabice na pizzu majú odjakživa problém, ktorý im láme srdce: zbožňujú pizze, ale nevedia ich pripraviť! Opice, ktoré pizzu tiež zbožňujú – po svojom –, navrhli jednoduché riešenie: továreň na pizzu, v ktorej prísady prepravuje nasávací systém poháňaný mechom. S jednou malou podmienkou… že sa krabice s opicami podelia o svoje horúce a šťavnaté kúsky. Dohodnuté! V tejto továrni sa počíta každá pizza. Ale pozor: nič nevyprázdni vašu krabicu rýchlejšie ako vlastné kručiace brucho…",
+  "osat_otsikko": "Súčasti hry",
+  "sisalto": "Herný plán · 10 prísad (55 figúrok) · 10 závaží · kocka Merkitysten® · 42 kariet pízz · 33 opičích kariet · 4 krabice · pravidlá · hárok nálepiek",
+  "osat": [
+    {
+      "otsikko": "Krabice a kúsky",
+      "kuva": "boite-pleine",
+      "html": "Na začiatku má každý hráč prázdnu krabicu. Kúsky do nej zbierate tak, že pripravujete pizze."
+    },
+    {
+      "otsikko": "Prísady",
+      "kuva": "tours",
+      "html": "55 farebných figúrok tvorí 10 prísad hry. Figúrky rovnakej farby sa vždy presúvajú spolu, ako jedna veža. <b>Počet figúrok je hodnota prísady.</b> Nemôžete teda vziať len jednu figúrku šampiňónu: všetky šampiňóny sa presúvajú naraz."
+    },
+    {
+      "otsikko": "Sklad a linka",
+      "kuva": null,
+      "html": "Každá prísada je vždy na svojom mieste – buď v sklade, alebo na linke. Pizze sa pripravujú len z prísad na linke. Hodnota prísady je vyznačená na jej mieste v sklade a na kúskoch."
+    },
+    {
+      "otsikko": "Karty pízz",
+      "kuva": null,
+      "html": "42 rôznych pízz s jednou, dvoma, troma alebo štyrmi prísadami. Hodnota pizze je súčet jej prísad: 1 až 10."
+    },
+    {
+      "otsikko": "Opičie karty",
+      "kuva": null,
+      "html": "Prinášajú do hry náhodu, príbehy a silné emócie. Opičiu kartu si vezmete na konci ťahu, ak ste pripravili aspoň jednu pizzu."
+    },
+    {
+      "otsikko": "Opičia váha a závažia",
+      "kuva": null,
+      "html": "Váha uprostred herného plánu a 10 bielych závaží pomáhajú deťom predstaviť si presuny. <b>Nemusia sa používať.</b>"
+    }
+  ],
+  "taytteet_otsikko": "10 prísad a ich hodnoty",
+  "taytteet": [
+    "oliva",
+    "paradajka",
+    "ananás",
+    "plesňový syr",
+    "kreveta",
+    "baklažán",
+    "rukola",
+    "šampiňón",
+    "šunka",
+    "ryba"
+  ],
+  "leima_torni": "VEŽA<br>=<br>ČÍSLO",
+  "leima_lapsille": "PRE<br>DETI",
+  "ennen_otsikko": "Pred prvou hrou",
+  "ennen": [
+    "Pripravte krabice: na vyznačené miesta vo vnútri krabice nalepte malé okrúhle obojstranné nálepky a krabicu pevne zatvorte.",
+    "Na biele závažia nalepte nálepky 1–10.",
+    "Nálepky prísad nalepte na figúrky rovnakej farby.",
+    "Jedna biela figúrka je navyše: nalepte na ňu bielu nálepku."
+  ],
+  "ennen_video": "Videá ukazujú, ako na to (QR kód hore).",
+  "valmistelut_otsikko": "Príprava hry",
+  "valmistelut": [
+    "Figúrky každej farby naskladajte do veží na ich miesto v sklade.",
+    "Každý si vezme krabicu a vyprázdni ju. Všetky kúsky dajte na kôpku na dosah ruky.",
+    "Zamiešajte karty pízz a 4 položte na herný plán lícom nahor. Ostatné karty zostanú ako balíček na stole.",
+    "Zamiešajte opičie karty a položte ich ako balíček na stôl."
+  ],
+  "vuoro_otsikko": "Priebeh ťahu",
+  "vuoro": "Začína hráč, ktorý naposledy jedol pizzu. Vo svojom ťahu urobte kroky 1–3 v tomto poradí. Potom ťah prechádza na ďalšieho hráča v smere hodinových ručičiek.",
+  "vaiheet": [
+    "Hod kockou a posúvanie figúrok",
+    "Príprava pizze",
+    "Opičia karta"
+  ],
+  "perusmuoto": "Toto sú pravidlá základnej hry. Hladné opice a Tajné pizze menia len niekoľko pravidiel (strana 4).",
+  "siirto_otsikko": "1. Hod kockou a posúvanie figúrok",
+  "siirto": "Hoďte kockou. <b>Hodnota linky sa zvýši o číslo na kocke.</b> Na to presúvajte prísady medzi skladom a linkou, vždy celú vežu naraz. Presun môžete urobiť troma spôsobmi. V príkladoch padla na kocke 3.",
+  "tavat": [
+    {
+      "kirjain": "A",
+      "otsikko": "Základný presun – „rovná sa“",
+      "html": "Na linku dajte prísadu, ktorej hodnota sa rovná číslu na kocke.",
+      "kuvat": [
+        "deplacement-a"
+      ],
+      "kuvateksti": [
+        "Ananás (3) na linku: 3 = 3."
+      ]
+    },
+    {
+      "kirjain": "B",
+      "otsikko": "Súčtový presun – „pridávame malé prísady“",
+      "html": "Na linku dajte prísady menšie ako číslo na kocke, kým ich súčet nie je rovnaký ako číslo na kocke.",
+      "kuvat": [
+        "deplacement-b"
+      ],
+      "kuvateksti": [
+        "Oliva (1) a paradajka (2) na linku: 3 = 1 + 2."
+      ]
+    },
+    {
+      "kirjain": "C",
+      "otsikko": "Rozdielový presun – „uberáme prísady“",
+      "html": "Na linku dajte prísady väčšie ako číslo na kocke a z linky vráťte do skladu prísadu, ktorej hodnota sa rovná rozdielu.",
+      "kuvat": [
+        "deplacement-c1",
+        "deplacement-c2",
+        "deplacement-c3"
+      ],
+      "kuvateksti": [
+        "Kreveta (5) je priveľa: 3 < 5.",
+        "Paradajka (2) z linky na závažia: 3 + 2 = 5.",
+        "Kreveta na linku, paradajka do skladu: 3 = 5 − 2."
+      ]
+    }
+  ],
+  "huomautukset_otsikko": "Poznámky",
+  "huomautukset": [
+    "Základný presun (A) <b>nemožno kombinovať</b> s inými spôsobmi presunu.",
+    "Pri rozdielovom presune (C) uberáte z linky len <b>jednu</b> prísadu.",
+    "Súčtový (B) a rozdielový presun (C) môžete kombinovať. Príklad, keď na kocke padla 3: paradajka (2) a rukola (7) na linku, baklažán (6) do skladu. 3 = (2 + 7) − 6"
+  ],
+  "vinkki_otsikko": "Tip",
+  "vinkki": "Keď z linky uberiete prísadu s veľkou hodnotou, môžete zo skladu priniesť viac malých prísad.",
+  "ei_siirtoa_otsikko": "Žiadny presun?",
+  "ei_siirtoa": "Ak nenájdete presun, ostatní vám môžu pomôcť. Ak ho niekto nájde, urobí sa. Ak ho nenájde nikto, váš ťah končí: bez presunu sa pizza nepripravuje.",
+  "vaaka_otsikko": "Opičia váha",
+  "vaaka": "Váha ukazuje presun pomocou závaží a veží. Pomáha deťom presun pochopiť.",
+  "vaaka_vaiheet": [
+    "Kocka určuje, o koľko sa zvýši hodnota linky.",
+    "Na ľavej strane opičej váhy nechajte toľko závaží, koľko ukazuje kocka. Ostatné závažia odložte bokom až do konca svojho ťahu.",
+    "Vytvorte dve rovnako vysoké veže tak, že na váhu prinesiete prísady (A, B alebo C). Na ľavú stranu sa prísady prinášajú len pri rozdielovom presune (C).",
+    "Prísady z pravej strany dajte na linku a prísady z ľavej strany do skladu.",
+    "Závažia vráťte na ich miesto."
+  ],
+  "pizza_otsikko": "2. Príprava pizze",
+  "pizza": "Pizze sa vždy pripravujú z prísad na linke.",
+  "pizza_vaiheet": [
+    "<b>Použite prísady</b>: potrebné prísady položte na pizzu.",
+    "<b>Získajte kúsky</b>: do svojej krabice si dajte kúsky podľa prísad pizze. Kúsok, ktorý už máte, nedostanete.",
+    "<b>Použité prísady vráťte</b> hneď do skladu.",
+    "<b>Vezmite si novú kartu pizze</b>: pripravená pizza odchádza z hry a na jej miesto na hernom pláne príde nová karta. Môžete ju pripraviť hneď, ak sú jej prísady na linke."
+  ],
+  "pizza_saannot": [
+    "Vo svojom ťahu môžete pripraviť viac pízz, ak je na linke dosť prísad.",
+    "Každú prísadu môžete v jednom ťahu použiť len na <b>jednu pizzu</b>."
+  ],
+  "esimerkki_otsikko": "Príklad",
+  "esimerkki": "Na linke je šunka, oliva, ananás a kreveta. Môžete pripraviť dve pizze: šunkovú pizzu a pizzu s olivou, ananásom a krevetou.",
+  "sydan_otsikko": "Srdcová pizza",
+  "sydan": "Prísady srdcovej pizze majú spolu hodnotu 10. Dostanete za ňu jeden kúsok navyše podľa vlastného výberu. Spoznáte ju podľa tohto symbolu.",
+  "ei_pizzaa": "Ak nepripravíte žiadnu pizzu, váš ťah končí a opičiu kartu si neberiete.",
+  "apina_otsikko": "3. Opičia karta",
+  "apina": "Ak ste pripravili aspoň jednu pizzu, na konci ťahu si vezmite opičiu kartu a riaďte sa ňou. Karty sú očíslované: ich vysvetlenia nájdete na strane 5.",
+  "erityis_otsikko": "Zvláštne situácie na linke",
+  "erityis": "Keď je linka takmer plná, napätie rastie: môžete spôsobiť plytvanie… alebo so šťastím usporiadať pizza párty!",
+  "havikki_otsikko": "Plytvanie – prísady z linky odchádzajú",
+  "havikki": "Ak je číslo na kocke väčšie ako celková hodnota prísad v sklade, na linku sa prísady nedávajú. Namiesto toho sa z linky vrátia do skladu prísady podľa čísla na kocke.",
+  "havikki_lista": [
+    "Prísady sa uberajú presunmi A, B a C.",
+    "Prídete o kúsky vo svojej krabici, ktoré zodpovedajú ubratým prísadam.",
+    "Ak tie kúsky nemáte, nestratíte nič."
+  ],
+  "juhla_otsikko": "Pizza párty – ďalší ťah",
+  "juhla": "Ak váš hod naplní linku, je pizza párty! Hneď po svojom ťahu máte ďalší ťah.",
+  "valinnaiset_otsikko": "Voliteľné pravidlá",
+  "kaikille_otsikko": "Pizza Love pre každého",
+  "kaikille": "Len s pizzami s jednou alebo dvoma prísadami môžete hrať spolu už so 4–5-ročnými deťmi. Hru zjednodušíte aj tak, že vynecháte opičie karty. Môžete si dokonca vymyslieť vlastné pravidlá.",
+  "hoyry_otsikko": "Plná para – výmena kúskov",
+  "hoyry": "Viac taktiky a rýchlosti. Na začiatku svojho ťahu, pred hodom kockou, môžete vymeniť kúsky zo svojej krabice za kúsky, ktoré vám chýbajú: celková hodnota musí zostať rovnaká. Odovzdané kúsky sa vrátia na kôpku. Toto pravidlo použite, keď už základnú hru dobre poznáte.",
+  "hoyry_esimerkit": [
+    {
+      "lasku": "1 + 9 = 10",
+      "teksti": "Olivu a šunku za rybu."
+    },
+    {
+      "lasku": "9 = 4 + 5",
+      "teksti": "Šunku za plesňový syr a krevetu."
+    }
+  ],
+  "muodot_otsikko": "Ďalšie dva spôsoby hry",
+  "muodot_ingressi": "Hod kockou, posúvanie prísad a príprava pízz fungujú ako v základnej hre. Tu je, čo sa mení.",
+  "apinat": {
+    "nimi": "Hladné opice",
+    "kuvaus": "Kooperatívna hra · od 4 rokov s dospelým · asi 10 min · aj pre jedného hráča",
+    "ingressi": "Najľahší začiatok. Hráte spolu a plníte spoločnú krabicu. Ale hladné opice ťažko čakajú: ak neprichádzajú nové kúsky, všetko zjedia!",
+    "osat": [
+      {
+        "otsikko": "Príprava hry",
+        "html": "<ul class=\"lista\"><li>Jedna spoločná krabica pre všetkých.</li><li>Vezmite 10 kariet pízz s jednou prísadou, zamiešajte ich a 4 položte na herný plán. Ostatné tvoria balíček.</li><li>Opičie karty sa nepoužívajú.</li></ul>"
+      },
+      {
+        "otsikko": "Ťah",
+        "html": "<p>Jeden hráč hodí kockou a presunie prísady. Pizze pripravujete spolu a kúsky dávate do spoločnej krabice. Rybia pizza (10) dá jeden kúsok navyše podľa vlastného výberu. Potom kocka prechádza na ďalšieho hráča v smere hodinových ručičiek.</p>"
+      },
+      {
+        "otsikko": "Koniec hry",
+        "html": "<p>Hra končí, keď je krabica plná alebo keď počas ťahu nepripravíte žiadnu pizzu. Potom spočítajte kúsky v krabici:</p>"
+      }
+    ],
+    "pisteet": [
+      [
+        "1–3 kúsky",
+        "AARGH! Prázdne brucho."
+      ],
+      [
+        "4–6 kúskov",
+        "Hm… Čo budeme jesť?"
+      ],
+      [
+        "7–9 kúskov",
+        "Mňam. Pár kúskov navyše by ešte padlo vhod."
+      ],
+      [
+        "10 kúskov",
+        "To je ono – obľúbená pizza opice!"
+      ]
+    ],
+    "huom": "Niekedy po prvom hode nemôžete pripraviť žiadnu pizzu. Vtedy môžete pokračovať: hoďte znova a presuňte nové prísady."
+  },
+  "salatut": {
+    "nimi": "Tajné pizze",
+    "kuvaus": "Napínavá a strategická · od 8 rokov · 20 min alebo viac",
+    "ingressi": "Každý má dve tajné pizze: nikto nevie, ktoré pizze idete pripraviť. Vyhráva ten, kto prvý naplní svoju krabicu 10 rôznymi kúskami.",
+    "osat": [
+      {
+        "otsikko": "Príprava hry",
+        "html": "<p>Zamiešajte karty pízz, 4 položte na herný plán a každému rozdajte 2 tajné pizze. Na svoje sa môžete pozrieť, ale radšej ich neukazujte. Ostatné karty tvoria balíček.</p>"
+      },
+      {
+        "otsikko": "Ťah – v inom poradí!",
+        "html": "<ol class=\"lista\"><li><b>Príprava pizze</b> na začiatku ťahu z prísad na linke: pizza na hernom pláne alebo niektorá z vašich tajných pízz. Pripravenú pizzu nahraďte kartou z balíčka, na herný plán alebo do ruky.</li><li><b>Opičia karta</b>, ak ste pripravili aspoň jednu pizzu. Po opičej karte už v tomto ťahu pizze nepripravujete.</li><li><b>Hod kockou a posúvanie figúrok.</b> Potom ťah prechádza na ďalšieho hráča.</li></ol><p>Ak na začiatku ťahu nepripravíte žiadnu pizzu, hoďte kockou a presuňte prísady, potom ťah prechádza na ďalšieho hráča.</p>"
+      },
+      {
+        "otsikko": "Výmena tajnej pizze",
+        "html": "<p>Vo svojom ťahu môžete vymeniť jednu zo svojich tajných pízz. Stojí to jeden kúsok z vašej krabice podľa vlastného výberu (zadarmo, ak je vaša krabica prázdna).</p><ol class=\"lista\"><li>Pizzu, ktorej sa vzdávate, dajte na spodok balíčka.</li><li>Vezmite dve vrchné karty z balíčka a jednu si nechajte.</li><li>Druhú dajte na spodok balíčka.</li></ol>"
+      },
+      {
+        "otsikko": "Variant",
+        "html": "<p>Každému rozdajte 7 tajných pízz. Vyhráva ten, kto prvý pripraví všetky svoje tajné pizze.</p>"
+      }
+    ]
+  },
+  "kortit_otsikko": "Opičie karty 01–33",
+  "kortit_huom": "Kartu nájdete podľa jej čísla.",
+  "vaaka_valmistelu": "Pred hrou: závažia naskladajte podľa čísel (1, 2, 3…) na ľavú stranu opičej váhy.",
+  "vaaka_peli_otsikko": "Naučte sa hrať!",
+  "vaaka_peli": "Naskenujte kód a hrajte na mobile.",
+  "vaaka_peli_osoite": "https://pizzalove.fi/play/apinavaaka.html?kieli=sk&tila=harjoitus",
+  "linjasto_nimi": "Linka",
+  "vaaka_kuvateksti": "Súčtový presun: 3 = 1 + 2",
+  "linjasto_teksti": "Keď sa prísada použije, presúva sa celá veža.",
+  "varasto_nimi": "Sklad",
+  "guide": {
+    "lisez": "PREČÍTAJTE SI MA",
+    "nimi": "ÚVODNÝ NÁVOD",
+    "voitto_otsikko": "VÍŤAZSTVO",
+    "voitto": [
+      "Vyhráte, ak ako prvý nazbierate <b>10 rôznych</b> kúskov do svojej krabice (A).",
+      "Pripravujte pizze na hernom pláne (B) a dostanete zodpovedajúce kúsky do svojej krabice (C).",
+      "Srdcová pizza (D) vám dá jeden kúsok navyše podľa vlastného výberu."
+    ],
+    "valmistelut_otsikko": "PRÍPRAVA HRY",
+    "valmistelut": [
+      "Pred prvou hrou: nalepte nálepky na figúrky a pripravte krabice (pozri pravidlá).",
+      "Figúrky každej farby naskladajte do veží (E) na ich miesto v sklade (F).",
+      "Zamiešajte karty pízz a 4 položte na herný plán (B). Ostatné karty pízz položte ako balíček na stôl.",
+      "Zamiešajte opičie karty (G) a položte ich ako balíček na stôl.",
+      "Každý hráč dostane prázdnu krabicu (A)."
+    ],
+    "vaiheet": [
+      {
+        "otsikko": "1. HOD KOCKOU A POSÚVANIE FIGÚROK",
+        "kohdat": [
+          "Začína hráč, ktorý naposledy jedol pizzu, a hodí kockou.",
+          "Kocka určuje, koľko figúrok (E) sa presunie.",
+          "Figúrky sa presúvajú medzi skladom (F) a linkou (H).",
+          "Figúrky rovnakej farby sa vždy presúvajú spolu ako jedna veža.",
+          "Presun sa dá urobiť troma spôsobmi (pozri pravidlá).",
+          "Opičia váha a závažia (I) pomáhajú deťom predstaviť si presuny. <b>Nemusia sa používať.</b>",
+          "Ak nemôžete urobiť žiadny presun, váš ťah končí."
+        ]
+      },
+      {
+        "otsikko": "2. PRÍPRAVA PIZZE",
+        "kohdat": [
+          "Prísady (E) potrebné pre pizzu (B) musia byť na linke (H).",
+          "Vo svojom ťahu môžete pripraviť viac pízz.",
+          "Každú prísadu možno v jednom ťahu použiť len na jednu pizzu.",
+          "Použité prísady vráťte do skladu (F).",
+          "Kúsky si dajte do krabice (C).",
+          "Z balíčka položte na herný plán novú kartu pizze."
+        ]
+      },
+      {
+        "otsikko": "3. OPIČIA KARTA",
+        "kohdat": [
+          "Ak ste pripravili aspoň jednu pizzu (B), na konci ťahu si vezmite jednu opičiu kartu (G) a riaďte sa ňou.",
+          "Ťah prechádza ďalej v smere hodinových ručičiek."
+        ]
+      }
+    ]
+  },
+  "kirjaset": {
+    "singes": {
+      "title": "Hladné opice – stolová hra Pizza Love® – pravidlá hry",
+      "h1": "Hladné opice",
+      "alaotsikko": "Stolová hra Pizza Love® · kooperatívna hra",
+      "ingressi": "Hrajte spolu a naplňte spoločnú krabicu 10 rôznymi kúskami: to je najľahší spôsob, ako začať hrať Pizza Love!",
+      "tiedot": [
+        "1–4 hráči",
+        "od 4 rokov s dospelým",
+        "kooperatívna hra",
+        "asi 10 min"
+      ],
+      "tarina": "Krabice na pizzu majú odjakživa problém, ktorý im láme srdce: zbožňujú pizze, ale nevedia ich pripraviť! Opice, ktoré pizzu tiež zbožňujú – po svojom –, navrhli jednoduché riešenie: továreň na pizzu, v ktorej prísady prepravuje nasávací systém poháňaný mechom. S jednou malou podmienkou… že sa krabice s opicami podelia o svoje horúce a šťavnaté kúsky. Dohodnuté! V tejto továrni sa počíta každá pizza. Myslíte si, že naplniť krabicu spolu je ľahké? Nie tak rýchlo! S prázdnym bruchom sa ťažko čaká: ak neprichádzajú nové kúsky, zjete všetky svoje kúsky. Plné brucho, alebo malý hlad? Záleží na vás…",
+      "osat": [
+        {
+          "otsikko": "Spoločná krabica",
+          "kuva": "boite-pleine",
+          "html": "Všetci hráči plnia spolu jednu krabicu. Kúsky do nej zbierate tak, že pripravujete pizze."
+        },
+        {
+          "otsikko": "Prísady",
+          "kuva": "tours",
+          "html": "55 farebných figúrok tvorí 10 prísad hry. Figúrky rovnakej farby sa vždy presúvajú spolu, ako jedna veža. <b>Počet figúrok je hodnota prísady.</b> Nemôžete teda vziať len jednu figúrku šampiňónu: všetky šampiňóny sa presúvajú naraz."
+        },
+        {
+          "otsikko": "Sklad a linka",
+          "kuva": null,
+          "html": "Každá prísada je vždy na svojom mieste – buď v sklade, alebo na linke. Pizze sa pripravujú len z prísad na linke. Hodnota prísady je vyznačená na jej mieste v sklade a na kúskoch."
+        },
+        {
+          "otsikko": "Karty pízz",
+          "kuva": null,
+          "html": "Používa sa len 10 kariet pízz s jednou prísadou. Hodnota pizze je hodnota jej prísady: 1 až 10."
+        },
+        {
+          "otsikko": "Opičie karty",
+          "kuva": null,
+          "html": "V Hladných opiciach sa nepoužívajú."
+        },
+        {
+          "otsikko": "Opičia váha a závažia",
+          "kuva": null,
+          "html": "Váha uprostred herného plánu a 10 bielych závaží pomáhajú deťom predstaviť si presuny. <b>Nemusia sa používať.</b>"
+        }
+      ],
+      "valmistelut": [
+        "Figúrky každej farby naskladajte do veží na ich miesto v sklade.",
+        "Vezmite jednu krabicu, spoločnú pre všetkých, a vyprázdnite ju. Všetky kúsky dajte na kôpku na dosah ruky.",
+        "Nájdite 10 kariet pízz s jednou prísadou a zamiešajte ich. 4 položte na herný plán lícom nahor. Ostatné tvoria balíček.",
+        "Opičie karty sa nepoužívajú."
+      ],
+      "vuoro": "Začína hráč, ktorý naposledy jedol pizzu. Hráč, ktorý je na ťahu, hodí kockou a presunie prísady. Potom spolu pripravujete pizze. Nakoniec kocka prechádza na ďalšieho hráča v smere hodinových ručičiek.",
+      "vaiheet": [
+        "Hod kockou a posúvanie figúrok",
+        "Spoločná príprava pízz"
+      ],
+      "perusmuoto": "",
+      "ei_siirtoa": "Ak nenájdete presun, ostatní vám môžu pomôcť. Ak ho niekto nájde, urobí sa. Ak ho nenájde nikto, ťah končí.",
+      "pizza_otsikko": "2. Spoločná príprava pízz",
+      "pizza_vaiheet": [
+        "<b>Použite prísadu</b>: položte ju na pizzu.",
+        "<b>Získajte kúsok</b>: kúsok prísady dajte do spoločnej krabice.",
+        "<b>Prísadu vráťte</b> hneď do skladu.",
+        "<b>Vezmite si novú kartu pizze</b>: pripravená pizza odchádza z hry a na jej miesto na hernom pláne príde nová karta. Môžete ju pripraviť hneď, ak je jej prísada na linke."
+      ],
+      "pizza_saannot": [
+        "V jednom ťahu môžete pripraviť viac pízz, ak je na linke dosť prísad.",
+        "Každú prísadu môžete v jednom ťahu použiť len na <b>jednu pizzu</b>."
+      ],
+      "sydan_otsikko": "Rybia pizza (10)",
+      "sydan": "Rybia pizza má hodnotu 10: dá jeden kúsok navyše podľa vlastného výberu. Spoznáte ju podľa tohto symbolu.",
+      "esimerkki": "Na linke je šunka a oliva: môžete pripraviť šunkovú pizzu.",
+      "esimerkki_palat": [
+        [
+          9
+        ]
+      ],
+      "ei_pizzaa": "Ak počas ťahu nepripravíte žiadnu pizzu, hra končí."
+    },
+    "secretes": {
+      "title": "Tajné pizze – stolová hra Pizza Love® – pravidlá hry",
+      "h1": "Tajné pizze",
+      "alaotsikko": "Stolová hra Pizza Love® · napínavá a strategická",
+      "ingressi": "Pripravujte pizze na hernom pláne aj svoje tajné pizze a ako prvý nazbierajte do svojej krabice 10 rôznych kúskov! Nikto nevie, ktoré pizze idete pripraviť.",
+      "tiedot": [
+        "2–4 hráči",
+        "od 8 rokov",
+        "napínavá a strategická",
+        "20 min alebo viac"
+      ],
+      "osat": [
+        {
+          "otsikko": "Krabice a kúsky",
+          "kuva": "boite-pleine",
+          "html": "Na začiatku má každý hráč prázdnu krabicu. Kúsky do nej zbierate tak, že pripravujete pizze."
+        },
+        {
+          "otsikko": "Prísady",
+          "kuva": "tours",
+          "html": "55 farebných figúrok tvorí 10 prísad hry. Figúrky rovnakej farby sa vždy presúvajú spolu, ako jedna veža. <b>Počet figúrok je hodnota prísady.</b> Nemôžete teda vziať len jednu figúrku šampiňónu: všetky šampiňóny sa presúvajú naraz."
+        },
+        {
+          "otsikko": "Sklad a linka",
+          "kuva": null,
+          "html": "Každá prísada je vždy na svojom mieste – buď v sklade, alebo na linke. Pizze sa pripravujú len z prísad na linke. Hodnota prísady je vyznačená na jej mieste v sklade a na kúskoch."
+        },
+        {
+          "otsikko": "Karty pízz",
+          "kuva": null,
+          "html": "42 rôznych pízz s jednou, dvoma, troma alebo štyrmi prísadami. Hodnota pizze je súčet jej prísad: 1 až 10. Každý hráč má okrem toho v ruke dve tajné pizze."
+        },
+        {
+          "otsikko": "Opičie karty",
+          "kuva": null,
+          "html": "Prinášajú do hry náhodu, príbehy a silné emócie. Opičiu kartu si vezmete vo svojom ťahu, ak ste pripravili aspoň jednu pizzu."
+        },
+        {
+          "otsikko": "Opičia váha a závažia",
+          "kuva": null,
+          "html": "Váha uprostred herného plánu a 10 bielych závaží pomáhajú deťom predstaviť si presuny. <b>Nemusia sa používať.</b>"
+        }
+      ],
+      "valmistelut": [
+        "Figúrky každej farby naskladajte do veží na ich miesto v sklade.",
+        "Každý si vezme krabicu a vyprázdni ju. Všetky kúsky dajte na kôpku na dosah ruky.",
+        "Zamiešajte všetky karty pízz. 4 položte na herný plán lícom nahor a každému rozdajte 2 tajné pizze. Na svoje sa môžete pozrieť, ale radšej ich neukazujte. Ostatné tvoria balíček.",
+        "Zamiešajte opičie karty a položte ich ako balíček na stôl."
+      ],
+      "vuoro": "Začína hráč, ktorý naposledy jedol pizzu. Vo svojom ťahu urobte kroky 1–3 v tomto poradí. Potom ťah prechádza na ďalšieho hráča v smere hodinových ručičiek.",
+      "vaiheet": [
+        "Príprava pizze",
+        "Opičia karta",
+        "Hod kockou a posúvanie figúrok"
+      ],
+      "perusmuoto": "V Tajných pizzách sa pizze pripravujú hneď na začiatku ťahu.",
+      "pizza_otsikko": "1. Príprava pizze",
+      "pizza": "Na začiatku ťahu pripravte pizze z prísad na linke: pizze na hernom pláne alebo svoje tajné pizze.",
+      "pizza_vaiheet": [
+        "<b>Použite prísady</b>: potrebné prísady položte na pizzu.",
+        "<b>Získajte kúsky</b>: do svojej krabice si dajte kúsky podľa prísad pizze. Kúsok, ktorý už máte, nedostanete.",
+        "<b>Použité prísady vráťte</b> hneď do skladu.",
+        "<b>Vezmite si novú kartu pizze</b>: pripravená pizza odchádza z hry a na jej miesto príde nová karta, na herný plán alebo do vašej ruky. Môžete ju pripraviť hneď, ak sú jej prísady na linke."
+      ],
+      "ei_pizzaa": "Ak na začiatku ťahu nepripravíte žiadnu pizzu, hoďte kockou a presuňte prísady, potom ťah prechádza na ďalšieho hráča.",
+      "apina_otsikko": "2. Opičia karta",
+      "apina": "Ak ste pripravili aspoň jednu pizzu, vezmite si opičiu kartu a riaďte sa ňou. Po opičej karte už v tomto ťahu pizze nepripravujete. Vysvetlenia kariet nájdete na strane 5.",
+      "siirto_otsikko": "3. Hod kockou a posúvanie figúrok",
+      "siirto": "Na konci ťahu hoďte kockou. <b>Hodnota linky sa zvýši o číslo na kocke.</b> Na to presúvajte prísady medzi skladom a linkou, vždy celú vežu naraz. Presun môžete urobiť troma spôsobmi. V príkladoch padla na kocke 3.",
+      "kaikille": "Hru zjednodušíte tak, že vynecháte opičie karty. Môžete si dokonca vymyslieť vlastné pravidlá.",
+      "kortit_ingressi": "Ak ste na začiatku ťahu pripravili aspoň jednu pizzu, vezmite si opičiu kartu. Nájdite číslo karty a urobte, čo hovorí.",
+      "kortit_yleista": "Karta, ktorú si možno odložiť, patrí hráčovi, ktorý si ju vzal."
+    }
+  }
+}
