@@ -3855,6 +3855,7 @@ function koeAjo() {
        paljasti edellisestä versiosta. */
     vaite(lisakorttiKuvaMitattu, 'lisätehtäväkortin kuvan kokoa ei mitattu kertaakaan (P57)');
     vaite(jatkoMitattu, 'lopputuloksen «Jatka»-nappia ei mitattu kertaakaan (P57)');
+    vaite(lopetusMitattu, 'yhteistä lopetusnappia (.nappi--lopeta) ei nähty kertaakaan — päättyykö jokin tehtävä taas ajastimella? (P57 kohta 2)');
     /* ⚠️ HILJAINEN OHITUS ON OMA VIKANSA (sama kuvio kuin yllä). */
     vaite(luukku7Mitattu, 'luukun 7 kantta ei mitattu kertaakaan (P64)');
     vaite(luukku7LaskuMitattu, 'luukun 7 liitosta ei mitattu kertaakaan (P64)');
@@ -4421,6 +4422,7 @@ function koeAjo() {
   var lisakorttiMitattu = false;
   var lisakorttiKuvaMitattu = false;
   var jatkoMitattu = false;
+  var lopetusMitattu = false;   // P57: yhteinen lopetusnappi mitattu
 
   /* ⚠️ P55 · LUUKUN TUNNISTE. Mitataan jokaisesta luukusta heti avaamisen
      jälkeen, koska otsikko syntyy silloin. Neljä asiaa, ja kolmas on se,
@@ -5425,6 +5427,67 @@ function koeAjo() {
               + ((x.className || '').split(' ')[0] || x.tagName) + ' '
               + Math.round(kw) + ' × ' + Math.round(kh));
       });
+    /* ---- yhteinen lopetusnappi (P57 kohta 2 · Marko 9.12.2026) ----
+       ⚠️ TARKISTUS TÄÄLLÄ, NAPAUTUS VASTA HAAROJEN JÄLKEEN. Nappi on sama
+       kaikissa luukuissa, mutta sen napauttaja ei ole: luukun 9 kävely
+       odottaa 2,2 s ennen napautusta, ja valintaluukut napauttavat omassa
+       haarassaan. Paikka mitataan siis siellä, mistä kaikki luukut kulkevat
+       ohi — yksi väite 24:n sijaan.
+       🔴 KESKELLÄ, EI VASEMMASSA LAIDASSA (Marko 9.12.2026). Ilman tätä
+       väitettä `.nappi--lopeta`n tasaus voisi kadota yhdestä CSS-rivistä,
+       eikä mikään huomaisi. */
+    var lopNappi = sisus.querySelector('.vuoro:not(.vuoro--tehty) .nappi--keskella');
+    if (lopNappi && lopNappi.offsetParent !== null && !lopNappi.disabled) {
+      lopetusMitattu = true;
+      var lopVika = lopNappi.parentNode.lastElementChild;
+      vaite(lopVika === lopNappi,
+            'luukku ' + paiva + ': lopetusnappi ei ole viimeisenä — sen alle jäi '
+            + '«' + (lopVika ? (lopVika.className || lopVika.tagName) : '?') + '» '
+            + '(P57 kohta 2)');
+      var lnr = lopNappi.getBoundingClientRect();
+      var lvr = lopNappi.parentNode.getBoundingClientRect();
+      var lVasen = lnr.left - lvr.left;
+      var lOikea = lvr.right - lnr.right;
+      vaite(lnr.width > 0 && Math.abs(lVasen - lOikea) <= 2,
+            'luukku ' + paiva + ': lopetusnappi ei ole keskellä (vasemmalla '
+            + Math.round(lVasen) + ' px, oikealla ' + Math.round(lOikea)
+            + ' px) — Marko 9.12.2026: «ei ainakaan vasempaan laitaan tasattuna»');
+      /* ⚠️ NAPAUTUS TÄSSÄ JA PALUU HETI, EI KETJUN LOPUSSA.
+         📐 Mitattu 9.12.2026: ketjun lopussa tämä ei napauttanut kertaakaan.
+         Luukkukohtainen haara tunnistaa luukkunsa tehtävän DOMista, ja se
+         DOM jää nyt ruudulle lopetusnapin ajaksi — haara siis osui yhä,
+         ei löytänyt mitään napautettavaa, mutta kuitti askeleen `tehty`ksi.
+         Kävely jauhoi 60 askeleen rajaan asti kuudessa luukussa ja antoi
+         periksi. Oire oli «tarina ei päässyt loppuun lapsen omin
+         napautuksin», neljän mutkan päässä syystä.
+         ⚠️ LOPETUSNAPPI ON AINA MYÖHÄSSÄ: se syntyy vasta kun tehtävä on
+         valmis, joten tässä kohdassa yhdelläkään haaralla ei ole enää
+         asiaa. Siksi tämä saa olla ensimmäisenä.
+         ⛔ PAITSI KAHDESSA LUUKUSSA, jotka napauttavat sen itse: luukku 9
+         odottaa 2,2 s todistaakseen ettei ajastin ole palannut, ja säkit
+         (12, 18) lukevat avatun ruudukon ennen napautusta. Ne nostavat
+         `nyky.lopetusOma`n, ja tämä väistää. */
+      /* ⚠️ YKSI ASKEL ARMONAIKAA ENNEN NAPAUTUSTA.
+         📐 Mitattu 9.12.2026: ilman tätä luukkujen 10 ja 1 omat loppuväitteet
+         jäivät ajamatta — ne lukevat lopputuloksen vasta sillä askeleella,
+         jolla nappi jo on ruudulla, ja napautus ehti ensin. Kattavuuslippu
+         kertoi sen («luukun 10 kahta pizzaa rinnakkain ei mitattu»), mutta
+         vasta koska lippu oli olemassa. Nyt jokainen luukku saa yhden
+         täyden askeleen napin kanssa ennen kuin kävely jatkaa.
+         ⛔ EI «napauta vain jos haara ei tehnyt mitään»: luukkukohtainen
+         haara tunnistaa luukkunsa DOMista, ja se DOM jää nyt ruudulle —
+         haara kuittasi askeleen tehdyksi loputtomiin, ja kävely jauhoi
+         60 askeleen rajaan asti kuudessa luukussa. */
+      if (lopNappi.classList.contains('nappi--lopeta') && !nyky.lopetusOma) {
+        if (!nyky.lopetusNahty) {
+          nyky.lopetusNahty = 1;
+        } else {
+          lopNappi.click();
+          setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 260);
+          return;
+        }
+      }
+    }
     var tehty = false;
     /* ⚠️ MUUTOSHETKI ODOTTAA NAPAUTUSTA (E5). Aiemmin se jatkui 2,4 s
        ajastimella, ja kävelijä eteni sen yli itsestään. Nyt hetki on
@@ -6568,6 +6631,8 @@ function koeAjo() {
       }
     }
     else if (sisus.querySelector('.avaus__osa')) {
+      /* Säkit (12, 18) lukevat avatun ruudukon ennen napautusta. */
+      nyky.lopetusOma = true;
       /* Luukut 12 ja 18: avaaminen yksi kerrallaan (sama koneisto).
 
          ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN, EIKÄ LUETTU `tehtavat.json`ista.
@@ -6722,6 +6787,8 @@ function koeAjo() {
        toisin pain, julkisen luukun vaitteet ajettaisiin uudelle tehtavalle
        ja ne halyttaisivat kaikki — tai pahemmin: osa menisi lapi. */
     else if (sisus.querySelector('.hylly--vaiheet')) {
+      /* Luukku 9 napauttaa lopetusnapin itse, ks. vaihe 7. */
+      nyky.lopetusOma = true;
       /* Luukku 9 esikatselu (P86): kaksi vaihetta ja kaksi laskurivia, jotka
          syntyvat lapsen teoista.
 

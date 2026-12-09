@@ -136,10 +136,19 @@ def vaite2(juuri):
 def vaite3(js):
     """Paattyyko tehtava sytytykseen?"""
     virheet = []
-    if 'tehtavanLyhty.syty(valmis)' not in js:
-        virheet.append('tehtava ei kutsu sytytysta: `tehtavanLyhty.syty(valmis)` '
+    # ⚠️ SYTYTYS JA LOPETUS ERIKSEEN (P57 kohta 2, 9.12.2026). Tassa luki
+    # `tehtavanLyhty.syty(valmis)`, eli lyhdyn syttyminen PAATTI vuoron
+    # itse. Nyt syttyminen on animaatio ja `lopeta()` antaa lapselle
+    # napin sen jalkeen, joten kutsu on `syty(function () { lopeta(...) })`
+    # — ankkuri osuu enaa kutsuun, ei sen argumenttiin.
+    if 'tehtavanLyhty.syty(' not in js:
+        virheet.append('tehtava ei kutsu sytytysta: `tehtavanLyhty.syty(` '
                        'puuttuu — lyhty jaa sammuneeksi, mutta tarina sanoo '
                        'etta se syttyi')
+    elif 'valmis' not in js.split('tehtavanLyhty.syty(', 1)[1][:160]:
+        virheet.append('sytytys ei johda vuoron loppuun: `syty(`:n jalkeen ei '
+                       'nay `valmis`ia 160 merkissa — lyhty syttyy, mutta '
+                       'luukku ei etene')
     if 'lyhtyKuva(' not in js:
         virheet.append('`lyhtyKuva(` puuttuu: luukku 1 ei piirra lyhtya lainkaan')
     return virheet
@@ -468,12 +477,18 @@ def itsetesti():
                    any('ulkopuolelle' in v for v in vaite1(ulos, 18.46, ulos, 18.46))))
 
     kokeet.append(('johto: kunnossa oleva kutsu lapaisee',
-                   vaite3('x = lyhtyKuva("a", 7); tehtavanLyhty.syty(valmis);') == []))
+                   vaite3('x = lyhtyKuva("a", 7); '
+                          'tehtavanLyhty.syty(function () { lopeta(paikka, valmis); });')
+                   == []))
     kokeet.append(('johto: poistettu sytytys huomataan',
                    any('syty' in v for v in
-                       vaite3('x = lyhtyKuva("a", 7); setTimeout(valmis, 900);'))))
+                       vaite3('x = lyhtyKuva("a", 7); lopeta(paikka, valmis);'))))
+    kokeet.append(('johto: sytytys joka ei paata vuoroa huomataan',
+                   any('etene' in v for v in
+                       vaite3('x = lyhtyKuva("a", 7); tehtavanLyhty.syty();'))))
     kokeet.append(('johto: poistettu lyhty huomataan',
-                   any('lyhtyKuva' in v for v in vaite3('tehtavanLyhty.syty(valmis);'))))
+                   any('lyhtyKuva' in v for v in
+                       vaite3('tehtavanLyhty.syty(function () { lopeta(p, valmis); });'))))
 
     hyvaCss = ('.lyhty__kuva--palava{opacity:max(.85, var(--valo, 0))}'
                '.tehtavalyhty{position:relative}')

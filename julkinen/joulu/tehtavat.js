@@ -45,6 +45,46 @@ function kerro(kentta, teksti, iloinen) {
   kentta.textContent = teksti;
   kentta.className = 'palaute ' + (iloinen ? 'palaute--iloinen' : 'palaute--ohje');
 }
+/* ---- yhteinen lopetus: lapsi päättää, milloin siirrytään ----
+   ⚠️ YKSI LOPETUS KAIKKIIN TEHTÄVIIN (P57 kohta 2 · Marko 9.12.2026:
+   «Laita se kaikkiin, niin se on helppo lapsen oppia»). Ennen tätä
+   lopetustapoja oli kolme: ajastin (16 tehtävää, 0,7–2,0 s), animaation
+   takaisinkutsu (luukun 1 lyhty) ja käsin tehty nappi (3 tehtävää). Sääntö
+   «lopputulos jää, kunnes lapsi itse jatkaa» oli kirjoitettu päätöslokiin,
+   mutta koodissa se oli kolmessa paikassa — ja kun luukulle 9 kirjoitettiin
+   uusi tehtävä, siihen tuli ajastin takaisin, koska mikään rakenteessa ei
+   estänyt sitä. Marko löysi sen puhelimella kolmessa minuutissa. Teksti ei
+   aja; tämä funktio ajaa.
+   ⛔ ÄLÄ KUTSU TÄTÄ TEHTÄVÄSTÄ, JOSSA LAPSI PÄÄTTÄÄ ITSE MILLOIN LOPETTAA
+   (luukut 17 ja 20: «Jatka tarinaa» ilmestyy heti, eikä tehtävällä ole
+   valmistumishetkeä). Tämä on valmistumisen lopetus, ei poistumistie.
+   ⚠️ `focus()`: lapsen ja ruudunlukijan seuraava teko on tämä nappi. Sama
+   kuin holvissa (P57) ennen tätä funktiota. */
+function lopeta(paikka, valmis, teksti) {
+  /* ⛔ VAIN YKSI LOPETUSNAPPI, VAIKKA KUTSUJA TULISI MONTA.
+     📐 Mitattu 9.12.2026: luukussa 1 kivet lentävät lyhtyyn omilla
+     animaatioillaan, ja jokainen lennon takaisinkutsu tarkistaa «ovatko
+     kaikki löytyneet». Viimeisen kiven jälkeen ehto on tosi useammassa
+     kuin yhdessä kutsussa, joten ruudulle tuli kaksi Jatkaa allekkain.
+     Ennen tätä sama kaksoiskutsu oli `syty(valmis)`, eikä se näkynyt
+     mitenkään — `valmis()` kahdesti on näkymätön, kaksi nappia ei. */
+  var vanha = paikka.querySelector('.nappi--lopeta');
+  if (vanha) return vanha;
+  var n = e('button', 'nappi nappi--keskella nappi--lopeta', teksti || 'Jatka');
+  n.type = 'button';
+  n.addEventListener('click', function () {
+    n.disabled = true;
+    valmis();
+  });
+  paikka.appendChild(n);
+  /* ⚠️ `preventScroll`: kohdistus ILMAN vieritystä. Koko säännön tarkoitus
+     on, että lopputulos jää siihen mihin lapsi katsoo — nappi, joka
+     vierittää näkymän itseensä, veisi juuri sen pois. 📐 Luukussa 8 se
+     työnsi tehtävän ohjerivin 45 px ruudun yläpuolelle kuuntelutilassa. */
+  n.focus({ preventScroll: true });
+  return n;
+}
+
 /* Toistettava «satunnaisuus»: sama näkymä joka kerta, ei arpaa. */
 function arpa(siemen) {
   var x = siemen * 9301 + 49297;
@@ -543,7 +583,10 @@ TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
              ruudukko syttyy ja ylapalkin lyhty sytytetaan. Sama kuvio kuin
              luukussa 4 (`kerro(palaute, '', true)`). */
           kerro(palaute, '', true);
-          tehtavanLyhty.syty(valmis);
+          /* ⚠️ NAPPI VASTA KUN LYHTY ON SYTTYNYT (P57 kohta 2). Syttyminen
+             on animaatio, ja se on itsessaan lapsen teon tulos — nappi
+             ilmestyy sen jalkeen, ei paalle. */
+          tehtavanLyhty.syty(function () { lopeta(paikka, valmis); });
         } else {
           // ⚠️ Ei määrää: «puuttuu vielä 2» olisi vastaus.
           kerro(palaute, 'Löysit ' + tayte.varinimi_gen + ' kiven!', true);
@@ -610,7 +653,10 @@ TEHTAVAT.kaikkiKivet = function (paikka, o, luukku, valmis, apu) {
         tehtavanLyhty.tayta(k.arvo);
         if (loydetyt.length === o.piilossa.length) {
           kerro(palaute, o.kuittaus || 'Löysit kaikki kymmenen valokiveä!', true);
-          tehtavanLyhty.syty(valmis);
+          /* ⚠️ NAPPI VASTA KUN LYHTY ON SYTTYNYT (P57 kohta 2). Syttyminen
+             on animaatio, ja se on itsessaan lapsen teon tulos — nappi
+             ilmestyy sen jalkeen, ei paalle. */
+          tehtavanLyhty.syty(function () { lopeta(paikka, valmis); });
         } else {
           kerro(palaute, 'Löysit ' + tayte.varinimi_gen + ' kiven!', true);
         }
@@ -813,7 +859,7 @@ TEHTAVAT.toivepizza = function (paikka, o, luukku, valmis, apu) {
   paivitaNapit();
 
   var rivi = e('div', 'vuoro__apu');
-  var nappi = e('button', 'nappi', 'Valmis');
+  var nappi = e('button', 'nappi nappi--keskella', 'Valmis');
   nappi.type = 'button';
   nappi.addEventListener('click', function () {
     apu.tallennaToive(toiveLista());
@@ -851,7 +897,7 @@ TEHTAVAT.ennuste = function (paikka, o, luukku, valmis, apu) {
     ohje.remove();
     apu.naytaJalkeen(function () {
       kerro(palaute, o.vastaukset[String(valittu)] || o.vastaukset.muu, true);
-      setTimeout(function () { valmis('Ennustit ' + valittu + '.'); }, 1100);
+      lopeta(paikka, function () { valmis('Ennustit ' + valittu + '.'); });
     });
   });
   haku.sisus.appendChild(piste);
@@ -886,7 +932,7 @@ TEHTAVAT.ennuste = function (paikka, o, luukku, valmis, apu) {
 TEHTAVAT.valinta = function (paikka, o, luukku, valmis, apu) {
   var valinnat = e('div', 'valinnat');
   var palaute = palauteKentta(paikka);
-  var jatka = e('button', 'nappi', 'Jatka tarinaa');
+  var jatka = e('button', 'nappi nappi--keskella', 'Jatka tarinaa');
   jatka.type = 'button';
   jatka.style.display = 'none';
   var valittu = null;
@@ -904,8 +950,15 @@ TEHTAVAT.valinta = function (paikka, o, luukku, valmis, apu) {
       var paattaa = (o.paattaa || []).indexOf(v.tunnus) >= 0;
       kerro(palaute, o.vastaukset[v.tunnus] || o.vastaukset.muu, paattaa);
       valittu = v.teksti;
-      if (paattaa) { setTimeout(function () { valmis(teko()); }, 900); }
-      else { jatka.style.display = ''; }   // lapsi saa myös jatkaa luvullaan
+      /* ⚠️ SAMA NAPPI MOLEMMISSA HAAROISSA (P57 kohta 2, Marko 9.12.2026).
+         Tässä luki `if (paattaa) setTimeout(..., 900)`, eli juuri se valinta
+         joka PÄÄTTÄÄ luukun katosi itsestään — ja se valinta joka ei päätä
+         jäi odottamaan lapsen napautusta. Väärin päin: mitä ratkaisevampi
+         teko, sitä vähemmän aikaa sitä sai katsoa.
+         ⛔ EI `lopeta()`:a: nappi on jo tehty tämän tehtävän alussa, ja
+         kahta Jatkaa ei saa olla ruudulla yhtä aikaa. */
+      jatka.style.display = '';
+      jatka.focus();
     });
     valinnat.appendChild(n);
   });
@@ -1264,7 +1317,7 @@ TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
     piirra();
     if (pohjat.every(taynna)) {
       kerro(palaute, '', true);
-      setTimeout(valmis, 700);
+      lopeta(paikka, valmis);
     } else {
       // ⚠️ Ei arviota («Hyva.»): lapsi nakee itse, mita tapahtui.
       kerro(palaute, '');
@@ -1533,10 +1586,10 @@ TEHTAVAT.kymppi = function (paikka, o, luukku, valmis, apu) {
     kympit.classList.add('kympit--juhla');
     kerro(palaute, (o.kaikkiPalaute || 'Kymmenen tapaa tehdä kymmenen!') + ' '
       + (o.poksiKaikki || '– Sinä keksit kaikki kymmenen! Minulle ei jäänyt yhtään.'), true);
-    setTimeout(function () {
-      /* Kuittaus kulkee mukana, koska tama loppu on eri loppu kuin Poksin. */
+    /* Kuittaus kulkee mukana, koska tama loppu on eri loppu kuin Poksin. */
+    lopeta(paikka, function () {
       valmis({ teko: null, kuittaus: o.kuittausKaikki || o.kuittaus });
-    }, 1500);
+    });
   }
 
   paivita();
@@ -1582,7 +1635,7 @@ TEHTAVAT.kymppi = function (paikka, o, luukku, valmis, apu) {
     var oliivi = tehdyt.concat([uusi]).some(function (x) { return x.indexOf(1) >= 0; });
     if (!oliivi) teksti += ' ' + o.oliivikysymys;
     kerro(palaute, teksti, true);
-    setTimeout(valmis, 1500);
+    lopeta(paikka, valmis);
   });
 };
 
@@ -1917,7 +1970,7 @@ TEHTAVAT.imurit = function (paikka, o, luukku, valmis, apu) {
       piirraLasku();
       // Ei arviota: tarinan oma vastaus tulee seuraavassa osassa.
       kerro(palaute, 'Katsotaan, mitä apina sanoo.', true);
-      setTimeout(function () { valmis('Vastasit ' + luku + '.'); }, 2000);
+      lopeta(paikka, function () { valmis('Vastasit ' + luku + '.'); });
     });
     valinnat.appendChild(vn);
   });
@@ -2212,10 +2265,10 @@ TEHTAVAT.paivat = function (paikka, o, luukku, valmis, apu) {
        oikein/vaarin-arviota, eika valintarivin paluuta. Viive on
        lukuaikaa: «Palat sopivat yhteen» ehtii nakyviin ennen kuittausta,
        joka paattaa vuoron. */
-    setTimeout(function () {
+    lopeta(paikka, function () {
       valmis('Vastasit ' + vastaus + '. Paperista puuttui '
              + LUKUSANAT[puuttuvat.length - 1] + ' päivää.');
-    }, 1200);
+    });
   }
   vedaTaiNapauta(alapala, liitaPalat);
 
@@ -2484,7 +2537,7 @@ TEHTAVAT.jako = function (paikka, o, luukku, valmis, apu) {
     lava.setAttribute('tabindex', '-1');
     // ⚠️ Ei tekstiä: tarina sanoo heti perään mitä tapahtui.
     kerro(palaute, '', true);
-    setTimeout(valmis, 900);
+    lopeta(paikka, valmis);
   });
 
   piirra();
@@ -2597,14 +2650,7 @@ TEHTAVAT.lukko = function (paikka, o, luukku, valmis, apu) {
        Basson repliikit katosivat 2,2 sekunnissa — lapsi ehti nähdä oman
        tekonsa tuloksen vilaukselta. Sama sääntö kuin jälkeen-kuvassa
        (E5): lopputulos jää näkyviin, kunnes lapsi itse jatkaa. */
-    var jatkoNappi = e('button', 'nappi', 'Jatka');
-    jatkoNappi.type = 'button';
-    jatkoNappi.addEventListener('click', function () {
-      jatkoNappi.disabled = true;
-      valmis();
-    });
-    paikka.appendChild(jatkoNappi);
-    jatkoNappi.focus();
+    lopeta(paikka, valmis);
   }
 
   function naksaa(d) {
@@ -2749,9 +2795,9 @@ TEHTAVAT.reki = function (paikka, o, luukku, valmis, apu) {
         ohi = true;
         apu.naytaJalkeen(function () {
           kerro(palaute, o.vastaukset[String(ennuste)] || o.vastaukset.muu, true);
-          setTimeout(function () {
+          lopeta(paikka, function () {
             valmis(o.teko ? o.teko.replace('{N}', String(ennuste)) : null);
-          }, 1200);
+          });
         });
       });
       reki.appendChild(n);
@@ -2838,7 +2884,7 @@ TEHTAVAT.toive = function (paikka, o, luukku, valmis, apu) {
       vertailu.appendChild(valmisPizza(valitut.slice(),
                                        o.laatikonNimi || 'Laatikon pizza'));
       kerro(palaute, o.vastaukset.toive, true);
-      setTimeout(valmis, 1800);
+      lopeta(paikka, valmis);
       return;
     }
     if (s === TAVOITE) {
@@ -2991,7 +3037,7 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
        arveli — ei arvosana. */
     kerro(palaute, o.vastaukset.valmis
           + (vastaus ? ' Vastasit ' + vastaus + '.' : ''), true);
-    setTimeout(valmis, 1600);
+    lopeta(paikka, valmis);
   }
 
   /* ⚠️ HYLLY JA PIZZAT KIINNITETAAN VASTA TASSA. Niin kauan kuin `.hylly`
@@ -3273,14 +3319,7 @@ TEHTAVAT.sienetVaiheet = function (paikka, o, luukku, valmis, apu) {
        tiivistyy kuittaukseksi — teon tulos ehti näkyä vilaukselta. P57 kohta 2
        sanoo tämän koko kalenterista: lopputulos jää, kunnes lapsi itse jatkaa.
        Sama ratkaisu kuin holvissa (`TEHTAVAT.lukko`) ja säkeissä. */
-    var jatkoNappi = e('button', 'nappi', 'Jatka');
-    jatkoNappi.type = 'button';
-    jatkoNappi.addEventListener('click', function () {
-      jatkoNappi.disabled = true;
-      valmis();
-    });
-    paikka.appendChild(jatkoNappi);
-    jatkoNappi.focus();
+    lopeta(paikka, valmis);
   }
 
   /* ---- veto sieneltä pizzalle (P86 kohta 3, P75 kohta 1) ----
@@ -3527,7 +3566,7 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
           .sort(function (a, b) { return a - b; })));
       }
       kerro(palaute, o.vastaukset.tasapaino, true);
-      setTimeout(valmis, 1500);
+      lopeta(paikka, valmis);
       return;
     }
     /* ⚠️ KUMPIKAAN VIESTI EI KERRO EROA: vaaka näyttää sen itse. */
@@ -3640,14 +3679,7 @@ TEHTAVAT.avaa = function (paikka, o, luukku, valmis, apu) {
        kuvanvaihto (`o.aukikuva`). Muissa 19:ssä sitä edeltää tilaluokka
        tai viesti, ja viesti siirtyy kuittauksena tarinaan — ne eivät siis
        ole sama asia, ⛔ älä muuta niitä yhtenäisyyden vuoksi. */
-    var jatkoNappi = e('button', 'nappi', 'Jatka');
-    jatkoNappi.type = 'button';
-    jatkoNappi.addEventListener('click', function () {
-      jatkoNappi.disabled = true;
-      valmis();
-    });
-    paikka.appendChild(jatkoNappi);
-    jatkoNappi.focus();
+    lopeta(paikka, valmis);
   }
 
   /* Tarinan omat avautumiset: ne eivät ole lapsen tekoja, joten ne tapahtuvat
@@ -3767,7 +3799,7 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
     ohi = true;
     lautaset.forEach(function (n) { n.disabled = true; });
     kerro(palaute, o.vastaukset.valmis, true);
-    setTimeout(valmis, 1500);
+    lopeta(paikka, valmis);
   }
 
   piirra();
@@ -3831,7 +3863,7 @@ TEHTAVAT.sydan = function (paikka, o, luukku, valmis, apu) {
       apu.taytteet.forEach(function (t) { napit[t.arvo].disabled = true; });
       if (apu.tallennaToive) apu.tallennaToive(jarjestetty);
       kerro(palaute, o.vastaukset.valmis, true);
-      setTimeout(valmis, 1500);
+      lopeta(paikka, valmis);
       return;
     }
     var yli = jarjestetty.filter(function (a) { return TOIVOTUT.indexOf(a) < 0; });
@@ -3894,7 +3926,7 @@ TEHTAVAT.hyllyt = function (paikka, o, luukku, valmis, apu) {
     paikat.forEach(function (x) { x.disabled = true; });
     /* ⚠️ EI TEKSTIÄ: tarina sanoo seuraavaksi sen, mitä lapsi juuri teki. */
     kerro(palaute, '', true);
-    setTimeout(valmis, 700);
+    lopeta(paikka, valmis);
   });
   rivi.appendChild(nappi);
   paikka.appendChild(rivi);
@@ -4008,7 +4040,7 @@ TEHTAVAT.todisteet = function (paikka, o, luukku, valmis, apu) {
       /* ⚠️ VASTAUS ON LAPSEN. Palaute toistaa hänen valintansa eikä
          arvioi sitä — eikä kerro että jokin muu olisi ollut oikein. */
       kerro(palaute, v.kuittaus || '', true);
-      setTimeout(valmis, 1600);
+      lopeta(paikka, valmis);
     });
     valintarivi.appendChild(n);
   });
@@ -4023,7 +4055,7 @@ TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(paikka);
 
   var tehdytLaatikko = e('div', 'parit sailyta');
-  var jatka = e('button', 'nappi', 'Jatka tarinaa');
+  var jatka = e('button', 'nappi nappi--keskella', 'Jatka tarinaa');
   jatka.type = 'button';
   jatka.style.display = 'none';
   jatka.addEventListener('click', function () {
@@ -4185,7 +4217,7 @@ TEHTAVAT.tilaukset = function (paikka, o, luukku, valmis, apu) {
         taytteet.remove();
         pohja.remove();
         kerro(palaute, o.vastaukset.valmis, true);
-        setTimeout(valmis, 1800);
+        lopeta(paikka, valmis);
         return;
       }
       kerro(palaute, t.kuittaus || '', true);
@@ -4329,7 +4361,7 @@ TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
       if (loydetty < N) { kerro(palaute, o.vastaukset.kulmaLoytyi); return; }
       ohi = true;
       kerro(palaute, o.vastaukset.kaikkiLoytyi, true);
-      setTimeout(valmis, 1600);
+      lopeta(paikka, valmis);
     });
     kohta.appendChild(piste);
   }
@@ -4531,7 +4563,7 @@ TEHTAVAT.resepti = function (paikka, o, luukku, valmis, apu) {
     pohja.classList.add('resepti--kokonainen');
     /* ⛔ Palaute ei kerro, mitä reseptissä lukee: se on luukun 17 käänne. */
     kerro(palaute, o.vastaukset.kaikki, true);
-    setTimeout(valmis, 1800);
+    lopeta(paikka, valmis);
   }
 
   /* ⚠️ RESEPTIKUVAA EI VIELA OLE (P47 C). Silloin EI jateta harmaata

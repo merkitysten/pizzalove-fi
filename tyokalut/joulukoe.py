@@ -708,13 +708,15 @@ def osa1():
             virheet.append('varityskuvasivu (P55): tunniste ei ole kultainen: '
                             + saanto.group(1).strip())
 
-    # ⚠️ P57 · KUVANVAIHTOA EI SAA SEURATA AJASTIN. Selainvaite nakee,
-    # etta «Jatka» on olemassa juuri sina hetkena; se EI nae ajastinta,
-    # joka laukeaa sekunnin myohemmin ja vie lopputuloksen silti. Siksi
-    # tama on lahdekoe. ⛔ Ala laajenna tata koko tiedostoon: 16 muuta
-    # `setTimeout(valmis…)`ia ovat oikein — niissa ajastinta edeltaa
-    # VIESTI, ja viesti siirtyy kuittauksena tarinaan. Vain nama kaksi
-    # vaihtavat kuvan, ja vain kuva katoaa tiivistyksessa.
+    # ⚠️ P57 · YKSIKAAN TEHTAVA EI SAA PAATTYA AJASTIMEEN. Selainvaite
+    # nakee, etta «Jatka» on olemassa juuri sina hetkena; se EI nae
+    # ajastinta, joka laukeaa sekunnin myohemmin ja vie lopputuloksen
+    # silti. Siksi tama on lahdekoe.
+    # 📐 9.12.2026 (Marko: «Laita se kaikkiin, niin se on helppo lapsen
+    # oppia») tama laajeni kahdesta funktiosta koko tiedostoon. Tassa luki
+    # «⛔ Ala laajenna tata koko tiedostoon: 16 muuta `setTimeout(valmis…)`ia
+    # ovat oikein» — ja juuri ne 16 olivat se vika, jonka Marko loysi
+    # puhelimella luukusta 9. Kielto oli kirjattu, perustelu ei kestanyt.
     th = os.path.join(SIVU, 'tehtavat.js')
     if os.path.exists(th):
         # ⚠️ KOMMENTIT POIS ENSIN. Ensimmainen versio taman kokeen
@@ -749,13 +751,22 @@ def osa1():
             if not runko:
                 virheet.append('lisatehtavat (P57): %s — rungon loppua ei loydy' % nimi)
                 continue
-            if re.search(r'setTimeout\(\s*valmis', runko):
-                virheet.append('lisatehtavat (P57): %s jatkuu ajastimella — '
-                               'lapsi ehtii nahda oman tekonsa tuloksen vain '
-                               'vilaukselta' % nimi)
-            if "'Jatka'" not in runko:
-                virheet.append('lisatehtavat (P57): %s — «Jatka»-nappia ei '
-                               'rakenneta' % nimi)
+            if 'lopeta(' not in runko:
+                virheet.append('lisatehtavat (P57): %s ei kutsu `lopeta()`:a — '
+                               'lopputulos ei jaa lapsen tahtiin' % nimi)
+        # ⚠️ JA SAMA KOKO TIEDOSTOSTA: yksikaan `setTimeout` ei saa paattaa
+        # vuoroa. Ankkuri katsoo kutsun jalkeiset 160 merkkia, koska
+        # `setTimeout(function () { valmis(...) }, 1200)` on sama vika kuin
+        # `setTimeout(valmis, 1200)` — ja juuri se kirjoitusasu piiloutui
+        # ensimmaiselta hakemiselta 9.12.2026.
+        for m in re.finditer(r'setTimeout\(', lahde):
+            pala = lahde[m.end():m.end() + 160]
+            if re.search(r'\bvalmis\b', pala):
+                rivi = lahde[:m.start()].count('\n') + 1
+                virheet.append('P57: tehtavat.js rivi %d paattaa vuoron '
+                               'ajastimella (`%s…`) — lopputulos katoaa ennen '
+                               'kuin lapsi ehtii katsoa'
+                               % (rivi, pala.split('\n')[0].strip()[:40]))
 
     # ⚠️ KAANNOKSEN LAHDE EI SAA VANHENTUA HILJAA (C25:n sopimus).
     # `tehtavat-en.json` on kaantavan Clauden tyopoyta: `fi` on lahdeteksti
@@ -1039,8 +1050,8 @@ MUTAATIOT = [
 
     ('valintarivi ei palaa nakyviin lopussa',
      'tehtavat.js',
-     "    setTimeout(function () {\n      valmis('Vastasit ' + vastaus",
-     "    setTimeout(function () {\n      valinnat.style.display = '';\n"
+     "    lopeta(paikka, function () {\n      valmis('Vastasit ' + vastaus",
+     "    lopeta(paikka, function () {\n      valinnat.style.display = '';\n"
      "      valmis('Vastasit ' + vastaus"),
 
     ('kuittaus kertoo lapsen oman vastauksen',
@@ -1716,6 +1727,29 @@ MUTAATIOT = [
      '    kerro(palaute, loppu, true);',
      '    kerro(palaute, loppu, true); setTimeout(valmis, 1600);',
      'koe=1&ruudut=1&sienet=1'),
+
+    # P57 kohta 2 · YHTEINEN LOPETUS (Marko 9.12.2026: «Laita se kaikkiin»).
+    # Yksi apuri, yksi mutaatio: tama rikkoo lopetuksen KAIKISSA luukuissa
+    # yhdella rivilla — juuri se on jaetun komponentin arvo vartijalle.
+    ('P57: lopetusnappi jatkaa itsestaan, lapsi ei ehdi katsoa',
+     'tehtavat.js',
+     '  paikka.appendChild(n);',
+     '  paikka.appendChild(n); valmis();',
+     'koe=1'),
+    # Marko 9.12.2026: «Ei ainakaan vasempaan laitaan tasattuna.»
+    ('P57: lopetusnappi valuu vasempaan laitaan',
+     'kalenteri.css',
+     'margin:18px auto 0',
+     'margin:18px 0 0',
+     'koe=1'),
+    # Luukun 1 kivet lentavat omilla animaatioillaan, ja useampi
+    # takaisinkutsu nakee «kaikki loytyneet». Ilman tata vartiota ruudulle
+    # tulee kaksi Jatkaa allekkain (mitattu 9.12.2026).
+    ('P57: sama tehtava saa kaksi lopetusnappia',
+     'tehtavat.js',
+     "  var vanha = paikka.querySelector('.nappi--lopeta');",
+     '  var vanha = null;',
+     'koe=1'),
 
     # P76 kohta 5: galleria on vartioitava, koska se ajetaan kasin.
     # Tyhja galleria nayttaa samalta kuin «ei vikoja».

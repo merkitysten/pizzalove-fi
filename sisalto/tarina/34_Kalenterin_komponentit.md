@@ -75,6 +75,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.lista__nappi--koettu` | `background: rgba(255,197,61,.2)` · `border-color: rgba(255,197,61,.5)` | — |
 | `.nappi` | `background: linear-gradient(180deg,#ffd36b,#e9a72a)` · `color: #2a1a08` · `border: 0` · `border-radius: 999px` · `box-shadow: none` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 14px 22px` · `min-height: 50px` | index.html, kalenteri.js, tehtavat.js |
 | `.nappi--iso` | — | index.html |
+| `.nappi--keskella` | — | tehtavat.js |
 | `.nappi--kevyt` | `background: none` · `color: #6b6257` · `border-radius: 8px` · `box-shadow: none` · `font-size: 13.5px` · `font-weight: 600` · `line-height: 1.3` · `padding: 12px 4px` · `min-height: 44px` | index.html, tehtavat.js |
 | `.nappi--toinen` | `background: transparent` · `color: var(--nappi-toinen-teksti,#f6c862)` · `border: 2px solid #d9a441` · `box-shadow: none` | index.html, kalenteri.js |
 | `.nappi--vaalea` | `background: #fff3d2` · `color: #6d4300` · `border: 2px solid #d9a441` · `box-shadow: 0 2px 0 rgba(217,164,65,.45)` · `font-weight: 800` | kalenteri.js |

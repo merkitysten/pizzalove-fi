@@ -864,6 +864,27 @@ body{
 .nappi:hover{background:linear-gradient(180deg,#ffdc85,#f0b23a)}
 .nappi:active{transform:translateY(1px)}
 
+/* --- 1b · KESKITETTY NAPPI: tehtävän lopetus omalla rivillään.
+   ⚠️ KESKELLE, EI VASEMPAAN LAITAAN (Marko 9.12.2026: «Jatka-napin paikka
+   voisi olla joko keskellä tai sitten oikeassa laidassa. Ei ainakaan
+   vasempaan laitaan tasattuna.»). Ilman tätä sääntöä nappi perii `.vuoro`n
+   tekstitasauksen ja menee vasemmalle.
+   ⛔ EI OIKEAAN LAITAAN, vaikka Marko salli sen: sivulla on oikealta
+   vasemmalle luettavat kielet (`tyokalut/rtlkoe.py`), ja oikea laita
+   kääntyisi niissä vasemmaksi — eli juuri siihen paikkaan joka kiellettiin.
+   Keskitys ei käänny. Sama luku molemmissa suunnissa.
+   ⚠️ `display:block` + `margin:auto`: nappi säilyttää oman leveytensä eikä
+   veny riville — pillerin koko on sama kuin muilla napeilla (P43). */
+.nappi--keskella{display:block;margin:18px auto 0}
+/* ⚠️ `.nappi--lopeta` ON MERKINTÄ, EI TYYLI. Sen kantaa vain `lopeta()`:n
+   tekemä nappi, joka syntyy VASTA kun tehtävä on valmis — kävelijä
+   napauttaa juuri ne itsestään. ⛔ Ei lapsen omiin «Valmis»- ja «Jatka
+   tarinaa» -nappeihin, jotka ovat ruudulla jo ennen valmistumista:
+   📐 9.12.2026 ne saivat tämän luokan, ja kävelijä napautti luukun 2
+   «Valmis»-napin heti ensimmäisellä askeleella — koko tehtävä jäi
+   tekemättä, ja kolme kattavuuslippua kertoi siitä. Tyyli on sama,
+   merkitys ei. */
+
 /* --- 2 · TOISSIJAINEN NAPPI: kultareunainen pilleri, läpinäkyvä tausta.
    Sama runko kuin päänapilla, jotta ne ovat samankokoisia riippumatta
    siitä kumpaa käytetään. */
