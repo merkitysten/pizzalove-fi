@@ -622,13 +622,13 @@ KLONK! KLONK! PIIP!
 
 Perimmäisestä häkistä kolisteli esiin vanha pizzarobotti P1-ZZ4. Se oli käynnistynyt, koska oli saanut virtapiikin, oltuaan pitkään käyttämättömänä.
 
-– TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA.
+– TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA. HAHA HAHA.
 
 – Hienoa! Nyt tehdas saa apua! Basso huudahti.
 
 Robotti kolisteli suoraan kuljetushihnan ääreen ja tutki täytteitä.
 
-– KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA!
+– KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA! HAHA HAHA.
 
 Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkkää kalaa, kinkkua ja herkkusieniä.
 
@@ -640,7 +640,7 @@ Yksi laatikko yritti tilata munakoisopizzan.
 
 – Mutta se on minun lempitäytteeni!
 
-– MIELIPIDE HYLÄTTY.
+– MIELIPIDE HYLÄTTY. HAHA HAHA.
 
 Tehtaan kokki nyökkäsi hyväksyvästi.
 
@@ -660,7 +660,7 @@ Samoin kävi kahdelle seuraavalle laatikolle. Kukaan ei ehtinyt kertoa toivettaa
 
 Basso ja Poksi katsoivat toisiaan epäuskoisina.
 
-– Tehdäänkö laatikoille juuri ne pizzat, joita ne toivoo? Basso kysyi lyhdyn suuntaan.
+– Mitä sanot? Tehdäänkö laatikoille juuri ne pizzat, joita ne toivoo? Basso kysyi lyhdyn suuntaan.
 
 [[LAPSEN VUORO: Laatikot kertovat lapselle toiveensa loppuun vihjeinä, ja lapsi täydentää pizzat: ananas ja rucola, oliivi ja katkarapu, kaksi sinihomejuustoa. Laskut syntyvät vasta pizzan valmistuttua (P87 B).]]
 
