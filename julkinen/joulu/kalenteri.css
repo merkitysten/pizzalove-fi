@@ -1349,8 +1349,8 @@ body{
 .parit:empty{margin:0}
 
 /* ---------- luukku 20: kolme tilausta ---------- */
-.tilaus__kuka{margin:0 0 9px;font-weight:800;font-size:15.5px;line-height:1.4}
-.tilaus__kuka:empty{margin:0}
+.tilaus__kuka,.laatikko10__toive{margin:0 0 9px;font-weight:800;font-size:15.5px;line-height:1.4}
+.tilaus__kuka:empty,.laatikko10__toive:empty{margin:0}
 
 /* ---------- luukku 24: reki ei tyhjene ---------- */
 .reki{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
@@ -1381,6 +1381,44 @@ body{
    juuri siitä, mitä tarina moittii. Neutraali on tässä se oikea väri. */
 .vertailu .valmispizza__lasku{color:#6d6358}
 .toive__arvo{text-align:center;margin-top:9px;font-weight:800;font-size:15px}
+/* Luukun 10 kymppiparilasku (P87). ⚠️ EI `.summa`: luukun 5 kävelijähaara
+   tunnistaa kymppitehtävän siitä luokasta, ja sama rivi täällä olisi vienyt
+   kävelyn väärään haaraan vihreänä. ⚠️ `flex-wrap`, koska laatikon 3 rivillä
+   on kaksi täytekuvaa ja kolme lukua: 📐 mitattu 360 px -ruudulla, jossa
+   yhdellä rivillä pysyvä lasku olisi vaatinut 11 px fontin. */
+.lasku10{display:flex;flex-direction:column;align-items:center;gap:6px;
+  margin-top:10px}
+/* Laatikon kuva. ⚠️ `max-width` eikä kiinteä leveys: 360 px:n ruudulla
+   kuva ja sen alla repliikki, lasku ja kymmenen täytenappia ovat samassa
+   pystysuunnassa, ja kiinteä koko työnsi laskun näkymän ulkopuolelle. */
+/* 🔴 TILA VARATAAN ENNEN KUIN KUVA SAAPUU. Mitattu 9.12.2026:
+   ilman `aspect-ratio`ta kuva oli 188 x 0 px siihen asti kunnes se
+   latautui — eli repliikki, lasku ja täytenapit hyppäsivät alaspäin
+   juuri kun lapsi oli aloittamassa. Kolme laatikkokuvaa ovat hieman eri
+   muotoisia (331x400, 281x310, 415x480), joten yhteinen suhde ja
+   `object-fit:contain` pitävät jokaisen vääristämättä. */
+.laatikko10__kuva{display:block;margin:0 auto 8px;width:100%;
+  max-width:188px;aspect-ratio:29/34;height:auto;object-fit:contain}
+/* Laatikon oma pizza ja robotin sille tekemä kalapizza rinnakkain. */
+.vertailu__pari{display:flex;gap:14px;justify-content:center;
+  align-items:flex-start}
+.lasku10__rivi{display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:center;gap:4px;margin:0;font-weight:800;font-size:16px}
+.lasku10__osa{display:inline-flex;align-items:center;gap:3px}
+/* Lapsen itse laittama tayte on nappi: sita napauttamalla se lahtee
+   pois. Nappi ei saa nayttaa nappirivin taytenapilta, joten se on
+   muuten tavallinen luku ja kuva — vain kohdistusreunus kertoo. */
+/* 🔴 KOSKETUSKOHDE VAHINTAAN 36 px. Mitattu vartijalla 9.12.2026:
+   ilman `min-height`ia nappi oli 38 x 20 px — luettava mutta ei osuttava.
+   `line-height` pitaa luvun samalla rivilla kuvan kanssa. */
+.lasku10__osa--oma{border:0;padding:0 4px;background:none;font:inherit;
+  color:inherit;cursor:pointer;border-radius:6px;min-width:36px;
+  min-height:36px;justify-content:center}
+.lasku10__osa--oma[disabled]{cursor:default;opacity:1}
+.lasku10__osa--oma:focus-visible{outline:2px solid #17893f;outline-offset:2px}
+.lasku10__osa--tyhja{min-width:22px;height:22px;justify-content:center;
+  border-radius:6px;background:#f1e7d8;color:#8a7c6a}
+.lasku10__summa{color:#17893f}
 
 /* ---------- luukku 6: imurisäiliöt (P62, Marko 4.12.2026) ---------- */
 /* ⚠️ LAPSI SIIRTÄÄ TOMAATIT ITSE. Ennen tätä kone imi ne animaationa ja

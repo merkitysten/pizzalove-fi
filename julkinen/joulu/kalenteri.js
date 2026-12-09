@@ -3904,8 +3904,12 @@ function koeAjo() {
     vaite(hetkiMitattu, 'muutoshetkea ei mitattu kertaakaan — onko ajastin palannut?');
     vaite(koukkuMitattu, 'kertojan koukkua ei mitattu kertaakaan');
     vaite(jakoMitattu, 'luukun 8 kolmea syöttötapaa ei mitattu kertaakaan');
-    vaite(toiveMitattu, 'luukun 10 saman arvon eri pizzaa ei mitattu kertaakaan');
-    vaite(toiveKuvaMitattu, 'luukun 10 kahta pizzaa rinnakkain ei mitattu kertaakaan');
+    vaite(vaaraSummaMitattu,
+          'luukun 10 väärää summaa ei mitattu kertaakaan');
+    vaite(eriTaytteetMitattu,
+          'luukun 10 kahta eri täytettä laatikossa 3 ei mitattu kertaakaan');
+    vaite(neljaPizzaaMitattu,
+          'luukun 10 kolmea pizzaparia ei mitattu kertaakaan');
     vaite(lukkoMitattu, 'luukun 4 kassakaapin lukkoa ei mitattu kertaakaan');
     vaite(valintaMitattu, 'valinnan jatkonappia ei mitattu kertaakaan');
     vaite(rekiMitattu, 'luukun 24 reen pizzoja ei laskettu kertaakaan');
@@ -4743,8 +4747,12 @@ function koeAjo() {
   var topsyMitattu = false;
   var kylttiJalkeenMitattu = false;
   var sulkuMitattu = false;
-  var toiveMitattu = false;
-  var toiveKuvaMitattu = false;
+  /* Luukun 10 kattavuusliput (P87). ⚠️ Haara, jota ei kuljeta, näyttää
+     tasan samalta kuin haara joka pitää — siksi jokainen näistä on
+     asetettava käynnin aikana ja väitetään kävelyn lopussa. */
+  var vaaraSummaMitattu = false;
+  var eriTaytteetMitattu = false;
+  var neljaPizzaaMitattu = false;
   var lukkoMitattu = false;
   var valintaMitattu = false;
   var rekiMitattu = false;
@@ -7449,80 +7457,290 @@ function koeAjo() {
         tehty = true;
       }
     }
-    else if (sisus.querySelector('.toive__arvo')) {
-      /* Luukku 10: sama arvo ei ole sama pizza.
+    else if (sisus.querySelector('.lasku10')) {
+      /* Luukku 10 (P87): kolme laatikkoa, kymppiparit.
 
          ⚠️ OMA HAARA ENNEN LUUKKUA 5. Ilman tätä kävely putoaisi
          toivepizzan haaraan (`taytteet.length`), joka etsii
          `.pohja--toive`a — sitä ei tässä luukussa ole, joten kävelijä
-         napauttaisi oliivia ikuisesti eikä mikään kaatuisi.
+         napauttaisi oliivia ikuisesti eikä mikään kaatuisi. Sama
+         mitattu syy kuin vanhalla `.toive__arvo`-haaralla.
 
-         ⚠️ ENSIN TAHALLAAN OIKEA ARVO VÄÄRÄLLÄ PIZZALLA. Se on tämän
-         luukun ainoa kohta, jossa maailma reagoi kielteisesti — ja siksi
-         ainoa paikka, jossa «väärin» voisi livahtaa tekstiin. Sama kuvio
-         kuin luukuissa 4 ja 8. */
-      var arvoRivi = function () {
-        return parseInt((sisus.querySelector('.toive__arvo')
-                         .textContent.match(/\d+/) || [0])[0], 10);
-      };
-      var tayteArvolla = function (a) {
-        return taytteet.filter(function (t) {
-          return (t.getAttribute('aria-label') || '').indexOf('arvo ' + a) > 0;
+         ⚠️ TILA LUETAAN RIVILTÄ, EI LASKURISTA. Tehtävä siirtyy seuraavaan
+         laatikkoon vasta 900 ms:n päästä, ja kävelijän askel on 260 ms —
+         joten laskurilla laskeva kävelijä olisi eri tahdissa kuin tehtävä.
+         Rivillä oleva kysymysmerkki kertoo yksiselitteisesti, odottaako
+         tehtävä juuri nyt lapsen napautusta. */
+      var nappi10 = function (a) {
+        return taytteet.filter(function (x) {
+          return (x.getAttribute('aria-label') || '').indexOf('arvo ' + a) > 0;
         })[0];
       };
-      var toivotut = [];
-      nyky.luukku.osat.forEach(function (x) {
-        if (x.toivotut) toivotut = x.toivotut;
-      });
-      vaite(toivotut.length > 0,
-            'luukku 10: toivottuja täytteitä ei ole datassa — tehtävää ei voi ratkaista');
-      if (!nyky.toiveVaara) {
-        nyky.toiveVaara = true;
-        toiveMitattu = true;
-        var kymppiNappi = tayteArvolla(10);
-        if (kymppiNappi) {
-          kymppiNappi.click();
-          var pal10 = sisus.querySelector('.palaute');
-          vaite(arvoRivi() === 10,
-                'luukku 10: kympin jälkeen arvorivillä lukee ' + arvoRivi());
-          vaite(pal10 && pal10.textContent.length > 3,
-                'luukku 10: sama arvo väärällä pizzalla ei sano mitään');
-          vaite(pal10 && pal10.textContent.toLowerCase().indexOf('väärin') < 0,
-                'luukku 10: samasta arvosta sanotaan «väärin»: '
-                + (pal10 || {}).textContent);
-          /* ⚠️ TÄMÄ ON HAARAN TÄRKEIN VÄITE. Jos tehtävä hyväksyisi minkä
-             tahansa kympin, luukun koko oivallus katoaisi — ja kävely
-             menisi silti läpi, koska tehtävä valmistuisi. */
-          vaite(sisus.querySelectorAll('.vuoro:not(.vuoro--tehty)').length > 0,
-                'luukku 10: mikä tahansa kymppi kelpasi — toivetta ei tarvittu');
-          kymppiNappi.click();
-          vaite(arvoRivi() === 0,
-                'luukku 10: täytteen poisto ei pienentänyt arvoa (' + arvoRivi() + ')');
+      var viim10 = function () {
+        var r = sisus.querySelectorAll('.lasku10__rivi');
+        return r.length
+          ? r[r.length - 1].textContent.replace(/\s+/g, ' ').trim() : '';
+      };
+      var pizzat10 = function () {
+        return sisus.querySelectorAll('.vertailu .valmispizza').length;
+      };
+      var pal10 = function () {
+        var p = sisus.querySelector('.palaute');
+        return p ? p.textContent : '';
+      };
+      /* Lapsen itse laittamat täytteet laskussa — niitä napauttamalla ne
+         lähtevät pois. ⚠️ Täytenappi ei enää poista mitään, joten
+         kävelijänkään ei pidä odottaa sen poistavan. */
+      var omat10 = function () {
+        /* ⚠️ VAIN ELÄVÄT: valmistuneiden laatikoiden rivit jäävät
+           näkyviin, mutta niiden napit on lukittu. */
+        return sisus.querySelectorAll('.lasku10__osa--oma:not([disabled])');
+      };
+      /* ⛔ EI «VÄÄRIN» EIKÄ «PUUTTUU» (P87 B.2, P78 kohta 3, P85).
+         Molemmat tarkistetaan samasta paikasta, koska kumpikin on sama
+         virhe: kuittaus toistaa lapsen teon, se ei arvostele eikä vastaa
+         lapsen puolesta. */
+      var eiTuomitse10 = function (mista) {
+        var s = pal10().toLowerCase();
+        vaite(s.indexOf('väärin') < 0,
+              'luukku 10: ' + mista + ' sanotaan «väärin»: ' + pal10());
+        vaite(s.indexOf('puuttuu') < 0,
+              'luukku 10: ' + mista + ' kerrotaan mitä puuttuu: ' + pal10());
+      };
+      var rivi10 = viim10();
+
+      if (!taytteet.length) {
+        /* Tehtävä on ohi: neljä pizzaa rinnakkain, kukin arvoltaan 10. */
+        if (!neljaPizzaaMitattu) {
+          neljaPizzaaMitattu = true;
+          var laskut10 = sisus.querySelectorAll('.lasku10__rivi');
+          vaite(laskut10.length === 3,
+                'luukku 10: kaikki kolme laskua eivät jääneet näkyviin ('
+                + laskut10.length + ')');
+          var tekstit10 = [];
+          Array.prototype.forEach.call(laskut10, function (r) {
+            tekstit10.push(r.textContent.replace(/\s+/g, ' ').trim());
+          });
+          vaite(tekstit10.join(' · ').indexOf('?') < 0,
+                'luukku 10: valmiiseen laskuun jäi kysymysmerkki: '
+                + tekstit10.join(' · '));
+          /* ⚠️ TÄMÄ ON LUUKUN KOKO VÄITE (P87 B.4): neljä ERI pizzaa,
+             kaikki arvoltaan kymmenen. Pelkkä määrä ei riitä — jos
+             kuvateksti kertoisi eri arvoja, «sama arvo, eri pizza»
+             katoaisi juuri siitä kohdasta, jossa se näytetään. */
+          /* ⚠️ KOLME PARIA, EI YHTÄ RIVIÄ (P87 B.4, muutettu 9.12.):
+             jokaisen laatikon oma pizza ja sen vieressä robotin sille
+             tekemä kalapizza. Arvot 10 ja 10, 6 ja 10, 8 ja 10 — ja juuri
+             se järjestys on väite: ensimmäisessä parissa arvo on sama
+             mutta pizza eri, kahdessa muussa robotti ei kuunnellut lukua.
+             ⛔ Pelkkä pizzojen määrä ei riitä: jos arvot olisivat kaikki
+             kymmenen, luukun koko havainto olisi kadonnut. */
+          vaite(pal10().indexOf('Napauta') < 0,
+                'luukku 10: valmiin työn päällä on yhä kehotus, jota ei voi '
+                + 'noudattaa: ' + pal10());
+          var parit10 = sisus.querySelectorAll('.vertailu .vertailu__pari');
+          vaite(parit10.length === 3,
+                'luukku 10: laatikon ja robotin pizzat eivät ole pareina ('
+                + parit10.length + ' paria)');
+          var kuvat10 = sisus.querySelectorAll('.vertailu .valmispizza__lasku');
+          vaite(kuvat10.length === 6,
+                'luukku 10: kolmen parin kuusi pizzaa eivät ole näkyvissä ('
+                + kuvat10.length + ')');
+          var arvot10 = [];
+          Array.prototype.forEach.call(kuvat10, function (k) {
+            arvot10.push(k.textContent.trim());
+          });
+          vaite(arvot10.join('|')
+                  === 'arvo 10|arvo 10|arvo 6|arvo 10|arvo 8|arvo 10',
+                'luukku 10: parien arvot eivät ole 10 ja 10, 6 ja 10, '
+                + '8 ja 10: ' + arvot10.join(' · '));
         }
-        tehty = true;
-      } else {
-        var seuraava = null;
-        toivotut.forEach(function (a) {
-          if (seuraava) return;
-          var n = tayteArvolla(a);
-          if (n && n.getAttribute('aria-pressed') !== 'true') seuraava = n;
-        });
-        if (seuraava) { seuraava.click(); tehty = true; }
-        else if (!toiveKuvaMitattu) {
-          toiveKuvaMitattu = true;
+        var lopNappi = sisus.querySelector('.nappi--lopeta');
+        if (lopNappi) { lopNappi.click(); tehty = true; }
+      }
+      else if (rivi10.indexOf('?') < 0) {
+        /* Laatikko valmistui juuri; seuraavan rivi syntyy 900 ms:n päästä.
+           ⛔ Ei väitettä täällä: odottaminen ei ole mittaus. */
+        tehty = false;
+      }
+      else if (!nyky.vaara10) {
+        /* P87 B.7 kohta 1: väärä summa EI vie eteenpäin — ja se näyttää
+           todellisen summan, ei sitä mitä puuttuu. */
+        nyky.vaara10 = true;
+        vaaraSummaMitattu = true;
+        /* 🔴 OHJE MITATAAN MYÖS TYHJÄLLÄ PAIKALLA. Mutaatiokoe
+           9.12.2026: «Puuttuu vielä 1» livahti siihen ohjeeseen, joka
+           näkyy kun kysymysmerkki on vielä tyhjä — eli juuri siihen,
+           jota mikään väite ei lukenut. Kolme ohjetta, kolme tilaa. */
+        eiTuomitse10('tyhjästä kysymysmerkistä');
+        /* ⚠️ LAATIKKO ON KUVA, EI KOODILLA PIIRRETTY (P47, P87 B.5;
+           Marko 17.49: «Pitää käyttää tarinan kuvituksia»). Kuvat tulivat
+           9.12.2026, joten tehtävän on myös käytettävä niitä — ilman
+           väitettä tämä olisi voinut jäädä pelkäksi tekstiksi kenenkään
+           huomaamatta, koska tehtävä toimii ilman kuvaakin. */
+        var lkuva10 = sisus.querySelector('.laatikko10__kuva');
+        vaite(!!lkuva10 && !lkuva10.hidden,
+              'luukku 10: laatikon kuva ei näy');
+        if (lkuva10) {
+          var lr10 = lkuva10.getBoundingClientRect();
+          vaite(lr10.width > 60 && lr10.height > 60,
+                'luukku 10: laatikon kuva on ' + Math.round(lr10.width) + ' x '
+                + Math.round(lr10.height) + ' px');
+          vaite(/^kuvat\/luukku-10-laatikko-\d\.webp$/
+                  .test(lkuva10.getAttribute('src') || ''),
+                'luukku 10: laatikon kuva ei ole tilattu laatikkokuva ('
+                + lkuva10.getAttribute('src') + ')');
+        }
+        var pizzojaEnnen = pizzat10();
+        var pikku = nappi10(1);
+        vaite(!!pikku, 'luukku 10: täytettä arvolla 1 ei löytynyt');
+        if (pikku) {
+          pikku.click();
+          var r10 = viim10();
+          vaite(r10.indexOf('?') < 0,
+                'luukku 10: napautus ei täyttänyt kysymysmerkkiä: ' + r10);
+          vaite(/=\s*4$/.test(r10),
+                'luukku 10: väärän summan rivillä lukee «' + r10
+                + '», odotettiin «3 + 1 = 4»');
+          vaite(pizzat10() === pizzojaEnnen,
+                'luukku 10: väärä summa vei eteenpäin');
+          eiTuomitse10('väärästä summasta');
           /* ⚠️ PALOJEN MÄÄRÄ = ARVO, myös tässä luukussa. Sama mitattu
              sääntö kuin kymppipizzassa; ilman omaa väitettä se eläisi
              täällä ilman vartijaa. */
-          var omaPohja = sisus.querySelector('.pohja--pieni');
-          var omatPalat = omaPohja
-            ? omaPohja.querySelectorAll('.pohja__tayte').length : -1;
-          vaite(omatPalat === arvoRivi(),
-                'luukku 10: lapsen pizzassa ' + omatPalat + ' palaa, arvo '
-                + arvoRivi());
-          var kuvat = sisus.querySelectorAll('.vertailu .valmispizza');
-          vaite(kuvat.length === 2,
-                'luukku 10: robotin ja laatikon pizzat eivät ole rinnakkain ('
-                + kuvat.length + ')');
+          var pohja10 = sisus.querySelector('.pohja--pieni');
+          var palat10 = pohja10
+            ? pohja10.querySelectorAll('.pohja__tayte').length : -1;
+          vaite(palat10 === 4,
+                'luukku 10: pizzassa ' + palat10 + ' palaa, lasku sanoo 4');
+          var poisto10 = omat10();
+          vaite(poisto10.length === 1,
+                'luukku 10: laskussa ei ole yhtä lapsen omaa täytettä ('
+                + poisto10.length + ')');
+          if (poisto10.length) {
+            /* 🔴 POISTONAPPI ON SORMELLE, EI HIIRELLE. Mutaatiokoe
+               9.12.2026: `min-height`in poisto kutisti sen 38 x 20
+               pikseliin eikä mikään huomannut — sivun oma kosketuskoe ei
+               ehdi nähdä nappia, koska kävely käyttää sen samalla
+               askeleella jolla se syntyy. Siksi mitta otetaan tässä. */
+            var pk = poisto10[0].getBoundingClientRect();
+            vaite(pk.width >= 36 && pk.height >= 36,
+                  'luukku 10: laskun poistonappi on ' + Math.round(pk.width)
+                  + ' x ' + Math.round(pk.height) + ' px, alle 36 px');
+            poisto10[0].click();
+          }
+          vaite(viim10().indexOf('?') >= 0,
+                'luukku 10: laskun täytteen napautus ei ottanut sitä pois ('
+                + viim10() + ')');
+          eiTuomitse10('poiston jälkeen');
+        }
+        tehty = true;
+      }
+      else {
+        /* Ratkaistaan rivi sellaisena kuin se ruudulla on: tunnetut luvut
+           ja kysymysmerkkien määrä kertovat, mitä laatikko tarvitsee. */
+        var osat10 = rivi10.split('=');
+        var tavoite10 = parseInt((osat10[1] || '').trim(), 10);
+        var vasen10 = (osat10[0] || '').split('+');
+        var tiedossa10 = 0;
+        var tyhjia10 = 0;
+        vasen10.forEach(function (o) {
+          var s = o.trim();
+          if (s.indexOf('?') >= 0) tyhjia10 += 1;
+          else tiedossa10 += parseInt(s.replace(/[^0-9]/g, ''), 10) || 0;
+        });
+        vaite(tyhjia10 > 0 && tavoite10 > 0,
+              'luukku 10: laskuriviä ei voi lukea: ' + rivi10);
+
+        if (tyhjia10 === 1) {
+          var tarve10 = tavoite10 - tiedossa10;
+          var n10 = nappi10(tarve10);
+          vaite(!!n10, 'luukku 10: täytettä arvolla ' + tarve10
+                + ' ei löytynyt (' + rivi10 + ')');
+          if (n10) {
+            var ennen10 = pizzat10();
+            n10.click();
+            /* P87 B.7 kohta 2: oikea summa vie eteenpäin. ⚠️ KAKSI pizzaa
+               kerralla (P87 B.4, muutettu 9.12.): laatikon oma ja se
+               kalapizza, jonka robotti sille teki. */
+            vaite(pizzat10() === ennen10 + 2,
+                  'luukku 10: oikea summa ei tuonut laatikon ja robotin '
+                  + 'pizzoja (' + viim10() + ')');
+          }
+          tehty = true;
+        }
+        else if (!nyky.eri10) {
+          /* P87 B.7 kohta 3: laatikossa 3 kaksi ERI täytettä ei kelpaa,
+             vaikka summa olisi kymmenen. ⚠️ Ja juuri tässä hiljaisuus
+             olisi vaarallista: lasku on oikein eikä mitään tapahdu, joten
+             maailman on sanottava jotain — robotin repliikki, ei tuomio. */
+          nyky.eri10 = true;
+          eriTaytteetMitattu = true;
+          var pari10 = pizzat10();
+          /* 🔴 KAHDEN ON OLTAVA ERI. Mitattu 9.12.2026: kun pari laskettiin
+             muodossa `tavoite - 4` ja `4`, tavoitteella 8 molemmat olivat
+             4 — eli kävelijä teki juuri sen mitä laatikko pyysi, ja väite
+             «kaksi eri täytettä kelpasi» kaatui vihreässä koodissa.
+             P87 B.7 nimeää esimerkin 3 + 5. */
+          var eka10 = nappi10(tavoite10 - 3);
+          var toka10 = nappi10(3);
+          vaite(tavoite10 - 3 !== 3,
+                'luukku 10: kävelijän kaksi «eri» täytettä ovat samat ('
+                + tavoite10 + ')');
+          vaite(!!eka10 && !!toka10,
+                'luukku 10: kahta eri täytettä summaan ' + tavoite10
+                + ' ei löytynyt');
+          if (eka10 && toka10) {
+            eka10.click();
+            toka10.click();
+            var rEri = viim10();
+            vaite(rEri.indexOf('?') < 0,
+                  'luukku 10: kaksi napautusta ei täyttänyt molempia '
+                  + 'kysymysmerkkejä: ' + rEri);
+            vaite(pizzat10() === pari10,
+                  'luukku 10: kaksi eri täytettä kelpasi — «kahta '
+                  + 'samanlaista» ei tarvittu');
+            /* 🔴 OHJE EI OLE VASTAUS. Mutaatiokoe 9.12.2026:
+               «ei sano mitään» tarkistettiin pituudella, ja kun robotin
+               repliikki poistettiin, kentässä luki silti «Napauta laskun
+               täytettä…» — eli väite ei voinut kaatua. Tämän luukun
+               ainoa kohta, jossa maailma reagoi, vaatii maailman sanat. */
+            vaite(pal10().indexOf('Napauta') !== 0,
+                  'luukku 10: oikea summa väärällä toiveella jää pelkän '
+                  + 'ohjeen varaan: ' + pal10());
+            eiTuomitse10('samasta arvosta eri toiveella');
+            /* ⚠️ ALUSTA ALOITTAMISEN ON ONNISTUTTAVA. Lapsi, joka
+               laittoi kaksi väärää täytettä, ei saa jäädä vaihtamaan niitä
+               yksitellen — molemmat on voitava ottaa pois. */
+            var kaksi10 = omat10();
+            vaite(kaksi10.length === 2,
+                  'luukku 10: laskussa ei ole kahta lapsen omaa täytettä ('
+                  + kaksi10.length + ')');
+            Array.prototype.slice.call(kaksi10).reverse()
+              .forEach(function (x) { x.click(); });
+            vaite(viim10().indexOf('? + ?') >= 0,
+                  'luukku 10: molempien poisto ei palauttanut kysymysmerkkejä ('
+                  + viim10() + ')');
+          }
+          tehty = true;
+        }
+        else {
+          /* Kaksi samaa täytettä. ⚠️ Napautus samaan nappiin kahdesti ON
+             tämän laatikon ratkaisu: 🔴 mitattu 9.12.2026, että «jo valittu
+             → poista» teki siitä mahdottoman. */
+          var puoli10 = tavoite10 / tyhjia10;
+          var sama10 = nappi10(puoli10);
+          vaite(!!sama10, 'luukku 10: täytettä arvolla ' + puoli10
+                + ' ei löytynyt');
+          if (sama10) {
+            var ennenSama = pizzat10();
+            var i10;
+            for (i10 = 0; i10 < tyhjia10; i10 += 1) sama10.click();
+            vaite(pizzat10() === ennenSama + 2,
+                  'luukku 10: kaksi samaa täytettä ei vienyt eteenpäin ('
+                  + viim10() + ')');
+          }
+          tehty = true;
         }
       }
     }

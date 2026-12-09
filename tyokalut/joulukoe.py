@@ -914,6 +914,97 @@ def osa3():
 MUTAATIOT = [
     # (nimi, tiedosto, vanha, uusi[, kysely])
 
+    # ------------------------------------------------- P87 · luukku 10
+    # Kolme laatikkoa ja kymppiparit. Jokainen naista kaataa tasan yhden
+    # uuden vaitteen; ilman niita vaitteet nayttaisivat samalta kuin
+    # vaitteet joita mikaan ei voi kaataa.
+    ('P87: luukku 10 hyvaksyy minka tahansa summan',
+     'tehtavat.js',
+     '    return summa(l.tiedossa.concat(valitut)) === tavoiteksi(l);',
+     '    return true;'),
+
+    ('P87: luukku 10 nayttaa tavoitteen todellisen summan sijaan',
+     'tehtavat.js',
+     '                    String(puuttuu > 0 ? tavoiteksi(l) : summa(osat))));',
+     '                    String(tavoiteksi(l))));'),
+
+    ('P87: luukun 10 laatikko 3 tyytyy kahteen eri taytteeseen',
+     'tehtavat.js',
+     '    if (l.samat && valitut.some(function (a) { return a !== valitut[0]; })) {',
+     '    if (false && valitut.some(function (a) { return a !== valitut[0]; })) {'),
+
+    ('P87: luukku 10 vaikenee oikeasta summasta vaaralla toiveella',
+     'tehtavat.js',
+     '    if (l && summa(l.tiedossa.concat(valitut)) === tavoiteksi(l)\n'
+     '          && o.vastaukset && o.vastaukset.arvo) {',
+     '    if (false && o.vastaukset && o.vastaukset.arvo) {'),
+
+    ('P87: luukun 10 vertailussa lukee eri arvoja',
+     'tehtavat.js',
+     "    k.appendChild(e('span', 'valmispizza__lasku', 'arvo ' + summa(arvot)));",
+     "    k.appendChild(e('span', 'valmispizza__lasku',\n"
+     "                    'arvo ' + arvot.length));"),
+
+    ('P87: luukun 10 valmis lasku jaa muokattavaksi',
+     'tehtavat.js',
+     "          elava.querySelectorAll('.lasku10__osa--oma'),\n"
+     "          function (nap) { nap.disabled = true; });",
+     "          elava.querySelectorAll('.lasku10__osa--oma'),\n"
+     "          function (nap) { nap.title = 'valmis'; });"),
+
+    ('P87: luukussa 10 kahta samaa taytetta ei saa laskuun',
+     'tehtavat.js',
+     '      if (valitut.length < l.puuttuu) valitut.push(t.arvo);\n'
+     '      else { valitut.shift(); valitut.push(t.arvo); }',
+     '      var vanhaKohta = valitut.indexOf(t.arvo);\n'
+     '      if (vanhaKohta >= 0) valitut.splice(vanhaKohta, 1);\n'
+     '      else if (valitut.length < l.puuttuu) valitut.push(t.arvo);\n'
+     '      else { valitut.shift(); valitut.push(t.arvo); }'),
+
+    ('P87: luukun 10 vertailu latistuu yhdeksi riviksi',
+     'tehtavat.js',
+     "      var pari = e('div', 'vertailu__pari');",
+     "      var pari = e('div', 'vertailu__rivi');"),
+
+    ('P87: luukun 10 laatikko jaa pelkaksi tekstiksi',
+     'tehtavat.js',
+     '      laatikkokuva.hidden = false;',
+     '      laatikkokuva.hidden = true;'),
+
+    ('P87: luukun 10 vanha ohje jaa valmiin tyon paalle',
+     'tehtavat.js',
+     "        kerro(palaute, '');\n        lopeta(paikka, valmis);",
+     '        lopeta(paikka, valmis);'),
+
+    ('P87: luukun 10 valmiit laskut eivat jaa nakyviin',
+     'tehtavat.js',
+     '      kohta += 1;\n      valitut = [];\n      elava = null;',
+     '      kohta += 1;\n      valitut = [];'),
+
+    ('P87: luukun 10 laskun poistonappi kutistuu kosketuskohteena',
+     'kalenteri.css',
+     '  color:inherit;cursor:pointer;border-radius:6px;min-width:36px;\n'
+     '  min-height:36px;justify-content:center}',
+     '  color:inherit;cursor:pointer;border-radius:6px}'),
+
+    ('P87: luukun 10 ohje sanoo lapselle «vaarin»',
+     'tehtavat.js',
+     "      ? 'Napauta laskun t\u00e4ytett\u00e4, jos haluat ottaa sen pois.'",
+     "      ? 'V\u00e4\u00e4rin. Napauta laskun t\u00e4ytett\u00e4, jos haluat ottaa sen pois.'"),
+
+    ('P87: luukun 10 ohje kertoo mita viela puuttuu',
+     'tehtavat.js',
+     "        : 'Napauta t\u00e4ytett\u00e4 kysymysmerkin paikalle.');",
+     "        : 'Puuttuu viel\u00e4 ' + tyhjia + '. Napauta t\u00e4ytett\u00e4 "
+     "kysymysmerkin paikalle.');"),
+
+    ('P87: luukun 10 pizzassa palojen maara ei ole arvo',
+     'tehtavat.js',
+     "    levitaPohjalle(pohja, apu.taytteet,\n"
+     "                   l ? l.tiedossa.concat(valitut) : [], 17);",
+     "    levitaPohjalle(pohja, apu.taytteet,\n"
+     "                   l ? l.tiedossa.concat(valitut) : [], 17, 'tiheys');"),
+
     # ---------------------------------------------------------------- P73
     # Soitin ja Aani/Teksti yhdella rivilla. Marko 7.12.2026 klo 7.48:
     # «Tassa on minusta nyt hukattu tilaa.» ⚠️ Nama mitataan molemmissa

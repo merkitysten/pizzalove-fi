@@ -867,46 +867,66 @@ window.TARINA = {
   },
   {
    "paiva": 10,
-   "otsikko": "PIZZ-0 ottaa ohjat",
+   "otsikko": "P1-ZZ4 ottaa ohjat",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-10.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-10-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Varaston perältä kuului kolinaa.</p><p>KLONK! KLONK! PIIP!</p><p>Vanha pizzarobotti PIZZ-0 oli herännyt vuosien unestaan.</p><p>– TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA.</p><p>– Hienoa! Basso huudahti.</p><p>Robotti tutki täytteitä.</p><p>– KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA!</p><p>Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkästään korkeimman lukuarvon täytteitä.</p><p>Yksi laatikko yritti tilata tomaattipizzan.</p><p>– TOMAATTI: KAKSI. LIIAN PIENI.</p><p>– Mutta se on lempitäytteeni!</p><p>– MIELIPIDE HYLÄTTY.</p><p>Tehtaan kokki nyökkäsi hyväksyvästi.</p><p>– Ohjeen mukaan!</p><p>Toinen laatikko toivoi ananasta ja rucolaa. Niiden yhteinen arvo oli kymmenen.</p><p>Robotti tarjosi tilalle kalaa, sillä senkin arvo oli kymmenen.</p><p>Laatikko katsoi kalaa. Kala katsoi laatikkoa. Kumpikaan ei näyttänyt tyytyväiseltä.</p>"
+     "html": "<p>Seuraavana aamuna Basso ja Poksi palasivat häkkivarastoon. Kolina kuului jo aivan läheltä.</p><p>KLONK! KLONK! PIIP!</p><p>Perimmäisestä häkistä kolisteli esiin vanha pizzarobotti P1-ZZ4. Se oli herännyt vuosien unestaan.</p><p>– TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA.</p><p>– Hienoa! Nyt tehdas saa apua! Basso huudahti.</p><p>Robotti kolisteli suoraan kuljetushihnan ääreen ja tutki täytteitä.</p><p>– KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA!</p><p>Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkkää kalaa, kinkkua ja herkkusieniä.</p><p>Pizzoja valmistui pinoittain, eikä kukaan ollut pyytänyt niistä yhtäkään.</p><p>Yksi laatikko yritti tilata munakoisopizzan.</p><p>– MUNAKOISO: KUUSI. LIIAN PIENI.</p><p>– Mutta se on minun lempitäytteeni!</p><p>– MIELIPIDE HYLÄTTY.</p><p>Tehtaan kokki nyökkäsi hyväksyvästi.</p><p>– Ohjeen mukaan!</p><p>Seuraava laatikko hyppäsi linjastolle odottamaan pizzaansa.</p><p>– Minä toivoisin ananasta ja…</p><p>– ARVO?</p><p>– No, yhteensä kymmenen, mutta…</p><p>– KYMMENEN. KALA: KYMMENEN. SAMA ARVO. SEURAAVA!</p><p>Samoin kävi kahdelle seuraavalle laatikolle. Kukaan ei ehtinyt kertoa toivettaan loppuun, ja jokainen sai kalapizzan.</p><p>Basso ja Poksi katsoivat toisiaan epäuskoisina.</p><p>– Tehdäänkö laatikoille juuri ne pizzat, joita ne toivoo? Basso kysyi lyhdyn suuntaan.</p>"
     },
     {
-     "ohje": "Tee laatikolle se pizza, jota se toivoi.",
-     "toivotut": [
-      3,
-      7
-     ],
-     "tavoite": 10,
+     "ohje": "Täydennä laatikoiden pizzat.",
      "robotti": [
       10
      ],
-     "robotinNimi": "Robotin pizza",
-     "laatikonNimi": "Laatikon pizza",
+     "laatikot": [
+      {
+       "toive": "– Ananasta ja…",
+       "tiedossa": [
+        3
+       ],
+       "puuttuu": 1,
+       "tavoite": 10,
+       "laatikkokuva": "luukku-10-laatikko-1.webp"
+      },
+      {
+       "toive": "– Oliivia ja…",
+       "tiedossa": [
+        1
+       ],
+       "puuttuu": 1,
+       "tavoite": 6,
+       "laatikkokuva": "luukku-10-laatikko-2.webp"
+      },
+      {
+       "toive": "– Kahta samanlaista…",
+       "tiedossa": [],
+       "puuttuu": 2,
+       "tavoite": 8,
+       "samat": true,
+       "laatikkokuva": "luukku-10-laatikko-3.webp"
+      }
+     ],
      "vastaukset": {
-      "arvo": "– MATEMAATTISESTI SAMA, PIZZ-0 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään.",
-      "toive": "Laatikko katsoi pizzaansa pitkään."
+      "arvo": "– MATEMAATTISESTI SAMA, P1-ZZ4 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään."
      },
-     "kuittaus": "Teit laatikon toivoman pizzan.",
-     "kuittausApu": "Poksi teki laatikon toivoman pizzan.",
-     "tehtava": "toive",
+     "kuittaus": "Täydensit laatikoiden toiveet.",
+     "kuittausApu": "Poksi täydensi laatikoiden toiveet.",
+     "tehtava": "laatikot",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>– Sama arvo ei tarkoita samaa pizzaa! Basso huusi.</p><p>PIZZ-0:n päässä alkoi vilkkua punainen valo.</p><p>– MATEMAATTISESTI SAMA. MAULLISESTI... VIRHE. VIRHE!</p><p>Robotti jäi jumiin.</p>"
+     "html": "<p>Laatikot sulkivat hymyillen kantensa pizzojensa ympärille ja tunsivat, miten pizzan lämpö levisi heidän sisällään. Basson lyhtykin lämpeni hieman.</p><p>– Näetkö? Sama arvo ei tarkoita samaa pizzaa! Basso sanoi robotille.</p><p>P1-ZZ4:n päässä alkoi vilkkua punainen valo.</p><p>– MATEMAATTISESTI SAMA. MAULLISESTI... VIRHE. VIRHE!</p><p>Robotti jäi jumiin.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Saadaanko robotti liikkeelle?</p><p>Onko roboteilla lempitäytettä?</p><p>Ja miksi kala on niin loukkaantunut?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Saadaanko jumittunut robotti taas liikkeelle?</p><p>Miksi P1-ZZ4 tekee kalapizzoja?</p><p>Ja kuka syö kaikki ne kalapizzat?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -922,7 +942,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>PIZZ-0 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.</p><p>Se rakensi valtavan pizzavaa'an.</p><p>Toiselle puolelle se asetti kalan, jonka arvo oli kymmenen.</p><p>– Saisitko vaa'an tasapainoon? Basso kysyi.</p>"
+     "html": "<p>P1-ZZ4 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.</p><p>Se rakensi valtavan pizzavaa'an.</p><p>Toiselle puolelle se asetti kalan, jonka arvo oli kymmenen.</p><p>– Saisitko vaa'an tasapainoon? Basso kysyi.</p>"
     },
     {
      "ohje": "Aseta täytteitä vaa'an toiselle puolelle.",
@@ -967,7 +987,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Vaaka tasapainottui.</p><p>– {LAPSEN_LAUSEKE}. YHTÄ SUURI, robotti ilmoitti.</p><p>Sitten pieni pizzalaatikko pyysi yhtä oliivia.</p><p>– Vain yhdenkö? Basso kysyi.</p><p>– Se muistuttaa minua ensimmäisestä pizzastani.</p><p>Basso antoi sille oliivin.</p><p>Laatikko halasi oliivia niin onnellisena, että sen kansi melkein irtosi.</p><p>PIZZ-0 yritti mitata laatikon iloa vaa'alla.</p><p>Vaaka ei liikkunut lainkaan.</p><p>Robotti yritti uudelleen.</p><p>– MITTAUSTULOS: NOLLA.</p><p>– Ei se tarkoita, ettei iloa olisi, Poksi sanoi.</p><p>Basso naputti robotin metallista päätä.</p><p>– Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa.</p><p>PIZZ-0 jäi miettimään.</p><p>Sen kyljessä syttyi pieni sydämenmuotoinen valo.</p>"
+     "html": "<p>Vaaka tasapainottui.</p><p>– {LAPSEN_LAUSEKE}. YHTÄ SUURI, robotti ilmoitti.</p><p>Sitten pieni pizzalaatikko pyysi yhtä oliivia.</p><p>– Vain yhdenkö? Basso kysyi.</p><p>– Se muistuttaa minua ensimmäisestä pizzastani.</p><p>Basso antoi sille oliivin.</p><p>Laatikko halasi oliivia niin onnellisena, että sen kansi melkein irtosi.</p><p>P1-ZZ4 yritti mitata laatikon iloa vaa'alla.</p><p>Vaaka ei liikkunut lainkaan.</p><p>Robotti yritti uudelleen.</p><p>– MITTAUSTULOS: NOLLA.</p><p>– Ei se tarkoita, ettei iloa olisi, Poksi sanoi.</p><p>Basso naputti robotin metallista päätä.</p><p>– Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa.</p><p>P1-ZZ4 jäi miettimään.</p><p>Sen kyljessä syttyi pieni sydämenmuotoinen valo.</p>"
     },
     {
      "laji": "koukku",
@@ -1347,7 +1367,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Vähitellen myös muut suostuivat luopumaan lukoistaan.</p><p>NAKS!</p><p>NAKS!</p><p>NAKS!</p><p>NAKS!</p><p>Yksi apina yritti vielä piilottaa avaimensa.</p><p>Mutta huomattuaan muiden valmistavan yhdessä herkullista pizzaa se muutti mielensä.</p><p>Viimeinenkin lukko aukesi.</p><p>Tehtaan putkissa kulki kultainen valonvälähdys.</p><p>PIZZ-0 tarkasteli mittareitaan.</p><p>– VAROITUS. EPÄTAVALLISTA LÄMPÖTILAN NOUSUA.</p><p>– Ei se ole varoitus, Poksi nauroi.</p><p>– Se on hyvä uutinen!</p>"
+     "html": "<p>Vähitellen myös muut suostuivat luopumaan lukoistaan.</p><p>NAKS!</p><p>NAKS!</p><p>NAKS!</p><p>NAKS!</p><p>Yksi apina yritti vielä piilottaa avaimensa.</p><p>Mutta huomattuaan muiden valmistavan yhdessä herkullista pizzaa se muutti mielensä.</p><p>Viimeinenkin lukko aukesi.</p><p>Tehtaan putkissa kulki kultainen valonvälähdys.</p><p>P1-ZZ4 tarkasteli mittareitaan.</p><p>– VAROITUS. EPÄTAVALLISTA LÄMPÖTILAN NOUSUA.</p><p>– Ei se ole varoitus, Poksi nauroi.</p><p>– Se on hyvä uutinen!</p>"
     }
    ]
   },
@@ -1392,7 +1412,7 @@ window.TARINA = {
   },
   {
    "paiva": 20,
-   "otsikko": "PIZZ-0 oppii kuuntelemaan",
+   "otsikko": "P1-ZZ4 oppii kuuntelemaan",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-20.webp",
    "kuvaJalkeen": null,
@@ -1402,7 +1422,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>PIZZ-0 oli edelleen sitä mieltä, että kaikkien pitäisi saada samanlainen pizza.</p><p>– YKSI RESEPTI. YKSI PIZZA. YKSI TÄYDELLINEN LOPPUTULOS.</p><p>Basso asetti robotin eteen kolme pizzatilausta.</p><p>Poksi halusi arvoltaan kymmenen olevan pizzan, jossa oli ananasta.</p><p>Loota halusi arvoltaan kymmenen olevan pizzan, jossa oli herkkusientä.</p><p>Kansi puolestaan halusi arvoltaan kymmenen olevan pizzan, jossa oli sinihomejuustoa.</p><p>– SAMANARVOISET TILAUKSET. VALMISTAN KOLME KALAPIZZAA.</p><p>– EI! kaikki huusivat.</p><p>Robotti sai uuden tehtävän: sen piti valmistaa kolmelle laatikolle erilaiset pizzat, jotka kaikki olivat arvoltaan kymmenen ja vastasivat jokaisen omaa toivetta.</p>"
+     "html": "<p>P1-ZZ4 oli edelleen sitä mieltä, että kaikkien pitäisi saada samanlainen pizza.</p><p>– YKSI RESEPTI. YKSI PIZZA. YKSI TÄYDELLINEN LOPPUTULOS.</p><p>Basso asetti robotin eteen kolme pizzatilausta.</p><p>Poksi halusi arvoltaan kymmenen olevan pizzan, jossa oli ananasta.</p><p>Loota halusi arvoltaan kymmenen olevan pizzan, jossa oli herkkusientä.</p><p>Kansi puolestaan halusi arvoltaan kymmenen olevan pizzan, jossa oli sinihomejuustoa.</p><p>– SAMANARVOISET TILAUKSET. VALMISTAN KOLME KALAPIZZAA.</p><p>– EI! kaikki huusivat.</p><p>Robotti sai uuden tehtävän: sen piti valmistaa kolmelle laatikolle erilaiset pizzat, jotka kaikki olivat arvoltaan kymmenen ja vastasivat jokaisen omaa toivetta.</p>"
     },
     {
      "ohje": "Tee jokaiselle laatikolle sen toivoma pizza.",
@@ -1428,18 +1448,18 @@ window.TARINA = {
       }
      ],
      "vastaukset": {
-      "arvo": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, PIZZ-0 ilmoitti.",
-      "tayte": "– Oikea täyte. Arvo ei ole vielä kymmenen, PIZZ-0 ilmoitti.",
+      "arvo": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, P1-ZZ4 ilmoitti.",
+      "tayte": "– Oikea täyte. Arvo ei ole vielä kymmenen, P1-ZZ4 ilmoitti.",
       "valmis": "Kolme laatikkoa sai juuri sen, mitä toivoi."
      },
      "kuittaus": "Teit kolme erilaista pizzaa, joilla on sama arvo.",
-     "kuittausApu": "PIZZ-0 teki pizzat Poksin neuvolla.",
+     "kuittausApu": "P1-ZZ4 teki pizzat Poksin neuvolla.",
      "tehtava": "tilaukset",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Muutaman putkiston räjähdyksen jälkeen pizzat valmistuivat.</p><p>PIZZ-0 tarkasteli tyytyväisiä laatikoita.</p><p>– UUSI HAVAINTO: SAMANARVOINEN EI TARKOITA SAMANLAISTA.</p><p>– Juuri niin! Basso huusi.</p><p>Robotti tulosti itselleen uuden käyttöohjeen.</p><p>Siinä luki:</p><p><strong>KYSY ENSIN. LASKE SITTEN.</strong></p>"
+     "html": "<p>Muutaman putkiston räjähdyksen jälkeen pizzat valmistuivat.</p><p>P1-ZZ4 tarkasteli tyytyväisiä laatikoita.</p><p>– UUSI HAVAINTO: SAMANARVOINEN EI TARKOITA SAMANLAISTA.</p><p>– Juuri niin! Basso huusi.</p><p>Robotti tulosti itselleen uuden käyttöohjeen.</p><p>Siinä luki:</p><p><strong>KYSY ENSIN. LASKE SITTEN.</strong></p>"
     }
    ]
   },
@@ -1479,7 +1499,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Basso ei malttanut odottaa. Hän hyppäsi reen kyytiin ja tarttui ohjaksiin.</p><p>– Missä porot ovat?</p><p>Pahvi osoitti vanhaa tehdaspiirustusta.</p><p>Reessä oli palkeilla toimiva lentokoneisto.</p><p>Basso haukkoi henkeään.</p><p>– Siis lentävä pizzareki?!</p><p>Poksi vilkaisi piirustusta.</p><p>– Jos se toimii.</p><p>Basso veti ensimmäisestä vivusta.</p><p>PIZZ-0 lensi varaston poikki ja putosi lahjapakettikasaan.</p><p>– LENTOKOE: OSITTAIN ONNISTUNUT.</p>"
+     "html": "<p>Basso ei malttanut odottaa. Hän hyppäsi reen kyytiin ja tarttui ohjaksiin.</p><p>– Missä porot ovat?</p><p>Pahvi osoitti vanhaa tehdaspiirustusta.</p><p>Reessä oli palkeilla toimiva lentokoneisto.</p><p>Basso haukkoi henkeään.</p><p>– Siis lentävä pizzareki?!</p><p>Poksi vilkaisi piirustusta.</p><p>– Jos se toimii.</p><p>Basso veti ensimmäisestä vivusta.</p><p>P1-ZZ4 lensi varaston poikki ja putosi lahjapakettikasaan.</p><p>– LENTOKOE: OSITTAIN ONNISTUNUT.</p>"
     }
    ]
   },
@@ -1495,7 +1515,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Rekeen mahtui kaksikymmentäneljä pizzaa. Kaikki näytti viimein olevan valmista joulua varten.</p><p>Sitten PIZZ-0 ilmoitti huolestuttavan uutisen.</p><p>– TILAUKSIA ON ENEMMÄN KUIN PIZZOJA.</p><p>Osa täytteistä oli mennyt pilalle ahneuden savun ja kylmyyden vuoksi.</p><p>Tehtaalla oli vielä nälkäisiä apinoita ja pizzalaatikoita, jotka eivät olleet saaneet yhtään pizzaa.</p><p>Jotkut alkoivat jälleen puristaa omia pizzalaatikoitaan.</p><p>Violettia savua ilmestyi putken suulle.</p><p>Basso huomasi sen.</p><p>Hänellä itsellään oli säästössä neljä erityisen herkullista pizzapalaa.</p><p>Hän oli suunnitellut syövänsä ne kaikki jouluaattona.</p><p>Basso katsoi palojaan pitkään.</p><p>Sitten hän nosti ne yhteiselle pöydälle.</p><p>– Minä voin jakaa näistä.</p><p>Poksi toi omansa.</p><p>Sitten Loota.</p><p>Sitten Kansi.</p><p>Lopulta myös pizzamiljonääri toi kolme kokonaista pizzaansa.</p><p>– Muistin koodin heti, kun lakkasin laskemasta paloja. Se oli kolme.</p>"
+     "html": "<p>Rekeen mahtui kaksikymmentäneljä pizzaa. Kaikki näytti viimein olevan valmista joulua varten.</p><p>Sitten P1-ZZ4 ilmoitti huolestuttavan uutisen.</p><p>– TILAUKSIA ON ENEMMÄN KUIN PIZZOJA.</p><p>Osa täytteistä oli mennyt pilalle ahneuden savun ja kylmyyden vuoksi.</p><p>Tehtaalla oli vielä nälkäisiä apinoita ja pizzalaatikoita, jotka eivät olleet saaneet yhtään pizzaa.</p><p>Jotkut alkoivat jälleen puristaa omia pizzalaatikoitaan.</p><p>Violettia savua ilmestyi putken suulle.</p><p>Basso huomasi sen.</p><p>Hänellä itsellään oli säästössä neljä erityisen herkullista pizzapalaa.</p><p>Hän oli suunnitellut syövänsä ne kaikki jouluaattona.</p><p>Basso katsoi palojaan pitkään.</p><p>Sitten hän nosti ne yhteiselle pöydälle.</p><p>– Minä voin jakaa näistä.</p><p>Poksi toi omansa.</p><p>Sitten Loota.</p><p>Sitten Kansi.</p><p>Lopulta myös pizzamiljonääri toi kolme kokonaista pizzaansa.</p><p>– Muistin koodin heti, kun lakkasin laskemasta paloja. Se oli kolme.</p>"
     },
     {
      "kuittaus": "Tarina jatkuu.",
@@ -1586,7 +1606,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>– Sinä ajattelit itse etkä uskonut huhuja, Pahvi sanoi.</p><p>Basso mietti.</p><p>– Poksi tietää, mitä muut toivovat. Ja minä osaan valmistaa pizzoja.</p><p>Basso katsoi Poksia.</p><p>Poksi katsoi Bassoa.</p><p>Sitten molemmat katsoivat lyhtyä.</p><p>– AI MEKÖ?!</p><p>Pahvi asetti joululakin Basson päähän.</p><p>PIZZ-0 käynnisti pizzareen moottorin.</p><p>Kansi sitoi suuren punaisen rusetin Poksin ympärille.</p><p>Loota pakkasi viimeiset pizzalaatikot rekeen.</p><p>Basso tarkisti vielä tilausten määrän.</p><p>Hänen silmänsä suurenivat.</p><p>– Poksi... meillä on vielä yksi iso ongelma.</p>"
+     "html": "<p>– Sinä ajattelit itse etkä uskonut huhuja, Pahvi sanoi.</p><p>Basso mietti.</p><p>– Poksi tietää, mitä muut toivovat. Ja minä osaan valmistaa pizzoja.</p><p>Basso katsoi Poksia.</p><p>Poksi katsoi Bassoa.</p><p>Sitten molemmat katsoivat lyhtyä.</p><p>– AI MEKÖ?!</p><p>Pahvi asetti joululakin Basson päähän.</p><p>P1-ZZ4 käynnisti pizzareen moottorin.</p><p>Kansi sitoi suuren punaisen rusetin Poksin ympärille.</p><p>Loota pakkasi viimeiset pizzalaatikot rekeen.</p><p>Basso tarkisti vielä tilausten määrän.</p><p>Hänen silmänsä suurenivat.</p><p>– Poksi... meillä on vielä yksi iso ongelma.</p>"
     }
    ]
   },
@@ -1638,7 +1658,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>– Liian monta, Poksi totesi.</p><p>Basso katsoi tilausten osoitteita.</p><p>Jokainen oli kirjoittanut oman toiveensa.</p><p>Hän ei halunnut jättää ketään ilman.</p><p>– Lähdetään silti, Basso sanoi. – Annetaan ainakin se, mitä meillä on.</p><p>Hän ripusti lyhtynsä reen keulaan. Lyhty oli kerännyt valoa koko joulukuun, ja nyt se näytti tietä.</p><p>PIZZ-0 käynnisti palkeet.</p><p>PUH! PUH! PUH!</p><p>Reki nousi ilmaan ja lensi tähtitaivaalle.</p><p>Ensimmäisen talon ikkunassa odotti sama pieni apina, jonka kanssa Basso oli jakanut sydäntomaattipalansa portailla. Basso ojensi sille pizzalaatikon.</p><p>Apina avasi laatikon.</p><p>Siellä oli juuri sen toivoma pizza.</p><p>Sen kasvot kirkastuivat.</p><p>– Hyvää joulua! Basso ja Poksi huusivat.</p><p>Basso palasi rekeen.</p><p>– Yksi annettu. Montako on jäljellä?</p>"
+     "html": "<p>– Liian monta, Poksi totesi.</p><p>Basso katsoi tilausten osoitteita.</p><p>Jokainen oli kirjoittanut oman toiveensa.</p><p>Hän ei halunnut jättää ketään ilman.</p><p>– Lähdetään silti, Basso sanoi. – Annetaan ainakin se, mitä meillä on.</p><p>Hän ripusti lyhtynsä reen keulaan. Lyhty oli kerännyt valoa koko joulukuun, ja nyt se näytti tietä.</p><p>P1-ZZ4 käynnisti palkeet.</p><p>PUH! PUH! PUH!</p><p>Reki nousi ilmaan ja lensi tähtitaivaalle.</p><p>Ensimmäisen talon ikkunassa odotti sama pieni apina, jonka kanssa Basso oli jakanut sydäntomaattipalansa portailla. Basso ojensi sille pizzalaatikon.</p><p>Apina avasi laatikon.</p><p>Siellä oli juuri sen toivoma pizza.</p><p>Sen kasvot kirkastuivat.</p><p>– Hyvää joulua! Basso ja Poksi huusivat.</p><p>Basso palasi rekeen.</p><p>– Yksi annettu. Montako on jäljellä?</p>"
     },
     {
      "ohje": "Ennusta ensin, laske sitten.",
@@ -1666,7 +1686,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Poksi laski pizzat.</p><p>– Kymmenen.</p><p>– Ei, Poksi. Kymmenen miinus yksi on yhdeksän.</p><p>Poksi laski uudelleen.</p><p>– Kymmenen.</p><p>Basso laski itse.</p><p>Kymmenen.</p><p>– MITÄ?!</p><p>He lensivät seuraavan talon luokse.</p><p>Basso antoi toisen pizzan.</p><p>Palattuaan rekeen hän laski pizzat jälleen.</p><p>Kymmenen.</p><p>Hän kurkisti reen alle.</p><p>Hän tarkisti hyllyt.</p><p>Hän tutki oman joulupukin lakkinsakin.</p><p>– Poksi! Minä vähennän näitä koko ajan, mutta nämä eivät vähene!</p><p>Poksi nauroi.</p><p>– Ehkä sinä lasket taas väärää asiaa.</p><p>– Mutta pizzatkaan eivät vähene!</p><p>Poksi katsoi tähtitaivasta.</p><p>– Sitten taitaa olla joulu.</p><p>He jatkoivat matkaansa.</p><p>Jokainen sai oman toivepizzansa.</p><p>Jokainen lahja annettiin täydestä sydämestä.</p><p>Ja aina, kun yksi pizza annettiin, reen pohjalle ilmestyi uusi, höyryävä pizza.</p><p>Kun viimeinenkin toive oli toteutettu, reen pohjalle jäi vielä yksi pizza. Basso nosti sen varovasti esiin. Siinä oli {TOIVEPIZZA}.</p><p>– Tämä on sinulle, lyhdyn kantaja, Basso sanoi. – Muistatko, kun kysyin sinulta toivettasi? En tiennyt sitä. Siksi kysyin.</p><p>Viimein Basso ja Poksi palasivat tehtaalle.</p><p>Kaikki olivat kokoontuneet pitkän pöydän ääreen.</p><p>Kokki kantoi pöytään pizzan jokaiselle, ja jokainen pizza oli erilainen.</p><p>– Toiveen mukaan! hän hihkaisi.</p><p>Pahvi oli säästänyt heille viimeisen palan sydämenmuotoisesta pizzastaan.</p><p>Basso nosti sen korkealle.</p><p>Pizzapala alkoi hehkua.</p><p>Sen ympäriltä levisi kultaisia valonsäteitä koko tehtaaseen. Putket, uunit, kuljetushihnat ja jokainen pieni joululamppu syttyivät loistamaan kirkkaammin kuin koskaan ennen.</p><p>Basso jakoi pizzapalan Poksin ja Pahvin kanssa.</p><p>Hän ei enää laskenut, kuinka paljon hänelle itselleen jäi.</p><p>Hän tiesi, että hänellä oli tarpeeksi.</p><p>PIZZ-0 tulosti vielä viimeisen laskelmansa.</p><p><strong>JAETTU ILO: KASVAA.</strong></p><p><strong>JOULUN IHME: EI VOIDA MITATA.</strong></p><p><strong>PIZZAN MÄÄRÄ: VIRHE. VIRHE. VIRHE.</strong></p><p>Kaikki purskahtivat nauruun.</p><p>Ja niin pizzatehtaalla vietettiin kaikkein ihaninta joulua pitkään aikaan.</p><p>Ei siksi, että jokainen olisi saanut kaiken, mitä halusi.</p><p>Vaan siksi, että jokainen oli saanut olla mukana ja jokaisella oli jotakin arvokasta annettavaa toiselle.</p><p>Pahvi katsoi vanhaa, paikattua sydäntään.</p><p>Tehdas oli löytänyt kadonneen sydämensä.</p><p><strong>Every Pizza Counts.</strong></p><p><strong>Hyvää joulua!</strong></p>"
+     "html": "<p>Poksi laski pizzat.</p><p>– Kymmenen.</p><p>– Ei, Poksi. Kymmenen miinus yksi on yhdeksän.</p><p>Poksi laski uudelleen.</p><p>– Kymmenen.</p><p>Basso laski itse.</p><p>Kymmenen.</p><p>– MITÄ?!</p><p>He lensivät seuraavan talon luokse.</p><p>Basso antoi toisen pizzan.</p><p>Palattuaan rekeen hän laski pizzat jälleen.</p><p>Kymmenen.</p><p>Hän kurkisti reen alle.</p><p>Hän tarkisti hyllyt.</p><p>Hän tutki oman joulupukin lakkinsakin.</p><p>– Poksi! Minä vähennän näitä koko ajan, mutta nämä eivät vähene!</p><p>Poksi nauroi.</p><p>– Ehkä sinä lasket taas väärää asiaa.</p><p>– Mutta pizzatkaan eivät vähene!</p><p>Poksi katsoi tähtitaivasta.</p><p>– Sitten taitaa olla joulu.</p><p>He jatkoivat matkaansa.</p><p>Jokainen sai oman toivepizzansa.</p><p>Jokainen lahja annettiin täydestä sydämestä.</p><p>Ja aina, kun yksi pizza annettiin, reen pohjalle ilmestyi uusi, höyryävä pizza.</p><p>Kun viimeinenkin toive oli toteutettu, reen pohjalle jäi vielä yksi pizza. Basso nosti sen varovasti esiin. Siinä oli {TOIVEPIZZA}.</p><p>– Tämä on sinulle, lyhdyn kantaja, Basso sanoi. – Muistatko, kun kysyin sinulta toivettasi? En tiennyt sitä. Siksi kysyin.</p><p>Viimein Basso ja Poksi palasivat tehtaalle.</p><p>Kaikki olivat kokoontuneet pitkän pöydän ääreen.</p><p>Kokki kantoi pöytään pizzan jokaiselle, ja jokainen pizza oli erilainen.</p><p>– Toiveen mukaan! hän hihkaisi.</p><p>Pahvi oli säästänyt heille viimeisen palan sydämenmuotoisesta pizzastaan.</p><p>Basso nosti sen korkealle.</p><p>Pizzapala alkoi hehkua.</p><p>Sen ympäriltä levisi kultaisia valonsäteitä koko tehtaaseen. Putket, uunit, kuljetushihnat ja jokainen pieni joululamppu syttyivät loistamaan kirkkaammin kuin koskaan ennen.</p><p>Basso jakoi pizzapalan Poksin ja Pahvin kanssa.</p><p>Hän ei enää laskenut, kuinka paljon hänelle itselleen jäi.</p><p>Hän tiesi, että hänellä oli tarpeeksi.</p><p>P1-ZZ4 tulosti vielä viimeisen laskelmansa.</p><p><strong>JAETTU ILO: KASVAA.</strong></p><p><strong>JOULUN IHME: EI VOIDA MITATA.</strong></p><p><strong>PIZZAN MÄÄRÄ: VIRHE. VIRHE. VIRHE.</strong></p><p>Kaikki purskahtivat nauruun.</p><p>Ja niin pizzatehtaalla vietettiin kaikkein ihaninta joulua pitkään aikaan.</p><p>Ei siksi, että jokainen olisi saanut kaiken, mitä halusi.</p><p>Vaan siksi, että jokainen oli saanut olla mukana ja jokaisella oli jotakin arvokasta annettavaa toiselle.</p><p>Pahvi katsoi vanhaa, paikattua sydäntään.</p><p>Tehdas oli löytänyt kadonneen sydämensä.</p><p><strong>Every Pizza Counts.</strong></p><p><strong>Hyvää joulua!</strong></p>"
     }
    ]
   }
