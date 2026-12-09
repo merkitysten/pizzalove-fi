@@ -94,3 +94,15 @@ Jokaisessa PDF:ssä näkyvä merkintä «Konekäännös – ei tarkastettu» kut
 - `ja` ja `pl` ovat saaneet lautapelin ohjeet.
 - Pyyntö toimii ilman sähköpostia; sähköpostin kanssa osoite ja lupa näkyvät HubSpotissa oikein.
 - Päätöslokiin on kirjattu, mitä tehtiin, kustannus kieltä kohden ja mitä jäi auki.
+
+## Lisäys 9.12.2026 iltapäivä (Cowork): pika-aloitus myös sääntöihin
+Marko 9.12.: «Nykyiseen painettavaan lautapeliin emme pysty tekemään muutoksia, mutta netissä kaiken pitäisi olla
+mahd. helppoa.» → `lautasaannot-{fr,sk,de}.json` `ennen` ja `guide.valmistelut[0]` noudattavat nyt 7.12. pika-aloitusta
+(commit eb08b13). **`lautasaannot-fi.json` on sinulla työn alla, joten en koskenut siihen: päivitä sen `ennen`
+samaksi** (lähdeteksti konekäännöksille):
+1. «Kiinnitä täytetarra kunkin tornin päällimmäiseen nappulaan. Muihin nappuloihin ei tarvitse laittaa tarroja.»
+2. «Kokoa boksit: kiinnitä pienet pyöreät kaksipuoliset tarrat boksin kulmissa oleviin merkittyihin kohtiin ja paina
+   osat tiiviisti yhteen.»
+3. «Myöhemmin, jos haluatte: loput täytetarrat, 1–10-tarrat valkoisiin punnuksiin (apinavaakaa varten) ja valkoinen
+   tarra varanappulaan.»
+Samoin `guide.valmistelut[0]` ja `lautasaannot-en.json`. Lähde: `sisalto/fi.json` `lautapeli.kokoaminen_pika`.
