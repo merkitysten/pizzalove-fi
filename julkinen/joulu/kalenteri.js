@@ -812,6 +812,20 @@ function jatka() {
         && nyky.kohta === l.osat.length - 1
         && (!tila.toive || !tila.toive.length)) {
       nyky.varapolkuTehty = true;
+      /* 🔴 LUUKKU 24 EI SAA VIEDA ETEENPAIN TASSA (9.12.2026). Lapsen
+         painallus nostaa lipun `ruudut.lapsiPainoi`, ja ilman tata rivia
+         «Hetkinen» synnyttaa Jatko-osion JA vie lapsen sinne — mutta
+         toivepizza lisataan heti perään Tehtava-osioon, jonka han juuri
+         jatti. Tehtava jaisi edelliseen ruutuun ilman nappia takaisin.
+         ⚠️ Saanto on yleinen eika luukun 24 erikoisuus: painalluksen
+         palkinto ei ole seuraava ruutu silloin, kun luukku on juuri
+         kysymassa lapselta viela yhta asiaa. Siksi lippu lasketaan ENNEN
+         kuin «Hetkinen» kirjoitetaan.
+         📐 Mitattu: tama yksi luukku kantoi kolmea P72-mutaatiota
+         (`pyyhkaisy vaihtaa osiota`, `osion aanet alkavat heti`,
+         `«Jatka» ei siirry osion peraan`) — se on ainoa luukku jossa
+         lapsi jaa Tehtava-osioon Jatko-osion jo auettua. */
+      if (ruudut) ruudut.lapsiPainoi = false;
       lisaaTarina('<p>– Hetkinen. Me emme ole vielä kysyneet sinulta!</p>');
       // ⚠️ Askel taaksepäin, koska `vuoroValmis` kasvattaa kohtaa yhdellä.
       // Ilman tätä viimeinen tarinaosa — se, jossa lapsen oma toivepizza
@@ -3843,6 +3857,9 @@ function koeAjo() {
           'osion «Jatka»-nappia ei mitattu kertaakaan (P72 kohta 4)');
     if (ruudut) vaite(kertojaLahdeMitattu,
           'kertojan lahdetta ei mitattu kertaakaan (P72: soitaNykyinen)');
+    if (ruudut) vaite(luukku24NappiMitattu,
+          'luukun 24 Tehtava-osion «Jatka»-nappia ei mitattu kertaakaan — '
+          + 'juuri se nappi on ero umpikujan ja toivepizzan valilla');
     if (ruudut) vaite(yksiNappiMitattu,
           'Tehtava-osion «Jatka»-napin puuttumista ei mitattu kertaakaan — '
           + 'syntyiko Jatko-osio lainkaan? (yksi nappi, 9.12.2026)');
@@ -4704,6 +4721,7 @@ function koeAjo() {
   var jatkaMitattu = false;
   var osioJatkaMitattu = false;   // P72: osion oma «Jatka» (ei muutoshetken)
   var yksiNappiMitattu = false;   // 9.12.2026: Tehtava-osiossa EI omaa «Jatka»a
+  var luukku24NappiMitattu = false; // ...paitsi luukussa 24, jossa se ON pakko
   var palkkiKehysMitattu = false; // 9.12.2026: palkki karusellin kehyksessa
   var palkkiMuuallaMitattu = false; // ...ja nakyvissa muussa kuin ruudussa 1
   var kertojaLahdeMitattu = false; // P72: mista soitaNykyinen etsii raidan
@@ -5271,7 +5289,10 @@ function koeAjo() {
      vain silloin kun osiossa ON Jatka-nappi, ja kumpikin naista mittaa
      nimenomaan tilaa jossa nappia ei ole tai ei pida olla. */
   function ruututilanRunko(paiva) {
-    if (!ruudut) return;
+    /* ⛔ `nyky` on null suljetun arkin jalkeen, ja tama kutsutaan nyt myos
+       `koettu`-luukusta — ilman tarkistusta koe kaatuisi juuri siihen
+       kohtaan jossa luukku meni oikein lapi. */
+    if (!ruudut || !nyky || !nyky.luukku) return;
 
     /* ⚠️ YKSI NAPPI, EI KAHTA (Marko 9.12.2026: «Yksi nappi: vie suoraan
        eteenpain»). Tehtavan oma «Jatka» kuittaa tuloksen JA siirtaa
@@ -5285,11 +5306,32 @@ function koeAjo() {
        syntyy, eli vaite olisi vihrea myos rikkinaisesta koodista. */
     var teht = ruudut.osiot.tehtava;
     if (teht && ruudut.auki > ruudut.lista.indexOf(teht)) {
-      yksiNappiMitattu = true;
-      vaite(!teht.jatka && !teht.el.querySelector('.ruutu__jatka'),
-            'luukku ' + paiva + ': Tehtava-osiossa on oma «Jatka»-nappi, '
-            + 'vaikka tehtavan oma nappi vie jo eteenpain — lapsi nakee '
-            + 'saman kuittauksen kahdesti');
+      var onJatka = !!(teht.jatka || teht.el.querySelector('.ruutu__jatka'));
+      /* ⚠️ LUUKKU 24 ON POIKKEUS, JA POIKKEUS ON SE JOTA TASSA ENITEN
+         VARTIOIDAAN. Basso kysyy toivepizzan vasta kun Jatko-osio on jo
+         syntynyt, joten lapsi JAA Tehtava-osioon ja tarvitsee sielta napin
+         eteenpain. 🔴 Tein 9.12.2026 juuri sen virheen etta vein hanet
+         Jatko-ruutuun ja toivepizza ilmestyi ruutuun jonka han oli jattanyt:
+         umpikuja, jota kukaan ei olisi nahnyt ennen jouluaattoa.
+         ⛔ Ala «yksinkertaista» tata yhdeksi vaitteeksi: silloin joko
+         luukku 24 on umpikuja tai 23 muuta luukkua saa kaksi Jatkaa. */
+      /* ⚠️ VASTA KUN TOIVEPIZZA ON LISATTY. Ennen sita luukku 24 on kuin
+         mika tahansa luukku, ja ennen tata rajausta vaite huusi siita
+         hetkesta jolloin nappia ei VIELA ollut. `varapolkuTehty` asetetaan
+         samassa kohdassa jossa toivepizza lisataan Tehtava-osioon. */
+      if (nyky.luukku.varapolku && nyky.varapolkuTehty) {
+        luukku24NappiMitattu = true;
+        vaite(onJatka,
+              'luukku ' + paiva + ': Tehtava-osiossa ei ole «Jatka»-nappia, '
+              + 'vaikka Basso kysyy taalla viela toivepizzan — lapsi jaa '
+              + 'umpikujaan osioon jossa ei ole mitaan tekemista');
+      } else if (!nyky.luukku.varapolku) {
+        yksiNappiMitattu = true;
+        vaite(!onJatka,
+              'luukku ' + paiva + ': Tehtava-osiossa on oma «Jatka»-nappi, '
+              + 'vaikka tehtavan oma nappi vie jo eteenpain — lapsi nakee '
+              + 'saman kuittauksen kahdesti');
+      }
     }
 
     /* ⚠️ PALKKI ON KARUSELLIN KEHYKSESSA, EI RUUDUN SISALLA (Marko
@@ -5344,11 +5386,18 @@ function koeAjo() {
       document.body.appendChild(pys);
       return;
     }
+    /* ⚠️ RUNKO MITATAAN ENNEN `koettu`-PALUUTA. 🔴 Mitattu 9.12.2026:
+       tehtavan jalkeinen tila (Jatko auki, lapsi siella) ehtii useimmissa
+       luukuissa vasta sen jalkeen kun luukku on jo `koettu`, joten taman
+       rivin ALAPUOLELLA koko yhden napin saanto mittautui vain luukusta
+       24 — ja kun luukku 24 muuttui poikkeukseksi, saanto jai ilman
+       yhtaan mittausta. Vaite joka ei mittaudu nayttaa tasan samalta kuin
+       vaite joka pitaa. */
+    ruututilanRunko(paiva);
     if (koettu(paiva) || askel > 60) { setTimeout(valmis, 120); return; }
     /* Luukun 7 loppu mitataan ENNEN ketjua: «Jatka» voittaa sen ketjussa
        heti kun vuoro on tehty. Tama ei kuluta askelta eika ohita mitaan. */
     luukku7Lopetus(paiva);
-    ruututilanRunko(paiva);
     /* ⚠️ RUUTUTILASSA KAVELIJA PAINAA «JATKA» KUTEN LAPSI (P72 kohta 4).
        🔴 TASSA EI OLLUT MITAAN 7.12.2026 ASTI, KOSKA P60:SSA NAKYMA
        SIIRTYI ITSESTAAN. P72 poisti automaattisen siirron — ja kavelija

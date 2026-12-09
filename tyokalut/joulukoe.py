@@ -987,6 +987,16 @@ MUTAATIOT = [
      '  sisus.appendChild(rata);',
      'koe=1&ruudut=1'),
 
+    # 🔴 LUUKUN 24 UMPIKUJA. Ilman lipun laskemista «Hetkinen»-rivi vie
+    #    lapsen Jatko-ruutuun, ja toivepizza lisataan Tehtava-osioon jonka
+    #    han juuri jatti — ilman nappia takaisin. Luukku aukeaa 24.12., eli
+    #    ilman tata mutaatiota vika loytyisi vasta lapsen edesta.
+    ('9.12.2026: luukku 24 vie eteenpain kesken toivepizzan',
+     'kalenteri.js',
+     '      if (ruudut) ruudut.lapsiPainoi = false;',
+     '      void 0;  // lippu jaa paalle',
+     'koe=1&ruudut=1'),
+
     # ⛔ Kahta palkkia ei saa olla yhta aikaa (P73): kahden kappaleen
     #    pitaminen samassa tahdissa on vika jota kukaan ei huomaa ruudulta.
     ('9.12.2026: palkki syntyy kahteen paikkaan yhta aikaa',
