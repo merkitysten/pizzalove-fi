@@ -1063,6 +1063,13 @@ Marko kävi luukun 10 läpi lukukäsikirjoituksessa 9.12. klo 16.55–17.49. Tek
 
 **C. Kuvat (koordinaattori):** uusi päiväkuva (uusi Poksi, Basso lyhdyn kanssa P81, kokki tiukka mutta ei ilkeä P84, robotti linjastolla, kalapizzapinot, laatikot jonossa) ja jälkeen-kuva (laatikot kansi kiinni pizzojensa ympärillä, robotin päässä punainen valo, kalapizzapinot). Värityskuva jälkeen-kuvasta (P84).
 
+### P88 (9.12.2026 klo 18.25): lyhdyn rivi ei toistu samana (tarkentaa P81 kohtaa 2)
+
+Marko 18.22: «Tämä nyt toistuu liikaa aivan samana replana jaksoissa: Basson lyhty lämpeni hieman.» Luukuissa 8 ja 9 rivi on jo äänitetty, joten ne jäävät ennalleen.
+1. **Jokaisessa luukussa lyhdyn hetki kuvataan eri sanoin**, ja kuvauksen pitää sopia juuri siihen kohtaukseen. Luukku 10: «Sama lämpö tuntui hetken Basson lyhdyssäkin.» (jatkaa laatikoiden lämpöä). Luukku 11: «Lyhdyn liekki nousi hetkeksi korkeammalle Basson kädessä.»
+2. **Kaikissa luukuissa lyhty ei reagoi.** Rivi tulee vain silloin, kun joku todella jakaa tai antaa, eikä se ole luukun pakollinen osa.
+3. Koordinaattori tarkistaa luukut 12–24 tätä vasten, kun ne käydään läpi.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
