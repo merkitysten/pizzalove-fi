@@ -1083,6 +1083,25 @@ Marko 23.31: «Juu siirretään se sinne alas. Kokeillaan sitä.»
 5. **Lisätty 9.12. klo 23.40: tarinan loppuosan ruudussa (`ruutu--jatko`) on kuva.** Marko 23.38 (luukku 10, iPhone, ruututila, Tekstit pois): «Tästä viimeisestä tarinasta puuttuu kuva.» Mitattu: jatko-ruudussa on 0 kuvaa; jälkeen-kuva näkyy vain hetken siirtymänä («Katso mitä tapahtui»), joten kun tekstit ovat pois, ruutu on tyhjä ja näkyy pelkkä palkki. Jatko-ruudun ylimpänä on luukun jälkeen-kuva (`luukku-NN-jalkeen.webp`) samalla tavalla kuin alku-ruudussa päiväkuva; jos jälkeen-kuvaa ei ole, päiväkuva. Koskee kaikkia luukkuja. Testiin: jokainen ruutu Tekstit pois -tilassa näyttää kuvan tai tehtävän, ei koskaan pelkkää palkkia.
 4. **Testi:** 360 × 640, 390 × 664 ja 390 × 844 ruututilassa, jokaisessa ruudussa luukuissa 1–10: palkki näkyy, on pisteiden yläpuolella, ei peitä tehtävän nappeja eikä jää X:n alle. Linkki Markolle puhelimella testattavaksi.
 
+### P90 (10.12.2026 klo 00.21): luukku 10 puhelintestin jälkeen: tehtävän järjestys, pizza laatikkoon, tehty tehtävä tiivistyy, kuvat uusiksi
+
+Marko testasi luukun 10 iPhonella 10.12. klo 0.10–0.18 (luukku on jo julkinen). Marko 00.21: «tee» kaikkiin alla oleviin.
+
+**A. Tehtävä (Code), luukku 10:**
+1. **Järjestys ylhäältä alas:** puhekupla + laatikko → pizzapohja → täytenapit → lasku ja numeronapit. Toive on ensimmäinen asia, jonka lapsi näkee ilman vieritystä. Marko: «Pitäisikö tuo toivekuva olla ylinnä? Nyt kuvaa joutuu scrollaamaan paljon.»
+2. **Täytenapit tiiviiksi:** vain täytteen kuva ja arvo, ei nimeä, viisi nappia rivissä (2 riviä). Kosketusalue vähintään 44 px. Koskee VAIN luukun 10 tehtävää, ellei Code mittaa, että sama nappirivi on yhteinen; silloin muutos vain tämän tehtävän luokalla.
+3. **Lasku isommaksi ja irti pizzasta:** symbolit ja numerot samaa kokoa kuin numeronapit, ja reilu väli pizzaan. Marko: «symbolikieli on nyt tosi pienellä … ja liian lähellä pizzaa».
+4. **Oikean vastauksen jälkeen pizza liukuu laatikon pohjalle** ja jää näkyviin avoimeen laatikkoon (laatikkokuvissa on tyhjä pohja); vasta sitten seuraava laatikko. Marko: «Sehän voisi mennä ja se olisi kiva lisä.»
+5. **Loppunäkymä: kolme avointa laatikkoa, kussakin oma pizza, arvo alla** (10, 6, 8). Korvaa pelkät pizzat. Ei kalapizzoja (P87 B kohta 5).
+6. **Tehty tehtävä tiivistyy yhdeksi riviksi** («Kuuntelit laatikoiden toiveet.») kun lapsi painaa Jatka ja tarina jatkuu, vieritettävässä näkymässä. Marko: «Miksi koukkukysymysten kohdalla tulee vielä uudelleen nuo pizzat kuvaan?» Syy: tehty tehtävä jäi tarinan väliin, ja Tekstit pois -tilassa se oli ainoa asia jälkeen-kuvan ja värityskuvan välissä. Selvitä, koskeeko sama muita luukkuja; jos koskee, sama tiivistys kaikkiin.
+7. **Testi** 360 × 640 ja 390 × 664, vieritettävä ja ruututila, Tekstit päällä ja pois: kupla näkyy ilman vieritystä tehtävän alkaessa, pizza jää laatikkoon, loppunäkymässä kolme laatikkoa pizzoineen, koukkujen kohdalla ei pizzoja.
+
+**B. Kuvat (koordinaattori):** `luukku-10.webp` ja `luukku-10-jalkeen.webp` uudelleen. Marko: «Poksi ei näytä itseltään. Se ei ole söpö ja siltä puuttuu se sen sydän tuntomerkki. Bassokin on vähän oudon näköinen. Housut on siniset … Jälkeen kuvassa lyhty ei hohda.»
+1. Poksi kuten luukuissa 7–9: pyöreä, söpö, vaaleanpunainen sydän poskessa.
+2. Basso kuten luukuissa 7–9: housut vaalean turkoosin ja valkoisen raidalliset.
+3. Lyhty: päiväkuvassa hehku kuten luukussa 9; jälkeen-kuvassa selvästi kirkkaampi kuin päiväkuvassa (lämpö tarttuu lyhtyyn).
+4. Värityskuva ja somekuva uudelleen uudesta jälkeen-kuvasta.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
