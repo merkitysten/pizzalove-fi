@@ -1026,6 +1026,19 @@ Marko 9.12. klo 7.22: «Riittävätkö sienet?» Kyllä/Ei-nappien yllä kuulost
 4. **Sama periaate jatkossa:** kun lapsi vastaa ennen kuin toiminta näyttää vastauksen, kysymys muotoillaan ennusteeksi («Mitä luulet…»), kuten luukuissa 12 ja 21. Kuittaus toistaa vain lapsen oman vastauksen, ei arvioi sitä oikeaksi tai vääräksi (P78).
 5. `kalenteri.js`:n tarkistus `/riittäv/` täsmää yhä uuteen kysymykseen.
 
+### P86 (9.12.2026 klo 7.55): luukun 9 sienitehtävä kahdeksi vaiheeksi, laskut syntyvät lapsen toiminnasta. Code, ensin esikatseluun
+
+Marko 9.12. klo 7.43: «Se sienten vieminen pizzojen päälle on hyvin putkimainen. Eli riittää, että sieniä vain painelee.» Nykyisessä tehtävässä sieni menee automaattisesti ensimmäiselle vajaalle pizzalle, kolmen sienen sääntöä noudattaa koodi eikä lapsi, sääntö ei näy ruudulla, eikä yhtään laskua synny. Marko 7.49: «Pyydä codea tekemään tämä, mutta siten, että se päivittyy ensin jonnekin minun oman linkin taakse, että voin ensin testata sitä ja vasta sen jälkeen julkiseen ajoon.»
+
+0. **Esikatselu ensin.** Uusi tehtävä näkyy vain esikatselulipun takana (Code valitsee lipun samaan tapaan kuin `?ruudut=1`). Code antaa Markolle valmiin puhelinlinkin luukkuun 9 sekä vieritettävässä näkymässä että ruututilassa. **Julkinen luukku 9 pysyy nykyisenä**, kunnes Marko on testannut puhelimella ja hyväksynyt. Hyväksynnän jälkeen uusi tehtävä on oletus ja lippu poistetaan.
+1. **Alku ennallaan:** ennuste «Mitä luulet, riittävätkö sienet kaikille?» ja Kyllä/Ei (P85), ääni `tehtava-09-1`. Lapsi vastaa ennen kuin näkee hyllyn (nykyinen järjestys).
+2. **Vaihe 1, kokki tarkistaa sienet.** Ohjeteksti: «Kokki tarkistaa sienet. Napauta kuivuneet sienet pois hyllyltä.» Hyllyllä 20 sientä, joista 5 kuivunutta (nykyiset paikat ja kuva `luukku-09-kuivunut.webp`). Kuivuneen napautus vie sen pois hyllyltä. Tuoreen napautus tässä vaiheessa: «Tämä sieni on vielä hyvä.», eikä muuta tapahdu. **Lasku rakentuu ruudulle poistojen mukana:** `20`, sitten `20 − 1`, `20 − 2`, … `20 − 5`, ja kun viides kuivunut on poistettu, rivi täydentyy muotoon `20 − 5 = 15`. Rivi jää näkyviin koko tehtävän ajaksi.
+3. **Vaihe 2, sienet pizzoille.** Ohjeteksti: «Ohjeen mukaan jokaiseen pizzaan kolme sientä.» Lapsi valitsee sienen (valittu korostuu) ja sitten pizzan, jolle sieni menee. Veto sieneltä pizzalle saa toimia lisäksi (kosketuksella heti ilman pitoa, P75). **Ei automaattista pizzanvaihtoa eikä «vuorossa»-korostusta:** lapsi päättää järjestyksen. Jos lapsi yrittää neljättä sientä samalle pizzalle, kokki tiuskaisee **«Ohjeen mukaan!»** (tarinasta tuttu repliikki), ja sieni jää hyllylle. Kun kaikilla viidellä pizzalla on kolme sientä, ruudulle syntyy toinen rivi **`15 : 3 = 5`** ensimmäisen alle.
+4. **Kaksi riviä, ei sulkulauseketta.** `(20 − 5) : 3 = 5` ei näy, koska kumpikin rivi vastaa yhtä lapsen tekoa ja sulkulauseke olisi kalenterin nuorimmille liian aikainen. Ei laskuria eikä «jäljellä N» -tekstiä kummassakaan vaiheessa.
+5. **Loppu ennallaan:** «Ne riittivät! Jokainen pizza sai kolme sientä.» ja lapsen oma vastaus («Vastasit kyllä.»), ei oikein/väärin-arviota (P78). Kuittaukseen jäävät valmiit pizzat ja molemmat laskurivit.
+6. **Äänet:** uusi tehtävä **ei soita** nykyistä `tehtava-09-2`:ta («Napauta sientä, niin se menee odottavalle pizzalle»), koska se ei enää pidä paikkaansa. Vaiheiden 1 ja 2 ohjeet äänitetään (aanet/00_Aanitettavat_korjaukset.md), ja siihen asti vaiheet ovat ilman ääntä (P36).
+7. **Testi:** kosketuksella 360 × 640 ja 390 × 664, vieritettävä näkymä ja ruututila. Vartija mittaa: kuivuneen poisto kasvattaa laskua, tuore ei poistu vaiheessa 1, neljäs sieni samalle pizzalle ei mene, `15 : 3 = 5` syntyy vasta viidennen pizzan täyttyessä, julkinen luukku ilman lippua on yhä vanha tehtävä.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
