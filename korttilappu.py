@@ -55,6 +55,10 @@ KIELET = {
     'fr': {'tiedosto': 'cartes-singe-a4.pdf',
            'alatunniste': 'Toutes les cartes aussi en ligne :',
            'qr_teksti': 'Toutes les cartes<br>en ligne'},
+    # 🔵 Marko 9.12.2026: «Todellakin teet» (slovakinkielinen lappu).
+    'sk': {'tiedosto': 'opicie-karty-a4.pdf',
+           'alatunniste': 'Všetky karty aj online:',
+           'qr_teksti': 'Všetky karty<br>online'},
     'fi': {'tiedosto': 'apinakortit-a4.pdf',
            'alatunniste': 'Kaikki kortit myös verkossa:',
            'qr_teksti': 'Kaikki kortit<br>verkossa'},

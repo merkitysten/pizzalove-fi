@@ -270,12 +270,13 @@ PDF = {
     'apinalappu_fi': ('pdf/apinakortit-a4.pdf', 'apinalappu'),
     'apinalappu_de': ('pdf/affenkarten-a4.pdf', 'apinalappu'),
     'apinalappu_fr': ('pdf/cartes-singe-a4.pdf', 'apinalappu'),
+    'apinalappu_sk': ('pdf/opicie-karty-a4.pdf', 'apinalappu'),
 }
 
 # 🔵 Marko 9.12.2026: «Tuo tulostettava apinakorttilappukin pitäisi olla siellä
 # nettisivuilla lautapelin yhteydessä helposti löydettävissä.» Lautapelisivun
 # latauslistaan omien sääntöjen perään. Kieli, jolla lappua ei ole, ei saa riviä.
-APINALAPPU = {'fi': 'apinalappu_fi', 'de': 'apinalappu_de', 'fr': 'apinalappu_fr'}
+APINALAPPU = {'fi': 'apinalappu_fi', 'de': 'apinalappu_de', 'fr': 'apinalappu_fr', 'sk': 'apinalappu_sk'}
 
 # 🔵 Marko 13.11.2026: lautapelille ranskankieliset saannot ja aloitusopas.
 # Kielella, jolla on omat ohjeet, ne ovat latauslistan karjessa; painetun
