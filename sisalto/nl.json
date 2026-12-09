@@ -232,7 +232,7 @@
       "lataa": "Regels om te printen"
     },
     "kokoaminen_otsikko": "Voor je eerste spel",
-    "kokoaminen": "In de speldoos zitten een stickervel en vier dozen die je één keer in elkaar zet. Dat duurt even, en daarna is het spel altijd klaar om te spelen.",
+    "kokoaminen": "Binnen een paar minuten kunnen jullie spelen:",
     "videot": {
       "HE9301owOKI": "De dozen in elkaar zetten",
       "RbLfhUyXHKw": "Stickers op de pionnen",
@@ -316,7 +316,17 @@
     "pelaa_teksti": "Leer de weegschaal van het bordspel online kennen: geef hongerige apen te eten en help Basso met puzzels.",
     "ristiin_otsikko": "Volgende: het Pizza Love®-kaartspel",
     "ristiin_teksti": "Dezelfde pizza’s en toppings als kaartspel: maak een pizza met je toppingkaarten en zeg de berekening hardop. Drie spellen met één stapel kaarten.",
-    "ristiin_saannot": "Regels kaartspel"
+    "ristiin_saannot": "Regels kaartspel",
+    "kokoaminen_pika": [
+      "Plak een toppingsticker op de bovenste pion van elke toren. De andere pionnen hebben geen sticker nodig.",
+      "Zet de dozen in elkaar: plak de ronde stickers op de gemarkeerde plekken in de hoeken van de doos en druk de delen stevig op elkaar.",
+      "Spelen maar!"
+    ],
+    "kokoaminen_myohemmin_otsikko": "Later, als jullie willen",
+    "kokoaminen_myohemmin": [
+      "Plak de rest van de toppingstickers.",
+      "De apenweegschaal en de witte gewichten helpen kinderen de zetten te zien. Om te spelen heb je ze niet nodig."
+    ]
   },
   "toppingten": {
     "title": "Essen 2026 | Pizza Love®",

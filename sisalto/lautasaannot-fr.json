@@ -68,10 +68,9 @@
   "leima_lapsille": "POUR<br>LES<br>ENFANTS",
   "ennen_otsikko": "Avant ta première partie",
   "ennen": [
-    "Prépare les boîtes : colle les petits autocollants ronds double face aux endroits marqués à l’intérieur de chaque boîte, puis ferme bien la boîte.",
-    "Colle les autocollants 1 à 10 sur les poids blancs.",
-    "Colle les autocollants d’ingrédients sur les pions de la même couleur.",
-    "Il y a un pion blanc en plus : colle dessus l’autocollant blanc."
+    "Colle un autocollant d’ingrédient sur le pion du dessus de chaque tour. Les autres pions n’ont pas besoin d’autocollant.",
+    "Monte les boîtes : colle les petits autocollants ronds double face aux endroits marqués dans les coins de la boîte, puis presse bien les pièces ensemble.",
+    "Plus tard, si vous voulez : le reste des autocollants d’ingrédients, les autocollants 1 à 10 sur les poids blancs (pour la balance des singes) et l’autocollant blanc sur le pion en plus."
   ],
   "ennen_video": "Des vidéos montrent comment faire (QR code en haut).",
   "valmistelut_otsikko": "Mise en place",
@@ -272,7 +271,7 @@
     ],
     "valmistelut_otsikko": "MISE EN PLACE",
     "valmistelut": [
-      "Avant la première partie : colle les autocollants sur les pions et prépare les boîtes (voir les règles).",
+      "Avant la première partie : colle un autocollant sur le pion du dessus de chaque tour et monte les boîtes (voir les règles).",
       "Empile les pions de chaque couleur en tours (E), à leur place dans la réserve (F).",
       "Mélange les cartes pizza et pose-en 4 sur le plateau (B). Pose les autres cartes pizza en pioche sur la table.",
       "Mélange les cartes singe (G) et pose-les en pioche sur la table.",

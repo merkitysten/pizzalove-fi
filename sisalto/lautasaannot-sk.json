@@ -68,10 +68,9 @@
   "leima_lapsille": "PRE<br>DETI",
   "ennen_otsikko": "Pred prvou hrou",
   "ennen": [
-    "Pripravte krabice: na vyznačené miesta vo vnútri krabice nalepte malé okrúhle obojstranné nálepky a krabicu pevne zatvorte.",
-    "Na biele závažia nalepte nálepky 1–10.",
-    "Nálepky prísad nalepte na figúrky rovnakej farby.",
-    "Jedna biela figúrka je navyše: nalepte na ňu bielu nálepku."
+    "Na vrchnú figúrku každej veže nalepte nálepku prísady. Ostatné figúrky nálepku nepotrebujú.",
+    "Poskladajte krabice: malé okrúhle obojstranné nálepky nalepte na vyznačené miesta v rohoch krabice a diely pevne stlačte k sebe.",
+    "Neskôr, ak chcete: zvyšné nálepky prísad, nálepky 1–10 na biele závažia (pre opičiu váhu) a bielu nálepku na náhradnú figúrku."
   ],
   "ennen_video": "Videá ukazujú, ako na to (QR kód hore).",
   "valmistelut_otsikko": "Príprava hry",
@@ -280,7 +279,7 @@
     ],
     "valmistelut_otsikko": "PRÍPRAVA HRY",
     "valmistelut": [
-      "Pred prvou hrou: nalepte nálepky na figúrky a pripravte krabice (pozri pravidlá).",
+      "Pred prvou hrou: nalepte nálepku na vrchnú figúrku každej veže a poskladajte krabice (pozri pravidlá).",
       "Figúrky každej farby naskladajte do veží (E) na ich miesto v sklade (F).",
       "Zamiešajte karty pízz a 4 položte na herný plán (B). Ostatné karty pízz položte ako balíček na stôl.",
       "Zamiešajte opičie karty (G) a položte ich ako balíček na stôl.",

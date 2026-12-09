@@ -232,7 +232,7 @@
       "lataa": "Reglas para imprimir"
     },
     "kokoaminen_otsikko": "Antes de la primera partida",
-    "kokoaminen": "En la caja hay una hoja de pegatinas y cuatro cajas que se montan una sola vez. Lleva un momento y, después, el juego siempre está listo para jugar.",
+    "kokoaminen": "Podéis empezar a jugar en pocos minutos:",
     "videot": {
       "HE9301owOKI": "Montar las cajas",
       "RbLfhUyXHKw": "Pegatinas en las fichas",
@@ -316,7 +316,17 @@
     "pelaa_teksti": "Conoce en línea la balanza del juego de mesa: da de comer a monos hambrientos y ayuda a Basso a resolver acertijos.",
     "ristiin_otsikko": "Siguiente: el juego de cartas Pizza Love®",
     "ristiin_teksti": "Las mismas pizzas e ingredientes en un juego de cartas: prepara una pizza con tus cartas de ingrediente y di el cálculo en voz alta. Tres juegos con una sola baraja.",
-    "ristiin_saannot": "Reglas del juego de cartas"
+    "ristiin_saannot": "Reglas del juego de cartas",
+    "kokoaminen_pika": [
+      "Pega una pegatina de ingrediente en la ficha de arriba de cada torre. Las demás fichas no necesitan pegatina.",
+      "Monta las cajas: pega las pegatinas redondas en los puntos marcados de las esquinas de la caja y aprieta bien las piezas.",
+      "¡A jugar!"
+    ],
+    "kokoaminen_myohemmin_otsikko": "Más adelante, si queréis",
+    "kokoaminen_myohemmin": [
+      "Pegad el resto de las pegatinas de ingredientes.",
+      "La balanza del mono y las pesas blancas ayudan a los niños a ver los movimientos. No hacen falta para jugar."
+    ]
   },
   "toppingten": {
     "title": "Essen 2026 | Pizza Love®",

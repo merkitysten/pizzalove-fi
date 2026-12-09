@@ -232,7 +232,7 @@
       "lataa": "Regeln zum Ausdrucken"
     },
     "kokoaminen_otsikko": "Vor dem ersten Spiel",
-    "kokoaminen": "In der Schachtel sind ein Stickerbogen und vier Boxen, die einmal zusammengebaut werden. Das dauert einen Moment – danach ist das Spiel immer startklar.",
+    "kokoaminen": "In wenigen Minuten könnt ihr loslegen:",
     "videot": {
       "HE9301owOKI": "Die Boxen zusammenbauen",
       "RbLfhUyXHKw": "Sticker auf die Spielsteine",
@@ -321,7 +321,17 @@
     "pelaa_teksti": "Lerne die Waage des Brettspiels online kennen: Füttere hungrige Affen und hilf Basso bei Rätseln.",
     "ristiin_otsikko": "Als Nächstes: das Pizza Love® Kartenspiel",
     "ristiin_teksti": "Dieselben Pizzas und Beläge als Kartenspiel: Bereite eine Pizza mit deinen Belagkarten zu und sage die Rechnung laut. Drei Spiele mit einem Kartenstapel.",
-    "ristiin_saannot": "Regeln des Kartenspiels"
+    "ristiin_saannot": "Regeln des Kartenspiels",
+    "kokoaminen_pika": [
+      "Klebe auf den obersten Spielstein jedes Turms einen Belag-Sticker. Die anderen Spielsteine brauchen keinen Sticker.",
+      "Baue die Boxen zusammen: Klebe die runden Sticker auf die markierten Stellen in den Ecken der Box und drücke die Teile fest zusammen.",
+      "Los geht’s!"
+    ],
+    "kokoaminen_myohemmin_otsikko": "Später, wenn ihr wollt",
+    "kokoaminen_myohemmin": [
+      "Klebt die übrigen Belag-Sticker auf.",
+      "Die Affenwaage und die weißen Gewichte helfen Kindern, die Züge zu verstehen. Zum Spielen braucht man sie nicht."
+    ]
   },
   "toppingten": {
     "title": "Essen 2026 | Pizza Love®",

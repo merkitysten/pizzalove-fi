@@ -232,7 +232,7 @@
       "lataa": "Pravidlá na vytlačenie"
     },
     "kokoaminen_otsikko": "Pred prvou hrou",
-    "kokoaminen": "V krabici je hárok nálepiek a štyri krabičky, ktoré sa poskladajú raz. Zaberie to chvíľku a potom je hra vždy pripravená.",
+    "kokoaminen": "Hrať môžete začať už o pár minút:",
     "videot": {
       "HE9301owOKI": "Skladanie krabičiek",
       "RbLfhUyXHKw": "Nálepky na figúrky",
@@ -274,7 +274,7 @@
     "vaiheet": [
       {
         "otsikko": "Hod kockou a posúvanie figúrok",
-        "html": "<p>Začína hráč, ktorý naposledy jedol pizzu, a hodí kockou. Kocka určuje, koľko figúrok sa presunie medzi skladom a linkou. Figúrky rovnakej farby sa vždy presúvajú ako jedna veža. Ak nenájdete ťah, ostatní vám môžu pomôcť. Ak ho niekto nájde, urobí sa. Ak nikto, váš ťah končí.</p><p class=\"pieni\">Opičia váha a závažia pomáhajú deťom predstaviť si ťahy. <b>Nemusia sa používať.</b></p>"
+        "html": "<p>Začína hráč, ktorý naposledy jedol pizzu, a hodí kockou. Kocka určuje, koľko figúrok sa presunie medzi skladom a linkou. Figúrky rovnakej farby sa vždy presúvajú ako jedna veža. Ak nenájdete presun, ostatní vám môžu pomôcť. Ak ho niekto nájde, urobí sa. Ak nikto, váš ťah končí.</p><p class=\"pieni\">Opičia váha a závažia pomáhajú deťom predstaviť si presuny. <b>Nemusia sa používať.</b></p>"
       },
       {
         "otsikko": "Príprava pizze",
@@ -321,7 +321,17 @@
     "pelaa_teksti": "Spoznajte váhu zo stolovej hry online: kŕmte hladné opice a pomôžte Bassovi riešiť hádanky.",
     "ristiin_otsikko": "Ďalej: kartová hra Pizza Love®",
     "ristiin_teksti": "Tie isté pizze a prísady ako kartová hra: pripravte pizzu z kariet prísad a výpočet povedzte nahlas. Tri hry s jedným balíčkom.",
-    "ristiin_saannot": "Pravidlá kartovej hry"
+    "ristiin_saannot": "Pravidlá kartovej hry",
+    "kokoaminen_pika": [
+      "Na vrchnú figúrku každej veže nalepte nálepku prísady. Ostatné figúrky nálepku nepotrebujú.",
+      "Poskladajte krabice: okrúhle nálepky nalepte na vyznačené miesta v rohoch krabice a diely pevne stlačte k sebe.",
+      "Hrajte!"
+    ],
+    "kokoaminen_myohemmin_otsikko": "Neskôr, ak chcete",
+    "kokoaminen_myohemmin": [
+      "Nalepte zvyšné nálepky prísad.",
+      "Opičia váha a biele závažia pomáhajú deťom predstaviť si presuny. Na hranie ich nepotrebujete."
+    ]
   },
   "toppingten": {
     "title": "Essen 2026 | Pizza Love®",

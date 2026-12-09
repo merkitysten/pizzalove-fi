@@ -232,7 +232,7 @@
       "lataa": "Règles à imprimer"
     },
     "kokoaminen_otsikko": "Avant ta première partie",
-    "kokoaminen": "La boîte de jeu contient une planche d’autocollants et quatre boîtes à pizza à monter une seule fois. Cela prend un moment, et ensuite le jeu est toujours prêt.",
+    "kokoaminen": "Vous pouvez commencer à jouer en quelques minutes :",
     "videot": {
       "HE9301owOKI": "Monter les boîtes à pizza",
       "RbLfhUyXHKw": "Les autocollants sur les pions",
@@ -321,7 +321,17 @@
     "pelaa_teksti": "Découvre en ligne la balance du jeu de plateau : nourris des singes affamés et aide Basso à résoudre des énigmes.",
     "ristiin_otsikko": "Ensuite : le jeu de cartes Pizza Love®",
     "ristiin_teksti": "Les mêmes pizzas et les mêmes ingrédients en jeu de cartes : prépare une pizza avec tes cartes ingrédient et dis le calcul à voix haute. Trois jeux avec un seul paquet.",
-    "ristiin_saannot": "Règles du jeu de cartes"
+    "ristiin_saannot": "Règles du jeu de cartes",
+    "kokoaminen_pika": [
+      "Colle un autocollant d’ingrédient sur le pion du dessus de chaque tour. Les autres pions n’ont pas besoin d’autocollant.",
+      "Monte les boîtes : colle les autocollants ronds aux endroits marqués dans les coins de la boîte et presse bien les pièces ensemble.",
+      "À vous de jouer !"
+    ],
+    "kokoaminen_myohemmin_otsikko": "Plus tard, si vous voulez",
+    "kokoaminen_myohemmin": [
+      "Collez le reste des autocollants d’ingrédients.",
+      "La balance des singes et les poids blancs aident les enfants à visualiser les déplacements. Ils ne sont pas nécessaires pour jouer."
+    ]
   },
   "toppingten": {
     "title": "Essen 2026 | Pizza Love®",
