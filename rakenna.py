@@ -266,7 +266,16 @@ PDF = {
     'lauta_opas_de': ('pdf/pizza-love-brettspiel-startanleitung-de.pdf', 'lauta_opas'),
     'lauta_apinat_de': ('pdf/pizza-love-brettspiel-hungrige-affen-de.pdf', 'lauta_apinat'),
     'lauta_salatut_de': ('pdf/pizza-love-brettspiel-geheime-pizzas-de.pdf', 'lauta_salatut'),
+    # Tulostettava apinakorttilappu laatikkoon (`korttilappu.py`).
+    'apinalappu_fi': ('pdf/apinakortit-a4.pdf', 'apinalappu'),
+    'apinalappu_de': ('pdf/affenkarten-a4.pdf', 'apinalappu'),
+    'apinalappu_fr': ('pdf/cartes-singe-a4.pdf', 'apinalappu'),
 }
+
+# 🔵 Marko 9.12.2026: «Tuo tulostettava apinakorttilappukin pitäisi olla siellä
+# nettisivuilla lautapelin yhteydessä helposti löydettävissä.» Lautapelisivun
+# latauslistaan omien sääntöjen perään. Kieli, jolla lappua ei ole, ei saa riviä.
+APINALAPPU = {'fi': 'apinalappu_fi', 'de': 'apinalappu_de', 'fr': 'apinalappu_fr'}
 
 # 🔵 Marko 13.11.2026: lautapelille ranskankieliset saannot ja aloitusopas.
 # Kielella, jolla on omat ohjeet, ne ovat latauslistan karjessa; painetun
@@ -286,7 +295,10 @@ def lauta_lataukset(lang):
         if a not in omat:
             print('⚠️  %s puuttuu – aja: python3 lautasaannot.py %s' % (PDF[a][0], lang))
     vakio = ['peruspeli', 'apinat', 'salatut']
-    return omat + (vakio if omat else ['pikaohje'] + vakio)
+    lappu = [APINALAPPU[lang]] if lang in APINALAPPU else []
+    if omat:
+        return omat + lappu + vakio
+    return ['pikaohje'] + vakio + lappu
 
 
 def lue(kieli):
@@ -1540,7 +1552,7 @@ def lautapeli(t, kaikki):
        e(s['muodot_otsikko']), e(s['muodot_ingressi']), muodot,
        VAAKA_W, VAAKA_H, e(s['pelaa_otsikko']), e(s['pelaa_teksti']), lang, e(t['ui']['nav_pelaa']),
        e(s['lataa_otsikko']), e(s['lataa_teksti']),
-       lataukset(lauta_lataukset(lang), dict(s['lataukset'], **{a: s['lataukset'][PDF[a][1]] for a in LAUTA_OMAT.get(lang, [])}), PDF, lang),
+       lataukset(lauta_lataukset(lang), dict(s['lataukset'], **{a: s['lataukset'][PDF[a][1]] for a in LAUTA_OMAT.get(lang, []) + [APINALAPPU.get(lang)] if a}), PDF, lang),
        ukk(t, 'lauta') + ristiinmyynti(t, 'korttipeli', 'lautapelisivu'))
     return kehys(t, kaikki, 'lautapeli', s['title'], s['kuvaus'], runko)
 
