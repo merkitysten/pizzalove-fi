@@ -113,17 +113,57 @@ console.log(norsuQrSvg(%r, { reunus: 4 }));
 """
 
 
+# Mac: osascript + Chrome kuten ennen. Muualla (Linux, pilvi): Node + Playwrightin
+# Chromium, kuten lautasaannot.py. Ratkaisu on se, loytyyko osascript.
+MAC = shutil.which('osascript') is not None and os.path.exists(CHROME)
+NODE_QR = ("const fs = require('fs'), vm = require('vm');"
+           "vm.runInThisContext(fs.readFileSync(process.argv[1], 'utf8'));"
+           "console.log(norsuQrSvg(process.argv[2], { reunus: 4 }));")
+
+
+# Ilman Macia Helvetica Neue ja DIN Alternate puuttuvat. Lahin vastine: Nimbus Sans
+# (Helvetican mittainen) ja viirin iskulauseeseen repon oma D-DIN, sama kuin
+# saantojen viirissa (lautasaannot.py).
+LINUX_KIRJASIMET = ("@font-face { font-family: 'DIN Alternate'; font-weight: 700; "
+                    "src: url('julkinen/play/fontit/d-din-condensed-700.woff2') }")
+
+
+def tulosta_pdf(html_polku, pdf_polku):
+    if MAC:
+        with chromeprofiilit.ajo() as profiili:
+            subprocess.run([CHROME, '--headless', '--disable-gpu', *profiili,
+                            '--no-pdf-header-footer', '--print-to-pdf=' + pdf_polku,
+                            'file://' + html_polku], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return
+    from playwright.sync_api import sync_playwright
+    from korttisaannot import avaa_selain   # yksi lahde selaimen valinnalle
+    with sync_playwright() as p:
+        b = avaa_selain(p)
+        sivu = b.new_page()
+        sivu.goto('file://' + html_polku, wait_until='load')
+        sivu.evaluate('document.fonts.ready')
+        sivu.pdf(path=pdf_polku, prefer_css_page_size=True, print_background=True)
+        b.close()
+
+
 def qr_svg(osoite):
     """QR repon omalla koodaajalla (`julkinen/play/qr.js`) — ei ulkopuolista
     palvelua. Valmis kuva olisi tiedosto jota kukaan ei ole mitannut.
 
     ⚠️ JXA:n console.log kirjoittaa STDERRIIN, ei stdoutiin."""
-    ajuri = os.path.join(TANNE, '.qr-aja.js')
-    with open(ajuri, 'w') as f:
-        f.write(QR_AJURI % (QRJS, osoite))
-    ulos = subprocess.run(['osascript', '-l', 'JavaScript', ajuri],
-                          capture_output=True, text=True)
-    os.unlink(ajuri)
+    if not MAC:
+        # 🔵 Marko 9.12.2026: lappu myos ilman Macia (pilvi). Sama koodaaja
+        # (julkinen/play/qr.js) Nodella; tulos tavulleen sama SVG.
+        ulos = subprocess.run(['node', '-e', NODE_QR, QRJS, osoite],
+                              capture_output=True, text=True)
+    else:
+        ajuri = os.path.join(TANNE, '.qr-aja.js')
+        with open(ajuri, 'w') as f:
+            f.write(QR_AJURI % (QRJS, osoite))
+        ulos = subprocess.run(['osascript', '-l', 'JavaScript', ajuri],
+                              capture_output=True, text=True)
+        os.unlink(ajuri)
     for virta in (ulos.stdout, ulos.stderr):
         if virta.strip().startswith('<svg'):
             return virta.strip()
@@ -179,7 +219,8 @@ def sivu_html(kieli, lahde, osoite):
   @page {{ size: A4; margin: 0 }}
   * {{ box-sizing: border-box; margin: 0; padding: 0 }}
   html, body {{ width: 210mm; height: 297mm }}
-  body {{ font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  {linux_kirjasimet}
+  body {{ font-family: 'Helvetica Neue', Helvetica, 'Nimbus Sans', Arial, sans-serif;
           color: {musta}; background: #fff; padding: 11mm 12mm 9mm;
           -webkit-print-color-adjust: exact; print-color-adjust: exact }}
   header {{ display: flex; align-items: flex-start; gap: 6mm;
@@ -234,7 +275,8 @@ def sivu_html(kieli, lahde, osoite):
                   yleista=e(a['yleista']), kortit=kortit(a),
                   osoite=osoite.replace('https://', ''),
                   qr=qr_svg(osoite), qrmm=QR_MM, kieli=kieli,
-                  qr_teksti=k['qr_teksti'], alatunniste=e(k['alatunniste']))
+                  qr_teksti=k['qr_teksti'], alatunniste=e(k['alatunniste']),
+                  linux_kirjasimet='' if MAC else LINUX_KIRJASIMET)
 
 
 SIVU_AJURI = """ObjC.import('Quartz'); ObjC.import('AppKit');
@@ -276,10 +318,16 @@ def qr_lukukoe(pdf, osoite):
     try:
         png = os.path.join(tyo, 'sivu.png')
         ajuri = os.path.join(tyo, 'sivu.js')
-        with open(ajuri, 'w') as f:
-            f.write(SIVU_AJURI % (pdf, png))
-        subprocess.run(['osascript', '-l', 'JavaScript', ajuri],
-                       capture_output=True, text=True)
+        if MAC:
+            with open(ajuri, 'w') as f:
+                f.write(SIVU_AJURI % (pdf, png))
+            subprocess.run(['osascript', '-l', 'JavaScript', ajuri],
+                           capture_output=True, text=True)
+        else:
+            import pymupdf      # sama 1654 x 2339 px kuin Macin Quartz
+            d = pymupdf.open(pdf)
+            s = d[0].rect
+            d[0].get_pixmap(matrix=pymupdf.Matrix(1654 / s.width, 2339 / s.height)).save(png)
         if not os.path.exists(png):
             print('QR-lukukoe: sivua ei saatu kuvaksi — EI MITATTAVISSA')
             return None
@@ -287,13 +335,24 @@ def qr_lukukoe(pdf, osoite):
         sivu = os.path.join(tyo, 'lue.html')
         with open(sivu, 'w') as f:
             f.write(LUKU_SIVU)
-        with chromeprofiilit.ajo() as profiili:
-            ulos = subprocess.run(
-                [CHROME, '--headless', '--disable-gpu', *profiili,
-                 '--allow-file-access-from-files',
-                 '--virtual-time-budget=6000', '--dump-dom', 'file://' + sivu],
-                capture_output=True, text=True)
-        osuma = re.search(r'TULOS (\{.*?\})', ulos.stdout)
+        if MAC:
+            with chromeprofiilit.ajo() as profiili:
+                ulos = subprocess.run(
+                    [CHROME, '--headless', '--disable-gpu', *profiili,
+                     '--allow-file-access-from-files',
+                     '--virtual-time-budget=6000', '--dump-dom', 'file://' + sivu],
+                    capture_output=True, text=True).stdout
+        else:
+            from playwright.sync_api import sync_playwright
+            from korttisaannot import avaa_selain
+            with sync_playwright() as p:
+                b = avaa_selain(p)
+                s = b.new_page()
+                s.goto('file://' + sivu)
+                s.wait_for_function("document.title.indexOf('TULOS') === 0", timeout=15000)
+                ulos = '<title>%s</title>' % s.title()
+                b.close()
+        osuma = re.search(r'TULOS (\{.*?\})', ulos)
         if not osuma:
             print('QR-lukukoe: lukijalta ei tullut tulosta — EI MITATTAVISSA')
             return None
@@ -324,11 +383,7 @@ def tee(kieli):
     lahde, kohde, sivu, osoite = polut(kieli)
     with open(sivu, 'w', encoding='utf-8') as f:
         f.write(valimerkit(kieli, sivu_html(kieli, lahde, osoite)))
-    with chromeprofiilit.ajo() as profiili:
-        subprocess.run([CHROME, '--headless', '--disable-gpu', *profiili,
-                        '--no-pdf-header-footer', '--print-to-pdf=' + kohde,
-                        'file://' + sivu], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    tulosta_pdf(sivu, kohde)
     os.unlink(sivu)
     if not qr_koko_koe():
         return 1
