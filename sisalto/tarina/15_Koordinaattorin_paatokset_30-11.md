@@ -1073,6 +1073,15 @@ Marko 18.22: «Tämä nyt toistuu liikaa aivan samana replana jaksoissa: Basson 
 2. **Kaikissa luukuissa lyhty ei reagoi.** Rivi tulee vain silloin, kun joku todella jakaa tai antaa, eikä se ole luukun pakollinen osa.
 3. Koordinaattori tarkistaa luukut 12–24 tätä vasten, kun ne käydään läpi.
 
+### P89 (9.12.2026 klo 23.31): ruututilan soitinpalkki kehyksen alareunaan, pisteiden yläpuolelle
+
+Marko testasi luukkua 10 iPhonella ruututilassa: soitinpalkki (tauko, kelausura, aika, Ääni, Teksti) on kehyksen yläreunassa kuvan yläpuolella, ja sulkemisen X peittää Teksti-napin. Palkki siirrettiin sinne Coden korjauksessa c07f73c (9.12. klo 15.14), jotta se näkyy kaikissa ruuduissa; muutos tuli sivulle vasta 23.20, koska julkaisu oli kaatunut 16.50 alkaen.
+Marko 23.31: «Juu siirretään se sinne alas. Kokeillaan sitä.»
+1. **Ruututilassa palkki on kehyksen alareunassa**, ruutupisteiden yläpuolella, ja näkyy edelleen jokaisessa ruudussa (P73: yksi palkki). Kuva on ruudun ylin asia.
+2. **Mikään ei ole X:n alla.** X ei peitä yhtäkään nappia millään leveydellä 360–430 px.
+3. Vieritettävä näkymä ei muutu.
+4. **Testi:** 360 × 640, 390 × 664 ja 390 × 844 ruututilassa, jokaisessa ruudussa luukuissa 1–10: palkki näkyy, on pisteiden yläpuolella, ei peitä tehtävän nappeja eikä jää X:n alle. Linkki Markolle puhelimella testattavaksi.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
