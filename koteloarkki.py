@@ -647,14 +647,12 @@ def tulosta(html_polku, pdf_polku):
     """Macilla Chrome (virtuaaliaika antaa kirjasimille ja pakkaukselle aikaa),
     muualla Playwright, joka odottaa pakkauksen valmistumista."""
     if os.path.exists(ks.CHROME):
-        with chromeprofiilit.ajo() as profiili:
-            subprocess.run([ks.CHROME, '--headless', '--disable-gpu', *profiili,
-                            '--no-pdf-header-footer',
-                            '--allow-file-access-from-files',
-                            '--virtual-time-budget=10000',
-                            '--print-to-pdf=' + pdf_polku, 'file://' + html_polku],
-                           check=True, stdout=subprocess.DEVNULL,
-                           stderr=subprocess.DEVNULL)
+        # ⛔ EI `check=True`: Chrome 158 poistuu rc=2:lla MYOS onnistuessaan
+        # (mitattu 9.12.2026, ks. chromeprofiilit.py:n alku). Tulos luetaan PDF:sta.
+        chromeprofiilit.tulosta_pdf(ks.CHROME, ['--no-pdf-header-footer',
+                                                '--allow-file-access-from-files',
+                                                '--virtual-time-budget=10000',
+                                                'file://' + html_polku], pdf_polku)
         return
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:

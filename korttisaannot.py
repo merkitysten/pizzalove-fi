@@ -1407,11 +1407,10 @@ def tee(kieli):
         f.write(sivu_html(kieli, lahde))
     # ⚠️ Sivu tarjoillaan REPON JUURESTA, koska kuvapolut (`julkinen/kuvat/`)
     # ratkeavat sivuun nahden — sama ansa kuin `norsulaattakoe`ssa.
-    with chromeprofiilit.ajo() as profiili:
-        subprocess.run([CHROME, '--headless', '--disable-gpu', *profiili,
-                        '--no-pdf-header-footer', '--print-to-pdf=' + kohde,
-                        'file://' + sivu], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # ⛔ EI `check=True`: Chrome 158 poistuu rc=2:lla MYOS onnistuessaan
+    # (mitattu 9.12.2026, ks. chromeprofiilit.py:n alku). Tulos luetaan PDF:sta.
+    chromeprofiilit.tulosta_pdf(CHROME, ['--no-pdf-header-footer',
+                                         'file://' + sivu], kohde)
     os.unlink(sivu)
     if not qr_koko_koe(qr_svg(KIELET[kieli]['osoite'])):
         return 1

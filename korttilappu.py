@@ -134,11 +134,10 @@ LINUX_KIRJASIMET = ("@font-face { font-family: 'DIN Alternate'; font-weight: 700
 
 def tulosta_pdf(html_polku, pdf_polku):
     if MAC:
-        with chromeprofiilit.ajo() as profiili:
-            subprocess.run([CHROME, '--headless', '--disable-gpu', *profiili,
-                            '--no-pdf-header-footer', '--print-to-pdf=' + pdf_polku,
-                            'file://' + html_polku], check=True,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # ⛔ EI `check=True`: Chrome 158 poistuu rc=2:lla MYOS onnistuessaan
+        # (mitattu 9.12.2026, ks. chromeprofiilit.py:n alku). Tulos luetaan PDF:sta.
+        chromeprofiilit.tulosta_pdf(CHROME, ['--no-pdf-header-footer',
+                                             'file://' + html_polku], pdf_polku)
         return
     from playwright.sync_api import sync_playwright
     from korttisaannot import avaa_selain   # yksi lahde selaimen valinnalle
