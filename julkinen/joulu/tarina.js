@@ -843,6 +843,11 @@ window.TARINA = {
       "kuivunut": "Tämä sieni on kuivunut. Sitä ei voi käyttää.",
       "kesken": "Napauta seuraavaa sientä.",
       "kysymys": "Mitä luulet, riittävätkö sienet kaikille?",
+      "vaihe1": "Kokki tarkistaa sienet. Napauta kuivuneet sienet pois hyllyltä.",
+      "vaihe2": "Ohjeen mukaan jokaiseen pizzaan kolme sientä.",
+      "tuore": "Tämä sieni on vielä hyvä.",
+      "liikaa": "Ohjeen mukaan!",
+      "valitseSieni": "Valitse ensin sieni hyllyltä.",
       "valmis": "Ne riittivät! Jokainen pizza sai kolme sientä."
      },
      "kuittaus": "Jaoit sienet odottaville pizzoille.",

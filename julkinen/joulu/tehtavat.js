@@ -51,6 +51,24 @@ function arpa(siemen) {
   return ((x % 233280) / 233280);
 }
 
+/* ⚠️ ESIKATSELULIPPU, EI KEHITTÄJÄTILA (P86 kohta 0, Marko 9.12.2026 klo 7.49:
+   «se päivittyy ensin jonnekin minun oman linkin taakse»). Uusi tehtävä on
+   osoitteessa `?sienet=1`, ja julkinen luukku pysyy sillä aikaa ennallaan.
+
+   ⛔ LIPPU EI TARTU LAITTEESEEN, toisin kuin `?ruudut=1`. Jos se
+   muistettaisiin localStoragessa, kerran linkkiä avannut puhelin saisi uuden
+   tehtävän myös ILMAN lippua — ja silloin «julkinen luukku on yhä vanha» ei
+   enää pitäisi paikkaansa sillä laitteella. Esikatselu kestää päiviä, ei
+   kalenterin loppuun, joten linkki saa olla pidempi.
+   ⚠️ SAMA `par`-OLIO KUIN `paivat.js`:ssä: kävelijä korvaa sen `get`in, eikä
+   tämä lippu saa jäädä korvauksen ulkopuolelle. */
+function esikatselu(nimi) {
+  try {
+    var p = window.JOULUPAIVA && window.JOULUPAIVA.par;
+    return !!p && p.get(nimi) === '1';
+  } catch (x) { return false; }
+}
+
 function tayteKuva(t, koko) {
   if (t.kuva) {
     var k = e('img', 'tayte__kuva');
@@ -2849,6 +2867,15 @@ TEHTAVAT.toive = function (paikka, o, luukku, valmis, apu) {
    kupu, kuivunut ryppyinen. Siksi kuivunut on oma kuvansa eikä himmennetty
    tuore — himmennys olisi koodilla piirretty ero. */
 TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
+  /* ⚠️ ESIKATSELU MENEE OMAAN FUNKTIOON, EI TÄMÄN HAARAAN (P86 kohta 0).
+     Tämän tehtävän pedagogiikka on PÄINVASTAINEN kuin esikatselun: täällä
+     kuivunut sieni JÄÄ hyllyyn, koska se on ainoa jälki siitä mikä ei
+     riittänyt, eikä ruudulla ole laskua joka kertoisi sen. Yksi funktio
+     kahdella lipulla olisi kaksi tehtävää samassa kirjanpidossa, ja
+     sellaisessa toisen korjaus rikkoo toisen ilman että kukaan huomaa. */
+  if (esikatselu('sienet')) {
+    return TEHTAVAT.sienetVaiheet(paikka, o, luukku, valmis, apu);
+  }
   var PER = o.perPizza || 3;
   var kuivuneet = o.kuivuneet || [];
   var maara = o.sienia || 20;
@@ -3002,6 +3029,354 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
     });
     paikka.appendChild(valinnat);
     kerro(palaute, o.vastaukset.kysymys || '');
+    ohje();
+  } else {
+    kaynnista();
+  }
+};
+
+/* ------------------------------- 9b · sienet kahdessa vaiheessa (P86) */
+/* ⚠️ ESIKATSELU: tähän pääsee vain `?sienet=1`-lipulla (ks. `esikatselu`).
+   Marko 9.12.2026 klo 7.43: «Se sienten vieminen pizzojen päälle on hyvin
+   putkimainen. Eli riittää, että sieniä vain painelee.» Vanhassa tehtävässä
+   sieni meni automaattisesti ensimmäiselle vajaalle pizzalle, kolmen sienen
+   sääntöä noudatti koodi eikä lapsi, eikä yhtään laskua syntynyt.
+
+   ⚠️ KAKSI VAIHETTA, KAKSI LASKURIVIÄ, JA KUMPIKIN RIVI VASTAA YHTÄ LAPSEN
+   TEKOA (P86 kohdat 2-4):
+     vaihe 1  kuivuneet pois hyllyltä   →  20 · 20 − 1 · … · 20 − 5 = 15
+     vaihe 2  sienet pizzoille          →  15 : 3 = 5
+   ⛔ EI SULKULAUSEKETTA `(20 − 5) : 3 = 5`: se on kalenterin nuorimmille
+   liian aikainen, eikä se vastaisi kahta eri tekoa vaan yhtä lauseketta.
+   ⛔ EI LASKURIA EIKÄ «jäljellä N» (tämän tiedoston sääntö 2): laskurivi
+   kertoo mitä TAPAHTUI, ei mitä on jäljellä.
+
+   ⚠️ KUIVUNUT SIENI LÄHTEE NYT HYLLYLTÄ, ja vanhan tehtävän kommentti
+   kieltää juuri sen. Kielto oli oikea niin kauan kuin ruudulla ei ollut
+   laskua: kuivuneet sienet olivat se ainoa jälki siitä, mikä ei riittänyt.
+   Nyt rivi `20 − 5 = 15` kertoo sen, ja se jää näkyviin myös kuittaukseen —
+   jälki ei siis katoa, se vaihtoi paikkaa kuvasta tekstiin.
+
+   ⛔ EI AUTOMAATTISTA PIZZANVAIHTOA EIKÄ «vuorossa»-korostusta (P86 kohta 3):
+   lapsi päättää järjestyksen, ja neljäs sieni samalle pizzalle EI mene.
+   Kokin repliikki «Ohjeen mukaan!» on tarinasta tuttu — se toistaa ohjeen
+   eikä arvioi lasta.
+
+   ⚠️ KUVIA EI PIIRRETÄ KOODILLA (P47): kuivunut sieni on `luukku-09-kuivunut.webp`
+   ja tuore `tayte-08`, samat kuvat kuin julkisessa luukussa. */
+TEHTAVAT.sienetVaiheet = function (paikka, o, luukku, valmis, apu) {
+  var PER = o.perPizza || 3;
+  var kuivuneet = o.kuivuneet || [];
+  var maara = o.sienia || 20;
+  var pizzoja = o.pizzoja || 5;
+  var V = o.vastaukset || {};
+  var ohi = false;
+  var vaihe = 0;          // 0 kysymys · 1 kuivuneet pois · 2 sienet pizzoille
+  var vastaus = null;
+  var poistettu = 0;      // kuivuneita pois hyllyltä
+  var tayttyneet = 0;
+  var valittu = null;     // { nappi: <sieni>, nro: n } tai null
+  var palaute = palauteKentta(paikka);
+
+  var tuore = apu.taytteet.filter(function (t) { return t.arvo === (o.tayte || 8); })[0];
+
+  /* ⚠️ OHJEÄÄNEN NIMI JOHDETAAN VAIHEESTA, EI KIRJOITETA KAHTEEN PAIKKAAN.
+     ⛔ EI `tehtava-09-2`:ta (P86 kohta 6): se sanoo «Napauta sientä, niin se
+     menee odottavalle pizzalle», eikä se enää pidä paikkaansa. Vaiheilla on
+     omat nimensä, ja siihen asti kun ne on äänitetty vaiheet ovat hiljaisia
+     (P36: puuttuva tiedosto on hiljaisuus). Alun ennuste soi ennallaan. */
+  function ohje() {
+    if (!apu.soitaOhje) return;
+    apu.soitaOhje(vaihe === 0 ? 'tehtava-09-1' : 'tehtava-09-vaihe' + vaihe);
+  }
+
+  /* ---- laskurivit ----
+     ⚠️ RIVIT JOHDETAAN TILASTA JOKA KERTA, EI KOOTA PALASISTA (sama oppi
+     kuin luukussa 6, P66 kohta 1): jos riviä kasvatettaisiin lisäämällä
+     tekstiä, kaksi kirjanpitoa samasta luvusta ajautuisi erilleen.
+     ⚠️ MIINUS ON U+2212 (−), EI TAVUVIIVA, ja jakomerkki on kaksoispiste
+     välilyönnein — niin se kirjoitetaan esikoulun monisteessa.
+     ⚠️ `sailyta` TULEE VASTA KUN ENSIMMÄINEN RIVI ON VALMIS LAUSE (P86 kohta 5
+     jättää kuittaukseen valmiit pizzat JA molemmat laskurivit). ⛔ Ei heti:
+     jos lapsi ohittaa tehtävän kesken ensimmäisen vaiheen, kuittaukseen jäisi
+     «20 − 2» — keskeneräinen lasku, jota kukaan ei tehnyt loppuun. Tyhjä rivi
+     ei piirry lainkaan (`:empty`). */
+  var lasku = e('div', 'sienilasku');
+  lasku.setAttribute('aria-live', 'polite');
+  var rivi1 = e('div', 'sienilasku__rivi');
+  var rivi2 = e('div', 'sienilasku__rivi');
+  lasku.appendChild(rivi1);
+  lasku.appendChild(rivi2);
+  paikka.appendChild(lasku);
+
+  function piirraLasku() {
+    rivi1.textContent = vaihe === 0 ? ''
+      : poistettu === 0 ? String(maara)
+      : poistettu < kuivuneet.length ? maara + ' − ' + poistettu
+      : maara + ' − ' + poistettu + ' = ' + (maara - poistettu);
+    /* ⚠️ TOINEN RIVI SYNTYY VASTA VIIDENNEN PIZZAN TÄYTTYESSÄ (P86 kohta 3).
+       Ehto on `tayttyneet === pizzoja`, ei «hylly tyhjeni»: lapsi voi jättää
+       sienen valitsematta, ja silloin tyhjä hylly ei vielä tarkoita, että
+       jokainen pizza sai kolme. */
+    rivi2.textContent = tayttyneet === pizzoja
+      ? (maara - poistettu) + ' : ' + PER + ' = ' + pizzoja : '';
+  }
+
+  /* ---- hylly ---- */
+  var hylly = e('div', 'hylly hylly--vaiheet');
+  var sienet = [];
+  for (var i = 0; i < maara; i++) {
+    (function (nro) {
+      var kuivunut = kuivuneet.indexOf(nro) >= 0;
+      var n = e('button', 'sieni' + (kuivunut ? ' sieni--kuivunut' : ''));
+      n.type = 'button';
+      n.setAttribute('aria-label', kuivunut ? 'Kuivunut herkkusieni' : 'Herkkusieni');
+      if (kuivunut) {
+        var kuva = e('img', 'sieni__kuva');
+        kuva.src = 'kuvat/' + (/\.webp$/.test(o.kuivunutkuva || '')
+                               ? o.kuivunutkuva : 'luukku-09-kuivunut.webp');
+        kuva.alt = '';
+        n.appendChild(kuva);
+      } else if (tuore) {
+        n.appendChild(tayteKuva(tuore, 30));
+      }
+      n.addEventListener('click', function () {
+        if (ohi || vaihe === 0) return;
+        /* Veto päätti jo tämän sienen kohtalon — napautus ei saa tehdä sitä
+           toiseen kertaan (sama suoja kuin luukuissa 4 ja 6). */
+        if (Date.now() - vedettiin < 400) return;
+        if (kuivunut) {
+          if (vaihe !== 1) return;
+          poista(n);
+          return;
+        }
+        /* ⚠️ VAIHEESSA 1 TUORE SIENI EI LÄHDE MINNEKÄÄN (P86 kohta 2).
+           Kokki kertoo miksi, eikä muuta tapahdu — ei arvosanaa. */
+        if (vaihe === 1) { kerro(palaute, V.tuore || ''); return; }
+        if (n.disabled) return;
+        valitse(n, nro);
+      });
+      kytkeVeto(n, nro, kuivunut);
+      sienet.push(n);
+      hylly.appendChild(n);
+    })(i);
+  }
+
+  /* ---- pizzat ----
+     ⚠️ PIZZA ON NAPPI, EI PELKKÄ KUVA: lapsi valitsee sienen ja sitten
+     pizzan, joten kohteen on oltava napautettava myös näppäimistöllä ja
+     ruudunlukijalla. ⛔ Ei `.pohja--vuorossa`-korostusta (P86 kohta 3). */
+  var pizzat = [];
+  var rivi = e('div', 'odottajat');
+  for (var j = 0; j < pizzoja; j++) {
+    (function () {
+      var nappi = e('button', 'odottaja');
+      nappi.type = 'button';
+      var pohja = pizzaPohja('pohja--mini');
+      nappi.appendChild(pohja);
+      nappi.setAttribute('aria-label', 'Pizza odottaa sieniä');
+      var kohde = { pohja: pohja, nappi: nappi, maara: 0 };
+      nappi.addEventListener('click', function () {
+        if (Date.now() - vedettiin < 400) return;
+        pizzalle(kohde);
+      });
+      rivi.appendChild(nappi);
+      pizzat.push(kohde);
+    })();
+  }
+  var sailo = e('div', 'odottajat-sailo sailyta');
+
+  /* ---- vaihe 1: kuivuneet pois ---- */
+  function poista(nappi) {
+    if (nappi.classList.contains('sieni--pois')) return;
+    /* ⚠️ PAIKKA JÄÄ HYLLYYN, SIENI KATOAA. Jos nappi poistettaisiin DOMista,
+       ruudukko valuisi uudelleen ja loput sienet liikkuisivat juuri sillä
+       hetkellä kun lapsen sormi on ruudulla — seuraava napautus osuisi
+       toiseen sieneen kuin siihen jota hän katsoi. */
+    nappi.classList.add('sieni--pois');
+    nappi.disabled = true;
+    nappi.setAttribute('aria-hidden', 'true');
+    poistettu += 1;
+    piirraLasku();
+    if (poistettu < kuivuneet.length) { kerro(palaute, V.vaihe1 || ''); return; }
+    lasku.classList.add('sailyta');     // rivi on nyt valmis lause, ks. ylla
+    vaihe = 2;
+    paikka.insertBefore(rivi, sailo);
+    kerro(palaute, V.vaihe2 || '');
+    ohje();
+  }
+
+  /* ---- vaihe 2: sieni ensin, pizza sitten ---- */
+  function tyhjennaValinta() {
+    if (valittu) valittu.nappi.classList.remove('sieni--valittu');
+    valittu = null;
+  }
+
+  function aseta(nappi, nro) {
+    tyhjennaValinta();
+    valittu = { nappi: nappi, nro: nro };
+    nappi.classList.add('sieni--valittu');
+  }
+
+  /* ⚠️ NAPAUTUS ON KAKSISUUNTAINEN, VETO EI OLE (mitattu selaimesta
+     9.12.2026). Saman sienen napautus peruu valinnan — se on lapsen tapa
+     muuttaa mieltä. ⛔ MUTTA VETO EI SAA PERUA MITÄÄN: jos lapsi valitsee
+     sienen ja sitten vetää SEN SAMAN sienen pizzalle, veto kutsui `valitse`a
+     ja valinta purkautui — sieni jäi hyllylle, pizza tyhjäksi, ja ruudulle
+     tuli «Valitse ensin sieni hyllyltä.» juuri kun lapsi oli tekemässä
+     täsmälleen oikein. Siksi veto käyttää `aseta`a. */
+  function valitse(nappi, nro) {
+    if (valittu && valittu.nappi === nappi) { tyhjennaValinta(); return; }
+    aseta(nappi, nro);
+  }
+
+  function pizzalle(kohde) {
+    if (ohi || vaihe !== 2 || !kohde) return;
+    if (!valittu) { kerro(palaute, V.valitseSieni || ''); return; }
+    /* ⚠️ NELJÄS SIENI EI MENE, EIKÄ SE OLE VIRHE VAAN SÄÄNTÖ (P86 kohta 3).
+       ⛔ Sieni jää hyllylle JA valituksi, jotta lapsi voi viedä sen toiselle
+       pizzalle ilman uutta napautusta — muuten sääntö tuntuisi rangaistukselta. */
+    if (kohde.maara >= PER) { kerro(palaute, V.liikaa || ''); return; }
+    var nappi = valittu.nappi;
+    tyhjennaValinta();
+    nappi.classList.add('sieni--annettu');
+    nappi.disabled = true;
+    kohde.maara += 1;
+    /* Palojen määrä = annettujen sienten määrä: pizzan voi laskea kuvasta. */
+    var arvot = [];
+    for (var m = 0; m < kohde.maara; m++) arvot.push(o.tayte || 8);
+    levitaPohjalle(kohde.pohja, apu.taytteet, arvot,
+                   23 + pizzat.indexOf(kohde) * 9, 'kappale');
+    if (kohde.maara === PER) {
+      tayttyneet += 1;
+      /* ⚠️ EI MÄÄRÄÄ `aria-label`iin (sääntö 1): «Pizza valmis» kertoo tilan,
+         «kolme sientä» kertoisi vastauksen ruudunlukijalle. */
+      kohde.nappi.setAttribute('aria-label', 'Pizza valmis');
+    }
+    piirraLasku();
+    if (tayttyneet < pizzoja) { kerro(palaute, V.vaihe2 || ''); return; }
+    ohi = true;
+    tyhjennaValinta();
+    /* ⚠️ VALMIIT PIZZAT JA LASKURIVIT JÄÄVÄT KUITTAUKSEEN, HYLLY EI (P86
+       kohta 5). Kaksikymmentä nappia kuittauksessa olisi vain melua.
+       (`tiivistaVuoro` kopioi `.sailyta`-osat kuittaukseen.) */
+    sailo.appendChild(rivi);
+    /* ⚠️ LOPPUKUITTAUS TOISTAA LAPSEN OMAN VASTAUKSEN, EI TUOMITSE SITÄ
+       (P78 kohta 3, P86 kohta 5). */
+    var loppu = V.valmis || '';
+    if (vastaus) loppu += ' Vastasit ' + vastaus + '.';
+    kerro(palaute, loppu, true);
+    setTimeout(valmis, 1600);
+  }
+
+  /* ---- veto sieneltä pizzalle (P86 kohta 3, P75 kohta 1) ----
+     ⚠️ VETO ALKAA HETI KOSKETUKSESTA, EI PIDON JÄLKEEN. Sama ratkaisu kuin
+     luukussa 6: hylly ei ole vierivä rivi, joten `touch-action: none` ei vie
+     vierityssuuntaa keneltäkään. Sääntö on `.hylly--vaiheet`in sisällä, eli
+     julkisen luukun 9 hylly käyttäytyy kosketuksella kuten ennen.
+     ⚠️ NAPAUTUSPARI JÄÄ VEDON RINNALLE: se on ainoa reitti näppäimistöllä ja
+     ruudunlukijalla, ja P86 sanoo vedon olevan lisä eikä korvaaja. */
+  var KYNNYS = 6;
+  var veto = null, vedettiin = 0;
+
+  function paataVeto() {
+    if (!veto) return;
+    if (veto.haamu && veto.haamu.parentNode) {
+      veto.haamu.parentNode.removeChild(veto.haamu);
+    }
+    veto.nappi.classList.remove('sieni--vedossa');
+    veto = null;
+  }
+
+  function aloitaVeto() {
+    if (!veto || veto.alkoi) return;
+    veto.alkoi = true;
+    veto.nappi.classList.add('sieni--vedossa');
+    /* ⚠️ HAAMU ON <body>:n LAPSI eikä arkin: arkki on <dialog>, ja sen
+       sisällä `position:fixed` rajautuisi arkin omaan vieritykseen. */
+    var haamu = e('div', 'sieni-haamu');
+    if (tuore) haamu.appendChild(tayteKuva(tuore, 30));
+    document.body.appendChild(haamu);
+    veto.haamu = haamu;
+    haamu.style.left = veto.x + 'px';
+    haamu.style.top = veto.y + 'px';
+  }
+
+  function kytkeVeto(nappi, nro, kuivunut) {
+    nappi.addEventListener('pointerdown', function (ev) {
+      if (ohi || kuivunut || vaihe !== 2 || nappi.disabled) return;
+      if (veto) paataVeto();
+      veto = { nappi: nappi, nro: nro, x: ev.clientX, y: ev.clientY,
+               alkuX: ev.clientX, alkuY: ev.clientY, alkoi: false };
+      try { nappi.setPointerCapture(ev.pointerId); } catch (x) {}
+    });
+    nappi.addEventListener('pointermove', function (ev) {
+      if (!veto || veto.nappi !== nappi) return;
+      veto.x = ev.clientX; veto.y = ev.clientY;
+      if (!veto.alkoi) {
+        var matka = Math.abs(ev.clientX - veto.alkuX)
+                  + Math.abs(ev.clientY - veto.alkuY);
+        if (matka > KYNNYS) aloitaVeto();   // sormi ja hiiri samalla ehdolla
+        else return;
+      }
+      veto.haamu.style.left = veto.x + 'px';
+      veto.haamu.style.top = veto.y + 'px';
+    });
+    nappi.addEventListener('pointerup', function (ev) {
+      if (!veto || veto.nappi !== nappi) return;
+      var oliVeto = veto.alkoi, x = ev.clientX, y = ev.clientY;
+      var oma = veto.nappi, omaNro = veto.nro;
+      paataVeto();                         // haamu pois ENNEN osumatestia
+      if (!oliVeto) return;
+      vedettiin = Date.now();
+      var alla = document.elementFromPoint(x, y);
+      var kohta = alla ? alla.closest('.odottaja') : null;
+      if (!kohta) return;                  // ei moitetta: sieni jää hyllylle
+      /* Veto on valinta JA kohde yhdellä eleellä — sama sääntö kuin
+         napautusparissa, joten neljäs sieni ei mene tälläkään reitillä.
+         ⛔ `aseta` EIKÄ `valitse`: ks. `valitse`n kommentti. */
+      aseta(oma, omaNro);
+      pizzalle(pizzat.filter(function (p) { return p.nappi === kohta; })[0]);
+    });
+    nappi.addEventListener('pointercancel', paataVeto);
+  }
+
+  /* ⚠️ HYLLYÄ EI OLE DOMISSA ENNEN VASTAUSTA (P78 kohta 3): niin kauan kuin
+     `.hylly` puuttuu, kysymys on ruudun ainoa asia eikä lapsi voi napauttaa
+     sientä ennen kuin on vastannut. */
+  function kaynnista() {
+    vaihe = 1;
+    paikka.appendChild(hylly);
+    paikka.appendChild(sailo);
+    piirraLasku();
+    kerro(palaute, V.vaihe1 || '');
+    ohje();
+  }
+
+  var valinnat = null;
+  if (o.valinnat && o.valinnat.length) {
+    valinnat = e('div', 'valinnat valinnat--sienet');
+    o.valinnat.forEach(function (sana) {
+      var n = e('button', 'valinta', String(sana));
+      n.type = 'button';
+      n.addEventListener('click', function () {
+        if (vaihe !== 0) return;
+        Array.prototype.slice.call(valinnat.children).forEach(function (x) {
+          x.classList.remove('valinta--valittu');
+        });
+        n.classList.add('valinta--valittu');
+        vastaus = String(sana).toLowerCase();
+        /* ⛔ EI «oikein» EIKÄ «väärin» (P78 kohta 3). Ja ⛔ ei «Jaetaan ja
+           katsotaan»: tässä tehtävässä seuraava teko on sienten tarkistus,
+           ei jakaminen. */
+        kerro(palaute, 'Vastasit ' + vastaus + '. Nyt katsotaan.');
+        valinnat.style.display = 'none';
+        setTimeout(kaynnista, 900);
+      });
+      valinnat.appendChild(n);
+    });
+    paikka.appendChild(valinnat);
+    kerro(palaute, V.kysymys || '');
     ohje();
   } else {
     kaynnista();

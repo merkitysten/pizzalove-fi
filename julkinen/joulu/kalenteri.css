@@ -1287,6 +1287,39 @@ body{
 .pohja--vuorossa{box-shadow:0 0 0 3px var(--oranssi)}
 .odottajat-sailo:empty{display:none}
 
+/* ---------- luukku 9 esikatselu: kaksi vaihetta (P86) ---------- */
+/* ⚠️ VAIN `?sienet=1`-LIPUN TAKANA olevan tehtavan omat saannot. Julkisen
+   luukun 9 saannot ovat ylla, eika yksikaan nama koske sita: tunnisteet ovat
+   uusia (`.hylly--vaiheet`, `.sienilasku`, `.odottaja`) tai esiintyvat vain
+   uudessa DOMissa (`.sieni--pois`, `.sieni--valittu`, `.sieni--vedossa`).
+   ⛔ Ala siirra `touch-action`ia `.sieni`lle: silloin se muuttaisi myos
+   julkisen luukun vieritysta, jota kukaan ei ole pyytanyt muuttamaan. */
+/* ⚠️ LASKURIVIT (P86 kohdat 2-4). Tekstia, ei kuvitusta: kalenterin fontti,
+   tumma vari, aito miinus U+2212 ja kaksoispiste jakomerkkina.
+   ⛔ Ei viherta eika punaista — tassa ei arvioida mitaan, vaan nahdaan mita
+   juuri tapahtui. ⛔ Ei laskuria eika «jaljella N». */
+.sienilasku{margin:10px 0 2px;text-align:center;line-height:1.25;
+  font-weight:800;font-size:clamp(20px,6.4vw,28px);color:var(--ruskea,#3a2204);
+  font-variant-numeric:tabular-nums}
+/* Tyhja rivi ei varaa korkeutta: ohitetun tehtavan kuittaukseen ei jaa
+   puolikasta laskua, eika ensimmainen rivi hypi toisen ilmestyessa. */
+.sienilasku__rivi:empty{display:none}
+.hylly--vaiheet .sieni{touch-action:none}
+/* ⚠️ POISTETTU SIENI JATTAA PAIKKANSA HYLLYYN. `display:none` valuttaisi
+   ruudukon uudelleen, ja loput sienet liikkuisivat lapsen sormen alla. */
+.hylly--vaiheet .sieni--pois{visibility:hidden}
+.sieni--valittu{box-shadow:inset 0 0 0 3px var(--oranssi)}
+.sieni--vedossa{opacity:.35}
+.sieni-haamu{position:fixed;z-index:60;pointer-events:none;line-height:0;
+  transform:translate(-50%,-50%) scale(1.15);
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+/* Pizza on nappi, jotta sen voi valita myos nappaimistolla. Nappi ei saa
+   nakya nappina: pizza itse on kohde. */
+.odottaja{border:0;background:none;padding:0;margin:0;line-height:0;
+  cursor:pointer;border-radius:12px}
+.odottaja:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
+.odottajat .odottaja .pohja--mini{width:58px}
+
 /* ---------- luukku 17: kahden tayteen parit ---------- */
 /* ⚠️ Vain tehdyt parit, ei tyhjiä paikkoja: tyhjät paikat kertoisivat
    luvun, jonka luukku 18 paljastaa. */
