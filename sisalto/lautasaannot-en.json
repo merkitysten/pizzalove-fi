@@ -1,9 +1,9 @@
 {
-  "lahde": "Painetun pitkan ohjeen englanninkieliset sivut + lukittu pikaohje (Pikaohje_kaannokset_v7.md) + sisalto/en.json. Konekaannosten lahde englanniksi.",
+  "lahde": "Peruskentat PAINETUN pitkan ohjeen ENGLANNINKIELISILTA sivuilta (PIZZA LOVE_FIN_ohjeet_kaikki kaannokset_aukeama.pdf, sivut 16-22, purettu pymupdf:lla 9.12.2026) — tiivistettyna, koska painettu sivu on talla lehdella olevaa paikkaa pidempi. guide lukitusta pikaohjeesta (Pikaohje_kaannokset_v7.md), kayttoliittymatekstit sisalto/en.json:ista. \"They do not need to be used\" on pikaohjeesta, ei painetusta. Tarkistettu suomenkielista lahdetta (lautasaannot-fi.json) vasten 9.12.2026. Konekaannosten lahde englanniksi.",
   "title": "Pizza Love® board game – rules",
   "h1": "Pizza Love® board game",
   "alaotsikko": "A sizzlingly fun family game – for the love of pizza",
-  "ingressi": "Make the pizza boxes’ favourite pizzas and be the first to collect 10 different slices in your box!",
+  "ingressi": "Make the pizza boxes’ favourite pizzas and be the first to collect 10 different slices to win.",
   "tiedot": [
     "2–4 players",
     "6+",
@@ -16,39 +16,39 @@
   "videot": "More information and videos at",
   "oikeudet": "Pizza Love® and Merkitysten® are registered trademarks of Merkitysten Oy. All rights reserved.",
   "tarina_otsikko": "Story of the game",
-  "tarina": "Pizza boxes have always had a heartbreaking problem: they love pizzas, but they cannot make pizza themselves! The monkeys, who love pizza too – in their own way – came up with a simple solution: a pizza factory where a suction system powered by pumping bellows transports the toppings. With one small condition… that the boxes share their steaming hot and juicy slices with the monkeys. They reached an agreement! In this factory, every pizza counts. But watch out: nothing empties your box faster than your own rumbling stomach…",
+  "tarina": "Pizza boxes have always had a heartbreaking problem: they love pizzas, but they cannot make pizza themselves! The monkeys heard about the problem and, because they love pizza – in their own way – they came up with a simple but genius solution: they would build a pizza factory with a suction system that transports the toppings, powered by pumping bellows. With one small condition: that the boxes agree to share the steaming hot and juicy slices of pizza with the monkeys. They reached an agreement, and the monkeys built a pizza factory where every pizza counts. But beware: nothing empties your box faster than your own rumbling stomach…",
   "osat_otsikko": "Game components",
   "sisalto": "Game board · 10 toppings (55 pieces) · 10 weights · Merkitysten® dice · 42 pizza cards · 33 monkey cards · 4 boxes · instructions · sticker sheet",
   "osat": [
     {
       "otsikko": "Boxes and slices",
       "kuva": "boite-pleine",
-      "html": "At the beginning of the game, each player has an empty box. Slices are collected in it by making pizzas."
+      "html": "At the beginning of the game, each player starts with an empty box to collect the slices in. Slices are collected by making pizzas."
     },
     {
       "otsikko": "Toppings",
       "kuva": "tours",
-      "html": "The 55 colourful pieces make up the 10 toppings. Pieces of the same colour always move together, as one tower. <b>The number of pieces is the value of the topping.</b> So you cannot take just one mushroom piece: all the mushrooms move at the same time."
+      "html": "The game consists of 55 colourful topping pieces that make up 10 different toppings. Toppings of the same colour are always handled together, <b>which means their number forms the value of the topping in question.</b> You cannot take, for example, only one brown mushroom piece, but all the mushroom pieces must be moved at the same time."
     },
     {
       "otsikko": "Storage and line",
       "kuva": null,
-      "html": "Every topping is always in its own place, either in the storage or on the line. Pizzas are made only with the toppings on the line. The value of a topping is shown at its place in the storage and on the slices."
+      "html": "The toppings are always in their own place either in the storage or on the line. Only the toppings on the line can be used to make pizzas. The numbers can be seen at the storage location of the topping and on the slices in the box."
     },
     {
       "otsikko": "Pizza cards",
       "kuva": null,
-      "html": "42 different pizzas, with one, two, three or four toppings. The value of a pizza is the sum of its toppings: 1–10."
+      "html": "There are 42 different pizza cards in the game. Pizzas can have one, two, three or four toppings. Each individual pizza has a value between 1 and 10."
     },
     {
       "otsikko": "Monkey cards",
       "kuva": null,
-      "html": "They bring randomness, storytelling and sizzling emotions to the game. A monkey card is picked up at the end of the turn, if you made at least one pizza."
+      "html": "Monkey cards bring an element of randomness, storytelling and sizzling emotions to the game, and the cards develop the players’ mathematical thinking. A monkey card is drawn at the end of the turn if you have successfully prepared one or more pizzas during your turn."
     },
     {
       "otsikko": "Monkey scales and weights",
       "kuva": null,
-      "html": "The scales in the middle of the board and the 10 white weights help children visualise the moves. <b>They do not need to be used.</b>"
+      "html": "The monkey scales in the middle of the game board and 10 white weighing pieces help in moving the toppings between the storage and the line. <b>They do not need to be used.</b>"
     }
   ],
   "taytteet_otsikko": "The 10 toppings and their values",
@@ -68,10 +68,10 @@
   "leima_lapsille": "FOR KIDS",
   "ennen_otsikko": "Before the first game",
   "ennen": [
-    "Prepare the boxes: attach the small round double-sided stickers to the marked spots inside the box and close the box tightly.",
-    "Stick the stickers 1–10 on the white weights.",
-    "Stick the topping stickers on the pieces of the same colour.",
-    "One spare white piece is included: stick the white sticker on it."
+    "Preparing the boxes: attach the double-sided adhesive discs to the marked positions inside the box and close the box tightly.",
+    "Attach stickers 1–10 on the white weights.",
+    "Attach the topping stickers on the topping pieces by colour.",
+    "Note! One spare white piece is included. Place the white sticker on it."
   ],
   "ennen_video": "The videos show how it is done (QR code above).",
   "valmistelut_otsikko": "Game preparations",
@@ -82,7 +82,7 @@
     "Shuffle the monkey cards and place them as a deck on the table."
   ],
   "vuoro_otsikko": "Taking a turn",
-  "vuoro": "The player who last ate pizza starts. On your turn, do steps 1–3 in order. Then the turn moves to the next player, clockwise.",
+  "vuoro": "The player who last ate pizza starts by rolling the dice. On your turn, follow the instructions 1–3 in order, after which the turn changes. The turn moves clockwise.",
   "vaiheet": [
     "Rolling the dice and moving the pieces",
     "Pizza making",
@@ -90,12 +90,12 @@
   ],
   "perusmuoto": "These are the rules of the basic game. Hungry Monkeys and Secret Pizzas change only a few rules (page 4).",
   "siirto_otsikko": "1. Rolling the dice and moving the pieces",
-  "siirto": "Roll the dice. <b>The value of the line increases by the number on the dice.</b> To do that, move toppings between the storage and the line, always a whole tower at a time. The move can be made in three ways. In the examples, the dice shows 3.",
+  "siirto": "Roll the dice. <b>The dice determines how much the value of the toppings on the line increases during the move.</b> Toppings are moved between the storage and the line, always a whole tower at a time, and the move can be made in three different ways. In the example moves, the number three is rolled.",
   "tavat": [
     {
       "kirjain": "A",
       "otsikko": "Basic move – “equal to”",
-      "html": "Bring to the line the topping whose value is the number on the dice.",
+      "html": "Place the topping corresponding to the number on the dice on the line.",
       "kuvat": [
         "deplacement-a"
       ],
@@ -106,7 +106,7 @@
     {
       "kirjain": "B",
       "otsikko": "Sum move – “adding smaller toppings”",
-      "html": "Bring to the line toppings smaller than the number on the dice, until their sum is the number on the dice.",
+      "html": "Take toppings from the storage that have a smaller value than the number on the dice until the right cymbal has the right number of toppings.",
       "kuvat": [
         "deplacement-b"
       ],
@@ -117,7 +117,7 @@
     {
       "kirjain": "C",
       "otsikko": "Difference move – “removing toppings”",
-      "html": "Bring to the line toppings larger than the number on the dice, and take from the line to the storage a topping equal to the difference.",
+      "html": "Take toppings from the storage that have a higher value than the number on the dice and remove a topping that has a value equalling the difference from the line.",
       "kuvat": [
         "deplacement-c1",
         "deplacement-c2",
@@ -133,11 +133,11 @@
   "huomautukset_otsikko": "Notes",
   "huomautukset": [
     "Other moves <b>cannot be combined</b> with the basic move (A).",
-    "In the difference move (C) you remove only <b>one</b> topping from the line.",
-    "The sum move (B) and the difference move (C) can be combined. Example, when the dice shows 3: tomato (2) and rocket (7) to the line, aubergine (6) to the storage. 3 = (2 + 7) − 6"
+    "In the difference move (C) you can only reduce <b>one</b> topping from the line.",
+    "The sum move (B) and the difference move (C) can be combined. For example, when the dice shows 3: tomato (2) and rocket (7) to the line, aubergine (6) to the storage. 3 = (2 + 7) − 6"
   ],
   "vinkki_otsikko": "Tip",
-  "vinkki": "When you remove a high-value topping from the line, you can bring several smaller toppings from the storage.",
+  "vinkki": "When you remove a high-value topping from the line, you can take several smaller toppings from the storage.",
   "ei_siirtoa_otsikko": "No move?",
   "ei_siirtoa": "If you cannot find a move, the others may help. If someone finds one, it is made. If no one does, your turn ends: without a move no pizza is made.",
   "vaaka_otsikko": "Monkey scales",
@@ -153,38 +153,38 @@
   "pizza_otsikko": "2. Pizza making",
   "pizza": "Pizzas are always made with the toppings on the line.",
   "pizza_vaiheet": [
-    "<b>Use the toppings</b>: put the toppings you need on the pizza.",
-    "<b>Earn the slices</b>: put the slices of the pizza’s toppings in your box. You do not get a slice you already have.",
-    "<b>Return the used toppings</b> to the storage, straight away.",
-    "<b>Draw a new pizza card</b>: the pizza you made leaves the game and a new card takes its place on the board. You can make it straight away if its toppings are on the line."
+    "<b>Use the toppings</b>: place the required toppings on the pizzas.",
+    "<b>Earn the slices for your box</b>: you earn the slices corresponding to your pizza toppings for your own box. If you already have one or more pizza toppings in your box, you will not receive the slices in question.",
+    "<b>Return the used toppings to the storage</b> immediately.",
+    "<b>Draw a new pizza card from the deck</b>: the prepared pizza is removed from the game and a new one is placed on the board. You can prepare it right away if the line has the right toppings."
   ],
   "pizza_saannot": [
-    "You can make several pizzas per turn, if there are enough toppings on the line.",
-    "Each topping can only be used for <b>one pizza</b> per turn."
+    "You can make several pizzas if there are enough toppings on the line for all of them.",
+    "The same topping can only be used for <b>one pizza</b> per turn."
   ],
   "esimerkki_otsikko": "Example",
-  "esimerkki": "On the line there are ham, olive, pineapple and shrimp. You can make two pizzas: the ham pizza and the olive–pineapple–shrimp pizza.",
+  "esimerkki": "In this example, you can make two pizzas with the toppings on the line: ham, and olive–pineapple–shrimp.",
   "sydan_otsikko": "Heart pizza",
-  "sydan": "The combined value of a heart pizza’s toppings is 10. It gives you one extra slice of your choice. You recognise it by this symbol.",
-  "ei_pizzaa": "If you make no pizza, your turn ends and you do not pick up a monkey card.",
+  "sydan": "The total value of the toppings in a heart pizza is 10. When you make a heart pizza, you get one extra slice of your choice in your box! Heart pizzas are marked with this symbol:",
+  "ei_pizzaa": "If you do not make a pizza during your turn, the turn ends and the next player takes their turn. You do not draw a monkey card in this case.",
   "apina_otsikko": "3. Picking up a monkey card",
-  "apina": "If you made at least one pizza, pick up a monkey card at the end of your turn and follow it. The cards are numbered: they are explained on page 5.",
+  "apina": "If you succeed in making one or more pizzas, draw one monkey card at the end of your turn and follow the instructions on the card. The cards and the corresponding instructions are numbered: they are explained on page 5.",
   "erityis_otsikko": "Special situations on the line",
-  "erityis": "When the line is almost full, the tension rises: you can cause food waste… or, with a bit of luck, throw a pizza party!",
+  "erityis": "The excitement grows when the line is almost full. In this case you run the risk of causing food waste — or, in the best case, arranging a pizza party!",
   "havikki_otsikko": "Food waste – toppings are removed from the line",
-  "havikki": "If the number on the dice is higher than the combined value of the toppings in the storage, no toppings are brought to the line. Instead, toppings are taken from the line to the storage, as many as the number on the dice.",
+  "havikki": "Food waste occurs if you roll a higher number than the total value of the toppings in the storage. In this case, no toppings are added to the line at all, but toppings are removed from the line to the storage according to the number indicated by the dice.",
   "havikki_lista": [
-    "The toppings are removed with the moves A, B and C.",
-    "You lose the slices matching the toppings removed from your box.",
-    "If you do not have those slices, you lose nothing."
+    "The toppings are removed by moves A, B and C.",
+    "You lose the slices corresponding to the toppings you have removed from the line.",
+    "If you do not have these slices in your box, nothing happens."
   ],
   "juhla_otsikko": "Pizza party – you get another turn",
-  "juhla": "If your roll fills the line, you throw a pizza party! You get another turn right after yours.",
+  "juhla": "If you fill the line by rolling the dice, there will be a pizza party! The player who arranged the pizza party, that is, rolled the dice, gets to play another turn right after their own.",
   "valinnaiset_otsikko": "Optional rules",
   "kaikille_otsikko": "Pizza Love is for everyone",
-  "kaikille": "With only one- and two-topping pizzas, you can play together with 4- to 5-year-olds. You can also make the game easier by leaving the monkey cards out. You can even invent your own rules.",
+  "kaikille": "With just one- and two-topping pizzas, Pizza Love is suitable for children aged 4–5 years and older. You can also simplify the game by leaving out the monkey cards. The game mechanics also enable developing your own rules.",
   "hoyry_otsikko": "Extra sizzle – swapping slices",
-  "hoyry": "More tactics and more speed. At the start of your turn, before rolling the dice, you can swap slices in your box for slices you are missing: the combined value must be the same. The slices you give up go back to the pile. Take extra sizzle into use once the basic game is familiar.",
+  "hoyry": "Add an element of tactics and speed to the game. At the beginning of your turn, before rolling the dice, you can swap the slices in your box for slices you are missing: by adding up the slices, you can swap slices of the same value. The slices you give up are placed next to the other slices. Use the extra sizzle rule when you are familiar with the base game.",
   "hoyry_esimerkit": [
     {
       "lasku": "1 + 9 = 10",
