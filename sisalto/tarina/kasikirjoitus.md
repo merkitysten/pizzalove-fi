@@ -662,7 +662,7 @@ Basso ja Poksi katsoivat toisiaan epäuskoisina.
 
 – Mitä sanot? Tehdäänkö laatikoille juuri ne pizzat, joita ne toivoo? Basso kysyi lyhdyn suuntaan.
 
-[[LAPSEN VUORO: Laatikot näyttävät toiveensa kuvina puhekuplassa, lapsi täydentää pizzat (ananas ja rucola, oliivi ja katkarapu, kaksi sinihomejuustoa) ja laskee kunkin pizzan arvon laatikon puolesta, kun robotti kysyy «SANO PIZZAN ARVO?» (P87 B, 9.12. klo 22.45).]]
+[[LAPSEN VUORO: Laatikot näyttävät toiveensa kuvina puhekuplassa, lapsi täydentää pizzat (ananas ja rucola, oliivi ja katkarapu, tomaatti ja munakoiso) ja laskee kunkin pizzan arvon laatikon puolesta, kun robotti kysyy «SANO PIZZAN ARVO?» (P87 B, 9.12. klo 22.45).]]
 
 Laatikot sulkivat hymyillen kantensa pizzojensa ympärille ja tunsivat, miten pizzan lämpö levisi heidän sisällään. Sama lämpö tuntui tarttuvan Basson lyhtyynkin.
 
