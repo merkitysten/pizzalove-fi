@@ -41,6 +41,25 @@ LAHTEET
   sisalto/lautasaannot-en.json  englanti painetun pitkan ohjeen sivuilta 16-22
                                 ja vihkosten englanninkielisilta sivuilta
                                 (12-16 ja 16-22)
+  sisalto/lautasaannot-{sk,fr,de}.json  kohdekielet. ⚠️ EIVAT OLE LAHTEITA
+                                vaan kaannoksia, ja 9.12.2026 asti ne kaikki
+                                nojasivat TAKAISINKAANNOKSEEN. Marko 9.12.:
+                                «Ranska ei ole alkuperainen lahde. Se on tehty
+                                englannin, ruotsin ja suomen avulla.» — ja
+                                saksa oli kaksi askelta kauempana (suomen
+                                tarkistusversio + ranskan rakenne). Kaikkien
+                                kolmen 69 kenttaa kirjoitettiin 9.12.2026
+                                uudelleen painettuun lahteeseen nojaavasta
+                                suomesta; samat kaksi vinoumaa korjattiin
+                                jokaisesta (lapsikehys ja «tuo linjastolle»
+                                painetun «ota varastosta» tilalla).
+                                ⛔ ennen[0..2] on PIKA-ALOITUS (Marko 9.12.,
+                                commit eb08b13) eika kaannos suomesta: se on
+                                naissa kolmessa TARKOITUKSELLA eri kuin
+                                painetussa ohjeessa, ja fi/en kantavat
+                                painetun nelikohtaisen version.
+                                ✓ guide sailyy kaikissa lukitun pikaohjeen
+                                sanamuodossa, lapsikehys mukaan lukien.
   sisalto/apinakortit-{fi,en}.json  samat kortit kuin sivulla ja laatikon lapulla
   sisalto/SANASTO.md            «Lautapelin sanasto» (en-sarake) + kieltolista
 
