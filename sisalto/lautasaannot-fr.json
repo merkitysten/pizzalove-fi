@@ -11,7 +11,7 @@
     "10 à 20 min ou plus"
   ],
   "iskulause": "CHAQUE PIZZA COMPTE",
-  "osoite": "https://pizzalove.fi/fr/lautapeli.html",
+  "osoite": "https://pizzalove.fi/fr/jeu-de-plateau",
   "qr_teksti": "Règles et<br>vidéos en ligne",
   "videot": "Plus d’informations et de vidéos sur",
   "oikeudet": "Pizza Love® et Merkitysten® sont des marques déposées de Merkitysten Oy. Tous droits réservés.",
@@ -259,6 +259,8 @@
   },
   "kortit_otsikko": "Les cartes singe 01–33",
   "kortit_huom": "Trouve ta carte grâce à son numéro.",
+  "kortit_verkossa": "Toutes les cartes aussi en ligne, avec des animations :",
+  "kortit_osoite": "https://pizzalove.fi/fr/cartes-singe",
   "guide": {
     "lisez": "LISEZ-MOI",
     "nimi": "GUIDE DE DÉMARRAGE",

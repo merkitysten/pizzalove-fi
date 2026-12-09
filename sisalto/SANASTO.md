@@ -120,12 +120,12 @@ Leima «LUKU» = luku, jonka näet tornin korkeudesta, ei lukumäärä: de **ZAH
 
 ## Ratkaisut (9.12.2026)
 
-- **sk «presun», ei «ťah», siirrolle.** «Ťah» on vuoro, ja säännöissä puhutaan koko ajan molemmista. Verkkopeli sanoo nyt
-  «Základný/Súčtový/Rozdielový ťah» → muutettava peliin «presun».
-- **sk «krabica», ei «škatuľa».** Sivu ja apinakortit sanovat krabica; verkkopeli «Spoločná škatuľa» → muutettava.
+- **sk «presun», ei «ťah», siirrolle.** «Ťah» on vuoro, ja säännöissä puhutaan koko ajan molemmista. Verkkopeli korjattu samaksi
+  9.12.2026 (Základný/Súčtový/Rozdielový presun).
+- **sk «krabica», ei «škatuľa».** Sivu ja apinakortit sanovat krabica; verkkopeli korjattu 9.12.2026.
 - **de «Band», ei «Linie».** Apinakortit (26 kertaa) ja sivun vuorokuvaus sanovat Band (liukuhihna, sopii tarinan
-  pizzatehtaaseen). Sivun pelilautakuva ja verkkopeli sanovat Linie → muutettava.
-- **de «Belag», ei «Zutat».** Sivu, sanasto ja apinakortit sanovat Belag; verkkopeli sanoo Zutat → muutettava.
+  pizzatehtaaseen). Sivun pelilautakuva ja verkkopeli korjattu 9.12.2026.
+- **de «Belag», ei «Zutat».** Sivu, sanasto ja apinakortit sanovat Belag; verkkopeli korjattu 9.12.2026.
 - **de siirtojen nimet verkkopelin mukaan** (Grundzug, Summenzug, Differenzzug). «Zug» on myös vuoro, joten yleinen
   siirtäminen kirjoitetaan verbillä («Beläge bewegen»), ei substantiivilla.
 

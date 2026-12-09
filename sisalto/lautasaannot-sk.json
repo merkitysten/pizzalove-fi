@@ -11,7 +11,7 @@
     "10–20 min alebo viac"
   ],
   "iskulause": "KAŽDÁ PIZZA SA POČÍTA",
-  "osoite": "https://pizzalove.fi/sk/lautapeli.html",
+  "osoite": "https://pizzalove.fi/sk/stolova-hra",
   "qr_teksti": "Pravidlá a<br>videá online",
   "videot": "Viac informácií a videí nájdete na",
   "oikeudet": "Pizza Love® a Merkitysten® sú registrované ochranné známky spoločnosti Merkitysten Oy. Všetky práva vyhradené.",
@@ -259,6 +259,8 @@
   },
   "kortit_otsikko": "Opičie karty 01–33",
   "kortit_huom": "Kartu nájdete podľa jej čísla.",
+  "kortit_verkossa": "Všetky karty nájdete aj online, s animáciami:",
+  "kortit_osoite": "https://pizzalove.fi/sk/opicie-karty",
   "vaaka_valmistelu": "Pred hrou: závažia naskladajte podľa čísel (1, 2, 3…) na ľavú stranu opičej váhy.",
   "vaaka_peli_otsikko": "Naučte sa hrať!",
   "vaaka_peli": "Naskenujte kód a hrajte na mobile.",

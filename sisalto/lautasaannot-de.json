@@ -11,7 +11,7 @@
     "10–20 Min. oder länger"
   ],
   "iskulause": "JEDE PIZZA ZÄHLT",
-  "osoite": "https://pizzalove.fi/de/lautapeli.html",
+  "osoite": "https://pizzalove.fi/de/brettspiel",
   "qr_teksti": "Regeln und<br>Videos online",
   "videot": "Mehr Infos und Videos unter",
   "oikeudet": "Pizza Love® und Merkitysten® sind eingetragene Marken der Merkitysten Oy. Alle Rechte vorbehalten.",
@@ -259,6 +259,8 @@
   },
   "kortit_otsikko": "Die Affenkarten 01–33",
   "kortit_huom": "Finde deine Karte über ihre Nummer.",
+  "kortit_verkossa": "Alle Karten auch online, mit Animationen:",
+  "kortit_osoite": "https://pizzalove.fi/de/affenkarten",
   "vaaka_valmistelu": "Vor dem Spiel: Staple die Gewichte der Reihe nach (1, 2, 3 …) auf die linke Seite der Affenwaage.",
   "vaaka_peli_otsikko": "Lerne das Spiel!",
   "vaaka_peli": "Scanne den Code und spiele auf deinem Handy.",

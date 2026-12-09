@@ -281,7 +281,7 @@ def leima(teksti, luokka):
     return '<div class="leima %s"><span>%s</span></div>' % (luokka, teksti)
 
 
-def kortit_html(a):
+def kortit_html(a, kieli='fr'):
     """Apinakortit 01–33 samasta lahteesta kuin sivu ja laatikon lappu."""
     if len(a['kortit']) != 33:
         raise SystemExit('Odotettiin 33 apinakorttia, loytyi %d' % len(a['kortit']))
@@ -291,7 +291,10 @@ def kortit_html(a):
         if k.get('huom'):
             lisa += '<span class="huom"><b>%s</b> %s</span>' % (e(a['huom']), e(k['huom']))
         if k.get('tarkennus'):
-            lisa += '<span class="huom"><b>%s :</b> %s</span>' % (e(a['tarkennus']), e(k['tarkennus']))
+            # «Tarkennus :» valilyonnilla vain ranskaksi (9.12.2026: sk/de-lapussa
+            # luki «Spresnenie :» / «Genauer :»).
+            lisa += '<span class="huom"><b>%s%s</b> %s</span>' % (
+                e(a['tarkennus']), ' :' if kieli == 'fr' else ':', e(k['tarkennus']))
         if k.get('virhe'):
             lisa += '<span class="huom">%s</span>' % e(k['virhe'])
         osat.append('<li class="apinakortti"><span class="nro">%02d</span>'
@@ -575,7 +578,7 @@ BLOKIT = {
   <div class="kortit-otsake">
     <img src="julkinen/play/apinavaaka/apinakortti.webp" alt="">
     <div><h2>{kortit_otsikko}</h2><p>{kortit_ingressi}</p><p>{kortit_kaytto}</p>
-      {kortit_yleinen_p}</div>
+      {kortit_yleinen_p}{kortit_verkossa_p}</div>
   </div>
   <ol class="kortit">{kortit}</ol>
 </section>''',
@@ -704,7 +707,11 @@ def regles_html(kieli, s, a, rakenne):
         apinat=muoto(s['apinat'], apinat_lisa), salatut=muoto(s['salatut']),
         kortit_otsikko=e(s['kortit_otsikko']), kortit_ingressi=e(s.get('kortit_ingressi', a['ingressi'])),
         kortit_kaytto=e(a['kaytto']), kortit_huom=e(a['huom']), kortit_yleista=e(a['yleista']),
-        kortit=kortit_html(a),
+        kortit=kortit_html(a, kieli),
+        # 🔵 Marko 9.12.2026: maininta verkon animoiduista apinakorteista.
+        kortit_verkossa_p=('<p>%s <a href="%s" style="color:%s;text-decoration:none"><b>%s</b></a></p>' % (
+            e(s['kortit_verkossa']), s['kortit_osoite'], ORANSSI, s['kortit_osoite'].replace('https://', '')))
+        if s.get('kortit_verkossa') else '',
         videot=e(s['videot']), nakyva=s['osoite'].replace('https://', ''),
         oikeudet=e(s['oikeudet']),
         qr_skripti=QR_SKRIPTI % json.dumps(s['osoite']),

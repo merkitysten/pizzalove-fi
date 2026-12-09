@@ -79,6 +79,16 @@ def lue_konekaannokset():
 # Vanha xx/korttipeli.html jää ohjaussivuksi, koska se on painetuissa QR-koodeissa.
 KORTTIPELI_SIVU = {'fi': 'korttipeli', 'sv': 'kortspel', 'en': 'card-game', 'de': 'kartenspiel',
                    'nl': 'kaartspel', 'fr': 'jeu-de-cartes', 'es': 'juego-de-cartas', 'sk': 'kartova-hra'}
+# 🔵 Marko 9.12.2026: «Voisiko se olla jotain muuta kuin lautapeli.html? Sama koskee
+# kaikkia kieliä. Eli ettei olisi jotain suomea sitten lopussa.» Sama ratkaisu kuin
+# korttipelillä: sivu kielen omalla nimellä, vanha xx/lautapeli.html ja
+# xx/apinakortit.html jäävät ohjaussivuiksi (laatikon apinakorttilapun QR ja
+# ranskankielisten sääntöjen 13.11. painos osoittavat niihin). Painettuun
+# osoitteeseen ja QR:ään ilman .html-päätettä (pizzalove.fi/de/brettspiel).
+LAUTAPELI_SIVU = {'fi': 'lautapeli', 'sv': 'bradspel', 'en': 'board-game', 'de': 'brettspiel',
+                  'nl': 'bordspel', 'fr': 'jeu-de-plateau', 'es': 'juego-de-mesa', 'sk': 'stolova-hra'}
+APINAKORTIT_SIVU = {'fi': 'apinakortit', 'sv': 'apakort', 'en': 'monkey-cards', 'de': 'affenkarten',
+                    'nl': 'apenkaarten', 'fr': 'cartes-singe', 'es': 'cartas-de-mono', 'sk': 'opicie-karty'}
 SAHKOPOSTI = 'info@merkitysten.fi'
 
 # ⚠️ OMA DOMAIN PÄÄLLE VASTA DNS-VAIHDOSSA. Kun docs/CNAME on olemassa, GitHub
@@ -447,8 +457,17 @@ def ylaosa(t, sivu, kaikki):
 
 
 def sivutiedosto(sivu, lang):
-    return {'etusivu': '', 'korttipeli': KORTTIPELI_SIVU.get(lang, KONE_SIVU) + '.html', 'lautapeli': 'lautapeli.html',
-            'apinakortit': 'apinakortit.html', 'essen': 'essen-2026.html'}[sivu]
+    return {'etusivu': '', 'korttipeli': KORTTIPELI_SIVU.get(lang, KONE_SIVU) + '.html',
+            'lautapeli': LAUTAPELI_SIVU.get(lang, 'lautapeli') + '.html',
+            'apinakortit': APINAKORTIT_SIVU.get(lang, 'apinakortit') + '.html', 'essen': 'essen-2026.html'}[sivu]
+
+
+def omat_linkit(h, lang):
+    """Sivupohjat linkittävät suomenkielisiin nimiin (korttipeli.html, lautapeli.html,
+    apinakortit.html); vaihdetaan kielen omiin. #-osa säilyy (lautapeli.html#peli)."""
+    for sivu in ('korttipeli', 'lautapeli', 'apinakortit'):
+        h = re.sub(r'href="%s\.html(?=["#?])' % sivu, 'href="%s' % sivutiedosto(sivu, lang), h)
+    return h
 
 
 def alaosa(t):
@@ -1928,8 +1947,10 @@ def konekieli_sivu(k, d, kaikki):
     # puuttuvat avaimet englanniksi. Linkit vievät silti englanninkielisille sivuille.
     t['ui'] = dict(t['ui'], **d.get('ui', {}))
     h = korttipeli(t, kaikki)
-    for sivu in ('index.html', 'lautapeli.html', 'essen-2026.html', 'apinakortit.html'):
+    for sivu in ('index.html', 'essen-2026.html'):
         h = h.replace('href="%s"' % sivu, 'href="../en/%s"' % sivu)
+    for sivu in ('lautapeli', 'apinakortit'):
+        h = re.sub(r'href="%s\.html(?=["#?])' % sivu, 'href="../en/%s' % sivutiedosto(sivu, 'en'), h)
     h = h.replace('../play/?kieli=%s' % k, '../play/?kieli=en')
     aihe = quote('Pizza Love – käännösvirhe / translation error (%s)' % k)
     ilmoitus = ('<div class="konekaannos" lang="%s"><p><strong>%s</strong> '
@@ -1947,10 +1968,11 @@ def konekieli_ohjaus(k):
             '<a href="%s.html">Pizza Love</a></html>\n' % (k, KONE_SIVU, json.dumps(KONE_SIVU + '.html'), KONE_SIVU))
 
 
-def korttipeli_ohjaus(k):
+def korttipeli_ohjaus(k, uusi=None):
     """Vanha osoite xx/korttipeli.html on painetuissa QR-koodeissa: ohjaa uuteen
-    kielen mukaiseen nimeen (kysely ja #-osa säilyvät)."""
-    uusi = KORTTIPELI_SIVU[k]
+    kielen mukaiseen nimeen (kysely ja #-osa säilyvät). Sama lautapeli.html:lle ja
+    apinakortit.html:lle (uusi = kielen oma nimi ilman .html:ää)."""
+    uusi = uusi or KORTTIPELI_SIVU[k]
     return '''<!doctype html>
 <html lang="%s"><meta charset="utf-8"><title>Pizza Love</title>
 <meta name="robots" content="noindex">
@@ -2043,14 +2065,15 @@ def main():
         for nimi, f in (('index.html', etusivu), ('korttipeli.html', korttipeli), ('lautapeli.html', lautapeli),
                         ('apinakortit.html', apinakortit),
                         ('essen-2026.html', essen2026)):
-            sisalto = f(t, kaikki).replace('href="korttipeli.html"', 'href="%s"' % sivutiedosto('korttipeli', k))
-            if nimi == 'korttipeli.html':
-                nimi = sivutiedosto('korttipeli', k)
+            sisalto = omat_linkit(f(t, kaikki), k)
+            if nimi in ('korttipeli.html', 'lautapeli.html', 'apinakortit.html'):
+                nimi = sivutiedosto(nimi[:-5], k)
             with open(os.path.join(ULOS, k, nimi), 'w', encoding='utf-8') as out:
                 out.write(sisalto)
-        if sivutiedosto('korttipeli', k) != 'korttipeli.html':
-            with open(os.path.join(ULOS, k, 'korttipeli.html'), 'w', encoding='utf-8') as out:
-                out.write(korttipeli_ohjaus(k))
+        for sivu in ('korttipeli', 'lautapeli', 'apinakortit'):
+            if sivutiedosto(sivu, k) != sivu + '.html':
+                with open(os.path.join(ULOS, k, sivu + '.html'), 'w', encoding='utf-8') as out:
+                    out.write(korttipeli_ohjaus(k, sivutiedosto(sivu, k)[:-5]))
     for k, d in KONEKIELET.items():
         os.makedirs(os.path.join(ULOS, k), exist_ok=True)
         with open(os.path.join(ULOS, k, KONE_SIVU + '.html'), 'w', encoding='utf-8') as out:

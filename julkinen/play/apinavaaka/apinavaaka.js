@@ -118,22 +118,22 @@
       taytteet: ['Olive', 'Tomato', 'Pineapple', 'Blue cheese', 'Shrimp', 'Aubergine', 'Rocket', 'Mushroom', 'Ham', 'Fish']
     },
     de: {
-      heita: 'Würfle!', seuraavaVuoro: 'Nächster Zug', eiYhdistaPerus: 'Ein Grundzug lässt sich nicht mit anderen Zügen kombinieren.', taiHeita: 'Mach mehr oder würfle.', eiRiita: 'Die Zutaten reichen nicht für die Pizzen.', lisapala: 'Herzpizza! Wähle ein Extrastück.',
-      valmista: "Back die Pizza!", eiPizzaa: "Noch keine Pizza. Würfle noch einmal!", apinat: "Hungrige Affen", uusiPeli: "Neues Spiel", harjoittele: "Üben", tasot: ["AARGH! Leerer Bauch.", "Äh… Was essen wir jetzt?", "Mmh. Ein paar Stücke mehr wären lecker gewesen.", "Geschafft – die Lieblingspizza des Affen!"], palaa: "Stücke", boksi: "Gemeinsame Box", infoA: "<h3>Hungrige Affen</h3><p>Spielt zusammen. Wenn die Zutat einer Pizza auf der Linie liegt, tippt auf die Pizza. Das Stück kommt in die gemeinsame Box.</p><p>Wenn in einem Zug keine Pizza entsteht, essen die hungrigen Affen die Stücke und das Spiel ist vorbei. Füllt die Box mit zehn Stücken!</p>",
+      heita: 'Würfle!', seuraavaVuoro: 'Nächster Zug', eiYhdistaPerus: 'Ein Grundzug lässt sich nicht mit anderen Zügen kombinieren.', taiHeita: 'Mach mehr oder würfle.', eiRiita: 'Die Beläge reichen nicht für die Pizzen.', lisapala: 'Herzpizza! Wähle ein Extrastück.',
+      valmista: "Back die Pizza!", eiPizzaa: "Noch keine Pizza. Würfle noch einmal!", apinat: "Hungrige Affen", uusiPeli: "Neues Spiel", harjoittele: "Üben", tasot: ["AARGH! Leerer Bauch.", "Äh… Was essen wir jetzt?", "Mmh. Ein paar Stücke mehr wären lecker gewesen.", "Geschafft – die Lieblingspizza des Affen!"], palaa: "Stücke", boksi: "Gemeinsame Box", infoA: "<h3>Hungrige Affen</h3><p>Spielt zusammen. Wenn der Belag einer Pizza auf dem Band liegt, tippt auf die Pizza. Das Stück kommt in die gemeinsame Box.</p><p>Wenn in einem Zug keine Pizza entsteht, essen die hungrigen Affen die Stücke und das Spiel ist vorbei. Füllt die Box mit zehn Stücken!</p>",
       vihjeet: { A: 'Finde einen gleich hohen Turm.', B: 'Bau ihn aus kleineren Türmen.',
-        C: 'Heb einen Turm von der Linie auf die Gewichte.', X: 'Mach die Türme gleich hoch.', H: 'Verschwendung! Von der Linie ins Lager.' },
-      vainYksi: 'Nur ein Turm von der Linie.',
-      vie: 'Auf die Linie', vieV: 'Ins Lager',
+        C: 'Heb einen Turm vom Band auf die Gewichte.', X: 'Mach die Türme gleich hoch.', H: 'Verschwendung! Vom Band ins Lager.' },
+      vainYksi: 'Nur ein Turm vom Band.',
+      vie: 'Aufs Band', vieV: 'Ins Lager',
       hyva: 'Super!', party: 'Pizzaparty!',
-      varasto: 'Lager', linjasto: 'Linie', noppa: 'Würfel', ohjeet: 'Anleitung', sulje: 'Schließen',
+      varasto: 'Lager', linjasto: 'Band', noppa: 'Würfel', ohjeet: 'Anleitung', sulje: 'Schließen',
       alusta: 'Von vorn', vapaa: 'Freies Spiel',
       info: '<h2>Affenwaage</h2><ol><li>Würfle. Die Gewichte kommen in die linke Hand des Affen.</li>' +
-        '<li>Tippe auf die Türme. Mach die Türme gleich hoch.</li><li>Wenn die Lampe leuchtet, bring die Türme auf die Linie.</li></ol>' +
-        '<p>Ein Turm bewegt sich immer ganz. Seine Höhe ist die Zahl der Zutat.</p>' +
+        '<li>Tippe auf die Türme. Mach die Türme gleich hoch.</li><li>Wenn die Lampe leuchtet, bring die Türme aufs Band.</li></ol>' +
+        '<p>Ein Turm bewegt sich immer ganz. Seine Höhe ist die Zahl des Belags.</p>' +
         '<dl class="av__tavat"><dt>A</dt><dd>Grundzug <b>3 = 3</b></dd><dt>B</dt><dd>Summenzug <b>1 + 2 = 3</b></dd>' +
         '<dt>C</dt><dd>Differenzzug <b>5 − 2 = 3</b></dd></dl>' +
-        '<p><b>Verschwendung:</b> der Würfel zeigt mehr als das Lager. Türme gehen von der Linie ins Lager.</p>' +
-        '<p><b>Pizzaparty:</b> die Linie ist voll!</p>',
+        '<p><b>Verschwendung:</b> der Würfel zeigt mehr als das Lager. Türme gehen vom Band ins Lager.</p>' +
+        '<p><b>Pizzaparty:</b> das Band ist voll!</p>',
       taytteet: ['Olive', 'Tomate', 'Ananas', 'Blauschimmelkäse', 'Garnele', 'Aubergine', 'Rucola', 'Champignon', 'Schinken', 'Fisch']
     },
     nl: {
@@ -194,8 +194,8 @@
       taytteet: ['Aceituna', 'Tomate', 'Piña', 'Queso azul', 'Gamba', 'Berenjena', 'Rúcula', 'Champiñón', 'Jamón', 'Pescado']
     },
     sk: {
-      heita: 'Hoď kockou!', seuraavaVuoro: 'Ďalší ťah', eiYhdistaPerus: 'Základný ťah sa nedá spojiť s inými ťahmi.', taiHeita: 'Urob ďalšiu alebo hoď kockou.', eiRiita: 'Na pizze nie je dosť prísad.', lisapala: 'Srdcová pizza! Vyber si kúsok navyše.',
-      valmista: "Urob pizzu!", eiPizzaa: "Zatiaľ žiadna pizza. Hoď znova!", apinat: "Hladné opice", uusiPeli: "Nová hra", harjoittele: "Trénovať", tasot: ["AARGH! Prázdne brucho.", "Hm… Čo budeme jesť?", "Mňam. Pár kúskov navyše by ešte padlo vhod.", "To je ono – obľúbená pizza opice!"], palaa: "kúskov", boksi: "Spoločná škatuľa", infoA: "<h3>Hladné opice</h3><p>Hrajte spolu. Keď je prísada pizze na linke, ťukni na pizzu. Kúsok ide do spoločnej škatule.</p><p>Ak v ťahu nevznikne žiadna pizza, hladné opice kúsky zjedia a hra sa skončí. Naplňte škatuľu desiatimi kúskami!</p>",
+      heita: 'Hoď kockou!', seuraavaVuoro: 'Ďalší ťah', eiYhdistaPerus: 'Základný presun sa nedá spojiť s inými presunmi.', taiHeita: 'Urob ďalšiu alebo hoď kockou.', eiRiita: 'Na pizze nie je dosť prísad.', lisapala: 'Srdcová pizza! Vyber si kúsok navyše.',
+      valmista: "Urob pizzu!", eiPizzaa: "Zatiaľ žiadna pizza. Hoď znova!", apinat: "Hladné opice", uusiPeli: "Nová hra", harjoittele: "Trénovať", tasot: ["AARGH! Prázdne brucho.", "Hm… Čo budeme jesť?", "Mňam. Pár kúskov navyše by ešte padlo vhod.", "To je ono – obľúbená pizza opice!"], palaa: "kúskov", boksi: "Spoločná krabica", infoA: "<h3>Hladné opice</h3><p>Hrajte spolu. Keď je prísada pizze na linke, ťukni na pizzu. Kúsok ide do spoločnej krabice.</p><p>Ak v ťahu nevznikne žiadna pizza, hladné opice kúsky zjedia a hra sa skončí. Naplňte krabicu desiatimi kúskami!</p>",
       vihjeet: { A: 'Nájdi rovnako vysokú vežu.', B: 'Zlož ju z menších veží.',
         C: 'Zdvihni vežu z linky na závažia.', X: 'Urob veže rovnako vysoké.', H: 'Plytvanie! Prenes veže z linky do skladu.' },
       vainYksi: 'Len jedna veža z linky.',
@@ -206,8 +206,8 @@
       info: '<h2>Opičia váha</h2><ol><li>Hoď kockou. Závažia prídu opici do ľavej ruky.</li>' +
         '<li>Ťukaj na veže. Urob veže rovnako vysoké.</li><li>Keď sa rozsvieti lampa, prenes veže na linku.</li></ol>' +
         '<p>Veža sa vždy hýbe celá. Výška veže je číslo prísady.</p>' +
-        '<dl class="av__tavat"><dt>A</dt><dd>Základný ťah <b>3 = 3</b></dd><dt>B</dt><dd>Súčtový ťah <b>1 + 2 = 3</b></dd>' +
-        '<dt>C</dt><dd>Rozdielový ťah <b>5 − 2 = 3</b></dd></dl>' +
+        '<dl class="av__tavat"><dt>A</dt><dd>Základný presun <b>3 = 3</b></dd><dt>B</dt><dd>Súčtový presun <b>1 + 2 = 3</b></dd>' +
+        '<dt>C</dt><dd>Rozdielový presun <b>5 − 2 = 3</b></dd></dl>' +
         '<p><b>Plytvanie:</b> kocka je väčšia ako sklad. Veže idú z linky do skladu.</p>' +
         '<p><b>Pizza párty:</b> linka je plná!</p>',
       taytteet: ['Oliva', 'Paradajka', 'Ananás', 'Plesňový syr', 'Kreveta', 'Baklažán', 'Rukola', 'Šampiňón', 'Šunka', 'Ryba']
@@ -220,7 +220,7 @@
     fi: ['Perussiirto', 'Summasiirto', 'Erotussiirto'], sv: ['Basflytt', 'Summaflytt', 'Skillnadsflytt'],
     en: ['Basic move', 'Sum move', 'Difference move'], de: ['Grundzug', 'Summenzug', 'Differenzzug'],
     nl: ['Basiszet', 'Somzet', 'Verschilzet'], fr: ['Déplacement de base', 'Déplacement somme', 'Déplacement différence'],
-    es: ['Movimiento básico', 'Movimiento suma', 'Movimiento resta'], sk: ['Základný ťah', 'Súčtový ťah', 'Rozdielový ťah']
+    es: ['Movimiento básico', 'Movimiento suma', 'Movimiento resta'], sk: ['Základný presun', 'Súčtový presun', 'Rozdielový presun']
   };
   var VINKIT = {
     fi: { valikko: 'Valikko', peli: 'Peli', muodot: 'Pelimuodot', kieli: 'Kieli', paavalikko: 'Alkuvalikkoon', takaisin: 'Takaisin',
@@ -245,8 +245,8 @@
       nimet: { harjoitus: 'Spielen lernen', vapaa: 'Freies Spiel', apinat: 'Hungrige Affen', pulmat: 'Hilf Basso' },
       harjoitus: ['Mach die Türme gleich hoch.', 'Die Lampe leuchtet, wenn der Zug stimmt.', 'Ein Turm bewegt sich immer ganz.'],
       vapaa: ['Es gibt immer einen Zug – finde ihn!', 'Würfel zu hoch? Bring Türme zurück ins Lager.'],
-      apinat: ['Bring die Zutat der Pizza in ihre Schüssel.', 'Tippe auf die Pizza – sie backt im Ofen.', 'Keine Pizza? Die Affen essen die Stücke!'],
-      pulmat: ['Back die Pizza mit einem Zug.', 'Alle Zutaten der Pizza müssen auf die Linie.', 'Steckst du fest? Die Lampe verrät die Zugart.'] },
+      apinat: ['Bring den Belag der Pizza in ihre Schüssel.', 'Tippe auf die Pizza – sie backt im Ofen.', 'Keine Pizza? Die Affen essen die Stücke!'],
+      pulmat: ['Back die Pizza mit einem Zug.', 'Alle Beläge der Pizza müssen aufs Band.', 'Steckst du fest? Die Lampe verrät die Zugart.'] },
     nl: { valikko: 'Menu', peli: 'Spel', muodot: 'Spelvormen', kieli: 'Taal', paavalikko: 'Beginmenu', takaisin: 'Terug',
       nimet: { harjoitus: 'Leer spelen', vapaa: 'Vrij spelen', apinat: 'Hongerige apen', pulmat: 'Help Basso' },
       harjoitus: ['Maak de torens even hoog.', 'De lamp gaat aan als de zet klopt.', 'Een toren beweegt altijd in zijn geheel.'],
@@ -267,10 +267,10 @@
       pulmat: ['Haz la pizza con un solo movimiento.', 'Todos los ingredientes de la pizza tienen que llegar a la línea.', '¿Atascado? La lámpara indica el tipo de movimiento.'] },
     sk: { valikko: 'Ponuka', peli: 'Hra', muodot: 'Herné režimy', kieli: 'Jazyk', paavalikko: 'Hlavná ponuka', takaisin: 'Späť',
       nimet: { harjoitus: 'Nauč sa hrať', vapaa: 'Voľná hra', apinat: 'Hladné opice', pulmat: 'Pomôž Bassovi' },
-      harjoitus: ['Urob veže rovnako vysoké.', 'Lampa sa rozsvieti, keď je ťah správny.', 'Veža sa vždy hýbe celá.'],
-      vapaa: ['Ťah existuje vždy – nájdi ho!', 'Priveľká kocka? Prenes veže späť do skladu.'],
+      harjoitus: ['Urob veže rovnako vysoké.', 'Lampa sa rozsvieti, keď je presun správny.', 'Veža sa vždy hýbe celá.'],
+      vapaa: ['Presun existuje vždy – nájdi ho!', 'Priveľká kocka? Prenes veže späť do skladu.'],
       apinat: ['Prines prísadu pizze do misky.', 'Ťukni na pizzu – pečie sa v peci.', 'Žiadna pizza? Opice zjedia kúsky!'],
-      pulmat: ['Urob pizzu jedným ťahom.', 'Všetky prísady pizze sa musia dostať na linku.', 'Zasekol si sa? Lampa prezradí druh ťahu.'] }
+      pulmat: ['Urob pizzu jedným presunom.', 'Všetky prísady pizze sa musia dostať na linku.', 'Zasekol si sa? Lampa prezradí druh presunu.'] }
   };
   var KIELET = [['fi', 'Suomi'], ['sv', 'Svenska'], ['en', 'English'], ['de', 'Deutsch'], ['nl', 'Nederlands'], ['fr', 'Français'], ['es', 'Español'], ['sk', 'Slovenčina']];
 
@@ -413,32 +413,32 @@
     de: {
       aloita: 'Los', harjoitus: 'Übung', apinoihin: 'Hungrige Affen spielen', uudelleen: 'Noch einmal üben',
       tavat: {
-        A: ['Grundzug', '„Gleich groß wie“', 'Bring eine Zutat, die der Würfelzahl entspricht.'],
-        B: ['Summenzug', '„Kleine Zutaten addieren“', 'Bilde die Würfelzahl mit kleineren Zutaten.'],
-        C: ['Differenzzug', '„Zutaten abziehen“', 'Bring zu viel Zutat und nimm den Unterschied von der Linie.']
+        A: ['Grundzug', '„Gleich groß wie“', 'Bring einen Belag, der der Würfelzahl entspricht.'],
+        B: ['Summenzug', '„Kleine Beläge addieren“', 'Bilde die Würfelzahl mit kleineren Belägen.'],
+        C: ['Differenzzug', '„Beläge abziehen“', 'Bring zu viel Belag und nimm den Unterschied vom Band.']
       },
       teeItse: { A: 'Mach selbst einen Grundzug.', B: 'Mach selbst einen Summenzug.', C: 'Mach selbst einen Differenzzug.' },
       osat: {
         selva: 'Alles klar', ok: 'Genau die!', nopasta: 'Der Würfel zeigt {d}.',
-        pizzat: { nimi: 'Pizzakarten', kerro: 'Im Spiel liegen vier Pizzakarten auf dem Tisch. Die Spieler backen sie mit den Zutaten auf der Linie und verdienen je ein Stück für ihre eigene Box.', pyynto: 'Tippe auf eine Pizzakarte.' },
-        varasto: { nimi: 'Lager', kerro: 'Das Lager ist der Startplatz der Zutaten. Steine derselben Farbe sind eine Zutat, und ihre Anzahl ist ihre Zahl.', pyynto: 'Tippe auf das Lager.' },
-        linjasto: { nimi: 'Linie', kerro: 'Die passenden Zutaten kommen auf die Linie. Nur mit den Zutaten auf der Linie kann man Pizzen backen.', pyynto: 'Tippe auf die Linie.' },
-        noppa: { nimi: 'Würfel', kerro: 'Der Würfel verbindet Zutaten, Farben und Zahlen. Seine Zahl sagt, um wie viel der Wert der Linie im Zug wächst.', pyynto: 'Würfle.' },
-        vaaka: { nimi: 'Affenwaage', kerro: 'Die Affenwaage wiegt die Zutaten während deines Zuges. Sind die Türme gleich hoch, stimmt der Zug und die Lampe leuchtet.', pyynto: 'Tippe auf die Affenwaage.' },
+        pizzat: { nimi: 'Pizzakarten', kerro: 'Im Spiel liegen vier Pizzakarten auf dem Tisch. Die Spieler backen sie mit den Belägen auf dem Band und verdienen je ein Stück für ihre eigene Box.', pyynto: 'Tippe auf eine Pizzakarte.' },
+        varasto: { nimi: 'Lager', kerro: 'Das Lager ist der Startplatz der Beläge. Steine derselben Farbe sind ein Belag, und ihre Anzahl ist ihre Zahl.', pyynto: 'Tippe auf das Lager.' },
+        linjasto: { nimi: 'Band', kerro: 'Die passenden Beläge kommen aufs Band. Nur mit den Belägen auf dem Band kann man Pizzen backen.', pyynto: 'Tippe auf das Band.' },
+        noppa: { nimi: 'Würfel', kerro: 'Der Würfel verbindet Beläge, Farben und Zahlen. Seine Zahl sagt, um wie viel der Wert auf dem Band im Zug wächst.', pyynto: 'Würfle.' },
+        vaaka: { nimi: 'Affenwaage', kerro: 'Die Affenwaage wiegt die Beläge während deines Zuges. Sind die Türme gleich hoch, stimmt der Zug und die Lampe leuchtet.', pyynto: 'Tippe auf die Affenwaage.' },
         vuoro: { nimi: 'Der Spielzug', kerro: 'Ein Zug läuft immer in derselben Reihenfolge.',
-          askeleet: ['Würfle und bring Zutaten vom Lager auf die Linie.', 'Back mit den Zutaten auf der Linie Pizzen und verdiene Stücke für deine Box.', 'Hast du mindestens eine Pizza gebacken, zieh eine Affenkarte und folge ihr.'],
+          askeleet: ['Würfle und bring Beläge vom Lager aufs Band.', 'Back mit den Belägen auf dem Band Pizzen und verdiene Stücke für deine Box.', 'Hast du mindestens eine Pizza gebacken, zieh eine Affenkarte und folge ihr.'],
           huomio: 'Die Affenkarte gehört zum Brettspiel. In dieser digitalen Fassung wird sie nicht gezogen — geübt werden jetzt die ersten beiden Schritte.' }
       },
       loppu: ['Super!', 'Jetzt kannst du alle drei Züge.'],
       nopasta: 'Der Würfel zeigt {d}. Der Affe hält {d} Gewichte.',
-      A: { kysy: 'Welche Zutat im Lager bringt das Gleichgewicht?', ok: 'Ja! Die Türme sind gleich hoch. 3 = 3.', pizza: 'Jetzt kann die Ananaspizza gebacken werden!' },
-      B: { kysy: 'Die Ananas brauchen wir jetzt nicht. Bilde 3 aus kleineren Zutaten.', puuttuu: 'Es fehlt noch {p}. Was legst du dazu?',
+      A: { kysy: 'Welcher Belag im Lager bringt das Gleichgewicht?', ok: 'Ja! Die Türme sind gleich hoch. 3 = 3.', pizza: 'Jetzt kann die Ananaspizza gebacken werden!' },
+      B: { kysy: 'Die Ananas brauchen wir jetzt nicht. Bilde 3 aus kleineren Belägen.', puuttuu: 'Es fehlt noch {p}. Was legst du dazu?',
         ok: 'Richtig! 1 + 2 = 3.', pizza: 'Jetzt kann die Olivenpizza gebacken werden!' },
-      C: { kysy: 'Bring die Garnele (5).', liikaa: 'Hoppla, zu schwer! Welche Zutat auf der Linie bringt das Gleichgewicht?',
-        ok: 'Genau! 3 + 2 = 5. Die Tomate geht zurück ins Lager, die Garnele auf die Linie.', pizza: 'Die Linie ist um 5 − 2 = 3 gewachsen. Jetzt kann die Garnelenpizza gebacken werden!' },
-      katso: 'Schau, welche Zutat die Pizzen brauchen.', eiPizzaa: 'Gleichgewicht, aber keine Pizza braucht diese Zutat. Schau auf die Pizzen!', vie: 'Los', jatka: 'Weiter', itseOk: 'Gleichgewicht!', pizzaItse: 'Back die Pizza!', vihje: 'Schau auf die leuchtenden Zutaten.',
-      vaara: { A: 'Gleichgewicht, aber ein Grundzug braucht eine Zutat.', B: 'Gleichgewicht, aber ein Summenzug braucht mehrere kleine Zutaten.',
-        C: 'Gleichgewicht, aber beim Differenzzug verlässt eine Zutat die Linie.' }
+      C: { kysy: 'Bring die Garnele (5).', liikaa: 'Hoppla, zu schwer! Welcher Belag auf dem Band bringt das Gleichgewicht?',
+        ok: 'Genau! 3 + 2 = 5. Die Tomate geht zurück ins Lager, die Garnele aufs Band.', pizza: 'Der Wert auf dem Band ist um 5 − 2 = 3 gewachsen. Jetzt kann die Garnelenpizza gebacken werden!' },
+      katso: 'Schau, welche Beläge die Pizzen brauchen.', eiPizzaa: 'Gleichgewicht, aber keine Pizza braucht diesen Belag. Schau auf die Pizzen!', vie: 'Los', jatka: 'Weiter', itseOk: 'Gleichgewicht!', pizzaItse: 'Back die Pizza!', vihje: 'Schau auf die leuchtenden Beläge.',
+      vaara: { A: 'Gleichgewicht, aber ein Grundzug braucht einen Belag.', B: 'Gleichgewicht, aber ein Summenzug braucht mehrere kleine Beläge.',
+        C: 'Gleichgewicht, aber beim Differenzzug verlässt ein Belag das Band.' }
     },
     /* fr, nl, es, sk lisätty 16.11.2026 (Markon lupa pelin muutoksiin). Sanat samat kuin
        pelin T-lohkossa ja ranskaksi kuin painetuissa lautapelin säännöissä
@@ -537,23 +537,23 @@
     sk: {
       aloita: 'Začať', harjoitus: 'Cvičenie', apinoihin: 'Hrať Hladné opice', uudelleen: 'Cvičiť znova',
       tavat: {
-        A: ['Základný ťah', '„Rovná sa“', 'Prines jednu prísadu, ktorá zodpovedá číslu na kocke.'],
-        B: ['Súčtový ťah', '„Sčítame malé prísady“', 'Zlož číslo na kocke z menších prísad.'],
-        C: ['Rozdielový ťah', '„Odoberáme prísady“', 'Prines priveľa prísady a rozdiel odober z linky.']
+        A: ['Základný presun', '„Rovná sa“', 'Prines jednu prísadu, ktorá zodpovedá číslu na kocke.'],
+        B: ['Súčtový presun', '„Sčítame malé prísady“', 'Zlož číslo na kocke z menších prísad.'],
+        C: ['Rozdielový presun', '„Odoberáme prísady“', 'Prines priveľa prísady a rozdiel odober z linky.']
       },
-      teeItse: { A: 'Teraz si vyskúšaj základný ťah.', B: 'Teraz si vyskúšaj súčtový ťah.', C: 'Teraz si vyskúšaj rozdielový ťah.' },
+      teeItse: { A: 'Teraz si vyskúšaj základný presun.', B: 'Teraz si vyskúšaj súčtový presun.', C: 'Teraz si vyskúšaj rozdielový presun.' },
       osat: {
         selva: 'Jasné', ok: 'Presne tá!', nopasta: 'Na kocke padlo {d}.',
-        pizzat: { nimi: 'Karty pízz', kerro: 'V hre sú na stole štyri karty pízz. Hráči ich pripravujú z prísad na linke a za každú získajú kúsok do vlastnej škatule.', pyynto: 'Ťukni na kartu pizze.' },
+        pizzat: { nimi: 'Karty pízz', kerro: 'V hre sú na stole štyri karty pízz. Hráči ich pripravujú z prísad na linke a za každú získajú kúsok do vlastnej krabice.', pyynto: 'Ťukni na kartu pizze.' },
         varasto: { nimi: 'Sklad', kerro: 'Sklad je miesto, odkiaľ prísady vychádzajú. Figúrky rovnakej farby tvoria jednu prísadu a ich počet je číslo prísady.', pyynto: 'Ťukni na sklad.' },
         linjasto: { nimi: 'Linka', kerro: 'Vhodné prísady sa presúvajú na linku. Pizze sa dajú pripraviť len z prísad na linke.', pyynto: 'Ťukni na linku.' },
         noppa: { nimi: 'Kocka', kerro: 'Kocka spája prísady, farby a čísla. Jej číslo hovorí, o koľko sa v tomto ťahu zvýši hodnota linky.', pyynto: 'Hoď kockou.' },
-        vaaka: { nimi: 'Opičia váha', kerro: 'Opičia váha váži prísady počas tvojho ťahu. Keď sú veže rovnako vysoké, ťah sedí a lampa sa rozsvieti.', pyynto: 'Ťukni na opičiu váhu.' },
+        vaaka: { nimi: 'Opičia váha', kerro: 'Opičia váha váži prísady počas tvojho ťahu. Keď sú veže rovnako vysoké, presun sedí a lampa sa rozsvieti.', pyynto: 'Ťukni na opičiu váhu.' },
         vuoro: { nimi: 'Priebeh ťahu', kerro: 'Ťah prebieha vždy v rovnakom poradí.',
-          askeleet: ['Hoď kockou a presuň prísady zo skladu na linku.', 'Z prísad na linke priprav pizze a získaj kúsky do svojej škatule.', 'Ak vznikla aspoň jedna pizza, potiahni opičiu kartu a riaď sa ňou.'],
+          askeleet: ['Hoď kockou a presuň prísady zo skladu na linku.', 'Z prísad na linke priprav pizze a získaj kúsky do svojej krabice.', 'Ak vznikla aspoň jedna pizza, potiahni opičiu kartu a riaď sa ňou.'],
           huomio: 'Opičia karta patrí k stolovej hre. V tejto digitálnej verzii sa neťahá – teraz trénuješ prvé dva kroky.' }
       },
-      loppu: ['Výborne!', 'Teraz poznáš všetky tri ťahy.'],
+      loppu: ['Výborne!', 'Teraz poznáš všetky tri presuny.'],
       nopasta: 'Na kocke padlo {d}. Opica drží závažia: {d}.',
       A: { kysy: 'Ktorá prísada zo skladu vyrovná váhu?', ok: 'Áno! Veže sú teraz rovnako vysoké. 3 = 3.', pizza: 'Teraz sa dá pripraviť ananásová pizza!' },
       B: { kysy: 'Ananás teraz nepotrebujeme. Zlož 3 z menších prísad.', puuttuu: 'Ešte chýba {p}. Čo pridáš?',
@@ -561,8 +561,8 @@
       C: { kysy: 'Prines krevetu (5).', liikaa: 'Ups, priťažké! Ktorá prísada z linky vyrovná váhu?',
         ok: 'Presne! 3 + 2 = 5. Paradajka sa vracia do skladu a kreveta ide na linku.', pizza: 'Linka narástla o 5 − 2 = 3. Teraz sa dá pripraviť krevetová pizza!' },
       katso: 'Pozri sa, akú prísadu pizze potrebujú.', eiPizzaa: 'Rovnováha, ale žiadna pizza túto prísadu nepotrebuje. Pozri sa na pizze!', vie: 'Presunúť', jatka: 'Pokračovať', itseOk: 'Rovnováha!', pizzaItse: 'Priprav pizzu!', vihje: 'Pozri sa na žiariace prísady.',
-      vaara: { A: 'Rovnováha, ale základný ťah sa robí jednou prísadou.', B: 'Rovnováha, ale súčtový ťah používa viac malých prísad.',
-        C: 'Rovnováha, ale pri rozdielovom ťahu jedna prísada odchádza z linky.' }
+      vaara: { A: 'Rovnováha, ale základný presun sa robí jednou prísadou.', B: 'Rovnováha, ale súčtový presun používa viac malých prísad.',
+        C: 'Rovnováha, ale pri rozdielovom presune jedna prísada odchádza z linky.' }
     }
   };
 
@@ -646,11 +646,11 @@
       hohto: 'Look at the glowing toppings.', tasoValmis: 'Level {n} done!', loppu: ['Pizza master!', 'You solved every puzzle.'] },
     de: { boksiTaynna: 'Die Box ist voll!', vihjeellaEi: 'Pizza fertig – mit Tipp gibt es kein Stück.', lukossa: 'Füll die Box der vorigen Stufe', nimi: 'Hilf Basso', taso: 'Stufe', aloita: 'Los', seuraava: 'Nächste Stufe', alusta: 'Von vorn',
       intro: 'Basso braucht Hilfe! Back die Pizza mit einem Zug.',
-      kuvaus: ['Grundzug', 'Summenzug', 'Pizza mit zwei Zutaten', 'Differenzzug', 'Zwei Zutaten auf einmal', 'Große Pizzen', 'Summe und Differenz zusammen', 'Viele Pizzen mit einem Zug', 'Vorsicht, Falle!', 'Meisterstufe'],
-      kysy: 'Bring die Zutaten der Pizza mit einem Zug auf die Linie.', kysyMonta: 'Eine Pizza kann gebacken werden. Welche?', kysyKaikki: 'Back alle Pizzen mit einem Zug.', eiKaikki: 'Gleichgewicht, aber nicht alle Pizzen werden fertig.', pizzat: 'Back die Pizzen!', valitse: 'Stufe wählen', vihjeNappi: 'Tipp',
+      kuvaus: ['Grundzug', 'Summenzug', 'Pizza mit zwei Belägen', 'Differenzzug', 'Zwei Beläge auf einmal', 'Große Pizzen', 'Summe und Differenz zusammen', 'Viele Pizzen mit einem Zug', 'Vorsicht, Falle!', 'Meisterstufe'],
+      kysy: 'Bring die Beläge der Pizza mit einem Zug aufs Band.', kysyMonta: 'Eine Pizza kann gebacken werden. Welche?', kysyKaikki: 'Back alle Pizzen mit einem Zug.', eiKaikki: 'Gleichgewicht, aber nicht alle Pizzen werden fertig.', pizzat: 'Back die Pizzen!', valitse: 'Stufe wählen', vihjeNappi: 'Tipp',
       eiPizza: 'Gleichgewicht, aber die Pizza wird nicht fertig. Schau auf die Pizza!', ok: 'Gleichgewicht!', pizza: 'Back die Pizza!', hyva: 'Super!',
       vinkki: ['Tipp: Grundzug.', 'Tipp: Summenzug.', 'Tipp: Differenzzug.', 'Tipp: Summe und Differenz zusammen.'],
-      hohto: 'Schau auf die leuchtenden Zutaten.', tasoValmis: 'Stufe {n} geschafft!', loppu: ['Pizzameister!', 'Du hast alle Rätsel gelöst.'] },
+      hohto: 'Schau auf die leuchtenden Beläge.', tasoValmis: 'Stufe {n} geschafft!', loppu: ['Pizzameister!', 'Du hast alle Rätsel gelöst.'] },
     nl: { boksiTaynna: 'De doos is vol!', vihjeellaEi: 'Pizza klaar – met een hint krijg je geen stuk.', lukossa: 'Vul eerst de doos van het vorige niveau', nimi: 'Help Basso', taso: 'Niveau', aloita: 'Start', seuraava: 'Volgend niveau', alusta: 'Opnieuw beginnen',
       intro: 'Basso heeft hulp nodig! Maak de pizza met één zet.',
       kuvaus: ['Basiszet', 'Somzet', 'Pizza met twee toppings', 'Verschilzet', 'Twee toppings tegelijk', 'Grote pizza’s', 'Som en verschil samen', 'Meerdere pizza’s met één zet', 'Pas op voor de val!', 'Meesterniveau'],
@@ -672,12 +672,12 @@
       eiPizza: 'En equilibrio, pero la pizza no está lista. ¡Mira la pizza!', ok: '¡En equilibrio!', pizza: '¡Haz la pizza!', hyva: '¡Muy bien!',
       vinkki: ['Pista: movimiento básico.', 'Pista: movimiento suma.', 'Pista: movimiento resta.', 'Pista: suma y resta juntas.'],
       hohto: 'Fíjate en los ingredientes que brillan.', tasoValmis: '¡Nivel {n} superado!', loppu: ['¡Maestro de la pizza!', 'Has resuelto todos los rompecabezas.'] },
-    sk: { boksiTaynna: 'Škatuľa je plná!', vihjeellaEi: 'Pizza hotová – s pomôckou kúsok nedostaneš.', lukossa: 'Najprv naplň škatuľu predchádzajúcej úrovne', nimi: 'Pomôž Bassovi', taso: 'Úroveň', aloita: 'Spustiť', seuraava: 'Ďalšia úroveň', alusta: 'Začať odznova',
-      intro: 'Basso potrebuje pomoc! Urob pizzu jedným ťahom.',
-      kuvaus: ['Základný ťah', 'Súčtový ťah', 'Pizza s dvoma prísadami', 'Rozdielový ťah', 'Dve prísady naraz', 'Veľké pizze', 'Súčet a rozdiel spolu', 'Viac pízz jedným ťahom', 'Pozor na pascu!', 'Majstrovská úroveň'],
-      kysy: 'Prines prísady pizze na linku jedným ťahom.', kysyMonta: 'Jednu pizzu sa dá urobiť. Ktorú?', kysyKaikki: 'Urob všetky pizze jedným ťahom.', eiKaikki: 'Rovnováha, ale nie všetky pizze sú hotové.', pizzat: 'Urob pizze!', valitse: 'Vyber si úroveň', vihjeNappi: 'Pomôcka',
+    sk: { boksiTaynna: 'Krabica je plná!', vihjeellaEi: 'Pizza hotová – s pomôckou kúsok nedostaneš.', lukossa: 'Najprv naplň krabicu predchádzajúcej úrovne', nimi: 'Pomôž Bassovi', taso: 'Úroveň', aloita: 'Spustiť', seuraava: 'Ďalšia úroveň', alusta: 'Začať odznova',
+      intro: 'Basso potrebuje pomoc! Urob pizzu jedným presunom.',
+      kuvaus: ['Základný presun', 'Súčtový presun', 'Pizza s dvoma prísadami', 'Rozdielový presun', 'Dve prísady naraz', 'Veľké pizze', 'Súčet a rozdiel spolu', 'Viac pízz jedným presunom', 'Pozor na pascu!', 'Majstrovská úroveň'],
+      kysy: 'Prines prísady pizze na linku jedným presunom.', kysyMonta: 'Jednu pizzu sa dá urobiť. Ktorú?', kysyKaikki: 'Urob všetky pizze jedným presunom.', eiKaikki: 'Rovnováha, ale nie všetky pizze sú hotové.', pizzat: 'Urob pizze!', valitse: 'Vyber si úroveň', vihjeNappi: 'Pomôcka',
       eiPizza: 'Rovnováha, ale pizza nie je hotová. Pozri sa na pizzu!', ok: 'Rovnováha!', pizza: 'Urob pizzu!', hyva: 'Výborne!',
-      vinkki: ['Pomôcka: základný ťah.', 'Pomôcka: súčtový ťah.', 'Pomôcka: rozdielový ťah.', 'Pomôcka: súčet a rozdiel spolu.'],
+      vinkki: ['Pomôcka: základný presun.', 'Pomôcka: súčtový presun.', 'Pomôcka: rozdielový presun.', 'Pomôcka: súčet a rozdiel spolu.'],
       hohto: 'Pozri sa na svietiace prísady.', tasoValmis: 'Úroveň {n} hotová!', loppu: ['Majster pizze!', 'Vyriešil si všetky hlavolamy.'] }
   };
 

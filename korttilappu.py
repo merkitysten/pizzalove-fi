@@ -43,6 +43,7 @@ TANNE = os.path.dirname(os.path.abspath(__file__))
 # levy tayttyi). Yksi lahde: tyokalut/chromeprofiilit.py.
 sys.path.insert(0, os.path.join(TANNE, 'tyokalut'))
 import chromeprofiilit                    # noqa: E402
+from rakenna import APINAKORTIT_SIVU      # noqa: E402  yksi lahde sivujen nimille
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 # ⚠️ Nama EIVAT ole kaannoksia vaan lapun omia tekstejä: JSONissa on sivun
 # tekstit, ei paperin. Kieli joka puuttuu tasta, puuttuu myos lapulta.
@@ -79,7 +80,9 @@ def polut(kieli):
     return (os.path.join(TANNE, 'sisalto', 'apinakortit-%s.json' % kieli),
             os.path.join(TANNE, 'julkinen', 'pdf', k['tiedosto']),
             os.path.join(TANNE, '.korttilappu-%s.html' % kieli),
-            'https://pizzalove.fi/%s/apinakortit.html' % kieli)
+            # 🔵 Marko 9.12.2026: kielen oma sivunimi ilman .html:aa (pizzalove.fi/de/affenkarten);
+            # vanha /de/apinakortit.html ohjaa sinne, joten jo painetut laput toimivat.
+            'https://pizzalove.fi/%s/%s' % (kieli, APINAKORTIT_SIVU[kieli]))
 
 
 def e(s):

@@ -154,8 +154,9 @@
 
   function sivunRyhma() {
     var s = location.pathname;
-    if (/lautapeli|apinakortit|board/.test(s)) return 'lauta';
-    if (/korttipeli|card|kort/.test(s)) return 'kortti';
+    /* Sivujen nimet kielen mukaan (rakenna.py LAUTAPELI_SIVU, APINAKORTIT_SIVU, KORTTIPELI_SIVU). */
+    if (/lautapeli|apinakortit|board|monkey|bradspel|apakort|brettspiel|affenkarten|bordspel|apenkaarten|plateau|cartes-singe|juego-de-mesa|cartas-de-mono|stolova|opicie/.test(s)) return 'lauta';
+    if (/korttipeli|card|kort|kartenspiel|kaartspel|cartes|cartas|kartova/.test(s)) return 'kortti';
     return 'yleinen';
   }
 
