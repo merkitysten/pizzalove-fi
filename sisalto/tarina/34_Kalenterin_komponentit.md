@@ -54,11 +54,12 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `15px` | 10 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
 | `16px` | 7 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
-| `17px` | 1 | `.tarina h3` |
+| `17px` | 2 | `.tarina h3`, `.lasku10__rivi` |
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
 | `22px` | 1 | `.opastus h2` |
+| `24px` | 1 | `.luku10` |
 | `26px` | 1 | `.tulostusnakyma__sulje` |
 | `max(13px, calc(var(--luukku) * .44))` | 1 | `.luukku` |
 | `clamp(19px,2.6vw,25px)` | 1 | `.otsikko` |
@@ -133,5 +134,9 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ## 6 · Poikkeamat säännöistä
 
-Ei poikkeamia.
+⚠️ 3 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
+
+- `.lasku10__osa` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.lasku10__rivi` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.lasku10__summa` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 

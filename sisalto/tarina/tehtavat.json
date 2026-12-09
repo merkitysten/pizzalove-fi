@@ -555,43 +555,35 @@
     "10": [
       {
         "laji": "laatikot",
-        "ohje": "Täydennä laatikoiden pizzat.",
+        "ohje": "Täydennä laatikoiden pizzat sellaisiksi kuin ne toivovat.",
         "robotti": [
           10
         ],
         "laatikot": [
           {
-            "toive": "– Ananasta ja…",
-            "tiedossa": [
-              3
+            "toivotut": [
+              3,
+              7
             ],
-            "puuttuu": 1,
-            "tavoite": 10,
             "laatikkokuva": "luukku-10-laatikko-1.webp"
           },
           {
-            "toive": "– Oliivia ja…",
-            "tiedossa": [
-              1
+            "toivotut": [
+              1,
+              5
             ],
-            "puuttuu": 1,
-            "tavoite": 6,
             "laatikkokuva": "luukku-10-laatikko-2.webp"
           },
           {
-            "toive": "– Kahta samanlaista…",
-            "tiedossa": [],
-            "puuttuu": 2,
-            "tavoite": 8,
-            "samat": true,
+            "toivotut": [
+              4,
+              4
+            ],
             "laatikkokuva": "luukku-10-laatikko-3.webp"
           }
         ],
-        "vastaukset": {
-          "arvo": "– MATEMAATTISESTI SAMA, P1-ZZ4 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään."
-        },
-        "kuittaus": "Täydensit laatikoiden toiveet.",
-        "kuittausApu": "Poksi täydensi laatikoiden toiveet."
+        "kuittaus": "Kuuntelit laatikoiden toiveet.",
+        "kuittausApu": "Poksi kuunteli laatikoiden toiveet."
       }
     ],
     "11": [

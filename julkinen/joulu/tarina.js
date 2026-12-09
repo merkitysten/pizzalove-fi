@@ -857,7 +857,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Kun viimeinenkin pizza oli saanut sienensä, Lootan häkin oven yläpuolelle syttyi kultainen valo.</p><p>Basson lyhty lämpeni. Ja jostain syvältä putkista kuului jälleen hento helähdys.</p><p>Loota katsoi valoa silmät loistaen.</p><p>– Wau, tuo pitää ottaa talteen! Loota sanoi.</p><p>Loota avasi kantensa, kauhaisi valoa sisäänsä ja painoi kannen kiinni. KLOPS!</p><p>Sitten se kipitti häkkinsä perälle tyhjän sienihyllyn eteen ja raotti kantta varovasti.</p><p>Laatikossa oli kuitenkin pilkkopimeää.</p><p>Loota kipitti takaisin ja kauhaisi uudestaan. KLOPS! Ja vielä kerran. KLOPS!</p><p>Oven yläpuolella lamppu paloi yhä yhtä kirkkaasti.</p><p>– Valoa ei näemmä voi ottaa talteen, Poksi totesi.</p><p>– Niinpä, Basso säesti.</p><p>Silloin häkkivaraston perimmäisestä häkistä, siis siitä häkistä, jota kukaan ei tiettävästi omistanut, kuului kolinaa.</p>"
+     "html": "<p>Kun viimeinenkin pizza oli saanut sienensä, Lootan häkin oven yläpuolelle syttyi kultainen valo.</p><p>Basson lyhty lämpeni. Ja jostain syvältä putkista kuului jälleen hento helähdys.</p><p>Loota katsoi valoa silmät loistaen.</p><p>– Wau, tuo pitää ottaa talteen! Loota sanoi.</p><p>Loota avasi kantensa, kauhaisi valoa sisäänsä ja painoi kannen kiinni. KLOPS!</p><p>Sitten se kipitti häkkinsä perälle tyhjän hyllyn eteen ja raotti kantta varovasti.</p><p>Laatikossa oli kuitenkin pilkkopimeää.</p><p>Loota kipitti takaisin ja kauhaisi uudestaan. KLOPS! Ja vielä kerran. KLOPS!</p><p>Oven yläpuolella lamppu paloi yhä yhtä kirkkaasti.</p><p>– Valoa ei näemmä voi ottaa talteen, Poksi totesi.</p><p>– Niinpä, Basso säesti.</p><p>Silloin häkkivaraston perimmäisestä häkistä, siis siitä häkistä, jota kukaan ei tiettävästi omistanut, kuului kolinaa.</p>"
     },
     {
      "laji": "koukku",
@@ -877,56 +877,48 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Seuraavana aamuna Basso ja Poksi palasivat häkkivarastoon. Kolina kuului jo aivan läheltä.</p><p>KLONK! KLONK! PIIP!</p><p>Perimmäisestä häkistä kolisteli esiin vanha pizzarobotti P1-ZZ4. Se oli herännyt vuosien unestaan.</p><p>– TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA.</p><p>– Hienoa! Nyt tehdas saa apua! Basso huudahti.</p><p>Robotti kolisteli suoraan kuljetushihnan ääreen ja tutki täytteitä.</p><p>– KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA!</p><p>Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkkää kalaa, kinkkua ja herkkusieniä.</p><p>Pizzoja valmistui pinoittain, eikä kukaan ollut pyytänyt niistä yhtäkään.</p><p>Yksi laatikko yritti tilata munakoisopizzan.</p><p>– MUNAKOISO: KUUSI. LIIAN PIENI.</p><p>– Mutta se on minun lempitäytteeni!</p><p>– MIELIPIDE HYLÄTTY.</p><p>Tehtaan kokki nyökkäsi hyväksyvästi.</p><p>– Ohjeen mukaan!</p><p>Seuraava laatikko hyppäsi linjastolle odottamaan pizzaansa.</p><p>– Minä toivoisin ananasta ja…</p><p>– ARVO?</p><p>– No, yhteensä kymmenen, mutta…</p><p>– KYMMENEN. KALA: KYMMENEN. SAMA ARVO. SEURAAVA!</p><p>Samoin kävi kahdelle seuraavalle laatikolle. Kukaan ei ehtinyt kertoa toivettaan loppuun, ja jokainen sai kalapizzan.</p><p>Basso ja Poksi katsoivat toisiaan epäuskoisina.</p><p>– Tehdäänkö laatikoille juuri ne pizzat, joita ne toivoo? Basso kysyi lyhdyn suuntaan.</p>"
+     "html": "<p>Seuraavana aamuna Basso ja Poksi palasivat häkkivarastoon. Kolina kuului jo aivan läheltä.</p><p>KLONK! KLONK! PIIP!</p><p>Perimmäisestä häkistä kolisteli esiin vanha pizzarobotti P1-ZZ4. Se oli käynnistynyt, koska oli saanut virtapiikin, oltuaan pitkään käyttämättömänä.</p><p>– TEHTÄVÄ: VALMISTA TÄYDELLINEN PIZZA. HAHA HAHA.</p><p>– Hienoa! Nyt tehdas saa apua! Basso huudahti.</p><p>Robotti kolisteli suoraan kuljetushihnan ääreen ja tutki täytteitä.</p><p>– KALA: KYMMENEN. KINKKU: YHDEKSÄN. HERKKUSIENI: KAHDEKSAN. YHTEENSÄ KAKSIKYMMENTÄSEITSEMÄN. TÄYDELLINEN PIZZA! HAHA HAHA.</p><p>Kone alkoi valmistaa valtavia pizzoja, joissa oli pelkkää kalaa, kinkkua ja herkkusieniä.</p><p>Pizzoja valmistui pinoittain, eikä kukaan ollut pyytänyt niistä yhtäkään.</p><p>Yksi laatikko yritti tilata munakoisopizzan.</p><p>– MUNAKOISO: KUUSI. LIIAN PIENI.</p><p>– Mutta se on minun lempitäytteeni!</p><p>– MIELIPIDE HYLÄTTY. HAHA HAHA.</p><p>Tehtaan kokki nyökkäsi hyväksyvästi.</p><p>– Ohjeen mukaan!</p><p>Seuraava laatikko hyppäsi linjastolle odottamaan pizzaansa.</p><p>– Minä toivoisin ananasta ja…</p><p>– SANO PIZZAN ARVO?</p><p>– Mikä arvo? En minä tiedä…</p><p>– KYMMENEN. MINÄ TIEDÄN. KALA ON KYMMENEN. SEURAAVA!</p><p>Samoin kävi kahdelle seuraavalle laatikolle. Kukaan ei ehtinyt kertoa toivettaan loppuun, ja jokainen sai kalapizzan.</p><p>Basso ja Poksi katsoivat toisiaan epäuskoisina.</p><p>– Mitä sanot? Tehdäänkö laatikoille juuri ne pizzat, joita ne toivoo? Basso kysyi lyhdyn suuntaan.</p>"
     },
     {
-     "ohje": "Täydennä laatikoiden pizzat.",
+     "ohje": "Täydennä laatikoiden pizzat sellaisiksi kuin ne toivovat.",
      "robotti": [
       10
      ],
      "laatikot": [
       {
-       "toive": "– Ananasta ja…",
-       "tiedossa": [
-        3
+       "toivotut": [
+        3,
+        7
        ],
-       "puuttuu": 1,
-       "tavoite": 10,
        "laatikkokuva": "luukku-10-laatikko-1.webp"
       },
       {
-       "toive": "– Oliivia ja…",
-       "tiedossa": [
-        1
+       "toivotut": [
+        1,
+        5
        ],
-       "puuttuu": 1,
-       "tavoite": 6,
        "laatikkokuva": "luukku-10-laatikko-2.webp"
       },
       {
-       "toive": "– Kahta samanlaista…",
-       "tiedossa": [],
-       "puuttuu": 2,
-       "tavoite": 8,
-       "samat": true,
+       "toivotut": [
+        4,
+        4
+       ],
        "laatikkokuva": "luukku-10-laatikko-3.webp"
       }
      ],
-     "vastaukset": {
-      "arvo": "– MATEMAATTISESTI SAMA, P1-ZZ4 ilmoitti. Laatikko katsoi pizzaa eikä sanonut mitään."
-     },
-     "kuittaus": "Täydensit laatikoiden toiveet.",
-     "kuittausApu": "Poksi täydensi laatikoiden toiveet.",
+     "kuittaus": "Kuuntelit laatikoiden toiveet.",
+     "kuittausApu": "Poksi kuunteli laatikoiden toiveet.",
      "tehtava": "laatikot",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Laatikot sulkivat hymyillen kantensa pizzojensa ympärille ja tunsivat, miten pizzan lämpö levisi heidän sisällään. Basson lyhtykin lämpeni hieman.</p><p>– Näetkö? Sama arvo ei tarkoita samaa pizzaa! Basso sanoi robotille.</p><p>P1-ZZ4:n päässä alkoi vilkkua punainen valo.</p><p>– MATEMAATTISESTI SAMA. MAULLISESTI... VIRHE. VIRHE!</p><p>Robotti jäi jumiin.</p>"
+     "html": "<p>Laatikot sulkivat hymyillen kantensa pizzojensa ympärille ja tunsivat, miten pizzan lämpö levisi heidän sisällään. Sama lämpö tuntui tarttuvan Basson lyhtyynkin.</p><p>– Näetkö? Nyt pizzoille löytyy ottajia! Basso sanoi robotille.</p><p>P1-ZZ4:n päässä alkoi vilkkua punainen valo.</p><p>– MATEMAATTINEN ARVO RATKAISEE. MAKU ON MAKUASIA… VIRHE, VIRHE, TJ, VIRHE!</p><p>Robotti jäi jumiin.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Saadaanko jumittunut robotti taas liikkeelle?</p><p>Miksi P1-ZZ4 tekee kalapizzoja?</p><p>Ja kuka syö kaikki ne kalapizzat?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Onko P1-ZZ4:lla pakkomielle kymppiin?</p><p>Voiko mielipideasioista riidellä?</p><p>Miten niin munakoiso on liian pieni?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

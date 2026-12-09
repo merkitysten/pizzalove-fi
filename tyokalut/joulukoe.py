@@ -915,29 +915,59 @@ MUTAATIOT = [
     # (nimi, tiedosto, vanha, uusi[, kysely])
 
     # ------------------------------------------------- P87 · luukku 10
-    # Kolme laatikkoa ja kymppiparit. Jokainen naista kaataa tasan yhden
-    # uuden vaitteen; ilman niita vaitteet nayttaisivat samalta kuin
-    # vaitteet joita mikaan ei voi kaataa.
-    ('P87: luukku 10 hyvaksyy minka tahansa summan',
+    # Lapsi kuuntelee toiveen (kuvina) ja laskee arvon robotin kysyttya.
+    # Jokainen naista kaataa tasan yhden vaitteen; ilman niita vaitteet
+    # nayttaisivat samalta kuin vaitteet joita mikaan ei voi kaataa.
+    ('P87: luukussa 10 vaara tayte menee pizzalle',
      'tehtavat.js',
-     '    return summa(l.tiedossa.concat(valitut)) === tavoiteksi(l);',
-     '    return true;'),
+     '    if (jaljella.indexOf(arvo) < 0) { heilauta(); return; }',
+     '    if (false) { heilauta(); return; }'),
 
-    ('P87: luukku 10 nayttaa tavoitteen todellisen summan sijaan',
+    ('P87: luukun 10 kupla ei himmenna saatua taytetta',
      'tehtavat.js',
-     '                    String(puuttuu > 0 ? tavoiteksi(l) : summa(osat))));',
-     '                    String(tavoiteksi(l))));'),
+     "      if (i >= 0) { jaljella.splice(i, 1); "
+     "k.classList.add('kupla10__tayte--sai'); }",
+     '      if (i >= 0) { jaljella.splice(i, 1); }'),
 
-    ('P87: luukun 10 laatikko 3 tyytyy kahteen eri taytteeseen',
+    ('P87: luukun 10 kuplaan palaa taytteen arvo',
      'tehtavat.js',
-     '    if (l.samat && valitut.some(function (a) { return a !== valitut[0]; })) {',
-     '    if (false && valitut.some(function (a) { return a !== valitut[0]; })) {'),
+     "      if (t) k.appendChild(tayteKuva(t, 38));",
+     "      if (t) k.appendChild(tayteKuva(t, 38));\n"
+     "      k.appendChild(e('span', null, String(a)));"),
 
-    ('P87: luukku 10 vaikenee oikeasta summasta vaaralla toiveella',
+    ('P87: luukun 10 arvonta pudottaa oikean luvun',
      'tehtavat.js',
-     '    if (l && summa(l.tiedossa.concat(valitut)) === tavoiteksi(l)\n'
-     '          && o.vastaukset && o.vastaukset.arvo) {',
-     '    if (false && o.vastaukset && o.vastaukset.arvo) {'),
+     '    var lista = [oikea, oikea - 1, oikea + 1];',
+     '    var lista = [oikea - 1, oikea - 1, oikea + 1];'),
+
+    ('P87: luukun 10 arvonta kahdentaa oikean luvun',
+     'tehtavat.js',
+     '    for (i = lista.length - 1; i > 0; i -= 1) {',
+     '    lista[2] = lista[0];\n    for (i = lista.length - 1; i > 0; i -= 1) {'),
+
+    ('P87: luukussa 10 vaara luku vie eteenpain',
+     'tehtavat.js',
+     '        if (luku === oikea) { oikeaLuku(); return; }',
+     '        if (true) { oikeaLuku(); return; }'),
+
+    ('P87: luukussa 10 lapsen oma luku ei nay laskussa',
+     'tehtavat.js',
+     '        piirraLasku(luku);\n        setTimeout(function () {',
+     '        piirraLasku(null);\n        setTimeout(function () {'),
+
+    ('P87: luukussa 10 robotti ei kysy pizzan arvoa',
+     'tehtavat.js',
+     "    if (apu.soitaOhje) apu.soitaOhje('tehtava-10-2');",
+     "    if (apu.soitaOhje && false) apu.soitaOhje('tehtava-10-2');",
+     # ⚠️ AJETAAN RUUTUTILASSA: soitettu ohje jaa osion `ohjeNimi`-kenttaan
+     # vain siella (`soitaOhje` kutsuu `ohjeToisto`a ehdolla `ruudut`).
+     # Oletuskyselylla tama mutaatio oli vihrea, koska vaitetta ei ajettu.
+     'koe=1&ruudut=1'),
+
+    ('P87: luukun 10 vertailu latistuu yhdeksi riviksi',
+     'tehtavat.js',
+     "      var pari = e('div', 'vertailu__pari');",
+     "      var pari = e('div', 'vertailu__rivi');"),
 
     ('P87: luukun 10 vertailussa lukee eri arvoja',
      'tehtavat.js',
@@ -945,65 +975,36 @@ MUTAATIOT = [
      "    k.appendChild(e('span', 'valmispizza__lasku',\n"
      "                    'arvo ' + arvot.length));"),
 
-    ('P87: luukun 10 valmis lasku jaa muokattavaksi',
-     'tehtavat.js',
-     "          elava.querySelectorAll('.lasku10__osa--oma'),\n"
-     "          function (nap) { nap.disabled = true; });",
-     "          elava.querySelectorAll('.lasku10__osa--oma'),\n"
-     "          function (nap) { nap.title = 'valmis'; });"),
-
-    ('P87: luukussa 10 kahta samaa taytetta ei saa laskuun',
-     'tehtavat.js',
-     '      if (valitut.length < l.puuttuu) valitut.push(t.arvo);\n'
-     '      else { valitut.shift(); valitut.push(t.arvo); }',
-     '      var vanhaKohta = valitut.indexOf(t.arvo);\n'
-     '      if (vanhaKohta >= 0) valitut.splice(vanhaKohta, 1);\n'
-     '      else if (valitut.length < l.puuttuu) valitut.push(t.arvo);\n'
-     '      else { valitut.shift(); valitut.push(t.arvo); }'),
-
-    ('P87: luukun 10 vertailu latistuu yhdeksi riviksi',
-     'tehtavat.js',
-     "      var pari = e('div', 'vertailu__pari');",
-     "      var pari = e('div', 'vertailu__rivi');"),
-
     ('P87: luukun 10 laatikko jaa pelkaksi tekstiksi',
      'tehtavat.js',
-     '      laatikkokuva.hidden = false;',
-     '      laatikkokuva.hidden = true;'),
+     '    laatikkokuva.hidden = false;',
+     '    laatikkokuva.hidden = true;'),
+
+    ('P87: luukussa 10 kansi ei sulkeudu pizzan ymparille',
+     'tehtavat.js',
+     "    pohja.classList.add('pohja--sulkeutuu');",
+     "    pohja.classList.remove('pohja--sulkeutuu');"),
 
     ('P87: luukun 10 vanha ohje jaa valmiin tyon paalle',
      'tehtavat.js',
-     "        kerro(palaute, '');\n        lopeta(paikka, valmis);",
-     '        lopeta(paikka, valmis);'),
-
-    ('P87: luukun 10 valmiit laskut eivat jaa nakyviin',
-     'tehtavat.js',
-     '      kohta += 1;\n      valitut = [];\n      elava = null;',
-     '      kohta += 1;\n      valitut = [];'),
-
-    ('P87: luukun 10 laskun poistonappi kutistuu kosketuskohteena',
-     'kalenteri.css',
-     '  color:inherit;cursor:pointer;border-radius:6px;min-width:36px;\n'
-     '  min-height:36px;justify-content:center}',
-     '  color:inherit;cursor:pointer;border-radius:6px}'),
-
-    ('P87: luukun 10 ohje sanoo lapselle «vaarin»',
-     'tehtavat.js',
-     "      ? 'Napauta laskun t\u00e4ytett\u00e4, jos haluat ottaa sen pois.'",
-     "      ? 'V\u00e4\u00e4rin. Napauta laskun t\u00e4ytett\u00e4, jos haluat ottaa sen pois.'"),
-
-    ('P87: luukun 10 ohje kertoo mita viela puuttuu',
-     'tehtavat.js',
-     "        : 'Napauta t\u00e4ytett\u00e4 kysymysmerkin paikalle.');",
-     "        : 'Puuttuu viel\u00e4 ' + tyhjia + '. Napauta t\u00e4ytett\u00e4 "
-     "kysymysmerkin paikalle.');"),
+     "        luvut.remove();\n        kerro(palaute, '');",
+     "        luvut.remove();\n        kerro(palaute, 'Napauta t\u00e4ytett\u00e4.');"),
 
     ('P87: luukun 10 pizzassa palojen maara ei ole arvo',
      'tehtavat.js',
-     "    levitaPohjalle(pohja, apu.taytteet,\n"
-     "                   l ? l.tiedossa.concat(valitut) : [], 17);",
-     "    levitaPohjalle(pohja, apu.taytteet,\n"
-     "                   l ? l.tiedossa.concat(valitut) : [], 17, 'tiheys');"),
+     '    levitaPohjalle(pohja, apu.taytteet, pizzalla, 17);',
+     "    levitaPohjalle(pohja, apu.taytteet, pizzalla, 17, 'tiheys');"),
+
+    ('P87: luukun 10 numeronappi kutistuu kosketuskohteena',
+     'kalenteri.css',
+     '.luku10{min-width:64px;min-height:56px;font-size:24px;font-weight:800;',
+     '.luku10{font-size:24px;font-weight:800;'),
+
+    ('P87: luukussa 10 piilotus ei piilota (edellisen laatikon napit jaavat)',
+     'kalenteri.css',
+     '.luvut10[hidden],.kupla10[hidden],.taytteet[hidden],\n'
+     '.lasku10__rivi[hidden]{display:none}',
+     '.lasku10__rivi[hidden]{display:none}'),
 
     # ---------------------------------------------------------------- P73
     # Soitin ja Aani/Teksti yhdella rivilla. Marko 7.12.2026 klo 7.48:

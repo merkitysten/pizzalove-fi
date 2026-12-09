@@ -1381,24 +1381,72 @@ body{
    juuri siitä, mitä tarina moittii. Neutraali on tässä se oikea väri. */
 .vertailu .valmispizza__lasku{color:#6d6358}
 .toive__arvo{text-align:center;margin-top:9px;font-weight:800;font-size:15px}
-/* Luukun 10 kymppiparilasku (P87). ⚠️ EI `.summa`: luukun 5 kävelijähaara
-   tunnistaa kymppitehtävän siitä luokasta, ja sama rivi täällä olisi vienyt
-   kävelyn väärään haaraan vihreänä. ⚠️ `flex-wrap`, koska laatikon 3 rivillä
-   on kaksi täytekuvaa ja kolme lukua: 📐 mitattu 360 px -ruudulla, jossa
-   yhdellä rivillä pysyvä lasku olisi vaatinut 11 px fontin. */
-.lasku10{display:flex;flex-direction:column;align-items:center;gap:6px;
-  margin-top:10px}
-/* Laatikon kuva. ⚠️ `max-width` eikä kiinteä leveys: 360 px:n ruudulla
-   kuva ja sen alla repliikki, lasku ja kymmenen täytenappia ovat samassa
-   pystysuunnassa, ja kiinteä koko työnsi laskun näkymän ulkopuolelle. */
-/* 🔴 TILA VARATAAN ENNEN KUIN KUVA SAAPUU. Mitattu 9.12.2026:
-   ilman `aspect-ratio`ta kuva oli 188 x 0 px siihen asti kunnes se
-   latautui — eli repliikki, lasku ja täytenapit hyppäsivät alaspäin
-   juuri kun lapsi oli aloittamassa. Kolme laatikkokuvaa ovat hieman eri
-   muotoisia (331x400, 281x310, 415x480), joten yhteinen suhde ja
-   `object-fit:contain` pitävät jokaisen vääristämättä. */
-.laatikko10__kuva{display:block;margin:0 auto 8px;width:100%;
+/* ---------------------------------------- luukku 10 (P87 B, 22.45)
+   ⚠️ EI `.summa`: luukun 5 kävelijähaara tunnistaa kymppitehtävän siitä
+   luokasta, ja sama rivi täällä veisi kävelyn väärään haaraan vihreänä. */
+
+/* Puhekupla: toive KUVINA, ei tekstinä (Marko 22.42 «ei lapsi osaa
+   välttämättä lukea»). ⛔ Kuplassa ei näy arvoja eikä tavoitetta. */
+.kupla10{position:relative;display:flex;gap:10px;justify-content:center;
+  align-items:center;margin:0 auto 14px;padding:10px 16px;width:max-content;
+  max-width:100%;background:#fff;border:2px solid #e3d6c2;border-radius:18px}
+/* Kuplan kärki osoittaa alas laatikkoon. ⚠️ Kaksi kolmiota, jotta reunaviiva
+   jatkuu kärkeen asti; yhdellä kärki olisi reunaton. */
+.kupla10::after,.kupla10::before{content:'';position:absolute;top:100%;
+  left:50%;width:0;height:0;border:11px solid transparent;border-top-color:#e3d6c2;
+  transform:translateX(-50%)}
+.kupla10::after{border-width:9px;border-top-color:#fff;margin-top:-2px}
+.kupla10__tayte{display:inline-flex;align-items:center;transition:opacity .25s}
+/* Saatu täyte himmenee — se on kuplan ainoa «teksti». */
+.kupla10__tayte--sai{opacity:.22}
+@keyframes kupla10Syke{0%,100%{transform:scale(1)}45%{transform:scale(1.09)}}
+.kupla10--syke{animation:kupla10Syke .45s ease}
+
+/* 🔴 TILA VARATAAN ENNEN KUIN KUVA SAAPUU. Mitattu 9.12.2026: ilman
+   `aspect-ratio`ta kuva oli 188 x 0 px siihen asti kunnes se latautui —
+   eli koko tehtävä hyppäsi alaspäin juuri kun lapsi oli aloittamassa.
+   Kolme laatikkokuvaa ovat eri muotoisia (331x400, 281x310, 415x480),
+   joten yhteinen suhde ja `object-fit:contain` pitävät jokaisen
+   vääristämättä. */
+.laatikko10__kuva{display:block;margin:0 auto 10px;width:100%;
   max-width:188px;aspect-ratio:29/34;height:auto;object-fit:contain}
+/* Väärä täyte: laatikko heilahtaa lempeästi. ⛔ Ei tekstiä, ei «väärin». */
+@keyframes laatikko10Heila{0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.laatikko10__kuva--heila{animation:laatikko10Heila .5s ease}
+@keyframes laatikko10Sulkee{0%{transform:scale(1)}50%{transform:scale(1.06)}
+  100%{transform:scale(1)}}
+.laatikko10__kuva--sulkee{animation:laatikko10Sulkee .9s ease}
+/* «Kansi sulkeutuu pizzan ympärille»: pizza kutistuu laatikkoon. */
+.pohja--sulkeutuu{transition:transform .9s ease,opacity .9s ease;
+  transform:translateY(-34px) scale(.3);opacity:0}
+
+/* Lasku `3 + 7 = ?`. */
+.lasku10__rivi{display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:center;gap:4px;margin:10px 0 0;font-weight:800;
+  font-size:17px}
+.lasku10__osa{display:inline-flex;align-items:center;gap:3px}
+.lasku10__summa{color:#17893f;min-width:24px;text-align:center}
+
+/* Kolme numeronappia. 🔴 Vähintään 44 px kosketuskohteena: nämä ovat
+   lyhyitä nappeja, ja lyhyt nappi on helppo tehdä liian pieneksi. */
+.luvut10{display:flex;gap:12px;justify-content:center;margin-top:12px}
+/* 🔴 `hidden` EI PIILOTA MITÄÄN, JOS LUOKKA ASETTAA `display`in. Mitattu
+   vartijalla 9.12.2026: `.luvut10{display:flex}` voittaa selaimen oman
+   matalan `[hidden]{display:none}` -säännön, joten laatikon 1 numeronapit
+   jäivät ruudulle laatikon 2 ajaksi — ja lapsi olisi vastannut edellisen
+   laatikon kysymykseen. Oire näytti arvontavialta («oikea luku 6 ei
+   esiinny napeissa 10 · 9 · 11»), vaikka vika oli tässä.
+   ⛔ Älä poista: sama koskee jokaista luokkaa, joka asettaa `display`in
+   ja jota piilotetaan `hidden`illä. */
+.luvut10[hidden],.kupla10[hidden],.taytteet[hidden],
+.lasku10__rivi[hidden]{display:none}
+.luku10{min-width:64px;min-height:56px;font-size:24px;font-weight:800;
+  border:2px solid #e3d6c2;border-radius:14px;background:#fff;color:#4a3d2e;
+  cursor:pointer;font-family:inherit}
+.luku10:focus-visible{outline:2px solid #17893f;outline-offset:2px}
+.luku10--valittu{background:#f1e7d8}
+
 /* Laatikon oma pizza ja robotin sille tekemä kalapizza rinnakkain. */
 .vertailu__pari{display:flex;gap:14px;justify-content:center;
   align-items:flex-start}
