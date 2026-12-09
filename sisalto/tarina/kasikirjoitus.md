@@ -670,7 +670,7 @@ Laatikot sulkivat hymyillen kantensa pizzojensa ympärille ja tunsivat, miten pi
 
 P1-ZZ4:n päässä alkoi vilkkua punainen valo.
 
-– MATEMAATTINEN ARVO RATKAISEE. MAKU ON MAKUASIA... VIRHE. VIRHE!
+– MATEMAATTINEN ARVO RATKAISEE. MAKU ON MAKUASIA… VIRHE, VIRHE, TOIMITUSJOHTAJA, VIRHE!
 
 Robotti jäi jumiin.
 
