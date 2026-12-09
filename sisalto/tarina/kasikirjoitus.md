@@ -662,7 +662,7 @@ Basso ja Poksi katsoivat toisiaan epäuskoisina.
 
 – Tehdäänkö laatikoille juuri ne pizzat, joita ne toivoo? Basso kysyi lyhdyn suuntaan.
 
-[[LAPSEN VUORO: Lapsi täydentää kolmen laatikon keskeneräiset toiveet kymppipareiksi: ananas + ? = 10, munakoiso + ? = 10 ja kaksi samanlaista, ? + ? = 10 (P87).]]
+[[LAPSEN VUORO: Lapsi täydentää kolmen laatikon keskeneräiset toiveet toiveiksi: ananas + ? = 10, oliivi + ? = 6 ja kaksi samanlaista, ? + ? = 8 (P87).]]
 
 Laatikot sulkivat hymyillen kantensa pizzojensa ympärille ja tunsivat, miten pizzan lämpö levisi heidän sisällään. Basson lyhtykin lämpeni hieman.
 

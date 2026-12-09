@@ -1049,18 +1049,17 @@ Marko kävi luukun 10 läpi lukukäsikirjoituksessa 9.12. klo 16.55–17.49. Tek
 3. **Tilauspaikka on linjasto, ei tiski** (Marko 17.42): laatikot odottavat pizzaansa linjaston päässä.
 4. **Robotin kaari:** P1-ZZ4 tekee pizzoja luvuille eikä syöjille. Luukussa 10 se ei kuuntele (keskeyttää laatikot), luukussa 20 se oppii kuuntelemaan. Marko 17.25: «sen merkitys on tehdä niitä pizzoja, joita laatikot haluavat, ei mitä hän haluaa… Pitää kuunnella sitä toista, jotta voi auttaa.» Tätä ei sanota tarinassa ääneen.
 
-**B. Luukun 10 tehtävä: kolme laatikkoa, kymppiparit** (Marko 17.20: «pitäisi tulla [useampi pizza], ettei vain yhtä»; 17.49: «kymppiparejahan tässä tehdään, joten pizzasta puuttuu aina yksi tai useampi täyte… Pitää käyttää tarinan kuvituksia»). Korvaa nykyisen `laji: toive` -tehtävän (yksi pizza, ei päättelyä).
-1. **Kolme laatikkoa peräkkäin**, kukin oman keskeneräisen toiveensa kanssa (robotti keskeytti ne). Ruudulla laatikon kuva, sen keskeneräinen repliikki ja lasku:
-   - Laatikko 1: «Ananasta ja…» · `3 + ? = 10` → 7 rucola
-   - Laatikko 2: «Munakoisoa ja…» · `6 + ? = 10` → 4 sinihomejuusto
-   - Laatikko 3: «Kahta samanlaista…» · `? + ? = 10` → 5 + 5 katkarapu
-   Laskussa tunnettu täyte näkyy täytekuvana ja lukuna, puuttuva kysymysmerkkinä. Kysymysmerkkejä on yhtä monta kuin puuttuvia täytteitä.
+**B. Luukun 10 tehtävä: kolme laatikkoa, puuttuva täyte**  (Marko 17.20: «pitäisi tulla [useampi pizza], ettei vain yhtä»; 17.49: «kymppiparejahan tässä tehdään, joten pizzasta puuttuu aina yksi tai useampi täyte… Pitää käyttää tarinan kuvituksia»). Korvaa nykyisen `laji: toive` -tehtävän (yksi pizza, ei päättelyä).
+1. **Kolme laatikkoa peräkkäin**, kukin oman keskeneräisen toiveensa kanssa (robotti keskeytti ne). **MUUTETTU 9.12. klo 18.05 (Marko 18.00–18.02): toiveet eivät ole kaikki kymppejä**, koska luukussa 11 robotti haluaa vaa'alla aina kympin. Robotti antoi silti kaikille kalapizzan, koska se on jumittunut ajatukseen, että kymppi on suurin ja kaunein (Marko 18.02). Ruudulla laatikon kuva, sen keskeneräinen repliikki ja lasku:
+   - Laatikko 1: «Ananasta ja…» · `3 + ? = 10` → 7 rucola (tämä laatikko kuullaan tarinassa)
+   - Laatikko 2: «Oliivia ja…» · `1 + ? = 6` → 5 katkarapu
+   - Laatikko 3: «Kahta samanlaista…» · `? + ? = 8` → 4 + 4 sinihomejuusto
 2. **Lapsi täydentää** napauttamalla täytenappeja (arvot näkyvät, laskuluukku). Valittu täyte menee laatikon pizzalle ja kysymysmerkin paikalle; uudelleen napautus ottaa sen pois. Jos summa ei ole 10, lasku näyttää todellisen summan (esim. `3 + 6 = 9`), eikä mitään muuta tapahdu: ⛔ ei «väärin», ei «puuttuu vielä X» (se on vastaus). Laatikossa 3 kelpaa vain kaksi samaa täytettä.
 3. **Kun lasku on 10**, lasku täydentyy (`3 + 7 = 10`), pizza siirtyy laatikon sisään ja seuraava laatikko tulee vuoroon. Kaikki laskut jäävät näkyviin.
-4. **Lopuksi vertailu:** robotin kalapizza (yksi kala, arvo 10) ja laatikoiden kolme pizzaa rinnakkain, kunkin alla «arvo 10». Sama arvo, neljä eri pizzaa. Kuittaukseen jäävät laskut ja pizzat.
+4. **Lopuksi vertailu:** jokaisen laatikon oma pizza ja sen vieressä robotin sille tekemä kalapizza, kunkin alla arvo: 10 ja 10, 6 ja 10, 8 ja 10. Ensimmäisessä parissa arvo on sama mutta pizza eri; kahdessa muussa robotti ei ollut edes kuunnellut lukua. Kuittaukseen jäävät laskut ja pizzat.
 5. **Kuvitus (100 % sääntö):** pizzapohja `pizzapohja.webp`/`pizzapohja-tyhja.webp` ja täytteet `tayte-NN.webp` ovat olemassa. **Laatikoiden kuvat tilaa koordinaattori:** `luukku-10-laatikko-1.webp`, `-2.webp`, `-3.webp` (kolme erilaista odottavaa laatikkoa, kansi auki). Kunnes ne ovat `julkinen/joulu/kuvat/`-kansiossa, tehtävä saa näyttää laatikon paikalla vain tekstin, ei koodilla piirrettyä laatikkoa. Kysymysmerkki ja lasku ovat ruututekstiä.
 6. **Tekstit:** ohje «Täydennä laatikoiden pizzat. Jokaisen toiveen arvo on kymmenen.» Kuittaus «Täydensit laatikoiden toiveet.», kuittausApu «Poksi täydensi laatikoiden toiveet.» Ääni `tehtava-10-1` (ohje) äänitetään; siihen asti ilman ääntä (P36).
-7. **Testi ennen aamua:** kosketuksella 360 × 640 ja 390 × 664, vieritettävä näkymä ja ruututila. Vartija: väärä summa ei vie eteenpäin, oikea vie, laatikossa 3 kaksi eri täytettä (esim. 4 + 6) ei kelpaa, loppuvertailu näyttää neljä pizzaa. Code antaa Markolle linkin `https://pizzalove.fi/joulu/?paiva=10`.
+7. **Testi ennen aamua:** kosketuksella 360 × 640 ja 390 × 664, vieritettävä näkymä ja ruututila. Vartija: väärä summa ei vie eteenpäin, oikea vie, laatikossa 3 kaksi eri täytettä (esim. 3 + 5) ei kelpaa, loppuvertailu näyttää kolme paria. Code antaa Markolle linkin `https://pizzalove.fi/joulu/?paiva=10`.
 
 **C. Kuvat (koordinaattori):** uusi päiväkuva (uusi Poksi, Basso lyhdyn kanssa P81, kokki tiukka mutta ei ilkeä P84, robotti linjastolla, kalapizzapinot, laatikot jonossa) ja jälkeen-kuva (laatikot kansi kiinni pizzojensa ympärillä, robotin päässä punainen valo, kalapizzapinot). Värityskuva jälkeen-kuvasta (P84).
 
