@@ -1,5 +1,5 @@
 {
-  "lahde": "Peruskentat PAINETUSTA suomenkielisesta ohjeesta (PIZZA LOVE_FIN_ohjeet_kaikki kaannokset_aukeama.pdf, sivut 2-8, purettu pymupdf:lla 9.12.2026) — tiivistettyna, koska painettu sivu on 2-4 kertaa talla lehdella olevaa paikkaa pidempi. guide lukitusta suomenkielisesta pikaohjeesta (Pikaohje_kaannokset_v7.md) ja kirjaset painetuista pelimuotovihkosista. Pikaohjeen hyvaksytyt poikkeamat voittavat painetun: nappula/taeyte vaiheessa 1, Pinoa, apinavaaka omana laatikkonaan, \"Niita ei ole pakko kayttaa\". ei_siirtoa ja vaaka-kentat eivat ole painetussa pitkassa ohjeessa. SUOMI ON NYT LAHDE: englanti (lautasaannot-en.json) ja muut kielet tarkistetaan tata vasten, ei toisin pain. Odottaa Markon tarkastusta.",
+  "lahde": "Peruskentat PAINETUSTA suomenkielisesta ohjeesta (PIZZA LOVE_FIN_ohjeet_kaikki kaannokset_aukeama.pdf, sivut 2-8, purettu pymupdf:lla 9.12.2026) — tiivistettyna, koska painettu sivu on 2-4 kertaa talla lehdella olevaa paikkaa pidempi. guide lukitusta suomenkielisesta pikaohjeesta (Pikaohje_kaannokset_v7.md) ja kirjaset PAINETUISTA pelimuotovihkosista (Nalkaiset apinat suomi s. 2-6, Salatut pizzat suomi s. 2-8, purettu pymupdf:lla 9.12.2026). Vihkosten jaetut lohkot otetaan pitkasta ohjeesta, jotta kolmatta sanamuotoa ei synny; vihkosesta tulee se mika on vihkosen omaa (monikko, yhteinen boksi, 10 yhden tayteen korttia, salaiset pizzat). secretes perii tarinan perussaannoista eika saa omaa. Nalkaiset apinat -vihkosen tarinasivun kaksi painovirhetta (Pizzabox-tehtaan, Laatikoilla) EI kopioitu; Marko vahvisti 9.12.2026. Pikaohjeen hyvaksytyt poikkeamat voittavat painetun: nappula/taeyte vaiheessa 1, Pinoa, apinavaaka omana laatikkonaan, \"Niita ei ole pakko kayttaa\". ei_siirtoa ja vaaka-kentat eivat ole painetussa pitkassa ohjeessa. SUOMI ON NYT LAHDE: englanti (lautasaannot-en.json) ja muut kielet tarkistetaan tata vasten, ei toisin pain. Odottaa Markon tarkastusta.",
   "title": "Pizza Love® -lautapeli – säännöt",
   "h1": "Pizza Love® -lautapeli",
   "alaotsikko": "Höyryävän hauska perhepeli – rakkaudesta pizzaan",
@@ -155,58 +155,58 @@
         "yhteistyöpeli",
         "n. 10 min"
       ],
-      "tarina": "Pizzalaatikoilla on ollut kautta aikain sydäntä särkevä ongelma: ne rakastavat pizzoja, mutta eivät osaa valmistaa niitä itse! Apinat, jotka myös rakastavat pizzaa – omalla tavallaan – ehdottivat yksinkertaista ratkaisua: pizzatehdas, jossa palkeilla pumpattava imuri kuljettaa täytteitä. Yhdellä pienellä ehdolla… että laatikot jakavat apinoiden kanssa höyryävän kuumat ja mehukkaat palansa. Sopimus syntyi! Tässä tehtaassa jokainen pizza lasketaan. Voisi luulla, että yhteistyössä boksin täyttäminen on helppoa, mutta mitäpä vielä! Nälkäisenä odottaminen on vaikeaa: jos uusia paloja ei ilmesty, te syötte kaikki palanne. Täyttyykö mahanne vai jääkö nälkä? Se riippuu teistä…",
+      "tarina": "Pizzalaatikoilla on ollut kautta aikain sydäntä särkevä ongelma: ne rakastavat pizzoja, mutta eivät osaa valmistaa niitä itse! Nerokkaat apinat kuulivat ongelmasta ja ehdottivat yksinkertaista ratkaisua: pizzatehdasta, jossa täytteitä kuljettava imuri toimisi palkeita pumppaamalla. Yhdellä pienellä ehdolla: että laatikot jakavat pizzojen höyryävän mehukkaita paloja apinoiden kanssa. Tehtävänne on valmistaa laatikoiden lempipizzoja ja ansaita paloja yhteiseen boksiinne. Mutta nälkäisenä odottaminen on vaikeaa: te syötte kaikki palanne heti, kun uusia ei ilmesty boksiin. Täyttyykö mahanne vai jääkö nälkä? Se riippuu suorituksestanne…",
       "osat": [
         {
           "otsikko": "Yksi yhteinen boksi",
           "kuva": "boite-pleine",
-          "html": "Kaikki pelaajat täyttävät yhtä ja samaa boksia. Siihen kerätään paloja valmistamalla pizzoja."
+          "html": "Pelaajilla on pelin alussa yksi yhteinen tyhjä boksi, johon pelaajat keräävät paloja. Paloja kerätään valmistamalla pizzoja. Peli voitetaan täyttämällä boksi 10 erilaisella palalla."
         },
         {
           "otsikko": "Täytteet",
           "kuva": "tours",
-          "html": "55 värikästä nappulaa muodostavat pelin 10 täytettä. Samanväriset nappulat liikkuvat aina yhdessä, yhtenä tornina. <b>Nappuloiden lukumäärä on täytteen arvo.</b> Et siis voi ottaa vain yhtä sieninappulaa: kaikki sienet liikkuvat yhtä aikaa."
+          "html": "Pelissä on 55 värikästä täytenappulaa, jotka muodostavat pelin 10 eri täytettä. Samanvärisiä täytteitä käsitellään aina yhdessä, <b>jolloin niiden lukumäärä muodostaa kyseisen täytteen arvon.</b> Et voi siis ottaa vain yhtä ruskeaa sieninappulaa, vaan kaikkia sieninappuloita liikutellaan yhtä aikaa."
         },
         {
           "otsikko": "Varasto ja linjasto",
           "kuva": null,
-          "html": "Jokainen täyte on aina omalla paikallaan joko varastossa tai linjastolla. Pizzoja valmistetaan vain linjaston täytteillä. Täytteen arvo näkyy sen paikalla varastossa ja paloissa."
+          "html": "Täytteet ovat aina omalla paikallaan joko varastossa tai linjastolla. Vain linjastolla olevilla täytteillä voidaan valmistaa pizzoja. Numerot näkyvät täytteen paikalla varastossa sekä boksin paloissa."
         },
         {
           "otsikko": "Pizzakortit",
           "kuva": null,
-          "html": "Käytössä ovat vain 10 yhden täytteen pizzakorttia. Pizzan arvo on sen täytteen arvo: 1–10."
+          "html": "Pelissä käytetään 10 yhden täytteen pizzakorttia. Pizzan arvo on sen täytteen arvo: 1–10."
         },
         {
           "otsikko": "Apinakortit",
           "kuva": null,
-          "html": "Niitä ei käytetä Nälkäiset apinat -pelimuodossa."
+          "html": "Apinakortteja ei käytetä Nälkäiset apinat -pelimuodossa."
         },
         {
           "otsikko": "Apinavaaka ja punnukset",
           "kuva": null,
-          "html": "Pelilaudan keskellä oleva vaaka ja 10 valkoista punnusta auttavat lapsia hahmottamaan siirtoja. <b>Niitä ei ole pakko käyttää.</b>"
+          "html": "Pelilaudan keskellä oleva apinavaaka ja 10 valkoista punnusnappulaa auttavat täytteiden siirtämisessä varaston ja linjaston välillä. <b>Niitä ei ole pakko käyttää.</b>"
         }
       ],
       "valmistelut": [
-        "Pinoa kunkin värin nappulat torneiksi paikoilleen varastoon.",
-        "Ottakaa yksi yhteinen boksi ja tyhjentäkää se. Laittakaa kaikki palat kasaan helposti ulottuville.",
-        "Etsikää 10 yhden täytteen pizzakorttia ja sekoittakaa ne. Viekää 4 pelilaudalle kuvapuoli ylöspäin. Muut kortit jäävät pakaksi.",
+        "Vie täytteet omille paikoilleen pelilaudalla olevaan varastoon.",
+        "Pelaajat ottavat yhteisen boksin ja tyhjentävät sen paloista. Asettakaa palat yhteen paikkaan, josta ne ovat helposti pelattavissa.",
+        "Nälkäiset apinat -peliä pelataan yhden täytteen pizzoilla. Etsikää 10 yhden täytteen pizzakorttia ja sekoittakaa ne. Nostakaa neljä pelilaudalle pizzapuoli ylöspäin; loput jäävät pakaksi.",
         "Apinakortteja ei käytetä."
       ],
-      "vuoro": "Viimeksi pizzaa syönyt aloittaa. Vuorollaan pelaaja heittää noppaa ja siirtää täytteet. Sitten valmistatte pizzat yhdessä. Tämän jälkeen noppa siirtyy seuraavalle myötäpäivään.",
+      "vuoro": "Pelaaja, joka on viimeksi syönyt pizzaa, aloittaa heittämällä noppaa. Pelaajat heittävät vuorollaan noppaa ja pyrkivät yhdessä valmistamaan pizzoja. Tämän jälkeen nopan heittäjä vaihtuu. Heittovuoro siirtyy myötäpäivään.",
       "vaiheet": [
         "Nopan heitto ja nappuloiden siirtäminen",
-        "Pizzojen valmistaminen yhdessä"
+        "Pizzan valmistaminen"
       ],
       "perusmuoto": "",
       "ei_siirtoa": "Jos et löydä siirtoa, muut saavat auttaa. Jos joku löytää siirron, se tehdään. Jos kukaan ei löydä, vuoro päättyy.",
-      "pizza_otsikko": "2. Pizzojen valmistaminen yhdessä",
+      "pizza_otsikko": "2. Pizzan valmistaminen",
       "pizza_vaiheet": [
         "<b>Käyttäkää täyte</b>: viekää se pizzan päälle.",
-        "<b>Ansaitkaa pala</b>: laittakaa täytteen mukainen pala yhteiseen boksiin.",
-        "<b>Palauttakaa täyte</b> varastoon heti.",
-        "<b>Nostakaa uusi pizzakortti</b>: valmistettu pizza poistuu pelistä ja uusi kortti tulee sen tilalle pelilaudalle. Voitte valmistaa sen heti, jos sen täyte on linjastolla."
+        "<b>Ansaitkaa pala</b>: laittakaa täytteen mukainen pala yhteiseen boksiinne.",
+        "<b>Palauttakaa käytetty täyte varastoon</b> välittömästi.",
+        "<b>Nostakaa pakasta uusi pizza</b>: valmistettu pizza poistuu pelistä ja tilalle nostetaan uusi. Saatte valmistaa sen heti, jos linjastolla on siihen sopiva täyte."
       ],
       "pizza_saannot": [
         "Voitte valmistaa vuoron aikana useita pizzoja, jos linjastolla on niihin riittävästi täytteitä.",
@@ -220,13 +220,13 @@
           9
         ]
       ],
-      "ei_pizzaa": "Jos ette valmista vuoron aikana yhtään pizzaa, peli päättyy."
+      "ei_pizzaa": "Peli päättyy, kun boksi täyttyy tai kun ette onnistu vuoron aikana pizzan valmistamisessa."
     },
     "secretes": {
       "title": "Salatut pizzat – Pizza Love® -lautapeli – pelin ohjeet",
       "h1": "Salatut pizzat",
       "alaotsikko": "Pizza Love® -lautapeli · jännittävä ja strateginen",
-      "ingressi": "Valmista pelilaudan pizzoja ja omia salaisia pizzojasi ja kerää ensimmäisenä 10 erilaista palaa boksiisi! Kukaan ei tiedä, mitä pizzoja aiot valmistaa.",
+      "ingressi": "Salatut pizzat on jännittävä ja strateginen tapa pelata Pizza Lovea, sillä muut eivät tiedä mitä pizzoja aiot valmistaa. Täytä oma boksisi ensimmäisenä 10 erilaisella palalla, niin voitat!",
       "tiedot": [
         "2–4 pelaajaa",
         "8+",
@@ -237,41 +237,41 @@
         {
           "otsikko": "Boksit ja palat",
           "kuva": "boite-pleine",
-          "html": "Pelin alussa jokaisella on tyhjä boksi. Siihen kerätään paloja valmistamalla pizzoja."
+          "html": "Jokaisella pelaajalla on pelin alussa tyhjä boksi, johon pelaaja kerää paloja. Paloja kerätään valmistamalla pizzoja. Ensimmäisenä boksinsa 10 erilaisella palalla täyttänyt pelaaja voittaa."
         },
         {
           "otsikko": "Täytteet",
           "kuva": "tours",
-          "html": "55 värikästä nappulaa muodostavat pelin 10 täytettä. Samanväriset nappulat liikkuvat aina yhdessä, yhtenä tornina. <b>Nappuloiden lukumäärä on täytteen arvo.</b> Et siis voi ottaa vain yhtä sieninappulaa: kaikki sienet liikkuvat yhtä aikaa."
+          "html": "Pelissä on 55 värikästä täytenappulaa, jotka muodostavat pelin 10 eri täytettä. Samanvärisiä täytteitä käsitellään aina yhdessä, <b>jolloin niiden lukumäärä muodostaa kyseisen täytteen arvon.</b> Et voi siis ottaa vain yhtä ruskeaa sieninappulaa, vaan kaikkia sieninappuloita liikutellaan yhtä aikaa."
         },
         {
           "otsikko": "Varasto ja linjasto",
           "kuva": null,
-          "html": "Jokainen täyte on aina omalla paikallaan joko varastossa tai linjastolla. Pizzoja valmistetaan vain linjaston täytteillä. Täytteen arvo näkyy sen paikalla varastossa ja paloissa."
+          "html": "Täytteet ovat aina omalla paikallaan joko varastossa tai linjastolla. Vain linjastolla olevilla täytteillä voidaan valmistaa pizzoja. Numerot näkyvät täytteen paikalla varastossa sekä boksin paloissa."
         },
         {
           "otsikko": "Pizzakortit",
           "kuva": null,
-          "html": "42 erilaista pizzaa, joissa on yksi, kaksi, kolme tai neljä täytettä. Pizzan arvo on sen täytteiden summa: 1–10. Lisäksi jokaisella on kädessään kaksi salaista pizzaa."
+          "html": "Pelissä on 42 erilaista pizzakorttia. Pizzoissa on yksi, kaksi, kolme tai neljä täytettä. Jokaisen yksittäisen pizzan arvo on väliltä 1–10. Lisäksi jokaisella on kädessään kaksi salaista pizzaa."
         },
         {
           "otsikko": "Apinakortit",
           "kuva": null,
-          "html": "Ne tuovat peliin sattumaa, tarinoita ja voimakkaita tunteita. Apinakortti nostetaan vuoron lopuksi, jos on valmistanut vähintään yhden pizzan."
+          "html": "Apinakortit tuovat peliin satunnaisuutta, tarinallisuutta sekä höyryäviä tunteita, ja kortit kehittävät pelaajien matemaattista ajattelua. Apinakortti nostetaan, jos olet valmistanut vuorosi alussa vähintään yhden pizzan."
         },
         {
           "otsikko": "Apinavaaka ja punnukset",
           "kuva": null,
-          "html": "Pelilaudan keskellä oleva vaaka ja 10 valkoista punnusta auttavat lapsia hahmottamaan siirtoja. <b>Niitä ei ole pakko käyttää.</b>"
+          "html": "Pelilaudan keskellä oleva apinavaaka ja 10 valkoista punnusnappulaa auttavat täytteiden siirtämisessä varaston ja linjaston välillä. <b>Niitä ei ole pakko käyttää.</b>"
         }
       ],
       "valmistelut": [
-        "Pinoa kunkin värin nappulat torneiksi paikoilleen varastoon.",
-        "Jokainen ottaa boksin ja tyhjentää sen. Laita kaikki palat kasaan helposti ulottuville.",
-        "Sekoita kaikki pizzakortit. Vie 4 pelilaudalle kuvapuoli ylöspäin ja jaa jokaiselle 2 salaista pizzaa. Saat katsoa omiasi, mutta niitä ei kannata näyttää. Muut kortit jäävät pakaksi.",
-        "Sekoita apinakortit ja aseta ne pakaksi pöydälle."
+        "Vie täytteet omille paikoilleen pelilaudalla olevaan varastoon.",
+        "Jokainen pelaaja ottaa itselleen oman boksin ja tyhjentää sen paloista. Asettakaa palat yhteen paikkaan, josta ne ovat helposti pelattavissa.",
+        "Sekoita kaikki pizzakortit. Nosta neljä korttia pelilaudalle pizzapuoli ylöspäin ja jaa jokaiselle pelaajalle kaksi salaista pizzaa. Salaiset pizzat saa pelaaja itse katsoa, mutta niitä ei kannata muille näyttää. Loput kortit jätetään pakaksi pöydälle.",
+        "Sekoita ja aseta apinakortit pakaksi pöydälle."
       ],
-      "vuoro": "Viimeksi pizzaa syönyt aloittaa heittämällä noppaa. Tee vuorollasi vaiheet 1–3 järjestyksessä. Sitten vuoro siirtyy seuraavalle myötäpäivään.",
+      "vuoro": "Pelaaja, joka on viimeksi syönyt pizzaa, aloittaa heittämällä noppaa. Tee vuorollasi vaiheet 1–3 järjestyksessä, jonka jälkeen vuoro vaihtuu. Vuoro siirtyy myötäpäivään.",
       "vaiheet": [
         "Pizzan valmistaminen",
         "Apinakortin nostaminen",
@@ -281,14 +281,14 @@
       "pizza_otsikko": "1. Pizzan valmistaminen",
       "pizza": "Valmista vuorosi alussa pizzoja linjaston täytteillä: pelilaudan pizzoja tai omia salaisia pizzojasi.",
       "pizza_vaiheet": [
-        "<b>Käytä täytteet</b>: vie tarvittavat täytteet pizzan päälle.",
-        "<b>Ansaitse palat</b>: laita boksiisi pizzan täytteiden mukaiset palat. Palaa, joka sinulla jo on, et saa.",
-        "<b>Palauta käytetyt täytteet</b> varastoon heti.",
-        "<b>Nosta uusi pizzakortti</b>: valmistettu pizza poistuu pelistä ja uusi kortti tulee sen tilalle, pelilaudalle tai käteesi. Voit valmistaa sen heti, jos sen täytteet ovat linjastolla."
+        "<b>Käytä täytteet</b>: vie tarvittavat täytteet pizzojen päälle.",
+        "<b>Ansaitse palat boksiin</b>: ansaitset valmistamasi pizzan täytteiden mukaiset palat omaan boksiisi. Jos sinulla on jo valmiiksi yksi tai useampi pizzan täyte boksissasi, et saa kyseisiä paloja.",
+        "<b>Palauta käytetyt täytteet varastoon</b> välittömästi.",
+        "<b>Nosta pakasta uusi pizza</b>: poista valmistetut pizzat pelistä ja nosta uudet pelattavaksi, pelilaudalle tai käteen. Saat valmistaa ne heti, jos linjastolla on niihin sopivat täytteet."
       ],
-      "ei_pizzaa": "Jos et valmista vuorosi alussa yhtään pizzaa, heitä noppaa ja siirrä täytteitä, sitten vuoro siirtyy seuraavalle.",
+      "ei_pizzaa": "Jos et valmista vuorosi alussa yhtään pizzaa, heitä noppaa ja siirrä täytteitä linjastolle. Tämän jälkeen vuoro siirtyy seuraavalle pelaajalle.",
       "apina_otsikko": "2. Apinakortin nostaminen",
-      "apina": "Jos valmistit vähintään yhden pizzan, nosta apinakortti ja toimi sen mukaan. Apinakortin jälkeen et valmista enää pizzoja samalla vuorolla. Kortit on selitetty sivulla 5.",
+      "apina": "Mikäli sait valmistettua vähintään yhden pizzan, nosta apinakortti ja toimi sen mukaisesti. Apinakortin nostamisen jälkeen et saa samalla vuorolla valmistaa uusia pizzoja. Kortit on selitetty sivulla 5.",
       "siirto_otsikko": "3. Nopan heitto ja nappuloiden siirtäminen",
       "siirto": "Päätä vuorosi heittämällä noppaa. <b>Linjaston arvo kasvaa nopan luvun verran.</b> Siirrä sitä varten täytteitä varaston ja linjaston välillä, aina kokonainen torni kerrallaan. Siirron voi tehdä kolmella tavalla. Esimerkeissä nopasta tuli 3.",
       "kaikille": "Peliä voi helpottaa jättämällä apinakortit pois. Voitte jopa keksiä omia sääntöjä.",
@@ -383,7 +383,7 @@
       ],
       [
         "10 palaa",
-        "Se on siinä – apinan lempipizza!"
+        "Se on siinä – Apinan lempipizza!"
       ]
     ],
     "huom": "Joskus ensimmäisen heiton jälkeen ei voi valmistaa yhtään pizzaa. Voitte silloin jatkaa: heittäkää uudelleen ja siirtäkää uusia täytteitä."
