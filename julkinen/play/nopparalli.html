@@ -10,7 +10,7 @@
 <script>window.HUONE_TIEDOSTO = 'nopparalli-huone.php';</script>
 <link rel="stylesheet" href="peli.css?v=20261210a">
 <link rel="stylesheet" href="apinavaaka/apinavaaka.css?v=20261113a">
-<link rel="stylesheet" href="nopparalli.css?v=20261210b">
+<link rel="stylesheet" href="nopparalli.css?v=20261210c">
 <link rel="icon" href="favicon-180.png">
 </head>
 <body class="nr">
@@ -62,7 +62,21 @@
       <p class="nr-esimerkki">Apina on yhtä nopea kuin sinä — se laskee omaa vauhtiasi vasten.</p>
     </div>
 
-    <div class="nr-rivi">
+    <div id="nrYksinMuoto" class="nr-tasot" hidden>
+      <h2 class="nr-alaotsikko">Mihin asti kilpaillaan?</h2>
+      <div class="nr-laji">
+        <button class="nr-muoto" data-muoto="maali">Maaliin</button>
+        <button class="nr-muoto" data-muoto="aika">Aikaa</button>
+      </div>
+      <div class="nr-luku">
+        <button id="nrMaaraVahemman" class="nr-pyorea">−</button>
+        <output id="nrMaaraNayta" class="nr-luku-arvo">10</output>
+        <button id="nrMaaraEnemman" class="nr-pyorea">+</button>
+      </div>
+      <p id="nrMuotoSelite" class="nr-esimerkki"></p>
+    </div>
+
+    <div id="nrKierrosRivi" class="nr-rivi">
       <label class="nr-kentta nr-kentta--pieni">Kierroksia
         <input id="nrKierroksia" inputmode="numeric" maxlength="2" value="10">
       </label>
@@ -86,9 +100,21 @@
     <span id="nrPisteetNyt" class="nr-merkki"></span>
   </div>
 
+  <div id="nrRata" class="nr-rata" hidden>
+    <div class="nr-lane">
+      <span class="nr-rail"><b id="nrSinaMerkki" class="nr-juoksija">🙂</b></span>
+      <span class="nr-maali">🏁</span>
+    </div>
+    <div class="nr-lane">
+      <span class="nr-rail"><b id="nrApinaMerkki" class="nr-juoksija">🐵</b></span>
+      <span class="nr-maali">🏁</span>
+    </div>
+  </div>
+
   <div id="nrNoppaLava" class="nr-noppa-lava"><div id="nrNoppa" class="nr-noppa"></div></div>
 
   <p id="nrLasku" class="nr-lasku">&nbsp;</p>
+  <p id="nrValitulos" class="nr-valitulos" hidden></p>
   <div id="nrAikapalkki" class="nr-aikapalkki"><i></i></div>
 
   <!-- pelaajan näppäimistö -->
@@ -103,6 +129,8 @@
       <button id="nrLaheta" class="nr-ok">OK</button>
     </div>
   </div>
+
+  <button id="nrYksinUusi" class="nr-iso" hidden>Uusi peli</button>
 
   <!-- isännän seuranta -->
   <p id="nrVastanneita" class="nr-vastanneita" hidden></p>
@@ -131,6 +159,6 @@
 <script src="yhteys.js?v=20261210a"></script>
 <script src="apinavaaka/noppa3d.js?v=20261015b"></script>
 <script src="apinatahti.js?v=20261210a"></script>
-<script src="nopparalli.js?v=20261210b"></script>
+<script src="nopparalli.js?v=20261210c"></script>
 </body>
 </html>

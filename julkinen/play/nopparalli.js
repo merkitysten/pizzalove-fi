@@ -433,10 +433,36 @@ function nrAloitaKysely() {
  * ============================================================ */
 
 var NR_YKSIN_TASO = 'nalkainen';
+/* ⚠️ TULOS NÄKYY NOPAN PYÖRIESSÄ, EI SEN SIJASTA. Marko 10.12.2026:
+ * «siinä yksinpelissä on liikaa painalluksia. Sen tuloksen kirjaamisen
+ * jälkeen pitäisi tulla aina heti uusi pyöräytys.» ⛔ Älä lisää tähän
+ * väliin nappia äläkä omaa odotusta.
+ * 📐 Mitattu: erillinen 1,1 s:n vilahdus söi 10 sekunnin pelistä lähes
+ * puolet — neljä heittoa, joista 2,4 s kierrosta kohden oli katsomista.
+ * Nyt seuraava heitto lähtee heti ja edellisen kierroksen vastaus jää
+ * näkyviin nopan pyörähdyksen ajaksi (1,3 s), eli lukuaika säilyy mutta
+ * sitä ei makseta kahdesti. */
+
+/* ⚠️ YKSINPELI ON KILPAJUOKSU, EI KIERROSLISTA. Marko 10.12.2026:
+ * «Tarvitseeko sen tuloksen näkyä sellaisena erillisenä tulosnäkymänä edes?
+ * Voisiko se olla esim. kilpajuoksu kohti maalilinjaa?»
+ * Kierroksen voittaja ottaa askeleen. Siksi yksinpelissä EI OLE tulos- eikä
+ * loppunäkymää: rata näyttää tilanteen koko ajan, ja lopussa voittaja on
+ * maalilinjalla samalla ruudulla. ⛔ Älä palauta näkymänvaihtoa.
+ * Kaksi pelin pituutta: maaliin N askelta, TAI N sekuntia jonka sisällä
+ * edetään niin pitkälle kuin ehditään. */
+var NR_MAALI = { oletus: 10, askel: 1, min: 3, max: 30 };
+var NR_AIKA_S = { oletus: 60, askel: 10, min: 10, max: 300 };
 
 function nrYksinAlku() {
+  nrYksinPysayta();
   NR.rooli = 'yksin';
-  NR.yksin = { taso: apTaso(NR_YKSIN_TASO), n: 0, ajat: [], voitot: 0, haviot: 0, ajastin: null, aktiivinen: false };
+  NR.yksin = {
+    taso: apTaso(NR_YKSIN_TASO), muoto: 'maali',
+    maali: NR_MAALI.oletus, kestoS: NR_AIKA_S.oletus,
+    n: 0, ajat: [], voitot: 0, haviot: 0, ajastin: null, vilahdus: null,
+    aktiivinen: false, loppuu: null, kaynnissa: false
+  };
   NR.tila = {
     koodi: null, vaihe: 'aula', asetukset: NR.asetukset,
     pelaajat: [], kierros: null, tulos: null, vastanneita: 0
@@ -449,16 +475,18 @@ function nrYksinAula() {
   nrE('nrKoodiLaatikko').hidden = true;
   nrE('nrAsetukset').hidden = false;
   nrE('nrTasot').hidden = false;
+  nrE('nrYksinMuoto').hidden = false;
+  /* Yhteispelin kenttärivi pois: kierrosmäärä ja kiinteä aika ovat
+   * yksinpelissä eri asia, ja ne valitaan yllä. */
+  nrE('nrKierrosRivi').hidden = true;
   nrE('nrPelaajaLista').hidden = true;
   nrE('nrPelaajiaN').parentNode.hidden = true;
   nrE('nrAulaOhje').hidden = true;
   nrE('nrAloita').hidden = false;
   nrE('nrAloita').disabled = false;
-  /* ⚠️ «Aikaa (s)» ei kuulu yksinpeliin: tahdin asettaa apina, ei kiinteä
-   * kello. Kenttä lupaisi säädön joka ei vaikuta mihinkään. */
-  nrE('nrAikaa').parentNode.hidden = true;
   nrAsetuksetNaytto();
   nrYksinTasotNaytto();
+  nrYksinMuotoNaytto();
 }
 
 function nrYksinTasotNaytto() {
@@ -468,10 +496,68 @@ function nrYksinTasotNaytto() {
   }
 }
 
-function nrYksinOttelu() {
+function nrYksinMuotoNaytto() {
   var y = NR.yksin;
+  var napit = document.querySelectorAll('.nr-muoto');
+  for (var i = 0; i < napit.length; i++) {
+    napit[i].classList.toggle('nr-valinta--on', napit[i].getAttribute('data-muoto') === y.muoto);
+  }
+  nrE('nrMaaraNayta').textContent = y.muoto === 'aika' ? (y.kestoS + ' s') : (y.maali + ' askelta');
+  nrE('nrMuotoSelite').textContent = y.muoto === 'aika'
+    ? 'Kumpi ehtii pidemmälle ' + y.kestoS + ' sekunnissa?'
+    : 'Kumpi ehtii ensin ' + y.maali + ' askeleen päähän maaliin?';
+}
+
+function nrYksinSaada(suunta) {
+  var y = NR.yksin;
+  if (y.muoto === 'aika') {
+    y.kestoS = Math.max(NR_AIKA_S.min, Math.min(NR_AIKA_S.max, y.kestoS + suunta * NR_AIKA_S.askel));
+  } else {
+    y.maali = Math.max(NR_MAALI.min, Math.min(NR_MAALI.max, y.maali + suunta * NR_MAALI.askel));
+  }
+  nrYksinMuotoNaytto();
+}
+
+/* Ylärivi kertoo missä mennään: aikapelissä jäljellä oleva aika,
+ * heittopelissä monesko heitto. Oikeat erikseen, koska se on se luku
+ * jota aikapelissä kerätään. */
+function nrYksinYlarivi() {
+  var y = NR.yksin;
+  if (y.muoto === 'aika') {
+    var j = Math.max(0, Math.ceil((y.loppuu - Date.now()) / 1000));
+    nrE('nrKierrosNro').textContent = j + ' s jäljellä';
+  } else {
+    nrE('nrKierrosNro').textContent = 'Maaliin ' + y.maali;
+  }
   nrE('nrOttelu').hidden = false;
-  nrE('nrOttelu').textContent = 'Sinä ' + y.voitot + ' – ' + y.haviot + ' 🐵';
+  nrE('nrOttelu').textContent = y.voitot + ' – ' + y.haviot;
+  nrE('nrPisteetNyt').textContent = '';
+  nrYksinRata();
+}
+
+/* Rata: kierroksen voittaja ottaa askeleen kohti maalilinjaa.
+ * ⚠️ Aikapelissä maalia ei ole, joten rata venyy johtajan mukaan — muuten
+ * juoksijat ajaisivat ulos radalta heti kun kymmenen askelta täyttyy. */
+function nrYksinRataPituus() {
+  var y = NR.yksin;
+  if (y.muoto === 'maali') return y.maali;
+  return Math.max(10, y.voitot + 1, y.haviot + 1);
+}
+
+function nrYksinRata() {
+  var y = NR.yksin, pituus = nrYksinRataPituus();
+  nrE('nrRata').hidden = false;
+  [['nrSinaMerkki', y.voitot], ['nrApinaMerkki', y.haviot]].forEach(function (r) {
+    var osuus = Math.max(0, Math.min(1, r[1] / pituus)) * 100;
+    /* Merkin oma leveys pois, jotta se pysähtyy lipulle eikä sen yli. */
+    nrE(r[0]).style.left = 'calc(' + osuus.toFixed(1) + '% - ' + (osuus * 0.30).toFixed(1) + 'px)';
+  });
+}
+
+function nrYksinLoppuiko() {
+  var y = NR.yksin;
+  if (y.muoto === 'aika') return Date.now() >= y.loppuu;
+  return y.voitot >= y.maali || y.haviot >= y.maali;
 }
 
 /* Uusi kierros: noppa pyörii, ja vastaaminen aukeaa kun se pysähtyy.
@@ -479,6 +565,11 @@ function nrYksinOttelu() {
  * nopan animaatio söisi lapsen miettimisajasta sekunnin. */
 function nrYksinKierros() {
   var y = NR.yksin;
+  if (!y.kaynnissa) {
+    y.kaynnissa = true;
+    y.loppuu = Date.now() + y.kestoS * 1000;
+  }
+  if (nrYksinLoppuiko()) { nrYksinLoppu(); return; }
   y.n++;
   y.silmaluku = 1 + Math.floor(Math.random() * NR_TAHKOJA);
   y.lasku = nrLasku(y.silmaluku, NR.asetukset);
@@ -489,27 +580,31 @@ function nrYksinKierros() {
   NR.tila.vaihe = 'kierros';
   NR.tila.kierros = null;          /* palkki pysyy tyhjänä heiton ajan */
   nrNayta('nrKierros');
-  nrE('nrKierrosNro').textContent = 'Kierros ' + y.n + '/' + NR.asetukset.kierroksia;
-  nrE('nrPisteetNyt').textContent = '';
-  nrYksinOttelu();
-  nrE('nrLasku').textContent = 'Valmiina…';
+  nrYksinYlarivi();
+  /* ⚠️ `nrLasku` ja `nrValitulos` JÄTETÄÄN ennalleen: edellisen kierroksen
+   * vastaus on luettavissa koko nopan pyörähdyksen ajan. `nrYksinLahto`
+   * korvaa ne kun uusi tehtävä on valmis. */
   nrE('nrNappaimisto').hidden = true;
   nrE('nrOdota').hidden = true;
   nrE('nrVastanneita').hidden = true;
+  nrE('nrYksinUusi').hidden = true;
+  if (y.n === 1) { nrE('nrLasku').textContent = ''; nrE('nrValitulos').hidden = true; }
   nrNoppaValmis().heita(y.silmaluku, function () { nrYksinLahto(); });
 }
 
 function nrYksinLahto() {
   var y = NR.yksin;
+  /* ⚠️ VAIN AIKA. Maalimuodossa loppuehto katsotaan vasta kierroksen
+   * TULOKSESTA — kesken heiton kumpikaan ei ole ottanut askelta. */
+  if (y.muoto === 'aika' && Date.now() >= y.loppuu) { nrYksinLoppu(); return; }
   var kesto = apApinanAika(y.ajat, y.taso.kerroin);
   y.aktiivinen = true;
   y.t0 = Date.now();
-  /* Palkki ja kierrosnäkymä lukevat tätä; harjoittelussa apinaa ei ole,
-   * joten palkkia ei myöskään ole. */
   NR.tila.kierros = kesto
     ? { n: y.n, t0: y.t0, aikaMs: kesto, armoMs: 0, silmaluku: y.silmaluku }
     : null;
   nrE('nrAikapalkki').hidden = !kesto;
+  nrE('nrValitulos').hidden = true;
   nrE('nrLasku').textContent = y.lasku.teksti + ' = ?';
   nrE('nrNappaimisto').hidden = false;
   if (kesto) y.ajastin = setTimeout(nrYksinApinaEhti, kesto);
@@ -518,10 +613,18 @@ function nrYksinLahto() {
 
 /* ⚠️ Palkki luetaan kellosta joka kehyksessä eikä CSS-siirtymänä:
  * taustavälilehti jäädyttää animaatiot, ja palkki näyttäisi aikaa jota ei
- * ole. Sama sääntö kuin yhteispelissä. */
+ * ole. Sama sääntö kuin yhteispelissä.
+ * ⚠️ TÄSSÄ MYÖS AIKAPELIN KELLO. Jos sessio loppuu kesken kierroksen, peli
+ * päättyy heti — muuten viimeinen heitto venyisi sovitun ajan yli. */
 function nrYksinPalkki() {
   if (NR.palkki) return;
   NR.palkki = setInterval(function () {
+    var y = NR.yksin;
+    if (!y || !y.kaynnissa) return;
+    if (y.muoto === 'aika' && NR.tila.vaihe !== 'loppu') {
+      nrYksinYlarivi();
+      if (Date.now() >= y.loppuu) { nrYksinLoppu(); return; }
+    }
     var k = NR.tila && NR.tila.kierros;
     if (!k || NR.tila.vaihe !== 'kierros') { nrE('nrAikapalkki').firstChild.style.width = '0%'; return; }
     var j = k.t0 + k.aikaMs - Date.now();
@@ -531,6 +634,7 @@ function nrYksinPalkki() {
 
 function nrYksinPysayta() {
   if (NR.yksin && NR.yksin.ajastin) { clearTimeout(NR.yksin.ajastin); NR.yksin.ajastin = null; }
+  if (NR.yksin && NR.yksin.vilahdus) { clearTimeout(NR.yksin.vilahdus); NR.yksin.vilahdus = null; }
 }
 
 /* Lapsen vastaus. Väärä ei päätä kierrosta. */
@@ -553,7 +657,7 @@ function nrYksinVastaus() {
    * Partyssa: silloin apinaa ei ole eikä tahtia ole mihin verrata. */
   if (y.taso.kerroin) y.ajat.push(aika);
   y.voitot++;
-  nrYksinTulos(true, aika);
+  nrYksinVilahdus(true, aika);
 }
 
 function nrYksinApinaEhti() {
@@ -566,68 +670,46 @@ function nrYksinApinaEhti() {
   var arvio = apHavioArvio(y.ajat, y.taso.kerroin);
   if (arvio !== null) y.ajat.push(arvio);
   y.haviot++;
-  nrYksinTulos(false, null);
+  nrYksinVilahdus(false, null);
 }
 
-function nrYksinTulos(voitti, aikaMs) {
+/* ⚠️ EI NÄKYMÄNVAIHTOA KESKEN PELIN. Tulos näkyy samalla ruudulla nopan
+ * alla, ja seuraava heitto lähtee itsestään. Näkymä vaihtuu vain pelin
+ * lopussa. */
+function nrYksinVilahdus(voitti, aikaMs) {
   var y = NR.yksin;
-  NR.tila.vaihe = 'tulos';
-  nrNayta('nrTulos');
-  nrE('nrTulosLasku').textContent = y.lasku.teksti + ' = ' + y.lasku.oikea;
-  var omaEl = nrE('nrOmaTulos');
-  omaEl.hidden = false;
-  omaEl.className = 'nr-oma-tulos ' + (voitti ? 'nr-oma-tulos--oikein' : 'nr-oma-tulos--vaarin');
-  omaEl.textContent = voitti
-    ? 'Ehdit ensin! (' + (aikaMs / 1000).toFixed(1) + ' s)'
-    : 'Apina ehti ensin.';
-  nrE('nrPistetaulu').innerHTML = '';
-  var li = document.createElement('li');
-  li.className = 'nr-sija nr-sija--oma';
-  li.innerHTML = '';
-  var nimi = document.createElement('span');
-  nimi.className = 'nr-sija-nimi';
-  nimi.textContent = 'Sinä';
-  var pisteet = document.createElement('b');
-  pisteet.className = 'nr-sija-pisteet';
-  pisteet.textContent = y.voitot + ' / ' + y.n;
-  li.appendChild(nimi); li.appendChild(pisteet);
-  nrE('nrPistetaulu').appendChild(li);
-  var li2 = document.createElement('li');
-  li2.className = 'nr-sija';
-  var nimi2 = document.createElement('span');
-  nimi2.className = 'nr-sija-nimi';
-  nimi2.textContent = 'Apina';
-  var p2 = document.createElement('b');
-  p2.className = 'nr-sija-pisteet';
-  p2.textContent = y.haviot + ' / ' + y.n;
-  li2.appendChild(nimi2); li2.appendChild(p2);
-  nrE('nrPistetaulu').appendChild(li2);
-
-  var loppu = y.n >= NR.asetukset.kierroksia;
-  nrE('nrSeuraava').hidden = loppu;
-  nrE('nrSeuraava').disabled = false;
-  nrE('nrSeuraava').textContent = 'Seuraava kierros';
-  nrE('nrTulosOhje').hidden = true;
-  if (loppu) nrYksinLoppu();
+  nrE('nrNappaimisto').hidden = true;
+  nrE('nrLasku').textContent = y.lasku.teksti + ' = ' + y.lasku.oikea;
+  var el = nrE('nrValitulos');
+  el.hidden = false;
+  el.className = 'nr-valitulos ' + (voitti ? 'nr-valitulos--oikein' : 'nr-valitulos--havio');
+  el.textContent = voitti ? 'Ehdit ensin! ' + (aikaMs / 1000).toFixed(1) + ' s' : 'Apina ehti ensin.';
+  nrYksinYlarivi();
+  if (nrYksinLoppuiko()) nrYksinLoppu(); else nrYksinKierros();
 }
 
+/* ⚠️ EI OMAA LOPPUNÄKYMÄÄ. Peli päättyy sille ruudulle jolla se pelattiin:
+ * juoksijat jäävät siihen mihin pääsivät, ja tulos luetaan radalta. */
 function nrYksinLoppu() {
   var y = NR.yksin;
+  if (NR.tila.vaihe === 'loppu') return;
+  nrYksinPysayta();
+  y.aktiivinen = false;
   NR.tila.vaihe = 'loppu';
-  nrNayta('nrLoppu');
-  var ol = nrE('nrLoppuTaulu');
-  ol.innerHTML = '';
-  [['Sinä', y.voitot], ['Apina', y.haviot]].sort(function (a, b) { return b[1] - a[1]; })
-    .forEach(function (r) {
-      var li = document.createElement('li');
-      li.className = 'nr-sija' + (r[0] === 'Sinä' ? ' nr-sija--oma' : '');
-      var n = document.createElement('span');
-      n.className = 'nr-sija-nimi'; n.textContent = r[0];
-      var b = document.createElement('b');
-      b.className = 'nr-sija-pisteet'; b.textContent = r[1];
-      li.appendChild(n); li.appendChild(b);
-      ol.appendChild(li);
-    });
+  NR.tila.kierros = null;
+  nrE('nrAikapalkki').hidden = true;
+  nrE('nrNappaimisto').hidden = true;
+  nrE('nrLasku').textContent = '';
+  nrYksinRata();
+  nrE('nrKierrosNro').textContent = y.muoto === 'aika' ? (y.kestoS + ' s ajettu') : 'Maalissa';
+  nrE('nrOttelu').textContent = y.voitot + ' – ' + y.haviot;
+  var el = nrE('nrValitulos');
+  el.hidden = false;
+  el.className = 'nr-valitulos nr-valitulos--loppu ' +
+    (y.voitot > y.haviot ? 'nr-valitulos--oikein' : (y.voitot < y.haviot ? 'nr-valitulos--havio' : ''));
+  el.textContent = y.voitot > y.haviot ? 'Voitit apinan! 🏆'
+    : (y.voitot < y.haviot ? 'Apina voitti tämän.' : 'Tasapeli!');
+  nrE('nrYksinUusi').hidden = false;
 }
 
 /* ---------------------------------------------------------------- kytkentä */
@@ -668,6 +750,7 @@ function nrKytke() {
   });
 
   nrE('nrYksin').addEventListener('click', nrYksinAlku);
+  nrE('nrYksinUusi').addEventListener('click', nrYksinAlku);
   var tasoNapit = document.querySelectorAll('.nr-taso');
   for (var t = 0; t < tasoNapit.length; t++) {
     tasoNapit[t].addEventListener('click', function () {
@@ -679,6 +762,17 @@ function nrKytke() {
       nrYksinTasotNaytto();
     });
   }
+  var muotoNapit = document.querySelectorAll('.nr-muoto');
+  for (var m = 0; m < muotoNapit.length; m++) {
+    muotoNapit[m].addEventListener('click', function () {
+      if (!NR.yksin) return;
+      NR.yksin.muoto = this.getAttribute('data-muoto');
+      nrYksinMuotoNaytto();
+    });
+  }
+  nrE('nrMaaraVahemman').addEventListener('click', function () { if (NR.yksin) nrYksinSaada(-1); });
+  nrE('nrMaaraEnemman').addEventListener('click', function () { if (NR.yksin) nrYksinSaada(1); });
+
   function nrSeuraavaKierros() {
     if (NR.rooli === 'yksin') nrYksinKierros(); else nrAloitaKierros();
   }

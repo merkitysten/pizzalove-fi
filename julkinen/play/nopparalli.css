@@ -202,3 +202,36 @@ body.nr{
   80%{transform:translateX(4px)}
 }
 .nr-syote--pieleen{animation:nr-pieleen .32s ease-in-out}
+
+/* Kierroksen tulos vilahtaa PAIKALLAAN — ei omaa ruutua, ei nappia.
+ * ⚠️ Kiinteä korkeus: ilman sitä tehtävärivi hyppäisi joka kierroksella. */
+.nr-valitulos{
+  margin:0;text-align:center;font-size:20px;font-weight:700;
+  min-height:28px;line-height:28px;
+}
+.nr-valitulos[hidden]{display:none}
+.nr-valitulos--oikein{color:var(--money)}
+.nr-valitulos--havio{color:var(--himmea)}
+
+.nr-muoto{
+  flex:1;font:inherit;font-size:16px;font-weight:700;color:var(--himmea);
+  background:var(--ground);border:2px solid var(--raja);border-radius:12px;
+  padding:12px;min-height:44px;cursor:pointer;
+}
+.nr-muoto.nr-valinta--on{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* Kilpajuoksu maalilinjalle: kierroksen voittaja ottaa askeleen.
+ * ⚠️ Tämä KORVAA yksinpelin tulos- ja loppunäkymän — tilanne näkyy koko
+ * ajan samalla ruudulla. */
+.nr-rata{display:flex;flex-direction:column;gap:4px;margin:0 0 4px}
+.nr-lane{display:flex;align-items:center;gap:6px}
+.nr-rail{
+  position:relative;flex:1;height:32px;
+  border-bottom:3px dotted var(--raja);
+}
+.nr-juoksija{
+  position:absolute;bottom:2px;left:0;font-size:24px;line-height:1;
+  font-style:normal;font-weight:400;transition:left .35s ease-out;
+}
+.nr-maali{font-size:20px;line-height:1}
+.nr-valitulos--loppu{font-size:24px;margin-top:4px}
