@@ -2081,19 +2081,30 @@ button,input,select,textarea{font-family:inherit}
 .tekijanoikeus{margin:6px 0 0;text-align:center;
   font-size:11.5px;line-height:1.4;letter-spacing:.02em;color:#8a7f6d}
 
-/* ------------------------------------------------- luukku 11 · pizzavaaka */
+/* ------------------------------------------------- luukku 11 · toivevaaka */
 /* ⚠️ VIPU KIERTYY, JALUSTA EI. Molemmat ovat kuvitusta; koodi asettaa vain
    kiertokulman ja kuppien sisällön. Kuppien paikat tulevat datasta
    (`kupit`), koska ne mitataan vipukuvasta. */
+/* 🔴 VAAKA, KUPLA JA NÄYTTÖ MAHTUVAT YHTEEN NÄKYMÄÄN (P91 kohta 8).
+   📐 Mitattu 10.12.2026 360 x 640: kupla 62 px, vaaka 220 px, näyttö 34 px
+   ja napit 116 px tekivät 432 px — vaaka on näistä ainoa, jonka voi
+   kutistaa muuttamatta kosketuskohteita, ja `aspect-ratio` tarkoittaa että
+   leveys ON korkeus. ⛔ Älä suurenna tätä katsomatta samalla näytön
+   alareunan paikkaa (`joulukoe` mittaa sen). */
 .vaaka {
   position: relative;
-  width: min(300px, 86%);
-  margin: 10px auto 4px;
+  width: min(270px, 82%);
+  margin: 8px auto 2px;
   aspect-ratio: 5 / 4;
 }
 .vaaka__jalusta,
 .vaaka__vipukuva { width: 100%; display: block; }
 .vaaka__jalusta { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+/* ⚠️ KEINU JA VIPU OVAT ERI KERROS SAMASTA SYYSTÄ KUIN JALUSTA JA VIPU:
+   kallistuskulma on vivun inline-tyylissä, ja keikahdusanimaatio asettaa
+   saman `transform`in. Samassa elementissä animaatio voittaisi, ja vaaka
+   hyppäisi suoraksi juuri väärästä täytteestä. */
+.vaaka__keinu { position: absolute; inset: 0; }
 .vaaka__vipu {
   position: absolute;
   inset: 0;
@@ -2102,10 +2113,8 @@ button,input,select,textarea{font-family:inherit}
 }
 /* ⚠️ PAIKKA JA KOKO ON MITATTU VIPUKUVASTA, EI ARVATTU (2.12.2026).
    Kupin keskikohta on kuvassa 17,8 % / 82,0 % leveydesta ja noin 80 %
-   korkeudesta — ensimmainen arvaus (70 %) jatti kalan roikkumaan ketjuun
-   kupin ylapuolelle, ja arvomerkki valui ketjun paalle. Leveys on
-   kaventunut 30 %:sta 24 %:iin samasta syysta: kuppi on kuvassa noin 30 %
-   levea, ja sisalto ei saa yltaa sen reunalle. */
+   korkeudesta — ensimmainen arvaus (70 %) jatti sisallon roikkumaan
+   ketjuun kupin ylapuolelle. */
 .vaaka__kuppi {
   position: absolute;
   display: flex;
@@ -2119,14 +2128,46 @@ button,input,select,textarea{font-family:inherit}
   transition: transform .45s cubic-bezier(.34, 1.3, .64, 1);
 }
 .vaaka__kuppi img { width: 34px; height: 34px; }
-.vaaka__kuppi .tayte__arvo {
-  position: static;
-  font-size: .72rem;
-  padding: 0 3px;
-  border-radius: 6px;
-  background: rgba(255, 252, 244, .9);
-}
+/* ⚠️ KOLME TÄYTETTÄ EI MAHDU YHDELLE RIVILLE 24 %:N KUPISSA (3 x 26 px =
+   78 px, kuppi 65 px), joten oikea kuppi kiertää rivin. ⛔ Älä leventää
+   kuppia vipukuvan kupin yli: silloin sisältö yltäisi kupin reunalle. */
+.vaaka__kuppi--oikea { flex-wrap: wrap; width: 30%; }
+.vaaka__kuppi--oikea img { width: 26px; height: 26px; }
+/* ⚠️ LAATIKKO ON LUUKUN 10 KEHYS, JOTTA PIZZAN PAIKKA LASKETAAN YHDESSÄ
+   PAIKASSA (`asetaLaatikkoPizza`). Koko annetaan JÄLKELÄISVALITSIMELLA
+   eikä `laatikko10--kuppi`-muuntimella: muuntimen tarkkuus olisi sama kuin
+   `.laatikko10`:n, ja silloin voittaja ratkeaisi pelkästä järjestyksestä
+   tiedostossa (ks. CSS-järjestyssääntö). */
+.vaaka__kuppi--vasen { width: 30%; }
+.vaaka__kuppi--vasen .laatikko10 { max-width: 60px; margin: 0; }
 .vaaka--tasapainossa .vaaka__vipukuva { filter: drop-shadow(0 0 7px #ffd98a); }
+/* Väärä täyte: vaaka keikahtaa ja täyte palaa. ⛔ Ei tekstiä, ei «väärin». */
+@keyframes vaakaKeikka {
+  0%, 100% { transform: rotate(0deg); }
+  28% { transform: rotate(-3.2deg); }
+  62% { transform: rotate(2.2deg); }
+}
+.vaaka--keikahdus .vaaka__keinu { animation: vaakaKeikka .5s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .vaaka--keikahdus .vaaka__keinu { animation: none; }
+  .vaaka__vipu, .vaaka__kuppi { transition: none; }
+}
+
+/* Vaa'an näyttö: toiveen arvo ja täytteiden paikat, jotka täyttyvät
+   yhtälöksi (P91 kohdat 2 ja 6). Sama rivi eri hetkinä — ei kahta
+   kirjanpitoa samasta luvusta. */
+.vaakanaytto { margin: 2px 0 0; text-align: center; line-height: 1.25;
+  font-weight: 800; font-size: clamp(19px, 6vw, 26px);
+  color: var(--ruskea, #3a2204); font-variant-numeric: tabular-nums }
+.vaakanaytto__rivi { white-space: nowrap }
+/* Tyhja paikka on ALLEVIIVAUS eika laatikko: piirretty laatikko olisi
+   koodilla piirrettya grafiikkaa (P47) ja `○` valmis symbolimerkki
+   (tyylisaanto 3). Sama ratkaisu kuin luukun 6 laskurivilla. */
+.vaakanaytto__aukko { display: inline-block; min-width: 30px;
+  border-bottom: 3px solid currentColor; vertical-align: baseline }
+.vaakanaytto__aukko--tayttyi { border-bottom-color: transparent }
+/* Valmis kierros jaa nakyviin pienempana: se on tehty, ei kesken. */
+.vaakanaytto__rivi--valmis { font-size: .74em; color: #17893f }
 
 /* ------------------------------- luukut 12 ja 18 · avaaminen yksi kerrallaan */
 /* ⚠️ YKSI TYYLI KAHDELLE LUUKULLE, ja ero on vain ruudukon leveys ja se,

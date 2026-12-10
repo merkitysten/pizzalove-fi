@@ -3676,7 +3676,20 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
    täytteet ovat erilaisia, eivät eriarvoisia.
    ⚠️ LOPETTAMINEN ON LAPSEN OMA: «Jatka tarinaa» ilmestyy ensimmäisen
    parin jälkeen, koska tehtävällä ei ole oikeaa määrää. */
-/* ------------------------------------------------- 11 · pizzavaaka
+/* ------------------------------------------------- 11 · toivevaaka (P91)
+
+   ⚠️ TÄMÄ KORVASI «ASETA TÄYTTEITÄ VAA'AN TOISELLE PUOLELLE» -TEHTÄVÄN.
+   Marko 10.12.2026 klo 20.18: «Nykyinen tehtävä on ihan pöllö, koska siinä
+   pitää vain kertaalleen saada se vaaka tasapainoon.» Klo 20.51: «Mikä
+   järki, että siellä on vastapainona kala? Olisiko järkeä, että robotti
+   olisi rakentanut tällaisen koneen, jolla saadaan toiveet mitattua, mutta
+   ei vielä tietäisi mitä täytteitä sinne pitää laittaa?»
+   ⛔ EI KALAA EIKÄ MUUTA TÄYTETTÄ VASTAPAINONA: vasemmassa kupissa istuu
+   LAATIKKO, ja vaaka mittaa sen toiveen.
+   ⛔ VANHAA RUNKOA EI JÄTETTY LIPUN TAAKSE (sama syy kuin luukun 9
+   sienitehtävässä): kaksi tehtävää samassa kirjanpidossa tarkoittaa, että
+   toisen korjaus rikkoo toisen eikä kukaan huomaa, eikä saavuttamaton
+   koodi mittaudu kertaakaan.
 
    ⚠️ VAAKA ON KUVITUSTA KAHDESSA OSASSA (tyylisääntö 7b), kuten luukun 4
    kassakaappi: jalusta on paikallaan ja VIPU kiertyy. Yksi kuva ei kelpaisi
@@ -3686,25 +3699,94 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
    ⚠️ KUPPIEN PAIKAT OVAT DATAA, EI KOODIA (`kupit`). Ne mitataan vipukuvasta
    sinä päivänä kun kuva saapuu; koodiin kirjoitettu arvaus olisi arvaus.
 
-   ⚠️ TÄYTTEET PIDETÄÄN PYSTYSSÄ vastakierrolla. Kallistuvan kupin mukana
-   kiertyvä kala näyttäisi putoavalta.
+   ⚠️ KUPIN SISÄLTÖ PIDETÄÄN PYSTYSSÄ vastakierrolla. Kallistuvan kupin
+   mukana kiertyvä laatikko näyttäisi putoavalta.
 
-   ⚠️ EI «PUUTTUU VIELÄ KOLME». Vaa'an asento ON se palaute: lapsi näkee
-   kummalla puolella on enemmän. Summa näkyy, koska 11 on laskuluukku (P2). */
+   ⚠️ KOLME KIERROSTA, JA VAIN KAKSI ASIAA ON TIEDOSSA (P91 kohdat 2–4):
+   vaa'an näyttö kertoo toiveen ARVON ja täytteiden MÄÄRÄN, laatikon kupla
+   YHDEN täytteen. Loput lapsi päättelee. Kierroksella (c) on kaksi oikeaa
+   ratkaisua (1 + 7 tai 3 + 5 tomaatin lisäksi), ja kumpikin kelpaa —
+   siksi vastausta ei verrata listaan vaan kolmeen ehtoon: paikat täynnä,
+   summa = arvo, ja laatikon oma täyte mukana. ⛔ Älä kirjoita dataan
+   «oikeita» täytelistoja: se tekisi toisesta ratkaisusta väärän.
+
+   ⚠️ VÄÄRÄ TÄYTE EI JÄÄ, EIKÄ KUKAAN SANO «VÄÄRIN» (P91 kohta 5): vaaka
+   keikahtaa ja täyte palaa. Kolme hylkäysehtoa, ja jokainen on se hetki
+   jossa yksi sääntö voi rikkoutua:
+     paikat täynnä                                    → liikaa
+     summa ylittäisi arvon                            → liian painava
+     viimeinen paikka ilman laatikon omaa täytettä    → toive jäisi pois
+   Kolmas on se, joka on helppo unohtaa: ilman sitä lapsi voi koota oikean
+   SUMMAN ilman laatikon toivetta (10 = 1 + 3 + 6 ilman tomaattia), ja
+   vaaka tasapainottuisi väärästä pizzasta. ⛔ Älä korjaa sitä
+   tasapainohetkellä: siinä kohdassa laillinen täyte pomppaisi takaisin,
+   eikä lapsi näkisi mistä se johtui.
+
+   ⚠️ SAMAA TÄYTETTÄ EI VOI OLLA KAHDESTI, koska toinen napautus OTTAA
+   täytteen pois. Sama napautus on lapsen ainoa peruutus, ja sitä tarvitaan:
+   umpikuja (paikat täynnä, summa liian pieni) on osa tehtävää, ja siitä on
+   päästävä pois ilman että tehtävä alkaa alusta.
+
+   ⚠️ NÄYTTÖ ON YHTÄLÖ ALUSTA ASTI, EI KAHTA ERI ASIAA. P91 kohta 2 pyytää
+   arvon ja tyhjät paikat, kohta 6 jättää yhtälön `8 = 5 + 1 + 2` ruudulle —
+   ne ovat sama rivi eri hetkinä. Kaksi erillistä elementtiä olisi kaksi
+   kirjanpitoa samasta luvusta (sama oppi kuin luukun 6 laskurivillä).
+   ⚠️ TYHJÄ PAIKKA ON ALLEVIIVAUS, ei ○ eikä piirretty laatikko:
+   tyylisääntö 3 kieltää valmiit symbolimerkit ja P47 koodilla piirretyn
+   grafiikan. Tämä on typografiaa kuten aukko tehtävämonisteessa.
+
+   ⛔ EI `soitaOhje`a: ääntä `tehtava-11-1` ei ole äänitetty, ja kutsu loisi
+   «Kuuntele uudelleen» -napin, joka lupaisi äänen jota ei ole (mitattu
+   7.12.2026, ks. kalenteri.js:n toistonapin vartija). Ohjeen teksti on
+   datassa valmiina äänitystä varten, ja kun tiedosto saapuu, tähän tulee
+   yksi rivi.
+
+   ⚠️ `sailyta` ON NÄYTÖSSÄ, EI VAA'ASSA. Lapsen tuotos on kolme yhtälöä;
+   vaaka on kuvitusta, jonka lapsi on juuri nähnyt. Sama havainto kuin
+   luukussa 10 (P90 A.6): tehtävän iso kuva uudelleen koukkukysymyksen
+   kohdalla on toistoa. ⚠️ Jos tämän muutat, muuta myös `P77_TULOS[11]`
+   kalenteri.js:ssä — se nimeää saman elementin, ja väärä nimi tekisi
+   vartijasta hiljaisen. */
 TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
-  var TAVOITE = o.tavoite || 10;
-  var valitut = [];
+  var kierrokset = o.kierrokset || [];
+  var kohta = 0;
+  var valitut = [];          // arvot oikeassa kupissa, napautusjärjestyksessä
+  var tehdyt = [];           // valmiiden kierrosten arvot
   var ohi = false;
+  var lukko = false;         // tasapainon jälkeen, kierroksen vaihdon ajan
   var palaute = palauteKentta(paikka);
-  var kupit = o.kupit || { vasen: [18, 70], oikea: [82, 70] };
+  var kupit = o.kupit || { vasen: [18, 80], oikea: [82, 80] };
 
-  var kehys = e('div', 'vaaka sailyta');
+  function nyt() { return kierrokset[kohta] || null; }
+  function summa(arvot) {
+    return arvot.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function tayteArvolla(arvo) {
+    return apu.taytteet.filter(function (t) { return t.arvo === arvo; })[0];
+  }
+
+  /* ---- laatikon kupla: YKSI täyte kuvana (P91 kohta 3) ----
+     ⚠️ SAMA KUPLA KUIN LUUKUSSA 10 (`kupla10`). ⛔ Kuplassa ei näy
+     numeroita: lapsi ei välttämättä osaa lukea (Marko 10.12.2026 klo
+     22.42), ja arvot ovat näytössä ja täytenapeissa. */
+  var kupla = e('div', 'kupla10');
+  kupla.setAttribute('role', 'img');
+  paikka.appendChild(kupla);
+
+  /* ---- vaaka ---- */
+  var kehys = e('div', 'vaaka');
   var jalusta = e('img', 'vaaka__jalusta');
   jalusta.src = 'kuvat/' + (/\.webp$/.test(o.jalustakuva || '')
-                            ? o.jalustakuva : 'luukku-11-vaaka.webp');
+                            ? o.jalustakuva : 'luukku-11-jalusta.webp');
   jalusta.alt = '';
   kehys.appendChild(jalusta);
 
+  /* ⚠️ KEINU ON OMA KERROS, EIKÄ SE OLE KOSMETIIKKAA. Kallistuskulma on
+     vivun INLINE-tyylissä, ja keikahdusanimaatio asettaa saman
+     `transform`-ominaisuuden — animaatio voittaisi inline-tyylin ja vaaka
+     hyppäisi suoraksi juuri väärästä täytteestä. Siksi kulma ja keikahdus
+     ovat eri elementeissä. */
+  var keinu = e('div', 'vaaka__keinu');
   var vipu = e('div', 'vaaka__vipu');
   var vipukuva = e('img', 'vaaka__vipukuva');
   vipukuva.src = 'kuvat/' + (/\.webp$/.test(o.vipukuva || '')
@@ -3721,89 +3803,251 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
   }
   var vasen = kuppi('vasen', kupit.vasen);
   var oikea = kuppi('oikea', kupit.oikea);
-  kehys.appendChild(vipu);
+  keinu.appendChild(vipu);
+  kehys.appendChild(keinu);
   paikka.appendChild(kehys);
 
-  /* Robotin oma puoli: kala, arvo kymmenen. Se on tarinan antama, ei lapsen. */
-  var robotti = apu.taytteet.filter(function (t) { return t.arvo === (o.robotinTayte || 10); })[0];
-  if (robotti) {
-    vasen.appendChild(tayteKuva(robotti, 44));
-    vasen.appendChild(e('span', 'tayte__arvo', String(robotti.arvo)));
-    vasen.setAttribute('aria-label', robotti.nimi + ', arvo ' + robotti.arvo);
-  }
+  /* Laatikko istuu vasemmassa kupissa, ja valmis pizza ilmestyy sen
+     pohjalle (P91 kohta 6).
+     ⚠️ SAMA KEHYS KUIN LUUKUSSA 10 (`laatikko10`), koska pizzan paikka
+     laatikon pohjalla on siellä MITATTU kolmesta eri muotoisesta
+     laatikkokuvasta (`asetaLaatikkoPizza`). Oma kopio laskennasta olisi
+     toinen paikka, josta korjaus osuisi vain toiseen.
+     ⛔ Laatikkoa eikä sen pohjaa piirretä koodilla (P47). */
+  var laatikko = e('div', 'laatikko10');
+  var laatikkokuva = e('img', 'laatikko10__kuva');
+  laatikkokuva.alt = 'Pizzalaatikko istuu vaa’an kupissa.';
+  laatikko.appendChild(laatikkokuva);
+  var laatikkoPizza = pizzaPohja('laatikko10__pizza laatikko10__pizza--piilossa');
+  laatikko.appendChild(laatikkoPizza);
+  vasen.appendChild(laatikko);
+  /* ⚠️ VASTA KUN KUVA ON LADANNUT: ennen sitä `naturalWidth` on 0 ja pizzan
+     paikka jäisi laskematta. Laatikkokuva vaihtuu joka kierroksella. */
+  var asetaPizza = function () { asetaLaatikkoPizza(laatikkokuva, laatikkoPizza); };
+  laatikkokuva.addEventListener('load', asetaPizza);
+  if (window.ResizeObserver) new ResizeObserver(asetaPizza).observe(laatikkokuva);
 
-  var summa = e('p', 'summa');
-  paikka.appendChild(summa);
+  /* ---- vaa'an näyttö: yhtälö, jossa paikat täyttyvät ---- */
+  var naytto = e('div', 'vaakanaytto sailyta');
+  naytto.setAttribute('aria-live', 'polite');
+  paikka.appendChild(naytto);
 
-  var taytteet = e('div', 'taytteet');
+  /* ---- täytenapit ----
+     ⚠️ TIIVIIT NAPIT (`tayte10`), EIVÄT NIMELLISET (P90 A.2). 📐 Mitattu
+     luukussa 10: kymmenen nimellistä nappia on 390 px:n ruudulla noin
+     700 px korkea, ja silloin kupla ja vaa'an näyttö ovat eri näkymässä
+     kuin napit — P91 kohta 8 vaatii päinvastaista. Luokka on luukun 10
+     peruja, ja se on nyt kahden luukun yhteinen; ⛔ älä tee tästä kopiota
+     nimellä `tayte11`, se olisi sama sääntö kahdessa paikassa. */
+  var taytteet = e('div', 'taytteet taytteet10');
   var napit = {};
   apu.taytteet.forEach(function (t) {
-    var n = tayteNappi(t, true);
-    n.addEventListener('click', function () {
-      if (ohi) return;
-      var i = valitut.indexOf(t.arvo);
-      if (i >= 0) valitut.splice(i, 1); else valitut.push(t.arvo);
-      paivita();
-    });
+    var n = e('button', 'tayte10');
+    n.type = 'button';
+    n.appendChild(tayteKuva(t, 30));
+    /* ARVOT NÄKYVÄT TÄYTENAPEISSA (P2): 11 on laskuluukku. */
+    n.appendChild(e('span', 'tayte10__arvo', String(t.arvo)));
+    /* ⚠️ NIMI EI KATOA RUUDUNLUKIJALTA vaikka se katoaa ruudulta. */
+    n.setAttribute('aria-label', t.nimi + ', arvo ' + t.arvo);
+    n.addEventListener('click', function () { napauta(t.arvo); });
     napit[t.arvo] = n;
     taytteet.appendChild(n);
   });
   paikka.appendChild(taytteet);
 
-  function lausekkeeksi(arvot) {
+  /* ---- robotin sanat ----
+     ⚠️ YKSI LÄHDE: sanat ja kehys ovat datassa (`luvut`, `plus`,
+     `yhtaSuuri`, `robotti`), koska sama lause on myöhemmin äänitiedoston
+     sisältö. Koodiin kirjoitettu sana alkaisi kertoa eri asiaa kuin ääni. */
+  function sanoin(arvot) {
     var luvut = o.luvut || [];
-    return arvot.map(function (a) { return luvut[a - 1] || String(a); })
-                .join(' ' + (o.plus || 'PLUS') + ' ');
+    return arvot.map(function (a) { return luvut[a - 1] || String(a); });
+  }
+  function lausekkeeksi(arvot) {
+    return sanoin(arvot).join(' ' + (o.plus || 'PLUS') + ' ');
+  }
+  function robotinSanat(k, arvot) {
+    var yhtalo = sanoin([k.arvo])[0] + ' ' + (o.yhtaSuuri || 'YHTÄ SUURI')
+      + ' ' + lausekkeeksi(arvot);
+    return (o.robotti || '– {YHTALO}, P1-ZZ4 ilmoitti.')
+      .replace('{YHTALO}', yhtalo);
   }
 
-  function paivita() {
-    var s = valitut.reduce(function (a, b) { return a + b; }, 0);
-    apu.taytteet.forEach(function (t) {
-      var on = valitut.indexOf(t.arvo) >= 0;
-      napit[t.arvo].classList.toggle('tayte--valittu', on);
-      napit[t.arvo].setAttribute('aria-pressed', on ? 'true' : 'false');
+  /* ---- piirto ---- */
+  function piirraKupla() {
+    var k = nyt();
+    kupla.textContent = '';
+    if (!k) { kupla.hidden = true; return; }
+    kupla.hidden = false;
+    var t = tayteArvolla(k.kupla);
+    kupla.setAttribute('aria-label', 'Laatikko sanoi yhden täytteen: '
+      + ((t || {}).nimi || k.kupla));
+    var s = e('span', 'kupla10__tayte');
+    if (t) s.appendChild(tayteKuva(t, 38));
+    /* Saatu täyte himmenee — se on kuplan ainoa «teksti». */
+    if (valitut.indexOf(k.kupla) >= 0) s.classList.add('kupla10__tayte--sai');
+    kupla.appendChild(s);
+  }
+
+  function piirraKuppi() {
+    oikea.textContent = '';
+    valitut.forEach(function (a) {
+      var t = tayteArvolla(a);
+      if (t) oikea.appendChild(tayteKuva(t, 26));
     });
-    oikea.innerHTML = '';
-    valitut.forEach(function (arvo) {
-      var t = apu.taytteet.filter(function (x) { return x.arvo === arvo; })[0];
-      if (t) oikea.appendChild(tayteKuva(t, 30));
-    });
-    oikea.setAttribute('aria-label', s
-      ? 'Vaa’an toisella puolella arvo ' + s
+    oikea.setAttribute('aria-label', valitut.length
+      ? 'Vaa’an toisella puolella arvo ' + summa(valitut)
       : 'Vaa’an toinen puoli on tyhjä');
-    summa.textContent = (o.summaSana || 'Summa') + ': ' + s;
+  }
 
-    /* Kallistus: ero asteina, rajattu. Tasapaino on tasan nolla.
+  /* ⚠️ TULEVAA KIERROSTA EI PALJASTETA: näytöllä on tähän asti mitatut
+     toiveet, ei koko lista. Muuten lapsi näkisi kolmannen laatikon arvon
+     ennen kuin se on istahtanut vaakaan. */
+  function piirraNaytto() {
+    naytto.textContent = '';
+    kierrokset.forEach(function (k, i) {
+      if (i > kohta) return;
+      var rivi = e('div', 'vaakanaytto__rivi'
+        + (i < kohta ? ' vaakanaytto__rivi--valmis' : ''));
+      rivi.appendChild(e('span', 'vaakanaytto__arvo', String(k.arvo)));
+      rivi.appendChild(document.createTextNode(' = '));
+      var arvot = i < kohta ? (tehdyt[i] || []) : valitut;
+      for (var j = 0; j < k.paikkoja; j += 1) {
+        if (j) rivi.appendChild(document.createTextNode(' + '));
+        var a = arvot[j];
+        var aukko = e('span', 'vaakanaytto__aukko',
+                      a === undefined ? '' : String(a));
+        if (a !== undefined) aukko.classList.add('vaakanaytto__aukko--tayttyi');
+        rivi.appendChild(aukko);
+      }
+      naytto.appendChild(rivi);
+    });
+  }
 
-       ⚠️ KULMA ON SUHTEELLINEN, EI KERROIN. Ensimmäinen versioni oli
-       `(s - TAVOITE) * 2,2` rajattuna 11 asteeseen — ja silloin kaikki
-       summat nollasta viiteen antoivat saman −11 asteen: lapsi lisäsi
-       täytteen eikä vaaka liikahtanut. Vaa'an asento on tämän tehtävän
-       ainoa palaute, joten sen on liikuttava joka napautuksesta. */
-    var kulma = Math.max(-11, Math.min(11, (s - TAVOITE) / TAVOITE * 11));
+  function piirraKulma() {
+    var k = nyt();
+    var tarve = k ? k.arvo : 1;
+    /* ⚠️ KULMA ON SUHTEELLINEN, EI KERROIN. Vanha versio oli
+       `(s - tarve) * 2,2` rajattuna 11 asteeseen — ja silloin kaikki pienet
+       summat antoivat saman −11 asteen: lapsi lisäsi täytteen eikä vaaka
+       liikahtanut. Vaa'an asento on tämän tehtävän päättelypalaute, joten
+       sen on liikuttava joka napautuksesta. */
+    var kulma = Math.max(-11, Math.min(11,
+      (summa(valitut) - tarve) / tarve * 11));
     vipu.style.transform = 'rotate(' + kulma + 'deg)';
     vasen.style.transform = 'translate(-50%,-50%) rotate(' + (-kulma) + 'deg)';
     oikea.style.transform = 'translate(-50%,-50%) rotate(' + (-kulma) + 'deg)';
-    kehys.classList.toggle('vaaka--tasapainossa', s === TAVOITE);
+    kehys.classList.toggle('vaaka--tasapainossa', tasapainossa());
+  }
 
-    if (s === TAVOITE) {
+  function piirraLaatikko() {
+    var k = nyt();
+    if (!k) return;
+    var polku = 'kuvat/' + k.laatikkokuva;
+    if (laatikkokuva.getAttribute('src') !== polku) {
+      laatikkokuva.setAttribute('src', polku);
+    }
+  }
+
+  function piirra() {
+    piirraLaatikko();
+    piirraKupla();
+    piirraKuppi();
+    piirraNaytto();
+    piirraKulma();
+    kerro(palaute, valitut.length ? (o.vastaukset || {}).kesken
+                                  : (o.vastaukset || {}).alku);
+  }
+
+  /* ---- lapsen napautus ---- */
+  function tasapainossa() {
+    var k = nyt();
+    return !!k && valitut.length === k.paikkoja
+      && summa(valitut) === k.arvo && valitut.indexOf(k.kupla) >= 0;
+  }
+
+  /* ⛔ EI TEKSTIÄ VÄÄRÄSTÄ TÄYTTEESTÄ. Vaaka keikahtaa ja kupla sykähtää —
+     maailma reagoi, eikä kukaan arvostele.
+     ⚠️ Luokka poistetaan ennen uutta lisäystä, muuten toinen peräkkäinen
+     hylkäys ei näyttäisi miltään: sama animaatio ei käynnisty uudelleen,
+     jos luokka on jo päällä. */
+  function keikahda() {
+    kehys.classList.remove('vaaka--keikahdus');
+    kupla.classList.remove('kupla10--syke');
+    void kehys.offsetWidth;
+    kehys.classList.add('vaaka--keikahdus');
+    kupla.classList.add('kupla10--syke');
+  }
+
+  function napauta(arvo) {
+    var k = nyt();
+    if (ohi || lukko || !k) return;
+    var i = valitut.indexOf(arvo);
+    if (i >= 0) {                       // sama täyte uudelleen: ota pois
+      valitut.splice(i, 1);
+      piirra();
+      return;
+    }
+    if (valitut.length >= k.paikkoja) { keikahda(); return; }
+    if (summa(valitut) + arvo > k.arvo) { keikahda(); return; }
+    if (valitut.length === k.paikkoja - 1
+        && valitut.indexOf(k.kupla) < 0 && arvo !== k.kupla) {
+      keikahda();
+      return;
+    }
+    valitut.push(arvo);
+    piirra();
+    if (tasapainossa()) valmisKierros();
+  }
+
+  /* ---- tasapaino: robotti lukee yhtälön ja pizza paistuu ---- */
+  function valmisKierros() {
+    var k = nyt();
+    lukko = true;
+    tehdyt[kohta] = valitut.slice();
+    apu.taytteet.forEach(function (t) { napit[t.arvo].disabled = true; });
+    kerro(palaute, robotinSanat(k, valitut), true);
+    if (apu.tallennaLauseke) apu.tallennaLauseke(lausekkeeksi(valitut));
+    /* Pizza paistuu ja laatikko saa sen (P91 kohta 6). ⚠️ Palojen määrä on
+       täytteen arvo (`levitaPohjalle` oletus), joten pizzan voi laskea. */
+    setTimeout(function () {
+      if (ohi) return;
+      laatikkoPizza.classList.remove('laatikko10__pizza--piilossa');
+      levitaPohjalle(laatikkoPizza, apu.taytteet, valitut.slice(),
+                     summa(valitut) * 7 + 3);
+      laatikkokuva.classList.add('laatikko10__kuva--sulkee');
+    }, 520);
+    /* 📐 2200 ms: pizza on perillä 520 ms:n kohdalla, ja sen on JÄÄTÄVÄ
+       näkyviin laatikossa ennen seuraavaa laatikkoa (sama oppi kuin
+       luukussa 10, P90 A.4). */
+    setTimeout(seuraava, 2200);
+  }
+
+  function seuraava() {
+    if (ohi) return;
+    laatikkokuva.classList.remove('laatikko10__kuva--sulkee');
+    kohta += 1;
+    valitut = [];
+    if (kohta >= kierrokset.length) {
       ohi = true;
-      apu.taytteet.forEach(function (t) { napit[t.arvo].disabled = true; });
-      /* Lausekkeen muoto on P1-ZZ4:n: isoin kirjaimin ja sanoina. */
-      if (apu.tallennaLauseke) {
-        apu.tallennaLauseke(lausekkeeksi(valitut.slice()
-          .sort(function (a, b) { return a - b; })));
-      }
-      kerro(palaute, o.vastaukset.tasapaino, true);
+      kupla.remove();
+      taytteet.remove();
+      piirraNaytto();
+      /* ⛔ PALAUTETTA EI TYHJENNETÄ: robotin viimeinen repliikki on hahmon
+         vastaus lapsen työhön, ja `tiivistaVuoro` poimii sen kuittaukseen
+         `palaute--iloinen`-luokasta. Tyhjennys hävittäisi sen. */
       lopeta(paikka, valmis);
       return;
     }
-    /* ⚠️ KUMPIKAAN VIESTI EI KERRO EROA: vaaka näyttää sen itse. */
-    kerro(palaute, s > TAVOITE ? o.vastaukset.yli
-          : (valitut.length ? o.vastaukset.kesken : o.vastaukset.alku));
+    lukko = false;
+    apu.taytteet.forEach(function (t) { napit[t.arvo].disabled = false; });
+    laatikkoPizza.classList.add('laatikko10__pizza--piilossa');
+    levitaPohjalle(laatikkoPizza, apu.taytteet, [], 17);
+    piirra();
+    vieritaNakyviin(kupla, 'nearest');
   }
 
-  paivita();
+  piirra();
 };
 
 /* ------------------------- 12 ja 18 · avaaminen yksi kerrallaan

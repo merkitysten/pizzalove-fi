@@ -38,7 +38,8 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.58rem` | 1 | `.kuvapuuttuu` |
 | `.62rem` | 1 | `.todiste` |
 | `.68rem` | 1 | `.aikajana__paat` |
-| `.72rem` | 2 | `.soitin__aika`, `.vaaka__kuppi .tayte__arvo` |
+| `.72rem` | 1 | `.soitin__aika` |
+| `.74em` | 1 | `.vaakanaytto__rivi--valmis` |
 | `.78rem` | 1 | `.todisteet__teksti` |
 | `1em` | 1 | `.kyltti__rivi--painettu` |
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
@@ -65,6 +66,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `clamp(19px,2.6vw,25px)` | 1 | `.otsikko` |
 | `clamp(20px,6.4vw,28px)` | 1 | `.sienilasku` |
 | `clamp(22px,7vw,30px)` | 1 | `.imurit__lasku` |
+| `clamp(19px, 6vw, 26px)` | 1 | `.vaakanaytto` |
 
 ## 3 · Napit ja kytkimet
 

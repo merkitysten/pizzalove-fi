@@ -823,7 +823,15 @@ def osa2():
     if not os.path.exists(CHROME):
         print('Osa 2 · sivu: EI MITATTAVISSA (Chromea ei loydy: %s)' % CHROME)
         return virheet, None
-    teksti = aja_sivu(SIVU)
+    # 📐 BUDJETTI MITATTU, EI ARVATTU (10.12.2026): luukun 11 toivevaaka sai
+    # kolme kierrosta (P91), ja jokaisen lopussa pizza paistuu 2,2 s. Oletus
+    # 120 s riitti 8012 vaitteeseen muttei enaa — ja ylittyessaan se ei nayta
+    # punaiselta vaan TYHJALTA: Chrome dumppaa DOMin kesken, `#koetulos` ei
+    # ole viela syntynyt, ja tulos on «itsetesti ei ajautunut lainkaan».
+    # ⚠️ Mitattu kummallakin: 120 s = ei tulosta, 220 s = 11385 vaitetta ja
+    # vihrea. 260 s on sama luku varalla. ⛔ Ala laske tata takaisin
+    # nostamatta samalla kavelyn omaa nopeutta.
+    teksti = aja_sivu(SIVU, budjetti=260000)
     if teksti is AIKAKATKAISU:
         virheet.append('sivun ajo ei valmistunut kahdesti 240 s:ssa — '
                        'koetta EI mitattu (ei lapimeno)')
@@ -847,7 +855,7 @@ def osa2():
     # pizzat kutistuivat ja taytteet valuivat kuorelle (129 % sateesta).
     # ⛔ Ala poista tata ennen kuin ruututila on joko julkaistu tai
     # purettu: silloin vieritettava nakyma olisi vartioitu ja ruututila ei.
-    teksti2 = aja_sivu(SIVU, 'koe=1&ruudut=1')
+    teksti2 = aja_sivu(SIVU, 'koe=1&ruudut=1', budjetti=260000)
     if teksti2 is AIKAKATKAISU:
         virheet.append('ruututilan ajo ei valmistunut kahdesti 240 s:ssa — '
                        'koetta EI mitattu (ei lapimeno)')
@@ -1027,6 +1035,78 @@ MUTAATIOT = [
      '.luvut10[hidden],.kupla10[hidden],.taytteet[hidden],\n'
      '.taytteet10[hidden],.lasku10__rivi[hidden]{display:none}',
      '.lasku10__rivi[hidden]{display:none}'),
+
+    # ------------------------------------------------- P91 · luukku 11
+    # Toivevaaka, kolme kierrosta. ⚠️ VANHALLA YHDEN KIERROKSEN
+    # TEHTAVALLA EI OLLUT YHTAAN MUTAATIOTA, eli sen vaitteita ei ollut
+    # koeteltu kertaakaan — ja juuri se tehtava osoittautui vaaraksi
+    # (Marko 10.12.2026: «ihan pollo»). Nama kaatavat tasan yhden
+    # vaitteen kukin.
+    ('P91: luukussa 11 liian painava tayte jaa kuppiin',
+     'tehtavat.js',
+     '    if (summa(valitut) + arvo > k.arvo) { keikahda(); return; }',
+     '    if (false) { keikahda(); return; }'),
+
+    ('P91: luukun 11 kuppiin mahtuu enemman kuin paikkoja',
+     'tehtavat.js',
+     '    if (valitut.length >= k.paikkoja) { keikahda(); return; }',
+     '    if (0 > 1) { keikahda(); return; }'),
+
+    # 🔴 Ilman tata lapsi voi koota oikean SUMMAN ilman laatikon omaa
+    #    taytetta (10 = 1 + 3 + 6 ilman tomaattia), ja vaaka
+    #    tasapainottuisi vaarasta pizzasta. Vaite on tehtavan ydin.
+    ('P91: luukussa 11 laatikon oma tayte ei ole pakollinen',
+     'tehtavat.js',
+     '    if (valitut.length === k.paikkoja - 1\n'
+     '        && valitut.indexOf(k.kupla) < 0 && arvo !== k.kupla) {\n'
+     '      keikahda();\n'
+     '      return;\n'
+     '    }',
+     '    if (false) {\n'
+     '      keikahda();\n'
+     '      return;\n'
+     '    }'),
+
+    ('P91: luukussa 11 sama tayte mahtuu kuppiin kahdesti',
+     'tehtavat.js',
+     '    if (i >= 0) {                       // sama t\u00e4yte uudelleen: ota pois\n'
+     '      valitut.splice(i, 1);',
+     '    if (i < -1) {\n'
+     '      valitut.splice(i, 1);'),
+
+    ('P91: luukun 11 naytto ei kerro paikkojen maaraa',
+     'tehtavat.js',
+     '      for (var j = 0; j < k.paikkoja; j += 1) {',
+     '      for (var j = 0; j < 1; j += 1) {'),
+
+    ('P91: luukun 11 robotti ei lue yhtaloa robottisanoin',
+     'tehtavat.js',
+     "      .replace('{YHTALO}', yhtalo);",
+     "      .replace('{YHTALO}', 'VALMIS');"),
+
+    ('P91: luukun 11 pizzassa palojen maara ei ole toiveen arvo',
+     'tehtavat.js',
+     '      levitaPohjalle(laatikkoPizza, apu.taytteet, valitut.slice(),\n'
+     '                     summa(valitut) * 7 + 3);',
+     '      levitaPohjalle(laatikkoPizza, apu.taytteet, valitut.slice(0, 1),\n'
+     '                     summa(valitut) * 7 + 3);'),
+
+    # P77 kohta 4: lapsen tuotos on kolme yhtaloa, ja ne jaavat
+    # kuittaukseen. ⛔ Vaite johtaisi odotuksensa samasta luokasta, joten
+    # `P77_TULOS[11]` on erillinen taulukko kalenteri.js:ssa — tama
+    # mutaatio koettelee juuri sita.
+    ('P91: luukun 11 yhtalot katoavat kuittauksessa',
+     'tehtavat.js',
+     "  var naytto = e('div', 'vaakanaytto sailyta');",
+     "  var naytto = e('div', 'vaakanaytto');"),
+
+    # 🔴 P91 kohta 8: kupla ja naytto yhdessa nakymassa. Vaaka on naista
+    #    ainoa jonka voi kasvattaa, ja `aspect-ratio` tarkoittaa etta
+    #    leveys ON korkeus — siksi mutaatio kasvattaa korkeutta.
+    ('P91: luukun 11 vaaka ei mahdu kuplan ja nayton kanssa ruudulle',
+     'kalenteri.css',
+     '  aspect-ratio: 5 / 4;\n}',
+     '  aspect-ratio: 5 / 14;\n}'),
 
     # ---------------------------------------------------------------- P73
     # Soitin ja Aani/Teksti yhdella rivilla. Marko 7.12.2026 klo 7.48:

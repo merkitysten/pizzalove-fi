@@ -927,19 +927,17 @@ window.TARINA = {
    "otsikko": "Kaikkea ei voi punnita",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-11.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-11-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>P1-ZZ4 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.</p><p>Se rakensi valtavan pizzavaa'an.</p><p>Toiselle puolelle se asetti kalan, jonka arvo oli kymmenen.</p><p>– Saisitko vaa'an tasapainoon? Basso kysyi.</p>"
+     "html": "<p>Yön aikana P1-ZZ4 oli rakentanut valtavan pizzavaa'an. Sillä se aikoi mitata, mitä laatikot oikeasti toivoivat.</p><p>– TOIVEVAAKA VALMIS. EILEN EN YMMÄRTÄNYT TOIVEITA. TÄNÄÄN MITTAAN NE.</p><p>Kun laatikko istahti vaa'an kuppiin, vaaka mittasi sen toiveen. Robotin näytölle ilmestyi, kuinka paljon toive painoi ja montako täytettä siihen kuului. Mutta sitä, mitkä täytteet, vaaka ei osannut kertoa.</p><p>Ensimmäinen laatikko istahti vaakaan ja kuiskasi: – Ananasta…</p><p>– TOIVE PAINAA KYMMENEN. KAKSI TÄYTETTÄ. ANANAS JA… TUNTEMATON.</p><p>– Keksitkö, mitä laatikko toivoo? Basso kysyi lyhdyn suuntaan.</p>"
     },
     {
-     "ohje": "Aseta täytteitä vaa'an toiselle puolelle.",
-     "tavoite": 10,
-     "robotinTayte": 10,
+     "ohje": "Täytä vaa'an toinen puoli laatikon toiveella niin, että vaaka on tasapainossa.",
      "jalustakuva": "luukku-11-jalusta.webp",
      "vipukuva": "luukku-11-vipu.webp",
      "kupit": {
@@ -952,7 +950,26 @@ window.TARINA = {
        80
       ]
      },
-     "summaSana": "Summa",
+     "kierrokset": [
+      {
+       "arvo": 10,
+       "paikkoja": 2,
+       "kupla": 3,
+       "laatikkokuva": "luukku-10-laatikko-1.webp"
+      },
+      {
+       "arvo": 8,
+       "paikkoja": 3,
+       "kupla": 5,
+       "laatikkokuva": "luukku-10-laatikko-2.webp"
+      },
+      {
+       "arvo": 10,
+       "paikkoja": 3,
+       "kupla": 2,
+       "laatikkokuva": "luukku-10-laatikko-3.webp"
+      }
+     ],
      "luvut": [
       "YKSI",
       "KAKSI",
@@ -966,24 +983,24 @@ window.TARINA = {
       "KYMMENEN"
      ],
      "plus": "PLUS",
+     "yhtaSuuri": "YHTÄ SUURI",
+     "robotti": "– {YHTALO}, P1-ZZ4 ilmoitti.",
      "vastaukset": {
       "alku": "Napauta täytteitä vaa'an tyhjälle puolelle.",
-      "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
-      "yli": "Vaaka painui toiselle puolelle.",
-      "tasapaino": ""
+      "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois."
      },
-     "kuittaus": "Sait vaa'an tasapainoon.",
-     "kuittausApu": "Poksi sai vaa'an tasapainoon.",
+     "kuittaus": "Täytit laatikoiden toiveet.",
+     "kuittausApu": "Poksi täytti laatikoiden toiveet.",
      "tehtava": "vaaka",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Vaaka tasapainottui.</p><p>– {LAPSEN_LAUSEKE}. YHTÄ SUURI, robotti ilmoitti.</p><p>Sitten pieni pizzalaatikko pyysi yhtä oliivia.</p><p>– Vain yhdenkö? Basso kysyi.</p><p>– Se muistuttaa minua ensimmäisestä pizzastani.</p><p>Basso antoi sille oliivin.</p><p>Laatikko halasi oliivia niin onnellisena, että sen kansi melkein irtosi.</p><p>P1-ZZ4 yritti mitata laatikon iloa vaa'alla.</p><p>Vaaka ei liikkunut lainkaan.</p><p>Robotti yritti uudelleen.</p><p>– MITTAUSTULOS: NOLLA.</p><p>– Ei se tarkoita, ettei iloa olisi, Poksi sanoi.</p><p>Basso naputti robotin metallista päätä.</p><p>– Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa.</p><p>P1-ZZ4 jäi miettimään.</p><p>Sen kyljessä syttyi pieni sydämenmuotoinen valo.</p>"
+     "html": "<p>Kolme kertaa vaaka tasapainottui. Joka kerta P1-ZZ4 nosti täytteet vaa'alta pizzapohjalle ja paistoi pizzan. Kolme laatikkoa sai pizzan, jossa oli sen oma toive.</p><p>– TOIVEET MITATTU. TOIVEET TÄYTETTY. VAAKA TOIMII.</p><p>Viimeisenä vaakaan istahti pieni pizzalaatikko. Vaaka värähti tuskin lainkaan.</p><p>Se ei sanonut mitään. Se vain odotti.</p><p>– YKSI TÄYTE. ARVO: YKSI.</p><p>Robotin valot vilkkuivat hetken. Sitten ne pysähtyivät.</p><p>– YKSI TÄYTE, JONKA ARVO ON YKSI… OLIIVI!</p><p>– Vain oliiviako? Basso kysyi.</p><p>– Olen niin pieni, ettei minuun ole koskaan mahtunut yhtään pizzaa.</p><p>P1-ZZ4 paistoi pienen pienen pizzan, jossa oli yksi oliivi. Se mahtui laatikkoon täydellisesti.</p><p>– Mistä sinä tiesit? laatikko kuiskasi.</p><p>– MITTASIN.</p><p>Laatikko halasi pientä oliivipizzaansa niin onnellisena, että sen kansi melkein irtosi. Ja samalla Basson lyhdyn liekki loisti kirkkaammin kuin kertaakaan tätä ennen.</p><p>P1-ZZ4 yritti mitata laatikon iloa vaa'alla.</p><p>Vaaka ei liikkunut lainkaan.</p><p>Robotti yritti uudelleen.</p><p>– MITTAUSTULOS: NOLLA. EI YHTÄÄN MITÄÄN.</p><p>– Mutta ei se tarkoita, etteikö iloa olisi, Poksi sanoi.</p><p>Basso naputti robotin metallista päätä.</p><p>– Niin, taidat yrittää punnita asiaa, jota ei voi vaa'alla mitata, Basso sanoi.</p><p>P1-ZZ4 jäi miettimään.</p><p>Sen kyljessä syttyi pieni sydämenmuotoinen valo.</p><p>Kaikki eivät kuitenkaan hymyilleet.</p><p>Tehtaan nurkassa kaksi apinaa kuiskutteli.</p><p>– Näiksää? Se robotti antaa täytteitä kenelle tahansa.</p><p>– No näin kyl! Koht se varmast jakka meidänki täytte poies.</p><p>NAKS. Ensimmäinen täytesäkki meni lukkoon. NAKS. Sitten toinen.</p><p>Lukkojen raoista tihkui violettia savua, ja koko tehtaan läpi puhalsi jäinen viima.</p><p>Ylimmän kerroksen pimeydessä, muiden katseilta suojassa, joku seurasi tarkasti kaikkea, mitä alhaalla tapahtui.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Millä iloa voi mitata?</p><p>Miksi tehtaassa on yhtäkkiä niin kylmä?</p><p>Onko tämä pizzatehtaan loppu?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Millä iloa voi mitata?</p><p>Miksi tehtaassa on yhtäkkiä niin kylmä?</p><p>Ja miten käy metallista tehdyn robotin kielelle pakkasella?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

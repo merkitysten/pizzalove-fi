@@ -589,9 +589,7 @@
     "11": [
       {
         "laji": "vaaka",
-        "ohje": "Aseta täytteitä vaa'an toiselle puolelle.",
-        "tavoite": 10,
-        "robotinTayte": 10,
+        "ohje": "Täytä vaa'an toinen puoli laatikon toiveella niin, että vaaka on tasapainossa.",
         "jalustakuva": "door_11_vaaka",
         "vipukuva": "door_11_vipu",
         "kupit": {
@@ -604,7 +602,26 @@
             80
           ]
         },
-        "summaSana": "Summa",
+        "kierrokset": [
+          {
+            "arvo": 10,
+            "paikkoja": 2,
+            "kupla": 3,
+            "laatikkokuva": "luukku-10-laatikko-1.webp"
+          },
+          {
+            "arvo": 8,
+            "paikkoja": 3,
+            "kupla": 5,
+            "laatikkokuva": "luukku-10-laatikko-2.webp"
+          },
+          {
+            "arvo": 10,
+            "paikkoja": 3,
+            "kupla": 2,
+            "laatikkokuva": "luukku-10-laatikko-3.webp"
+          }
+        ],
         "luvut": [
           "YKSI",
           "KAKSI",
@@ -618,14 +635,14 @@
           "KYMMENEN"
         ],
         "plus": "PLUS",
+        "yhtaSuuri": "YHTÄ SUURI",
+        "robotti": "– {YHTALO}, P1-ZZ4 ilmoitti.",
         "vastaukset": {
           "alku": "Napauta täytteitä vaa'an tyhjälle puolelle.",
-          "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
-          "yli": "Vaaka painui toiselle puolelle.",
-          "tasapaino": ""
+          "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois."
         },
-        "kuittaus": "Sait vaa'an tasapainoon.",
-        "kuittausApu": "Poksi sai vaa'an tasapainoon."
+        "kuittaus": "Täytit laatikoiden toiveet.",
+        "kuittausApu": "Poksi täytti laatikoiden toiveet."
       }
     ],
     "12": [

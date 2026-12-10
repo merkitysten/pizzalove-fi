@@ -557,7 +557,7 @@
       "en": ""
     },
     "luukut.11.0.ohje": {
-      "fi": "Aseta täytteitä vaa'an toiselle puolelle.",
+      "fi": "Täytä vaa'an toinen puoli laatikon toiveella niin, että vaaka on tasapainossa.",
       "en": ""
     },
     "luukut.11.0.vastaukset.alku": {
@@ -568,20 +568,20 @@
       "fi": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
       "en": ""
     },
-    "luukut.11.0.vastaukset.yli": {
-      "fi": "Vaaka painui toiselle puolelle.",
+    "luukut.11.0.yhtaSuuri": {
+      "fi": "YHTÄ SUURI",
       "en": ""
     },
-    "luukut.11.0.vastaukset.tasapaino": {
-      "fi": "",
+    "luukut.11.0.robotti": {
+      "fi": "– {YHTALO}, P1-ZZ4 ilmoitti.",
       "en": ""
     },
     "luukut.11.0.kuittaus": {
-      "fi": "Sait vaa'an tasapainoon.",
+      "fi": "Täytit laatikoiden toiveet.",
       "en": ""
     },
     "luukut.11.0.kuittausApu": {
-      "fi": "Poksi sai vaa'an tasapainoon.",
+      "fi": "Poksi täytti laatikoiden toiveet.",
       "en": ""
     },
     "luukut.12.0.ohje": {
