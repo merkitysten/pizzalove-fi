@@ -24,32 +24,14 @@
  * Harjoittelu (ei aikaa) on työparin lisäys, ei Markon: ensikertalainen joka
  * häviää ennen kuin ymmärtää mekaniikan ei opi siitä mitään, ja muistion
  * mukaan tämän linkin tehtävä on OPETTAA. Poistettavissa yhdellä rivillä. */
-/* ⚠️ APINAN VAIKEUSTASO ON KERROIN, EI SEKUNTIMÄÄRÄ (Marko 8.9.2026).
- *
- *      apinan aika = pelaajan miettimisaikojen MEDIAANI × kerroin
- *
- * Kiinteä sekunti on väärä kaikille: 6 s on ikuisuus aikuiselle ja hetki
- * kuusivuotiaalle. Kerroin sen sijaan tarkoittaa jokaiselle samaa —
- * *"apina on yhtä nopea kuin sinä"* on sama lupaus riippumatta siitä kuka
- * pelaa.
- *
- * ⚠️ Ja se on mitattu, ei arvattu. Sekuntilisä ei ole taitoneutraali, koska
- * taitoerot ovat suhteellisia: simuloituna `+2 s` antoi nopealle pelaajalle
- * 89 % ja hitaalle 69 % (hajonta 20 pistettä), kun `× 1,6` antoi 89 % ja
- * 86 % (hajonta 3). Kertoimen koko idea on poistaa juuri se ero.
- *
- * Kertoimet on valittu tavoitevoittoprosentin mukaan, 5 000 simuloitua
- * kierrosta kutakin (nopea 3 s · tavallinen 5 s · hidas 9 s mediaani). */
-/* ⚠️ Nimi ja kuvaus EIVAT ole taalla vaan kielet.js:ssa (avaimet
- * `taso.<avain>` ja `taso.<avain>.k`). Koodissa on vain se mika ohjaa
- * peli: kerroin. Nain uuden kielen lisaaminen ei kosketa tata tiedostoa. */
-const TASOT = [
-  { avain: 'harjoittelu', kerroin: null },
-  { avain: 'uninen',      kerroin: 1.8 },
-  { avain: 'nalkainen',   kerroin: 1.3 },
-  { avain: 'nopea',       kerroin: 1.0 },
-  { avain: 'ahne',        kerroin: 0.8 },
-];
+/* ⚠️ APINAN TAHTI ON OMASSA MODUULISSAAN: `apinatahti.js`.
+ * Siellä on malli perusteluineen (kerroin × mediaani, häviön arvio,
+ * johdettu alaraja) ja sen vartija `testit/apinatahtikoe.js`.
+ * Irrotettu 10.12.2026, kun Basson Nopparalli tarvitsi saman mallin —
+ * muuten se olisi kopioitu. ⛔ Älä kirjoita lukuja takaisin tänne.
+ * 📐 Irrotus todennettu identiteettikokeella: 165 / 165 vertailua
+ * (aika · mediaani · häviön arvio) antoivat saman luvun kuin ennen. */
+const TASOT = APINATASOT;
 
 /* ⚠️ Kun apina voittaa, EMME tiedä pelaajan aikaa — tiedämme vain että se oli
  * apinan aikaa PIDEMPI. Apinan ajan kirjaaminen sellaisenaan aliarvioisi
@@ -69,7 +51,7 @@ const TASOT = [
  * Sen alapuolella silmukka karkaa alaspäin eikä se ole vaikeusaste vaan
  * rikkinäinen malli: mitattuna kerroin 0,65 antoi 8 % ja 0,55 antoi 3 %.
  * Ahne apina on 0,8 — turvavälin päässä rajasta. */
-const HAVIOKERROIN = 1.4;
+const HAVIOKERROIN = AP_HAVIOKERROIN;
 
 /* ⚠️ Mutta arviota on myös RAJATTAVA, ja se löytyi vasta ajamalla.
  * Häviö kirjataan apinan ajasta, ja helpolla tasolla apinan aika on jo
@@ -79,20 +61,20 @@ const HAVIOKERROIN = 1.4;
  *
  * Siksi kirjattava arvio katkaistaan kahteen kertaan pelaajan omaa
  * tyypillistä aikaa. Vakaus säilyy (2 > 1), mutta ajautuminen loppuu. */
-const HAVIOKATTO = 2;
+const HAVIOKATTO = AP_HAVIOKATTO;
 
 /* Absoluuttinen katto on järjettömyyden esto, ei suunnittelunuppi. ⚠️ 14 s
  * oli liian matala: hitaalla pelaajalla (mediaani 9 s) se leikkasi Unisen
  * apinan 89 %:sta 81 %:iin, eli katto muutti vaikeustasoa. 20 s on pitkä vain
  * absoluuttisesti — pelaajalle joka itse käyttää yhdeksän sekuntia se on
  * kaksinkertainen oma tahti. */
-const AIKAKATTO = 20000;
+const AIKAKATTO = AP_AIKAKATTO;
 
 /* Ensimmäiselle pizzalle ei ole vielä mitään mitattua. */
-const ALOITUSAIKA = 5000;
+const ALOITUSAIKA = AP_ALOITUSAIKA;
 
 /* Ettei apina karkaa nollaan hyvin nopealla pelaajalla. */
-const AIKALATTIA = 800;
+const AIKALATTIA = AP_AIKALATTIA;
 
 /* Noston lennon kesto. Sama luku on peli.css:n --lento-oletuksessa. */
 const LENTO_MS = 420;
@@ -555,19 +537,9 @@ function enOsaa() {
  * `keskiarvo` valehtelisi sisällöstä — ja kertoimet on säädetty ylöspäin
  * (1,6 → 1,8 jne.), koska mediaani on oikeavinossa jakaumassa keskiarvoa
  * pienempi. */
-function tyypillinenAika() {
-  const a = tila.ajat.slice().sort(function (x, y) { return x - y; });
-  const n = a.length;
-  if (!n) return 0;
-  return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
-}
+function tyypillinenAika() { return apTyypillinenAika(tila.ajat); }
 
-function apinanAika() {
-  if (!tila.taso.kerroin) return null;
-  if (!tila.ajat.length) return ALOITUSAIKA;
-  const ka = tyypillinenAika();
-  return Math.min(AIKAKATTO, Math.max(AIKALATTIA, ka * tila.taso.kerroin));
-}
+function apinanAika() { return apApinanAika(tila.ajat, tila.taso.kerroin); }
 
 function kaynnistaApina(kesto) {
   if (tila.moninpeli) return;               // moninpelissa apina ei kilpaile
@@ -592,12 +564,8 @@ function kirjaaAika(ms) {
 }
 
 function kirjaaHavio() {
-  const aika = apinanAika();
-  if (!aika) return;
-  const arvio = tila.ajat.length
-    ? Math.min(aika * HAVIOKERROIN, tyypillinenAika() * HAVIOKATTO)
-    : aika * HAVIOKERROIN;
-  kirjaaAika(arvio);
+  const arvio = apHavioArvio(tila.ajat, tila.taso.kerroin);
+  if (arvio !== null) kirjaaAika(arvio);
 }
 
 function pysaytaApina() {

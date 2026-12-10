@@ -36,7 +36,12 @@ body.nr{
   text-align:center;min-height:44px;
 }
 .nr-kentta input:focus{outline:none;border-color:var(--orange)}
-.nr-kentta--pieni{flex:1}
+/* ⚠️ `min-width:0` ja `box-sizing`: ilman niitä flex-lapsi ei kutistu
+ * sisältönsä alle. 📐 Mitattu 375 px:n ruudulla: «Aikaa (s)» ulottui
+ * 588 pikseliin ja leikkautui — sivu ei vierittynyt vaakaan, joten
+ * mikään ei kertonut siitä. */
+.nr-kentta--pieni{flex:1;min-width:0}
+.nr-kentta input{box-sizing:border-box;width:100%}
 .nr-kentta--pieni input{font-size:20px;padding:8px 10px}
 .nr-rivi{display:flex;gap:12px}
 
@@ -169,3 +174,31 @@ body.nr{
   .nr-noppa{transform:scale(2.3)}
   .nr-vastanneita{font-size:28px}
 }
+
+/* ------------------------------------------------------------ yksinpeli */
+.nr-iso--toinen{background:var(--money)}
+
+.nr-tasot{
+  background:#fff;border:2px solid var(--raja);border-radius:16px;
+  padding:14px;display:flex;flex-direction:column;gap:12px;
+}
+.nr-laji--tasot{flex-wrap:wrap}
+.nr-taso{
+  flex:1 1 42%;font:inherit;font-size:15px;font-weight:700;color:var(--himmea);
+  background:var(--ground);border:2px solid var(--raja);border-radius:12px;
+  padding:12px 8px;min-height:44px;cursor:pointer;
+}
+.nr-taso.nr-valinta--on{background:var(--orange);border-color:var(--orange);color:#fff}
+
+.nr-ottelu{color:var(--ink)}
+
+/* Väärä vastaus ei päätä kierrosta: kenttä nytkähtää ja tyhjenee.
+ * ⚠️ Ei punaista «väärin»-tekstiä — lapsi saa yrittää uudelleen. */
+@keyframes nr-pieleen{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}
+  40%{transform:translateX(7px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+.nr-syote--pieleen{animation:nr-pieleen .32s ease-in-out}

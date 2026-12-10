@@ -147,6 +147,8 @@ async function nrAvaaHuone() {
 }
 
 async function nrLahetaAsetukset() {
+  /* Yksinpelissa ei ole huonetta: asetus jaa laitteelle. */
+  if (NR.rooli === 'yksin') { if (NR.yksin) nrYksinTasotNaytto(); return; }
   if (NR.rooli !== 'isanta' || !NR.koodi) return;
   try {
     var v = await nrApi('asetukset', { asetukset: NR.asetukset });
@@ -414,6 +416,220 @@ function nrAloitaKysely() {
   }, NR_KYSELY_MS);
 }
 
+/* ============================================================
+ * YKSINPELI: APINAA VASTAAN
+ *
+ * ⚠️ APINAN TAHTI ON `apinatahti.js`, EI TÄÄLLÄ. Sama malli kuin Pizza
+ * Partyssa (Marko 8.9.2026): apinan aika = pelaajan miettimisaikojen
+ * MEDIAANI × tason kerroin. ⛔ Älä kirjoita sekuntimääriä tänne — kiinteä
+ * sekunti on väärä kaikille, ja kerroin on mitattu taitoneutraaliksi.
+ *
+ * ⚠️ VÄÄRÄ VASTAUS EI PÄÄTÄ KIERROSTA. Lapsi saa yrittää uudelleen kunnes
+ * apina ehtii, kuten Pizza Partyssa kelpaamaton lasku. Siksi kirjattu aika
+ * tarkoittaa «aika OIKEAAN vastaukseen», ja juuri sitä malli olettaa.
+ *
+ * ⚠️ EI PALVELINTA. Yksinpeli ei kutsu huonetta kertaakaan: ei koodia, ei
+ * kyselyä, ei nimeä. Se toimii myös ilman verkkoa heti latauksen jälkeen.
+ * ============================================================ */
+
+var NR_YKSIN_TASO = 'nalkainen';
+
+function nrYksinAlku() {
+  NR.rooli = 'yksin';
+  NR.yksin = { taso: apTaso(NR_YKSIN_TASO), n: 0, ajat: [], voitot: 0, haviot: 0, ajastin: null, aktiivinen: false };
+  NR.tila = {
+    koodi: null, vaihe: 'aula', asetukset: NR.asetukset,
+    pelaajat: [], kierros: null, tulos: null, vastanneita: 0
+  };
+  nrNayta('nrAula');
+  nrYksinAula();
+}
+
+function nrYksinAula() {
+  nrE('nrKoodiLaatikko').hidden = true;
+  nrE('nrAsetukset').hidden = false;
+  nrE('nrTasot').hidden = false;
+  nrE('nrPelaajaLista').hidden = true;
+  nrE('nrPelaajiaN').parentNode.hidden = true;
+  nrE('nrAulaOhje').hidden = true;
+  nrE('nrAloita').hidden = false;
+  nrE('nrAloita').disabled = false;
+  /* ⚠️ «Aikaa (s)» ei kuulu yksinpeliin: tahdin asettaa apina, ei kiinteä
+   * kello. Kenttä lupaisi säädön joka ei vaikuta mihinkään. */
+  nrE('nrAikaa').parentNode.hidden = true;
+  nrAsetuksetNaytto();
+  nrYksinTasotNaytto();
+}
+
+function nrYksinTasotNaytto() {
+  var napit = document.querySelectorAll('.nr-taso');
+  for (var i = 0; i < napit.length; i++) {
+    napit[i].classList.toggle('nr-valinta--on', napit[i].getAttribute('data-taso') === NR.yksin.taso.avain);
+  }
+}
+
+function nrYksinOttelu() {
+  var y = NR.yksin;
+  nrE('nrOttelu').hidden = false;
+  nrE('nrOttelu').textContent = 'Sinä ' + y.voitot + ' – ' + y.haviot + ' 🐵';
+}
+
+/* Uusi kierros: noppa pyörii, ja vastaaminen aukeaa kun se pysähtyy.
+ * ⚠️ Apinan kello käynnistyy VASTA silloin — ei heiton alusta. Muuten
+ * nopan animaatio söisi lapsen miettimisajasta sekunnin. */
+function nrYksinKierros() {
+  var y = NR.yksin;
+  y.n++;
+  y.silmaluku = 1 + Math.floor(Math.random() * NR_TAHKOJA);
+  y.lasku = nrLasku(y.silmaluku, NR.asetukset);
+  y.aktiivinen = false;
+  NR.syote = '';
+  nrSyoteNayta();
+
+  NR.tila.vaihe = 'kierros';
+  NR.tila.kierros = null;          /* palkki pysyy tyhjänä heiton ajan */
+  nrNayta('nrKierros');
+  nrE('nrKierrosNro').textContent = 'Kierros ' + y.n + '/' + NR.asetukset.kierroksia;
+  nrE('nrPisteetNyt').textContent = '';
+  nrYksinOttelu();
+  nrE('nrLasku').textContent = 'Valmiina…';
+  nrE('nrNappaimisto').hidden = true;
+  nrE('nrOdota').hidden = true;
+  nrE('nrVastanneita').hidden = true;
+  nrNoppaValmis().heita(y.silmaluku, function () { nrYksinLahto(); });
+}
+
+function nrYksinLahto() {
+  var y = NR.yksin;
+  var kesto = apApinanAika(y.ajat, y.taso.kerroin);
+  y.aktiivinen = true;
+  y.t0 = Date.now();
+  /* Palkki ja kierrosnäkymä lukevat tätä; harjoittelussa apinaa ei ole,
+   * joten palkkia ei myöskään ole. */
+  NR.tila.kierros = kesto
+    ? { n: y.n, t0: y.t0, aikaMs: kesto, armoMs: 0, silmaluku: y.silmaluku }
+    : null;
+  nrE('nrAikapalkki').hidden = !kesto;
+  nrE('nrLasku').textContent = y.lasku.teksti + ' = ?';
+  nrE('nrNappaimisto').hidden = false;
+  if (kesto) y.ajastin = setTimeout(nrYksinApinaEhti, kesto);
+  nrYksinPalkki();
+}
+
+/* ⚠️ Palkki luetaan kellosta joka kehyksessä eikä CSS-siirtymänä:
+ * taustavälilehti jäädyttää animaatiot, ja palkki näyttäisi aikaa jota ei
+ * ole. Sama sääntö kuin yhteispelissä. */
+function nrYksinPalkki() {
+  if (NR.palkki) return;
+  NR.palkki = setInterval(function () {
+    var k = NR.tila && NR.tila.kierros;
+    if (!k || NR.tila.vaihe !== 'kierros') { nrE('nrAikapalkki').firstChild.style.width = '0%'; return; }
+    var j = k.t0 + k.aikaMs - Date.now();
+    nrE('nrAikapalkki').firstChild.style.width = (Math.max(0, Math.min(1, j / k.aikaMs)) * 100).toFixed(1) + '%';
+  }, 100);
+}
+
+function nrYksinPysayta() {
+  if (NR.yksin && NR.yksin.ajastin) { clearTimeout(NR.yksin.ajastin); NR.yksin.ajastin = null; }
+}
+
+/* Lapsen vastaus. Väärä ei päätä kierrosta. */
+function nrYksinVastaus() {
+  var y = NR.yksin;
+  if (!y || !y.aktiivinen || NR.syote === '') return;
+  var luku = parseInt(NR.syote, 10);
+  if (luku !== y.lasku.oikea) {
+    NR.syote = '';
+    nrSyoteNayta();
+    nrE('nrSyote').classList.remove('nr-syote--pieleen');
+    void nrE('nrSyote').offsetWidth;          /* uudelleenkäynnistys */
+    nrE('nrSyote').classList.add('nr-syote--pieleen');
+    return;
+  }
+  y.aktiivinen = false;
+  nrYksinPysayta();
+  var aika = Date.now() - y.t0;
+  /* ⚠️ Harjoittelussa ei mitata mitään (kerroin null), kuten Pizza
+   * Partyssa: silloin apinaa ei ole eikä tahtia ole mihin verrata. */
+  if (y.taso.kerroin) y.ajat.push(aika);
+  y.voitot++;
+  nrYksinTulos(true, aika);
+}
+
+function nrYksinApinaEhti() {
+  var y = NR.yksin;
+  if (!y || !y.aktiivinen) return;
+  y.aktiivinen = false;
+  y.ajastin = null;
+  /* ⚠️ Häviössä EMME tiedä lapsen aikaa, vain että se oli apinaa pidempi.
+   * Arvio tulee samasta moduulista kuin Pizza Partyssa. */
+  var arvio = apHavioArvio(y.ajat, y.taso.kerroin);
+  if (arvio !== null) y.ajat.push(arvio);
+  y.haviot++;
+  nrYksinTulos(false, null);
+}
+
+function nrYksinTulos(voitti, aikaMs) {
+  var y = NR.yksin;
+  NR.tila.vaihe = 'tulos';
+  nrNayta('nrTulos');
+  nrE('nrTulosLasku').textContent = y.lasku.teksti + ' = ' + y.lasku.oikea;
+  var omaEl = nrE('nrOmaTulos');
+  omaEl.hidden = false;
+  omaEl.className = 'nr-oma-tulos ' + (voitti ? 'nr-oma-tulos--oikein' : 'nr-oma-tulos--vaarin');
+  omaEl.textContent = voitti
+    ? 'Ehdit ensin! (' + (aikaMs / 1000).toFixed(1) + ' s)'
+    : 'Apina ehti ensin.';
+  nrE('nrPistetaulu').innerHTML = '';
+  var li = document.createElement('li');
+  li.className = 'nr-sija nr-sija--oma';
+  li.innerHTML = '';
+  var nimi = document.createElement('span');
+  nimi.className = 'nr-sija-nimi';
+  nimi.textContent = 'Sinä';
+  var pisteet = document.createElement('b');
+  pisteet.className = 'nr-sija-pisteet';
+  pisteet.textContent = y.voitot + ' / ' + y.n;
+  li.appendChild(nimi); li.appendChild(pisteet);
+  nrE('nrPistetaulu').appendChild(li);
+  var li2 = document.createElement('li');
+  li2.className = 'nr-sija';
+  var nimi2 = document.createElement('span');
+  nimi2.className = 'nr-sija-nimi';
+  nimi2.textContent = 'Apina';
+  var p2 = document.createElement('b');
+  p2.className = 'nr-sija-pisteet';
+  p2.textContent = y.haviot + ' / ' + y.n;
+  li2.appendChild(nimi2); li2.appendChild(p2);
+  nrE('nrPistetaulu').appendChild(li2);
+
+  var loppu = y.n >= NR.asetukset.kierroksia;
+  nrE('nrSeuraava').hidden = loppu;
+  nrE('nrSeuraava').disabled = false;
+  nrE('nrSeuraava').textContent = 'Seuraava kierros';
+  nrE('nrTulosOhje').hidden = true;
+  if (loppu) nrYksinLoppu();
+}
+
+function nrYksinLoppu() {
+  var y = NR.yksin;
+  NR.tila.vaihe = 'loppu';
+  nrNayta('nrLoppu');
+  var ol = nrE('nrLoppuTaulu');
+  ol.innerHTML = '';
+  [['Sinä', y.voitot], ['Apina', y.haviot]].sort(function (a, b) { return b[1] - a[1]; })
+    .forEach(function (r) {
+      var li = document.createElement('li');
+      li.className = 'nr-sija' + (r[0] === 'Sinä' ? ' nr-sija--oma' : '');
+      var n = document.createElement('span');
+      n.className = 'nr-sija-nimi'; n.textContent = r[0];
+      var b = document.createElement('b');
+      b.className = 'nr-sija-pisteet'; b.textContent = r[1];
+      li.appendChild(n); li.appendChild(b);
+      ol.appendChild(li);
+    });
+}
+
 /* ---------------------------------------------------------------- kytkentä */
 /* ⚠️ KYTKE KERRAN. Kaksi kuuntelijaa samassa napissa lähettäisi vastauksen
  * kahdesti. */
@@ -451,9 +667,27 @@ function nrKytke() {
     nrAsetuksetNaytto(); nrLahetaAsetukset();
   });
 
-  nrE('nrAloita').addEventListener('click', nrAloitaKierros);
-  nrE('nrSeuraava').addEventListener('click', nrAloitaKierros);
-  nrE('nrUusi').addEventListener('click', function () { location.href = 'nopparalli.html' + (NR.rooli === 'isanta' ? '?isanta=1' : ''); });
+  nrE('nrYksin').addEventListener('click', nrYksinAlku);
+  var tasoNapit = document.querySelectorAll('.nr-taso');
+  for (var t = 0; t < tasoNapit.length; t++) {
+    tasoNapit[t].addEventListener('click', function () {
+      if (!NR.yksin) return;
+      NR.yksin.taso = apTaso(this.getAttribute('data-taso'));
+      /* ⚠️ Tason vaihto kesken pelin nollaa mitatut ajat: ne on mitattu
+       * eri apinaa vasten, ja mediaani kantaisi vanhan tahdin mukanaan. */
+      NR.yksin.ajat = [];
+      nrYksinTasotNaytto();
+    });
+  }
+  function nrSeuraavaKierros() {
+    if (NR.rooli === 'yksin') nrYksinKierros(); else nrAloitaKierros();
+  }
+  nrE('nrAloita').addEventListener('click', nrSeuraavaKierros);
+  nrE('nrSeuraava').addEventListener('click', nrSeuraavaKierros);
+  nrE('nrUusi').addEventListener('click', function () {
+    if (NR.rooli === 'yksin') { nrYksinPysayta(); nrYksinAlku(); return; }
+    location.href = 'nopparalli.html' + (NR.rooli === 'isanta' ? '?isanta=1' : '');
+  });
 
   var numerot = document.querySelectorAll('.nr-numerot [data-nro]');
   for (var j = 0; j < numerot.length; j++) {
@@ -464,12 +698,15 @@ function nrKytke() {
     });
   }
   nrE('nrPyyhi').addEventListener('click', function () { NR.syote = NR.syote.slice(0, -1); nrSyoteNayta(); });
-  nrE('nrLaheta').addEventListener('click', nrLahetaVastaus);
+  function nrVastaa() {
+    if (NR.rooli === 'yksin') nrYksinVastaus(); else nrLahetaVastaus();
+  }
+  nrE('nrLaheta').addEventListener('click', nrVastaa);
   document.addEventListener('keydown', function (e) {
-    if (NR.rooli !== 'pelaaja' || nrE('nrNappaimisto').hidden) return;
+    if ((NR.rooli !== 'pelaaja' && NR.rooli !== 'yksin') || nrE('nrNappaimisto').hidden) return;
     if (/^[0-9]$/.test(e.key) && NR.syote.length < 4) { NR.syote += e.key; nrSyoteNayta(); }
     else if (e.key === 'Backspace') { NR.syote = NR.syote.slice(0, -1); nrSyoteNayta(); }
-    else if (e.key === 'Enter') nrLahetaVastaus();
+    else if (e.key === 'Enter') nrVastaa();
   });
 }
 
