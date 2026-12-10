@@ -3099,7 +3099,15 @@ function koeAjo() {
      joka paransi kattavuutta — tasan se, mista alla oleva kommentti
      varoittaa. Mitattu nostamalla luku 99:aan ja lukemalla vaitteen
      tulostama lista, ei arvaamalla. */
-  var KUUNTELU_ODOTUS = 5;
+  /* 📐 MITATTU 10.12.2026: kuuntelutilassa mitataan kuusi luukkua
+     (2, 7, 8, 9, 10, 11). Luku oli `5` siitä asti kun sääntö kirjoitettiin
+     luukun 7 aikaan, ja kalenterin kasvaessa se lakkasi sitomasta: koko
+     mutaatio «kuuntelutila mitataan vain yhdestä luukusta» meni läpi,
+     koska viisi jäljelle jäävää luukkua riitti yhä. Vartija oli siis
+     kuollut eikä kukaan nähnyt sitä — ainoa oire oli vihreä.
+     ⚠️ NOSTA TÄTÄ kun uusi luukku saa kuuntelutilassa mitattavan
+     tehtävän. ⛔ Älä laske: silloin vaimennat saman vartijan uudelleen. */
+  var KUUNTELU_ODOTUS = 6;
   var koePalautaAani = koeAaniHiljaiseksi();
 
   // 1 · data
