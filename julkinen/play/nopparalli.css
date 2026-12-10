@@ -50,6 +50,16 @@ body.nr{
   border:none;border-radius:12px;padding:13px;min-height:48px;cursor:pointer;
 }
 .nr-iso:disabled{background:var(--raja);color:var(--himmea);cursor:default}
+/* ⚠️ LOPUSSA ON AINA JOKIN NAPPI, JA NE OVAT VIERETYSTEN. Pystysuunnassa
+ * kaksi isoa nappia veisi 110 px juuri siinä näkymässä jossa rata ja
+ * tuloslista ovat jo valmiiksi pisimmillään. */
+.nr-loppunapit{display:flex;gap:10px}
+.nr-loppunapit[hidden]{display:none}
+.nr-loppunapit > .nr-iso{flex:1 1 0;min-width:0}
+/* Toissijainen teko: sama koko (kosketusalue), vaimeampi pinta.
+ * ⛔ EI `--toinen`: se on jo varattu yksinpelin vihreälle napille, ja sama
+ * valitsin kahdesti ratkeaisi pelkällä järjestyksellä. */
+.nr-iso--vaimea{background:#fff;color:var(--ink);border:2px solid var(--raja)}
 .nr-linkki{
   font:inherit;font-size:15px;font-weight:700;color:var(--himmea);
   background:none;border:none;text-decoration:underline;cursor:pointer;padding:10px;min-height:44px;
@@ -354,6 +364,14 @@ body.nr{
   .nr-noppa{transform:scale(1)}
   .nr-lasku{font-size:30px;min-height:34px}
   .nr-rail{height:26px}
+  /* ⚠️ LOPUSSA OIKEA SARAKE ON TYHJÄ: näppäimistö on piilossa, ja tulos sekä
+   * napit jäivät siksi ruudun alapuolelle (📐 vierittyi 46 px).
+   * ⛔ Pelkkä `grid-column:2` ei riitä — harva sijoittelu ei siirrä kohdistinta
+   * taaksepäin, joten rivi on annettava. Sama mitattu ansa kuin aulassa. */
+  #nrKierros.nr-nakyma--loppu > #nrValitulos{grid-column:2;grid-row:2}
+  #nrKierros.nr-nakyma--loppu > #nrLoppuLista{grid-column:2;grid-row:3}
+  #nrKierros.nr-nakyma--loppu > #nrLoppuOhje{grid-column:2;grid-row:4}
+  #nrKierros.nr-nakyma--loppu > #nrLoppuNapit{grid-column:2;grid-row:5}
 }
 
 /* ============================================================

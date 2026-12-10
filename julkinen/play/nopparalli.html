@@ -10,7 +10,7 @@
 <script>window.HUONE_TIEDOSTO = 'nopparalli-huone.php';</script>
 <link rel="stylesheet" href="peli.css?v=20261210a">
 <link rel="stylesheet" href="apinavaaka/apinavaaka.css?v=20261113a">
-<link rel="stylesheet" href="nopparalli.css?v=20261210g">
+<link rel="stylesheet" href="nopparalli.css?v=20261210h">
 <link rel="icon" href="favicon-180.png">
 </head>
 <body class="nr">
@@ -135,7 +135,15 @@
     </div>
   </div>
 
-  <button id="nrYksinUusi" class="nr-iso" hidden>Uusi peli</button>
+  <!-- ⚠️ LOPUSSA ON AINA JOKIN NAPPI. Marko 10.12.2026: «Kun peli päättyy, niin
+       siitä ei pääse mitenkään pois tai ei voi aloittaa uusintaottelua.»
+       Kaveruskisan uusinnan voi aloittaa vain avaaja, joten toiselle kerrotaan
+       ohjeessa mitä odottaa — tyhjä ruutu ei ole vastaus. -->
+  <p id="nrLoppuOhje" class="nr-ohje" hidden></p>
+  <div id="nrLoppuNapit" class="nr-loppunapit" hidden>
+    <button id="nrYksinUusi" class="nr-iso" hidden>Uusi peli</button>
+    <button id="nrLopeta" class="nr-iso nr-iso--vaimea" hidden>Lopeta</button>
+  </div>
 
   <!-- isännän seuranta -->
   <p id="nrVastanneita" class="nr-vastanneita" hidden></p>
@@ -164,6 +172,6 @@
 <script src="yhteys.js?v=20261210a"></script>
 <script src="apinavaaka/noppa3d.js?v=20261015b"></script>
 <script src="apinatahti.js?v=20261210a"></script>
-<script src="nopparalli.js?v=20261210g"></script>
+<script src="nopparalli.js?v=20261210h"></script>
 </body>
 </html>

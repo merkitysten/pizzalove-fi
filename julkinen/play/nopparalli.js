@@ -653,7 +653,7 @@ function nrYksinKierros() {
   nrE('nrNappaimisto').hidden = true;
   nrE('nrOdota').hidden = true;
   nrE('nrVastanneita').hidden = true;
-  nrE('nrYksinUusi').hidden = true;
+  nrLoppuNapitPois();
   if (y.n === 1) { nrE('nrLasku').textContent = ''; nrE('nrValitulos').hidden = true; }
   nrE('nrLoppuLista').hidden = true;
   nrNoppaValmis().heita(y.silmaluku, function () { nrYksinLahto(); });
@@ -755,6 +755,30 @@ function nrYksinVilahdus(voitti, aikaMs) {
   if (nrYksinLoppuiko()) nrYksinLoppu(); else nrYksinKierros();
 }
 
+/* ⚠️ LOPUSSA ON AINA JOKIN NAPPI. Marko 10.12.2026: «Kun peli päättyy, niin
+ * siitä ei pääse mitenkään pois tai ei voi aloittaa uusintaottelua. Ei ole
+ * siis nappia, josta voisi jotain tehdä.»
+ * ⛔ Älä jätä pelkkää ohjetta: lukeminen ei ole teko. Kun uusinnan voi
+ * aloittaa vain toinen (kaveruskisan avaaja), odottavalle jää silti «Lopeta».
+ * Yksi paikka, koska loppuja on kolme (yksinpeli, kaveruskisa, luokkapeli). */
+function nrLoppuNapit(uusiTeksti, lopeta, ohje) {
+  var u = nrE('nrYksinUusi');
+  u.hidden = !uusiTeksti;
+  u.disabled = false;
+  if (uusiTeksti) u.textContent = uusiTeksti;
+  nrE('nrLopeta').hidden = !lopeta;
+  nrE('nrLoppuNapit').hidden = !uusiTeksti && !lopeta;
+  var o = nrE('nrLoppuOhje');
+  o.hidden = !ohje;
+  o.textContent = ohje || '';
+  /* Vaakatasossa näppäimistön sarake vapautuu lopussa tulokselle — merkki
+   * siitä on tämä luokka, ei näppäimistön piilotus (sitä tapahtuu kesken
+   * kierroksenkin). */
+  nrE('nrKierros').classList.toggle('nr-nakyma--loppu', !!(uusiTeksti || lopeta));
+}
+
+function nrLoppuNapitPois() { nrLoppuNapit(null, false, ''); }
+
 /* ⚠️ EI OMAA LOPPUNÄKYMÄÄ. Peli päättyy sille ruudulle jolla se pelattiin:
  * juoksijat jäävät siihen mihin pääsivät, ja tulos luetaan radalta. */
 function nrYksinLoppu() {
@@ -776,7 +800,7 @@ function nrYksinLoppu() {
     (y.voitot > y.haviot ? 'nr-valitulos--oikein' : (y.voitot < y.haviot ? 'nr-valitulos--havio' : ''));
   el.textContent = y.voitot > y.haviot ? 'Voitit apinan! 🏆'
     : (y.voitot < y.haviot ? 'Apina voitti tämän.' : 'Tasapeli!');
-  nrE('nrYksinUusi').hidden = false;
+  nrLoppuNapit('Uusi peli', false, '');
 }
 
 /* ============================================================
@@ -839,15 +863,19 @@ function nrKestoSaada(suunta) {
   nrLahetaAsetukset();
 }
 
-async function nrAloitaVauhti() {
+/* ⚠️ NAPPI PARAMETRINA: sama kutsu lähtee aulan «Aloita kisa» -napista ja
+ * lopun «Uusi kisa» -napista. Väärän napin lukitseminen jättäisi painetun
+ * napin eläväksi — kaksi kisaa yhdestä tuplanapautuksesta. */
+async function nrAloitaVauhti(nappi) {
   if (!NR.isantaAvain) return;
-  nrE('nrAloita').disabled = true;
+  var b = nappi || nrE('nrAloita');
+  b.disabled = true;
   try {
     NR.vauhti = null;
     var v = await nrApi('aloitaVauhti', { avain: NR.isantaAvain });
     nrPaivita(v.tila);
   } catch (e) {
-    nrE('nrAloita').disabled = false;
+    b.disabled = false;
   }
 }
 
@@ -896,9 +924,13 @@ function nrVauhtiRata(t) {
 }
 
 function nrVauhtiNaytto(t) {
-  if (!NR.vauhti || NR.vauhti.koodi !== t.koodi) {
-    NR.vauhti = { koodi: t.koodi, nopat: t.omatNopat || [], i: 0, jono: [], oikein: 0, lahti: false };
-    nrE('nrYksinUusi').hidden = true;
+  /* ⚠️ KOODI EI RIITÄ TUNNISTEEKSI: uusintaottelu pelataan SAMASSA huoneessa,
+   * joten pelkkä koodivertailu jättäisi edellisen kisan noppasarjan, pisteet
+   * ja loppunapit voimaan. Lähtöhetki (`t0`) vaihtuu joka kisassa. */
+  var alku = t.vauhti ? t.vauhti.t0 : null;
+  if (!NR.vauhti || NR.vauhti.koodi !== t.koodi || NR.vauhti.t0 !== alku) {
+    NR.vauhti = { koodi: t.koodi, t0: alku, nopat: t.omatNopat || [], i: 0, jono: [], oikein: 0, lahti: false };
+    nrLoppuNapitPois();
     nrE('nrNappaimisto').hidden = true;
     nrE('nrValitulos').hidden = true;
     nrE('nrLoppuLista').hidden = true;
@@ -993,7 +1025,10 @@ function nrVauhtiLoppu(t) {
   lista.textContent = paras.map(function (p) {
     return p.nimi + ' ' + p.pisteet;
   }).join('  ·  ') + '  laskua';
-  nrE('nrYksinUusi').hidden = true;
+  /* Uusinnan aloittaa se joka kisan avasi — toinen odottaa tai lopettaa. */
+  var avaaja = !!NR.isantaAvain;
+  nrLoppuNapit(avaaja ? 'Uusi kisa' : null, true,
+    avaaja ? '' : 'Odota, että kaveri aloittaa uuden kisan.');
 }
 
 /* ---------------------------------------------------------------- kytkentä */
@@ -1037,7 +1072,16 @@ function nrKytke() {
   nrE('nrKaveri').addEventListener('click', nrAvaaKaveripeli);
   nrE('nrKestoVahemman').addEventListener('click', function () { nrKestoSaada(-1); });
   nrE('nrKestoEnemman').addEventListener('click', function () { nrKestoSaada(1); });
-  nrE('nrYksinUusi').addEventListener('click', nrYksinAlku);
+  nrE('nrYksinUusi').addEventListener('click', function () {
+    if (NR.rooli === 'yksin') { nrYksinAlku(); return; }
+    if (NR.isantaAvain) nrAloitaVauhti(this);
+  });
+  /* ⚠️ MUISTI POIS: isännän koodi ja avain jäävät muuten selaimeen, ja
+   * `?isanta=1` palauttaisi suoraan juuri päättyneeseen huoneeseen. */
+  nrE('nrLopeta').addEventListener('click', function () {
+    try { localStorage.removeItem(NR_MUISTI); } catch (e) {}
+    location.href = 'nopparalli.html';
+  });
   var tasoNapit = document.querySelectorAll('.nr-taso');
   for (var t = 0; t < tasoNapit.length; t++) {
     tasoNapit[t].addEventListener('click', function () {
