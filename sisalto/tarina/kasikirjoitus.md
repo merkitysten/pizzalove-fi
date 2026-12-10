@@ -694,7 +694,7 @@ Kun laatikko istahti vaa'an kuppiin, vaaka mittasi sen toiveen. Robotin näytöl
 
 Ensimmäinen laatikko istahti vaakaan ja kuiskasi: – Ananasta…
 
-– TOIVE PAINAA KYMMENEN. KAKSI TÄYTETTÄ. SISÄLTÖ: TUNTEMATON.
+– TOIVE PAINAA KYMMENEN. KAKSI TÄYTETTÄ. ANANAS JA… TUNTEMATON.
 
 – Keksitkö, mitä laatikko toivoo? Basso kysyi lyhdyn suuntaan.
 
@@ -706,15 +706,25 @@ Kolme kertaa vaaka tasapainottui. Joka kerta P1-ZZ4 nosti täytteet vaa'alta piz
 
 Viimeisenä vaakaan istahti pieni pizzalaatikko. Vaaka värähti tuskin lainkaan.
 
-Laatikko pyysi pizzaa, jossa oli vain yksi oliivi.
+Se ei sanonut mitään. Se vain odotti.
+
+– YKSI TÄYTE. ARVO: YKSI.
+
+Robotin valot vilkkuivat hetken. Sitten ne pysähtyivät.
+
+– YKSI TÄYTE, JONKA ARVO ON YKSI… OLIIVI!
 
 – Vain oliiviako? Basso kysyi.
 
-– Se muistuttaa minua ensimmäisestä pizzastani.
+– Olen niin pieni, ettei minuun ole koskaan mahtunut yhtään pizzaa.
 
-P1-ZZ4 paistoi pizzan, jossa oli yksi oliivi.
+P1-ZZ4 paistoi pienen pienen pizzan, jossa oli yksi oliivi. Se mahtui laatikkoon täydellisesti.
 
-Laatikko halasi pientä oliivipizzaansa niin onnellisena, että sen kansi melkein irtosi. Lyhdyn liekki nousi hetkeksi korkeammalle Basson kädessä.
+– Mistä sinä tiesit? laatikko kuiskasi.
+
+– MITTASIN.
+
+Laatikko halasi pientä oliivipizzaansa niin onnellisena, että sen kansi melkein irtosi. Ja samalla Basson lyhdyn liekki loisti kirkkaammin kuin kertaakaan tätä ennen.
 
 P1-ZZ4 yritti mitata laatikon iloa vaa'alla.
 
@@ -722,19 +732,31 @@ Vaaka ei liikkunut lainkaan.
 
 Robotti yritti uudelleen.
 
-– MITTAUSTULOS: NOLLA.
+– MITTAUSTULOS: NOLLA. EI YHTÄÄN MITÄÄN.
 
-– Ei se tarkoita, ettei iloa olisi, Poksi sanoi.
+– Mutta ei se tarkoita, etteikö iloa olisi, Poksi sanoi.
 
 Basso naputti robotin metallista päätä.
 
-– Sinulla on hyvä vaaka, mutta yrität punnita sillä väärää asiaa.
+– Niin, taidat yrittää punnita asiaa, jota ei voi vaa'alla mitata, Basso sanoi.
 
 P1-ZZ4 jäi miettimään.
 
 Sen kyljessä syttyi pieni sydämenmuotoinen valo.
 
-Samassa koko tehtaan läpi puhalsi jäinen viima.
+Kaikki eivät kuitenkaan hymyilleet.
+
+Tehtaan nurkassa kaksi apinaa kuiskutteli.
+
+– Näiksää? Se robotti antaa täytteitä kenelle tahansa.
+
+– No näin kyl! Koht se varmast jakka meidänki täytte poies.
+
+NAKS. Ensimmäinen täytesäkki meni lukkoon. NAKS. Sitten toinen.
+
+Lukkojen raoista tihkui violettia savua, ja koko tehtaan läpi puhalsi jäinen viima.
+
+Ylimmän kerroksen pimeydessä, muiden katseilta suojassa, joku seurasi tarkasti kaikkea, mitä alhaalla tapahtui.
 
 [[KOUKKU]]
 
@@ -742,7 +764,7 @@ Millä iloa voi mitata?
 
 Miksi tehtaassa on yhtäkkiä niin kylmä?
 
-Ja voiko robotti palella?
+Ja miten käy metallista tehdyn robotin kielelle pakkasella?
 
 *Avaa huominen luukku.*
 

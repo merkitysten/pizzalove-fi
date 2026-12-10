@@ -1137,6 +1137,7 @@ Marko 20.18: «Nykyinen tehtävä on ihan pöllö, koska siinä pitää vain ker
 5. **Säännöt:** kaikki täytteet eri täytteitä (pelissä ei tuplatäytteitä); kuplan täyte on pakollinen; täytteitä täsmälleen näytön paikkojen verran. Väärä täyte tai liikaa: vaaka keikahtaa, täyte palaa, ⛔ ei «väärin». Arvot näkyvät täytenapeissa (P2).
 6. **Tasapainossa:** vaaka asettuu, robotti lukee yhtälön robottisanoista (esim. KAHDEKSAN YHTÄ SUURI VIISI PLUS YKSI PLUS KAKSI), ruudulle jää yhtälö `8 = 5 + 1 + 2`, sitten pizza paistuu ja laatikko saa sen (luukun 10 pizza-kuvien tapaan riittää, että pizza ilmestyy laatikon kohdalle). Seuraava kierros.
 7. **Ohjeääni** `tehtava-11-1`: «Täytä vaa'an toinen puoli laatikon toiveella niin, että vaaka on tasapainossa.» Kuittaus «Täytit laatikoiden toiveet.», kuittausApu «Poksi täytti laatikoiden toiveet.»
+**Tarkennus 10.12. klo 21.30 (Marko hyväksyi koko tekstin lukukäsikirjoituksessa):** tarinan loppuun tuli pieni laatikko, jonka toiveen robotti päättelee itse vaa'asta (yksi täyte, arvo yksi → oliivi), sekä apinat, jotka lukitsevat täytesäkkinsä (NAKS) ja aloittavat savun ja kylmän kierteen luukkuihin 12–18. Tehtävään nämä eivät vaikuta. Kuittaus «Täytit laatikoiden toiveet.» pysyy.
 8. **Testi** kosketuksella 360 × 640 ja 390 × 664, vieritettävä ja ruututila: kupla ja vaa'an näyttö näkyvät tehtävän alkaessa ilman vieritystä, väärä täyte ei jää, tuplatäyte ei kelpaa, kolme kierrosta, yhtälö jää näkyviin. Linkki `?paiva=11`.
 
 ## Odottaa Markon päätöstä
