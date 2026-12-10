@@ -17,14 +17,14 @@ body.nr{
   -webkit-text-size-adjust:100%;
 }
 
-.nr-nakyma{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.nr-nakyma{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .nr-nakyma[hidden]{display:none}
 
 .nr-otsikko{
   margin:8px 0 0;font-size:40px;line-height:1.02;font-weight:700;
   letter-spacing:-.02em;color:var(--orange);text-align:center;
 }
-.nr-alaotsikko{margin:6px 0 0;font-size:15px;font-weight:700;color:var(--himmea)}
+.nr-alaotsikko{margin:0;font-size:14px;font-weight:700;color:var(--himmea)}
 .nr-ohje{margin:0;font-size:15px;color:var(--himmea);text-align:center}
 .nr-virhe{margin:0;font-size:15px;font-weight:700;color:#B3261E;text-align:center}
 
@@ -47,7 +47,7 @@ body.nr{
 
 .nr-iso{
   font:inherit;font-size:19px;font-weight:700;color:#fff;background:var(--orange);
-  border:none;border-radius:12px;padding:16px;min-height:52px;cursor:pointer;
+  border:none;border-radius:12px;padding:13px;min-height:48px;cursor:pointer;
 }
 .nr-iso:disabled{background:var(--raja);color:var(--himmea);cursor:default}
 .nr-linkki{
@@ -58,38 +58,38 @@ body.nr{
 /* ------------------------------------------------------------ koodi */
 .nr-koodi-laatikko{
   background:#fff;border:2px solid var(--raja);border-radius:16px;
-  padding:14px;text-align:center;display:flex;flex-direction:column;gap:2px;
+  padding:10px 12px;text-align:center;display:flex;flex-direction:column;gap:1px;
 }
-.nr-koodi-selite{font-size:13px;font-weight:700;color:var(--himmea);text-transform:uppercase;letter-spacing:.08em}
-.nr-koodi{font-size:54px;font-weight:700;letter-spacing:.14em;line-height:1.05;color:var(--orange)}
-.nr-osoite{font-size:14px;color:var(--himmea);word-break:break-all}
+.nr-koodi-selite{font-size:12px;font-weight:700;color:var(--himmea);text-transform:uppercase;letter-spacing:.08em}
+.nr-koodi{font-size:40px;font-weight:700;letter-spacing:.14em;line-height:1.05;color:var(--orange)}
+.nr-osoite{font-size:13px;color:var(--himmea);word-break:break-all}
 
 /* ------------------------------------------------------------ asetukset */
 .nr-asetukset{
   background:#fff;border:2px solid var(--raja);border-radius:16px;
-  padding:14px;display:flex;flex-direction:column;gap:12px;
+  padding:12px;display:flex;flex-direction:column;gap:9px;
 }
-.nr-laji{display:flex;gap:10px}
+.nr-laji{display:flex;gap:8px}
 .nr-valinta{
   flex:1;font:inherit;font-size:16px;font-weight:700;color:var(--himmea);
   background:var(--ground);border:2px solid var(--raja);border-radius:12px;
-  padding:12px;min-height:44px;cursor:pointer;
+  padding:9px;min-height:44px;cursor:pointer;
 }
 .nr-valinta--on{background:var(--orange);border-color:var(--orange);color:#fff}
-.nr-luku{display:flex;align-items:center;justify-content:center;gap:16px}
+.nr-luku{display:flex;align-items:center;justify-content:center;gap:10px}
 .nr-pyorea{
-  font:inherit;font-size:26px;font-weight:700;color:var(--ink);
+  font:inherit;font-size:22px;font-weight:700;color:var(--ink);
   background:var(--ground);border:2px solid var(--raja);border-radius:12px;
-  width:52px;height:52px;cursor:pointer;line-height:1;
+  width:46px;height:46px;flex:0 0 auto;cursor:pointer;line-height:1;
 }
-.nr-luku-arvo{font-size:44px;font-weight:700;min-width:72px;text-align:center;color:var(--ink)}
-.nr-esimerkki{margin:0;font-size:14px;color:var(--himmea);text-align:center}
+.nr-luku-arvo{font-size:28px;font-weight:700;min-width:54px;text-align:center;color:var(--ink);white-space:nowrap}
+.nr-esimerkki{margin:0;font-size:13px;line-height:1.35;color:var(--himmea);text-align:center}
 
 /* ------------------------------------------------------------ pelaajat */
 .nr-pelaajat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .nr-pelaaja{
   background:#fff;border:2px solid var(--raja);border-radius:10px;
-  padding:7px 11px;font-size:15px;font-weight:700;
+  padding:6px 10px;font-size:14px;font-weight:700;
 }
 
 /* ------------------------------------------------------------ kierros */
@@ -180,13 +180,13 @@ body.nr{
 
 .nr-tasot{
   background:#fff;border:2px solid var(--raja);border-radius:16px;
-  padding:14px;display:flex;flex-direction:column;gap:12px;
+  padding:11px 12px;display:flex;flex-direction:column;gap:8px;
 }
 .nr-laji--tasot{flex-wrap:wrap}
 .nr-taso{
-  flex:1 1 42%;font:inherit;font-size:15px;font-weight:700;color:var(--himmea);
+  flex:1 1 42%;font:inherit;font-size:14px;font-weight:700;color:var(--himmea);
   background:var(--ground);border:2px solid var(--raja);border-radius:12px;
-  padding:12px 8px;min-height:44px;cursor:pointer;
+  padding:8px 6px;min-height:44px;cursor:pointer;
 }
 .nr-taso.nr-valinta--on{background:var(--orange);border-color:var(--orange);color:#fff}
 
@@ -216,7 +216,7 @@ body.nr{
 .nr-muoto{
   flex:1;font:inherit;font-size:16px;font-weight:700;color:var(--himmea);
   background:var(--ground);border:2px solid var(--raja);border-radius:12px;
-  padding:12px;min-height:44px;cursor:pointer;
+  padding:9px;min-height:44px;cursor:pointer;
 }
 .nr-muoto.nr-valinta--on{background:var(--orange);border-color:var(--orange);color:#fff}
 
@@ -235,6 +235,17 @@ body.nr{
 }
 .nr-maali{font-size:20px;line-height:1}
 .nr-valitulos--loppu{font-size:24px;margin-top:4px}
+
+/* Montako kullakin: kaistan päässä kesken kisan, korostettuna lopussa. */
+.nr-lane-luku{
+  flex:0 0 auto;min-width:20px;text-align:right;
+  font-size:13px;font-weight:700;color:var(--himmea);
+}
+.nr-lane--oma .nr-lane-luku{color:var(--ink)}
+.nr-loppulista{
+  margin:0;text-align:center;font-size:16px;font-weight:700;color:var(--ink);
+}
+.nr-loppulista[hidden]{display:none}
 
 /* Kaveruskisan kaistat: nimi vasemmalla, juoksija radalla. */
 .nr-lane-nimi{
@@ -297,12 +308,35 @@ body.nr{
   .nr-numerot{gap:6px}
 }
 
-/* Aula mahtuu useammin ilman vieritystä, kun otsikot ja välit kutistuvat. */
+/* Aula mahtuu useammin ilman vieritystä, kun otsikot ja välit kutistuvat.
+ * ⛔ Nappien kosketusalue pysyy 44 px:ssä — kutistuu vain tyhjä tila. */
 @media (max-height:640px){
   .nr-otsikko{font-size:30px;margin-top:2px}
   .nr-alaotsikko{margin-top:2px}
-  .nr-tasot{padding:10px;gap:8px}
-  .nr-iso{padding:12px}
+  .nr-tasot{padding:10px;gap:7px}
+  .nr-iso{padding:11px;min-height:46px}
+  .nr-koodi{font-size:34px}
+  .nr-koodi-laatikko{padding:8px 10px}
+  .nr-asetukset{padding:10px;row-gap:7px}
+  .nr-asetukset > .nr-tasot{padding:7px 0 0}
+  .nr-luku-arvo{font-size:24px;min-width:56px}
+  .nr-pyorea{width:44px;height:44px;font-size:20px}
+  .nr-esimerkki{font-size:12px}
+  .nr-pelaaja{padding:5px 9px;font-size:13px}
+  .nr-kentta--pieni input{font-size:18px;padding:6px 8px}
+}
+
+/* Pienin pystyruutu (iPhone SE, 320x568): viimeiset pikselit tulevat
+ * väleistä. 📐 Ilman tätä yksinpelin aula oli 582 px / 568 px. */
+@media (max-height:580px){
+  .nr-nakyma{gap:6px}
+  .nr-alaotsikko{font-size:13px}
+  .nr-esimerkki{line-height:1.3}
+  .nr-koodi-laatikko{padding:7px 10px}
+  .nr-asetukset{padding:9px;row-gap:6px}
+  .nr-tasot{gap:6px}
+  .nr-laji{gap:6px}
+  .nr-iso{padding:10px;min-height:44px}
 }
 
 /* ⚠️ VAAKATASO ON OMA ASETTELUNSA, EI PIENENNETTY PYSTY. 📐 Löysi
@@ -320,4 +354,67 @@ body.nr{
   .nr-noppa{transform:scale(1)}
   .nr-lasku{font-size:30px;min-height:34px}
   .nr-rail{height:26px}
+}
+
+/* ============================================================
+ * AULA MAHTUU YHDELLE RUUDULLE
+ *
+ * 📐 Mitattu 10.12.2026 (`testit/ruutukoe.py`): yksinpelin aula vaati
+ * 892 px ja kaveruskisan 773 px, kun puhelimessa on 664. Marko näki sen
+ * omalta ruudultaan: «Nämä on kännykän ruudulle tarpeettoman isot, kun
+ * toive kumminkin on, että asiat mahtuisi yhdelle ruudulle.»
+ *
+ * Tila otettiin kahdesta paikasta, ei teksteistä:
+ *   1. MITAT — pelikoodi 54→40 px, säätimen luku 44→28 px, napit 52→46 px,
+ *      välit ja pehmusteet kauttaaltaan pienemmiksi.
+ *   2. RIVIT — otsikko ja säädin samalle riville. Jokainen säädin maksoi
+ *      oman otsikkorivinsä (23 px + väli), ja niitä on kolme.
+ * ⛔ Kosketusalue pysyy ≥ 44 px:ssä: pienennys koskee tyhjää tilaa ja
+ *    numeroiden pistekokoa, ei nappien kokoa.
+ * ============================================================ */
+.nr-asetukset{
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  column-gap:10px;row-gap:9px;align-content:start;
+}
+.nr-asetukset > *{grid-column:1 / -1}
+.nr-asetukset > .nr-alaotsikko{grid-column:1;grid-row:1}
+.nr-asetukset > .nr-luku{grid-column:2;grid-row:1}
+
+/* ⚠️ Nämä kaksi kantavat `.nr-tasot`-luokkaa (sama valkoinen laatikko),
+ * joten ID-sääntö korvaa sen `display:flex`in tarkoituksella. */
+#nrYksinMuoto, #nrVauhtiRivi{
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  column-gap:10px;row-gap:8px;align-content:start;
+}
+#nrYksinMuoto > *, #nrVauhtiRivi > *{grid-column:1 / -1}
+#nrYksinMuoto > .nr-alaotsikko, #nrVauhtiRivi > .nr-alaotsikko{grid-column:1;grid-row:1}
+#nrYksinMuoto > .nr-luku, #nrVauhtiRivi > .nr-luku{grid-column:2;grid-row:1}
+
+/* ⚠️ KORTTI KORTIN SISÄLLÄ MAKSOI 26 px KAHDESTI. Apinan taso ja kilpailun
+ * muoto ovat `#nrAsetukset`in SISÄLLÄ, joten valkoinen laatikko piirtyi
+ * valkoisen päälle — reuna, pyöristys ja pehmuste ilman omaa merkitystä.
+ * Erottava viiva tekee saman työn ilmaiseksi. */
+.nr-asetukset > .nr-tasot{
+  background:none;border:0;border-top:2px solid var(--raja);border-radius:0;
+  padding:9px 0 0;
+}
+
+/* Vaakatasossa aulallakin on leveyttä muttei korkeutta — sama ratkaisu
+ * kuin kierrosnäkymällä: asetukset omaan sarakkeeseensa. */
+@media (max-height:460px) and (min-width:560px){
+  .nr-otsikko{font-size:28px;margin:0}
+  #nrLiity{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:6px;align-content:start}
+  #nrLiity > *{grid-column:1}
+  #nrLiity > .nr-otsikko{grid-column:1 / -1}
+  /* ⚠️ Rivi on annettava: muuten harva sijoittelu työntää napit samalle
+   * riville kenttien kanssa, ja pystysuunta ei lyhene lainkaan (mitattu
+   * 534 px / 360 px ennen tätä). */
+  #nrLiity > button{grid-column:2}
+  #nrLiityNappi{grid-row:2}
+  #nrYksin{grid-row:3}
+  #nrKaveri{grid-row:4}
+  #nrIsannaksi{grid-row:5}
+  #nrAula{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:6px;align-content:start}
+  #nrAula > *{grid-column:1}
+  #nrAula > .nr-asetukset{grid-column:2;grid-row:1 / span 20;align-self:start}
 }

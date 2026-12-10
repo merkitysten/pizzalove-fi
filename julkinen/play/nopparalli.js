@@ -531,7 +531,9 @@ function nrYksinMuotoNaytto() {
   for (var i = 0; i < napit.length; i++) {
     napit[i].classList.toggle('nr-valinta--on', napit[i].getAttribute('data-muoto') === y.muoto);
   }
-  nrE('nrMaaraNayta').textContent = y.muoto === 'aika' ? (y.kestoS + ' s') : (y.maali + ' askelta');
+  /* ⚠️ Pelkkä luku, ei «10 askelta»: yksikkö on jo seliterivillä alla, ja
+   * 320 px:n ruudulla se rivitti säätimen kahdelle riville (72 px / 44 px). */
+  nrE('nrMaaraNayta').textContent = y.muoto === 'aika' ? (y.kestoS + ' s') : String(y.maali);
   nrE('nrMuotoSelite').textContent = y.muoto === 'aika'
     ? 'Kumpi ehtii pidemmälle ' + y.kestoS + ' sekunnissa?'
     : 'Kumpi ehtii ensin ' + y.maali + ' askeleen päähän maaliin?';
@@ -579,8 +581,12 @@ function nrRataPiirra(rivit, pituus) {
     for (var k = 0; k < rivit.length; k++) {
       var lane = document.createElement('div');
       lane.className = 'nr-lane';
+      /* ⚠️ Luku kaistan päässä: Marko 10.12.2026 «lopussa pitäisi näkyä se,
+       * että kuinka monta laskua kukin ehti sen ajan aikana». Se näkyy myös
+       * kesken kisan — juoksijan paikka kertoo suhteen, luku määrän. */
       lane.innerHTML = '<span class="nr-lane-nimi"></span>' +
-        '<span class="nr-rail"><b class="nr-juoksija"></b></span><span class="nr-maali">🏁</span>';
+        '<span class="nr-rail"><b class="nr-juoksija"></b></span>' +
+        '<span class="nr-maali">🏁</span><span class="nr-lane-luku"></span>';
       rata.appendChild(lane);
     }
   }
@@ -593,6 +599,7 @@ function nrRataPiirra(rivit, pituus) {
     var osuus = Math.max(0, Math.min(1, r.arvo / Math.max(1, pituus))) * 100;
     /* Merkin oma leveys pois, jotta se pysähtyy lipulle eikä sen yli. */
     j.style.left = 'calc(' + osuus.toFixed(1) + '% - ' + (osuus * 0.30).toFixed(1) + 'px)';
+    el.querySelector('.nr-lane-luku').textContent = r.arvo;
   }
 }
 
@@ -648,6 +655,7 @@ function nrYksinKierros() {
   nrE('nrVastanneita').hidden = true;
   nrE('nrYksinUusi').hidden = true;
   if (y.n === 1) { nrE('nrLasku').textContent = ''; nrE('nrValitulos').hidden = true; }
+  nrE('nrLoppuLista').hidden = true;
   nrNoppaValmis().heita(y.silmaluku, function () { nrYksinLahto(); });
 }
 
@@ -893,6 +901,7 @@ function nrVauhtiNaytto(t) {
     nrE('nrYksinUusi').hidden = true;
     nrE('nrNappaimisto').hidden = true;
     nrE('nrValitulos').hidden = true;
+    nrE('nrLoppuLista').hidden = true;
     nrE('nrLasku').textContent = '';
     nrE('nrAikapalkki').hidden = false;
   }
@@ -975,9 +984,15 @@ function nrVauhtiLoppu(t) {
   el.hidden = false;
   el.className = 'nr-valitulos nr-valitulos--loppu ' +
     (tasan ? '' : (oma && paras[0].id === oma.id ? 'nr-valitulos--oikein' : 'nr-valitulos--havio'));
-  el.textContent = tasan ? 'Tasapeli! ' + paras[0].pisteet + ' kumpikin'
-    : (oma && paras[0].id === oma.id ? 'Voitit! ' + paras[0].pisteet + ' laskua 🏆'
-       : paras[0].nimi + ' voitti ' + paras[0].pisteet + ' laskulla.');
+  el.textContent = tasan ? 'Tasapeli!'
+    : (oma && paras[0].id === oma.id ? 'Voitit! 🏆' : paras[0].nimi + ' voitti.');
+  /* ⚠️ JOKAISEN tulos, ei vain voittajan: kisan koko kysymys oli «kumpi ehti
+   * enemmän», ja siihen vastaa vasta molempien luku. */
+  var lista = nrE('nrLoppuLista');
+  lista.hidden = false;
+  lista.textContent = paras.map(function (p) {
+    return p.nimi + ' ' + p.pisteet;
+  }).join('  ·  ') + '  laskua';
   nrE('nrYksinUusi').hidden = true;
 }
 
