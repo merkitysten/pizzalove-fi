@@ -686,29 +686,35 @@ Miten niin munakoiso on liian pieni?
 
 ## 11. joulukuuta – Kaikkea ei voi punnita
 
-P1-ZZ4 päätti selvittää, mikä täytteistä oli kaikkein arvokkain.
+Yön aikana P1-ZZ4 oli rakentanut valtavan pizzavaa'an. Sillä se aikoi mitata, mitä laatikot oikeasti toivoivat.
 
-Se rakensi valtavan pizzavaa'an.
+– TOIVEVAAKA VALMIS. EILEN EN YMMÄRTÄNYT TOIVEITA. TÄNÄÄN MITTAAN NE.
 
-Toiselle puolelle se asetti kalan, jonka arvo oli kymmenen.
+Kun laatikko istahti vaa'an kuppiin, vaaka mittasi sen toiveen. Robotin näytölle ilmestyi, kuinka paljon toive painoi ja montako täytettä siihen kuului. Mutta sitä, mitkä täytteet, vaaka ei osannut kertoa.
 
-– Saisitko vaa'an tasapainoon? Basso kysyi.
+Ensimmäinen laatikko istahti vaakaan ja kuiskasi: – Ananasta…
 
-[[LAPSEN VUORO: Lapsi asettaa vaa'an toiselle puolelle täytteitä, kunnes vaaka tasapainottuu. Kelpaa mikä tahansa yhdistelmä, jonka arvo on kymmenen.]]
+– TOIVE PAINAA KYMMENEN. KAKSI TÄYTETTÄ. SISÄLTÖ: TUNTEMATON.
 
-Vaaka tasapainottui.
+– Keksitkö, mitä laatikko toivoo? Basso kysyi lyhdyn suuntaan.
 
-– {LAPSEN_LAUSEKE}. YHTÄ SUURI, robotti ilmoitti.
+[[LAPSEN VUORO: Toivevaaka, kolme kierrosta (P91). Laatikko istuu vaa'an toisessa kupissa, vaaka näyttää toiveen painon ja täytteiden määrän, puhekuplassa yksi täyte. Lapsi täyttää vaa'an toisen puolen niin, että siinä on laatikon toive ja vaaka tasapainottuu. Robotti lukee yhtälön ja paistaa pizzan.]]
 
-Sitten pieni pizzalaatikko pyysi yhtä oliivia.
+Kolme kertaa vaaka tasapainottui. Joka kerta P1-ZZ4 nosti täytteet vaa'alta pizzapohjalle ja paistoi pizzan. Kolme laatikkoa sai pizzan, jossa oli sen oma toive.
 
-– Vain yhdenkö? Basso kysyi.
+– TOIVEET MITATTU. TOIVEET TÄYTETTY. VAAKA TOIMII.
+
+Viimeisenä vaakaan istahti pieni pizzalaatikko. Vaaka värähti tuskin lainkaan.
+
+Laatikko pyysi pizzaa, jossa oli vain yksi oliivi.
+
+– Vain oliiviako? Basso kysyi.
 
 – Se muistuttaa minua ensimmäisestä pizzastani.
 
-Basso antoi sille oliivin.
+P1-ZZ4 paistoi pizzan, jossa oli yksi oliivi.
 
-Laatikko halasi oliivia niin onnellisena, että sen kansi melkein irtosi.
+Laatikko halasi pientä oliivipizzaansa niin onnellisena, että sen kansi melkein irtosi. Lyhdyn liekki nousi hetkeksi korkeammalle Basson kädessä.
 
 P1-ZZ4 yritti mitata laatikon iloa vaa'alla.
 
@@ -728,13 +734,15 @@ P1-ZZ4 jäi miettimään.
 
 Sen kyljessä syttyi pieni sydämenmuotoinen valo.
 
+Samassa koko tehtaan läpi puhalsi jäinen viima.
+
 [[KOUKKU]]
 
 Millä iloa voi mitata?
 
 Miksi tehtaassa on yhtäkkiä niin kylmä?
 
-Onko tämä pizzatehtaan loppu?
+Ja voiko robotti palella?
 
 *Avaa huominen luukku.*
 

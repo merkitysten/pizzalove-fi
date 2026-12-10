@@ -1123,6 +1123,22 @@ Lisäksi **yhdeksän** näistä luukuista on jo julkisia.
 
 **Voimaan jää:** `tuotosMitattu`-väite vartijassa, P77 kohta 1 ja P86 kohta 5 sellaisinaan. Luukku 10 on tämän jälkeen **ainoa luukku ilman `sailyta`-luokkaa**; syy on kirjoitettu myös koodiin (`julkinen/joulu/tehtavat.js`, luukun 10 `vertailu`), jotta poikkeusta ei korjata pois yhdenmukaisuuden vuoksi. Toteutus: `47e2081` (A.1–A.5 ja luukun 10 oma A.6) ja `73cbdca` (rajaus koodiin).
 
+### P91 (10.12.2026 klo 21.05): luukku 11 = toivevaaka, kolme kierrosta. Code tekee TÄNÄÄN, luukku aukeaa 11.12.
+
+Marko 20.18: «Nykyinen tehtävä on ihan pöllö, koska siinä pitää vain kertaalleen saada se vaaka tasapainoon.» 20.22: «mitä ja miksi?» 20.29: korttipelissä pizzalla on arvo ja ennalta määrätty täytteiden määrä. 20.51: «Mikä järki, että siellä on vastapainona kala? … Olisiko järkeä, että robotti olisi rakentanut tällaisen koneen, jolla saadaan toiveet mitattua, mutta ei vielä tietäisi mitä täytteitä sinne pitää laittaa?» 20.55: robotti tekee pizzat. Teksti hyväksytty lukukäsikirjoituksessa ja viety `kasikirjoitus.md`:hen.
+
+**Tarina:** P1-ZZ4 on rakentanut toivevaa'an. Laatikko istuu vaa'an kuppiin, vaaka mittaa toiveen arvon ja täytteiden määrän (kuten korttipelin pizzakortti), mutta ei sitä, mitkä täytteet. Laatikko osaa sanoa yhden täytteen. Lapsi päättelee loput. Robotti paistaa pizzan vaa'an täytteistä. Robotin kaari: luukussa 10 se teki vain kalapizzoja, nyt ensimmäistä kertaa toivotun pizzan, lapsen avulla.
+
+**Tehtävä (Code), `laji` uusi tai nykyinen `vaaka` muutettuna:**
+1. **Vaa'an vasemmassa kupissa istuu laatikko** (kuva `luukku-11-laatikko-1/2/3.webp`, koordinaattori tekee; siihen asti tehtävän 10 laatikkokuvat `luukku-10-laatikko-N.webp` kelpaavat). ⛔ Ei kalaa eikä muuta täytettä vastapainona.
+2. **Vaa'an näyttö:** toiveen arvo numerona ja täytteiden määrä tyhjinä paikkoina (○○ tai ○○○). Ei tekstiä.
+3. **Laatikon puhekupla:** yksi täyte kuvana (sama kupla kuin luukun 10 tehtävässä).
+4. **Kierrokset:** (a) arvo 10, kaksi täytettä, kupla ananas → oikea: ananas + rucola. (b) arvo 8, kolme täytettä, kupla katkarapu → katkarapu + oliivi + tomaatti. (c) arvo 10, kolme täytettä, kupla tomaatti → tomaatti + kaksi eri täytettä, joiden summa on 8: oliivi + rucola (1 + 7) tai ananas + katkarapu (3 + 5). Kaksi oikeaa ratkaisua, kumpikin kelpaa. (Sinihomejuusto vaihdettiin tomaattiin, koska 10 − 4 = 6 kahdella eri täytteellä ilman toista sinihomejuustoa antaa vain yhden ratkaisun.)
+5. **Säännöt:** kaikki täytteet eri täytteitä (pelissä ei tuplatäytteitä); kuplan täyte on pakollinen; täytteitä täsmälleen näytön paikkojen verran. Väärä täyte tai liikaa: vaaka keikahtaa, täyte palaa, ⛔ ei «väärin». Arvot näkyvät täytenapeissa (P2).
+6. **Tasapainossa:** vaaka asettuu, robotti lukee yhtälön robottisanoista (esim. KAHDEKSAN YHTÄ SUURI VIISI PLUS YKSI PLUS KAKSI), ruudulle jää yhtälö `8 = 5 + 1 + 2`, sitten pizza paistuu ja laatikko saa sen (luukun 10 pizza-kuvien tapaan riittää, että pizza ilmestyy laatikon kohdalle). Seuraava kierros.
+7. **Ohjeääni** `tehtava-11-1`: «Täytä vaa'an toinen puoli laatikon toiveella niin, että vaaka on tasapainossa.» Kuittaus «Täytit laatikoiden toiveet.», kuittausApu «Poksi täytti laatikoiden toiveet.»
+8. **Testi** kosketuksella 360 × 640 ja 390 × 664, vieritettävä ja ruututila: kupla ja vaa'an näyttö näkyvät tehtävän alkaessa ilman vieritystä, väärä täyte ei jää, tuplatäyte ei kelpaa, kolme kierrosta, yhtälö jää näkyviin. Linkki `?paiva=11`.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
