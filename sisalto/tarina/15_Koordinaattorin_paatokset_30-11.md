@@ -1140,6 +1140,25 @@ Marko 20.18: «Nykyinen tehtävä on ihan pöllö, koska siinä pitää vain ker
 **Tarkennus 10.12. klo 21.30 (Marko hyväksyi koko tekstin lukukäsikirjoituksessa):** tarinan loppuun tuli pieni laatikko, jonka toiveen robotti päättelee itse vaa'asta (yksi täyte, arvo yksi → oliivi), sekä apinat, jotka lukitsevat täytesäkkinsä (NAKS) ja aloittavat savun ja kylmän kierteen luukkuihin 12–18. Tehtävään nämä eivät vaikuta. Kuittaus «Täytit laatikoiden toiveet.» pysyy.
 8. **Testi** kosketuksella 360 × 640 ja 390 × 664, vieritettävä ja ruututila: kupla ja vaa'an näyttö näkyvät tehtävän alkaessa ilman vieritystä, väärä täyte ei jää, tuplatäyte ei kelpaa, kolme kierrosta, yhtälö jää näkyviin. Linkki `?paiva=11`.
 
+### P92 (10.12.2026 klo 22.15): luukun 11 äänet valmiit, robottisanat, uusi otsikko
+
+Marko 22.04: «85 on äänitiedosto» (`aanet/00085_Wireless PRO1.wav` kalenterikansiossa). Leikattu parhaista otoista, commit `1cecac4`.
+
+**Tiedostot `julkinen/joulu/aanet/`:** `luukku-11-a` (56 s), `tehtava-11-1` (6 s), `luukku-11-b` (184 s), `luukku-11-koukku` (15 s). Kaikki −18,3…−18,9 LUFS, alkuhiljaisuus 0,5 s.
+- ⚠️ **`luukku-11-b` sisältää lukukäsikirjoituksen osat b JA c.** Luukussa 11 on kaksi tarinaosaa (tehtävän jälkeen yksi), ja kirjain tulee tarinaosan järjestysnumerosta. Älä jaa osaa kahtia. `luukku-11-c` ei ole olemassa.
+
+**Robottisanat `julkinen/joulu/aanet/robotti/`:** `yksi`, `kaksi`, `kolme`, `nelja`, `viisi`, `kuusi`, `seitseman`, `kahdeksan`, `yhdeksan`, `kymmenen`, `plus`, `yhta-suuri` (robotin ääni, 0,6–1,3 s) ja `robotti-ilmoitti` (kertoja, 1,5 s). Tiukat tiedostot: EI 0,4 s alkuhiljaisuutta, 0,03 s alkuliuku. Sanoilla on sama vahvistus, joten ne kuulostavat jonossa samalta.
+
+**Code tekee:**
+1. Kun vaaka tasapainottuu, robotti lukee yhtälön soittamalla sanat jonossa: `[toiveen arvo] yhta-suuri [täyte 1] plus [täyte 2] (plus [täyte 3])` ja perään `robotti-ilmoitti`. Täytteet siinä järjestyksessä kuin lapsi ne napautti. Väli sanojen välillä noin 0,1 s, ennen `robotti-ilmoitti`a noin 0,3 s.
+2. ⚠️ P69: iPhone ja langattomat kuulokkeet hukkaavat ensimmäisen tavun. Jonon alkuun 0,4 s hiljaisuus (tai sama ratkaisu kuin muissa äänissä). Sanojen välissä ei tarvita.
+3. Datan kenttä `robotti`: «– {YHTALO}, P1-ZZ4 ilmoitti.» → **«– {YHTALO}, robotti ilmoitti.»**, koska ääni sanoo «robotti ilmoitti».
+4. Pizza paistuu vasta, kun robotin lause on soinut loppuun (kuuntelutilassa).
+
+**Otsikko vaihtui:** luukku 11 on nyt **«Voiko kaikkea punnita?»** (Marko vaihtoi lukukäsikirjoituksessa, äänitteessä sama). `kasikirjoitus.md` päivitetty, samoin Markon muut tekstimuutokset (Basso tönäisi robottia kevyesti, «vaa'allasi», «jäi miettimään tätä. Ja lopulta…», «Tehtaassa kaikki eivät…», «Nimittäin tehtaan nurkassa… toisilleen», robotti «yritti ymmärtää, mitä tehtaassa juuri nyt tapahtuu, ja mitata…»). **Aja `tyokalut/tarina.py`**, jotta `tarina.js` päivittyy. Värityskuva 11 tehty uudelleen uudella otsikolla.
+
+**Testi:** `?paiva=11` puhelimella ääni päällä: a soi, ohjeääni soi, jokaisen kierroksen jälkeen robotin yhtälö kuuluu kokonaisena ilman katkenneita tavuja, b soi tehtävän jälkeen kokonaan, koukku.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

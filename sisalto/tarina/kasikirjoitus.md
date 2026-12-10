@@ -684,7 +684,7 @@ Miten niin munakoiso on liian pieni?
 
 *Avaa huominen luukku.*
 
-## 11. joulukuuta – Kaikkea ei voi punnita
+## 11. joulukuuta – Voiko kaikkea punnita?
 
 Yön aikana P1-ZZ4 oli rakentanut valtavan pizzavaa'an. Sillä se aikoi mitata, mitä laatikot oikeasti toivoivat.
 
@@ -726,7 +726,7 @@ P1-ZZ4 paistoi pienen pienen pizzan, jossa oli yksi oliivi. Se mahtui laatikkoon
 
 Laatikko halasi pientä oliivipizzaansa niin onnellisena, että sen kansi melkein irtosi. Ja samalla Basson lyhdyn liekki loisti kirkkaammin kuin kertaakaan tätä ennen.
 
-P1-ZZ4 yritti mitata laatikon iloa vaa'alla.
+P1-ZZ4 yritti ymmärtää, mitä tehtaassa juuri nyt tapahtuu, ja mitata laatikon iloa vaa'alla.
 
 Vaaka ei liikkunut lainkaan.
 
@@ -736,17 +736,15 @@ Robotti yritti uudelleen.
 
 – Mutta ei se tarkoita, etteikö iloa olisi, Poksi sanoi.
 
-Basso naputti robotin metallista päätä.
+Basso tönäisi robottia kevyesti.
 
-– Niin, taidat yrittää punnita asiaa, jota ei voi vaa'alla mitata, Basso sanoi.
+– Niin, taidat yrittää punnita asiaa, jota ei voi vaa'allasi mitata, Basso sanoi.
 
-P1-ZZ4 jäi miettimään.
+P1-ZZ4 jäi miettimään tätä. Ja lopulta sen kylkeen syttyi pieni sydämenmuotoinen valo.
 
-Sen kyljessä syttyi pieni sydämenmuotoinen valo.
+Tehtaassa kaikki eivät kuitenkaan hymyilleet.
 
-Kaikki eivät kuitenkaan hymyilleet.
-
-Tehtaan nurkassa kaksi apinaa kuiskutteli.
+Nimittäin tehtaan nurkassa kaksi apinaa kuiskutteli toisilleen.
 
 – Näiksää? Se robotti antaa täytteitä kenelle tahansa.
 
