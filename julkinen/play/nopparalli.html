@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Basson Nopparalli</title>
+<!-- ⚠️ OMA HUONE, EI PARTYN. `yhteys.js` lukee tämän ennen itseään; Partyn
+     `aloitaKierros` vaatii pizzan ja kortit, joten noppa ei mahdu siihen. -->
+<script>window.HUONE_TIEDOSTO = 'nopparalli-huone.php';</script>
+<link rel="stylesheet" href="peli.css?v=20261210a">
+<link rel="stylesheet" href="apinavaaka/apinavaaka.css?v=20261113a">
+<link rel="stylesheet" href="nopparalli.css?v=20261210a">
+<link rel="icon" href="favicon-180.png">
+</head>
+<body class="nr">
+
+<!-- ================= LIITY (pelaaja) ================= -->
+<section id="nrLiity" class="nr-nakyma">
+  <h1 class="nr-otsikko">Basson<br>Nopparalli</h1>
+  <p class="nr-ohje">Pyöräytä noppa ja laske nopeammin kuin muut.</p>
+  <label class="nr-kentta">Pelikoodi
+    <input id="nrKoodi" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="1234">
+  </label>
+  <label class="nr-kentta">Pelaajanimi
+    <input id="nrNimi" autocomplete="off" maxlength="16" placeholder="Nimesi">
+  </label>
+  <p id="nrLiityVirhe" class="nr-virhe" hidden></p>
+  <button id="nrLiityNappi" class="nr-iso">Liity peliin</button>
+  <button id="nrIsannaksi" class="nr-linkki">Olen opettaja — avaa uusi peli</button>
+</section>
+
+<!-- ================= AULA ================= -->
+<section id="nrAula" class="nr-nakyma" hidden>
+  <div id="nrKoodiLaatikko" class="nr-koodi-laatikko">
+    <span class="nr-koodi-selite">Pelikoodi</span>
+    <strong id="nrKoodiNayta" class="nr-koodi">----</strong>
+    <span id="nrOsoiteNayta" class="nr-osoite"></span>
+  </div>
+
+  <div id="nrAsetukset" class="nr-asetukset" hidden>
+    <h2 class="nr-alaotsikko">Mitä nopan silmäluvulle tehdään?</h2>
+    <div class="nr-laji">
+      <button class="nr-valinta" data-laji="plus">Lisätään</button>
+      <button class="nr-valinta" data-laji="kerto">Kerrotaan</button>
+    </div>
+    <div class="nr-luku">
+      <button id="nrLukuVahemman" class="nr-pyorea">−</button>
+      <output id="nrLukuNayta" class="nr-luku-arvo">9</output>
+      <button id="nrLukuEnemman" class="nr-pyorea">+</button>
+    </div>
+    <p id="nrEsimerkki" class="nr-esimerkki"></p>
+    <div class="nr-rivi">
+      <label class="nr-kentta nr-kentta--pieni">Kierroksia
+        <input id="nrKierroksia" inputmode="numeric" maxlength="2" value="10">
+      </label>
+      <label class="nr-kentta nr-kentta--pieni">Aikaa (s)
+        <input id="nrAikaa" inputmode="numeric" maxlength="2" value="12">
+      </label>
+    </div>
+  </div>
+
+  <h2 class="nr-alaotsikko">Pelaajat (<span id="nrPelaajiaN">0</span>)</h2>
+  <ul id="nrPelaajaLista" class="nr-pelaajat"></ul>
+  <p id="nrAulaOhje" class="nr-ohje">Odota, että opettaja aloittaa.</p>
+  <button id="nrAloita" class="nr-iso" hidden>Aloita peli</button>
+</section>
+
+<!-- ================= KIERROS ================= -->
+<section id="nrKierros" class="nr-nakyma" hidden>
+  <div class="nr-ylarivi">
+    <span id="nrKierrosNro" class="nr-merkki">Kierros 1/10</span>
+    <span id="nrPisteetNyt" class="nr-merkki"></span>
+  </div>
+
+  <div id="nrNoppaLava" class="nr-noppa-lava"><div id="nrNoppa" class="nr-noppa"></div></div>
+
+  <p id="nrLasku" class="nr-lasku">&nbsp;</p>
+  <div id="nrAikapalkki" class="nr-aikapalkki"><i></i></div>
+
+  <!-- pelaajan näppäimistö -->
+  <div id="nrNappaimisto" class="nr-nappaimisto" hidden>
+    <output id="nrSyote" class="nr-syote"></output>
+    <div class="nr-numerot">
+      <button data-nro="1">1</button><button data-nro="2">2</button><button data-nro="3">3</button>
+      <button data-nro="4">4</button><button data-nro="5">5</button><button data-nro="6">6</button>
+      <button data-nro="7">7</button><button data-nro="8">8</button><button data-nro="9">9</button>
+      <button id="nrPyyhi" class="nr-apu">⌫</button>
+      <button data-nro="0">0</button>
+      <button id="nrLaheta" class="nr-ok">OK</button>
+    </div>
+  </div>
+
+  <!-- isännän seuranta -->
+  <p id="nrVastanneita" class="nr-vastanneita" hidden></p>
+  <p id="nrOdota" class="nr-ohje" hidden></p>
+</section>
+
+<!-- ================= TULOS ================= -->
+<section id="nrTulos" class="nr-nakyma" hidden>
+  <p id="nrTulosLasku" class="nr-lasku nr-lasku--tulos"></p>
+  <div id="nrOmaTulos" class="nr-oma-tulos" hidden></div>
+  <h2 class="nr-alaotsikko">Pistetilanne</h2>
+  <ol id="nrPistetaulu" class="nr-pistetaulu"></ol>
+  <button id="nrSeuraava" class="nr-iso" hidden>Seuraava kierros</button>
+  <p id="nrTulosOhje" class="nr-ohje" hidden>Odota seuraavaa kierrosta.</p>
+</section>
+
+<!-- ================= LOPPU ================= -->
+<section id="nrLoppu" class="nr-nakyma" hidden>
+  <h1 class="nr-otsikko">Nopparalli ajettu!</h1>
+  <ol id="nrLoppuTaulu" class="nr-pistetaulu nr-pistetaulu--loppu"></ol>
+  <button id="nrUusi" class="nr-iso">Uusi peli</button>
+</section>
+
+<p id="nrYhteysVaro" class="nr-yhteys" hidden>Yhteys palvelimeen katkesi. Yritetään uudelleen…</p>
+
+<script src="yhteys.js?v=20261210a"></script>
+<script src="apinavaaka/noppa3d.js?v=20261015b"></script>
+<script src="nopparalli.js?v=20261210a"></script>
+</body>
+</html>

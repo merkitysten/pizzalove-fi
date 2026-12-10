@@ -1,0 +1,171 @@
+/* ============================================================
+ * BASSON NOPPARALLI — ulkoasu
+ *
+ * ⚠️ VÄRIT `peli.css`:n :root-lohkosta, ei omia. Kolme eri oranssia on jo
+ * kertaalleen sekoitettu (ks. muistio pizza-love-varit); brändioranssi on
+ * `--orange` ja se luetaan sieltä.
+ *
+ * ⚠️ EI NÄKYMÄYKSIKÖITÄ (vh/dvh) sivun korkeudessa. Puhelimen selaimen
+ * kromi muuttaa niiden arvon kesken pelin, ja nappirivi katoaa sen alle.
+ * Sisältö vierii, ja näppäimistö on virtauksessa pohjalla.
+ * ============================================================ */
+
+body.nr{
+  margin:0;padding:16px 14px calc(env(safe-area-inset-bottom, 0px) + 16px);
+  background:var(--ground);color:var(--ink);
+  font-family:'Poppins',system-ui,-apple-system,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+
+.nr-nakyma{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.nr-nakyma[hidden]{display:none}
+
+.nr-otsikko{
+  margin:8px 0 0;font-size:40px;line-height:1.02;font-weight:700;
+  letter-spacing:-.02em;color:var(--orange);text-align:center;
+}
+.nr-alaotsikko{margin:6px 0 0;font-size:15px;font-weight:700;color:var(--himmea)}
+.nr-ohje{margin:0;font-size:15px;color:var(--himmea);text-align:center}
+.nr-virhe{margin:0;font-size:15px;font-weight:700;color:#B3261E;text-align:center}
+
+/* ------------------------------------------------------------ kentät */
+.nr-kentta{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--himmea)}
+.nr-kentta input{
+  font:inherit;font-size:24px;font-weight:700;color:var(--ink);
+  padding:12px 14px;border:2px solid var(--raja);border-radius:12px;background:#fff;
+  text-align:center;min-height:44px;
+}
+.nr-kentta input:focus{outline:none;border-color:var(--orange)}
+.nr-kentta--pieni{flex:1}
+.nr-kentta--pieni input{font-size:20px;padding:8px 10px}
+.nr-rivi{display:flex;gap:12px}
+
+.nr-iso{
+  font:inherit;font-size:19px;font-weight:700;color:#fff;background:var(--orange);
+  border:none;border-radius:12px;padding:16px;min-height:52px;cursor:pointer;
+}
+.nr-iso:disabled{background:var(--raja);color:var(--himmea);cursor:default}
+.nr-linkki{
+  font:inherit;font-size:15px;font-weight:700;color:var(--himmea);
+  background:none;border:none;text-decoration:underline;cursor:pointer;padding:10px;min-height:44px;
+}
+
+/* ------------------------------------------------------------ koodi */
+.nr-koodi-laatikko{
+  background:#fff;border:2px solid var(--raja);border-radius:16px;
+  padding:14px;text-align:center;display:flex;flex-direction:column;gap:2px;
+}
+.nr-koodi-selite{font-size:13px;font-weight:700;color:var(--himmea);text-transform:uppercase;letter-spacing:.08em}
+.nr-koodi{font-size:54px;font-weight:700;letter-spacing:.14em;line-height:1.05;color:var(--orange)}
+.nr-osoite{font-size:14px;color:var(--himmea);word-break:break-all}
+
+/* ------------------------------------------------------------ asetukset */
+.nr-asetukset{
+  background:#fff;border:2px solid var(--raja);border-radius:16px;
+  padding:14px;display:flex;flex-direction:column;gap:12px;
+}
+.nr-laji{display:flex;gap:10px}
+.nr-valinta{
+  flex:1;font:inherit;font-size:16px;font-weight:700;color:var(--himmea);
+  background:var(--ground);border:2px solid var(--raja);border-radius:12px;
+  padding:12px;min-height:44px;cursor:pointer;
+}
+.nr-valinta--on{background:var(--orange);border-color:var(--orange);color:#fff}
+.nr-luku{display:flex;align-items:center;justify-content:center;gap:16px}
+.nr-pyorea{
+  font:inherit;font-size:26px;font-weight:700;color:var(--ink);
+  background:var(--ground);border:2px solid var(--raja);border-radius:12px;
+  width:52px;height:52px;cursor:pointer;line-height:1;
+}
+.nr-luku-arvo{font-size:44px;font-weight:700;min-width:72px;text-align:center;color:var(--ink)}
+.nr-esimerkki{margin:0;font-size:14px;color:var(--himmea);text-align:center}
+
+/* ------------------------------------------------------------ pelaajat */
+.nr-pelaajat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nr-pelaaja{
+  background:#fff;border:2px solid var(--raja);border-radius:10px;
+  padding:7px 11px;font-size:15px;font-weight:700;
+}
+
+/* ------------------------------------------------------------ kierros */
+.nr-ylarivi{display:flex;justify-content:space-between;align-items:center}
+.nr-merkki{font-size:14px;font-weight:700;color:var(--himmea)}
+
+/* Nopan lava. ⚠️ KIINTEÄ KORKEUS: noppa pomppii heiton aikana (noppa3d.js
+ * nostaa sitä 14 px), ja ilman varattua tilaa koko tehtävä hyppisi. */
+/* ⚠️ PERSPEKTIIVI JA preserve-3d OVAT NOPAN OMIA. `noppa3d.js` lisää
+ * juureen luokan `n3d`, jolle `apinavaaka.css` antaa
+ * `perspective:420px`, ja `.n3d__kappale` kantaa `preserve-3d`:n. Jos ne
+ * kirjoitetaan tässä uudelleen, syntyy sisäkkäinen perspektiivi ja noppa
+ * litistyy. Tämä antaa vain tilan ja koon.
+ * ⚠️ Nopan mitta on JS:ssä (R = 32 px), ei CSS:ssä, joten isommaksi
+ * päästään vain skaalaamalla. */
+.nr-noppa-lava{
+  height:150px;display:flex;align-items:center;justify-content:center;
+}
+.nr-noppa{width:76px;height:76px;transform:scale(1.5)}
+
+.nr-lasku{
+  margin:0;text-align:center;font-size:46px;font-weight:700;line-height:1.1;
+  letter-spacing:-.01em;min-height:52px;
+}
+.nr-lasku--tulos{color:var(--money);font-size:40px}
+
+.nr-aikapalkki{height:10px;background:var(--raja);border-radius:999px;overflow:hidden}
+.nr-aikapalkki i{display:block;height:100%;width:100%;background:var(--orange)}
+
+/* ------------------------------------------------------------ näppäimistö */
+.nr-nappaimisto{display:flex;flex-direction:column;gap:10px}
+.nr-syote{
+  display:block;min-height:58px;background:#fff;border:2px solid var(--orange);
+  border-radius:12px;font-size:36px;font-weight:700;text-align:center;line-height:54px;
+}
+.nr-numerot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nr-numerot button{
+  font:inherit;font-size:26px;font-weight:700;color:var(--ink);background:#fff;
+  border:2px solid var(--raja);border-radius:12px;min-height:56px;cursor:pointer;
+}
+.nr-numerot button:active{background:var(--ground)}
+.nr-numerot .nr-ok{background:var(--money);border-color:var(--money);color:#fff;font-size:20px}
+.nr-numerot .nr-ok:disabled{background:var(--raja);border-color:var(--raja);color:var(--himmea)}
+.nr-numerot .nr-apu{font-size:22px;color:var(--himmea)}
+
+.nr-vastanneita{margin:0;text-align:center;font-size:20px;font-weight:700;color:var(--himmea)}
+
+/* ------------------------------------------------------------ tulos */
+.nr-oma-tulos{
+  border-radius:12px;padding:14px;text-align:center;font-size:19px;font-weight:700;color:#fff;
+}
+.nr-oma-tulos--oikein{background:var(--money)}
+.nr-oma-tulos--vaarin{background:var(--himmea)}
+
+.nr-pistetaulu{list-style:none;margin:0;padding:0;counter-reset:sija;display:flex;flex-direction:column;gap:6px}
+.nr-sija{
+  counter-increment:sija;display:flex;align-items:center;gap:10px;
+  background:#fff;border:2px solid var(--raja);border-radius:12px;padding:10px 12px;
+}
+.nr-sija::before{
+  content:counter(sija);font-size:15px;font-weight:700;color:var(--himmea);
+  min-width:24px;text-align:right;
+}
+.nr-sija--oma{border-color:var(--orange)}
+.nr-sija-nimi{flex:1;font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr-sija-pisteet{font-size:17px;color:var(--money)}
+.nr-pistetaulu--loppu .nr-sija:first-child{border-color:var(--orange);background:#FFF6EC}
+
+/* ------------------------------------------------------------ yhteys */
+.nr-yhteys{
+  position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px;
+  background:#B3261E;color:#fff;font-size:14px;font-weight:700;text-align:center;
+}
+.nr-yhteys[hidden]{display:none}
+
+/* Isännän näyttö on tykillä tai läppärillä: samat osat, isommat. */
+@media (min-width:760px){
+  .nr-nakyma{max-width:760px}
+  .nr-koodi{font-size:96px}
+  .nr-lasku{font-size:76px;min-height:86px}
+  .nr-noppa-lava{height:260px}
+  .nr-noppa{transform:scale(2.3)}
+  .nr-vastanneita{font-size:28px}
+}

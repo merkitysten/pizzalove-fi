@@ -22,9 +22,16 @@
  * koko Party-puolen verkkopeliä ei voinut ajaa paikallisesti - eikä siis
  * myöskään koetella (ristiinhaku jäi testaamatta suuntaan Party → Basso).
  * Kaksi samaa asiaa tekevää vakiota, joista toinen osasi enemmän. */
+/* ⚠️ TIEDOSTONIMI ON SIVUN VALITTAVISSA (10.12.2026, Basson Nopparalli).
+ * Nopparalli on oma huoneensa (`nopparalli-huone.php`), koska Partyn
+ * `aloitaKierros` vaatii pizzan ja kortit. Sivu asettaa nimen ENNEN tämän
+ * lataamista; oletus on Partyn oma, joten vanhat sivut eivät muutu.
+ * ⛔ Älä kopioi kelloa toiseen tiedostoon: Cristianin synkka on mitattu
+ * (±7,7–12,5 ms) ja kaksi kopiota ajautuisi erilleen. */
+const HUONE_TIEDOSTO = (typeof window !== 'undefined' && window.HUONE_TIEDOSTO) || 'huone.php';
 const HUONE_OSOITE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-  ? 'huone.php'
-  : 'https://varainhankinta.merkitysten.fi/pizzaparty/huone.php';
+  ? HUONE_TIEDOSTO
+  : 'https://varainhankinta.merkitysten.fi/pizzaparty/' + HUONE_TIEDOSTO;
 /* ⚠️ YKSI OHI MENNYT KYSELY EI OLE KATKENNUT YHTEYS (Marko 12.9.2026:
  * *"Välillä tulee yhteys palvelimeen katkesi -herja, mutta se ei estä
  * pelaamista. Hämmentää toki."*). Kysely uusitaan sekunnin välein ja
