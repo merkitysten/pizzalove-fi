@@ -3046,6 +3046,19 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
      Jatka, tehtävä tiivistyy yhdeksi riviksi. Marko 10.12.2026:
      «Miksi koukkukysymysten kohdalla tulee vielä uudelleen nuo pizzat
      kuvaan?» */
+  /* ⛔ EI `sailyta`-LUOKKAA, JA TÄMÄ ON AINOA LUUKKU JOSSA NÄIN ON.
+     ⚠️ Pääsääntö on päinvastainen: lapsen oma tuotos JÄÄ näkyviin
+     kuittaukseen, koska lapsi haluaa nähdä tekemänsä — niin tekee 17
+     muuta luukkua, ja vartija vaatii sitä (`tuotosMitattu`). Älä siis
+     lisää `sailyta`a tähän «yhdenmukaisuuden vuoksi», äläkä poista sitä
+     muualta tämän perusteella.
+     📐 Mitattu 10.12.2026: tiivistymättä jäävä lohko on 18 luukussa
+     24:stä, 62-776 px. Marko katsoi listan ja rajasi muutoksen TÄHÄN
+     YHTEEN luukkuun (P90 A.6). Syy on tässä erilainen kuin muualla:
+     nämä kolme pizzaa lapsi oli JO NÄHNYT tehtävän lopussa, ja ne
+     ilmestyivät uudelleen koukkukysymyksen kohdalle. Luukussa 7 jäävä
+     paperi sen sijaan on erikseen päätetty näkymään (P77 kohta 1).
+     Perustelut: PAATOSLOKI 10.12.2026. */
   var vertailu = e('div', 'kympit vertailu');
   paikka.appendChild(vertailu);
 
