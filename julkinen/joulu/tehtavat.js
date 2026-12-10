@@ -3877,6 +3877,15 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
      ajautuisi erilleen juuri siinä kohdassa jossa robotti sanoisi eri asian
      kuin ruudulla lukee. «YHTÄ SUURI» → `yhta-suuri`. */
   function aaneksi(sana) {
+    /* ⚠️ POIKKEUS ON DATASSA, EI KOODISSA (P92.5): Marko vaihtoi sanan
+       «YHTÄ SUURI» → «YHTÄ SUURI KUIN», mutta tiedosto pysyi nimellä
+       `yhta-suuri.m4a`. Ilman tätä karttaa johdettu nimi olisi
+       `yhta-suuri-kuin`, jota ei ole — ja puuttuva ääni on HILJAISUUTTA
+       (P36), eli yhtäsuuruusmerkki olisi jäänyt robotilta sanomatta
+       ilman että mikään kaatuu. ⛔ Älä kirjoita poikkeusta tähän
+       funktioon: silloin se olisi koodissa ja sana datassa. */
+    var kartta = o.robottiAanet || {};
+    if (kartta[sana]) return kartta[sana];
     return String(sana).toLowerCase()
       .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/\s+/g, '-');
   }

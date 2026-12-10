@@ -983,7 +983,10 @@ window.TARINA = {
       "KYMMENEN"
      ],
      "plus": "PLUS",
-     "yhtaSuuri": "YHTÄ SUURI",
+     "yhtaSuuri": "YHTÄ SUURI KUIN",
+     "robottiAanet": {
+      "YHTÄ SUURI KUIN": "yhta-suuri"
+     },
      "robotti": "– {YHTALO}, robotti ilmoitti.",
      "vastaukset": {
       "alku": "Napauta täytteitä vaa'an tyhjälle puolelle.",

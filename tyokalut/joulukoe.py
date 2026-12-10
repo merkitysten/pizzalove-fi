@@ -607,9 +607,16 @@ def _data11(kansio=None):
     return etsi(data)
 
 
-def robottisanat_nimet(luvut, plus, yhtasuuri):
-    """Samat tiedostonimet jotka `tehtavat.js`:n `aaneksi` johtaa."""
+def robottisanat_nimet(luvut, plus, yhtasuuri, kartta=None):
+    """Samat tiedostonimet jotka `tehtavat.js`:n `aaneksi` johtaa.
+
+    `kartta` on datan `robottiAanet`: sana, jonka tiedosto ei noudata
+    johtosaantoa (P92.5: «YHTA SUURI KUIN» -> `yhta-suuri`)."""
+    kartta = kartta or {}
+
     def slug(w):
+        if kartta.get(w):
+            return kartta[w]
         return (w.lower().replace('\u00e4', 'a').replace('\u00f6', 'o')
                 .replace(' ', '-'))
     nimet = {slug(w) for w in luvut}
@@ -644,6 +651,11 @@ def robottisanat_itsetesti():
     virheet = []
     if n != {'yksi', 'nelja', 'plus', 'yhta-suuri', 'robotti-ilmoitti'}:
         virheet.append('robottisanat_itsetesti: nimien johto rikki (%s)' % n)
+    k = robottisanat_nimet(['YKSI'], 'PLUS', 'YHT\u00c4 SUURI KUIN',
+                           {'YHT\u00c4 SUURI KUIN': 'yhta-suuri'})
+    if 'yhta-suuri' not in k or 'yhta-suuri-kuin' in k:
+        virheet.append('robottisanat_itsetesti: `robottiAanet` ei ohita '
+                       'johtosaantoa (%s)' % k)
     if not robottisanat_tuomio({'yksi'}, set()):
         virheet.append('robottisanat_itsetesti: puuttuva aani ei halyta')
     if not robottisanat_tuomio(set(), {'yksi'}):
@@ -699,7 +711,8 @@ def osa1():
     _t11 = _data11()
     if _t11 and os.path.isdir(_rob):
         virheet.extend(robottisanat_tuomio(
-            robottisanat_nimet(_t11['luvut'], _t11['plus'], _t11['yhtaSuuri']),
+            robottisanat_nimet(_t11['luvut'], _t11['plus'], _t11['yhtaSuuri'],
+                               _t11.get('robottiAanet')),
             {f[:-4] for f in os.listdir(_rob) if f.endswith('.m4a')}))
     elif not _t11:
         virheet.append('luukun 11 robottisanoja ei loytynyt tarina.js:sta — '
@@ -2601,7 +2614,8 @@ def mutaatiot():
             _t113 = _data11(kohde)
             if _t113 and os.path.isdir(_rob3) and robottisanat_tuomio(
                     robottisanat_nimet(_t113['luvut'], _t113['plus'],
-                                       _t113['yhtaSuuri']),
+                                       _t113['yhtaSuuri'],
+                                       _t113.get('robottiAanet')),
                     {f[:-4] for f in os.listdir(_rob3) if f.endswith('.m4a')}):
                 print('   ✓ %s (robottisanat-saanto huomasi)' % nimi)
                 continue
