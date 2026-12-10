@@ -304,3 +304,20 @@ body.nr{
   .nr-tasot{padding:10px;gap:8px}
   .nr-iso{padding:12px}
 }
+
+/* ⚠️ VAAKATASO ON OMA ASETTELUNSA, EI PIENENNETTY PYSTY. 📐 Löysi
+ * `testit/ruutukoe.py` heti ensimmäisellä täydellä ajolla 10.12.2026:
+ * 740×360:lla alarivi (⌫ 0 OK) jäi 42 px ruudun alapuolelle, eikä manifest
+ * lukitse suuntaa — lapsi voi kääntää puhelimen kesken kisan.
+ * Leveyttä on, korkeutta ei: noppa ja tehtävä vasemmalle, näppäimistö omaan
+ * sarakkeeseensa oikealle. */
+@media (max-height:460px) and (min-width:560px){
+  #nrKierros{display:grid;grid-template-columns:1fr minmax(240px,300px);gap:6px 16px;align-content:start}
+  #nrKierros > *{grid-column:1}
+  #nrKierros > .nr-ylarivi{grid-column:1 / -1}
+  #nrNappaimisto{grid-column:2;grid-row:2 / span 10;align-self:start}
+  .nr-noppa-lava{height:96px}
+  .nr-noppa{transform:scale(1)}
+  .nr-lasku{font-size:30px;min-height:34px}
+  .nr-rail{height:26px}
+}
