@@ -244,3 +244,63 @@ body.nr{
 .nr-lane--oma .nr-lane-nimi{color:var(--ink)}
 .nr-pelaaja--oma{font-weight:700}
 .nr-iso--kolmas{background:transparent;color:var(--ink);border:2px solid var(--raja)}
+
+/* ============================================================
+ * RUUTU MAHTUU AINA — NÄPPÄIMISTÖ ON SE JOKA EI SAA JÄÄDÄ ULOS
+ *
+ * 📐 Mitattu 10.12.2026 Markon puhelimelta (ja toistettu 390×664):
+ * kierrosnäkymä vaati 707 px kun ruutua oli 664, ja `body` on
+ * `overflow:hidden` — joten OK-nappi ja numero 0 eivät olleet ruudulla
+ * EIKÄ niitä voinut vierittää näkyviin. `elementFromPoint` ei osunut
+ * kumpaankaan. Marko: «Kännykällä ei pystynyt näppäilemään numeroita
+ * ollenkaan.»
+ *
+ * ⚠️ Tila otetaan nopalta, teksteiltä ja väleiltä — EI näppäimistöltä.
+ * Noppa on koriste, näppäimistö on peli. ⛔ Älä pienennä näppäinten
+ * kosketusaluetta alle 42 px:n.
+ * ⚠️ Vieritys on varaventtiili eikä ratkaisu: jos jokin näistä rajoista
+ * jää jonain päivänä lyhyeksi, näppäimistöön pääsee silti käsiksi.
+ * ============================================================ */
+/* ⚠️ SÄÄNTÖ KOSKEE JOKAISTA NÄKYMÄÄ, EI VAIN KIERROSTA. 📐 Sama vika löytyi
+ * saman illan aikana toisesta paikasta: kisan aula oli 320×568:lla 805 px
+ * korkea ja «Aloita kisa» jäi 821 px:ään — isäntä ei olisi voinut
+ * käynnistää kisaa lainkaan. Yhden ruudun korjaus olisi jättänyt toisen.
+ * ⛔ Älä rajaa tätä yhteen näkymään. */
+.nr-nakyma{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.nr-noppa-lava{flex:0 1 auto;overflow:hidden}
+.nr-nappaimisto{flex:0 0 auto}
+
+@media (max-height:760px){
+  .nr-nakyma{gap:9px}
+  .nr-noppa-lava{height:112px}
+  .nr-noppa{transform:scale(1.15)}
+  .nr-lasku{font-size:34px;min-height:40px}
+  .nr-rail{height:28px}
+}
+@media (max-height:640px){
+  .nr-nakyma{gap:7px}
+  .nr-noppa-lava{height:84px}
+  .nr-noppa{transform:scale(.92)}
+  .nr-lasku{font-size:28px;min-height:34px}
+  .nr-valitulos{font-size:16px;min-height:22px;line-height:22px}
+  .nr-rail{height:24px}
+  .nr-juoksija{font-size:20px}
+  .nr-syote{min-height:48px;line-height:44px;font-size:30px}
+  .nr-numerot button{min-height:48px;font-size:22px}
+}
+@media (max-height:560px){
+  .nr-noppa-lava{height:62px}
+  .nr-noppa{transform:scale(.72)}
+  .nr-lasku{font-size:24px;min-height:28px}
+  .nr-syote{min-height:42px;line-height:38px;font-size:26px}
+  .nr-numerot button{min-height:44px;font-size:20px}
+  .nr-numerot{gap:6px}
+}
+
+/* Aula mahtuu useammin ilman vieritystä, kun otsikot ja välit kutistuvat. */
+@media (max-height:640px){
+  .nr-otsikko{font-size:30px;margin-top:2px}
+  .nr-alaotsikko{margin-top:2px}
+  .nr-tasot{padding:10px;gap:8px}
+  .nr-iso{padding:12px}
+}
