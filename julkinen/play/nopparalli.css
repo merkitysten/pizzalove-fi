@@ -235,3 +235,12 @@ body.nr{
 }
 .nr-maali{font-size:20px;line-height:1}
 .nr-valitulos--loppu{font-size:24px;margin-top:4px}
+
+/* Kaveruskisan kaistat: nimi vasemmalla, juoksija radalla. */
+.nr-lane-nimi{
+  flex:0 0 58px;font-size:12px;font-weight:700;color:var(--himmea);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.nr-lane--oma .nr-lane-nimi{color:var(--ink)}
+.nr-pelaaja--oma{font-weight:700}
+.nr-iso--kolmas{background:transparent;color:var(--ink);border:2px solid var(--raja)}

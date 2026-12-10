@@ -10,7 +10,7 @@
 <script>window.HUONE_TIEDOSTO = 'nopparalli-huone.php';</script>
 <link rel="stylesheet" href="peli.css?v=20261210a">
 <link rel="stylesheet" href="apinavaaka/apinavaaka.css?v=20261113a">
-<link rel="stylesheet" href="nopparalli.css?v=20261210c">
+<link rel="stylesheet" href="nopparalli.css?v=20261210d">
 <link rel="icon" href="favicon-180.png">
 </head>
 <body class="nr">
@@ -28,6 +28,7 @@
   <p id="nrLiityVirhe" class="nr-virhe" hidden></p>
   <button id="nrLiityNappi" class="nr-iso">Liity peliin</button>
   <button id="nrYksin" class="nr-iso nr-iso--toinen">Pelaa yksin apinaa vastaan</button>
+  <button id="nrKaveri" class="nr-iso nr-iso--kolmas">Avaa kisa kaverin kanssa</button>
   <button id="nrIsannaksi" class="nr-linkki">Olen opettaja — avaa uusi peli</button>
 </section>
 
@@ -76,6 +77,16 @@
       <p id="nrMuotoSelite" class="nr-esimerkki"></p>
     </div>
 
+    <div id="nrVauhtiRivi" class="nr-tasot" hidden>
+      <h2 class="nr-alaotsikko">Kauanko kisataan?</h2>
+      <div class="nr-luku">
+        <button id="nrKestoVahemman" class="nr-pyorea">−</button>
+        <output id="nrKestoNayta" class="nr-luku-arvo">60 s</output>
+        <button id="nrKestoEnemman" class="nr-pyorea">+</button>
+      </div>
+      <p class="nr-esimerkki">Kumpi ehtii laskea enemmän? Molemmat laskevat omaa tahtiaan.</p>
+    </div>
+
     <div id="nrKierrosRivi" class="nr-rivi">
       <label class="nr-kentta nr-kentta--pieni">Kierroksia
         <input id="nrKierroksia" inputmode="numeric" maxlength="2" value="10">
@@ -100,16 +111,8 @@
     <span id="nrPisteetNyt" class="nr-merkki"></span>
   </div>
 
-  <div id="nrRata" class="nr-rata" hidden>
-    <div class="nr-lane">
-      <span class="nr-rail"><b id="nrSinaMerkki" class="nr-juoksija">🙂</b></span>
-      <span class="nr-maali">🏁</span>
-    </div>
-    <div class="nr-lane">
-      <span class="nr-rail"><b id="nrApinaMerkki" class="nr-juoksija">🐵</b></span>
-      <span class="nr-maali">🏁</span>
-    </div>
-  </div>
+  <!-- Kaistat rakentaa nrRataPiirra: sama rata yksinpelissä ja kaveruskisassa. -->
+  <div id="nrRata" class="nr-rata" hidden></div>
 
   <div id="nrNoppaLava" class="nr-noppa-lava"><div id="nrNoppa" class="nr-noppa"></div></div>
 
@@ -159,6 +162,6 @@
 <script src="yhteys.js?v=20261210a"></script>
 <script src="apinavaaka/noppa3d.js?v=20261015b"></script>
 <script src="apinatahti.js?v=20261210a"></script>
-<script src="nopparalli.js?v=20261210c"></script>
+<script src="nopparalli.js?v=20261210d"></script>
 </body>
 </html>

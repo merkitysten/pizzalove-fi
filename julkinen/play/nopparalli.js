@@ -29,7 +29,8 @@ var NR_MUISTI = 'nr-isanta';  /* isännän koodi + avain selaimen muistiin, jott
 
 var NR = {
   rooli: null, koodi: null, avain: null, id: null, tila: null,
-  asetukset: { laji: 'plus', luku: 9, kierroksia: 10, aikaMs: 12000 },
+  asetukset: { laji: 'plus', luku: 9, kierroksia: 10, aikaMs: 12000, pelitapa: 'kierros', kestoMs: 60000 },
+  isantaAvain: null, vauhti: null,
   noppa: null, heitetty: 0, syote: '', lahetetty: 0, pisteytetty: 0,
   kysely: null, virheita: 0, nakyma: null, palkki: null
 };
@@ -133,6 +134,9 @@ async function nrLiity() {
 async function nrAvaaHuone() {
   nrE('nrIsannaksi').disabled = true;
   try {
+    /* ⚠️ Pelitapa on asetuksissa, ja kaveruskisa jätti sen `vauhti`in.
+     * Ilman tätä opettajan peli avautuisi väärällä pelitavalla. */
+    NR.asetukset.pelitapa = 'kierros';
     var v = await api('luo', { asetukset: NR.asetukset });
     NR.rooli = 'isanta';
     NR.koodi = v.koodi;
@@ -149,9 +153,13 @@ async function nrAvaaHuone() {
 async function nrLahetaAsetukset() {
   /* Yksinpelissa ei ole huonetta: asetus jaa laitteelle. */
   if (NR.rooli === 'yksin') { if (NR.yksin) nrYksinTasotNaytto(); return; }
-  if (NR.rooli !== 'isanta' || !NR.koodi) return;
+  if (!NR.koodi) return;
+  /* Kaveruskisassa avaaja on SEKÄ isäntä ETTÄ pelaaja, joten rooli ei kerro
+   * oikeutta — isäntäavaimen olemassaolo kertoo. */
+  var isantaAvain = NR.rooli === 'isanta' ? NR.avain : NR.isantaAvain;
+  if (!isantaAvain) return;
   try {
-    var v = await nrApi('asetukset', { asetukset: NR.asetukset });
+    var v = await nrApi('asetukset', { avain: isantaAvain, asetukset: NR.asetukset });
     nrPaivita(v.tila);
   } catch (e) { /* aula on voinut jo alkaa; kysely korjaa näytön */ }
 }
@@ -347,17 +355,21 @@ function nrPistetaulu(id, pelaajat) {
 }
 
 /* ---------------------------------------------------------------- aula */
+function nrPelaajatListaan(pelaajat) {
+  var ul = nrE('nrPelaajaLista');
+  ul.innerHTML = '';
+  for (var i = 0; i < pelaajat.length; i++) {
+    var li = document.createElement('li');
+    li.className = 'nr-pelaaja' + (pelaajat[i].id === NR.id ? ' nr-pelaaja--oma' : '');
+    li.textContent = pelaajat[i].nimi;
+    ul.appendChild(li);
+  }
+}
+
 function nrAulaNaytto(t) {
   nrE('nrKoodiNayta').textContent = t.koodi;
   nrE('nrPelaajiaN').textContent = t.pelaajat.length;
-  var ul = nrE('nrPelaajaLista');
-  ul.innerHTML = '';
-  for (var i = 0; i < t.pelaajat.length; i++) {
-    var li = document.createElement('li');
-    li.className = 'nr-pelaaja';
-    li.textContent = t.pelaajat[i].nimi;
-    ul.appendChild(li);
-  }
+  nrPelaajatListaan(t.pelaajat);
   var isanta = NR.rooli === 'isanta';
   nrE('nrAsetukset').hidden = !isanta;
   nrE('nrAloita').hidden = !isanta;
@@ -385,6 +397,12 @@ function nrAsetuksetNaytto() {
 function nrPaivita(tila) {
   if (!tila) return;
   NR.tila = tila;
+  var vauhtipeli = tila.asetukset && tila.asetukset.pelitapa === 'vauhti';
+  if (vauhtipeli) {
+    if (tila.vaihe === 'aula')   { nrNayta('nrAula');    nrVauhtiAula(tila);  return; }
+    if (tila.vaihe === 'vauhti') { nrNayta('nrKierros'); nrVauhtiNaytto(tila); return; }
+    if (tila.vaihe === 'loppu')  { nrNayta('nrKierros'); nrVauhtiLoppu(tila);  return; }
+  }
   if (tila.vaihe === 'aula') { nrNayta('nrAula'); nrAulaNaytto(tila); return; }
   if (tila.vaihe === 'kierros') { nrNayta('nrKierros'); nrKierrosNaytto(tila); return; }
   if (tila.vaihe === 'tulos') { nrNayta('nrTulos'); nrTulosNaytto(tila); return; }
@@ -400,7 +418,18 @@ function nrAloitaKysely() {
   NR.kysely = setInterval(async function () {
     if (!NR.koodi || !NR.avain) return;
     try {
-      var v = await nrApi('tila', {});
+      /* ⚠️ EI YHTÄÄN LISÄPYYNTÖÄ: ratkaistut laskut kulkevat saman kyselyn
+       * mukana, joten kaveruskisa ei kuormita palvelinta enempää kuin
+       * luokkapeli. Erä poistetaan jonosta vasta kun palvelin on ottanut sen
+       * vastaan — katkennut yhteys ei siis hukkaa pisteitä, ja palvelimen
+       * idempotenssi hoitaa uudelleenlähetyksen. */
+      var w = NR.vauhti;
+      var vauhdissa = w && NR.tila && NR.tila.asetukset && NR.tila.asetukset.pelitapa === 'vauhti';
+      var era = vauhdissa ? w.jono.slice(0, 50) : [];
+      var v = vauhdissa
+        ? await nrApi('edistys', { vastaukset: era })
+        : await nrApi('tila', {});
+      if (era.length && NR.vauhti === w) w.jono = w.jono.slice(era.length);
       nrPaivita(v.tila);
     } catch (e) {
       /* Huone kadonnut (vanhentui tai poistettiin) → takaisin alkuun. */
@@ -535,6 +564,38 @@ function nrYksinYlarivi() {
   nrYksinRata();
 }
 
+/* ============================================================
+ * RATA — YKSI TOTEUTUS KAHDELLE PELILLE
+ * Yksinpelissä kaistoja on kaksi (sinä ja apina), kaveruskisassa yksi per
+ * pelaaja. ⛔ Älä kirjoita toista piirtofunktiota: tämän repon kallein
+ * vikaluokka on sama asia kahdessa paikassa, jolloin korjaus osuu toiseen.
+ * ⚠️ Kaistat rakennetaan uudelleen VAIN kun niiden määrä muuttuu — muuten
+ * juoksijan siirtymä nollautuisi joka päivityksellä eikä liike näkyisi. */
+function nrRataPiirra(rivit, pituus) {
+  var rata = nrE('nrRata');
+  rata.hidden = false;
+  if (rata.childElementCount !== rivit.length) {
+    rata.innerHTML = '';
+    for (var k = 0; k < rivit.length; k++) {
+      var lane = document.createElement('div');
+      lane.className = 'nr-lane';
+      lane.innerHTML = '<span class="nr-lane-nimi"></span>' +
+        '<span class="nr-rail"><b class="nr-juoksija"></b></span><span class="nr-maali">🏁</span>';
+      rata.appendChild(lane);
+    }
+  }
+  for (var i = 0; i < rivit.length; i++) {
+    var r = rivit[i], el = rata.children[i];
+    el.classList.toggle('nr-lane--oma', !!r.oma);
+    el.querySelector('.nr-lane-nimi').textContent = r.nimi;
+    var j = el.querySelector('.nr-juoksija');
+    j.textContent = r.merkki;
+    var osuus = Math.max(0, Math.min(1, r.arvo / Math.max(1, pituus))) * 100;
+    /* Merkin oma leveys pois, jotta se pysähtyy lipulle eikä sen yli. */
+    j.style.left = 'calc(' + osuus.toFixed(1) + '% - ' + (osuus * 0.30).toFixed(1) + 'px)';
+  }
+}
+
 /* Rata: kierroksen voittaja ottaa askeleen kohti maalilinjaa.
  * ⚠️ Aikapelissä maalia ei ole, joten rata venyy johtajan mukaan — muuten
  * juoksijat ajaisivat ulos radalta heti kun kymmenen askelta täyttyy. */
@@ -545,13 +606,11 @@ function nrYksinRataPituus() {
 }
 
 function nrYksinRata() {
-  var y = NR.yksin, pituus = nrYksinRataPituus();
-  nrE('nrRata').hidden = false;
-  [['nrSinaMerkki', y.voitot], ['nrApinaMerkki', y.haviot]].forEach(function (r) {
-    var osuus = Math.max(0, Math.min(1, r[1] / pituus)) * 100;
-    /* Merkin oma leveys pois, jotta se pysähtyy lipulle eikä sen yli. */
-    nrE(r[0]).style.left = 'calc(' + osuus.toFixed(1) + '% - ' + (osuus * 0.30).toFixed(1) + 'px)';
-  });
+  var y = NR.yksin;
+  nrRataPiirra([
+    { nimi: 'Sinä',  merkki: '🙂', arvo: y.voitot, oma: true },
+    { nimi: 'Apina', merkki: '🐵', arvo: y.haviot }
+  ], nrYksinRataPituus());
 }
 
 function nrYksinLoppuiko() {
@@ -712,6 +771,216 @@ function nrYksinLoppu() {
   nrE('nrYksinUusi').hidden = false;
 }
 
+/* ============================================================
+ * KAVERUSKISA: OMAAN TAHTIIN, SAMA KELLO
+ *
+ * Marko 10.12.2026: «minuutti aikaa tehdä laskuja kilpaa ja sitten kumpi on
+ * ehtinyt siinä ajassa laskea enemmän — molempien pitäisi nähdä se kaverin
+ * edistyminen koko ajan.»
+ *
+ * ⚠️ KUMPIKAAN EI ODOTA KETÄÄN. Jokaisella on OMA noppasarja, jonka palvelin
+ * arpoi. Siksi hitaampi ei jarruta nopeampaa eikä päinvastoin — se on koko
+ * ero luokkapeliin, jossa kaikki saavat saman silmäluvun ja odottavat
+ * kierroksen loppuun.
+ *
+ * ⚠️ PISTEET LASKEE PALVELIN. Asiakas lähettää ratkaisemansa laskut
+ * (indeksi + vastaus), ja palvelin tarkistaa ne omaa noppasarjaansa vasten.
+ * ⛔ Älä lähetä pistelukua: se olisi pyyntö luottaa laitteeseen, ja kahden
+ * lapsen kisassa se on juuri se mitä ei haluta.
+ *
+ * ⚠️ AIKA ON PALVELIMEN (`palvelinAika()`), ei laitteen. Kahdella puhelimella
+ * on kaksi kelloa, eikä kisa voi päättyä eri aikaan eri ruudulla.
+ * ============================================================ */
+
+var NR_KESTO = { askel: 10000, min: 20000, max: 180000 };
+
+async function nrAvaaKaveripeli() {
+  var nimi = nrE('nrNimi').value;
+  if (!nimi.trim()) { nrVirhe('nrLiityVirhe', 'Kirjoita ensin pelaajanimi.'); return; }
+  nrVirhe('nrLiityVirhe', '');
+  nrE('nrKaveri').disabled = true;
+  try {
+    NR.asetukset.pelitapa = 'vauhti';
+    var v = await api('luo', { asetukset: NR.asetukset });
+    NR.koodi = v.koodi;
+    NR.isantaAvain = v.isantaAvain;
+    /* Avaaja liittyy heti myös pelaajana: kaveruskisassa ei ole erillistä
+     * isäntälaitetta kuten luokkapelissä. */
+    var j = await api('liity', { koodi: v.koodi, nimi: nimi, vari: 1 + Math.floor(Math.random() * 10) });
+    NR.rooli = 'pelaaja';
+    NR.avain = j.pelaajaAvain;
+    NR.id = j.pelaajaId;
+    NR.vauhti = null;
+    nrPaivita(j.tila);
+    nrAloitaKysely();
+  } catch (e) {
+    NR.koodi = null; NR.isantaAvain = null;
+    nrVirhe('nrLiityVirhe', (e && e.viesti) || 'Kisan avaaminen ei onnistunut.');
+  }
+  nrE('nrKaveri').disabled = false;
+}
+
+function nrKestoNaytto() {
+  nrE('nrKestoNayta').textContent = Math.round(NR.asetukset.kestoMs / 1000) + ' s';
+}
+
+function nrKestoSaada(suunta) {
+  NR.asetukset.kestoMs = Math.max(NR_KESTO.min,
+    Math.min(NR_KESTO.max, NR.asetukset.kestoMs + suunta * NR_KESTO.askel));
+  nrKestoNaytto();
+  nrLahetaAsetukset();
+}
+
+async function nrAloitaVauhti() {
+  if (!NR.isantaAvain) return;
+  nrE('nrAloita').disabled = true;
+  try {
+    NR.vauhti = null;
+    var v = await nrApi('aloitaVauhti', { avain: NR.isantaAvain });
+    nrPaivita(v.tila);
+  } catch (e) {
+    nrE('nrAloita').disabled = false;
+  }
+}
+
+function nrVauhtiAula(t) {
+  var avaaja = !!NR.isantaAvain;
+  NR.asetukset = t.asetukset;
+  nrE('nrKoodiLaatikko').hidden = false;
+  nrE('nrKoodiNayta').textContent = t.koodi;
+  nrE('nrAsetukset').hidden = !avaaja;
+  nrE('nrVauhtiRivi').hidden = !avaaja;
+  nrE('nrTasot').hidden = true;
+  nrE('nrYksinMuoto').hidden = true;
+  nrE('nrKierrosRivi').hidden = true;
+  nrE('nrPelaajaLista').hidden = false;
+  nrE('nrPelaajiaN').parentNode.hidden = false;
+  nrAsetuksetNaytto();
+  nrKestoNaytto();
+  nrPelaajatListaan(t.pelaajat);
+  nrE('nrPelaajiaN').textContent = t.pelaajat.length;
+  nrE('nrAloita').hidden = !avaaja;
+  nrE('nrAloita').disabled = t.pelaajat.length < 1;
+  nrE('nrAloita').textContent = 'Aloita kisa';
+  nrE('nrAulaOhje').hidden = false;
+  nrE('nrAulaOhje').textContent = avaaja
+    ? (t.pelaajat.length < 2 ? 'Kerro kaverille koodi ' + t.koodi + ' — hän liittyy sillä.' : 'Kaveri on mukana. Aloita kun olette valmiita.')
+    : 'Odota, että kisa alkaa.';
+}
+
+/* Kuinka pitkä rata? Johtajan mukaan, vähintään kymmenen askelta — kisassa
+ * ei ole kiinteää maalia, vaan aika ratkaisee. */
+function nrVauhtiPituus(t) {
+  var suurin = 0;
+  for (var i = 0; i < t.pelaajat.length; i++) suurin = Math.max(suurin, t.pelaajat[i].pisteet);
+  return Math.max(10, suurin + 1);
+}
+
+function nrVauhtiRata(t) {
+  var rivit = t.pelaajat.map(function (p) {
+    var oma = p.id === NR.id;
+    /* Oma piste voi olla palvelinta edellä: lähetys on matkalla. Näytetään
+     * suurempi, jotta oma juoksija ei nytkähdä taaksepäin. */
+    var arvo = oma && NR.vauhti ? Math.max(p.pisteet, NR.vauhti.oikein) : p.pisteet;
+    return { nimi: p.nimi, merkki: oma ? '🙂' : '🐵', arvo: arvo, oma: oma };
+  });
+  nrRataPiirra(rivit, nrVauhtiPituus(t));
+}
+
+function nrVauhtiNaytto(t) {
+  if (!NR.vauhti || NR.vauhti.koodi !== t.koodi) {
+    NR.vauhti = { koodi: t.koodi, nopat: t.omatNopat || [], i: 0, jono: [], oikein: 0, lahti: false };
+    nrE('nrYksinUusi').hidden = true;
+    nrE('nrNappaimisto').hidden = true;
+    nrE('nrValitulos').hidden = true;
+    nrE('nrLasku').textContent = '';
+    nrE('nrAikapalkki').hidden = false;
+  }
+  if (!NR.vauhti.nopat.length && t.omatNopat) NR.vauhti.nopat = t.omatNopat;
+  nrVauhtiRata(t);
+  nrE('nrOttelu').hidden = true;
+  nrE('nrPisteetNyt').textContent = '';
+
+  var nyt = palvelinAika();
+  if (nyt < t.vauhti.t0) {
+    nrE('nrKierrosNro').textContent = 'Valmiina…';
+    nrE('nrLasku').textContent = Math.max(1, Math.ceil((t.vauhti.t0 - nyt) / 1000));
+    if (!NR.vauhti.lahti) {
+      NR.vauhti.lahti = true;
+      /* Noppa pysähtyy tasan lähtöhetkellä, kuten luokkapelissä. */
+      var viive = Math.max(0, (t.vauhti.t0 - NR_HEITTO_MS) - nyt);
+      setTimeout(function () { nrVauhtiHeita(); }, viive);
+    }
+    return;
+  }
+  nrE('nrKierrosNro').textContent = Math.max(0, Math.ceil((t.vauhti.loppuu - nyt) / 1000)) + ' s jäljellä';
+  var k = t.vauhti.loppuu - t.vauhti.t0;
+  nrE('nrAikapalkki').firstChild.style.width =
+    (Math.max(0, Math.min(1, (t.vauhti.loppuu - nyt) / k)) * 100).toFixed(1) + '%';
+}
+
+function nrVauhtiHeita() {
+  var w = NR.vauhti;
+  if (!w || w.i >= w.nopat.length) return;
+  nrE('nrNappaimisto').hidden = true;
+  nrNoppaValmis().heita(w.nopat[w.i], function () {
+    if (!NR.vauhti || NR.tila.vaihe !== 'vauhti') return;
+    var lasku = nrLasku(NR.vauhti.nopat[NR.vauhti.i], NR.tila.asetukset);
+    NR.vauhti.lasku = lasku;
+    NR.syote = '';
+    nrSyoteNayta();
+    nrE('nrValitulos').hidden = true;
+    nrE('nrLasku').textContent = lasku.teksti + ' = ?';
+    nrE('nrNappaimisto').hidden = false;
+  });
+}
+
+/* ⚠️ Väärä vastaus ei vie kisaa eteenpäin — sama sääntö kuin yksinpelissä.
+ * Aika rankaisee jo itsessään. */
+function nrVauhtiVastaus() {
+  var w = NR.vauhti;
+  if (!w || !w.lasku || NR.syote === '' || NR.tila.vaihe !== 'vauhti') return;
+  if (parseInt(NR.syote, 10) !== w.lasku.oikea) {
+    NR.syote = '';
+    nrSyoteNayta();
+    nrE('nrSyote').classList.remove('nr-syote--pieleen');
+    void nrE('nrSyote').offsetWidth;
+    nrE('nrSyote').classList.add('nr-syote--pieleen');
+    return;
+  }
+  w.jono.push({ i: w.i, v: w.lasku.oikea });
+  w.oikein++;
+  w.lasku = null;
+  w.i++;
+  var el = nrE('nrValitulos');
+  el.hidden = false;
+  el.className = 'nr-valitulos nr-valitulos--oikein';
+  el.textContent = w.oikein + ' valmista';
+  nrVauhtiRata(NR.tila);
+  nrVauhtiHeita();
+}
+
+function nrVauhtiLoppu(t) {
+  nrVauhtiRata(t);
+  nrE('nrNappaimisto').hidden = true;
+  nrE('nrAikapalkki').hidden = true;
+  nrE('nrKierrosNro').textContent = 'Aika loppui';
+  nrE('nrOttelu').hidden = true;
+  nrE('nrLasku').textContent = '';
+  var paras = t.pelaajat.slice().sort(function (a, b) { return b.pisteet - a.pisteet; });
+  var oma = null;
+  for (var i = 0; i < t.pelaajat.length; i++) if (t.pelaajat[i].id === NR.id) oma = t.pelaajat[i];
+  var tasan = paras.length > 1 && paras[0].pisteet === paras[1].pisteet;
+  var el = nrE('nrValitulos');
+  el.hidden = false;
+  el.className = 'nr-valitulos nr-valitulos--loppu ' +
+    (tasan ? '' : (oma && paras[0].id === oma.id ? 'nr-valitulos--oikein' : 'nr-valitulos--havio'));
+  el.textContent = tasan ? 'Tasapeli! ' + paras[0].pisteet + ' kumpikin'
+    : (oma && paras[0].id === oma.id ? 'Voitit! ' + paras[0].pisteet + ' laskua 🏆'
+       : paras[0].nimi + ' voitti ' + paras[0].pisteet + ' laskulla.');
+  nrE('nrYksinUusi').hidden = true;
+}
+
 /* ---------------------------------------------------------------- kytkentä */
 /* ⚠️ KYTKE KERRAN. Kaksi kuuntelijaa samassa napissa lähettäisi vastauksen
  * kahdesti. */
@@ -750,6 +1019,9 @@ function nrKytke() {
   });
 
   nrE('nrYksin').addEventListener('click', nrYksinAlku);
+  nrE('nrKaveri').addEventListener('click', nrAvaaKaveripeli);
+  nrE('nrKestoVahemman').addEventListener('click', function () { nrKestoSaada(-1); });
+  nrE('nrKestoEnemman').addEventListener('click', function () { nrKestoSaada(1); });
   nrE('nrYksinUusi').addEventListener('click', nrYksinAlku);
   var tasoNapit = document.querySelectorAll('.nr-taso');
   for (var t = 0; t < tasoNapit.length; t++) {
@@ -774,7 +1046,9 @@ function nrKytke() {
   nrE('nrMaaraEnemman').addEventListener('click', function () { if (NR.yksin) nrYksinSaada(1); });
 
   function nrSeuraavaKierros() {
-    if (NR.rooli === 'yksin') nrYksinKierros(); else nrAloitaKierros();
+    if (NR.rooli === 'yksin') { nrYksinKierros(); return; }
+    if (NR.isantaAvain && NR.asetukset.pelitapa === 'vauhti') { nrAloitaVauhti(); return; }
+    nrAloitaKierros();
   }
   nrE('nrAloita').addEventListener('click', nrSeuraavaKierros);
   nrE('nrSeuraava').addEventListener('click', nrSeuraavaKierros);
@@ -793,7 +1067,9 @@ function nrKytke() {
   }
   nrE('nrPyyhi').addEventListener('click', function () { NR.syote = NR.syote.slice(0, -1); nrSyoteNayta(); });
   function nrVastaa() {
-    if (NR.rooli === 'yksin') nrYksinVastaus(); else nrLahetaVastaus();
+    if (NR.rooli === 'yksin') { nrYksinVastaus(); return; }
+    if (NR.tila && NR.tila.asetukset && NR.tila.asetukset.pelitapa === 'vauhti') { nrVauhtiVastaus(); return; }
+    nrLahetaVastaus();
   }
   nrE('nrLaheta').addEventListener('click', nrVastaa);
   document.addEventListener('keydown', function (e) {
