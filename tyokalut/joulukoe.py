@@ -30,6 +30,7 @@ Ajo:
 """
 import http.server
 import io
+import json
 import os
 import re
 import shutil
@@ -571,6 +572,87 @@ def portti_itsetesti():
     return virheet
 
 
+def _data11(kansio=None):
+    """Luukun 11 tehtavaolio `tarina.js`:sta (`luvut` + `yhtaSuuri`).
+
+    `kansio` osoittaa hiekkalaatikkoon mutaatioajossa — ilman sita
+    saanto lukisi OIKEAA tiedostoa ja olisi aina vihrea."""
+    polku = os.path.join(kansio or SIVU, 'tarina.js')
+    if not os.path.exists(polku):
+        return None
+    with open(polku, encoding='utf-8') as f:
+        teksti = f.read()
+    m = re.search(r'window\.TARINA\s*=\s*', teksti)
+    if not m:
+        return None
+    try:
+        data = json.loads(teksti[m.end():teksti.rindex(';')])
+    except ValueError:
+        return None
+
+    def etsi(x):
+        if isinstance(x, dict):
+            if 'luvut' in x and 'yhtaSuuri' in x:
+                return x
+            for v in x.values():
+                o = etsi(v)
+                if o:
+                    return o
+        elif isinstance(x, list):
+            for v in x:
+                o = etsi(v)
+                if o:
+                    return o
+        return None
+    return etsi(data)
+
+
+def robottisanat_nimet(luvut, plus, yhtasuuri):
+    """Samat tiedostonimet jotka `tehtavat.js`:n `aaneksi` johtaa."""
+    def slug(w):
+        return (w.lower().replace('\u00e4', 'a').replace('\u00f6', 'o')
+                .replace(' ', '-'))
+    nimet = {slug(w) for w in luvut}
+    nimet.add(slug(plus))
+    nimet.add(slug(yhtasuuri))
+    nimet.add('robotti-ilmoitti')
+    return nimet
+
+
+def robottisanat_tuomio(nimet, levylla):
+    """Puuttuva sana on HILJAISUUS (P36), ei virhe — siksi tama tarkistin.
+
+    ⚠️ MITA TAMA EI KATA: `aaneksi`-saanto on kahdessa paikassa (JS ja
+    tassa), ja jos JS:n saanto muuttuu, tama tarkistin vertaa yha vanhalla
+    saannolla johdettuja nimia. Se huomaa siis DATAN ja TIEDOSTOJEN
+    eriytymisen (uusi lukusana, uudelleennimetty aani) muttei JS:n oman
+    saannon muutosta. ⛔ Ala kirjoita tahan etta se kattaa molemmat."""
+    virheet = []
+    puuttuu = sorted(nimet - levylla)
+    if puuttuu:
+        virheet.append('luukun 11 robottisanoilta puuttuu aani: %s'
+                       % ', '.join(puuttuu))
+    yli = sorted(levylla - nimet)
+    if yli:
+        virheet.append('aanet/robotti/ sisaltaa sanoja joita mikaan ei '
+                       'soita: %s' % ', '.join(yli))
+    return virheet
+
+
+def robottisanat_itsetesti():
+    n = robottisanat_nimet(['YKSI', 'NELJ\u00c4'], 'PLUS', 'YHT\u00c4 SUURI')
+    virheet = []
+    if n != {'yksi', 'nelja', 'plus', 'yhta-suuri', 'robotti-ilmoitti'}:
+        virheet.append('robottisanat_itsetesti: nimien johto rikki (%s)' % n)
+    if not robottisanat_tuomio({'yksi'}, set()):
+        virheet.append('robottisanat_itsetesti: puuttuva aani ei halyta')
+    if not robottisanat_tuomio(set(), {'yksi'}):
+        virheet.append('robottisanat_itsetesti: ylimaarainen aani ei halyta')
+    if robottisanat_tuomio({'yksi'}, {'yksi'}):
+        virheet.append('robottisanat_itsetesti: halyttaa oikeasta tilasta')
+    return virheet
+
+
 def osa1():
     virheet = []
     aja = [sys.executable, os.path.join(TANNE, 'tarina.py'), '--vain-tarkista']
@@ -612,6 +694,16 @@ def osa1():
     virheet.extend(aikakatkaisu_itsetesti())
     with open(os.path.join(SIVU, 'kalenteri.js'), encoding='utf-8') as _f6:
         virheet.extend(portti_tuomio(portti_lue(_f6.read())))
+    virheet.extend(robottisanat_itsetesti())
+    _rob = os.path.join(SIVU, 'aanet', 'robotti')
+    _t11 = _data11()
+    if _t11 and os.path.isdir(_rob):
+        virheet.extend(robottisanat_tuomio(
+            robottisanat_nimet(_t11['luvut'], _t11['plus'], _t11['yhtaSuuri']),
+            {f[:-4] for f in os.listdir(_rob) if f.endswith('.m4a')}))
+    elif not _t11:
+        virheet.append('luukun 11 robottisanoja ei loytynyt tarina.js:sta — '
+                       'EI MITATTAVISSA, ei lapimeno')
     virheet.extend(kuvajono_itsetesti())
     virheet.extend(galleria_itsetesti())
     virheet.extend(kuvajono_tuomio(kuvapuutteet))
@@ -1097,8 +1189,8 @@ MUTAATIOT = [
     # mutaatio koettelee juuri sita.
     ('P91: luukun 11 yhtalot katoavat kuittauksessa',
      'tehtavat.js',
-     "  var naytto = e('div', 'vaakanaytto sailyta');",
-     "  var naytto = e('div', 'vaakanaytto');"),
+     "    naytto.classList.add('sailyta');",
+     "    naytto.classList.remove('sailyta');"),
 
     # 🔴 P91 kohta 8: kupla ja naytto yhdessa nakymassa. Vaaka on naista
     #    ainoa jonka voi kasvattaa, ja `aspect-ratio` tarkoittaa etta
@@ -1107,6 +1199,16 @@ MUTAATIOT = [
      'kalenteri.css',
      '  aspect-ratio: 5 / 4;\n}',
      '  aspect-ratio: 5 / 14;\n}'),
+
+    # 🔴 Robotin sanat ovat HILJAISUUTTA jos tiedosto puuttuu (P36), joten
+    #    ainoa oire vaarasta nimesta on se, ettei robotti sano mitaan.
+    #    Tama mutaatio todistaa, etta `robottisanat_tuomio` ajetaan.
+    #    ⚠️ Kohde on `tarina.js` eli DATA: sama sana on seka ruudun teksti
+    #    etta aanitiedoston nimi, ja juuri sen parin eriytymista mitataan.
+    ('P92: luukun 11 lukusanalle ei ole aanta',
+     'tarina.js',
+     '      "NELJ\u00c4",',
+     '      "NELJ\u00c4S",'),
 
     # ---------------------------------------------------------------- P73
     # Soitin ja Aani/Teksti yhdella rivilla. Marko 7.12.2026 klo 7.48:
@@ -2491,6 +2593,18 @@ def mutaatiot():
                 if galleria_tuomio(_f8.read()):
                     print('   ✓ %s (galleria-saanto huomasi)' % nimi)
                     continue
+            # Sama luukun 11 robottisanoille (P92). ⚠️ Puuttuva aani on
+            # HILJAISUUTTA, joten selainkavely ei voi huomata sita — vain
+            # tama saanto voi. 📐 Ensimmainen versioni luki oikeaa kansiota
+            # eika hiekkalaatikkoa, ja mutaatio oli «ei huomattu».
+            _rob3 = os.path.join(kohde, 'aanet', 'robotti')
+            _t113 = _data11(kohde)
+            if _t113 and os.path.isdir(_rob3) and robottisanat_tuomio(
+                    robottisanat_nimet(_t113['luvut'], _t113['plus'],
+                                       _t113['yhtaSuuri']),
+                    {f[:-4] for f in os.listdir(_rob3) if f.endswith('.m4a')}):
+                print('   ✓ %s (robottisanat-saanto huomasi)' % nimi)
+                continue
             # ⚠️ KEHYSSIVU KOKOAA KAKSI LAPIKAVELYA, JOTEN «VIHREA» ON ERI
             #    EHTO: molempien on oltava ✅. ⛔ Ala lue `'✅' in teksti`a
             #    kehyssivulta — jos toinen leveys on punainen ja toinen

@@ -636,7 +636,7 @@
         ],
         "plus": "PLUS",
         "yhtaSuuri": "YHTÄ SUURI",
-        "robotti": "– {YHTALO}, P1-ZZ4 ilmoitti.",
+        "robotti": "– {YHTALO}, robotti ilmoitti.",
         "vastaukset": {
           "alku": "Napauta täytteitä vaa'an tyhjälle puolelle.",
           "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois."

@@ -2915,6 +2915,25 @@ function apuvalineet() {
       return !!(window.matchMedia
         && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     },
+    /* Robotin yhtälö SANOINA (P91 kohta 6): `robotti/kahdeksan`,
+       `robotti/yhta-suuri`, … ⚠️ EI `soitaOhje`a, vaikka molemmat
+       soittavat tehtävän ääntä: ohje saa «Kuuntele uudelleen» -napin, ja
+       se nappi lupaisi ohjeen mutta soittaisi viimeisimmän yhtälön.
+       Puuttuva tiedosto on hiljaisuus (P36), joten tämä toimii myös
+       silloin kun vain osa sanoista on äänitetty. */
+    soitaSanat: function (nimet) {
+      /* ⚠️ PALAUTTAA `false` EIKA LUPAUSTA kun aani on pois. Kutsuja
+         odottaa lauseen loppua (P92 kohta 4), ja heti tayttyva lupaus
+         nayttaisi silta kuin lause olisi jo soinut — pizza paistuisi
+         ensimmaisella mikrotehtavalla eika 0,52 s:n kohdalla. */
+      if (!tila.aani || !nimet || !nimet.length) return false;
+      /* P92 kohta 1: 0,1 s sanojen valiin, 0,3 s ennen viimeista
+         (`robotti-ilmoitti`), ja P92 kohta 2: 0,4 s hiljaisuus jonon
+         alkuun, koska naista tiedostoista se on leikattu pois. */
+      return NorsuAani.jono(nimet, function (nimi, i) {
+        return i === nimet.length - 2 ? 300 : 100;
+      }, 400);
+    },
     /* Tehtävän oma ohjeääni (P62 kohta 8). ⚠️ Ehto on `tila.aani`, EI
        `kuunnellaan()`: jälkimmäinen vaatii että luukulla on kertojan
        äänitys, ja tehtäväohje voi olla olemassa ennen sitä. Puuttuva

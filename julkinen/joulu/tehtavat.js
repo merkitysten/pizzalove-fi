@@ -3735,11 +3735,12 @@ TEHTAVAT.sienet = function (paikka, o, luukku, valmis, apu) {
    tyylisääntö 3 kieltää valmiit symbolimerkit ja P47 koodilla piirretyn
    grafiikan. Tämä on typografiaa kuten aukko tehtävämonisteessa.
 
-   ⛔ EI `soitaOhje`a: ääntä `tehtava-11-1` ei ole äänitetty, ja kutsu loisi
-   «Kuuntele uudelleen» -napin, joka lupaisi äänen jota ei ole (mitattu
-   7.12.2026, ks. kalenteri.js:n toistonapin vartija). Ohjeen teksti on
-   datassa valmiina äänitystä varten, ja kun tiedosto saapuu, tähän tulee
-   yksi rivi.
+   ⚠️ ÄÄNI: ohje `tehtava-11-1` soitetaan kerran tehtävän alkaessa, ja
+   robotti lukee valmiin yhtälön sanoina kansiosta `aanet/robotti/`
+   (P91 kohta 6). Molemmat ovat hiljaisuutta jos tiedostoa ei ole (P36),
+   joten tehtävä toimii myös ennen äänitystä. ⛔ Robotin sanoja EI soiteta
+   `soitaOhje`lla: se tekisi niistä ohjeen, jonka «Kuuntele uudelleen»
+   -nappi lupaisi ohjetta ja soittaisi yhtälön.
 
    ⚠️ `sailyta` ON NÄYTÖSSÄ, EI VAA'ASSA. Lapsen tuotos on kolme yhtälöä;
    vaaka on kuvitusta, jonka lapsi on juuri nähnyt. Sama havainto kuin
@@ -3828,7 +3829,12 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
   if (window.ResizeObserver) new ResizeObserver(asetaPizza).observe(laatikkokuva);
 
   /* ---- vaa'an näyttö: yhtälö, jossa paikat täyttyvät ---- */
-  var naytto = e('div', 'vaakanaytto sailyta');
+  /* ⚠️ `sailyta` LISATAAN VASTA KUN ENSIMMAINEN YHTALO ON VALMIS
+     (`valmisKierros`). 📐 Mitattu 10.12.2026: kun lapsi painoi «Ohita
+     tehtava» heti, kuittaukseen jai `10 = ___ + ___` ja sen alle
+     «Poksi taytti laatikoiden toiveet.» — tyhja yhtalo esitettiin
+     tuloksena. P77 sailyttaa LAPSEN TYON, ei tehtavan pohjaa. */
+  var naytto = e('div', 'vaakanaytto');
   naytto.setAttribute('aria-live', 'polite');
   paikka.appendChild(naytto);
 
@@ -3866,10 +3872,31 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
   function lausekkeeksi(arvot) {
     return sanoin(arvot).join(' ' + (o.plus || 'PLUS') + ' ');
   }
+  /* ⚠️ ÄÄNITIEDOSTON NIMI JOHDETAAN SANASTA, EI TOISESTA LISTASTA. Sama
+     `luvut`-taulukko on sekä ruudun teksti että äänen sisältö; kaksi listaa
+     ajautuisi erilleen juuri siinä kohdassa jossa robotti sanoisi eri asian
+     kuin ruudulla lukee. «YHTÄ SUURI» → `yhta-suuri`. */
+  function aaneksi(sana) {
+    return String(sana).toLowerCase()
+      .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/\s+/g, '-');
+  }
+  function robotinAanet(k, arvot) {
+    var sanat = sanoin([k.arvo]).concat([o.yhtaSuuri || 'YHTÄ SUURI']);
+    sanoin(arvot).forEach(function (s, i) {
+      if (i > 0) sanat.push(o.plus || 'PLUS');
+      sanat.push(s);
+    });
+    var nimet = sanat.map(function (s) { return 'robotti/' + aaneksi(s); });
+    /* Lopputunniste on tiedoston nimi eikä lapsen näkemä sana, joten se on
+       koodissa kuten `tehtava-11-1`. Kehyslause `o.robotti` on ruudun
+       teksti; tämä on sen äänivastine. */
+    nimet.push('robotti/robotti-ilmoitti');
+    return nimet;
+  }
   function robotinSanat(k, arvot) {
     var yhtalo = sanoin([k.arvo])[0] + ' ' + (o.yhtaSuuri || 'YHTÄ SUURI')
       + ' ' + lausekkeeksi(arvot);
-    return (o.robotti || '– {YHTALO}, P1-ZZ4 ilmoitti.')
+    return (o.robotti || '– {YHTALO}, robotti ilmoitti.')
       .replace('{YHTALO}', yhtalo);
   }
 
@@ -4005,22 +4032,43 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
     var k = nyt();
     lukko = true;
     tehdyt[kohta] = valitut.slice();
+    naytto.classList.add('sailyta');   // nyt naytossa on lapsen omaa
     apu.taytteet.forEach(function (t) { napit[t.arvo].disabled = true; });
     kerro(palaute, robotinSanat(k, valitut), true);
     if (apu.tallennaLauseke) apu.tallennaLauseke(lausekkeeksi(valitut));
     /* Pizza paistuu ja laatikko saa sen (P91 kohta 6). ⚠️ Palojen määrä on
        täytteen arvo (`levitaPohjalle` oletus), joten pizzan voi laskea. */
-    setTimeout(function () {
-      if (ohi) return;
+    var paistettu = false;
+    function paista() {
+      if (paistettu || ohi) return;
+      paistettu = true;
       laatikkoPizza.classList.remove('laatikko10__pizza--piilossa');
       levitaPohjalle(laatikkoPizza, apu.taytteet, valitut.slice(),
                      summa(valitut) * 7 + 3);
       laatikkokuva.classList.add('laatikko10__kuva--sulkee');
-    }, 520);
-    /* 📐 2200 ms: pizza on perillä 520 ms:n kohdalla, ja sen on JÄÄTÄVÄ
-       näkyviin laatikossa ennen seuraavaa laatikkoa (sama oppi kuin
-       luukussa 10, P90 A.4). */
-    setTimeout(seuraava, 2200);
+      /* 📐 1680 ms: pizzan on JÄÄTÄVÄ näkyviin laatikossa ennen seuraavaa
+         laatikkoa (sama oppi kuin luukussa 10, P90 A.4). Ilman ääntä
+         kokonaisaika on sama 2200 ms kuin ennen. */
+      setTimeout(seuraava, 1680);
+    }
+    /* ⚠️ PIZZA ODOTTAA ROBOTIN LAUSETTA (P92 kohta 4): muuten pizza on jo
+       laatikossa kun robotti vasta sanoo, mistä se tehtiin. Ilman ääntä
+       `soitaSanat` palauttaa `false`, ja silloin viive on 520 ms. */
+    var puhe = apu.soitaSanat && apu.soitaSanat(robotinAanet(k, valitut));
+    if (puhe && puhe.then) {
+      puhe.then(paista);
+      /* ⛔ ÄÄNI EI SAA JUMITTAA TEHTÄVÄÄ. Jos lupaus ei jostain syystä
+         täyty, kierros ei vaihtuisi koskaan — ja lapsi jäisi katsomaan
+         valmista yhtälöä ilman pizzaa.
+         📐 20 s mitattu, ei arvattu: kahdeksan sanan lause (`KAHDEKSAN
+         YHTÄ SUURI VIISI PLUS YKSI PLUS KAKSI`) kesti selaimessa 9,9 s
+         taukoineen. ⛔ Älä laske tätä lähelle sitä — varaverkko joka
+         laukeaa ajoissa katkaisee robotin kesken lausetta, ja se näyttää
+         samalta kuin rikki mennyt ääni. */
+      setTimeout(paista, 20000);
+    } else {
+      setTimeout(paista, 520);
+    }
   }
 
   function seuraava() {
@@ -4048,6 +4096,9 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
   }
 
   piirra();
+  /* Yksi ohje koko tehtävälle: kolme kierrosta ovat sama tehtävä eri
+     luvuilla, joten vaiheohjetta ei ole (vrt. luukku 6:n `tehtava-06-N`). */
+  if (apu.soitaOhje) apu.soitaOhje('tehtava-11-1');
 };
 
 /* ------------------------- 12 ja 18 · avaaminen yksi kerrallaan

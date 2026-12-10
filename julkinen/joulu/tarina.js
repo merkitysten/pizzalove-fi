@@ -924,7 +924,7 @@ window.TARINA = {
   },
   {
    "paiva": 11,
-   "otsikko": "Kaikkea ei voi punnita",
+   "otsikko": "Voiko kaikkea punnita?",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-11.webp",
    "kuvaJalkeen": "luukku-11-jalkeen.webp",
@@ -984,7 +984,7 @@ window.TARINA = {
      ],
      "plus": "PLUS",
      "yhtaSuuri": "YHTÄ SUURI",
-     "robotti": "– {YHTALO}, P1-ZZ4 ilmoitti.",
+     "robotti": "– {YHTALO}, robotti ilmoitti.",
      "vastaukset": {
       "alku": "Napauta täytteitä vaa'an tyhjälle puolelle.",
       "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois."
@@ -996,7 +996,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Kolme kertaa vaaka tasapainottui. Joka kerta P1-ZZ4 nosti täytteet vaa'alta pizzapohjalle ja paistoi pizzan. Kolme laatikkoa sai pizzan, jossa oli sen oma toive.</p><p>– TOIVEET MITATTU. TOIVEET TÄYTETTY. VAAKA TOIMII.</p><p>Viimeisenä vaakaan istahti pieni pizzalaatikko. Vaaka värähti tuskin lainkaan.</p><p>Se ei sanonut mitään. Se vain odotti.</p><p>– YKSI TÄYTE. ARVO: YKSI.</p><p>Robotin valot vilkkuivat hetken. Sitten ne pysähtyivät.</p><p>– YKSI TÄYTE, JONKA ARVO ON YKSI… OLIIVI!</p><p>– Vain oliiviako? Basso kysyi.</p><p>– Olen niin pieni, ettei minuun ole koskaan mahtunut yhtään pizzaa.</p><p>P1-ZZ4 paistoi pienen pienen pizzan, jossa oli yksi oliivi. Se mahtui laatikkoon täydellisesti.</p><p>– Mistä sinä tiesit? laatikko kuiskasi.</p><p>– MITTASIN.</p><p>Laatikko halasi pientä oliivipizzaansa niin onnellisena, että sen kansi melkein irtosi. Ja samalla Basson lyhdyn liekki loisti kirkkaammin kuin kertaakaan tätä ennen.</p><p>P1-ZZ4 yritti mitata laatikon iloa vaa'alla.</p><p>Vaaka ei liikkunut lainkaan.</p><p>Robotti yritti uudelleen.</p><p>– MITTAUSTULOS: NOLLA. EI YHTÄÄN MITÄÄN.</p><p>– Mutta ei se tarkoita, etteikö iloa olisi, Poksi sanoi.</p><p>Basso naputti robotin metallista päätä.</p><p>– Niin, taidat yrittää punnita asiaa, jota ei voi vaa'alla mitata, Basso sanoi.</p><p>P1-ZZ4 jäi miettimään.</p><p>Sen kyljessä syttyi pieni sydämenmuotoinen valo.</p><p>Kaikki eivät kuitenkaan hymyilleet.</p><p>Tehtaan nurkassa kaksi apinaa kuiskutteli.</p><p>– Näiksää? Se robotti antaa täytteitä kenelle tahansa.</p><p>– No näin kyl! Koht se varmast jakka meidänki täytte poies.</p><p>NAKS. Ensimmäinen täytesäkki meni lukkoon. NAKS. Sitten toinen.</p><p>Lukkojen raoista tihkui violettia savua, ja koko tehtaan läpi puhalsi jäinen viima.</p><p>Ylimmän kerroksen pimeydessä, muiden katseilta suojassa, joku seurasi tarkasti kaikkea, mitä alhaalla tapahtui.</p>"
+     "html": "<p>Kolme kertaa vaaka tasapainottui. Joka kerta P1-ZZ4 nosti täytteet vaa'alta pizzapohjalle ja paistoi pizzan. Kolme laatikkoa sai pizzan, jossa oli sen oma toive.</p><p>– TOIVEET MITATTU. TOIVEET TÄYTETTY. VAAKA TOIMII.</p><p>Viimeisenä vaakaan istahti pieni pizzalaatikko. Vaaka värähti tuskin lainkaan.</p><p>Se ei sanonut mitään. Se vain odotti.</p><p>– YKSI TÄYTE. ARVO: YKSI.</p><p>Robotin valot vilkkuivat hetken. Sitten ne pysähtyivät.</p><p>– YKSI TÄYTE, JONKA ARVO ON YKSI… OLIIVI!</p><p>– Vain oliiviako? Basso kysyi.</p><p>– Olen niin pieni, ettei minuun ole koskaan mahtunut yhtään pizzaa.</p><p>P1-ZZ4 paistoi pienen pienen pizzan, jossa oli yksi oliivi. Se mahtui laatikkoon täydellisesti.</p><p>– Mistä sinä tiesit? laatikko kuiskasi.</p><p>– MITTASIN.</p><p>Laatikko halasi pientä oliivipizzaansa niin onnellisena, että sen kansi melkein irtosi. Ja samalla Basson lyhdyn liekki loisti kirkkaammin kuin kertaakaan tätä ennen.</p><p>P1-ZZ4 yritti ymmärtää, mitä tehtaassa juuri nyt tapahtuu, ja mitata laatikon iloa vaa'alla.</p><p>Vaaka ei liikkunut lainkaan.</p><p>Robotti yritti uudelleen.</p><p>– MITTAUSTULOS: NOLLA. EI YHTÄÄN MITÄÄN.</p><p>– Mutta ei se tarkoita, etteikö iloa olisi, Poksi sanoi.</p><p>Basso tönäisi robottia kevyesti.</p><p>– Niin, taidat yrittää punnita asiaa, jota ei voi vaa'allasi mitata, Basso sanoi.</p><p>P1-ZZ4 jäi miettimään tätä. Ja lopulta sen kylkeen syttyi pieni sydämenmuotoinen valo.</p><p>Tehtaassa kaikki eivät kuitenkaan hymyilleet.</p><p>Nimittäin tehtaan nurkassa kaksi apinaa kuiskutteli toisilleen.</p><p>– Näiksää? Se robotti antaa täytteitä kenelle tahansa.</p><p>– No näin kyl! Koht se varmast jakka meidänki täytte poies.</p><p>NAKS. Ensimmäinen täytesäkki meni lukkoon. NAKS. Sitten toinen.</p><p>Lukkojen raoista tihkui violettia savua, ja koko tehtaan läpi puhalsi jäinen viima.</p><p>Ylimmän kerroksen pimeydessä, muiden katseilta suojassa, joku seurasi tarkasti kaikkea, mitä alhaalla tapahtui.</p>"
     },
     {
      "laji": "koukku",

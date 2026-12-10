@@ -313,11 +313,24 @@ var NorsuAani = (function () {
   }
 
   /* Soittaa nimet peräkkäin, `tauko` millisekuntia väliin.
-     Puuttuva nimi ohitetaan hiljaa (P36). Keskeytys katkaisee jonon. */
-  function jono(nimet, tauko) {
+     Puuttuva nimi ohitetaan hiljaa (P36). Keskeytys katkaisee jonon.
+
+     `tauko` saa olla myös funktio `(nimi, i) => ms`, missä `i` on juuri
+     soitetun nimen paikka. ⚠️ Syy on mitattu eikä tyylikysymys: luukun 11
+     robottisanoissa väli on 0,1 s mutta viimeisen edellä 0,3 s (P92 kohta
+     1), ja yksi luku ei voi olla molempia. `alku` on hiljaisuus ENNEN
+     ensimmäistä nimeä — robottisanoista leikattiin alkuhiljaisuus pois,
+     ja P69 sanoo että iPhone ja langattomat kuulokkeet syövät silloin
+     ensimmäisen tavun. ⛔ Älä poista `alku`a «koska muissa tiedostoissa
+     on 0,5 s»: näissä ei ole. */
+  function jono(nimet, tauko, alku) {
     var i = 0;
     var oma = {};
     jono.kaynnissa = oma;
+    function odota(ms) {
+      if (!ms) return Promise.resolve();
+      return new Promise(function (r) { setTimeout(r, ms); });
+    }
     function seuraava() {
       if (jono.kaynnissa !== oma || i >= nimet.length) return Promise.resolve();
       var nimi = nimet[i++];
@@ -327,11 +340,16 @@ var NorsuAani = (function () {
            sekunnissa ilman etta kukaan kuulee mitaan. */
         if (estettyNimi) return;
         if (jono.kaynnissa !== oma || i >= nimet.length) return;
-        return new Promise(function (r) { setTimeout(r, tauko || 0); })
-          .then(seuraava);
+        var ms = typeof tauko === 'function' ? tauko(nimi, i - 1) : tauko;
+        return odota(ms || 0).then(seuraava);
       });
     }
-    return seuraava();
+    return odota(alku).then(function () {
+      /* ⚠️ Lippu luetaan VASTA alkuhiljaisuuden jälkeen: luukun vaihto
+         kesken odotuksen ei saa päästää jonoa alkamaan. */
+      if (jono.kaynnissa !== oma) return;
+      return seuraava();
+    });
   }
 
   /* ⚠️ `katkaise()` NOLLAA MYOS ESTON. P68 kohta 2 sanoo, etta teksti
