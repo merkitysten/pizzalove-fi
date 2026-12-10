@@ -1094,6 +1094,7 @@ Marko testasi luukun 10 iPhonella 10.12. klo 0.10–0.18 (luukku on jo julkinen)
 4. **Oikean vastauksen jälkeen pizza liukuu laatikon pohjalle** ja jää näkyviin avoimeen laatikkoon (laatikkokuvissa on tyhjä pohja); vasta sitten seuraava laatikko. Marko: «Sehän voisi mennä ja se olisi kiva lisä.»
 5. **Loppunäkymä: kolme avointa laatikkoa, kussakin oma pizza, arvo alla** (10, 6, 8). Korvaa pelkät pizzat. Ei kalapizzoja (P87 B kohta 5).
 6. **Tehty tehtävä tiivistyy yhdeksi riviksi** («Kuuntelit laatikoiden toiveet.») kun lapsi painaa Jatka ja tarina jatkuu, vieritettävässä näkymässä. Marko: «Miksi koukkukysymysten kohdalla tulee vielä uudelleen nuo pizzat kuvaan?» Syy: tehty tehtävä jäi tarinan väliin, ja Tekstit pois -tilassa se oli ainoa asia jälkeen-kuvan ja värityskuvan välissä. Selvitä, koskeeko sama muita luukkuja; jos koskee, sama tiivistys kaikkiin.
+   → ⛔ **Rajattu 10.12. klo 01: vain luukku 10, muut ennallaan, ei sweeppiä.** Mittaus ja perustelut: «P90 A.6:n rajaus» alempana. Tämä kohta on jo selvitetty — älä mittaa uudelleen äläkä tee sweeppiä.
 7. **Testi** 360 × 640 ja 390 × 664, vieritettävä ja ruututila, Tekstit päällä ja pois: kupla näkyy ilman vieritystä tehtävän alkaessa, pizza jää laatikkoon, loppunäkymässä kolme laatikkoa pizzoineen, koukkujen kohdalla ei pizzoja.
 
 **B. Kuvat (koordinaattori):** `luukku-10.webp` ja `luukku-10-jalkeen.webp` uudelleen. Marko: «Poksi ei näytä itseltään. Se ei ole söpö ja siltä puuttuu se sen sydän tuntomerkki. Bassokin on vähän oudon näköinen. Housut on siniset … Jälkeen kuvassa lyhty ei hohda.»
@@ -1101,6 +1102,22 @@ Marko testasi luukun 10 iPhonella 10.12. klo 0.10–0.18 (luukku on jo julkinen)
 2. Basso kuten luukuissa 7–9: housut vaalean turkoosin ja valkoisen raidalliset.
 3. Lyhty: päiväkuvassa hehku kuten luukussa 9; jälkeen-kuvassa selvästi kirkkaampi kuin päiväkuvassa (lämpö tarttuu lyhtyyn).
 4. Värityskuva ja somekuva uudelleen uudesta jälkeen-kuvasta.
+
+### P90 A.6:n rajaus (10.12.2026 klo 01): tiivistys VAIN luukkuun 10, ei sweeppiä
+
+Tarkentaa P90 kohtaa A.6. Sen alkuperäinen muotoilu («selvitä, koskeeko sama muita luukkuja; jos koskee, sama tiivistys kaikkiin») jää yllä näkyviin, mutta **sweeppiä ei tehdä.** Code mittasi ensin, kuten kohta käski, ja Marko sai mittauksen ja neljä vaihtoehtoa (vain luukku 10 · kolme pahinta 21, 23, 5 · kaikki paitsi 7 ja 9 · kaikki 18). Marko valitsi ensimmäisen: **vain luukku 10, muut luukut ennallaan.**
+
+**Mittaus** (kävely kaikkien luukkujen läpi, kuittaukseen jäävän `.vuoro__tuotos`-lohkon korkeus): tiivistymätön lohko on **18 luukussa 24:stä**, 62 px – 776 px. Luukut 1 (231 px, kivikehys), 2 (120, pohja), 4 (208, pizzat), 5 (436, kympit), 6 (205, imurit), 7 (373, paperi), 8 (384, jako), 9 (209, sienilasku ja odottajat), 11 (214, vaaka), 14 (118, aikajana), 15 (186, lautaset), 16 (265, resepti), 17 (62, parit), 19 (120, pohja), 20 (261, kympit), **21 (776, hyllyt)**, 23 (569, todisteet), 24 (121, reki). Ilman jäävää lohkoa: luukut **3, 12, 13, 18 ja 22**.
+
+**Miksi ei sweeppiä.** Korkeus yksin ei tee lohkosta vikaa, eivätkä nuo 18 luukkua ole yksi ilmiö. Luukussa 10 jäivät kolme pizzaa, jotka lapsi oli **jo nähnyt** tehtävän lopussa, ja ne ilmestyivät uudelleen koukkukysymyksen kohdalle — juuri siitä Marko huomautti. Muualla lohko on lapsen oma tuotos, jonka näkyminen on erikseen päätetty. Sweep kumoaisi:
+
+- **P77 kohta 1** — «yhdistetty paperi jää näkyviin kuittaukseen» (luukku 7)
+- **P86 kohta 5** — luukun 9 laskurivit
+- periaatteen **«lapsen oma tuotos jää näkyviin — lapsi haluaa nähdä tekemänsä»**, joka on myös vartijan väitteenä (`tuotosMitattu`)
+
+Lisäksi **yhdeksän** näistä luukuista on jo julkisia.
+
+**Voimaan jää:** `tuotosMitattu`-väite vartijassa, P77 kohta 1 ja P86 kohta 5 sellaisinaan. Luukku 10 on tämän jälkeen **ainoa luukku ilman `sailyta`-luokkaa**; syy on kirjoitettu myös koodiin (`julkinen/joulu/tehtavat.js`, luukun 10 `vertailu`), jotta poikkeusta ei korjata pois yhdenmukaisuuden vuoksi. Toteutus: `47e2081` (A.1–A.5 ja luukun 10 oma A.6) ja `73cbdca` (rajaus koodiin).
 
 ## Odottaa Markon päätöstä
 
