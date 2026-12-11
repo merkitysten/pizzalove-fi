@@ -607,18 +607,21 @@
             "arvo": 10,
             "paikkoja": 2,
             "kupla": 3,
+            "toive": "TOIVE PAINAA KYMMENEN. KAKSI TÄYTETTÄ. ANANAS JA YKSI TUNTEMATON.",
             "laatikkokuva": "luukku-10-laatikko-1.webp"
           },
           {
             "arvo": 8,
             "paikkoja": 3,
             "kupla": 5,
+            "toive": "TOIVE PAINAA KAHDEKSAN. KOLME TÄYTETTÄ. KATKARAPU JA KAKSI TUNTEMATONTA.",
             "laatikkokuva": "luukku-10-laatikko-2.webp"
           },
           {
             "arvo": 10,
             "paikkoja": 3,
             "kupla": 2,
+            "toive": "TOIVE PAINAA KYMMENEN. KOLME TÄYTETTÄ. TOMAATTI JA KAKSI TUNTEMATONTA.",
             "laatikkokuva": "luukku-10-laatikko-3.webp"
           }
         ],

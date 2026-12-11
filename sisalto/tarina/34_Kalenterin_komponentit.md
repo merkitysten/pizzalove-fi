@@ -37,16 +37,16 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.54rem` | 1 | `.todisteet__lokero .todiste` |
 | `.58rem` | 1 | `.kuvapuuttuu` |
 | `.62rem` | 1 | `.todiste` |
+| `.67em` | 1 | `.vaakanaytto__rivi--valmis` |
 | `.68rem` | 1 | `.aikajana__paat` |
 | `.72rem` | 1 | `.soitin__aika` |
-| `.74em` | 1 | `.vaakanaytto__rivi--valmis` |
 | `.78rem` | 1 | `.todisteet__teksti` |
 | `1em` | 1 | `.kyltti__rivi--painettu` |
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
 | `10.5px` | 1 | `.kympit .valmispizza__lasku` |
 | `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
-| `12px` | 2 | `.tayte__arvo`, `.valmispizza__lasku` |
+| `12px` | 3 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 7 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
@@ -62,11 +62,12 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `22px` | 1 | `.opastus h2` |
 | `24px` | 2 | `.lasku10__rivi`, `.luku10` |
 | `26px` | 1 | `.tulostusnakyma__sulje` |
+| `27px` | 1 | `.kupla10__tuntematon` |
 | `max(13px, calc(var(--luukku) * .44))` | 1 | `.luukku` |
 | `clamp(19px,2.6vw,25px)` | 1 | `.otsikko` |
 | `clamp(20px,6.4vw,28px)` | 1 | `.sienilasku` |
 | `clamp(22px,7vw,30px)` | 1 | `.imurit__lasku` |
-| `clamp(19px, 6vw, 26px)` | 1 | `.vaakanaytto` |
+| `clamp(29px, 9vw, 39px)` | 1 | `.vaakanaytto` |
 
 ## 3 · Napit ja kytkimet
 

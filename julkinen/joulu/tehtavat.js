@@ -3774,6 +3774,14 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
   kupla.setAttribute('role', 'img');
   paikka.appendChild(kupla);
 
+  /* ---- robotin repliikki kuplan alla (P93 A.2) ----
+     Sama lause, jonka robotti sanoo ääneen. ⚠️ Pienellä ja aikuiselle:
+     lapsi lukee kuplan kuvista, joten lause ei korvaa kuplaa vaan seuraa
+     sitä. ⛔ Älä kirjoita lausetta koodiin — se on datassa (`toive`),
+     koska sama lause on äänitiedoston sisältö. */
+  var toiverivi = e('div', 'vaaka__toive');
+  paikka.appendChild(toiverivi);
+
   /* ---- vaaka ---- */
   var kehys = e('div', 'vaaka');
   var jalusta = e('img', 'vaaka__jalusta');
@@ -3806,6 +3814,12 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
   var oikea = kuppi('oikea', kupit.oikea);
   keinu.appendChild(vipu);
   kehys.appendChild(keinu);
+  /* ---- työpizza vaa'an keskellä (P93 D.1) ----
+     ⚠️ KEHYKSESSÄ EIKÄ KEINUSSA: keinu kallistuu, ja kallistuvan kerroksen
+     sisällä pizza kiertyisi mukana — ja juuri silloin kun vaaka on
+     tasapainossa, eli kulma on 0 eikä virhettä näkisi kuvasta. */
+  var tyopizza = pizzaPohja('vaaka__pizza vaaka__pizza--piilossa');
+  kehys.appendChild(tyopizza);
   paikka.appendChild(kehys);
 
   /* Laatikko istuu vasemmassa kupissa, ja valmis pizza ilmestyy sen
@@ -3855,6 +3869,7 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
     n.appendChild(e('span', 'tayte10__arvo', String(t.arvo)));
     /* ⚠️ NIMI EI KATOA RUUDUNLUKIJALTA vaikka se katoaa ruudulta. */
     n.setAttribute('aria-label', t.nimi + ', arvo ' + t.arvo);
+    n.setAttribute('aria-pressed', 'false');
     n.addEventListener('click', function () { napauta(t.arvo); });
     napit[t.arvo] = n;
     taytteet.appendChild(n);
@@ -3910,19 +3925,48 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
   }
 
   /* ---- piirto ---- */
+  /* ⚠️ KUPLA KERTOO KOKO TOIVEEN, EI VAIN TUNNETTUA TÄYTETTÄ (P93 A.1).
+     Marko 11.12.2026: «Näissä olisi kaikissa hyvä olla sanottuna se, että
+     esim. katkarapu ja kaksi tuntematonta.» Tunnettu täyte on
+     TÄYSVÄRINEN: himmennys merkitsi «tämä on jo saatu», ja C.2:n jälkeen
+     se on kupissa alusta asti — himmennys olisi ollut päällä aina.
+     Tuntemattomat ovat kysymysmerkkipaikkoja SAMAA MUOTOA kuin yhtälön
+     tyhjät paikat, jotta lapsi näkee ne samoiksi asioiksi. */
   function piirraKupla() {
     var k = nyt();
     kupla.textContent = '';
-    if (!k) { kupla.hidden = true; return; }
+    toiverivi.textContent = '';
+    if (!k) { kupla.hidden = true; toiverivi.hidden = true; return; }
     kupla.hidden = false;
+    toiverivi.hidden = !k.toive;
     var t = tayteArvolla(k.kupla);
-    kupla.setAttribute('aria-label', 'Laatikko sanoi yhden täytteen: '
-      + ((t || {}).nimi || k.kupla));
     var s = e('span', 'kupla10__tayte');
     if (t) s.appendChild(tayteKuva(t, 38));
-    /* Saatu täyte himmenee — se on kuplan ainoa «teksti». */
-    if (valitut.indexOf(k.kupla) >= 0) s.classList.add('kupla10__tayte--sai');
     kupla.appendChild(s);
+    for (var j = 1; j < k.paikkoja; j += 1) {
+      kupla.appendChild(e('span', 'kupla10__tuntematon', '?'));
+    }
+    kupla.setAttribute('aria-label', k.toive
+      || ('Laatikko sanoi yhden täytteen: ' + ((t || {}).nimi || k.kupla)));
+    if (k.toive) toiverivi.textContent = k.toive;
+  }
+
+  /* Täytenappi näyttää valinnan (P93 C.1). ⚠️ Kuplan oma täyte on kupissa
+     alusta asti ja sen nappi on valittu ja LUKITTU (C.2) — siksi lapsi ei
+     voi edes yrittää tuplatäytettä, ja `napauta`n tuplasuoja jää
+     varmistukseksi jota kukaan ei näe (C.3). */
+  function piirraNapit() {
+    var k = nyt();
+    apu.taytteet.forEach(function (t) {
+      var n = napit[t.arvo];
+      var valittu = valitut.indexOf(t.arvo) >= 0;
+      var lukittu = !!k && t.arvo === k.kupla;
+      n.classList.toggle('tayte10--valittu', valittu);
+      n.setAttribute('aria-pressed', valittu ? 'true' : 'false');
+      n.setAttribute('aria-label', t.nimi + ', arvo ' + t.arvo
+        + (lukittu ? ', laatikon oma toive'
+                   : valittu ? ', valittu — napauta ottaaksesi pois' : ''));
+    });
   }
 
   function piirraKuppi() {
@@ -3989,10 +4033,14 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
     piirraLaatikko();
     piirraKupla();
     piirraKuppi();
+    piirraNapit();
     piirraNaytto();
     piirraKulma();
-    kerro(palaute, valitut.length ? (o.vastaukset || {}).kesken
-                                  : (o.vastaukset || {}).alku);
+    /* ⚠️ APURIVI «Napauta täytettä uudelleen…» EI OLE NÄKYVISSÄ (P93 B.2).
+       Valittu nappi kertoo saman asian ilman riviä, ja rivi vei tilan
+       jonka yhtälöt tarvitsevat (B.3). Ohje ei katoa ruudunlukijalta: se
+       on napin omassa `aria-label`issa (`piirraNapit`). */
+    kerro(palaute, (o.vastaukset || {}).alku);
   }
 
   /* ---- lapsen napautus ---- */
@@ -4018,6 +4066,10 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
   function napauta(arvo) {
     var k = nyt();
     if (ohi || lukko || !k) return;
+    /* ⛔ LAATIKON OMA TOIVE EI LÄHDE KUPISTA (P93 C.2). Se ei ole virhe
+       vaan asia joka on päätetty, joten vaaka ei keikahda — mitään ei
+       tapahdu. */
+    if (arvo === k.kupla) return;
     var i = valitut.indexOf(arvo);
     if (i >= 0) {                       // sama täyte uudelleen: ota pois
       valitut.splice(i, 1);
@@ -4026,11 +4078,14 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
     }
     if (valitut.length >= k.paikkoja) { keikahda(); return; }
     if (summa(valitut) + arvo > k.arvo) { keikahda(); return; }
-    if (valitut.length === k.paikkoja - 1
-        && valitut.indexOf(k.kupla) < 0 && arvo !== k.kupla) {
-      keikahda();
-      return;
-    }
+    /* ⛔ TÄSSÄ OLI KOLMAS KIELTO: «viimeistä paikkaa ei saa täyttää,
+       jos laatikon oma toive puuttuu». Se poistettiin P93 C.2:n myötä,
+       koska siitä tuli TAVOITTAMATON: `aloitaKierros` panee laatikon oman
+       täytteen kuppiin, ja tämän funktion ensimmäinen ehto estää sen
+       poistamisen — eli `valitut` ei voi olla ilman sitä. Sääntö on yhä
+       voimassa, mutta se on nyt rakenteessa eikä vartiossa. ⚠️ Älä
+       palauta ehtoa: vartio jonka ehto ei voi toteutua näyttää
+       suojaukselta eikä ole sellainen, eikä mikään koe voi laueta siitä. */
     valitut.push(arvo);
     piirra();
     if (tasapainossa()) valmisKierros();
@@ -4047,18 +4102,68 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
     if (apu.tallennaLauseke) apu.tallennaLauseke(lausekkeeksi(valitut));
     /* Pizza paistuu ja laatikko saa sen (P91 kohta 6). ⚠️ Palojen määrä on
        täytteen arvo (`levitaPohjalle` oletus), joten pizzan voi laskea. */
+    /* ---- P93 D.1: PIZZA TEHDÄÄN NÄKYVÄSTI JA SE MENEE LAATIKKOON ----
+       Marko 11.12.2026: «Valmiit pizzat ei osu niihin laatikoihin, jotka on
+       siellä vaakakupissa. Se on nyt niin huomaamaton, että sitä ei edes
+       oikein näe.» Ennen tätä pizza ilmestyi suoraan laatikon pohjalle,
+       noin 30 px leveänä, kahden kupin välissä.
+
+       Neljä vaihetta: täytteet nousevat kupista ISOLLE pohjalle vaa'an
+       keskelle · pizza paistuu (hehku) · liukuu laatikkoon · laatikko
+       pitää sen näkyvissä 1,5 s ennen seuraavaa.
+       ⚠️ SIIRTO MITATAAN (sama kuvio kuin luukussa 10): matka riippuu
+       ruudun leveydestä, joten sitä ei voi kirjoittaa CSS:ään. */
     var paistettu = false;
+    var PAISTO = 800, LIUKU = 620, PITO = 1500;
     function paista() {
       if (paistettu || ohi) return;
       paistettu = true;
+      levitaPohjalle(tyopizza, apu.taytteet, valitut.slice(),
+                     summa(valitut) * 7 + 3);
+      tyopizza.classList.remove('vaaka__pizza--piilossa');
+      tyopizza.classList.add('vaaka__pizza--nousee');
+      /* Täytteet lähtivät kupista pizzalle. ⛔ `valitut` EI muutu: yhtälö
+         ja robotin lause lukevat siitä, ja tyhjennys nollaisi molemmat. */
+      oikea.textContent = '';
+      setTimeout(hehkuu, 420);
+    }
+    function hehkuu() {
+      if (ohi) return;
+      tyopizza.classList.add('vaaka__pizza--paistuu');
+      setTimeout(liukuu, PAISTO);
+    }
+    function liukuu() {
+      if (ohi) return;
+      var pr = tyopizza.getBoundingClientRect();
+      var sr = laatikkoPizza.getBoundingClientRect();
+      if (pr.width && sr.width) {
+        tyopizza.style.transformOrigin = 'top left';
+        tyopizza.style.transform = 'translate(' + (sr.left - pr.left) + 'px,'
+          + (sr.top - pr.top) + 'px) scale(' + (sr.width / pr.width) + ')';
+      }
+      tyopizza.classList.remove('vaaka__pizza--paistuu');
+      tyopizza.classList.add('vaaka__pizza--laskeutuu');
+      setTimeout(perilla, LIUKU);
+    }
+    function perilla() {
+      if (ohi) return;
       laatikkoPizza.classList.remove('laatikko10__pizza--piilossa');
       levitaPohjalle(laatikkoPizza, apu.taytteet, valitut.slice(),
                      summa(valitut) * 7 + 3);
       laatikkokuva.classList.add('laatikko10__kuva--sulkee');
-      /* 📐 1680 ms: pizzan on JÄÄTÄVÄ näkyviin laatikossa ennen seuraavaa
-         laatikkoa (sama oppi kuin luukussa 10, P90 A.4). Ilman ääntä
-         kokonaisaika on sama 2200 ms kuin ennen. */
-      setTimeout(seuraava, 1680);
+      /* Työpizza palaa paikalleen tyhjänä seuraavaa kierrosta varten.
+         ⚠️ `levitaPohjalle` tyhjällä listalla, EI `textContent = ''`:
+         tyhjän pohjan taustakuvan vaihtaa vain levitys itse. */
+      tyopizza.classList.add('vaaka__pizza--piilossa');
+      tyopizza.classList.remove('vaaka__pizza--laskeutuu');
+      tyopizza.classList.remove('vaaka__pizza--nousee');
+      tyopizza.style.transform = '';
+      tyopizza.style.transformOrigin = '';
+      levitaPohjalle(tyopizza, apu.taytteet, [], 17);
+      /* 📐 P93 D.1: pito 1,5 s. ⛔ D.3: kuuntelutilassa seuraava kierros ei
+         ala ennen kuin pizza on laatikossa — siksi `seuraava` on TÄMÄN
+         ketjun päässä eikä omassa ajastimessaan. */
+      setTimeout(seuraava, PITO);
     }
     /* ⚠️ PIZZA ODOTTAA ROBOTIN LAUSETTA (P92 kohta 4): muuten pizza on jo
        laatikossa kun robotti vasta sanoo, mistä se tehtiin. Ilman ääntä
@@ -4080,14 +4185,26 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
     }
   }
 
+  /* Kierros alkaa niin, että laatikon oma toive on jo kupissa (P93 C.2).
+     ⚠️ Se on myös yhtälön ensimmäinen luku, joten `10 = 3 + ___` näkyy
+     alusta asti — juuri se mitä kupla sanoo. */
+  function aloitaKierros() {
+    var k = nyt();
+    valitut = k ? [k.kupla] : [];
+  }
+
   function seuraava() {
     if (ohi) return;
     laatikkokuva.classList.remove('laatikko10__kuva--sulkee');
     kohta += 1;
-    valitut = [];
+    aloitaKierros();
     if (kohta >= kierrokset.length) {
       ohi = true;
       kupla.remove();
+      /* ⚠️ TOIVERIVI LÄHTEE KUPLAN MUKANA: se on kuplan teksti, ja
+         viimeisen kierroksen toive jäisi muuten ruudulle pyytämään
+         jotain, joka on jo tehty. 📐 Mitattu ruudulta 11.12.2026. */
+      toiverivi.remove();
       taytteet.remove();
       piirraNaytto();
       /* ⛔ PALAUTETTA EI TYHJENNETÄ: robotin viimeinen repliikki on hahmon
@@ -4102,12 +4219,39 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
     levitaPohjalle(laatikkoPizza, apu.taytteet, [], 17);
     piirra();
     vieritaNakyviin(kupla, 'nearest');
+    kerroToive(false);
   }
 
+  /* ---- robotti sanoo toiveen ääneen (P93 A.2) ----
+     Järjestys ensimmäisellä kierroksella: `tehtava-11-1` (ohje) →
+     `tehtava-11-kierros-1` (toive). ⚠️ KETJUTETTU EIKÄ RINNAN: `soita`
+     pysäyttää edellisen raidan, joten kaksi peräkkäistä kutsua jättäisi
+     ohjeen kesken. Puuttuva tiedosto on hiljaisuus (P36) ja sen lupaus
+     täyttyy heti, joten tämä toimii myös ennen äänitystä — kierros ei jää
+     odottamaan ääntä jota ei ole. */
+  function kerroToive(ensimmainen) {
+    if (!apu.soitaOhje) return;
+    var nimi = 'tehtava-11-kierros-' + (kohta + 1);
+    /* ⛔ EI ILMOITETA OHJEEKSI NIMEÄ JOTA EI OLE ÄÄNITETTY. «Kuuntele
+       uudelleen» soittaa sen ohjeen joka on nyt voimassa, joten puuttuva
+       kierrosääni tekisi napista mykän — ja luukulla 11 napin takana on
+       `tehtava-11-1`, joka on olemassa. Tämä on sama sääntö kuin se, joka
+       piti koko kutsun pois siihen asti kunnes ohje oli äänitetty. */
+    function toive() {
+      if (ohi) return;
+      if (!apu.onkoAani) { apu.soitaOhje(nimi); return; }
+      apu.onkoAani(nimi).then(function (on) {
+        if (on && !ohi) apu.soitaOhje(nimi);
+      });
+    }
+    if (!ensimmainen) { toive(); return; }
+    var p = apu.soitaOhje('tehtava-11-1');
+    if (p && p.then) p.then(toive); else toive();
+  }
+
+  aloitaKierros();
   piirra();
-  /* Yksi ohje koko tehtävälle: kolme kierrosta ovat sama tehtävä eri
-     luvuilla, joten vaiheohjetta ei ole (vrt. luukku 6:n `tehtava-06-N`). */
-  if (apu.soitaOhje) apu.soitaOhje('tehtava-11-1');
+  kerroToive(true);
 };
 
 /* ------------------------- 12 ja 18 · avaaminen yksi kerrallaan

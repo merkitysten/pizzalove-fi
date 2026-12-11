@@ -73,6 +73,12 @@ TEKSTI = {
     # lause kortissa ja nappi sen alla. Tarkistettu kalenterista.
     'korttiLause',     # kertojan houkuttelulause kortissa
     'korttiNappi',     # kortin paanapin teksti
+    # Luukku 11 (P91/P92/P93). Tarkistettu kalenterista, ei paatelty:
+    # jokainen nakyy ruudulla robotin repliikkina tai yhtalossa.
+    'toive',           # «TOIVE PAINAA KYMMENEN. KAKSI TAYTETTA. …»
+    'plus',            # «PLUS» yhtalossa
+    'yhtaSuuri',       # «YHTA SUURI KUIN» yhtalossa
+    'robotti',         # kehys «– {YHTALO}, robotti ilmoitti.»
 }
 
 EI = {
@@ -89,10 +95,16 @@ EI = {
 
 # Listat ja sanakirjat joiden ARVOT ovat tekstia tai eivat, riippumatta
 # siita mika avain niissa on.
-LISTA_TEKSTI = {'nakyvat', 'kaikki'}          # viikonpaivat luukussa 7
+# `luvut` (luukku 11): robotin lukusanat YKSI…KYMMENEN. Ne ovat ruudun
+# tekstia yhtalossa — ja samalla aanitiedoston nimen lahde, joten
+# kaannoksen on tultava yhdessa aanten kanssa (ks. `robottiAanet`).
+LISTA_TEKSTI = {'nakyvat', 'kaikki', 'luvut'}  # viikonpaivat luukussa 7
 LISTA_EI = {'paattaa', 'paikalla'}            # tunnuksia ja numeroita
 SANAKIRJA_TEKSTI = {'vastaukset', 'paikkamerkit'}
-SANAKIRJA_EI = {'muutoshetki', 'taytekuva', 'pohjakuva'}
+# `robottiAanet` (luukku 11): sana -> AANITIEDOSTON NIMI. ⛔ Ei kaanneta:
+# arvo on tiedostonimi, ja kaannetty nimi osoittaisi tiedostoon jota ei ole
+# — eika puuttuva aani kaada mitaan, se on hiljaisuutta (P36).
+SANAKIRJA_EI = {'muutoshetki', 'taytekuva', 'pohjakuva', 'robottiAanet'}
 OHITA = {'_lue'}                              # kommentit meille
 
 

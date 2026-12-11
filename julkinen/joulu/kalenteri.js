@@ -2934,6 +2934,18 @@ function apuvalineet() {
         return i === nimet.length - 2 ? 300 : 100;
       }, 400);
     },
+    /* 🔴 ONKO TÄTÄ ÄÄNTÄ OLEMASSA? (P93 A.2) Tehtävä joka ketjuttaa
+       ohjeen jälkeen toisen äänen EI saa ilmoittaa ohjeeksi nimeä, jota
+       ei ole äänitetty: «Kuuntele uudelleen» soittaa aina SEN ohjeen joka
+       on nyt voimassa, joten puuttuva nimi tekisi napista mykän.
+       ⛔ Älä käytä tätä soittamisen ehtona — puuttuva tiedosto on jo
+       hiljaisuus (P36). Tämä on olemassa napin takia. */
+    onkoAani: function (nimi) {
+      if (!nimi || typeof NorsuAani === 'undefined') {
+        return Promise.resolve(false);
+      }
+      return NorsuAani.onko(nimi);
+    },
     /* Tehtävän oma ohjeääni (P62 kohta 8). ⚠️ Ehto on `tila.aani`, EI
        `kuunnellaan()`: jälkimmäinen vaatii että luukulla on kertojan
        äänitys, ja tehtäväohje voi olla olemassa ennen sitä. Puuttuva
@@ -7090,6 +7102,18 @@ function koeAjo() {
           vaite(!sisus.querySelector('.tayte10'),
                 'luukku ' + paiva + ': täytenapit jäivät ruudulle, vaikka '
                 + 'kaikki kolme laatikkoa saivat pizzansa');
+          /* ⚠️ VIIMEINEN TOIVE EI JÄÄ PYYTÄMÄÄN (P93 A.2): se on kuplan
+             teksti, ja kupla on poissa. */
+          vaite(!sisus.querySelector('.vaaka__toive'),
+                'luukku ' + paiva + ': viimeisen kierroksen toive jäi '
+                + 'ruudulle, vaikka kaikki laatikot saivat pizzansa');
+          /* 🔴 P93 D.1: pizza näkyi vaa'an keskellä vähintään kerran, ja
+             vähintään kolmasosan vaa'an leveydestä. ⛔ Ei «näkyi joka
+             kierroksella»: kävely ei pysähdy katsomaan, joten vaatimus
+             olisi ajoituksen mittaus eikä pizzan. */
+          vaite(nyky.v11iso === true,
+                'luukku ' + paiva + ': valmista pizzaa ei nähty kertaakaan '
+                + 'vaa’an keskellä kolmasosan levyisenä (P93 D.1)');
         }
         tehty = true;
       }
@@ -7097,6 +7121,26 @@ function koeAjo() {
         /* Tasapaino saavutettu: pizza paistuu ja laatikko saa sen. Kierros
            vaihtuu itsestään, joten tässä vain odotetaan — ja mitataan se,
            minkä vain tämä hetki näyttää. */
+        /* 🔴 P93 D.1: PIZZA TEHDÄÄN NÄKYVÄSTI VAA'AN KESKELLÄ. Marko
+           11.12.2026: «Se on nyt niin huomaamaton, että sitä ei edes
+           oikein näe.» ⚠️ Mitataan SILLOIN KUN SE NÄKYY: työpizza elää
+           noin 1,8 s kierrosta kohti, ja kävely käy tätä haaraa 700 ms:n
+           välein. Yksikin osuma kolmella kierroksella riittää, ja
+           osumattomuus on oma väitteensä haaran lopussa. */
+        var tyo11 = sisus.querySelector('.vaaka__pizza');
+        if (tyo11 && !tyo11.classList.contains('vaaka__pizza--piilossa')
+            && !nyky.v11iso) {
+          var tr11 = tyo11.getBoundingClientRect();
+          var vr11 = kehys11.getBoundingClientRect();
+          /* Mitataan vasta kun nousu on ohi: kesken animaation leveys on
+             skaalattu, ja mitta kertoisi animaatiosta eikä pizzasta. */
+          if (vr11.width && tr11.width >= vr11.width / 3) {
+            nyky.v11iso = true;
+            vaite(tyo11.querySelectorAll('.pohja__tayte').length > 0,
+                  'luukku ' + paiva + ': vaa’an pizzassa ei ole yhtään '
+                  + 'täytettä');
+          }
+        }
         var pizza11 = sisus.querySelector('.laatikko10__pizza');
         if (pizza11 && !pizza11.classList.contains('laatikko10__pizza--piilossa')
             && nyky.v11pizza !== nro11) {
@@ -7145,6 +7189,23 @@ function koeAjo() {
             vaite(!/\d/.test(kupla11.textContent || ''),
                   'luukku ' + paiva + ': kuplassa näkyy numero: '
                   + kupla11.textContent);
+            /* 🔴 KUPLA KERTOO KOKO TOIVEEN (P93 A.1): tunnettu täyte ja
+               yhtä monta kysymysmerkkipaikkaa kuin tuntemattomia. Ilman
+               tätä lapsi ei tiedä, montako täytettä laatikko haluaa —
+               ja juuri sen Marko huomasi puuttuvan puhelimella. */
+            vaite(kupla11.querySelectorAll('.kupla10__tuntematon').length
+                    === k11.paikkoja - 1,
+                  'luukku ' + paiva + ': kuplassa on '
+                  + kupla11.querySelectorAll('.kupla10__tuntematon').length
+                  + ' tuntematonta paikkaa, täytteitä ' + k11.paikkoja);
+            /* ⛔ TUNNETTU TÄYTE EI OLE HIMMEÄ (P93 A.1): se on kupissa
+               alusta asti, joten «saatu»-himmennys olisi päällä aina. */
+            vaite(!kupla11.querySelector('.kupla10__tayte--sai'),
+                  'luukku ' + paiva + ': kuplan tunnettu täyte on himmennetty');
+            /* ⚠️ SAMA LAUSE TEKSTINÄ (P93 A.2): ääni ei ole ainoa reitti. */
+            var toive11 = sisus.querySelector('.vaaka__toive');
+            vaite(!!toive11 && (toive11.textContent || '').trim().length > 10,
+                  'luukku ' + paiva + ': toivetta ei sanota tekstinä kuplan alla');
             /* ⚠️ NÄYTTÖ KERTOO ARVON JA MÄÄRÄN, EI RATKAISUA (P91 kohta 2). */
             var rivi11 = sisus.querySelector(
               '.vaakanaytto__rivi:not(.vaakanaytto__rivi--valmis)');
@@ -7155,10 +7216,22 @@ function koeAjo() {
                     === k11.paikkoja,
                   'luukku ' + paiva + ': näytössä ei ole ' + k11.paikkoja
                   + ' paikkaa');
+            /* ⚠️ YKSI PAIKKA ON TÄYNNÄ HETI (P93 C.2): laatikon oma toive
+               on kupissa alusta asti, joten yhtälö alkaa `10 = 3 + ___`.
+               ⛔ Ei nollaa — se oli väite ennen C.2:ta. */
             vaite(!!rivi11 && rivi11.querySelectorAll(
-                    '.vaakanaytto__aukko--tayttyi').length === 0,
-                  'luukku ' + paiva + ': näytön paikat eivät ole tyhjiä, vaikka '
-                  + 'kierros on juuri alkanut');
+                    '.vaakanaytto__aukko--tayttyi').length === 1,
+                  'luukku ' + paiva + ': näytössä ei ole tasan yhtä täyttynyttä '
+                  + 'paikkaa, vaikka laatikon oma toive on kupissa');
+            vaite(kupissa11() === 1,
+                  'luukku ' + paiva + ': laatikon oma täyte ei ole kupissa '
+                  + 'kierroksen alussa (' + kupissa11() + ')');
+            /* 🔴 NAPPI NÄYTTÄÄ VALINNAN (P93 C.1). Marko 11.12.2026: «Kun
+               täytettä napauttaa, niin se ei näytä valitulta.» */
+            vaite(!!nappi11(k11.kupla)
+                    && nappi11(k11.kupla).classList.contains('tayte10--valittu'),
+                  'luukku ' + paiva + ': laatikon oman täytteen nappi ei näytä '
+                  + 'valitulta, vaikka täyte on kupissa');
             /* ⚠️ ARVOT NÄKYVÄT TÄYTENAPEISSA (P2): 11 on laskuluukku. */
             vaite(sisus.querySelectorAll('.tayte10__arvo').length === 10,
                   'luukku ' + paiva + ': täytteiden arvot eivät näy '
@@ -7198,27 +7271,52 @@ function koeAjo() {
                kävelyn askelraja (60) on jaettu 24 luukun kesken. */
             nyky.v11kielto = nro11;
             vaaraTayteMitattu = true;
+            /* ---- 1 · laatikon oma toive ei lähde kupista (P93 C.2) ----
+               Se ei ole virhe vaan päätös, joten vaaka ei saa liikkua
+               eikä palaute tuomita. */
             var ennenKulma11 = kulma11();
-            // 1 · sama täyte uudelleen ottaa sen pois (eikä kahdenna)
             nappi11(k11.kupla).click();
             vaite(kupissa11() === 1,
-                  'luukku ' + paiva + ': laatikon oma täyte ei mennyt kuppiin');
-            vaite(kulma11() > ennenKulma11 + 0.5,
-                  'luukku ' + paiva + ': vaaka ei liikkunut täytteen '
-                  + 'lisäämisestä (' + ennenKulma11 + ' → ' + kulma11() + ')');
-            vaite(!!kupla11.querySelector('.kupla10__tayte--sai'),
-                  'luukku ' + paiva + ': laatikon oma täyte ei himmentänyt '
-                  + 'kuplan kuvaa');
-            nappi11(k11.kupla).click();
-            vaite(kupissa11() === 0,
-                  'luukku ' + paiva + ': sama täyte kahdesti jäi kuppiin '
-                  + 'kahdesti (' + kupissa11() + ') — tuplatäyte ei kelpaa, '
-                  + 'ja toinen napautus on lapsen ainoa peruutus');
-            // 2 · liian painava täyte palaa
-            nappi11(k11.kupla).click();
+                  'luukku ' + paiva + ': laatikon oma täyte lähti kupista '
+                  + 'napauttamalla (' + kupissa11() + ')');
+            vaite(kulma11() === ennenKulma11,
+                  'luukku ' + paiva + ': vaaka liikkui laatikon oman täytteen '
+                  + 'napautuksesta');
+            /* ---- 2 · muu täyte menee ja tulee pois, ja nappi näyttää sen ---- */
+            var vapaa11 = null, vi;
+            for (vi = 1; vi <= 10 && vapaa11 === null; vi += 1) {
+              /* ⛔ TIUKASTI PIENEMPI: yhtä suuri täyttäisi toiveen, ja
+                 kahden paikan kierros valmistuisi kesken kieltokokeen. */
+              if (nappi11(vi) && vi !== k11.kupla
+                  && vi + k11.kupla < k11.arvo) vapaa11 = vi;
+            }
+            vaite(vapaa11 !== null,
+                  'luukku ' + paiva + ': yksikään täyte ei mahtuisi laatikon '
+                  + 'oman täytteen rinnalle — valintaa ei voi mitata');
+            if (vapaa11 !== null) {
+              nappi11(vapaa11).click();
+              vaite(kupissa11() === 2,
+                    'luukku ' + paiva + ': täyte ' + vapaa11
+                    + ' ei mennyt kuppiin');
+              vaite(nappi11(vapaa11).classList.contains('tayte10--valittu'),
+                    'luukku ' + paiva + ': napautettu täyte ei näytä valitulta');
+              vaite(kulma11() > ennenKulma11 + 0.5,
+                    'luukku ' + paiva + ': vaaka ei liikkunut täytteen '
+                    + 'lisäämisestä (' + ennenKulma11 + ' → ' + kulma11() + ')');
+              nappi11(vapaa11).click();
+              vaite(kupissa11() === 1,
+                    'luukku ' + paiva + ': sama täyte kahdesti jäi kuppiin '
+                    + 'kahdesti (' + kupissa11() + ') — tuplatäyte ei kelpaa, '
+                    + 'ja toinen napautus on lapsen ainoa peruutus');
+              vaite(!nappi11(vapaa11).classList.contains('tayte10--valittu'),
+                    'luukku ' + paiva + ': pois otettu täyte näyttää yhä '
+                    + 'valitulta');
+            }
+            /* ---- 3 · liian painava täyte palaa ---- */
             var liian11 = null, li;
             for (li = 10; li >= 1 && !liian11; li -= 1) {
-              if (nappi11(li) && k11.kupla + li > k11.arvo) liian11 = li;
+              if (nappi11(li) && li !== k11.kupla
+                  && k11.kupla + li > k11.arvo) liian11 = li;
             }
             vaite(!!liian11,
                   'luukku ' + paiva + ': yksikään täyte ei ylittäisi toiveen '
@@ -7234,39 +7332,20 @@ function koeAjo() {
                     'luukku ' + paiva + ': vaaka liikkui hylätystä täytteestä');
               eiTuomitse11('liian painavasta täytteestä');
             }
-            // 3 · laatikon omaa täytettä ei saa jättää pois
-            nappi11(k11.kupla).click();          // kuppi tyhjäksi
-            var muu11 = null, mi;
-            for (mi = 1; mi <= 10 && !muu11; mi += 1) {
-              if (nappi11(mi) && mi !== k11.kupla
-                  && mi + k11.kupla <= k11.arvo) muu11 = mi;
-            }
-            var pari11 = muu11 === null ? null : k11.arvo - muu11;
-            if (muu11 !== null && pari11 !== k11.kupla && nappi11(pari11)
-                && k11.paikkoja === 2) {
-              nappi11(muu11).click();
-              nappi11(pari11).click();
-              vaite(kupissa11() === 1,
-                    'luukku ' + paiva + ': vaaka hyväksyi oikean summan ilman '
-                    + 'laatikon omaa täytettä (' + muu11 + ' + ' + pari11
-                    + ' = ' + k11.arvo + ') — pizza olisi väärä');
-              eiTuomitse11('laatikon toiveen puuttumisesta');
-              nappi11(muu11).click();            // kuppi tyhjäksi
-            }
-            // 4 · liikaa täytteitä: paikat täynnä, summa liian pieni
+            /* ---- 4 · liikaa täytteitä: paikat täynnä ---- */
             var pieni11 = null, pi;
             for (pi = 1; pi <= 10 && pieni11 === null; pi += 1) {
               if (nappi11(pi) && pi !== k11.kupla
                   && pi + k11.kupla < k11.arvo) pieni11 = pi;
             }
             if (pieni11 !== null && k11.paikkoja === 2) {
-              nappi11(k11.kupla).click();
               nappi11(pieni11).click();
               vaite(kupissa11() === 2,
                     'luukku ' + paiva + ': kuppiin ei mahtunut kahta täytettä');
               var kolmas11 = null, ki;
               for (ki = 1; ki <= 10 && !kolmas11; ki += 1) {
-                if (nappi11(ki) && ki !== k11.kupla && ki !== pieni11) {
+                if (nappi11(ki) && ki !== k11.kupla && ki !== pieni11
+                    && pieni11 + k11.kupla + ki <= k11.arvo) {
                   kolmas11 = ki;
                 }
               }
@@ -7278,16 +7357,18 @@ function koeAjo() {
                 eiTuomitse11('liiasta täytteestä');
               }
               nappi11(pieni11).click();
-              nappi11(k11.kupla).click();
             }
             tehty = true;
           }
           else {
-            /* ---- ratkaisu: laatikon oma täyte ensin ---- */
-            liuos11.forEach(function (a) {
-              var n = nappi11(a);
-              if (n && !n.disabled) n.click();
-            });
+            /* ---- ratkaisu ----
+               ⛔ Laatikon oma täyte EI ole napautettava: se on kupissa
+               alusta asti (P93 C.2), ja napautus olisi tyhjä teko. */
+            liuos11.filter(function (a) { return a !== k11.kupla; })
+              .forEach(function (a) {
+                var n = nappi11(a);
+                if (n && !n.disabled) n.click();
+              });
             vaite(kulma11() === 0,
                   'luukku ' + paiva + ': vaaka ei asettunut suoraan, vaikka '
                   + 'summa on ' + k11.arvo + ' (' + kulma11() + ')');

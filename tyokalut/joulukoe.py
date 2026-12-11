@@ -626,6 +626,44 @@ def robottisanat_nimet(luvut, plus, yhtasuuri, kartta=None):
     return nimet
 
 
+def kierrosaanet_tuomio(kierroksia, levylla, keltaiset=None):
+    """Luukun 11 kierrosaanet: joko kaikki tai ei yhtaan (P93 A.2).
+
+    🔴 PUOLIKAS SARJA ON SE VAARA. Puuttuva aani on hiljaisuus (P36), joten
+    jos `tehtava-11-kierros-1` ja `-2` on aanitetty muttei `-3`, kolmas
+    kierros alkaa ilman toivetta eika mikaan kerro siita. ⛔ Ja tyhja
+    sarja EI ole virhe: se on odotustila siihen asti kunnes Marko aanittaa.
+    """
+    nimet = ['tehtava-11-kierros-' + str(i + 1) for i in range(kierroksia)]
+    on = [n for n in nimet if n in levylla]
+    if not on:
+        if keltaiset is not None:
+            keltaiset.append(kierroksia)
+        return []
+    if len(on) == len(nimet):
+        return []
+    return ['luukun 11 kierrosaanista on aanitetty %d/%d (%s) — puuttuva '
+            'aani on hiljaisuus, eli kierros alkaa ilman toivetta'
+            % (len(on), len(nimet), ', '.join(n for n in nimet if n not in on))]
+
+
+def kierrosaanet_itsetesti():
+    virheet = []
+    if kierrosaanet_tuomio(3, set()):
+        virheet.append('kierrosaanet_itsetesti: tyhja sarja halyttaa')
+    if kierrosaanet_tuomio(3, {'tehtava-11-kierros-1', 'tehtava-11-kierros-2',
+                               'tehtava-11-kierros-3'}):
+        virheet.append('kierrosaanet_itsetesti: tays sarja halyttaa')
+    if not kierrosaanet_tuomio(3, {'tehtava-11-kierros-1'}):
+        virheet.append('kierrosaanet_itsetesti: puolikas sarja ei halyta')
+    _k = []
+    kierrosaanet_tuomio(3, set(), _k)
+    if not _k:
+        virheet.append('kierrosaanet_itsetesti: tyhja sarja ei kerro '
+                       'odotustilasta')
+    return virheet
+
+
 def robottisanat_tuomio(nimet, levylla):
     """Puuttuva sana on HILJAISUUS (P36), ei virhe — siksi tama tarkistin.
 
@@ -717,6 +755,18 @@ def osa1():
     elif not _t11:
         virheet.append('luukun 11 robottisanoja ei loytynyt tarina.js:sta — '
                        'EI MITATTAVISSA, ei lapimeno')
+    virheet.extend(kierrosaanet_itsetesti())
+    _aanet = os.path.join(SIVU, 'aanet')
+    if _t11 and os.path.isdir(_aanet):
+        _odottaa = []
+        virheet.extend(kierrosaanet_tuomio(
+            len(_t11.get('kierrokset') or []),
+            {f[:-4] for f in os.listdir(_aanet) if f.endswith('.m4a')},
+            _odottaa))
+        if _odottaa:
+            print('   🟡 P93 A.2: luukun 11 kierrosaanet (%d kpl) odottavat '
+                  'aanitysta — kierros alkaa toistaiseksi ilman toivetta'
+                  % _odottaa[0])
     virheet.extend(kuvajono_itsetesti())
     virheet.extend(galleria_itsetesti())
     virheet.extend(kuvajono_tuomio(kuvapuutteet))
@@ -1157,20 +1207,44 @@ MUTAATIOT = [
      '    if (valitut.length >= k.paikkoja) { keikahda(); return; }',
      '    if (0 > 1) { keikahda(); return; }'),
 
-    # 🔴 Ilman tata lapsi voi koota oikean SUMMAN ilman laatikon omaa
-    #    taytetta (10 = 1 + 3 + 6 ilman tomaattia), ja vaaka
-    #    tasapainottuisi vaarasta pizzasta. Vaite on tehtavan ydin.
-    ('P91: luukussa 11 laatikon oma tayte ei ole pakollinen',
+    # 🔴 Laatikon oma toive on kupissa alusta asti (P93 C.2), eli saanto
+    #    «oikea summa ei riita ilman laatikon omaa taytetta» on nyt
+    #    RAKENTEESSA eika vartiossa. ⛔ Tassa oli 11.12.2026 asti mutaatio
+    #    joka rikkoi sen vartion — se muuttui tavoittamattomaksi samalla
+    #    kun saanto vahvistui, eli mutaatio oli menossa lapi vihreana.
+    #    Tama korvaa sen: jos laatikon toive EI ole kupissa, kolme vaitetta
+    #    kaatuu (kuppi, nayton taynna oleva paikka, valittu nappi).
+    ('P93: luukussa 11 laatikon toive ei ole kupissa kierroksen alussa',
      'tehtavat.js',
-     '    if (valitut.length === k.paikkoja - 1\n'
-     '        && valitut.indexOf(k.kupla) < 0 && arvo !== k.kupla) {\n'
-     '      keikahda();\n'
-     '      return;\n'
-     '    }',
-     '    if (false) {\n'
-     '      keikahda();\n'
-     '      return;\n'
-     '    }'),
+     '    valitut = k ? [k.kupla] : [];',
+     '    valitut = [];'),
+
+    ('P93: luukun 11 kupla ei kerro montako taytetta toive haluaa',
+     'tehtavat.js',
+     '    for (var j = 1; j < k.paikkoja; j += 1) {',
+     '    for (var j = 1; j < 1; j += 1) {'),
+
+    ('P93: luukun 11 toivetta ei sanota tekstina',
+     'tehtavat.js',
+     '    if (k.toive) toiverivi.textContent = k.toive;',
+     '    if (!k.toive) toiverivi.textContent = k.toive;'),
+
+    ('P93: luukun 11 viimeinen toive jaa ruudulle pyytamaan',
+     'tehtavat.js',
+     '      toiverivi.remove();',
+     '      kupla.remove();'),
+
+    ('P93: luukun 11 napautettu tayte ei nayta valitulta',
+     'tehtavat.js',
+     "      n.classList.toggle('tayte10--valittu', valittu);",
+     "      n.classList.toggle('tayte10--valittu', false);"),
+
+    # 🔴 P93 D.1: Marko 11.12.2026 «se on nyt niin huomaamaton, ettei sita
+    #    edes oikein nae». Kolmasosa vaa'an leveydesta on se mitta.
+    ('P93: luukun 11 valmis pizza on huomaamattoman pieni',
+     'kalenteri.css',
+     '  width: 38%;\n  aspect-ratio: 1;',
+     '  width: 8%;\n  aspect-ratio: 1;'),
 
     ('P91: luukussa 11 sama tayte mahtuu kuppiin kahdesti',
      'tehtavat.js',
