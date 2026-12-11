@@ -4464,111 +4464,154 @@ TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
 
   /* Yrityksen vaiheet. Savu ensin, sitten neula — siinä järjestyksessä
      lapsi näkee SYYN ennen seurausta. */
-  var SAVU = 950, NEULA = 800, PITO = 1300;
+  /* P97: savu kestää noin 1,5 s, ja VASTA sen jälkeen viisari kääntyy.
+     Jäätyminen osuu hetkeen, jona pilvi on venttiilien päällä (0,7 s) —
+     muuten lapsi näkisi jään ennen kuin savu on tullut. */
+  var SAVU = 700, SAVU_KESTO = 1500, NEULA = 800, PITO = 1300;
+
+  /* ---- P96: MITAT LUETTU TAUSTAKUVASTA, EI ARVATTU ----
+     📐 Mitattu 11.12.2026 `luukku-12-tausta-kylma.webp`:stä (1024 x 1536)
+     etsimällä tummat kolot ja kultainen kehä pikseleittäin:
+       kolojen keskipisteet  x 0,185 · 0,395 · 0,604 · 0,813 W
+                             y 0,225 · 0,363 · 0,501 H   (ero alle 0,3 %
+                             P96:n antamiin lukuihin)
+       mittarin kehä         keskipiste 0,777 W · 0,753 H, säde 0,201 W
+       värivyöhykkeet        sininen −88°…−34°, vihreä −33°…+34°,
+                             punainen +34°…+88° (pystysuorasta)
+     ⛔ Älä kirjoita näitä uudelleen silmällä. Jos taustakuva vaihtuu,
+     mittaa se uudelleen samalla tavalla — kolo on kuvan tummin ympyrä
+     ja kehä sen kirkkain kulta. */
+  var SAR = [18.5, 39.5, 60.4, 81.3];
+  var RIV = [22.5, 36.3, 50.1];
+  var MITTARI_X = 77.7, MITTARI_Y = 75.3;
 
   var ohi = false, kaynnissa = false, epaonnistumisia = 0, vihjeAnnettu = false;
+  var savuKerrottu = false;   // P97: kertojan repliikki vain ensimmäisellä
   var omat = [];              // lapsen avaamat, avausjärjestyksessä
   var palaute = palauteKentta(paikka);
 
   var kehys = e('div', 'uuni12');
   paikka.appendChild(kehys);
+  /* P97 kohta 2: kertojan rivi tehtäväalueen ALLA, oma kenttänsä. ⛔ Ei
+     palautekenttään: siihen tulee yrityksen tulos («Uuni jäi kylmäksi»),
+     ja savun lause katoaisi sekunnissa sen alle. */
+  var savuteksti = e('p', 'palaute palaute--ohje uuni12__savuteksti');
+  paikka.appendChild(savuteksti);
+  /* ⛔ ÄLÄ KÄYTÄ `kerro`a TÄHÄN. 📐 Mitattu 11.12.2026: `kerro` kirjoittaa
+     `className`in kokonaan uusiksi («palaute palaute--ohje»), jolloin
+     `uuni12__savuteksti` katoaa — kenttä oli ruudulla mutta sitä ei
+     löytänyt mikään valitsin, ja vartijan väite oli punainen vaikka
+     teksti näkyi. */
+  function savuSana(t) { savuteksti.textContent = t; }
 
-  /* Savu tulee vasemmalta, lukituista säkeistä — sama suunta kuin
-     päiväkuvassa. Kuvitus on CSS:ää (P95 kohta 8: «Mittari ja savu
-     koodataan»), ei piirros. */
-  var savu = e('div', 'uuni12__savu');
-  savu.setAttribute('aria-hidden', 'true');
-  kehys.appendChild(savu);
+  /* ⚠️ TAUSTA ON KOKO NÄKYMÄ, EI KEHYS SEN YMPÄRILLÄ (P96). Marko
+     11.12.2026 klo 21.28: «Tämä on nyt tehtävänä aivan todella ruma eikä
+     tästä ymmärrä yhtään mitä pitäisi tehdä tai mitä tuo kuvitus
+     tarkoittaa.» Edellinen versio kokosi näkymän paloista: samannäköiset
+     kultaventtiilit, päiväkuvasta värjätty uuni ja selittämätön
+     väripalkki. Nyt tehtaan seinä, venttiilitaulu, uuni ja mittari ovat
+     YHTÄ kuvaa, ja vain liekit vaihtuvat. */
+  var TAUSTAT = {
+    kylma: 'luukku-12-tausta-kylma.webp',
+    lammin: 'luukku-12-tausta-lammin.webp',
+    kuuma: 'luukku-12-tausta-kuuma.webp'
+  };
+  var VENTTIILIT = {
+    kiinni: 'luukku-12-venttiili-kiinni.webp',
+    auki: 'luukku-12-venttiili-auki.webp',
+    jaassa: 'luukku-12-venttiili-jaassa.webp'
+  };
+  var VIISARI = 'luukku-12-viisari.webp';
+  var SAVUKUVA = 'luukku-12-savu.webp';
+  /* P97 kohta 2, Markon oma lause. ⚠️ Teksti on vakiona eikä datassa,
+     koska `tehtavat.json` kääntyy `tarina.js`:ksi generaattorilla, ja
+     käsikirjoitus on 11.12. toisen istunnon työn alla — datan muutos
+     ajaisi generaattorin kesken sitä. `o.savuTeksti` ohittaa tämän
+     heti, kun koordinaattori siirtää lauseen dataan. */
+  var SAVU_LAUSE = 'Voi ei! Ahneuden savu jäädytti venttiilejä.';
+  /* Esilataus: tilan vaihtuessa kuva on jo muistissa eikä välähdä. */
+  [TAUSTAT.kylma, TAUSTAT.lammin, TAUSTAT.kuuma, VENTTIILIT.kiinni,
+   VENTTIILIT.auki, VENTTIILIT.jaassa, VIISARI, SAVUKUVA].forEach(function (nimi) {
+    var esi = new Image();
+    esi.src = 'kuvat/' + nimi;
+  });
 
-  var ruudukko = e('div', 'avaus uuni12__venttiilit');
-  /* ⚠️ SARAKEMÄÄRÄ TULEE DATASTA, EI CSS-LUOKASTA. `aukiAlussa`n luvut
-     ovat paikkoja ruudukossa, joten rivin leveys ja luvut on luettava
-     samasta paikasta — muuten neljä auki olevaa venttiiliä siirtyisi
-     eri kohtaan kuin päiväkuvassa, eikä sitä huomaisi mikään. */
-  ruudukko.style.gridTemplateColumns = 'repeat(' + (o.sarakkeita || 4) + ', 1fr)';
-  kehys.appendChild(ruudukko);
+  var tausta = e('img', 'uuni12__tausta');
+  tausta.src = 'kuvat/' + TAUSTAT.kylma;
+  tausta.alt = '';
+  tausta.setAttribute('aria-hidden', 'true');
+  kehys.appendChild(tausta);
 
-  function kuvanNimi(avain, vara) {
-    return 'kuvat/' + (/\.webp$/.test(o[avain] || '') ? o[avain] : vara);
-  }
+  /* ⛔ SAVU ON KUVA, EI KOODATTU PILVI (P97, Marko 11.12.2026 klo 21.44).
+     Savu tulee vasemmalta, lukituista säkeistä — sama suunta kuin
+     päiväkuvassa. Kuva liikkuu RAJATUN kerroksen sisällä: ilman sitä
+     sisääntulo ja haihtuminen veisivät pilven kortin reunan yli, ja
+     vartija nappaa sen (P76 kohta 1). */
+  var savutie = e('div', 'uuni12__savutie');
+  savutie.setAttribute('aria-hidden', 'true');
+  var savu = e('img', 'uuni12__savu');
+  savu.src = 'kuvat/' + SAVUKUVA;
+  savu.alt = '';
+  savutie.appendChild(savu);
+  kehys.appendChild(savutie);
 
+  /* ---- venttiilit koloihinsa ---- */
   var osat = [];
   for (var i = 0; i < MONTA; i++) {
     (function (nro) {
-      var n = e('button', 'avaus__osa');
+      var n = e('button', 'avaus__osa uuni12__venttiili');
       n.type = 'button';
-      var runko = e('img', 'avaus__runko');
-      runko.src = kuvanNimi('runkokuva', 'pizzapohja.webp');
-      runko.alt = '';
-      n.appendChild(runko);
-      var vipu = e('img', 'avaus__vipu');
-      vipu.src = kuvanNimi('vipukuva', 'pizzapohja-tyhja.webp');
-      vipu.alt = '';
-      n.appendChild(vipu);
-      var jaa = e('span', 'uuni12__jaa');
-      jaa.setAttribute('aria-hidden', 'true');
-      n.appendChild(jaa);
+      n.style.left = SAR[nro % SAR.length] + '%';
+      n.style.top = RIV[Math.floor(nro / SAR.length)] + '%';
+      var kuva = e('img', 'uuni12__venttiilikuva');
+      kuva.src = 'kuvat/' + VENTTIILIT.kiinni;
+      kuva.alt = '';
+      n.appendChild(kuva);
+      n.kuva = kuva;
       n.addEventListener('click', function () { napauta(nro); });
       osat.push(n);
-      ruudukko.appendChild(n);
+      kehys.appendChild(n);
     })(i);
   }
 
-  var alaosa = e('div', 'uuni12__alaosa');
-  kehys.appendChild(alaosa);
-
-  /* Uuni on päiväkuvan rajaus (P95 kohta 8), ei uusi piirros: tausta on
-     `luukku-12.webp` ja CSS näyttää siitä uunin kohdan. Kun
-     `luukku-12-uuni-kylma/lammin.webp` valmistuvat, vaihtuu tämä yksi
-     CSS-sääntö. */
+  /* ---- uuni: läpinäkyvä napautusalue taustakuvan uunin päällä ---- */
   var uuninappi = e('button', 'uuni12__uuni');
   uuninappi.type = 'button';
   uuninappi.setAttribute('aria-label', o.sanat.uuni || 'Käynnistä uuni');
   uuninappi.disabled = true;
   uuninappi.addEventListener('click', kaynnista);
-  alaosa.appendChild(uuninappi);
+  kehys.appendChild(uuninappi);
 
-  /* ---- lämpömittari: 0…12, vihreä TASAN yhdeksässä ----
-     ⚠️ EI NUMEROITA (P95 kohta 3). Viivat kertovat askeleet ja vihreä
-     vyöhyke kohdan; luvun lapsi lukee itse venttiileistä. */
-  var ALA = 152, YLA = 12, ASKEL = (ALA - YLA) / MONTA;
-  function y(v) { return ALA - v * ASKEL; }
+  /* ---- mittarin neula ----
+     ⛔ VIISARI ON KUVA, EI KOODATTU VIIVA (P96 kohta 3, Marko 11.12.2026
+     klo 21.35: «kuvat ChatGPT:ltä, kuten on sovittu» — sama P47:n sääntö
+     kuin muuallakin). Kuva osoittaa suoraan ylös ja nivel on täsmälleen
+     kuvan keskellä, joten kierto kuvan keskipisteen ympäri on viisarin
+     kierto nivelen ympäri. */
+  var neula = e('img', 'uuni12__neula');
+  neula.src = 'kuvat/' + VIISARI;
+  neula.alt = '';
+  neula.setAttribute('role', 'img');
+  neula.setAttribute('aria-label', o.sanat.mittari || 'Uunin lämpömittari');
+  neula.style.left = MITTARI_X + '%';
+  neula.style.top = MITTARI_Y + '%';
+  kehys.appendChild(neula);
 
-  var mittari = svg('svg', {
-    'class': 'lampomittari', viewBox: '0 0 46 170',
-    role: 'img', 'aria-label': o.sanat.mittari || 'Uunin lämpömittari'
-  });
-  mittari.appendChild(svg('rect', {
-    x: 19.2, y: YLA - 1.2, width: 15.6, height: (ALA - YLA) + 2.4, rx: 7.8,
-    fill: '#10182c', stroke: '#8893ab', 'stroke-width': 1.4
-  }));
-  function vyohyke(alkuV, loppuV, vari, luokka) {
-    mittari.appendChild(svg('rect', {
-      'class': luokka || '', x: 21, y: y(loppuV), width: 12,
-      height: y(alkuV) - y(loppuV), fill: vari
-    }));
+  /* P96 kohta 3: 9 -> 0° (vihreä) · alle 9 -> −45° − (8−n)·8° (sininen)
+     · yli 9 -> +45° + (n−10)·15° (punainen). Mitatut värirajat ovat
+     ±34°, joten jokainen arvo osuu omaan vyöhykkeeseensä. */
+  function kulma(n) {
+    if (n === TARVE) return 0;
+    if (n < TARVE) return -45 - (TARVE - 1 - n) * 8;
+    return 45 + (n - TARVE - 1) * 15;
   }
-  vyohyke(0, TARVE - 0.5, '#2f6fd0');                       // kylmä
-  vyohyke(TARVE - 0.5, TARVE + 0.5, '#2fa84f', 'lampomittari__osuma');
-  vyohyke(TARVE + 0.5, MONTA, '#c8372d');                   // kuuma
-  for (var v = 0; v <= MONTA; v++) {
-    mittari.appendChild(svg('line', {
-      x1: 36, x2: (v % 3 === 0 ? 44 : 41), y1: y(v), y2: y(v),
-      stroke: '#8893ab', 'stroke-width': 1.2
-    }));
+  function asetaNeula(n) {
+    neula.style.setProperty('--kulma', kulma(n).toFixed(1) + 'deg');
   }
-  var neula = svg('g', { 'class': 'lampomittari__neula' });
-  neula.appendChild(svg('path', {
-    d: 'M18 0 L3 -7 L3 7 Z', fill: '#f0c45a',
-    stroke: '#7a5a16', 'stroke-width': 1
-  }));
-  mittari.appendChild(neula);
-  alaosa.appendChild(mittari);
-  asetaNeula(0);
-
-  function asetaNeula(arvo) {
-    neula.style.transform = 'translateY(' + y(arvo).toFixed(2) + 'px)';
-  }
+  /* ⚠️ MITTARI NÄYTTÄÄ VIIMEKSI MITATUN, EI SEN HETKISTÄ MÄÄRÄÄ. Neula
+     ei seuraa napautuksia — muuten lapsi näkisi vastauksen ennen
+     yritystä, eikä savun sääntöä tarvitsisi oivaltaa. */
+  asetaNeula(ALUSSA.length);
 
   /* ---- venttiilien tila ---- */
   function auki(nro) {
@@ -4577,10 +4620,18 @@ TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
 
   function piirraVenttiilit() {
     osat.forEach(function (n, nro) {
-      var a = auki(nro);
       var jaassa = n.classList.contains('avaus__osa--jaassa');
-      n.classList.toggle('avaus__osa--auki', a && !jaassa);
-      n.setAttribute('aria-pressed', a && !jaassa ? 'true' : 'false');
+      var a = auki(nro) && !jaassa;
+      n.classList.toggle('avaus__osa--auki', a);
+      /* ⚠️ TILA LUETAAN KUVASTA, EI KAHVAN ASENNOSTA (P96 kohta 2).
+         Marko klo 21.26: «Ainakin äsken ne oli kaikki saman näköisiä
+         eikä siitä tiedä milloin venttiili on auki ja milloin kiinni.»
+         Huurteinen sininen, hehkuva kulta ja violetti jää eroavat
+         toisistaan yhdellä silmäyksellä. */
+      var tila = jaassa ? 'jaassa' : a ? 'auki' : 'kiinni';
+      var polku = 'kuvat/' + VENTTIILIT[tila];
+      if (n.kuva.getAttribute('src') !== polku) n.kuva.setAttribute('src', polku);
+      n.setAttribute('aria-pressed', a ? 'true' : 'false');
       n.setAttribute('aria-label', jaassa ? (o.sanat.jaassa || o.sanat.kiinni)
         : a ? o.sanat.auki : o.sanat.kiinni);
       /* Alussa auki olevat eivät ole lapsen tekoja, joten niitä ei voi
@@ -4597,7 +4648,15 @@ TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
     var i = omat.indexOf(nro);
     if (i >= 0) omat.splice(i, 1);
     else if (ALUSSA.indexOf(nro) < 0) omat.push(nro);
+    osat[nro].classList.remove('uuni12__venttiili--valahtaa');
+    void osat[nro].offsetWidth;
+    osat[nro].classList.add('uuni12__venttiili--valahtaa');
     piirraVenttiilit();
+  }
+
+  function taustaksi(tila) {
+    var polku = 'kuvat/' + TAUSTAT[tila];
+    if (tausta.getAttribute('src') !== polku) tausta.setAttribute('src', polku);
   }
 
   /* ---- yritys ---- */
@@ -4624,8 +4683,21 @@ TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
     vie.forEach(function (nro) { osat[nro].classList.add('avaus__osa--jaassa'); });
     piirraVenttiilit();
     var auki_ = ALUSSA.length + omat.length;
-    asetaNeula(auki_);
-    setTimeout(function () { tuomio(auki_); }, NEULA);
+    /* P97: kertoja kertoo MITÄ savu teki — ja vain ensimmäisellä
+       kerralla. ⚠️ Toistuva repliikki muuttuisi kohinaksi juuri siinä
+       kohdassa, jossa lapsi on jo oivaltanut säännön ja laskee. */
+    if (!savuKerrottu) {
+      savuKerrottu = true;
+      savuSana(o.savuTeksti || SAVU_LAUSE);
+      if (apu && apu.onkoAani && apu.onkoAani('tehtava-12-savu')
+          && apu.soitaOhje) apu.soitaOhje('tehtava-12-savu');
+    }
+    /* Viisari kääntyy vasta kun pilvi on haihtunut (P97 kohta 1). */
+    setTimeout(function () {
+      if (ohi) return;
+      asetaNeula(auki_);
+      setTimeout(function () { tuomio(auki_); }, NEULA);
+    }, SAVU_KESTO - SAVU);
   }
 
   function tuomio(auki_) {
@@ -4636,15 +4708,14 @@ TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
       kaynnissa = false;
       kehys.classList.remove('uuni12--kaynnissa');
       piirraVenttiilit();
-      uuninappi.classList.add('uuni12__uuni--lammin');
+      taustaksi('lammin');
       kehys.classList.add('uuni12--valmis');
       lopeta(paikka, valmis);
       return;
     }
-    /* Maailman oma lause, ei arvio lapsesta: uunin ilme ja neulan asento
-       eivät välity ruudunlukijalle. */
-    uuninappi.classList.add(auki_ < TARVE ? 'uuni12__uuni--kylma'
-                                          : 'uuni12__uuni--kuuma');
+    /* Maailman oma lause, ei arvio lapsesta: uunin liekit ja neulan
+       asento eivät välity ruudunlukijalle. */
+    taustaksi(auki_ < TARVE ? 'kylma' : 'kuuma');
     kerro(palaute, auki_ < TARVE ? 'Uuni jäi kylmäksi.' : 'Uuni kuumeni liikaa.');
     epaonnistumisia += 1;
     setTimeout(sula, PITO);
@@ -4652,12 +4723,13 @@ TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
 
   function sula() {
     if (ohi) return;
-    uuninappi.classList.remove('uuni12__uuni--kylma', 'uuni12__uuni--kuuma');
+    taustaksi('kylma');
+    savuSana('');
     osat.forEach(function (n) { n.classList.remove('avaus__osa--jaassa'); });
     omat = [];
     kaynnissa = false;
     kehys.classList.remove('uuni12--kaynnissa');
-    asetaNeula(0);
+    asetaNeula(ALUSSA.length);
     piirraVenttiilit();
     if (epaonnistumisia >= APU_KUN) vihje();
   }
@@ -4670,7 +4742,7 @@ TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
     vihjeAnnettu = true;
     var p = e('p', 'palaute palaute--iloinen uuni12__vihje', o.apuTeksti);
     p.setAttribute('role', 'status');
-    kehys.appendChild(p);
+    kehys.parentNode.insertBefore(p, kehys.nextSibling);
     /* 🔴 ÄÄNEN NIMEÄ EI ILMOITETA OHJEEKSI ENNEN KUIN SE ON OLEMASSA
        (P93 A.2): «Kuuntele uudelleen» soittaa aina voimassa olevan
        ohjeen, joten äänittämätön nimi tekisi napista mykän. */

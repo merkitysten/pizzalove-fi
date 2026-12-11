@@ -7423,6 +7423,19 @@ function koeAjo() {
         });
       };
       var u12Uuni = sisus.querySelector('.uuni12__uuni');
+      /* P96: venttiilin tila luetaan KUVASTA. ⚠️ Marko klo 21.26:
+         «Ainakin äsken ne oli kaikki saman näköisiä eikä siitä tiedä
+         milloin venttiili on auki ja milloin kiinni.» Luokka yksin ei
+         enää riitä väitteeksi: se oli tosi myös silloin kun kaikki
+         näyttivät samalta. */
+      var u12Kuva = function (n) {
+        var k = n && n.querySelector('img');
+        return (k && k.getAttribute('src')) || '';
+      };
+      var u12Tausta = function () {
+        return u12Kuva({ querySelector: function () {
+          return sisus.querySelector('.uuni12__tausta'); } });
+      };
       var u12Kesken = function () { return !!sisus.querySelector('.uuni12--kaynnissa'); };
       var vaihe12 = nyky.uuniVaihe || 0;
       uuniMitattu = true;
@@ -7446,9 +7459,21 @@ function koeAjo() {
         vaite(!!u12Uuni && u12Uuni.disabled,
               'luukku ' + paiva + ': uunin voi käynnistää ennen kuin lapsi on '
               + 'avannut yhtään venttiiliä');
-        vaite(!!sisus.querySelector('.lampomittari'),
-              'luukku ' + paiva + ': lämpömittaria ei ole — uunin vastaus jää '
+        vaite(!!sisus.querySelector('.uuni12__neula'),
+              'luukku ' + paiva + ': mittarin neulaa ei ole — uunin vastaus jää '
               + 'pelkäksi tekstiksi');
+        /* ⚠️ KOKO NÄKYMÄ ON KUVA (P96 kohta 1), ei kooste paloista. */
+        vaite(/luukku-12-tausta-kylma\.webp$/.test(u12Tausta()),
+              'luukku ' + paiva + ': taustakuva ei ole kylmä uuni ('
+              + u12Tausta() + ')');
+        var kiinniKuva12 = u12Kuva(u12Kiinni()[0]);
+        var aukiKuva12 = u12Kuva(sisus.querySelector('.avaus__osa--auki'));
+        vaite(/venttiili-kiinni\.webp$/.test(kiinniKuva12)
+              && /venttiili-auki\.webp$/.test(aukiKuva12),
+              'luukku ' + paiva + ': venttiilin tila ei näy kuvasta (kiinni='
+              + kiinniKuva12 + ', auki=' + aukiKuva12 + ')');
+        vaite(kiinniKuva12 !== aukiKuva12,
+              'luukku ' + paiva + ': auki ja kiinni näyttävät samalta');
         /* ⚠️ EI LASKURIA: määrä on tarinan kysymys ja lapsen vastaus. */
         var teksti12 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '');
         vaite(!/\d/.test(teksti12),
@@ -7498,6 +7523,18 @@ function koeAjo() {
                 + ' eikä ' + (U12.alussa + 5 - U12.jaatyy));
           vaite(!sisus.querySelector('.uuni12--valmis'),
                 'luukku ' + paiva + ': uuni käynnistyi väärällä määrällä');
+          vaite(/venttiili-jaassa\.webp$/.test(
+                  u12Kuva(sisus.querySelector('.avaus__osa--jaassa'))),
+                'luukku ' + paiva + ': jäätynyt venttiili ei näytä jäiseltä ('
+                + u12Kuva(sisus.querySelector('.avaus__osa--jaassa')) + ')');
+          /* P97: savu on kuva, ja kertoja kertoo mitä se teki. */
+          var savu12 = sisus.querySelector('.uuni12__savu');
+          vaite(!!savu12 && /luukku-12-savu\.webp$/.test(
+                  savu12.getAttribute('src') || ''),
+                'luukku ' + paiva + ': ahneuden savu ei näy kuvana');
+          vaite(((sisus.querySelector('.uuni12__savuteksti') || {}).textContent
+                 || '').indexOf('savu') > 0,
+                'luukku ' + paiva + ': kertoja ei kerro mitä savu teki');
           nyky.uuniVaihe = 4;
           nyky.uuniOdotus = 0;
           tehty = true;
@@ -7535,6 +7572,10 @@ function koeAjo() {
                 + ' eikä ' + U12.tarve);
           vaite(!!sisus.querySelector('.uuni12--valmis'),
                 'luukku ' + paiva + ': uuni ei käynnistynyt oikealla määrällä');
+          /* P96 kohta 1: lämmin uuni on OMA taustakuvansa, ei suodatin. */
+          vaite(/luukku-12-tausta-lammin\.webp$/.test(u12Tausta()),
+                'luukku ' + paiva + ': uunin liekit eivät muuttuneet lämpimiksi ('
+                + u12Tausta() + ')');
           var jatka12 = Array.prototype.slice.call(sisus.querySelectorAll('.vuoro button'))
             .filter(function (b) { return b.textContent === 'Jatka' && !b.disabled; })[0];
           vaite(!!jatka12, 'luukku ' + paiva + ': uunin käynnistyttyä ei ole '

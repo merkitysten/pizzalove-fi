@@ -685,6 +685,87 @@ def uunitarina_itsetesti():
     return virheet
 
 
+# ⛔ TILATTU KUVA, JOTA MIKAAN EI KAYTA. Jokaisella rivilla on syy, ja
+#    syy on PAATOS — ei «ei ehditty». 📐 11.12.2026: P90 A2:n kolme
+#    pizzalaatikkokuvaa olivat kansiossa vuorokauden ilman etta mikaan
+#    viittasi niihin, ja luukku 10 oli koko ajan julkinen. Kukaan ei
+#    tehnyt mitaan vaarin: tehtava sanoi «jos kuvaa ei ole, nykyinen
+#    toteutus jaa varareitiksi», ja varareitti ei kerro itsestaan.
+# ⛔ Ala lisaa rivia paastaksesi eteenpain. Uusi orpo on 🔴 juuri siksi,
+#    etta se on tavallisesti tilattu kuva jota ei ole kytketty.
+KUVAT_KAYTTAMATTA = {
+    'jaa-ystava.webp':
+        'P42/P43: jakonapin kuva korvattiin kultaisella viivakuvakkeella',
+    'luukku-07-paperi.webp':
+        'korvattu kahdella palalla (luukku-07-paperi-yla/-ala.webp)',
+    'pizza-love-viiri.webp':
+        'korvattu nostetulla rajauksella (pizza-love-viiri-nostettu.webp)',
+}
+
+
+def orpokuvat(kuvat=None, teksti=None):
+    """Kuvat joihin mikaan lahde ei viittaa, ja vanhentuneet merkinnat.
+
+    ⚠️ LAHTEEKSI KELPAA VAIN GENEROITU `tarina.js`, EI `tehtavat.json`.
+    Paivakuvien nimet rakennetaan koodissa (`'luukku-%02d.webp' % paiva`),
+    joten lahdedatassa niita ei ole merkkijonoina. 📐 Mitattu: ilman
+    `tarina.js`:aa tama antoi 43 vaaraa halytysta 87 kuvasta.
+
+    ⚠️ VANHENTUNUT MERKINTA ON VAIMENNETTU HALYTYS (sama ansa kuin
+    norsu-siten `SALLITUT_AUKI`-lista): jos listalla oleva kuva otetaan
+    kayttoon, rivi jaa vaientamaan juuri sen kuvan tulevan irtoamisen.
+    """
+    if kuvat is None:
+        kansio = os.path.join(JUURI, 'julkinen', 'joulu', 'kuvat')
+        kuvat = sorted(f for f in os.listdir(kansio)
+                       if os.path.isfile(os.path.join(kansio, f)))
+    if teksti is None:
+        osat = []
+        juuri = os.path.join(JUURI, 'julkinen', 'joulu')
+        for nimi in sorted(os.listdir(juuri)):
+            if nimi.rsplit('.', 1)[-1] in ('js', 'css', 'html', 'webmanifest'):
+                osat.append(open(os.path.join(juuri, nimi),
+                                 encoding='utf-8', errors='ignore').read())
+        teksti = '\n'.join(osat)
+    orvot = [k for k in kuvat if k not in teksti
+             and k not in KUVAT_KAYTTAMATTA]
+    vanhat = [k for k in KUVAT_KAYTTAMATTA if k in kuvat and k in teksti]
+    return orvot, vanhat
+
+
+def orpokuvat_itsetesti():
+    virheet = []
+    lista = ['a.webp', 'b.webp', 'jaa-ystava.webp']
+    orvot, vanhat = orpokuvat(lista, "src='kuvat/a.webp'")
+    if orvot != ['b.webp']:
+        virheet.append('orpokuvat_itsetesti: kayttamaton kuva ei loydy (%s)'
+                       % orvot)
+    if vanhat:
+        virheet.append('orpokuvat_itsetesti: tunnettu rivi halyttaa turhaan')
+    orvot, vanhat = orpokuvat(lista, "src='kuvat/a.webp' src='kuvat/b.webp'")
+    if orvot:
+        virheet.append('orpokuvat_itsetesti: kaytossa oleva kuva halyttaa')
+    orvot, vanhat = orpokuvat(lista, "kuvat/a.webp kuvat/b.webp jaa-ystava.webp")
+    if vanhat != ['jaa-ystava.webp']:
+        virheet.append('orpokuvat_itsetesti: vanhentunut merkinta ei halyta')
+    return virheet
+
+
+def orpokuvat_tuomio():
+    """🔴 tilattu kuva ilman kayttoa · 🔴 vanhentunut merkinta."""
+    virheet = orpokuvat_itsetesti()
+    orvot, vanhat = orpokuvat()
+    if orvot:
+        virheet.append('tilattu kuva ei ole kaytossa (%d) — kytke se tai '
+                       'kirjaa syy KUVAT_KAYTTAMATTA-listaan:\n   %s'
+                       % (len(orvot), '\n   '.join(orvot)))
+    if vanhat:
+        virheet.append('KUVAT_KAYTTAMATTA on vanhentunut (%d): kuva on nyt '
+                       'kaytossa, poista rivi:\n   %s'
+                       % (len(vanhat), '\n   '.join(vanhat)))
+    return virheet
+
+
 def uunitarina_tuomio():
     """Luukun 12 teksti vs. mekaniikka. Palauttaa virheet, tulostaa 🟡."""
     virheet = uunitarina_itsetesti()
@@ -842,6 +923,7 @@ def osa1():
             print('   🟡 P95 kohta 7: luukun 12 aanet (%d kpl: %s) odottavat '
                   'aanitysta' % (_odottaa12[0], ', '.join(UUNI_AANET)))
     virheet.extend(uunitarina_tuomio())
+    virheet.extend(orpokuvat_tuomio())
     virheet.extend(kuvajono_itsetesti())
     virheet.extend(galleria_itsetesti())
     virheet.extend(kuvajono_tuomio(kuvapuutteet))
@@ -1425,10 +1507,45 @@ MUTAATIOT = [
      '    if (auki_ === TARVE) {',
      '    if (auki_ >= TARVE - 3) {'),
 
-    ('P95: lampomittaria ei ole — uunin vastaus jaa pelkaksi tekstiksi',
+    ('P96: mittarin viisaria ei ole — uunin vastaus jaa pelkaksi tekstiksi',
      'tehtavat.js',
-     "    'class': 'lampomittari', viewBox: '0 0 46 170',",
-     "    'class': 'lampomittari-ei', viewBox: '0 0 46 170',"),
+     "  var neula = e('img', 'uuni12__neula');",
+     "  var neula = e('img', 'uuni12__neula-ei');"),
+
+    # ---- P96: tehtava on yksi kuvitettu nakyma ----
+    # ⚠️ Nama kolme vartioivat juuri sita mista Marko huomautti klo 21.26
+    #    ja 21.28: venttiilin tilan on erotuttava KUVASTA, ei kahvan
+    #    asennosta, ja uunin liekkien on vaihduttava omaksi kuvakseen.
+    ('P96: venttiilit nayttavat samalta auki ja kiinni',
+     'tehtavat.js',
+     "      var tila = jaassa ? 'jaassa' : a ? 'auki' : 'kiinni';",
+     "      var tila = jaassa ? 'jaassa' : 'kiinni';"),
+
+    ('P96: jaatynyt venttiili ei nayta jaiselta',
+     'tehtavat.js',
+     "      var tila = jaassa ? 'jaassa' : a ? 'auki' : 'kiinni';",
+     "      var tila = a ? 'auki' : 'kiinni';"),
+
+    ('P96: uunin liekit eivat muutu lampimiksi',
+     'tehtavat.js',
+     "      taustaksi('lammin');",
+     "      taustaksi('kylma');"),
+
+    # ---- P97: savu kuvana ja kertojan repliikki ----
+    ('P97: savu ei ole kuva',
+     'tehtavat.js',
+     "  savu.src = 'kuvat/' + SAVUKUVA;",
+     "  savu.src = '';"),
+
+    ('P97: kertoja ei kerro mita savu teki',
+     'tehtavat.js',
+     "      savuSana(o.savuTeksti || SAVU_LAUSE);",
+     "      savuSana('');"),
+
+    ('P96: taustakuva puuttuu — nakyma on taas kooste paloista',
+     'tehtavat.js',
+     "  tausta.src = 'kuvat/' + TAUSTAT.kylma;",
+     "  tausta.src = 'kuvat/pizzapohja.webp';"),
 
     # ⚠️ TOISEEN SUUNTAAN: apu joka tulee heti ensimmaisesta
     #    epaonnistumisesta vie lapselta sen mita han oli juuri

@@ -2299,133 +2299,99 @@ button,input,select,textarea{font-family:inherit}
   100% { filter: none; }
 }
 
-/* ------------------------------------ luukku 12 · venttiilit ja uuni (P95) */
-/* ⚠️ VENTTIILIN ULKOASU ON YHTEINEN luukun 18 kanssa (`.avaus__osa`,
-   `.avaus__vipu`): neljänneskäännös on sama asia molemmissa. Ero on se,
-   mitä ympärillä on — uuni, lämpömittari ja savu ovat vain täällä.
-   ⚠️ Sarakemäärä tulee `tehtavat.json`ista inline-tyylinä, koska
-   `aukiAlussa`n luvut ovat paikkoja samassa ruudukossa. Siksi täällä ei
-   ole `grid-template-columns`ia: kaksi lähdettä samalle luvulle olisi
-   juuri se vika, jossa venttiilit siirtyvät eri kohtaan kuin päiväkuvassa. */
-.uuni12 { position: relative; }
-.uuni12__venttiilit { width: min(320px, 92%); }
-/* Jään huurre on CSS:ää (P95 kohta 8), kunnes
-   `luukku-12-venttiili-jaassa.webp` valmistuu. Väri ei kerro tilaa yksin:
-   vipu kääntyy samalla takaisin kiinni-asentoon. */
-.uuni12__jaa {
-  position: absolute; inset: 0; border-radius: 12px;
-  background: radial-gradient(circle at 32% 28%, rgba(226,214,255,.92), rgba(150,120,230,.55) 62%, rgba(96,64,180,.34));
-  box-shadow: inset 0 0 10px rgba(255,255,255,.75);
-  opacity: 0; transition: opacity .35s ease-out; pointer-events: none;
+/* ------------------------------------ luukku 12 · venttiilit ja uuni (P96) *
+   ⚠️ TEHTAVA ON YKSI KUVITETTU NAKYMA, EI KOOSTE PALOISTA. Marko
+   11.12.2026 klo 21.28: «Tämä on nyt tehtävänä aivan todella ruma eikä
+   tästä ymmärrä yhtään mitä pitäisi tehdä tai mitä tuo kuvitus
+   tarkoittaa.» Tehtaan seina, venttiilitaulu, uuni ja mittarin keha ovat
+   taustakuvassa (1024 x 1536, kolme liekkiversiota). Koodi lisaa vain
+   sen mika muuttuu: venttiilikuvat, neula ja savu.
+   📐 Prosentit on MITATTU taustakuvasta pikseleittain, ks. `tehtavat.js`.
+   ⛔ Ala sailo mittoja kahteen paikkaan: venttiilien ja neulan paikat
+   ovat JS:ssa (`SAR`, `RIV`, `MITTARI_X/Y`) samasta mittauksesta.
+   📐 KORKEUS RATKAISEE, EI LEVEYS. Pystykuva 2:3 koko kortin levyisena
+   (358 px) olisi 537 px korkea, ja ohje + «Ohita tehtava» + kortin
+   pehmusteet vievat noin 150 px — 390 x 664 ruudulla se ei mahtuisi
+   (P96 kohta 7: «koko nakyma nakyy kerralla»). 320 px leveana kuva on
+   480 px ja kokonaisuus noin 630 px. */
+.uuni12{position:relative;width:min(100%,320px);margin:4px auto 2px;
+  aspect-ratio:1024/1536}
+.uuni12__tausta{display:block;width:100%;height:100%;object-fit:contain;
+  border-radius:12px}
+/* ⚠️ NAPPI JA KUVA OVAT ERI KOKOA, JA SE ON TAHALLISTA. Venttiilikuva on
+   0,374 W (P96: kaksi kertaa kolon renkaan halkaisija), jotta venttiilin
+   oma keha peittaa kolon renkaan ja jaapuikoille jaa tilaa — mutta niin
+   leveat NAPIT menisivat paallekkain (sarakevali on 0,21 W), ja naapuri
+   soisi reunaklikkaukset. Nappi on siksi sarakevalin levyinen (0,21 W =
+   67 px kun kuva on 320 px leveana, eli yli 44 px) ja kuva vuotaa sen
+   yli `pointer-events:none`illa. */
+.uuni12__venttiili{position:absolute;width:21%;aspect-ratio:1;
+  transform:translate(-50%,-50%);padding:0;border:0;background:none;
+  cursor:pointer;border-radius:50%;z-index:2;overflow:visible}
+.uuni12__venttiili[disabled]{cursor:default}
+.uuni12__venttiilikuva{position:absolute;left:50%;top:50%;width:178%;
+  height:178%;transform:translate(-50%,-50%);object-fit:contain;
+  pointer-events:none}
+.uuni12__venttiili:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* ⛔ ALA KIERRA VENTTIILIA. 📐 Mitattu 11.12.2026: `rotate(-28deg)`
+   kasvattaa 108 px:n nelion ymparysruudun 146 px:iin (cos28 + sin28 =
+   1,35), ja reunasarakkeiden venttiilit ylittivat kortin sisareunan
+   KESKEN ANIMAATION — kavelija nappasi ne juuri silta 0,32 s:n hetkelta
+   (P76 kohta 1). Valahdys ei kasvata ruutua lainkaan, ja P96 sallii sen
+   nimenomaan («pieni kiertymis- tai valahdysanimaatio»). */
+@keyframes uuni12Valahdys{from{filter:brightness(1.9)}to{filter:brightness(1)}}
+.uuni12__venttiili--valahtaa{animation:uuni12Valahdys .32s ease-out}
+/* Uuni: lapinakyva napautusalue taustakuvan uunin paalla (P96 mitat). */
+.uuni12__uuni{position:absolute;left:2%;top:62%;width:56%;height:26%;
+  padding:0;border:0;background:none;cursor:pointer;border-radius:14px;
+  z-index:2}
+.uuni12__uuni[disabled]{cursor:default}
+.uuni12__uuni:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Hehku kertoo mita napauttaa, kun lapsi on avannut yhden venttiilin. */
+@keyframes uuni12Sykkii{0%,100%{box-shadow:0 0 0 0 rgba(255,196,90,0)}
+  50%{box-shadow:0 0 22px 6px rgba(255,196,90,.75)}}
+.uuni12__uuni--valmiina{animation:uuni12Sykkii 1.8s ease-in-out infinite}
+/* Viisari: ChatGPT:n kuva (P96 kohta 3), nivel kuvan keskella. Nelio on
+   keskitetty nivelen paalle, joten kierto keskipisteen ympari on
+   viisarin kierto nivelen ympari. */
+.uuni12__neula{position:absolute;width:32%;aspect-ratio:1;z-index:2;
+  object-fit:contain;
+  pointer-events:none;
+  transform:translate(-50%,-50%) rotate(var(--kulma,0deg));
+  transition:transform .85s cubic-bezier(.3,.8,.3,1);
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+/* ---- P97: savu on KUVA, ja se liikkuu rajatun kerroksen sisalla ----
+   ⛔ Ei koodattua savua (Marko 11.12.2026 klo 21.44). `savutie` on
+   venttiilitaulun kokoinen ikkuna, joka LEIKKAA: ilman sita pilven
+   sisaantulo ja haihtuminen veisivat sen kortin reunan yli, ja vartija
+   nappaa sen (P76 kohta 1). Samalla se tekee juuri sen mita P97 kuvaa —
+   pilvi «liukuu sisaan taulun vasemmasta reunasta». */
+.uuni12__savutie{position:absolute;left:6%;top:12%;width:88%;height:46%;
+  overflow:hidden;z-index:3;pointer-events:none;border-radius:14px}
+.uuni12__savu{position:absolute;left:50%;top:50%;width:95%;opacity:0;
+  transform:translate(-50%,-50%);will-change:transform,opacity}
+/* 1,5 s: sisaan (0–25 %) · paikallaan venttiilien paalla, jolloin ne
+   jaatyvat 0,7 s:n kohdalla (47 %) · ulos ja haipyen (60–100 %). */
+@keyframes uuni12Savu{
+  0%{opacity:0;transform:translate(-160%,-50%)}
+  18%{opacity:1}
+  25%,58%{transform:translate(-50%,-50%);opacity:1}
+  100%{transform:translate(60%,-50%);opacity:0}}
+.uuni12__savu--liikkuu{animation:uuni12Savu 1.5s ease-in-out}
+/* Kertojan rivi tehtavan alla (P97 kohta 2): nakyy vain kun siina on
+   teksti, jotta tyhja kentta ei varaa korkeutta puhelimen ruudulta. */
+.uuni12__savuteksti:empty{display:none}
+/* Valmis: koko nakyma hehkuu kerran. */
+@keyframes uuni12Valmis{0%{filter:none}40%{filter:brightness(1.12)}
+  100%{filter:none}}
+.uuni12--valmis .uuni12__tausta{animation:uuni12Valmis 1.1s ease-out}
+.uuni12__vihje{margin:6px 0 0}
+@media (prefers-reduced-motion: reduce){
+  .uuni12__savu--liikkuu,.uuni12__uuni--valmiina,
+  .uuni12__venttiili--valahtaa,.uuni12--valmis .uuni12__tausta{animation:none}
+  .uuni12__neula{transition:none}
+  .uuni12__savu--liikkuu{opacity:1}
 }
-.avaus__osa--jaassa .uuni12__jaa { opacity: 1; }
-
-/* Savu tulee vasemmalta, lukituista säkeistä — sama suunta kuin
-   päiväkuvassa. Leijuu venttiilien yli vain yrityksen ajan. */
-/* 🔴 SAVU EI SAA LIUKUA KORTIN ULKOPUOLELLE (P76 kohta 1). Ensimmäinen
-   versio oli `left:0; right:0` ja liukui `translateX(-34% → 16%)`, eli
-   se työntyi 135 px kortin sisäreunan yli — ja koska liuku kestää vain
-   sekunnin, sen huomaa vain mittaus, joka osuu juuri siihen hetkeen.
-   Nyt savu on 70 % leveä ja liukuu TÄSMÄLLEEN sen verran, että sen oikea
-   reuna päätyy kehyksen reunaan: 42,86 % × 0,7 = 30 %. ⛔ Älä muuta
-   leveyttä muuttamatta liukua — luvut ovat toistensa pari. */
-.uuni12__savu {
-  position: absolute; left: 0; width: 70%; top: -6px; height: 128px;
-  pointer-events: none; opacity: 0; z-index: 2;
-  background:
-    radial-gradient(60px 34px at 18% 46%, rgba(158,108,232,.60), transparent 70%),
-    radial-gradient(74px 40px at 50% 30%, rgba(176,128,244,.52), transparent 72%),
-    radial-gradient(56px 30px at 82% 58%, rgba(140,96,214,.50), transparent 70%);
-}
-.uuni12__savu--liikkuu { animation: uuni12Savu 1.1s ease-in forwards; }
-@keyframes uuni12Savu {
-  0%   { opacity: 0; transform: translateX(0); }
-  35%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { opacity: 0; transform: translateX(42.86%); }
-}
-
-.uuni12__alaosa {
-  display: flex; align-items: center; justify-content: center;
-  gap: 10px; margin: 8px auto 2px; width: min(320px, 92%);
-}
-
-/* ⚠️ UUNI ON PÄIVÄKUVAN RAJAUS, EI PIIRROS (P47 · P95 kohta 8). Luvut on
-   mitattu `luukku-12.webp`:stä (900 × 1350): uunin holvi on kohdassa
-   x 436…742, y 600…830, ja siinä on JO violetit jäiset liekit
-   (koordinaattorin uusi päiväkuva 11.12.2026). Lähtötila ei siis tarvitse
-   suodatinta lainkaan — uuni on kylmä sellaisenaan.
-   ⛔ Älä säädä lukuja silmämääräisesti: ne on mitattu kuvasta ja ne
-   kuuluvat yhteen (`background-size` 900/306, x 436/(900−306),
-   y 600/(1350−230)). Kun `luukku-12-uuni-kylma/lammin.webp` valmistuvat,
-   koko tämä sääntö vaihtuu kahdeksi `background-image`ksi. */
-.uuni12__uuni {
-  flex: 0 0 auto; width: min(188px, 56%); aspect-ratio: 306 / 230;
-  padding: 0; border: 0; border-radius: 12px; cursor: pointer;
-  background-image: url('kuvat/luukku-12.webp');
-  background-size: 294.12% auto;
-  background-position: 73.40% 53.57%;
-  box-shadow: 0 2px 10px rgba(0,0,0,.35);
-  transition: filter .5s ease-out, transform .3s ease-out;
-}
-.uuni12__uuni:disabled { cursor: default; }
-/* «Uuni sykkii kevyesti», kun lapsi on avannut vähintään yhden venttiilin
-   (P95 kohta 3): kutsu napauttaa, ei tilan väri. */
-.uuni12__uuni--valmiina { animation: uuni12Sykkii 1.8s ease-in-out infinite; }
-@keyframes uuni12Sykkii {
-  0%, 100% { box-shadow: 0 2px 10px rgba(0,0,0,.35); }
-  50%      { box-shadow: 0 2px 10px rgba(0,0,0,.35), 0 0 14px rgba(255,186,96,.55); }
-}
-.uuni12__uuni--kylma { animation: uuni12Yskii .5s ease-in-out 2; }
-@keyframes uuni12Yskii {
-  0%, 100% { transform: none; filter: none; }
-  50%      { transform: translateY(2px) scale(.985); filter: saturate(.55) brightness(.72); }
-}
-.uuni12__uuni--kuuma { animation: uuni12Pihisee .45s ease-in-out 2; }
-@keyframes uuni12Pihisee {
-  0%, 100% { filter: none; }
-  50%      { filter: saturate(1.9) brightness(1.5) contrast(1.15); }
-}
-/* ⚠️ LÄMMIN UUNI TEHDÄÄN SUODATTIMELLA, koska päiväkuvassa on vain kylmä
-   uuni. ⛔ ÄLÄ KÄYTÄ PELKKÄÄ `hue-rotate`a: kokeiltu ruudulla 11.12.2026,
-   ja kierto, joka kääntää violetit liekit oranssiksi (+120°), kääntää
-   saman verran myös sinisen kiven — pinkiksi. Uuni näytti karkilta.
-   📐 Toimiva järjestys on `saturate(0)` ENSIN: ilman sitä jäljelle jäävä
-   sininen vahvistuu `saturate`ssa ja voittaa sepian, eli kuva jää
-   kylmäksi vaikka sepia olisi .9. Nyt uuni hehkuu kullanruskeana ja
-   liekit erottuvat vaaleina. ⛔ Väliaikainen: poistuu kun
-   `luukku-12-uuni-lammin.webp` valmistuu. */
-.uuni12__uuni--lammin {
-  animation: none;
-  filter: saturate(0) sepia(1) saturate(3) hue-rotate(-12deg) brightness(1.05);
-  box-shadow: 0 2px 10px rgba(0,0,0,.35), 0 0 22px rgba(255,172,54,.85);
-}
-
-/* ---- lämpömittari ----
-   ⚠️ EI NUMEROITA (P95 kohta 3): viivat kertovat askeleet ja vihreä
-   vyöhyke kohdan. Luvun lapsi lukee venttiileistä, ei mittarista. */
-/* ⚠️ Mittari on uunin KYLJESSÄ, joten se ei saa hallita riviä. 📐 Mitattu
-   ruudulta 11.12.2026: uuni on 116 px korkea 390 px:n ruudulla, joten
-   170 px oli kolmanneksen korkeampi kuin uuni itse. SVG skaalautuu
-   `viewBox`illaan, joten tässä muuttuu vain näyttökoko. */
-.lampomittari { flex: 0 0 auto; width: 38px; height: 140px; overflow: visible; }
-.lampomittari__neula { transition: transform .85s cubic-bezier(.3,.8,.4,1); }
-.uuni12--valmis .lampomittari__osuma { animation: uuni12Osuma 1.1s ease-out 2; }
-@keyframes uuni12Osuma {
-  0%, 100% { filter: none; }
-  50%      { filter: drop-shadow(0 0 7px #7bffa8) brightness(1.3); }
-}
-
-.uuni12__vihje { margin: 6px auto 0; max-width: 30em; text-align: center; }
-
-@media (prefers-reduced-motion: reduce) {
-  .uuni12__savu--liikkuu, .uuni12__uuni--valmiina,
-  .uuni12__uuni--kylma, .uuni12__uuni--kuuma,
-  .uuni12--valmis .lampomittari__osuma { animation: none; }
-  .uuni12__savu--liikkuu { opacity: 1; }
-  .lampomittari__neula { transition: none; }
-}
-
 /* --------------------------------------------- luukku 15 · palat ystäville */
 /* ⚠️ TÄSSÄ LUKI 4.12.2026 ASTI että «pizzan pala on muoto, ei esine, joten
    se piirretään» — ja se oli P47:n vastainen perustelu, ei mitta. Pala on
