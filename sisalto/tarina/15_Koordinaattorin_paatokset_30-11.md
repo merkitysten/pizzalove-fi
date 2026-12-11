@@ -1201,6 +1201,31 @@ Marko 7.38: «kun käsikirjoitetaan, niin koitetaan pitää se loppukin n. 2 min
 - Luukku 11 jää nykyiselleen (loppu 3 min 4 s, äänitetty). Ei muutoksia Codelle.
 - **Arvio muista luukuista** (käsikirjoituksen sanamäärä, luukun 11 äänitteen tahti noin 1,4 sanaa/s): luukut 12–23 loput 0:10–0:50, eli sääntö täyttyy. Poikkeama on luukku 24: viimeinen osa noin 3:20. Tarkistetaan, kun luukkua 24 käsitellään. Luukun 18 alku noin 2:40 on pitkä alku, tarkistetaan samalla periaatteella.
 
+### P95 (11.12.2026 klo 20.40): luukku 12 = venttiilit ja uuni, «täsmälleen yhdeksän», savu vie aina kaksi
+
+Marko 20.26: «onko se nyt vain että viisi pitää avata?» 20.27: «Miksi basso sen sanoo, jos ajatus on, että lapsi sen hoksaa?» 20.28: «Jos minä olisin lapsi, niin varmaan avaisin kaikki, jos se on mahdollista.» 20.32: «Tee tuollainen suunnitelma codelle.»
+
+**Ajatus:** lapsi ei vain laske puuttuvaa määrää. Hän kokeilee, näkee mitä ahneuden savu tekee, ja suunnittelee etukäteen. Kukaan ei kerro sääntöä. Tarina kertoo vain, että uuni tarvitsee **täsmälleen** yhdeksän avointa venttiiliä (liian vähän: sammuu, liian monta: ylikuumenee). Savun sääntö (se jäädyttää aina kaksi viimeksi avattua venttiiliä) on lapsen hoksattava.
+
+**Tehtävä (Code).** Luukku 18 käyttää samaa `TEHTAVAT.avaa`-koneistoa. ⛔ Luukku 18 ei saa muuttua. Jos luukun 12 uusi kulku ei mahdu siihen siististi, tee luukulle 12 oma tila tai oma funktio.
+1. **Alkutila:** 12 venttiiliä ruudukossa 4 × 3, neljä auki (samat kohdat kuin päiväkuvassa: ylärivin 1. ja 4., alarivin 1. ja 3.). Alussa auki olevia ei voi sulkea (kuten nyt).
+2. **Lapsi avaa ja sulkee:** napautus avaa suljetun venttiilin (neljänneskäännös, kuten nyt). Lapsen itse avaaman voi napauttaa kiinni. Ei laskuria, ei «vielä X».
+3. **Uuni:** venttiilien alla uuni ja sen kyljessä lämpömittari, jonka asteikko on 0–12 ja vihreä alue täsmälleen kohdassa 9 (sininen alla, punainen yllä). Ei numeroita mittarissa. Kun lapsi on avannut vähintään yhden venttiilin, uuni sykkii kevyesti: napauttamalla uunia käynnistetään yritys. (Ruudunlukijalle nappi «Käynnistä uuni».)
+4. **Yritys:** violetti savu leijuu vasemmalta (lukituista säkeistä) venttiilien yli, ja **lapsen kaksi viimeksi avaamaa** venttiiliä jäätyvät violettiin jäähän ja kääntyvät kiinni (jos lapsi avasi vain yhden, jäätyy se yksi). Sitten mittarin neula nousee avointen venttiilien määrään.
+   - **alle 9:** neula jää siniselle, uunin liekit hiipuvat, uuni yskäisee (köh). Liian kylmä.
+   - **yli 9:** neula punaiselle, höyry pihisee uunin raoista, pizzan reuna tummuu hetkeksi. Liian kuuma.
+   - **täsmälleen 9:** neula vihreälle, liekit muuttuvat violetin jäisistä oransseiksi ja uuni hehkuu. Valmis.
+   Epäonnistuneen yrityksen jälkeen (noin 1,5 s) jää sulaa ja venttiilit palaavat alkutilaan (neljä auki). Jokainen yritys alkaa samasta kohdasta.
+5. ⛔ Ei «väärin», ei «yritä uudelleen» -tekstiä. Maailma vastaa: kylmä tai kuuma näkyy uunista ja mittarista.
+6. **Apu:** kolmannen epäonnistuneen yrityksen jälkeen Poksin repliikki (teksti ja ääni `tehtava-12-apu`): «Katso, savu jäädyttää aina kaksi.» ⛔ Apu ei kerro, montako avataan. Kalenterin tavallinen «Poksi tekee» -apu toimii kuten muissa luukuissa.
+7. **Ohjeääni** `tehtava-12-1`: «Avaa venttiileitä ja käynnistä uuni napauttamalla sitä.» Kuittaus «Uuni käynnistyi.», kuittausApu «Poksi käynnisti uunin.»
+8. **Kuvat:** koordinaattori tekee `luukku-12-uuni-kylma.webp` (violetit jäiset liekit) ja `luukku-12-uuni-lammin.webp` (oranssit liekit) sekä `luukku-12-venttiili-jaassa.webp` (venttiili violetin jään peitossa, sama koko kuin `luukku-12-runko.webp`). Siihen asti: uuni päiväkuvan rajauksena ja jää CSS-huurteena. Mittari ja savu koodataan.
+9. **Testi:** 360 × 640 ja 390 × 664 kosketuksella, vieritettävä ja ruututila. Venttiilit, uuni ja mittari näkyvät yhtä aikaa ilman vieritystä. Kokeile: viisi auki (7, kylmä), kaikki auki (10, kuuma), yksi auki, seitsemän auki (9, valmis), avaa ja sulje samaa venttiiliä, kolme epäonnistumista (Poksin apu). Tarkista luukku 18 ennallaan.
+
+**Tarina** muuttuu samalla: «vähintään yhdeksän» → «täsmälleen yhdeksän», ja kysymys «Montako pitäisi vielä avata?» poistuu (se ohjaisi laskemaan viisi). Marko kirjoittaa luukun 12 tekstin lukukäsikirjoituksessa, koordinaattori vie sen `kasikirjoitus.md`:hen. Äänitettävät: `tehtava-12-1`, `tehtava-12-apu`.
+
+**Kuvat luukkuun 12 (koordinaattori):** päiväkuva tehdään uudelleen (Basso ja Poksi eivät ole oikean näköisiä, Bassolta puuttuu lyhty, uunissa tavalliset liekit, lukoista ei tule savua). Jälkeen-kuva puuttuu kokonaan. Lisäksi tehtävän kolme kuvaa, värityskuva ja somekuvat.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

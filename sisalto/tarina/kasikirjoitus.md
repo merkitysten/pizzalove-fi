@@ -788,7 +788,7 @@ Basso, Poksi ja Kansi kiipesivät putkien päälle.
 
 – Mitkä avataan? Basso huusi alas.
 
-[[LAPSEN VUORO: Lapsi avaa venttiilejä. Kun yhdeksän on auki, uuni yskäisee. Mitkä tahansa venttiilit kelpaavat.]]
+[[LAPSEN VUORO: Venttiilit ja uuni (P95). Lapsi avaa venttiileitä ja käynnistää uunin. Savu jäädyttää aina kaksi viimeksi avattua venttiiliä. Uuni käynnistyy, kun savun jälkeen auki on täsmälleen yhdeksän; liian vähän on liian kylmä, liian monta liian kuuma.]]
 
 Uuni yskäisi.
 
