@@ -1252,6 +1252,18 @@ Syyt: venttiilit ovat kaikki samaa kultaa (tila vain kahvan asennosta), uuni on 
 6. Ohjeteksti pysyy: «Avaa venttiileitä ja käynnistä uuni napauttamalla sitä.» Ei muuta tekstiä tehtäväalueelle.
 7. Testi 390 × 664 ja 360 × 640: koko näkymä näkyy kerralla, venttiilien tila erottuu yhdellä silmäyksellä, uuni ja mittari näkyvät.
 
+### P97 (11.12.2026 klo 21.45): luukku 12, savu näkyvä kuvana ja kertojan repliikki ensimmäisellä kerralla
+
+Marko 21.43: «Pitäisikö siihen luukun 12 tehtävään lisätä joku kertojan ääni, joka kertoo että mitä se ahneuden savu tekee? Näkyykö se ahneuden savu jollain animaatiolla, miten se tulee ja jäädyttää?» 21.44: «Kylläkylläkyllä» (koordinaattorin ehdotukseen).
+
+**Code tekee:**
+1. **Savu kuvana:** `luukku-12-savu.webp` (violetti savupilvi, läpinäkyvä tausta, ChatGPT:n kuva). ⛔ Ei koodattua savua. Kun lapsi napauttaa uunia, pilvi liukuu sisään taulun vasemmasta reunasta (lukitut säkit ovat tarinassa vasemmalla), leijuu venttiilien yli, pysähtyy hetkeksi kahden viimeksi avatun päälle, ne muuttuvat violetiksi jääksi (`-jaassa.webp`), ja pilvi haihtuu. Yhteensä noin 1,5 s. Vasta sen jälkeen viisari kääntyy ja uuni vaihtaa kuvaa.
+2. **Kertoja** `tehtava-12-savu`: «Voi ei! Ahneuden savu jäädytti venttiilejä.» Soi vain ensimmäisellä kerralla, kun savu jäädyttää. Teksti samoin ensimmäisellä kerralla (pieni rivi tehtäväalueen alla). Myöhemmillä kerroilla ei repliikkiä.
+3. ⛔ Repliikki ei kerro määrää eikä sitä, mitkä venttiilit jäätyvät: lapsen pitää hoksata sääntö itse. Poksin apu (`tehtava-12-apu`) kolmannen epäonnistumisen jälkeen pysyy.
+4. Puuttuva äänitiedosto ei pysäytä tehtävää (P72).
+
+Äänitettävät luukkuun 12: `luukku-12-a`, `tehtava-12-1`, `tehtava-12-savu`, `tehtava-12-apu`, `luukku-12-b`, `luukku-12-koukku`.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
