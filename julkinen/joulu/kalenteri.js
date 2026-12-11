@@ -4851,6 +4851,7 @@ function koeAjo() {
      tasan samalta kuin haara joka pitää — siksi jokainen näistä on
      asetettava käynnin aikana ja väitetään kävelyn lopussa. */
   var vaaraTayteMitattu = false;
+  var pizzakuva10Nahty = false;
   var lukuMitattu = false;
   var kysymysAaniMitattu = false;
   var kolmeParia10 = false;
@@ -8244,6 +8245,22 @@ function koeAjo() {
       if (nyky.v10 === undefined) { nyky.v10 = -1; nyky.l10 = -1; }
       var nro10 = parit10();
       var nytL10 = laatikot10[nro10];
+      /* P90 A2: oikean vastauksen jälkeen laatikon kuva vaihtuu
+         höyryävään pizzakuvaan. ⚠️ Se on OHIKIITÄVÄ (noin 820 ms ja 1100
+         ms:n kohdalla laatikko vaihtuu), joten sitä ei voi vaatia
+         yhdeltä askeleelta — lippu kerää havainnon miltä tahansa
+         askeleelta, ja vaatimus luetaan lopussa. Sama kuvio kuin
+         `tuotosMitattu`. */
+      /* 🔴 RAJAUS `--mini` ULOS, TAI LIPPU ON AINA TOSI. Mutaatiokoe
+         huomasi tämän heti: tehtävän lopussa työlaatikko on poistettu
+         (`laatikko.remove()`), jolloin ensimmäinen `.laatikko10__kuva`
+         on loppunäkymän pizzakuva — ja lippu nousi, vaikka kesken
+         tehtävän ei olisi vaihtunut mitään. */
+      var kuvaNyt10 = sisus.querySelector(
+        '.laatikko10:not(.laatikko10--mini) .laatikko10__kuva');
+      if (kuvaNyt10 && /-pizza\.webp$/.test(kuvaNyt10.getAttribute('src') || '')) {
+        pizzakuva10Nahty = true;
+      }
 
       if (!kupla10) {
         /* Kolmas laatikko on valmis: loppuvertailu. */
@@ -8268,6 +8285,35 @@ function koeAjo() {
                 + arvot10.join(' · '));
           vaite(pal10().trim() === '',
                 'luukku 10: valmiin työn päälle jäi tekstiä: ' + pal10());
+          /* ---- P90 A2: LAATIKKO PIZZOINEEN ON TILATTU KUVA ----
+             Marko 10.12.2026 klo 7.26 halusi höyryävän pizzan ja
+             rakastuneen laatikon. ⛔ Koodin kokoamaa pizzaa ei saa jäädä
+             kuvan päälle: se oli varareitti ennen kuvia, ja kaksi pizzaa
+             päällekkäin näyttäisi arvojen puolesta oikealta.
+             ⚠️ Vaatimus luetaan DATASTA: ilman `pizzakuva`-avainta
+             varareitti on yhä oikea, eikä koe saa vaatia kuvaa jota ei
+             ole tilattu (P90 A2: «Jos kuvaa ei ole, nykyinen toteutus
+             jää varareitiksi»). */
+          var odotetut10 = laatikot10.map(function (l) {
+            return 'kuvat/' + (l.pizzakuva || l.laatikkokuva);
+          }).join('|');
+          var saadut10kuvat = Array.prototype.map.call(
+            sisus.querySelectorAll('.vertailu .valmispizza .laatikko10__kuva'),
+            function (k) { return k.getAttribute('src'); }).join('|');
+          vaite(saadut10kuvat === odotetut10,
+                'luukku 10: lopun laatikkokuvat eivät ole tilatut pizzakuvat: '
+                + saadut10kuvat);
+          var kooditut10 = laatikot10.filter(function (l) {
+            return l.pizzakuva;
+          }).length;
+          vaite(sisus.querySelectorAll(
+                  '.vertailu .valmispizza .laatikko10__pizza').length
+                  === laatikot10.length - kooditut10,
+                'luukku 10: lopussa on koodin kokoama pizza tilatun kuvan '
+                + 'päällä');
+          vaite(!kooditut10 || pizzakuva10Nahty,
+                'luukku 10: laatikon kuva ei vaihtunut kertaakaan '
+                + 'höyryävään pizzakuvaan (P90 A2)');
         }
         var lop10 = sisus.querySelector('.nappi--lopeta');
         if (lop10) { lop10.click(); tehty = true; }

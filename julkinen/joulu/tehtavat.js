@@ -2998,6 +2998,38 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
     asetaLaatikkoPizza(laatikkokuva, laatikkoPizza);
   };
   laatikkokuva.addEventListener('load', asetaTyopizza);
+
+  /* ---- P90 A2: PIZZA LAATIKOSSA ON TILATTU KUVA, EI KOODIN KOKOAMA ----
+     Marko 10.12.2026 klo 7.26: «vielä nätimpää olisi, jos tuon pizzan
+     tekemisen jälkeen se kuva, jossa pizza on siellä laatikossa olisi
+     chat-gpt:llä tehty erillinen kuva, jossa se pizza höyryää ja
+     pizzalaatikko olisi rakastuneen näköinen.»
+     ⚠️ LIIKE JÄÄ KOODIIN, LOPPUKUVA ON TILATTU. Pizzan liuku pohjalle
+     (A.4) on yhä laskettu siirto — vasta perillä laatikon kuva vaihtuu
+     höyryävään. Kuva ei voi liikkua lapsen tekemän pizzan mukana.
+     ⚠️ VARAREITTI ON SE, MIKÄ OLI ENNEN: ilman `pizzakuva`-avainta
+     `laatikkoPizza` paljastetaan kuten ennenkin, joten puuttuva kuva ei
+     riko mitään (P90 A2: «Jos kuvaa ei ole, nykyinen toteutus jää
+     varareitiksi»).
+     📐 Mitattu: pizzakuvat ovat kapeampia (0,755-0,778) kuin tyhjät
+     laatikot (0,828-0,906), ja `object-fit: contain` pitää korkeuden
+     samana ja kaventaa kuvaa noin 11 %. Laatikko on keskitetty, joten
+     se asettuu paikalleen eikä hyppää. ⛔ Älä korjaa tätä
+     `aspect-ratio`lla: se kasvattaisi laatikkoa 20 px ja veisi
+     tehtävän yli 664 px:n (P90 A.1 mittaus). */
+  var VAIHTO = 200;
+  laatikot.forEach(function (l) {
+    if (l.pizzakuva) { var esi = new Image(); esi.src = 'kuvat/' + l.pizzakuva; }
+  });
+  function vaihdaKuvaksi(nimi, teksti) {
+    laatikkokuva.classList.add('laatikko10__kuva--haipyy');
+    setTimeout(function () {
+      if (ohi) return;
+      laatikkokuva.src = 'kuvat/' + nimi;
+      laatikkokuva.alt = teksti;
+      laatikkokuva.classList.remove('laatikko10__kuva--haipyy');
+    }, VAIHTO);
+  }
   if (window.ResizeObserver) {
     new ResizeObserver(asetaTyopizza).observe(laatikkokuva);
   }
@@ -3065,20 +3097,25 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
   /* P90 A.5: avoin laatikko, sen pohjalla oma pizza, arvo alla.
      ⛔ Laatikko on tilattu kuva (P47), ja se on SAMA kuva jossa lapsi
      teki pizzan — niin kuin pizza jäisi juuri siihen laatikkoon. */
-  function valmisPizza(arvot, laatikkoKuvaNimi) {
+  function valmisPizza(arvot, laatikkoKuvaNimi, pizzaKuvaNimi) {
     var k = e('div', 'valmispizza');
     var kehys = e('div', 'laatikko10 laatikko10--mini');
     var kuva = e('img', 'laatikko10__kuva');
-    kuva.src = 'kuvat/' + laatikkoKuvaNimi;
-    kuva.alt = 'Laatikko, jonka pohjalla on sen toivoma pizza.';
+    /* P90 A2: tilattu kuva kun se on, muuten entinen koodipizza. */
+    kuva.src = 'kuvat/' + (pizzaKuvaNimi || laatikkoKuvaNimi);
+    kuva.alt = pizzaKuvaNimi
+      ? 'Laatikko, jonka pohjalla höyryää sen toivoma pizza.'
+      : 'Laatikko, jonka pohjalla on sen toivoma pizza.';
     kehys.appendChild(kuva);
-    var p = pizzaPohja('laatikko10__pizza');
-    levitaPohjalle(p, apu.taytteet, arvot, summa(arvot) * 7 + 3);
-    kehys.appendChild(p);
-    var asetaMini = function () { asetaLaatikkoPizza(kuva, p); };
-    if (kuva.complete) asetaMini();
-    kuva.addEventListener('load', asetaMini);
-    if (window.ResizeObserver) new ResizeObserver(asetaMini).observe(kuva);
+    if (!pizzaKuvaNimi) {
+      var p = pizzaPohja('laatikko10__pizza');
+      levitaPohjalle(p, apu.taytteet, arvot, summa(arvot) * 7 + 3);
+      kehys.appendChild(p);
+      var asetaMini = function () { asetaLaatikkoPizza(kuva, p); };
+      if (kuva.complete) asetaMini();
+      kuva.addEventListener('load', asetaMini);
+      if (window.ResizeObserver) new ResizeObserver(asetaMini).observe(kuva);
+    }
     k.appendChild(kehys);
     k.appendChild(e('span', 'valmispizza__lasku', 'arvo ' + summa(arvot)));
     return k;
@@ -3230,8 +3267,13 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
        palaa omalle paikalleen tyhjänä seuraavaa laatikkoa varten. */
     setTimeout(function () {
       if (ohi) return;
-      laatikkoPizza.classList.remove('laatikko10__pizza--piilossa');
-      levitaPohjalle(laatikkoPizza, apu.taytteet, l.toivotut.slice(), 17);
+      if (l.pizzakuva) {
+        vaihdaKuvaksi(l.pizzakuva,
+          'Laatikko, jonka pohjalla höyryää sen toivoma pizza.');
+      } else {
+        laatikkoPizza.classList.remove('laatikko10__pizza--piilossa');
+        levitaPohjalle(laatikkoPizza, apu.taytteet, l.toivotut.slice(), 17);
+      }
       pohja.classList.remove('pohja--laskeutuu');
       pohja.style.transform = '';
       pohja.style.transformOrigin = '';
@@ -3251,7 +3293,7 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
          teksti taas on juuri se mitä tästä luukusta poistettiin. Tarinan
          loppu ja robotin «VIRHE» kertovat saman asian. */
       var valmis10 = e('div', 'vertailu__valmis');
-      valmis10.appendChild(valmisPizza(l.toivotut.slice(), l.laatikkokuva));
+      valmis10.appendChild(valmisPizza(l.toivotut.slice(), l.laatikkokuva, l.pizzakuva));
       vertailu.appendChild(valmis10);
       kohta += 1;
       pizzalla = [];
@@ -3285,7 +3327,11 @@ TEHTAVAT.laatikot = function (paikka, o, luukku, valmis, apu) {
   function piirra() {
     var l = nyt();
     if (!l) return;
+    /* ⚠️ Myös `alt` ja häivytysluokka palautetaan: edellinen laatikko jätti
+       molemmat pizzatilaan (P90 A2), ja seuraava laatikko on taas tyhjä. */
+    laatikkokuva.classList.remove('laatikko10__kuva--haipyy');
     laatikkokuva.src = 'kuvat/' + l.laatikkokuva;
+    laatikkokuva.alt = 'Pizzalaatikko odottaa pizzaansa linjaston päässä.';
     laatikkokuva.hidden = false;
     piirraKupla();
     levitaPohjalle(pohja, apu.taytteet, pizzalla, 17);

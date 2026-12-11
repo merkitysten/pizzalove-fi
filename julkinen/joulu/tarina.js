@@ -890,21 +890,24 @@ window.TARINA = {
         3,
         7
        ],
-       "laatikkokuva": "luukku-10-laatikko-1.webp"
+       "laatikkokuva": "luukku-10-laatikko-1.webp",
+       "pizzakuva": "luukku-10-laatikko-1-pizza.webp"
       },
       {
        "toivotut": [
         1,
         5
        ],
-       "laatikkokuva": "luukku-10-laatikko-2.webp"
+       "laatikkokuva": "luukku-10-laatikko-2.webp",
+       "pizzakuva": "luukku-10-laatikko-2-pizza.webp"
       },
       {
        "toivotut": [
         2,
         6
        ],
-       "laatikkokuva": "luukku-10-laatikko-3.webp"
+       "laatikkokuva": "luukku-10-laatikko-3.webp",
+       "pizzakuva": "luukku-10-laatikko-3-pizza.webp"
       }
      ],
      "kuittaus": "Kuuntelit laatikoiden toiveet.",

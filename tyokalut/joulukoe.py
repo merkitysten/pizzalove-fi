@@ -1213,11 +1213,27 @@ MUTAATIOT = [
     ('P87: robotin kalapizzat palaavat luukun 10 loppuun',
      'tehtavat.js',
      "      valmis10.appendChild(valmisPizza(l.toivotut.slice(), "
-     "l.laatikkokuva));",
+     "l.laatikkokuva, l.pizzakuva));",
      "      valmis10.appendChild(valmisPizza(l.toivotut.slice(), "
-     "l.laatikkokuva));\n"
+     "l.laatikkokuva, l.pizzakuva));\n"
      "      valmis10.appendChild(valmisPizza(o.robotti || [10], "
-     "l.laatikkokuva));"),
+     "l.laatikkokuva, l.pizzakuva));"),
+
+    # ---- P90 A2: laatikko pizzoineen on tilattu kuva ----
+    ('P90 A2: loppunakymassa palataan tyhjaan laatikkokuvaan',
+     'tehtavat.js',
+     "    kuva.src = 'kuvat/' + (pizzaKuvaNimi || laatikkoKuvaNimi);",
+     "    kuva.src = 'kuvat/' + laatikkoKuvaNimi;"),
+
+    ('P90 A2: koodin kokoama pizza jaa tilatun kuvan paalle',
+     'tehtavat.js',
+     "    if (!pizzaKuvaNimi) {\n      var p = pizzaPohja('laatikko10__pizza');",
+     "    if (true) {\n      var p = pizzaPohja('laatikko10__pizza');"),
+
+    ('P90 A2: laatikon kuva ei vaihdu hoyryavaan pizzaan',
+     'tehtavat.js',
+     "      if (l.pizzakuva) {\n        vaihdaKuvaksi(l.pizzakuva,",
+     "      if (false) {\n        vaihdaKuvaksi(l.pizzakuva,"),
 
     ('P87: luukun 10 vertailussa lukee eri arvoja',
      'tehtavat.js',

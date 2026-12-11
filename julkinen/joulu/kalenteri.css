@@ -1439,7 +1439,8 @@ body{
 .laatikko10{position:relative;width:100%;max-width:132px;margin:0 auto 8px}
 .pohja10{width:min(132px,46%)}
 .laatikko10__kuva{display:block;width:100%;
-  aspect-ratio:29/34;height:auto;object-fit:contain}
+  aspect-ratio:29/34;height:auto;object-fit:contain;
+  transition:opacity .2s ease}
 /* 🔴 PIZZAN PAIKKA LAATIKON POHJALLA (P90 A.4). Osuudet ovat MITATTUJA
    laatikkokuvasta `luukku-10-laatikko-1.webp` (331 x 400): avoimen
    laatikon pohja on kuvassa noin x 18-92 %, y 65-96 %, ja pyoreä pizza
@@ -1455,6 +1456,11 @@ body{
 @keyframes laatikko10Sulkee{0%{transform:scale(1)}50%{transform:scale(1.06)}
   100%{transform:scale(1)}}
 .laatikko10__kuva--sulkee{animation:laatikko10Sulkee .9s ease}
+/* P90 A2: tyhja laatikko haipyy ja hoyryava pizzalaatikko tulee tilalle.
+   ⛔ Ei ristihaivytysta kahdella elementilla: yksi <img>, jonka `src`
+   vaihtuu haivytyksen pohjalla. Kuva on esiladattu JS:ssa, joten
+   vaihtohetkella se on jo muistissa eika valahda tyhjana. */
+.laatikko10__kuva--haipyy{opacity:0}
 /* P90 A.4: pizza liukuu laatikon pohjalle. Siirto ja skaalaus tulevat
    JS:sta mitattuina (kahden suorakulmion erotus), tasta vain kesto —
    ⛔ ala kirjoita matkaa tanne: se riippuu ruudun leveydesta. */
