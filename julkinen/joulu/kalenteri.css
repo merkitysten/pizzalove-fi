@@ -2314,10 +2314,15 @@ button,input,select,textarea{font-family:inherit}
    pehmusteet vievat noin 150 px — 390 x 664 ruudulla se ei mahtuisi
    (P96 kohta 7: «koko nakyma nakyy kerralla»). 320 px leveana kuva on
    480 px ja kokonaisuus noin 630 px. */
-.uuni12{position:relative;width:min(100%,320px);margin:4px auto 2px;
+/* 📐 REUNASTA REUNAAN (P96 kohta 1). Kortin oma pehmuste on 16 px, joten
+   negatiivinen marginaali vie kuvan kortin reunaan — sama kuvio kuin
+   `.opastus__kuva`lla. Mitattu 390 x 664: kuva 288 -> 320 px leveaksi,
+   ja koko sarake (ohje … «Ohita tehtava») 549 -> 597 px, eli mahtuu yha
+   ruudulle 67 px:n varalla. ⛔ Ala palauta `max-width`ia: silloin
+   kermanvarinen kortti nakyy taas kuvan ymparilla. */
+.uuni12{position:relative;width:calc(100% + 32px);margin:4px -16px 2px;
   aspect-ratio:1024/1536}
-.uuni12__tausta{display:block;width:100%;height:100%;object-fit:contain;
-  border-radius:12px}
+.uuni12__tausta{display:block;width:100%;height:100%;object-fit:contain}
 /* ⚠️ NAPPI JA KUVA OVAT ERI KOKOA, JA SE ON TAHALLISTA. Venttiilikuva on
    0,374 W (P96: kaksi kertaa kolon renkaan halkaisija), jotta venttiilin
    oma keha peittaa kolon renkaan ja jaapuikoille jaa tilaa — mutta niin

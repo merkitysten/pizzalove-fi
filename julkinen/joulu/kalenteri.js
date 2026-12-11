@@ -5142,7 +5142,20 @@ function koeAjo() {
           var es = getComputedStyle(e);
           if (es.overflowX !== 'visible' || es.overflowY !== 'visible') return;
         }
-        if (r.left >= vasen - 0.6 && r.right <= oikea + 0.6) return;
+        /* ⚠️ «REUNASTA REUNAAN» ON NIMETTY POIKKEUS, EI VAIMENNIN.
+           Luukun 12 tehtava on yksi kuvitettu nakyma, joka P96 kohdan 1
+           mukaan ulottuu kortin reunoihin («ei kermanvarista korttia sen
+           takana») — sama periaate kuin paivakuvalla ja `.opastus__kuva`lla
+           (luukku 6, «kuva reunasta reunaan»). Sellainen elementti saa
+           ulottua kortin ULKOREUNAAN, muttei sen yli: saanto ei loyseny
+           kaikille, vaan vain sille joka sanoo sen itse luokallaan. ⛔ Ala
+           lisaa tata luokkaa vaientaaksesi hälytyksen — P76:n vika oli
+           tehtavalaatikko joka vuoti KORTIN ULKOPUOLELLE, ja se jaa yha
+           kiinni. */
+        var reunasta = !!(x.closest && x.closest('.vuoro-reunasta'));
+        var v2 = reunasta ? kr.left : vasen;
+        var o2 = reunasta ? kr.right : oikea;
+        if (r.left >= v2 - 0.6 && r.right <= o2 + 0.6) return;
         /* ⚠️ POLKU MUKAAN VIESTIIN. Pelkka luokkanimi ja kaksi lukua eivat
            kerro MIKSI elementti on siella missa se on — mitattuna (7.12.)
            sama viesti sopi kolmeen eri selitykseen, ja arvaaminen maksoi

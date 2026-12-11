@@ -4490,7 +4490,10 @@ TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
   var omat = [];              // lapsen avaamat, avausjärjestyksessä
   var palaute = palauteKentta(paikka);
 
-  var kehys = e('div', 'uuni12');
+  /* P96 kohta 1: «Tehtävän alue on taustakuva koko leveydeltä (ei
+     kermanväristä korttia sen takana)». `vuoro-reunasta` kertoo myös
+     vartijalle, että tämä ulottuu kortin reunoihin tarkoituksella. */
+  var kehys = e('div', 'uuni12 vuoro-reunasta');
   paikka.appendChild(kehys);
   /* P97 kohta 2: kertojan rivi tehtäväalueen ALLA, oma kenttänsä. ⛔ Ei
      palautekenttään: siihen tulee yrityksen tulos («Uuni jäi kylmäksi»),

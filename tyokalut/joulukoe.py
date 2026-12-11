@@ -1531,6 +1531,20 @@ MUTAATIOT = [
      "      taustaksi('lammin');",
      "      taustaksi('kylma');"),
 
+    # ⚠️ TODISTAA ETTA «REUNASTA REUNAAN» -POIKKEUS ON RAJATTU. Luukun 12
+    #    nakyma saa ulottua kortin ULKOREUNAAN (P96 kohta 1), muttei sen
+    #    yli — ja ilman tata mutaatiota poikkeus olisi vain vaite siita,
+    #    etta vartija yha vartioi.
+    ('P96: reunasta reunaan paastaa kortin ulkopuolelle',
+     'kalenteri.css',
+     '.uuni12{position:relative;width:calc(100% + 32px);margin:4px -16px 2px;',
+     '.uuni12{position:relative;width:calc(100% + 72px);margin:4px -36px 2px;',
+     # ⚠️ RUUTUTILA PAKOLLINEN: `asetteluMahtuu` palaa heti vierittavassa
+     #    nakymassa, joten ilman tata rajausta mutaatio ajaisi nakymassa,
+     #    jossa vartijaa ei ole olemassa — ja «ei huomattu» tarkoittaisi
+     #    «ei mitattu». Mitattu 11.12.2026: ilman tata 2/2 ohi.
+     'koe=1&ruudut=1'),
+
     # ---- P97: savu kuvana ja kertojan repliikki ----
     ('P97: savu ei ole kuva',
      'tehtavat.js',
