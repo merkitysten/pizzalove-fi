@@ -657,27 +657,39 @@
    "en": ""
   },
   "luukut.12.0.ohje": {
-   "fi": "Avaa lämpöventtiilejä.",
+   "fi": "Avaa venttiileitä ja käynnistä uuni napauttamalla sitä.",
    "en": ""
   },
-  "luukut.12.0.vastaukset.alku": {
-   "fi": "Napauta venttiiliä, niin sen vipu kääntyy.",
+  "luukut.12.0.sanat.kiinni": {
+   "fi": "Lämpöventtiili, kiinni",
    "en": ""
   },
-  "luukut.12.0.vastaukset.kesken": {
-   "fi": "",
+  "luukut.12.0.sanat.auki": {
+   "fi": "Lämpöventtiili, auki",
    "en": ""
   },
-  "luukut.12.0.vastaukset.valmis": {
-   "fi": "",
+  "luukut.12.0.sanat.jaassa": {
+   "fi": "Lämpöventtiili, savun jäädyttämä",
+   "en": ""
+  },
+  "luukut.12.0.sanat.uuni": {
+   "fi": "Käynnistä uuni",
+   "en": ""
+  },
+  "luukut.12.0.sanat.mittari": {
+   "fi": "Uunin lämpömittari",
+   "en": ""
+  },
+  "luukut.12.0.apuTeksti": {
+   "fi": "Katso, savu jäädyttää aina kaksi.",
    "en": ""
   },
   "luukut.12.0.kuittaus": {
-   "fi": "Avasit lämpöventtiilit.",
+   "fi": "Uuni käynnistyi.",
    "en": ""
   },
   "luukut.12.0.kuittausApu": {
-   "fi": "Basso avasi lämpöventtiilit.",
+   "fi": "Poksi käynnisti uunin.",
    "en": ""
   },
   "luukut.13.0.ohje": {
@@ -736,6 +748,18 @@
    "fi": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
    "en": ""
   },
+  "luukut.14.0.sanat.kulma": {
+   "fi": "Pieni vino pahvikulma",
+   "en": ""
+  },
+  "luukut.14.0.sanat.tulossa": {
+   "fi": "kuva tulossa",
+   "en": ""
+  },
+  "luukut.14.0.apuTeksti": {
+   "fi": "Katso sydäntä ja pahvin reunoja. Mitä kuluneempi laatikko on, sitä myöhemmin kuva on otettu.",
+   "en": ""
+  },
   "luukut.14.0.vastaukset.alku": {
    "fi": "Poksi levitti kuvat pöydälle.",
    "en": ""
@@ -766,6 +790,18 @@
   },
   "luukut.15.0.ohje": {
    "fi": "Jaa palat ystäville.",
+   "en": ""
+  },
+  "luukut.15.0.sanat.poydalla": {
+   "fi": "Pöydällä on paloja",
+   "en": ""
+  },
+  "luukut.15.0.sanat.poytaTyhja": {
+   "fi": "Pöytä on tyhjä",
+   "en": ""
+  },
+  "luukut.15.0.sanat.lautanen": {
+   "fi": "Lautasella {N} palaa",
    "en": ""
   },
   "luukut.15.0.vastaukset.alku": {
@@ -812,6 +848,18 @@
    "fi": "oikea alareuna",
    "en": ""
   },
+  "luukut.16.0.sanat.kaaro": {
+   "fi": "Revennyt paperikäärö",
+   "en": ""
+  },
+  "luukut.16.0.sanat.pala": {
+   "fi": "Reseptin pala: {N}",
+   "en": ""
+  },
+  "luukut.16.0.sanat.paikka": {
+   "fi": "Paikka käärössä: {N}",
+   "en": ""
+  },
   "luukut.16.0.vastaukset.alku": {
    "fi": "Pahvi levitti käärön pöydälle.",
    "en": ""
@@ -850,6 +898,14 @@
   },
   "luukut.18.0.ohje": {
    "fi": "Avaa loput lukot.",
+   "en": ""
+  },
+  "luukut.18.0.sanat.kiinni": {
+   "fi": "Täytesäkki, lukossa",
+   "en": ""
+  },
+  "luukut.18.0.sanat.auki": {
+   "fi": "Täytesäkki, auki",
    "en": ""
   },
   "luukut.18.0.vastaukset.alku": {
@@ -964,6 +1020,14 @@
    "fi": "Täytä reen hyllyjä.",
    "en": ""
   },
+  "luukut.21.0.sanat.tyhja": {
+   "fi": "Tyhjä paikka hyllyllä",
+   "en": ""
+  },
+  "luukut.21.0.sanat.pizza": {
+   "fi": "Pizzalaatikko hyllyllä",
+   "en": ""
+  },
   "luukut.21.0.vastaukset.alku": {
    "fi": "Napauta hyllypaikkaa, niin siihen tulee pizza.",
    "en": ""
@@ -1030,6 +1094,10 @@
   },
   "luukut.23.0.vaihtoehdot.3.teksti": {
    "fi": "Lyhdyn kantaja",
+   "en": ""
+  },
+  "luukut.23.0.sanat.lokero": {
+   "fi": "Kysymys {N}: aseta kortti tähän",
    "en": ""
   },
   "luukut.23.0.vastaukset.alku": {

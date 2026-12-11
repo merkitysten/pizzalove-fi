@@ -4025,7 +4025,8 @@ function koeAjo() {
           + 'katosiko lopputulos ajastimella ennen kuin lapsi ehti katsoa? '
           + '(P57 kohta 2)');
     vaite(vaakaMitattu, 'luukun 11 vaakaa ei mitattu kertaakaan');
-    vaite(avausMitattu, 'luukkujen 12 ja 18 avaamista ei mitattu kertaakaan');
+    vaite(avausMitattu, 'luukun 18 avaamista ei mitattu kertaakaan');
+    vaite(uuniMitattu, 'luukun 12 venttiileitä ja uunia ei mitattu kertaakaan');
     vaite(lautasMitattu, 'luukun 15 lautasia ei mitattu kertaakaan');
     vaite(sydanMitattu, 'luukun 19 sydänpizzaa ei mitattu kertaakaan');
     vaite(hyllyMitattu, 'luukun 21 hyllyjä ei mitattu kertaakaan');
@@ -4884,6 +4885,7 @@ function koeAjo() {
   })();
   var vaakaMitattu = false;
   var avausMitattu = false;
+  var uuniMitattu = false;
   var lautasMitattu = false;
   var sydanMitattu = false;
   var hyllyMitattu = false;
@@ -7392,18 +7394,167 @@ function koeAjo() {
         }
       }
     }
-    else if (sisus.querySelector('.avaus__osa')) {
-      /* Säkit (12, 18) lukevat avatun ruudukon ennen napautusta. */
+    /* ⚠️ LUUKKU 12 · VENTTIILIT JA UUNI (P95). Oma haara, ja se on ENNEN
+       avaushaaraa: luukku 12 käyttää venttiilin ILMETTÄ (`.avaus__osa`)
+       mutta omaa koneistoaan, joten ilman tätä järjestystä avaushaara
+       kaappaisi sen ja mittaisi sitä luukun 18 säännöillä.
+
+       ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN, EI LUETTU `tehtavat.json`ista —
+       sama syy kuin avaushaarassa. Jos luvut muuttuvat tarkoituksella,
+       tämän on tarkoitus mennä punaiseksi.
+
+       ⚠️ KOLMAS EPÄONNISTUMINEN (Poksin apu) EI MAHDU TÄHÄN. Yksi yritys
+       kestää noin 3 s, ja kävelijän katto on 60 askelta päivää kohden —
+       kolme epäonnistumista söisi sen yksin. Tässä mitataan yksi
+       epäonnistuminen ja yksi onnistuminen, ja lisäksi se, ETTEI apu
+       tule liian aikaisin. ⛔ Älä lisää tänne kahta ylimääräistä
+       yritystä: katto tulee vastaan ja oire olisi «tarina ei päässyt
+       loppuun», joka ei kerro mitään tästä. */
+    else if (sisus.querySelector('.uuni12')) {
       nyky.lopetusOma = true;
-      /* Luukut 12 ja 18: avaaminen yksi kerrallaan (sama koneisto).
+      var U12 = { kaikki: 12, alussa: 4, tarve: 9, jaatyy: 2 };
+      var u12 = function (v) { return sisus.querySelectorAll(v).length; };
+      var u12Auki = function () { return u12('.avaus__osa--auki'); };
+      var u12Kiinni = function () {
+        return uudet('.avaus__osa').filter(function (n) {
+          return !n.classList.contains('avaus__osa--auki')
+            && !n.classList.contains('avaus__osa--jaassa') && !n.disabled;
+        });
+      };
+      var u12Uuni = sisus.querySelector('.uuni12__uuni');
+      var u12Kesken = function () { return !!sisus.querySelector('.uuni12--kaynnissa'); };
+      var vaihe12 = nyky.uuniVaihe || 0;
+      uuniMitattu = true;
+
+      if (vaihe12 === 0) {
+        vaite(u12('.avaus__osa') === U12.kaikki,
+              'luukku ' + paiva + ': venttiilejä ei ole ' + U12.kaikki
+              + ' vaan ' + u12('.avaus__osa'));
+        vaite(u12Auki() === U12.alussa,
+              'luukku ' + paiva + ': alussa auki on ' + u12Auki()
+              + ' eikä ' + U12.alussa);
+        /* Alussa auki olevat eivät ole lapsen tekoja: niitä ei saa sulkea,
+           tai tehtävästä voisi tehdä ratkeamattoman. */
+        /* 🔴 `uudet()` EI KELPAA TÄHÄN: se suodattaa pois juuri ne
+           elementit jotka ovat `disabled`, joten `every` saisi tyhjän
+           listan ja olisi aina tosi — väite olisi pysyvästi vihreä juuri
+           siitä viasta jota vastaan se on. */
+        vaite(Array.prototype.slice.call(sisus.querySelectorAll('.avaus__osa--auki'))
+              .every(function (n) { return n.disabled; }),
+              'luukku ' + paiva + ': alussa auki olevan venttiilin voi sulkea');
+        vaite(!!u12Uuni && u12Uuni.disabled,
+              'luukku ' + paiva + ': uunin voi käynnistää ennen kuin lapsi on '
+              + 'avannut yhtään venttiiliä');
+        vaite(!!sisus.querySelector('.lampomittari'),
+              'luukku ' + paiva + ': lämpömittaria ei ole — uunin vastaus jää '
+              + 'pelkäksi tekstiksi');
+        /* ⚠️ EI LASKURIA: määrä on tarinan kysymys ja lapsen vastaus. */
+        var teksti12 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '');
+        vaite(!/\d/.test(teksti12),
+              'luukku ' + paiva + ': vuorossa näkyy luku, jonka lapsi laskee itse: '
+              + teksti12.slice(0, 80));
+        nyky.uuniVaihe = 1;
+        u12Kiinni()[0].click();
+        tehty = true;
+      }
+      else if (vaihe12 === 1) {
+        vaite(u12Auki() === U12.alussa + 1,
+              'luukku ' + paiva + ': napautettu venttiili ei avautunut');
+        vaite(!!u12Uuni && !u12Uuni.disabled,
+              'luukku ' + paiva + ': uuni ei käynnisty vaikka lapsi on avannut '
+              + 'venttiilin');
+        /* «Avaa ja sulje samaa venttiiliä»: lapsen oma avaus on peruttavissa. */
+        sisus.querySelector('.avaus__osa--auki:not([disabled])').click();
+        nyky.uuniVaihe = 2;
+        tehty = true;
+      }
+      else if (vaihe12 === 2) {
+        vaite(u12Auki() === U12.alussa,
+              'luukku ' + paiva + ': lapsen avaamaa venttiiliä ei voi sulkea ('
+              + u12Auki() + ' auki)');
+        vaite(!!u12Uuni && u12Uuni.disabled,
+              'luukku ' + paiva + ': uuni jäi käynnistettäväksi, vaikka lapsen '
+              + 'avaamia venttiilejä ei ole');
+        /* Viisi auki → savu vie kaksi → seitsemän. Uuni jää kylmäksi. */
+        u12Kiinni().slice(0, 5).forEach(function (n) { n.click(); });
+        nyky.uuniVaihe = 3;
+        nyky.uuniOdotus = 0;
+        u12Uuni.click();
+        tehty = true;
+      }
+      else if (vaihe12 === 3) {
+        /* Savu jäädyttää kaksi viimeksi avattua. Mitataan se ikkunassa,
+           jossa jää on näkyvissä — ei tuloksesta, jota ei ole enää. */
+        if (!u12('.avaus__osa--jaassa') && nyky.uuniOdotus < 14) {
+          nyky.uuniOdotus += 1;
+          tehty = true;
+        } else {
+          vaite(u12('.avaus__osa--jaassa') === U12.jaatyy,
+                'luukku ' + paiva + ': savu jäädytti ' + u12('.avaus__osa--jaassa')
+                + ' venttiiliä eikä ' + U12.jaatyy);
+          vaite(u12Auki() === U12.alussa + 5 - U12.jaatyy,
+                'luukku ' + paiva + ': savun jälkeen auki on ' + u12Auki()
+                + ' eikä ' + (U12.alussa + 5 - U12.jaatyy));
+          vaite(!sisus.querySelector('.uuni12--valmis'),
+                'luukku ' + paiva + ': uuni käynnistyi väärällä määrällä');
+          nyky.uuniVaihe = 4;
+          nyky.uuniOdotus = 0;
+          tehty = true;
+        }
+      }
+      else if (vaihe12 === 4) {
+        /* Jää sulaa ja venttiilit palaavat alkutilaan: jokainen yritys
+           alkaa samasta kohdasta. */
+        if (u12Kesken() && nyky.uuniOdotus < 16) {
+          nyky.uuniOdotus += 1;
+          tehty = true;
+        } else {
+          vaite(u12Auki() === U12.alussa && !u12('.avaus__osa--jaassa'),
+                'luukku ' + paiva + ': epäonnistumisen jälkeen ei palattu '
+                + 'alkutilaan (' + u12Auki() + ' auki, '
+                + u12('.avaus__osa--jaassa') + ' jäässä)');
+          vaite(!sisus.querySelector('.uuni12__vihje'),
+                'luukku ' + paiva + ': Poksin apu tuli jo ensimmäisestä '
+                + 'epäonnistumisesta — lapsi ei ehtinyt hoksata itse');
+          u12Kiinni().slice(0, U12.tarve + U12.jaatyy - U12.alussa)
+            .forEach(function (n) { n.click(); });
+          nyky.uuniVaihe = 5;
+          nyky.uuniOdotus = 0;
+          u12Uuni.click();
+          tehty = true;
+        }
+      }
+      else {
+        if (u12Kesken() && nyky.uuniOdotus < 16) {
+          nyky.uuniOdotus += 1;
+          tehty = true;
+        } else {
+          vaite(u12Auki() === U12.tarve,
+                'luukku ' + paiva + ': savun jälkeen auki on ' + u12Auki()
+                + ' eikä ' + U12.tarve);
+          vaite(!!sisus.querySelector('.uuni12--valmis'),
+                'luukku ' + paiva + ': uuni ei käynnistynyt oikealla määrällä');
+          var jatka12 = Array.prototype.slice.call(sisus.querySelectorAll('.vuoro button'))
+            .filter(function (b) { return b.textContent === 'Jatka' && !b.disabled; })[0];
+          vaite(!!jatka12, 'luukku ' + paiva + ': uunin käynnistyttyä ei ole '
+                + '«Jatka»-nappia — lopputulos katoaisi ajastimella (P57)');
+          if (jatka12) { jatkoMitattu = true; jatka12.click(); }
+          tehty = true;
+        }
+      }
+    }
+    else if (sisus.querySelector('.avaus__osa')) {
+      /* Säkit (18) lukevat avatun ruudukon ennen napautusta. */
+      nyky.lopetusOma = true;
+      /* Luukku 18: avaaminen yksi kerrallaan. ⚠️ Luukku 12 käytti tätä
+         samaa koneistoa 11.12.2026 asti; sillä on nyt oma (P95).
 
          ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN, EIKÄ LUETTU `tehtavat.json`ista.
          Koe, joka lukee odotuksensa samasta taulukosta jota se tarkistaa,
          on sokea juuri sille muutokselle jota vastaan se on (sama oppi kuin
          `kiintiokoe`ssa). Jos luvut muuttuvat tarkoituksella, tämän on
          tarkoitus mennä punaiseksi. */
-      var ODOTUS = { 12: { kaikki: 12, alussa: 4, itse: 0, tarve: 9 },
-                     18: { kaikki: 10, alussa: 3, itse: 2, tarve: 10 } };
+      var ODOTUS = { 18: { kaikki: 10, alussa: 3, itse: 2, tarve: 10 } };
       var odotus = ODOTUS[paiva];
       var kaikkiA = sisus.querySelectorAll('.avaus__osa');
       var aukiA = function () { return sisus.querySelectorAll('.avaus__osa--auki').length; };

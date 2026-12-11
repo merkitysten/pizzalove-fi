@@ -4377,6 +4377,273 @@ TEHTAVAT.avaa = function (paikka, o, luukku, valmis, apu) {
   kerro(palaute, o.vastaukset.alku || '');
 };
 
+/* --------------------------------------- 12 · venttiilit ja uuni (P95)
+
+   ⚠️ OMA FUNKTIO, VAIKKA VENTTIILI ON SAMA KUIN ENNEN. Luukku 12 käytti
+   `TEHTAVAT.avaa`a yhdessä luukun 18 kanssa 11.12.2026 asti, ja siihen
+   koneistoon tämä ei mahdu: siellä avaaminen on yksisuuntaista, tässä
+   lapsi avaa JA sulkee, savu kääntää kaksi takaisin kiinni ja koko
+   asetelma palaa alkuun jokaisen yrityksen jälkeen. ⛔ Älä yhdistä näitä
+   takaisin — P95 sanoo sen itse: «Luukku 18 ei saa muuttua.»
+   Venttiilin ULKOASU on silti yhteinen (`.avaus__osa`, `.avaus__vipu`),
+   koska neljänneskäännös on sama asia molemmissa.
+
+   ⚠️ SÄÄNTÖÄ EI KERROTA. Tarina kertoo vain, että uuni tarvitsee
+   TÄSMÄLLEEN yhdeksän avointa venttiiliä. Sen, että savu jäädyttää aina
+   kaksi viimeksi avattua, lapsi hoksaa kokeilemalla — Marko 11.12.2026:
+   «Miksi basso sen sanoo, jos ajatus on, että lapsi sen hoksaa?» Siksi
+   täällä ei ole laskuria, ei «vielä kaksi» eikä mitään tekstiä, joka
+   kertoisi montako avataan. Kolmannen epäonnistuneen yrityksen jälkeen
+   Poksi sanoo mitä savu tekee — ei sitä, montako venttiiliä avataan.
+
+   ⚠️ EI «VÄÄRIN» EIKÄ «YRITÄ UUDELLEEN». Uuni yskäisee tai pihisee, ja
+   mittarin neula jää siniselle tai punaiselle. Tekstikenttään jää
+   maailman oma lause («Uuni jäi kylmäksi.»), koska uunin ilme ja neulan
+   asento eivät välity ruudunlukijalle — se on sama tieto, ei arvosana.
+
+   ⚠️ YRITYS ALKAA AINA SAMASTA KOHDASTA. Epäonnistumisen jälkeen jää
+   sulaa ja venttiilit palaavat alkutilaan. Ilman sitä lapsi joutuisi
+   laskemaan, mitä edellinen yritys jätti jäljelle — ja tehtävä voisi
+   ajautua tilaan, josta yhdeksään ei enää pääse.
+
+   📐 Laskelma, joka tekee tehtävästä ratkeavan: alussa auki neljä, savu
+   vie kaksi, joten lapsen on avattava seitsemän (4 + 7 − 2 = 9).
+   Suljettavia on kahdeksan, joten seitsemän mahtuu. */
+TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
+  var MONTA = o.montaKaikki || 12;
+  var TARVE = o.tarve || 9;
+  var JAATYY = o.jaatyy === undefined ? 2 : o.jaatyy;
+  var APU_KUN = o.apuKun || 3;
+  var ALUSSA = (o.aukiAlussa || []).slice();
+
+  /* Yrityksen vaiheet. Savu ensin, sitten neula — siinä järjestyksessä
+     lapsi näkee SYYN ennen seurausta. */
+  var SAVU = 950, NEULA = 800, PITO = 1300;
+
+  var ohi = false, kaynnissa = false, epaonnistumisia = 0, vihjeAnnettu = false;
+  var omat = [];              // lapsen avaamat, avausjärjestyksessä
+  var palaute = palauteKentta(paikka);
+
+  var kehys = e('div', 'uuni12');
+  paikka.appendChild(kehys);
+
+  /* Savu tulee vasemmalta, lukituista säkeistä — sama suunta kuin
+     päiväkuvassa. Kuvitus on CSS:ää (P95 kohta 8: «Mittari ja savu
+     koodataan»), ei piirros. */
+  var savu = e('div', 'uuni12__savu');
+  savu.setAttribute('aria-hidden', 'true');
+  kehys.appendChild(savu);
+
+  var ruudukko = e('div', 'avaus uuni12__venttiilit');
+  /* ⚠️ SARAKEMÄÄRÄ TULEE DATASTA, EI CSS-LUOKASTA. `aukiAlussa`n luvut
+     ovat paikkoja ruudukossa, joten rivin leveys ja luvut on luettava
+     samasta paikasta — muuten neljä auki olevaa venttiiliä siirtyisi
+     eri kohtaan kuin päiväkuvassa, eikä sitä huomaisi mikään. */
+  ruudukko.style.gridTemplateColumns = 'repeat(' + (o.sarakkeita || 4) + ', 1fr)';
+  kehys.appendChild(ruudukko);
+
+  function kuvanNimi(avain, vara) {
+    return 'kuvat/' + (/\.webp$/.test(o[avain] || '') ? o[avain] : vara);
+  }
+
+  var osat = [];
+  for (var i = 0; i < MONTA; i++) {
+    (function (nro) {
+      var n = e('button', 'avaus__osa');
+      n.type = 'button';
+      var runko = e('img', 'avaus__runko');
+      runko.src = kuvanNimi('runkokuva', 'pizzapohja.webp');
+      runko.alt = '';
+      n.appendChild(runko);
+      var vipu = e('img', 'avaus__vipu');
+      vipu.src = kuvanNimi('vipukuva', 'pizzapohja-tyhja.webp');
+      vipu.alt = '';
+      n.appendChild(vipu);
+      var jaa = e('span', 'uuni12__jaa');
+      jaa.setAttribute('aria-hidden', 'true');
+      n.appendChild(jaa);
+      n.addEventListener('click', function () { napauta(nro); });
+      osat.push(n);
+      ruudukko.appendChild(n);
+    })(i);
+  }
+
+  var alaosa = e('div', 'uuni12__alaosa');
+  kehys.appendChild(alaosa);
+
+  /* Uuni on päiväkuvan rajaus (P95 kohta 8), ei uusi piirros: tausta on
+     `luukku-12.webp` ja CSS näyttää siitä uunin kohdan. Kun
+     `luukku-12-uuni-kylma/lammin.webp` valmistuvat, vaihtuu tämä yksi
+     CSS-sääntö. */
+  var uuninappi = e('button', 'uuni12__uuni');
+  uuninappi.type = 'button';
+  uuninappi.setAttribute('aria-label', o.sanat.uuni || 'Käynnistä uuni');
+  uuninappi.disabled = true;
+  uuninappi.addEventListener('click', kaynnista);
+  alaosa.appendChild(uuninappi);
+
+  /* ---- lämpömittari: 0…12, vihreä TASAN yhdeksässä ----
+     ⚠️ EI NUMEROITA (P95 kohta 3). Viivat kertovat askeleet ja vihreä
+     vyöhyke kohdan; luvun lapsi lukee itse venttiileistä. */
+  var ALA = 152, YLA = 12, ASKEL = (ALA - YLA) / MONTA;
+  function y(v) { return ALA - v * ASKEL; }
+
+  var mittari = svg('svg', {
+    'class': 'lampomittari', viewBox: '0 0 46 170',
+    role: 'img', 'aria-label': o.sanat.mittari || 'Uunin lämpömittari'
+  });
+  mittari.appendChild(svg('rect', {
+    x: 19.2, y: YLA - 1.2, width: 15.6, height: (ALA - YLA) + 2.4, rx: 7.8,
+    fill: '#10182c', stroke: '#8893ab', 'stroke-width': 1.4
+  }));
+  function vyohyke(alkuV, loppuV, vari, luokka) {
+    mittari.appendChild(svg('rect', {
+      'class': luokka || '', x: 21, y: y(loppuV), width: 12,
+      height: y(alkuV) - y(loppuV), fill: vari
+    }));
+  }
+  vyohyke(0, TARVE - 0.5, '#2f6fd0');                       // kylmä
+  vyohyke(TARVE - 0.5, TARVE + 0.5, '#2fa84f', 'lampomittari__osuma');
+  vyohyke(TARVE + 0.5, MONTA, '#c8372d');                   // kuuma
+  for (var v = 0; v <= MONTA; v++) {
+    mittari.appendChild(svg('line', {
+      x1: 36, x2: (v % 3 === 0 ? 44 : 41), y1: y(v), y2: y(v),
+      stroke: '#8893ab', 'stroke-width': 1.2
+    }));
+  }
+  var neula = svg('g', { 'class': 'lampomittari__neula' });
+  neula.appendChild(svg('path', {
+    d: 'M18 0 L3 -7 L3 7 Z', fill: '#f0c45a',
+    stroke: '#7a5a16', 'stroke-width': 1
+  }));
+  mittari.appendChild(neula);
+  alaosa.appendChild(mittari);
+  asetaNeula(0);
+
+  function asetaNeula(arvo) {
+    neula.style.transform = 'translateY(' + y(arvo).toFixed(2) + 'px)';
+  }
+
+  /* ---- venttiilien tila ---- */
+  function auki(nro) {
+    return ALUSSA.indexOf(nro) >= 0 || omat.indexOf(nro) >= 0;
+  }
+
+  function piirraVenttiilit() {
+    osat.forEach(function (n, nro) {
+      var a = auki(nro);
+      var jaassa = n.classList.contains('avaus__osa--jaassa');
+      n.classList.toggle('avaus__osa--auki', a && !jaassa);
+      n.setAttribute('aria-pressed', a && !jaassa ? 'true' : 'false');
+      n.setAttribute('aria-label', jaassa ? (o.sanat.jaassa || o.sanat.kiinni)
+        : a ? o.sanat.auki : o.sanat.kiinni);
+      /* Alussa auki olevat eivät ole lapsen tekoja, joten niitä ei voi
+         sulkea — muuten tehtävästä voisi tehdä ratkeamattoman. */
+      n.disabled = kaynnissa || ohi || jaassa || ALUSSA.indexOf(nro) >= 0;
+    });
+    uuninappi.disabled = kaynnissa || ohi || !omat.length;
+    uuninappi.classList.toggle('uuni12__uuni--valmiina',
+      !kaynnissa && !ohi && !!omat.length);
+  }
+
+  function napauta(nro) {
+    if (ohi || kaynnissa) return;
+    var i = omat.indexOf(nro);
+    if (i >= 0) omat.splice(i, 1);
+    else if (ALUSSA.indexOf(nro) < 0) omat.push(nro);
+    piirraVenttiilit();
+  }
+
+  /* ---- yritys ---- */
+  function kaynnista() {
+    if (ohi || kaynnissa || !omat.length) return;
+    kaynnissa = true;
+    kerro(palaute, '');
+    /* ⚠️ YRITYS ON OMA TILANSA MYÖS DOMISSA. Ilman tätä luokkaa «yritys
+       on kesken» näkyisi vain siitä, että napit ovat pois käytöstä — ja
+       se on sama ilme kuin valmiilla tehtävällä. Vartija lukee tämän. */
+    kehys.classList.add('uuni12--kaynnissa');
+    piirraVenttiilit();
+    savu.classList.add('uuni12__savu--liikkuu');
+    setTimeout(jaadyta, SAVU);
+  }
+
+  function jaadyta() {
+    if (ohi) return;
+    /* ⚠️ KAKSI VIIMEKSI AVATTUA, EI KAHTA SATUNNAISTA. `omat` on
+       avausjärjestyksessä ja sulkeminen poistaa rivin, joten «viimeksi
+       avattu» pysyy totena myös silloin kun lapsi avaa ja sulkee samaa
+       venttiiliä. */
+    var vie = omat.splice(Math.max(0, omat.length - JAATYY), JAATYY);
+    vie.forEach(function (nro) { osat[nro].classList.add('avaus__osa--jaassa'); });
+    piirraVenttiilit();
+    var auki_ = ALUSSA.length + omat.length;
+    asetaNeula(auki_);
+    setTimeout(function () { tuomio(auki_); }, NEULA);
+  }
+
+  function tuomio(auki_) {
+    if (ohi) return;
+    savu.classList.remove('uuni12__savu--liikkuu');
+    if (auki_ === TARVE) {
+      ohi = true;
+      kaynnissa = false;
+      kehys.classList.remove('uuni12--kaynnissa');
+      piirraVenttiilit();
+      uuninappi.classList.add('uuni12__uuni--lammin');
+      kehys.classList.add('uuni12--valmis');
+      lopeta(paikka, valmis);
+      return;
+    }
+    /* Maailman oma lause, ei arvio lapsesta: uunin ilme ja neulan asento
+       eivät välity ruudunlukijalle. */
+    uuninappi.classList.add(auki_ < TARVE ? 'uuni12__uuni--kylma'
+                                          : 'uuni12__uuni--kuuma');
+    kerro(palaute, auki_ < TARVE ? 'Uuni jäi kylmäksi.' : 'Uuni kuumeni liikaa.');
+    epaonnistumisia += 1;
+    setTimeout(sula, PITO);
+  }
+
+  function sula() {
+    if (ohi) return;
+    uuninappi.classList.remove('uuni12__uuni--kylma', 'uuni12__uuni--kuuma');
+    osat.forEach(function (n) { n.classList.remove('avaus__osa--jaassa'); });
+    omat = [];
+    kaynnissa = false;
+    kehys.classList.remove('uuni12--kaynnissa');
+    asetaNeula(0);
+    piirraVenttiilit();
+    if (epaonnistumisia >= APU_KUN) vihje();
+  }
+
+  /* ⚠️ POKSI KERTOO MITÄ SAVU TEKEE, EI MONTAKO AVATAAN (P95 kohta 6).
+     Repliikki on `palaute--iloinen`, jotta se on hahmon vastaus eikä
+     ohje — silloin se myös säilyy `tiivistaVuoro`ssa. */
+  function vihje() {
+    if (vihjeAnnettu || !o.apuTeksti) return;
+    vihjeAnnettu = true;
+    var p = e('p', 'palaute palaute--iloinen uuni12__vihje', o.apuTeksti);
+    p.setAttribute('role', 'status');
+    kehys.appendChild(p);
+    /* 🔴 ÄÄNEN NIMEÄ EI ILMOITETA OHJEEKSI ENNEN KUIN SE ON OLEMASSA
+       (P93 A.2): «Kuuntele uudelleen» soittaa aina voimassa olevan
+       ohjeen, joten äänittämätön nimi tekisi napista mykän. */
+    if (!apu.soitaOhje) return;
+    if (!apu.onkoAani) { apu.soitaOhje('tehtava-12-apu'); return; }
+    apu.onkoAani('tehtava-12-apu').then(function (on) {
+      if (on && !ohi) apu.soitaOhje('tehtava-12-apu');
+    });
+  }
+
+  piirraVenttiilit();
+  /* ⛔ OHJETTA EI KIRJOITETA PALAUTEKENTTAAN. Kalenteri näyttää `ohje`n jo
+     tehtävän otsikkorivillä, joten sama lause olisi ruudulla kahdesti —
+     se on tasan P93 B.1:n vika, jonka Marko laski luukusta 11 («neljä
+     riviä»). Kenttä on silti luotava: «Kuuntele uudelleen» kiinnittyy sen
+     sisarukseksi, ja maailman vastaus kirjoitetaan tähän. */
+  if (apu.soitaOhje) apu.soitaOhje('tehtava-12-1');
+};
+
 /* ----------------------------------------------- 15 · palat ystäville
 
    Kolme pizzaa, jokainen neljään osaan, kuusi ystävää pöydässä.

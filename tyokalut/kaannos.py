@@ -79,6 +79,9 @@ TEKSTI = {
     'plus',            # «PLUS» yhtalossa
     'yhtaSuuri',       # «YHTA SUURI KUIN» yhtalossa
     'robotti',         # kehys «– {YHTALO}, robotti ilmoitti.»
+    # Luukku 12 (P95): Poksin apu kolmannen epaonnistuneen yrityksen
+    # jalkeen. Nakyy ruudulla hahmon repliikkina ja kuuluu aanena.
+    'apuTeksti',
 }
 
 EI = {
@@ -100,7 +103,11 @@ EI = {
 # kaannoksen on tultava yhdessa aanten kanssa (ks. `robottiAanet`).
 LISTA_TEKSTI = {'nakyvat', 'kaikki', 'luvut'}  # viikonpaivat luukussa 7
 LISTA_EI = {'paattaa', 'paikalla'}            # tunnuksia ja numeroita
-SANAKIRJA_TEKSTI = {'vastaukset', 'paikkamerkit'}
+# `sanat` (luukut 12 ja 18): venttiilin ja sakin tilat ruudunlukijalle
+# («Lampoventtiili, auki»). ⚠️ Jokainen arvo on jotain mita lapsi KUULEE,
+# joten kaantamatta jaanyt arvo olisi suomea englanninkielisessa
+# kalenterissa — ja nakymatta, koska ruudulla sita ei lue.
+SANAKIRJA_TEKSTI = {'vastaukset', 'paikkamerkit', 'sanat'}
 # `robottiAanet` (luukku 11): sana -> AANITIEDOSTON NIMI. ⛔ Ei kaanneta:
 # arvo on tiedostonimi, ja kaannetty nimi osoittaisi tiedostoon jota ei ole
 # — eika puuttuva aani kaada mitaan, se on hiljaisuutta (P36).

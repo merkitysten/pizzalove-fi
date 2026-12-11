@@ -649,30 +649,31 @@
     ],
     "12": [
       {
-        "laji": "avaa",
-        "tyyli": "venttiili",
-        "ohje": "Avaa lämpöventtiilejä.",
+        "laji": "uuni",
+        "ohje": "Avaa venttiileitä ja käynnistä uuni napauttamalla sitä.",
         "montaKaikki": 12,
+        "sarakkeita": 4,
         "tarve": 9,
+        "jaatyy": 2,
+        "apuKun": 3,
         "aukiAlussa": [
-          1,
-          4,
-          7,
+          0,
+          3,
+          8,
           10
         ],
         "runkokuva": "door_12_venttiili",
         "vipukuva": "door_12_vipu",
         "sanat": {
           "kiinni": "Lämpöventtiili, kiinni",
-          "auki": "Lämpöventtiili, auki"
+          "auki": "Lämpöventtiili, auki",
+          "jaassa": "Lämpöventtiili, savun jäädyttämä",
+          "uuni": "Käynnistä uuni",
+          "mittari": "Uunin lämpömittari"
         },
-        "vastaukset": {
-          "alku": "Napauta venttiiliä, niin sen vipu kääntyy.",
-          "kesken": "",
-          "valmis": ""
-        },
-        "kuittaus": "Avasit lämpöventtiilit.",
-        "kuittausApu": "Basso avasi lämpöventtiilit."
+        "apuTeksti": "Katso, savu jäädyttää aina kaksi.",
+        "kuittaus": "Uuni käynnistyi.",
+        "kuittausApu": "Poksi käynnisti uunin."
       }
     ],
     "13": [

@@ -1021,30 +1021,31 @@ window.TARINA = {
      "html": "<p>Yön aikana ahneuden savu oli levinnyt lähes kaikkialle.</p><p>Tehtaan lämpötila oli laskenut.</p><p>Kuljetushihnat jäätyivät. Katkaravut olivat joutuneet jääkuutioiden sisään. Sinihomejuuston ympärille oli kasvanut niin paljon huurretta, että sitä luultiin lumimieheksi.</p><p>Eräs apina yritti syödä pizzaa.</p><p>PIZZZZ-KRAKS!</p><p>Sen pizza katkesi kuin jääpuikko.</p><p>Pääuuni tarvitsi käynnistyäkseen kahdestatoista lämpöventtiilistä vähintään yhdeksän auki. Vain neljä oli auki.</p><p>Montako pitäisi vielä avata?</p><p>Basso, Poksi ja Kansi kiipesivät putkien päälle.</p><p>– Mitkä avataan? Basso huusi alas.</p>"
     },
     {
-     "tyyli": "venttiili",
-     "ohje": "Avaa lämpöventtiilejä.",
+     "ohje": "Avaa venttiileitä ja käynnistä uuni napauttamalla sitä.",
      "montaKaikki": 12,
+     "sarakkeita": 4,
      "tarve": 9,
+     "jaatyy": 2,
+     "apuKun": 3,
      "aukiAlussa": [
-      1,
-      4,
-      7,
+      0,
+      3,
+      8,
       10
      ],
      "runkokuva": "luukku-12-runko.webp",
      "vipukuva": "luukku-12-vipu.webp",
      "sanat": {
       "kiinni": "Lämpöventtiili, kiinni",
-      "auki": "Lämpöventtiili, auki"
+      "auki": "Lämpöventtiili, auki",
+      "jaassa": "Lämpöventtiili, savun jäädyttämä",
+      "uuni": "Käynnistä uuni",
+      "mittari": "Uunin lämpömittari"
      },
-     "vastaukset": {
-      "alku": "Napauta venttiiliä, niin sen vipu kääntyy.",
-      "kesken": "",
-      "valmis": ""
-     },
-     "kuittaus": "Avasit lämpöventtiilit.",
-     "kuittausApu": "Basso avasi lämpöventtiilit.",
-     "tehtava": "avaa",
+     "apuTeksti": "Katso, savu jäädyttää aina kaksi.",
+     "kuittaus": "Uuni käynnistyi.",
+     "kuittausApu": "Poksi käynnisti uunin.",
+     "tehtava": "uuni",
      "laji": "vuoro"
     },
     {

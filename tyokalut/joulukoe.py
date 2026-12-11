@@ -626,25 +626,85 @@ def robottisanat_nimet(luvut, plus, yhtasuuri, kartta=None):
     return nimet
 
 
-def kierrosaanet_tuomio(kierroksia, levylla, keltaiset=None):
-    """Luukun 11 kierrosaanet: joko kaikki tai ei yhtaan (P93 A.2).
+def aanisarja_tuomio(nimet, levylla, mika, keltaiset=None):
+    """Aanisarja on joko kokonaan tai ei lainkaan aanitetty (P93 A.2).
 
     🔴 PUOLIKAS SARJA ON SE VAARA. Puuttuva aani on hiljaisuus (P36), joten
     jos `tehtava-11-kierros-1` ja `-2` on aanitetty muttei `-3`, kolmas
     kierros alkaa ilman toivetta eika mikaan kerro siita. ⛔ Ja tyhja
     sarja EI ole virhe: se on odotustila siihen asti kunnes Marko aanittaa.
+
+    ⚠️ YKSI SAANTO KAIKILLE SARJOILLE. Luukun 12 ohje ja Poksin apu (P95)
+    ovat sama tapaus: jos vain toinen on aanitetty, toinen on hiljaisuutta
+    eika mikaan kerro siita. ⛔ Ala kirjoita toista toisintoa tasta.
     """
-    nimet = ['tehtava-11-kierros-' + str(i + 1) for i in range(kierroksia)]
+    nimet = list(nimet)
     on = [n for n in nimet if n in levylla]
     if not on:
         if keltaiset is not None:
-            keltaiset.append(kierroksia)
+            keltaiset.append(len(nimet))
         return []
     if len(on) == len(nimet):
         return []
-    return ['luukun 11 kierrosaanista on aanitetty %d/%d (%s) — puuttuva '
-            'aani on hiljaisuus, eli kierros alkaa ilman toivetta'
-            % (len(on), len(nimet), ', '.join(n for n in nimet if n not in on))]
+    return ['%s: aanitetty %d/%d (puuttuu: %s) — puuttuva aani on '
+            'hiljaisuus, eli lapsi ei kuule sita eika mikaan kerro siita'
+            % (mika, len(on), len(nimet),
+               ', '.join(n for n in nimet if n not in on))]
+
+
+def kierrosaanet_tuomio(kierroksia, levylla, keltaiset=None):
+    return aanisarja_tuomio(
+        ['tehtava-11-kierros-' + str(i + 1) for i in range(kierroksia)],
+        levylla, 'luukun 11 kierrosaanet', keltaiset)
+
+
+UUNI_AANET = ['tehtava-12-1', 'tehtava-12-apu']
+
+# ⚠️ TARINA JA TEHTAVA EIVAT SAA SANOA ERI ASIAA (P95). Mekaniikka vaatii
+# TASMALLEEN yhdeksan avointa venttiilia, mutta kasikirjoituksessa luki
+# 11.12.2026 viela «vahintaan yhdeksan» — ja kysymys «Montako pitaisi viela
+# avata?» ohjaa laskemaan viisi, mika on tasan se mita lapsen EI ole
+# tarkoitus tehda (savu vie kaksi). Teksti on Markon ja koordinaattorin,
+# joten tama on 🟡 odotustila eika virhe: se muistuttaa, ettei tehtava ole
+# valmis ennen kuin tarina sanoo saman.
+UUNITARINA_VANHAT = ['vähintään yhdeksän',
+                     'Montako pitäisi vielä avata']
+
+
+def uunitarina_osuma(teksti):
+    return [k for k in UUNITARINA_VANHAT if k in teksti]
+
+
+def uunitarina_itsetesti():
+    virheet = []
+    if uunitarina_osuma('Uuni tarvitsi täsmälleen yhdeksän.'):
+        virheet.append('uunitarina_itsetesti: uusi teksti halyttaa')
+    for k in UUNITARINA_VANHAT:
+        if not uunitarina_osuma('... %s ...' % k):
+            virheet.append('uunitarina_itsetesti: vanha teksti (%s) ei halyta' % k)
+    return virheet
+
+
+def uunitarina_tuomio():
+    """Luukun 12 teksti vs. mekaniikka. Palauttaa virheet, tulostaa 🟡."""
+    virheet = uunitarina_itsetesti()
+    kk = os.path.join(JUURI, 'sisalto', 'tarina', 'kasikirjoitus.md')
+    if not os.path.isfile(kk):
+        return virheet + ['kasikirjoitus.md puuttuu — luukun 12 tekstia ei '
+                          'voi verrata mekaniikkaan (EI MITATTAVISSA)']
+    teksti = open(kk, encoding='utf-8').read()
+    alku = teksti.find('## 12. joulukuuta')
+    loppu = teksti.find('## 13. joulukuuta', alku + 1)
+    if alku < 0 or loppu < 0:
+        return virheet + ['kasikirjoitus.md: luukun 12 lukua ei loydy — '
+                          'EI MITATTAVISSA, ei lapimeno']
+    osumat = uunitarina_osuma(teksti[alku:loppu])
+    if osumat:
+        print('   🟡 P95: luukun 12 teksti sanoo yha «%s», vaikka uuni '
+              'vaatii TASMALLEEN yhdeksan — Marko kirjoittaa tekstin, '
+              'koordinaattori vie sen kasikirjoitukseen'
+              % '» ja «'.join(osumat))
+    return virheet
 
 
 def kierrosaanet_itsetesti():
@@ -661,6 +721,11 @@ def kierrosaanet_itsetesti():
     if not _k:
         virheet.append('kierrosaanet_itsetesti: tyhja sarja ei kerro '
                        'odotustilasta')
+    # Sama saanto luukun 12 kahdelle aanelle (P95 kohta 7).
+    if aanisarja_tuomio(UUNI_AANET, set(UUNI_AANET), 'uuni'):
+        virheet.append('kierrosaanet_itsetesti: tays uunisarja halyttaa')
+    if not aanisarja_tuomio(UUNI_AANET, {UUNI_AANET[0]}, 'uuni'):
+        virheet.append('kierrosaanet_itsetesti: puolikas uunisarja ei halyta')
     return virheet
 
 
@@ -767,6 +832,16 @@ def osa1():
             print('   🟡 P93 A.2: luukun 11 kierrosaanet (%d kpl) odottavat '
                   'aanitysta — kierros alkaa toistaiseksi ilman toivetta'
                   % _odottaa[0])
+    if os.path.isdir(_aanet):
+        _levylla = {f[:-4] for f in os.listdir(_aanet) if f.endswith('.m4a')}
+        _odottaa12 = []
+        virheet.extend(aanisarja_tuomio(UUNI_AANET, _levylla,
+                                        'luukun 12 ohje ja Poksin apu',
+                                        _odottaa12))
+        if _odottaa12:
+            print('   🟡 P95 kohta 7: luukun 12 aanet (%d kpl: %s) odottavat '
+                  'aanitysta' % (_odottaa12[0], ', '.join(UUNI_AANET)))
+    virheet.extend(uunitarina_tuomio())
     virheet.extend(kuvajono_itsetesti())
     virheet.extend(galleria_itsetesti())
     virheet.extend(kuvajono_tuomio(kuvapuutteet))
@@ -1296,6 +1371,57 @@ MUTAATIOT = [
      'tarina.js',
      '      "NELJ\u00c4",',
      '      "NELJ\u00c4S",'),
+
+    # ---------------------------------------------------------------- P95
+    # Luukku 12: venttiilit ja uuni. Marko 11.12.2026: «Jos mina olisin
+    # lapsi, niin varmaan avaisin kaikki, jos se on mahdollista.» Jokainen
+    # vaite tassa on yksi niista asioista, jotka tekevat kokeilemisesta
+    # mielekasta — ja jokainen niista rikkoutuu hiljaa.
+    # ⚠️ Lahde on `tarina.js` siella missa luku on DATAA: savun maara on
+    #    `tehtavat.json`issa, ja juuri sen ajautuminen on se vika.
+    ('P95: savu jaadyttaa vain yhden venttiilin',
+     'tarina.js',
+     '"jaatyy": 2',
+     '"jaatyy": 1'),
+
+    ('P95: alussa auki olevan venttiilin voi sulkea',
+     'tehtavat.js',
+     '      n.disabled = kaynnissa || ohi || jaassa || ALUSSA.indexOf(nro) >= 0;',
+     '      n.disabled = kaynnissa || ohi || jaassa;'),
+
+    ('P95: uunin voi kaynnistaa ennen yhtaan avattua venttiilia',
+     'tehtavat.js',
+     '    uuninappi.disabled = kaynnissa || ohi || !omat.length;',
+     '    uuninappi.disabled = kaynnissa || ohi;'),
+
+    ('P95: lapsen avaamaa venttiilia ei voi sulkea',
+     'tehtavat.js',
+     '    if (i >= 0) omat.splice(i, 1);',
+     '    if (i >= 0 && false) omat.splice(i, 1);'),
+
+    ('P95: epaonnistunut yritys ei palauta alkutilaa',
+     'tehtavat.js',
+     '    omat = [];\n    kaynnissa = false;',
+     '    kaynnissa = false;'),
+
+    ('P95: uuni kaynnistyy myos vaaralla maaralla',
+     'tehtavat.js',
+     '    if (auki_ === TARVE) {',
+     '    if (auki_ >= TARVE - 3) {'),
+
+    ('P95: lampomittaria ei ole — uunin vastaus jaa pelkaksi tekstiksi',
+     'tehtavat.js',
+     "    'class': 'lampomittari', viewBox: '0 0 46 170',",
+     "    'class': 'lampomittari-ei', viewBox: '0 0 46 170',"),
+
+    # ⚠️ TOISEEN SUUNTAAN: apu joka tulee heti ensimmaisesta
+    #    epaonnistumisesta vie lapselta sen mita han oli juuri
+    #    hoksaamassa. Kolmannen jalkeen tuleva apu ei mahdu kavelijan
+    #    askelkattoon, joten tata vartioidaan vain tasta suunnasta.
+    ('P95: Poksin apu tulee jo ensimmaisesta epaonnistumisesta',
+     'tehtavat.js',
+     '    if (epaonnistumisia >= APU_KUN) vihje();',
+     '    if (epaonnistumisia >= 1) vihje();'),
 
     # ---------------------------------------------------------------- P73
     # Soitin ja Aani/Teksti yhdella rivilla. Marko 7.12.2026 klo 7.48:
@@ -2607,6 +2733,45 @@ MUTAATIOT = [
 ]
 
 
+# 🔴 MUTAATIOAJON AIKABUDJETTI ON SAMA KUIN OSASSA 2, EIKA `aja_sivu`n
+#    OLETUS. 📐 Mitattu 11.12.2026: luukun 12 uusi tehtava (P95) pidensi
+#    lapikavelya noin seitsemalla sekunnilla, ja 120 s:n oletus EI enaa
+#    riittanyt — sivu jai kesken, `#koetulos` jai kirjoittamatta, ja
+#    mutaatiosarja luki jokaisen rivin «sivu kaatui — huomattiin».
+#    Kaikki 215 mutaatiota olivat siis vihreita ILMAN ETTA YKSIKAAN NIISTA
+#    OLI MITATTU. Sama vikaluokka kuin tyhja rajaus, mutta hiljaisempi:
+#    tama ei edes tulosta nollaa.
+MUTAATIO_BUDJETTI = 260000
+
+
+def mutaatioperustila():
+    """Positiivinen kontrolli: mutatoimaton kopio samalla budjetilla.
+
+    ⛔ ILMAN TATA MUTAATIOSARJA EI MITTAA MITAAN SILLA HETKELLA, JONA
+    LAPIKAVELY LAKKAA MAHTUMASTA BUDJETTIIN — ja oire on «kaikki
+    huomattiin», eli tasan silta kuin sarja olisi tayden terva. Tama ajaa
+    perustilan kerran ja vaatii, etta se on vihrea: vasta sen jalkeen
+    mutaation punainen tulos tarkoittaa mutaatiota.
+    """
+    kansio, kohde = hiekka()
+    try:
+        teksti = aja_sivu(kohde, 'koe=1', budjetti=MUTAATIO_BUDJETTI)
+        if teksti is AIKAKATKAISU:
+            return ['MUTAATIOSARJAA EI VOI MITATA: perustilan ajo '
+                    'aikakatkaistiin']
+        if not teksti:
+            return ['MUTAATIOSARJAA EI VOI MITATA: mutatoimaton sivu ei '
+                    'kirjoita tulosta %d ms:n budjetilla — jokainen mutaatio '
+                    'nayttaisi «huomatulta» ilman etta mitaan mitataan'
+                    % MUTAATIO_BUDJETTI]
+        if '✅' not in teksti:
+            return ['MUTAATIOSARJAA EI VOI MITATA: perustila on punainen '
+                    '(%s)' % teksti.strip().splitlines()[0][:90]]
+        return []
+    finally:
+        shutil.rmtree(kansio, ignore_errors=True)
+
+
 def mutaatiot():
     if not os.path.exists(CHROME):
         print('Mutaatiot: EI MITATTAVISSA (Chromea ei loydy)')
@@ -2627,6 +2792,11 @@ def mutaatiot():
               % (rajaus, len(sarja), len(MUTAATIOT)))
         if not sarja:
             return ['mutaatiorajaus %r ei osu yhteenkaan nimeen' % rajaus]
+    perus = mutaatioperustila()
+    if perus:
+        for rivi_ in perus:
+            print('   🔴 ' + rivi_)
+        return perus
     virheet = []
     hailyvat = []    # vartija lauekesi vasta uusinnalla
     for rivi in sarja:
@@ -2707,7 +2877,7 @@ def mutaatiot():
 
             def _aja():
                 if not puhelin:
-                    return aja_sivu(kohde, kysely)
+                    return aja_sivu(kohde, kysely, budjetti=MUTAATIO_BUDJETTI)
                 with open(os.path.join(kohde, 'koe-puhelin.html'), 'w',
                           encoding='utf-8') as _fp:
                     _fp.write(PUHELINSIVU)
