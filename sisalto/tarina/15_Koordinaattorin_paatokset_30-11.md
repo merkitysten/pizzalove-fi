@@ -1264,6 +1264,27 @@ Marko 21.43: «Pitäisikö siihen luukun 12 tehtävään lisätä joku kertojan 
 
 Äänitettävät luukkuun 12: `luukku-12-a`, `tehtava-12-1`, `tehtava-12-savu`, `tehtava-12-apu`, `luukku-12-b`, `luukku-12-koukku`.
 
+### P98 (11.12.2026 klo 22.00): tarinan kaari 13–24, Pahvin kasvutarina pidemmäksi ja huipennus luukkuun 22
+
+Marko 21.52: «Miten jännitys nyt nousee tarinan edetessä kohti viimeistä luukkua mentäessä? … Mikä on se koko tarinan loppuhuipennus?» 21.54: «Lapsihan avasi sen holvin siinä jakson lopussa.» (luukun 4 lisätehtävä) 21.55: «Mikä on se kyllin iso syy, että koko tehdas taas jäätyisi?» 21.56: «Pahvia on tässä pidetty pahana koko tarinan alun ajan, niin voidaanko me muka sitä nyt heti puolessa välissä paljastaa, että se onkin hyvä? Minusta ei. Pidetään sitä edelleen pahana. Se on vähän kuin kaunotar ja hirviö -elokuvan hirviö … kasvutarina.» 22.00: «se Pahvin kasvutarina pitää olla pidempi kuin se nyt on … ei se voi näin lässähtää.»
+
+**Ongelma nykyisessä käsikirjoituksessa:** pääkonflikti ratkeaa luukussa 18 ja Pahvi paljastuu hyväksi jo luukuissa 14–16 («Pelastin sen»). Luukut 19–24 ovat ilman todellista uhkaa.
+
+**Päätetty kaari:**
+- **Pahvi ei ole salaa hyvä.** Pahvi on katkeroitunut perustaja, joka on itsekin kadottanut sydämensä: hän vei reseptin, koska «te ette ansaitse sitä», ja on tarinan suurin hamstraaja. Hänen sydämensä on haalistunut, koska hänkin lakkasi jakamasta. Kasvutarina kuin Kaunottaren ja hirviön hirviöllä: Basso ja Poksi auttavat häntä näkemään hyvyyden. Muutos tapahtuu vasta huipennuksessa.
+- **14:** Pahvi paljastuu tylyksi ja kärttyisäksi perustajaksi («Ja katsokaa, mitä siitä tuli»). Poksi huomaa haalistuneen sydämen.
+- **15:** historia katkerana muistona: sopimus, laskeminen, Pahvi unohdettiin.
+- **16:** resepti: «Minä otin sen.» Pahvi ei anna sitä. (Repliikki «Pelastin sen» poistuu.)
+- **17:** resepti luetaan, mutta Pahvi kieltäytyy tulemasta mukaan; sydän välähtää vain hetkeksi.
+- **18:** huhut selviävät ja suurin osa säkeistä avataan, mutta uhka jää: Pahvi ja resepti puuttuvat, ja yksi lukko jää kiinni (ne kaksi apinaa, jotka lukitsivat ensimmäisinä luukussa 11). Lämpö palaa vain osittain.
+- **19:** ensimmäinen särö: Basso kysyy Pahvilta, millaisen pizzan hän haluaisi. Kukaan ei ole kysynyt vuosiin.
+- **20–21:** Pahvi auttaa nurisen (esim. näyttää vanhan reen). Joka luukussa pieni merkki, että kylmä kasvaa ja joulu lähestyy.
+- **22, HUIPENNUS:** P1-ZZ4: «TILAUKSIA ON ENEMMÄN KUIN PIZZOJA» (ensimmäistä kertaa toiveita myös tehtaan ulkopuolelta). Huhu paisuu rikkinäisen puhelimen tapaan: «kaikille ei riitä» → «pizzat loppuvat» → «joulu on peruttu». Kaikki piilottavat ja lukitsevat pizzansa yhtä aikaa, syntyy suurin savumyrsky, koko tehdas jäätyy, uuni sammuu ja lyhty himmenee. Käänne: Basso antaa neljä säästämäänsä palaa, lyhty leimahtaa, muut seuraavat, viimeinen lukko aukeaa (NAKS), ja viimeisenä Pahvi tuo reseptin yhteiselle pöydälle («Anna jotakin omastasi»). Pahvin sydän syttyy, myrsky hajoaa.
+- **23–24:** kuten nyt; luukussa 24 «Pahvi katsoi vanhaa, paikattua sydäntään» saa täyden merkityksen.
+- **Korjattava ristiriita:** luukussa 22 pizzamiljonäärin repliikki «Muistin koodin heti … Se oli kolme» poistuu, koska lapsi on voinut avata holvin jo luukun 4 lisätehtävässä.
+
+Koordinaattori tekee muutokset lukukäsikirjoitukseen ehdotuksina luukku kerrallaan (14 → 24) ja vie hyväksytyt `kasikirjoitus.md`:hen. Tehtävät pysyvät, ellei erikseen sovita.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
