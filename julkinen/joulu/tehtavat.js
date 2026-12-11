@@ -4036,11 +4036,16 @@ TEHTAVAT.vaaka = function (paikka, o, luukku, valmis, apu) {
     piirraNapit();
     piirraNaytto();
     piirraKulma();
-    /* ⚠️ APURIVI «Napauta täytettä uudelleen…» EI OLE NÄKYVISSÄ (P93 B.2).
-       Valittu nappi kertoo saman asian ilman riviä, ja rivi vei tilan
-       jonka yhtälöt tarvitsevat (B.3). Ohje ei katoa ruudunlukijalta: se
-       on napin omassa `aria-label`issa (`piirraNapit`). */
-    kerro(palaute, (o.vastaukset || {}).alku);
+    /* 🔴 PALAUTEKENTTÄ ON TYHJÄ ENNEN ROBOTIN VASTAUSTA (P93 B.1 ja B.2).
+       Marko 11.12.2026: «Otsikko on suhteessa tosi iso tässä kuvassa» — ja
+       ohjetta oli KAKSI riviä päällekkäin: tehtävän ohje («Täytä vaa'an
+       toinen puoli…») ja sen alla sama asia toisin sanoin («Napauta
+       täytteitä vaa'an tyhjälle puolelle»), yhteensä ne neljä riviä jotka
+       hän laski. ⛔ Älä palauta kumpaakaan tekstiä: ohje on ylempänä ja
+       äänitettynä, «ota pois» on napin valinta-tilassa ja
+       `aria-label`issa, ja tämä kenttä on robotin vastausta varten —
+       `tiivistaVuoro` poimii sen kuittaukseen. */
+    kerro(palaute, '');
   }
 
   /* ---- lapsen napautus ---- */

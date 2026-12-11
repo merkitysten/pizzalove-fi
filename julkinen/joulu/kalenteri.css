@@ -2118,7 +2118,7 @@ button,input,select,textarea{font-family:inherit}
      arvattu — ks. `tools/joulukoe.py` osa 5 ja kävelijän oma mitta
      (kuplan ylä → näytön ala ≤ `innerHeight`). */
   width: min(226px, 72%);
-  margin: 4px auto 2px;
+  margin: 2px auto 2px;
   aspect-ratio: 5 / 4;
 }
 /* ---- P93 D.1: työpizza vaa'an keskellä ----
@@ -2235,7 +2235,7 @@ button,input,select,textarea{font-family:inherit}
    aikaan symbolikielet ovat puristuksissa vaan alla.» Nykyinen yhtälö on
    nyt 1,5-kertainen entiseen (19–26 px → 29–39 px) ja valmiit rivit ovat
    suunnilleen sitä kokoa, joka nykyisellä oli ennen. */
-.vaakanaytto { margin: 6px 0 2px; text-align: center; line-height: 1.3;
+.vaakanaytto { margin: 3px 0 2px; text-align: center; line-height: 1.3;
   font-weight: 800; font-size: clamp(29px, 9vw, 39px);
   color: var(--ruskea, #3a2204); font-variant-numeric: tabular-nums }
 .vaakanaytto__rivi { white-space: nowrap; margin: 2px 0 }

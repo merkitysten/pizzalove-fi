@@ -991,10 +991,6 @@ window.TARINA = {
       "YHTÄ SUURI KUIN": "yhta-suuri"
      },
      "robotti": "– {YHTALO}, robotti ilmoitti.",
-     "vastaukset": {
-      "alku": "Napauta täytteitä vaa'an tyhjälle puolelle.",
-      "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois."
-     },
      "kuittaus": "Täytit laatikoiden toiveet.",
      "kuittausApu": "Poksi täytti laatikoiden toiveet.",
      "tehtava": "vaaka",
