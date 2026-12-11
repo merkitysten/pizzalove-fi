@@ -658,7 +658,7 @@ def kierrosaanet_tuomio(kierroksia, levylla, keltaiset=None):
         levylla, 'luukun 11 kierrosaanet', keltaiset)
 
 
-UUNI_AANET = ['tehtava-12-1', 'tehtava-12-apu']
+UUNI_AANET = ['tehtava-12-1', 'tehtava-12-savu', 'tehtava-12-apu']
 
 # ⚠️ TARINA JA TEHTAVA EIVAT SAA SANOA ERI ASIAA (P95). Mekaniikka vaatii
 # TASMALLEEN yhdeksan avointa venttiilia, mutta kasikirjoituksessa luki
