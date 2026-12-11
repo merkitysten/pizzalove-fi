@@ -1014,14 +1014,14 @@ window.TARINA = {
    "otsikko": "Jäätynyt pizzatehdas",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-12.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-12-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Yön aikana ahneuden savu oli levinnyt lähes kaikkialle.</p><p>Tehtaan lämpötila oli laskenut.</p><p>Kuljetushihnat jäätyivät. Katkaravut olivat joutuneet jääkuutioiden sisään. Sinihomejuuston ympärille oli kasvanut niin paljon huurretta, että sitä luultiin lumimieheksi.</p><p>Eräs apina yritti syödä pizzaa.</p><p>PIZZZZ-KRAKS!</p><p>Sen pizza katkesi kuin jääpuikko.</p><p>Pääuuni tarvitsi käynnistyäkseen kahdestatoista lämpöventtiilistä vähintään yhdeksän auki. Vain neljä oli auki.</p><p>Montako pitäisi vielä avata?</p><p>Basso, Poksi ja Kansi kiipesivät putkien päälle.</p><p>– Mitkä avataan? Basso huusi alas.</p>"
+     "html": "<p>Yön aikana apinat olivat lukinneet täytesäkkinsä. Kymmenestä säkistä peräti seitsemän oli lukossa.</p><p>Lukkojen raoista tihkuva ahneuden savu oli levinnyt lähes kaikkialle, ja tehtaan lämpötila oli laskenut entisestään. Kaikki oli aivan jäässä.</p><p>Kuljetushihnat eivät enää pyörineet. Katkaravut olivat joutuneet jääkuutioiden sisään, ja sinihomejuustokin näytti ihan lumiukolta.</p><p>Eräs apina yritti syödä pizzaa.</p><p>PIZZZZ-KRAKS!</p><p>Mutta voivoi, sen pizza meni keskeltä katki.</p><p>P1-ZZ4 seisoi keskellä tehdasta huurteen peitossa. Sen viiksistä roikkui jääpuikkoja.</p><p>– L-L-LÄMPÖ-TI-TILA… LII-LIIAN… K-K-KYLMÄ.</p><p>Kansi tutki lukittuja säkkejä suurennuslasillaan.</p><p>– Ahneuden savua, Kansi sanoi. – Missä sitä on, siellä on kylmä.</p><p>Jopa tehtaan pizzauuni oli jäässä. Se tarvitsi käynnistyäkseen kahdestatoista lämpöventtiilistä täsmälleen yhdeksän auki. Jos auki oli liian vähän, uuni sammui. Jos liian monta, se ylikuumeni. Ja nyt auki oli vain neljä.</p><p>Basso, Poksi ja Kansi kiipesivät putkien päälle katsomaan tilannetta.</p><p>– No, mitkä avataan? Basso kysyi.</p>"
     },
     {
      "ohje": "Avaa venttiileitä ja käynnistä uuni napauttamalla sitä.",
@@ -1053,11 +1053,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Uuni yskäisi.</p><p>PUF!</p><p>Sen sisältä lennähti vanha, käpristynyt valokuva.</p><p>Kuvassa oli iloisia apinoita, juuri valmistunut pizzatehdas ja uudenkiiltävä pizzalaatikko, jonka kyljessä oli suuri punainen sydän.</p><p>Poksi käänsi kuvan ympäri.</p><p>Takana luki:</p><p><strong>Tehtaan ensimmäinen joulu.</strong></p>"
+     "html": "<p>Ahneuden savu jäädytti kaksi venttiiliä, mutta tasan yhdeksän jäi auki. Uunin liekit muuttuivat violetin jäisistä lämpimän oransseiksi.</p><p>Uunin lämpö sulatti myös P1-ZZ4:n. Robotin sisältä kuului rapinaa.</p><p>– MUISTI SULANUT. VANHA TIEDOSTO. TEHTAAN ENSIMMÄINEN JOULU. TULOSTAN.</p><p>Robotin kyljestä työntyi ulos vanha valokuva.</p><p>Kuvassa oli iloisia apinoita, juuri valmistunut pizzatehdas ja uudenkiiltävä pizzalaatikko, jonka kyljessä oli suuri punainen sydän.</p><p>– Kaikki näyttävät niin iloisilta, Basso sanoi hiljaa.</p><p>– SILLOIN TEHTAASSA EI OLLUT KYLMÄ.</p><p>Poksi katsoi pitkään kuvan laatikkoa. Sitten se kosketti omaa poskeaan, jossa oli sen oma pieni sydän.</p><p>Ja juuri silloin ylhäältä kuului narahdus.</p><p>NAAAAARSK!</p><p>Basso nosti katseensa. Hän olisi voinut vaikka vannoa, että tehtaan ylimmän kerroksen pimeydessä seisoi varjo, jolla oli kainalossaan paperikäärö. Mutta kun Basso räpäytti silmiään, varjo oli poissa.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Kuka on laatikko, jolla on punainen sydän?</p><p>Saako sinihomejuustolumiukko porkkananenän?</p><p>Ja sulaako jäinen pizza apinan kainalossa?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Kuka on valokuvan laatikko, jolla on punainen sydän?</p><p>Kuka tai mikä narisee ylimmän kerroksen pimeydessä?</p><p>Ja vettyykö jäätynyt pizzalaatikko pahvimössöksi, kun se sulaa?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
