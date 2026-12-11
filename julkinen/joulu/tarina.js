@@ -1036,8 +1036,6 @@ window.TARINA = {
       8,
       10
      ],
-     "runkokuva": "luukku-12-runko.webp",
-     "vipukuva": "luukku-12-vipu.webp",
      "sanat": {
       "kiinni": "Lämpöventtiili, kiinni",
       "auki": "Lämpöventtiili, auki",

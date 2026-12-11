@@ -700,6 +700,12 @@ KUVAT_KAYTTAMATTA = {
         'korvattu kahdella palalla (luukku-07-paperi-yla/-ala.webp)',
     'pizza-love-viiri.webp':
         'korvattu nostetulla rajauksella (pizza-love-viiri-nostettu.webp)',
+    # P96: luukun 12 tehtava on yksi kuvitettu nakyma, ja venttiililla on
+    # kolme omaa kuvaa (kiinni / auki / jaassa). Paatosloki sanoo saman
+    # ⛔-merkilla: «Vanhat luukku-12-runko.webp ja luukku-12-vipu.webp
+    # eivat ole enaa kaytossa luukussa 12.»
+    'luukku-12-runko.webp': 'P96: korvattu venttiilin kolmella omalla kuvalla',
+    'luukku-12-vipu.webp': 'P96: korvattu venttiilin kolmella omalla kuvalla',
 }
 
 
