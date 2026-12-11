@@ -1285,6 +1285,13 @@ Marko 21.52: «Miten jännitys nyt nousee tarinan edetessä kohti viimeistä luu
 
 Koordinaattori tekee muutokset lukukäsikirjoitukseen ehdotuksina luukku kerrallaan (14 → 24) ja vie hyväksytyt `kasikirjoitus.md`:hen. Tehtävät pysyvät, ellei erikseen sovita.
 
+### P99 (11.12.2026 klo 23.10): luukku 12, äänitteet, teksti äänitteen mukaiseksi, uusi jälkeen-kuva
+
+1. **Äänitteet valmiit** (commit `5c6550b`, nauha `00086`, leikkaus `aanet/jaot12.json`): `luukku-12-a`, `tehtava-12-1`, `tehtava-12-savu`, `tehtava-12-apu`, `luukku-12-b`, `luukku-12-koukku`. Kaikki noin −18,5 LUFS. `tehtavat.js` käyttää jo nimiä `tehtava-12-savu` ja `tehtava-12-apu`.
+2. **Teksti äänitteen mukaiseksi:** `kasikirjoitus.md` luukku 12 on kirjoitettu kokonaan uudelleen lukukäsikirjoituksen ja äänitteen mukaan (vanha versio uunista lennähtävästä valokuvasta on poissa). Kaksi tarinalohkoa: a ennen LAPSEN VUOROA, b sen jälkeen. **Aja `tyokalut/tarina.py`**, jotta `tarina.js` päivittyy. Tarkistus: OK (24 luukkua, 26 lapsen vuoroa).
+3. **Jälkeen-kuva vaihtui** (commit `9700eca`): Basson housut luonnolliset, venttiilitaulu sama kuin päiväkuvassa ja tehtävässä (4×3, yhdeksän kultaista, kolme jäässä), valokuvassa nuori laatikko punaisella poskisydämellä, pizza ja kolme iloista apinaa. Tiedostonimi ennallaan.
+4. Testaa luukku 12 kokonaan 390×664 ja 360×640: äänet a → tehtävä (ohje, savu ensimmäisellä kerralla, apu kolmannen epäonnistumisen jälkeen) → jälkeen-kuva → b → koukku.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

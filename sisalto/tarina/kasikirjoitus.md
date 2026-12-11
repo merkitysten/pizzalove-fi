@@ -768,49 +768,63 @@ Ja miten käy metallista tehdyn robotin kielelle pakkasella?
 
 ## 12. joulukuuta – Jäätynyt pizzatehdas
 
-Yön aikana ahneuden savu oli levinnyt lähes kaikkialle.
+Yön aikana apinat olivat lukinneet täytesäkkinsä. Kymmenestä säkistä peräti seitsemän oli lukossa.
 
-Tehtaan lämpötila oli laskenut.
+Lukkojen raoista tihkuva ahneuden savu oli levinnyt lähes kaikkialle, ja tehtaan lämpötila oli laskenut entisestään. Kaikki oli aivan jäässä.
 
-Kuljetushihnat jäätyivät. Katkaravut olivat joutuneet jääkuutioiden sisään. Sinihomejuuston ympärille oli kasvanut niin paljon huurretta, että sitä luultiin lumimieheksi.
+Kuljetushihnat eivät enää pyörineet. Katkaravut olivat joutuneet jääkuutioiden sisään, ja sinihomejuustokin näytti ihan lumiukolta.
 
 Eräs apina yritti syödä pizzaa.
 
 PIZZZZ-KRAKS!
 
-Sen pizza katkesi kuin jääpuikko.
+Mutta voivoi, sen pizza meni keskeltä katki.
 
-Pääuuni tarvitsi käynnistyäkseen kahdestatoista lämpöventtiilistä vähintään yhdeksän auki. Vain neljä oli auki.
+P1-ZZ4 seisoi keskellä tehdasta huurteen peitossa. Sen viiksistä roikkui jääpuikkoja.
 
-Montako pitäisi vielä avata?
+– L-L-LÄMPÖ-TI-TILA… LII-LIIAN… K-K-KYLMÄ.
 
-Basso, Poksi ja Kansi kiipesivät putkien päälle.
+Kansi tutki lukittuja säkkejä suurennuslasillaan.
 
-– Mitkä avataan? Basso huusi alas.
+– Ahneuden savua, Kansi sanoi. – Missä sitä on, siellä on kylmä.
+
+Jopa tehtaan pizzauuni oli jäässä. Se tarvitsi käynnistyäkseen kahdestatoista lämpöventtiilistä täsmälleen yhdeksän auki. Jos auki oli liian vähän, uuni sammui. Jos liian monta, se ylikuumeni. Ja nyt auki oli vain neljä.
+
+Basso, Poksi ja Kansi kiipesivät putkien päälle katsomaan tilannetta.
+
+– No, mitkä avataan? Basso kysyi.
 
 [[LAPSEN VUORO: Venttiilit ja uuni (P95). Lapsi avaa venttiileitä ja käynnistää uunin. Savu jäädyttää aina kaksi viimeksi avattua venttiiliä. Uuni käynnistyy, kun savun jälkeen auki on täsmälleen yhdeksän; liian vähän on liian kylmä, liian monta liian kuuma.]]
 
-Uuni yskäisi.
+Ahneuden savu jäädytti kaksi venttiiliä, mutta tasan yhdeksän jäi auki. Uunin liekit muuttuivat violetin jäisistä lämpimän oransseiksi.
 
-PUF!
+Uunin lämpö sulatti myös P1-ZZ4:n. Robotin sisältä kuului rapinaa.
 
-Sen sisältä lennähti vanha, käpristynyt valokuva.
+– MUISTI SULANUT. VANHA TIEDOSTO. TEHTAAN ENSIMMÄINEN JOULU. TULOSTAN.
+
+Robotin kyljestä työntyi ulos vanha valokuva.
 
 Kuvassa oli iloisia apinoita, juuri valmistunut pizzatehdas ja uudenkiiltävä pizzalaatikko, jonka kyljessä oli suuri punainen sydän.
 
-Poksi käänsi kuvan ympäri.
+– Kaikki näyttävät niin iloisilta, Basso sanoi hiljaa.
 
-Takana luki:
+– SILLOIN TEHTAASSA EI OLLUT KYLMÄ.
 
-**Tehtaan ensimmäinen joulu.**
+Poksi katsoi pitkään kuvan laatikkoa. Sitten se kosketti omaa poskeaan, jossa oli sen oma pieni sydän.
+
+Ja juuri silloin ylhäältä kuului narahdus.
+
+NAAAAARSK!
+
+Basso nosti katseensa. Hän olisi voinut vaikka vannoa, että tehtaan ylimmän kerroksen pimeydessä seisoi varjo, jolla oli kainalossaan paperikäärö. Mutta kun Basso räpäytti silmiään, varjo oli poissa.
 
 [[KOUKKU]]
 
-Kuka on laatikko, jolla on punainen sydän?
+Kuka on valokuvan laatikko, jolla on punainen sydän?
 
-Saako sinihomejuustolumiukko porkkananenän?
+Kuka tai mikä narisee ylimmän kerroksen pimeydessä?
 
-Ja sulaako jäinen pizza apinan kainalossa?
+Ja vettyykö jäätynyt pizzalaatikko pahvimössöksi, kun se sulaa?
 
 *Avaa huominen luukku.*
 
