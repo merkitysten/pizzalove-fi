@@ -1234,18 +1234,19 @@ Syyt: venttiilit ovat kaikki samaa kultaa (tila vain kahvan asennosta), uuni on 
 
 **Kuvat** (koordinaattori, `julkinen/joulu/kuvat/`):
 - `luukku-12-tausta-kylma.webp`, `luukku-12-tausta-lammin.webp`, `luukku-12-tausta-kuuma.webp`: sama näkymä 1024 × 1536 (pystykuva), vain uunin liekit vaihtuvat: violetit jäiset, lämpimät oranssit, ylikuumentunut punainen ja höyryä. Kuvissa on tehtaan seinä, kultainen venttiilitaulu, jossa 12 tyhjää koloa, uuni ja pyöreä mittari ilman neulaa.
-- `luukku-12-venttiili-kiinni.webp` (huurteinen harmaansininen), `-auki.webp` (kultainen, hehkuu), `-jaassa.webp` (violetin jään sisällä): 384 × 384, läpinäkyvä tausta.
+- `luukku-12-venttiili-kiinni.webp` (huurteinen harmaansininen), `-auki.webp` (kultainen, hehkuu), `-jaassa.webp` (violetin jään sisällä): 512 × 512, läpinäkyvä tausta. Venttiilin oma kehä on täsmälleen kuvan keskellä ja sen halkaisija on puolet kuvan leveydestä; ympärillä on tilaa jääpuikoille, hehkulle ja savulle (⛔ älä rajaa kuvaa ympyräksi tai neliöksi).
+- `luukku-12-viisari.webp`: 512 × 512, läpinäkyvä tausta, kultainen viisari osoittaa suoraan ylös, nivelen keskipiste täsmälleen kuvan keskellä (ChatGPT:n kuva, ei koodattu viiva).
 - ⛔ Vanhat `luukku-12-runko.webp` ja `luukku-12-vipu.webp` eivät ole enää käytössä luukussa 12. Uunin rajaus päiväkuvasta ja värisuodatin poistuvat.
 
 **Mitat taustakuvassa (osuuksina kuvan leveydestä W ja korkeudesta H):**
-- Kolojen keskipisteet: x = 0,186 · 0,396 · 0,604 · 0,814 W; y = 0,224 · 0,361 · 0,500 H. Kolon kultaisen renkaan halkaisija noin 0,187 W. Venttiilikuva keskelle koloa, leveys noin 0,20 W (peittää renkaan sisäosan; säädä silmällä).
+- Kolojen keskipisteet: x = 0,186 · 0,396 · 0,604 · 0,814 W; y = 0,224 · 0,361 · 0,500 H. Kolon kultaisen renkaan halkaisija noin 0,187 W. Venttiilikuva keskelle koloa, kuvan leveys 0,374 W (= 2 × renkaan halkaisija), jolloin venttiilin kehä peittää kolon renkaan kokonaan. Kuvat saavat mennä naapurin päälle läpinäkyviltä osiltaan.
 - Mittarin keskipiste (neulan nivel) noin x = 0,778 W, y = 0,754 H. Kultainen kehä noin 0,38 W. Asteikko: sininen vasemmalla (lumihiutale), vihreä ylhäällä (pizzapala), punainen oikealla (liekki).
 - Uuni: vasen alaneljännes, noin x 0,02–0,58 W, y 0,62–0,88 H. Uunia napauttamalla käynnistetään yritys; napautusalue koko uuni.
 
 **Code tekee:**
 1. Tehtävän alue on taustakuva koko leveydeltä (ei kermanväristä korttia sen takana), venttiilit asetetaan koloihin, ja uunikuva vaihtuu tilan mukaan: kylmä alussa ja epäonnistumisessa liian vähällä, kuuma kun yli 9, lämmin kun täsmälleen 9.
 2. Venttiilin tila näkyy kuvasta: kiinni = huurteinen, auki = kultainen. Alussa neljä kultaista samoissa kohdissa kuin päiväkuvassa (ylärivin 1. ja 4., alarivin 1. ja 3.). Savun jäädyttämät = violetti jää. Napautus vaihtaa kuvan (pieni kiertymis- tai välähdysanimaatio sallittu).
-3. **Neula:** Code piirtää kultaisen neulan mittarin keskelle. Kulma pystysuorasta: 9 → 0° (vihreä); alle 9 → −45° − (8 − n)·8° (sininen; 8 → −45°, 4 → −77°); yli 9 → +45° + (n − 10)·15° (punainen; 10 → +45°, 12 → +75°). Neula kääntyy pehmeästi yrityksen jälkeen. Tarkista kulmat taustakuvan värialueita vasten ja säädä, jos rajat ovat eri kohdissa.
+3. **Neula:** `luukku-12-viisari.webp` mittarin keskelle (nivel kohtaan x 0,778 W, y 0,754 H), kuvan leveys 0,32 W, kierto kuvan keskipisteen ympäri. ⛔ Ei koodattua viivaa (Marko 21.35: kuvat ChatGPT:ltä, kuten on sovittu). Kulma pystysuorasta: 9 → 0° (vihreä); alle 9 → −45° − (8 − n)·8° (sininen; 8 → −45°, 4 → −77°); yli 9 → +45° + (n − 10)·15° (punainen; 10 → +45°, 12 → +75°). Neula kääntyy pehmeästi yrityksen jälkeen. Tarkista kulmat taustakuvan värialueita vasten ja säädä, jos rajat ovat eri kohdissa.
 4. Savu: violetti savu leijuu taulun yli vasemmalta ja kaksi viimeksi avattua muuttuvat jäiksi, kuten P95:ssä.
 5. Uuni sykkii kevyesti (hehku), kun lapsi on avannut vähintään yhden venttiilin, jotta lapsi näkee, mitä napauttaa.
 6. Ohjeteksti pysyy: «Avaa venttiileitä ja käynnistä uuni napauttamalla sitä.» Ei muuta tekstiä tehtäväalueelle.
