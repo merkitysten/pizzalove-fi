@@ -1160,6 +1160,38 @@ Marko 22.04: «85 on äänitiedosto» (`aanet/00085_Wireless PRO1.wav` kalenteri
 
 **Testi:** `?paiva=11` puhelimella ääni päällä: a soi, ohjeääni soi, jokaisen kierroksen jälkeen robotin yhtälö kuuluu kokonaisena ilman katkenneita tavuja, b soi tehtävän jälkeen kokonaan, koukku.
 
+### P93 (11.12.2026 klo 7.15): luukku 11 puhelintestin jälkeen
+
+Marko 7.11 (kuvakaappaus 390 leveä, kierros 2): «Näissä olisi kaikissa hyvä olla sanottuna se, että esim. katkarapu ja kaksi tuntematonta. Otsikko on suhteessa tosi iso tässä kuvassa ja samaan aikaan symbolikielet ovat puristuksissa vaan alla. Kun täytteen on painanut, niin se voisi muuttua valituksi myös tuolla alhaalla … Samalla sitä tuplatäytteisyyttä ei tule kokeiltua … Valmiit pizzat ei osu niihin laatikoihin, jotka on siellä vaakakupissa. Se on nyt niin huomaamaton, että sitä ei edes oikein näe.»
+
+**A. Toive sanotaan ja näytetään jokaisen kierroksen alussa.**
+1. **Kupla:** tunnettu täyte TÄYSVÄRISENÄ (nyt haalea) ja sen perään yhtä monta kysymysmerkkiruutua kuin tuntemattomia täytteitä: «🦐 ? ?». Kysymysmerkkiruudut samaa muotoa kuin yhtälön tyhjät paikat, jotta lapsi näkee, että ne ovat samat asiat.
+2. **Ääni:** robotti sanoo toiveen ääneen. Tiedostot `tehtava-11-kierros-1/2/3.m4a` (Marko äänittää, koordinaattori leikkaa):
+   - kierros 1: «TOIVE PAINAA KYMMENEN. KAKSI TÄYTETTÄ. ANANAS JA YKSI TUNTEMATON.»
+   - kierros 2: «TOIVE PAINAA KAHDEKSAN. KOLME TÄYTETTÄ. KATKARAPU JA KAKSI TUNTEMATONTA.»
+   - kierros 3: «TOIVE PAINAA KYMMENEN. KOLME TÄYTETTÄ. TOMAATTI JA KAKSI TUNTEMATONTA.»
+   Järjestys: ohjeääni `tehtava-11-1` → `tehtava-11-kierros-1`. Seuraavat kierrokset alkavat kierroksen äänellä, kun uusi laatikko on istunut kuppiin. Sama lause tekstinä robotin repliikkinä kuplan alla (aikuiselle), pienellä.
+   Siihen asti, kun tiedostot ovat olemassa, kierros toimii ilman ääntä (P72 tapaan: puuttuva ääni ei pysäytä).
+
+**B. Mittasuhteet: ohje pienemmäksi, symbolikieli isommaksi.**
+1. Tehtävän ohjeteksti on nyt 4 riviä jättikokoa. Koko samaksi kuin muiden luukkujen tehtäväohjeissa leipätekstinä, korkeintaan 2–3 riviä 390 leveänä.
+2. Apurivi «Napauta täytettä uudelleen, jos haluat ottaa sen pois.» pois näkyvistä (C tekee sen tarpeettomaksi; ruudunlukijalle saa jäädä).
+3. Yhtälöt isommiksi ja väljemmiksi: nykyinen yhtälö vähintään 1,5-kertaiseksi nykyisestä, valmiit yhtälöt (vihreät) yhtä isoiksi kuin nykyinen tai lähes, ja kunnon väli rivien ja täytenappien välissä.
+4. Vaaka saa pienentyä sen verran, että kupla, vaaka, yhtälöt ja täytenapit mahtuvat 390 × 664:ään ilman vieritystä. Tarkista myös 360 × 640.
+
+**C. Täytenappi näyttää valinnan.**
+1. Napautettu täyte: nappi muuttuu valituksi (kultainen reunus ja täyttö, sama kuin muualla kalenterissa käytetty valittu-tila). Uusi napautus poistaa täytteen kupista ja valinnan napista.
+2. Kuplan tunnettu täyte on kupissa alusta asti ja sen nappi on valittu ja lukittu (ei poistu).
+3. Koska nappi on joko valittu tai ei, tuplatäytettä ei voi yrittää. Tuplatäytteen erillinen käsittely saa jäädä varmistukseksi, mutta lapsi ei näe sitä.
+4. ⛔ Ei «väärin»: liikaa täytteitä tai väärä summa, vaaka keikahtaa kuten nyt.
+
+**D. Valmis pizza menee näkyvästi laatikkoon.**
+1. Kun vaaka on tasapainossa ja robotti on lukenut yhtälön: täytteet nousevat oikeasta kupista pizzapohjalle vaa'an keskelle (iso, vähintään vaa'an leveyden kolmannes), pizza paistuu (hehku noin 0,8 s), liukuu vasemman kupin laatikkoon, ja laatikon kuva vaihtuu onnelliseksi laatikoksi pizzan kanssa. Pito 1,5 s. Sitten laatikko poistuu ja seuraava istuu kuppiin.
+2. Kuvat `luukku-11-laatikko-1-pizza.webp` (ananas + rucola), `-2-pizza` (katkarapu + oliivi + tomaatti), `-3a-pizza` (tomaatti + oliivi + rucola), `-3b-pizza` (tomaatti + ananas + katkarapu): koordinaattori tekee. Siihen asti koodattu pizza laatikon päällä kelpaa, kunhan se on iso ja keskellä huomiota.
+3. ⛔ Kuuntelutilassa seuraava kierros tai tarina ei ala ennen kuin pizza on laatikossa.
+
+**Testi:** 390 × 664 ja 360 × 640 kosketuksella, kaikki kolme kierrosta, myös kierroksen 3 kumpikin ratkaisu.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
