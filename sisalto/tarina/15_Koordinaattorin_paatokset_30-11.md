@@ -1226,6 +1226,31 @@ Marko 20.26: «onko se nyt vain että viisi pitää avata?» 20.27: «Miksi bass
 
 **Kuvat luukkuun 12 (koordinaattori):** päiväkuva tehdään uudelleen (Basso ja Poksi eivät ole oikean näköisiä, Bassolta puuttuu lyhty, uunissa tavalliset liekit, lukoista ei tule savua). Jälkeen-kuva puuttuu kokonaan. Lisäksi tehtävän kolme kuvaa, värityskuva ja somekuvat.
 
+### P96 (11.12.2026 klo 21.45): luukku 12, tehtävä kuvitetuksi näkymäksi (korvaa P95 kohdan 8 kuvat)
+
+Marko 21.26: «Ainakin äsken ne oli kaikki saman näköisiä eikä siitä tiedä milloin venttiili on auki ja milloin kiinni.» 21.28 (kuvakaappaus 390 leveä): «Tämä on nyt tehtävänä aivan todella ruma eikä tästä ymmärrä yhtään mitä pitäisi tehdä tai mitä tuo kuvitus tarkoittaa.»
+
+Syyt: venttiilit ovat kaikki samaa kultaa (tila vain kahvan asennosta), uuni on päiväkuvan värjätty rajaus, mittari on selittämätön väripalkki. **Tehtävä tehdään yhdeksi kuvitetuksi näkymäksi**, joka näyttää samalta kuin päiväkuva. Koneisto (P95: täsmälleen yhdeksän, savu vie kaksi viimeksi avattua, paluu alkutilaan, apu kolmannen jälkeen) pysyy ennallaan.
+
+**Kuvat** (koordinaattori, `julkinen/joulu/kuvat/`):
+- `luukku-12-tausta-kylma.webp`, `luukku-12-tausta-lammin.webp`, `luukku-12-tausta-kuuma.webp`: sama näkymä 1024 × 1536 (pystykuva), vain uunin liekit vaihtuvat: violetit jäiset, lämpimät oranssit, ylikuumentunut punainen ja höyryä. Kuvissa on tehtaan seinä, kultainen venttiilitaulu, jossa 12 tyhjää koloa, uuni ja pyöreä mittari ilman neulaa.
+- `luukku-12-venttiili-kiinni.webp` (huurteinen harmaansininen), `-auki.webp` (kultainen, hehkuu), `-jaassa.webp` (violetin jään sisällä): 384 × 384, läpinäkyvä tausta.
+- ⛔ Vanhat `luukku-12-runko.webp` ja `luukku-12-vipu.webp` eivät ole enää käytössä luukussa 12. Uunin rajaus päiväkuvasta ja värisuodatin poistuvat.
+
+**Mitat taustakuvassa (osuuksina kuvan leveydestä W ja korkeudesta H):**
+- Kolojen keskipisteet: x = 0,186 · 0,396 · 0,604 · 0,814 W; y = 0,224 · 0,361 · 0,500 H. Kolon kultaisen renkaan halkaisija noin 0,187 W. Venttiilikuva keskelle koloa, leveys noin 0,20 W (peittää renkaan sisäosan; säädä silmällä).
+- Mittarin keskipiste (neulan nivel) noin x = 0,778 W, y = 0,754 H. Kultainen kehä noin 0,38 W. Asteikko: sininen vasemmalla (lumihiutale), vihreä ylhäällä (pizzapala), punainen oikealla (liekki).
+- Uuni: vasen alaneljännes, noin x 0,02–0,58 W, y 0,62–0,88 H. Uunia napauttamalla käynnistetään yritys; napautusalue koko uuni.
+
+**Code tekee:**
+1. Tehtävän alue on taustakuva koko leveydeltä (ei kermanväristä korttia sen takana), venttiilit asetetaan koloihin, ja uunikuva vaihtuu tilan mukaan: kylmä alussa ja epäonnistumisessa liian vähällä, kuuma kun yli 9, lämmin kun täsmälleen 9.
+2. Venttiilin tila näkyy kuvasta: kiinni = huurteinen, auki = kultainen. Alussa neljä kultaista samoissa kohdissa kuin päiväkuvassa (ylärivin 1. ja 4., alarivin 1. ja 3.). Savun jäädyttämät = violetti jää. Napautus vaihtaa kuvan (pieni kiertymis- tai välähdysanimaatio sallittu).
+3. **Neula:** Code piirtää kultaisen neulan mittarin keskelle. Kulma pystysuorasta: 9 → 0° (vihreä); alle 9 → −45° − (8 − n)·8° (sininen; 8 → −45°, 4 → −77°); yli 9 → +45° + (n − 10)·15° (punainen; 10 → +45°, 12 → +75°). Neula kääntyy pehmeästi yrityksen jälkeen. Tarkista kulmat taustakuvan värialueita vasten ja säädä, jos rajat ovat eri kohdissa.
+4. Savu: violetti savu leijuu taulun yli vasemmalta ja kaksi viimeksi avattua muuttuvat jäiksi, kuten P95:ssä.
+5. Uuni sykkii kevyesti (hehku), kun lapsi on avannut vähintään yhden venttiilin, jotta lapsi näkee, mitä napauttaa.
+6. Ohjeteksti pysyy: «Avaa venttiileitä ja käynnistä uuni napauttamalla sitä.» Ei muuta tekstiä tehtäväalueelle.
+7. Testi 390 × 664 ja 360 × 640: koko näkymä näkyy kerralla, venttiilien tila erottuu yhdellä silmäyksellä, uuni ja mittari näkyvät.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
