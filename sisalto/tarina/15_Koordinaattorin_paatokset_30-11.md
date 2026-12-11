@@ -1192,6 +1192,15 @@ Marko 7.11 (kuvakaappaus 390 leveä, kierros 2): «Näissä olisi kaikissa hyvä
 
 **Testi:** 390 × 664 ja 360 × 640 kosketuksella, kaikki kolme kierrosta, myös kierroksen 3 kumpikin ratkaisu.
 
+### P94 (11.12.2026 klo 7.40): käsikirjoitussääntö, tehtävä keskelle, loppu enintään noin 2 min
+
+Marko 7.38: «kun käsikirjoitetaan, niin koitetaan pitää se loppukin n. 2 min pituisena, ettei jakso turhaan veny liikaa. Tai että se olisi enemmän keskellä se tehtävä. En usko, että tuo keinotekoinen katkaisu ja jatka-napin lisääminen oikeasti auttaa.»
+
+- **Sääntö käsikirjoitukseen:** tehtävän jälkeinen tarina (koukkua lukuun ottamatta) enintään noin 2 min. Tavoite on, että tehtävä on jakson keskivaiheilla, ei alussa.
+- ⛔ Pitkää loppua ei korjata keinotekoisella katkaisulla ja jatka-napilla. Korjaus tehdään käsikirjoituksessa.
+- Luukku 11 jää nykyiselleen (loppu 3 min 4 s, äänitetty). Ei muutoksia Codelle.
+- **Arvio muista luukuista** (käsikirjoituksen sanamäärä, luukun 11 äänitteen tahti noin 1,4 sanaa/s): luukut 12–23 loput 0:10–0:50, eli sääntö täyttyy. Poikkeama on luukku 24: viimeinen osa noin 3:20. Tarkistetaan, kun luukkua 24 käsitellään. Luukun 18 alku noin 2:40 on pitkä alku, tarkistetaan samalla periaatteella.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
