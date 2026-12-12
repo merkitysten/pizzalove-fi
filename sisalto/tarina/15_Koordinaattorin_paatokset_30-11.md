@@ -1360,6 +1360,10 @@ Marko 21.46: «Kirjoita käsikirjoitus uusiksi luukusta 15 alkaen säilyttäen d
 
 Kun Marko on hyväksynyt, koordinaattori vie tekstit `kasikirjoitus.md`:hen ja nimet (`nimet.py`, otsikot) sekä kirjaa Codelle tehtävien siirrot (15, 16, 17, 20).
 
+### P105 (12.12.2026 klo 22.00): NAAAAARSK on Pahvi itse, ei keinutuoli
+
+Marko 21.55: «Olin ajatellut, että se on se pahvi joka narisee. Ei välttämättä se keinutuoli.» Toistuva NAAAAARSK (luukut 1, 3, 12, 13, 15) on vanhan Pahvin oma narina, kun se liikahtaa. Keinutuoli saa olla huoneessa, mutta ääni ei tule siitä. Korjattu ehdotuksina luukkuihin 13, 15 ja 19 («Ensimmäistä kertaa Pahvi ei narissut»). Kuvissa ja äänissä ei muutoksia.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
