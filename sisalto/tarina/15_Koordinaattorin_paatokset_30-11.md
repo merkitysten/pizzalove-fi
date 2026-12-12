@@ -1479,6 +1479,14 @@ Code 00.15: luukussa 20 on jo `tilaukset` (kolme samanarvoista tilausta), joten 
 - `tilaukset` poistuu luukusta 20 käytöstä, koska samanarvoisuus on jo luukuissa 10 ja 11. Älä poista sen koodia tai dataa: jätä se talteen samaan tapaan kuin `parit` odotti (oma muistio), jos sitä tarvitaan myöhemmin.
 - Luukku 20 aukeaa 20.12.; luukun 20 tarinateksti päivitetään `kasikirjoitus.md`:hen, kun Marko on käynyt läpi lukukäsikirjoituksen luukun 20 ehdotukset.
 
+### P115 (13.12.2026 klo 00.25): tarinakortin kuva näytetään kokonaan, ei rajattuna
+
+Marko 00.23 iPhone-kuvakaappauksella (luukku 13, kuuntelu kohdassa 0:18 / 1:05, jälkeen-kuva): «Tässä kuvan rajaus on huonosti.» Kuva on rajattu suunnilleen neliöksi: ylhäältä jäävät pois jääpuikot ja alhaalta Basson lyhty, vaikka kuvan alla on tyhjää tilaa noin kolmanneksen kortin korkeudesta.
+
+**Sääntö (pysyvä):** päivä- ja jälkeen-kuvat (`luukku-NN.webp`, `luukku-NN-jalkeen.webp`) ovat kaikki 900×1350 eli 2:3. Tarinakortissa ne näytetään **kokonaan**: ei `object-fit: cover` -rajausta eikä kiinteää neliölaatikkoa. Kuva saa niin paljon korkeutta kuin kortissa on soittimen yläpuolella. Jos tila ei riitä koko leveyteen, kuva kapenee ja keskitetään (`contain`), mutta mitään ei leikata pois.
+
+Tarkista 390×664 ja 360×640 sekä Markon iPhonen koko (kuvakaappaus 1170×2532). Koskee kaikkia luukkuja, ei vain luukkua 13.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
