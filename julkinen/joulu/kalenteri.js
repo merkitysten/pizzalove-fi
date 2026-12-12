@@ -3119,7 +3119,17 @@ function koeAjo() {
      kuollut eikä kukaan nähnyt sitä — ainoa oire oli vihreä.
      ⚠️ NOSTA TÄTÄ kun uusi luukku saa kuuntelutilassa mitattavan
      tehtävän. ⛔ Älä laske: silloin vaimennat saman vartijan uudelleen. */
-  var KUUNTELU_ODOTUS = 6;
+  /* 📐 NOSTETTU 6 -> 7 (12.12.2026). Luukun 12 uuni tuli mukaan, ja sama
+     vaimennus toistui KOLMANNEN kerran: mutaatio «kuuntelutila mitataan
+     vain yhdestä luukusta» läpäisi, koska kuusi jäljelle jäävää riitti.
+     Mitattu kuten edellinenkin, nostamalla luku 99:ään ja lukemalla
+     väitteen tulostama lista: 2, 7, 8, 9, 10, 11, 12.
+     ⚠️ Luukku 13 EI OLE listalla, ja syy on mitattu: `luukku-13-a.m4a`
+     puuttuu, joten `aaniKaytossa` on false eikä kuuntelutilaa ole.
+     Se ei ole tämän luvun vika vaan puuttuva äänitys — ja koska mikään
+     ei kertonut siitä, `joulukoe` sanoo sen nyt 🟡:llä (avattu luukku
+     ilman kertojan ääntä). Kun ääni saapuu, tämä luku nousee 8:aan. */
+  var KUUNTELU_ODOTUS = 7;
   var koePalautaAani = koeAaniHiljaiseksi();
 
   // 1 · data

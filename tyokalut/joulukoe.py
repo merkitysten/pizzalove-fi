@@ -660,6 +660,34 @@ def kierrosaanet_tuomio(kierroksia, levylla, keltaiset=None):
 
 UUNI_AANET = ['tehtava-12-1', 'tehtava-12-savu', 'tehtava-12-apu']
 
+
+# ⚠️ AVATTU LUUKKU ILMAN KERTOJAN AANTA ON HILJAINEN PUUTE, JA SE LOYTYI
+#    VASTA KIERTOTIETA (12.12.2026). Luukulta 13 puuttui `luukku-13-a`,
+#    eika mikaan sanonut siita: lapsi nakee tekstin, kuuntelukytkin on
+#    piilossa, ja koe oli vihrea. Puute paljastui siita, etta luukku 13
+#    EI ollut kuuntelutilan kattavuuslistalla — eli oireesta, jota kukaan
+#    ei ollut etsimassa.
+# 🟡 eika 🔴: aanitys on Markon ja koordinaattorin tyota, ja tulevat
+#    luukut saavat olla ilman. Rajaus on siksi «luukku on jo auki».
+def kertoja_aanet_puuttuu(auki, levylla):
+    return ['luukku-%02d-a' % p for p in range(1, auki + 1)
+            if 'luukku-%02d-a' % p not in levylla]
+
+
+def kertoja_aanet_itsetesti():
+    virheet = []
+    kaikki = {'luukku-%02d-a' % p for p in range(1, 25)}
+    if kertoja_aanet_puuttuu(13, kaikki):
+        virheet.append('kertoja_aanet_itsetesti: tays sarja halyttaa')
+    if kertoja_aanet_puuttuu(13, kaikki - {'luukku-13-a'}) != ['luukku-13-a']:
+        virheet.append('kertoja_aanet_itsetesti: puuttuva aani ei halyta')
+    # ⚠️ Avaamaton luukku ei ole puute: ilman tata rajausta tarkistin
+    #    huutaisi joulukuun alusta asti yhdestatoista luukusta, ja sellainen
+    #    halytys opettaa ohittamaan halytykset.
+    if kertoja_aanet_puuttuu(2, kaikki - {'luukku-13-a'}):
+        virheet.append('kertoja_aanet_itsetesti: avaamaton luukku halyttaa')
+    return virheet
+
 # ⚠️ TARINA JA TEHTAVA EIVAT SAA SANOA ERI ASIAA (P95). Mekaniikka vaatii
 # TASMALLEEN yhdeksan avointa venttiilia, mutta kasikirjoituksessa luki
 # 11.12.2026 viela «vahintaan yhdeksan» — ja kysymys «Montako pitaisi viela
@@ -919,8 +947,16 @@ def osa1():
             print('   🟡 P93 A.2: luukun 11 kierrosaanet (%d kpl) odottavat '
                   'aanitysta — kierros alkaa toistaiseksi ilman toivetta'
                   % _odottaa[0])
+    virheet.extend(kertoja_aanet_itsetesti())
     if os.path.isdir(_aanet):
         _levylla = {f[:-4] for f in os.listdir(_aanet) if f.endswith('.m4a')}
+        _tanaan = datetime.date.today()
+        _auki = min(_tanaan.day, 24) if _tanaan.month == 12 else 24
+        _ilman = kertoja_aanet_puuttuu(_auki, _levylla)
+        if _ilman:
+            print('   🟡 kertojan aani puuttuu jo avatulta luukulta (%s) — '
+                  'lapsi nakee tekstin, eika kuuntelukytkinta ole'
+                  % ', '.join(_ilman))
         _odottaa12 = []
         virheet.extend(aanisarja_tuomio(UUNI_AANET, _levylla,
                                         'luukun 12 ohje ja Poksin apu',
