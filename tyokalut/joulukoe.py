@@ -1616,6 +1616,16 @@ MUTAATIOT = [
      "      ajossa = false;\n      korosta(-1);\n      nollaaPolku();",
      "      ajossa = false;\n      ohjelma = [];\n      korosta(-1);\n      nollaaPolku();"),
 
+    ('P100: robotti ei vaihda tormayskuvaan',
+     'tehtavat.js',
+     "      robo.src = 'kuvat/' + TORMAYSKUVAT[merkki];",
+     "      robo.src = 'kuvat/' + ROBOKUVA;"),
+
+    ('P100: tormayskuva jaa paalle paluun jalkeen',
+     'tehtavat.js',
+     "      robo.src = 'kuvat/' + ROBOKUVA;   // takaisin tavallisena\n",
+     ""),
+
     ('P100: laatat irtoavat kuvan saumoista',
      'tehtavat.js',
      "  var RY = 14.5, RK = 85;",

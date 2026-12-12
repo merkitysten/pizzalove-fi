@@ -4804,7 +4804,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   var ENINTAAN = o.enintaan || 6;
   var APU_KUN = o.apuKun || 3;
   var ASKEL = 380;                 // ms yhtä ruutua kohden (P100 kohta 2)
-  var PALUU = 1100;                // kuinka kauan törmäys jää näkyviin
+  var PALUU = 1600;                // kuinka kauan törmäys jää näkyviin
   /* 📐 KUVAT JA MITAT OVAT P100 KOHDASTA 4, MITATTU LAATTOJEN SAUMOISTA
      (heitto alle 5 px). ⛔ Älä arvaa näitä uudelleen silmämääräisesti:
      ruudukko on kuvan sisällä, eikä sen reuna ole kuvan reuna. */
@@ -4813,6 +4813,13 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   var RY = 14.5, RK = 85;          // ruudukon ylä ja korkeus, % kuvasta
   var ESTEKUVAT = { J: 'luukku-13-jaa.webp', S: 'luukku-13-putki.webp' };
   var ROBOKUVA = 'luukku-13-robotti.webp';
+  /* ⚠️ NIMET HOUKUTTELEVAT PÄINVASTAISEEN KYTKENTÄÄN, JA TÄMÄ ON P100:n
+     OMA MÄÄRITYS (Marko hyväksyi 12.12. klo 17.56): `-liukas` (robotti
+     selällään, pizzapalat kiertävät päätä) on JÄÄPAAKKU, `-jaassa`
+     (huurtunut, jääpuikot viiksissä) on SAVUPUTKI. ⛔ Älä «korjaa» tätä
+     nimen perusteella — jäätyminen on se, mitä ahneuden savu tekee. */
+  var TORMAYSKUVAT = { J: 'luukku-13-robotti-liukas.webp',
+                       S: 'luukku-13-robotti-jaassa.webp' };
   var SYDANKUVA = 'luukku-13-sydan.webp';
   var s = o.sanat || {};
   /* Suunta: tunnus -> [dx, dy, nuoli, lukuohje]. ⚠️ `y` on YLÖS, ja
@@ -5045,6 +5052,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
       ajossa = false;
       korosta(-1);
       nollaaPolku();
+      robo.src = 'kuvat/' + ROBOKUVA;   // takaisin tavallisena
       sijoita(alku[0], alku[1]);
       piirra();
     }, PALUU);
@@ -5115,7 +5123,12 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     }
     var merkki = KARTTA[y][x];
     if (merkki === 'J' || merkki === 'S') {
+      /* Robotti menee kiinni esteeseen ja vaihtaa kuvaa (P100 kohta 4).
+         Ilman siirtoa lapsi näkee vain punaisen välähdyksen eikä sitä,
+         MIHIN robotti osui. */
       ruutu(x, y).classList.add('ohjelmointi__ruutu--osui');
+      sijoita(x, y);
+      robo.src = 'kuvat/' + TORMAYSKUVAT[merkki];
       kehys.classList.remove('ohjelmointi--ajossa');
       epaonnistui(s.tormays || '– TÖRMÄYS. PALAAN ALKUUN.', 'tormays');
       return;

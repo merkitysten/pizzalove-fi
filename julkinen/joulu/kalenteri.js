@@ -7533,13 +7533,28 @@ function koeAjo() {
         tehty = true;
       }
       else if (vaihe13 === 3) {
-        /* Odotetaan, kunnes robotti on palannut alkuun (napit auki). */
+        /* Odotetaan, kunnes robotti on palannut alkuun (napit auki).
+           ⚠️ TÖRMÄYSKUVA ON NÄKYVISSÄ VAIN 1,6 s, joten se on poimittava
+           odotuksen aikana lipuksi — jälkikäteen luettuna robotti on jo
+           tavallinen, ja väite mittaisi tyhjää. */
         if (o13Aja.disabled && nyky.ohjOdotus < 30) {
           nyky.ohjOdotus += 1;
+          var o13Rob = sisus.querySelector('.ohjelmointi__robo');
+          if (o13Rob && /liukas/.test(o13Rob.getAttribute('src') || '')) {
+            nyky.ohjKuvaNahty = true;
+          }
           tehty = true;
         } else {
           vaite((sisus.innerText || '').indexOf('TÖRMÄYS') >= 0,
                 'luukku ' + paiva + ': robotti ei pysähtynyt esteeseen');
+          /* «↑6» vie jääpaakkuun, joten odotettu kuva on `-liukas`
+             (P100 kohta 4). */
+          vaite(!!nyky.ohjKuvaNahty,
+                'luukku ' + paiva + ': robotti ei vaihtanut törmäyskuvaan');
+          var o13Rob2 = sisus.querySelector('.ohjelmointi__robo');
+          vaite(!!o13Rob2 && !/liukas|jaassa/.test(o13Rob2.getAttribute('src')
+                                                   || ''),
+                'luukku ' + paiva + ': törmäyskuva jäi päälle paluun jälkeen');
           vaite(o13Lista().length === 1,
                 'luukku ' + paiva + ': epäonnistuminen pyyhki käskylistan ('
                 + o13Lista().length + ' käskyä jäljellä) — korjattavaa ei ole');

@@ -1064,7 +1064,7 @@ window.TARINA = {
    "otsikko": "Salaisuus seinän takana",
    "osa": "OSA II – PIENI IHME",
    "kuva": "luukku-13.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-13-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
