@@ -1386,6 +1386,22 @@ Marko 22.08: «Entä Pahvi? Minusta hänen pitäisi pysyä pidempään "pahana".
 - **21:** Pahvi ei auta. Reen muistaa P1-ZZ4 («MINÄ LENNÄTIN SITÄ ENNEN»), ja Pahvi kylvää epäuskoa: «Unohtakaa koko reki. … Joulu on peruttu, niin kuin kaikki sanovat.»
 - **22:** ensimmäinen julkinen muutos.
 
+### P109 (12.12.2026 klo 22.45): uusi luukku 14 «Viivoja seinässä», kohtaaminen siirtyy luukkuun 15 (ehdotuksina; korvaa P104/P106:n rivit 14–17)
+
+Marko 22.30: Pahvi nähdään ensin salaa: «Poksi ja Basso voisivat olla vaikka piilossa ja nähdä miten Pahvi katselee tehdasta ylhäältä?» 22.32: «Se voisi olla vaikka tukkimiehen kirjanpitoa, joka sekin on tavallaan yksi lukujärjestelmä.»
+
+| Luukku | Sisältö | Tehtävä |
+|---|---|---|
+| 14 «Viivoja seinässä» (uusi) | Robotti jää portaiden alapäähän («TIEDOSTO LUKITTU»). Ovi raollaan; Basso ja Poksi piiloutuvat laatikoiden taakse. Pahvi katsoo kaukoputkella tehdasta: «Taas ne riitelevät … Ihan niin kuin arvelin.» Vetää liidulla viivan seinään. «Kaksikymmentäkolme riitaa tässä joulukuussa. Ja joulua odotetaan vielä. Ha!» Poksi aivastaa, he pakenevat. | **tukkimiehen kirjanpito:** 4 täyttä viiden nippua + 3 = 23. Apu: «Laske nipuittain: viisi, kymmenen…» |
+| 15 «Kuka sinä oikein olet?» | Ensimmäinen kohtaaminen (entinen luukku 14): koputus, tyly Pahvi, 7 palaa ja 3 lautasta, valokuva, «Ulos. Molemmat.», salaa pidelty pizzapala | 7 palan jako |
+| 16 «Nariseva keinutuoli» | Valokuvat tuolin alta, robotti «TIEDOSTO LUKITTU», Pahvi kieltää ja lipsauttaa «minun kuviini» (entinen 15) | kuvien järjestys |
+| 17 «Varastettu resepti» | Tarina kolmannessa persoonassa → «SINÄ?!» → resepti: «Minä otin sen» → palapeli → luetaan, Pahvi ei tule (entiset 16 ja 17 yhdessä) | reseptipalapeli |
+
+- **Pois:** ensimmäisen juhlan jakotehtävä 12 → 6 (toisti luukun 15 seitsemän palan jakoa); juhla mainitaan Pahvin tarinassa yhdellä lauseella. Entisen luukun 17 otsikko «Joulupizzan oikea resepti» ja kuva poistuvat.
+- **Luukut 18–24 ennallaan.** Tiedostonimet (luukku-NN-a/b/koukku) numeroitu uudelleen lukukäsikirjoitukseen.
+- **Kuvat:** entisen luukun 14 uusi päiväkuva (Pahvi keinutuolissa, pöydällä 7 palaa) on nyt luukun 15 kuva. Luukkuun 14 tehdään uusi päiväkuva (Pahvi ikkunassa kaukoputken kanssa, viivoja seinässä, Basso ja Poksi laatikoiden takana).
+- Codelle tehtävämuutokset kirjataan, kun Marko on hyväksynyt tekstit.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
