@@ -1335,6 +1335,14 @@ Marko 19.34 (kuvakaappaus iPhonesta): «Kartan pitää olla selkeästi isompi, j
 3. **Luukun 14 tehtävä (Codelle, korvaa vanhan valokuvatehtävän):** pöydällä vanha pizza, leikattu seitsemään palaan, ja kolme lautasta: Basson, Poksin ja Pahvin pölyinen lautanen pöydän kulmassa. Lapsi jakaa palat lautasille (vetämällä tai napauttamalla palaa ja sitten lautasta). Tehtävä onnistuu, kun kaikki seitsemän palaa on jaettu ja Basson ja Poksin lautasilla on yhtä monta. Koska seitsemän on pariton, Pahville jää aina vähintään yksi (3 + 3 + 1 tai 2 + 2 + 3 tai 1 + 1 + 5 tai 0 + 0 + 7: kaikki kelpaavat, kunhan Basso = Poksi). Kun Basso ja Poksi ovat saaneet kolme kumpikin ja yksi pala on jäljellä, Pahvin lautanen alkaa hehkua. Apu kolmannen epäonnistumisen jälkeen: Poksi kysyy «Kuka muu täällä on?» ja Pahvin lautanen hehkuu. Kuvat (pöytä, lautaset, palat, jälkeen-kuva) tulevat koordinaattorilta erikseen.
 4. **Aja `tyokalut/tarina.py`.** Tarkistus: OK (24 luukkua, 26 lapsen vuoroa).
 
+### P103 (12.12.2026 klo 21.40): ehdotus, odottaa Markon hyväksyntää: P1-ZZ4 on Pahvin hylkäämä robotti
+
+Marko 21.36: «Miksi robotti muuten jäi matkasta?» ja 21.37: «Vai onko Pahvi hylännyt robotin sinne häkkivarastoon jostain syystä ja robotti ei halua kohdata vanhaa isäntäänsä?»
+
+- **Ajatus:** häkkivaraston perimmäinen häkki, «jota kukaan ei tiettävästi omistanut» (luukku 9), on Pahvin. Pahvi rakensi P1-ZZ4:n tehtaan alkuaikoina ja sulki sen häkkiin, kun katkeroitui. Robotin sulanut muisti (luukut 12 ja 13) pitää sen tiedoston lukittuna.
+- **Luukku 14 (ehdotus lukukäsikirjoituksessa):** robotti pysähtyy portaiden alapäähän, valot vilkkuvat levottomasti: «EN MENE YLÖS. TIEDOSTO LUKITTU.» Basso kysyy, mikä tiedosto; robotti ei vastaa vaan peruuttaa varjoihin. Basso ja Poksi kiipeävät kahdestaan. Ei vielä paljasteta mitään.
+- **Myöhemmin (ehdotus, ei vielä kirjoitettu):** paljastus luukussa 15 tai 16 (Pahvin vanhoissa valokuvissa tai historiassa näkyy nuori robotti), ja sovinto Pahvin muutoksen yhteydessä (luukku 20 «P1-ZZ4 oppii kuuntelemaan» tai 22).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
