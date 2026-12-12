@@ -1416,6 +1416,37 @@ Sallitut merkit: tavalliset nuolet ↑ ↓ ← → ja ⌫, koska ne piirtyvät t
 2. «Ohita tehtävä» näkyy nyt isona kehystettynä nappina, joka leikkautuu kortin alareunaan. P101:n mukaan se on pieni tekstilinkki ohjainten alla, ja sen pitää mahtua kokonaan näkyviin 390×664- ja 360×640-ruudulla.
 3. Käy läpi muutkin näkyvät tekstit (`textContent`, `innerHTML`, CSS `content`) ja vaihda emojit ja emojina piirtyvät merkit SVG:ksi tai pois. Hakuni löysi näkyvistä teksteistä vain tämän yhden ▶:n.
 
+### P111 (12.12.2026 klo 23.05): luukun 14 viivatehtävä Codelle, kuvat ja luukkujen 14–17 tehtävien siirrot
+
+Marko 22.52: «Joo, mennään näillä. Alan äänittämään. Tee kuvat.» ja «Ja ohjeet Codelle viivatehtävään.» Teksti: lukukäsikirjoituksen luukku 14 «Pahvi vetää viivoja» (P109).
+
+**Kuvat (valmiina repossa, `julkinen/joulu/kuvat/`):**
+- `luukku-14.webp` (900×1350): päiväkuva. Basso ja Poksi kurkistavat ovelta, Pahvi kaukoputken ja liidun kanssa ikkunalla, viivoja seinässä. Vanha kuva arkistossa `kuvitukset/vanhat_versiot/luukku-14_vanha_ennen_P109_*.webp`.
+- `luukku-14-seina.webp` (1024×1536): tehtävän lauta. Lankkuseinä, ylhäällä pyöreä ikkuna, alla kolme vaakalankkua. **Liituviivat on jo koottu kuvaan** ChatGPT:n liitukuvista (`kuvitukset/door_14_liitu_*.png`, koostaja `kuvitukset/koosta_l14_seina.py`). Code ei piirrä viivoja.
+  - Rivi 1 (ylin lankku): 2 viiden nippua = **10**. Lankku y 47,9–55,9 % kuvan korkeudesta.
+  - Rivi 2: 3 nippua + 2 irtoviivaa = **17**. y 63,9–72,0 %.
+  - Rivi 3: 4 nippua + 3 irtoviivaa = **23**. y 80,3–88,5 %.
+  - Kaikilla lankuilla x 6–92 % kuvan leveydestä. Viivat alkavat vasemmalta noin 10 %:sta.
+- `luukku-14-jalkeen.webp` (900×1350): Poksi aivastaa, Basso peittää hänen suunsa liian myöhään, Pahvi kääntyy ikkunalta ovea kohti. Näytetään 0,9 s sen jälkeen, kun kierros 3 on oikein (sama kuvio kuin luukussa 13), ennen luukku-14-b:tä.
+- `luukku-15.webp` (900×1350): uusi kohtaamiskuva (Pahvi keinutuolissa, pöydällä 7 palaa). Vanha arkistossa.
+
+**Tehtävä «viivat» (luukku 14), kolme kierrosta:**
+1. Lauta täyteen kortin leveyteen kuten luukussa 13 (P101). Kysytty rivi korostetaan (esim. kultainen kehys lankun ympärille ja muut lankut himmennetään puoliläpinäkyvällä tummalla kerroksella). Kierroksella 3 mitään ei himmennetä.
+2. Ohjerivi: K1 «Montako viivaa on ylimmässä rivissä?», K2 «Montako viivaa on keskimmäisessä rivissä?», K3 «Montako viivaa koko seinässä on?»
+3. Vastaukset kolmena numeronappina, suuruusjärjestyksessä: K1 **8 · 10 · 12**, K2 **15 · 17 · 21**, K3 **40 · 50 · 60**. Oikeat: 10, 17, 50.
+4. Väärä vastaus: lyhyt palaute kertomatta oikeaa, nappi pois käytöstä, yritetään uudelleen. Kolmannen väärän jälkeen saman kierroksen aikana Poksin kupla: «Laske nipuittain: viisi, kymmenen…» (ei äänitiedostoa).
+5. Oikea vastaus: luku jää näkyviin lankun viereen tai alle (teksti, ei kuva) ja siirrytään seuraavaan kierrokseen.
+6. Ei emojeita eikä emojina piirtyviä merkkejä (P110).
+
+**Tehtävien siirrot P109:n mukaan** (Code on jo rakentanut osan vanhoille paikoille):
+- Luukku 14: valokuvien järjestäminen (`.valokuvat`, kuvat `luukku-14-aika*.webp`) **siirtyy luukkuun 16**. Kuvatiedostot nimetään `luukku-16-aika*.webp` (vanhat nimet saa jättää, jos osoite tulee datasta).
+- Luukku 16: reseptipalapeli (`.resepti`, `luukku-16-resepti.webp`) **siirtyy luukkuun 17**.
+- Luukku 15: seitsemän palan jako (P102:n tehtävä, joka oli kirjattu luukulle 14).
+- Ensimmäisen juhlan jako 12 → 6 poistuu.
+- Otsikot: 14 «Pahvi vetää viivoja», 15 «Kuka sinä oikein olet?», 16 «Nariseva keinutuoli», 17 «Varastettu resepti».
+
+**Koordinaattori tekee itse:** luukun 14 tekstin päivityksen `kasikirjoitus.md`:hen ja v2-kopioon, kun Markon äänitys on leikattu (sama järjestys kuin luukussa 12). Code ei muokkaa tarinatekstiä.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
