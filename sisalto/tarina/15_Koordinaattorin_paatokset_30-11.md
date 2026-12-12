@@ -1392,12 +1392,13 @@ Marko 22.30: Pahvi nähdään ensin salaa: «Poksi ja Basso voisivat olla vaikka
 
 | Luukku | Sisältö | Tehtävä |
 |---|---|---|
-| 14 «Viivoja seinässä» (uusi) | Robotti jää portaiden alapäähän («TIEDOSTO LUKITTU»). Ovi raollaan; Basso ja Poksi piiloutuvat laatikoiden taakse. Pahvi katsoo kaukoputkella tehdasta: «Taas ne riitelevät … Ihan niin kuin arvelin.» Vetää liidulla viivan seinään. «Kaksikymmentäkolme riitaa tässä joulukuussa. Ja joulua odotetaan vielä. Ha!» Poksi aivastaa, he pakenevat. | **tukkimiehen kirjanpito:** 4 täyttä viiden nippua + 3 = 23. Apu: «Laske nipuittain: viisi, kymmenen…» |
-| 15 «Kuka sinä oikein olet?» | Ensimmäinen kohtaaminen (entinen luukku 14): koputus, tyly Pahvi, 7 palaa ja 3 lautasta, valokuva, «Ulos. Molemmat.», salaa pidelty pizzapala | 7 palan jako |
+| 14 «Viivoja seinässä» (uusi) | Robotti jää portaiden alapäähän («TIEDOSTO LUKITTU»). Ovi raollaan; Basso ja Poksi piiloutuvat laatikoiden taakse. Pahvi katsoo kaukoputkella tehdasta: «Taas ne riitelevät … Ihan niin kuin arvelin.» Kurottuu seinää kohti, NAAAAARSK: Basso näkee, että narina tulee Pahvin kulmista. Vetää liidulla viivan. «Viisikymmentä riitaa tässä joulukuussa. Ja joulua odotetaan vielä. Ha!» Poksi aivastaa, he pakenevat. | **tukkimiehen kirjanpito, 3 kierrosta:** seinässä 50 viivaa kolmena rivinä (10, 17, 23). K1 ylin rivi 10 (8/10/12), K2 keskirivi 17 (15/17/21), K3 koko seinä 50 (40/50/60). Lapsi valitsee luvun kolmesta. Apu: «Laske nipuittain: viisi, kymmenen…» |
+| 15 «Kuka sinä oikein olet?» | Ensimmäinen kohtaaminen (entinen luukku 14). Basso ja Poksi eivät uskalla koputtaa: he istuvat portaiden alapäässä, kunnes Pahvi avaa oven itse: «Luuletteko, etten kuule aivastusta? Ylös. Nyt.» Pahvin ulkonäkö ei enää yllätä («Läheltä se näytti vielä vanhemmalta»).  Sitten koputus, tyly Pahvi, 7 palaa ja 3 lautasta, valokuva, «Ulos. Molemmat.», salaa pidelty pizzapala | 7 palan jako |
 | 16 «Nariseva keinutuoli» | Valokuvat tuolin alta, robotti «TIEDOSTO LUKITTU», Pahvi kieltää ja lipsauttaa «minun kuviini» (entinen 15) | kuvien järjestys |
 | 17 «Varastettu resepti» | Tarina kolmannessa persoonassa → «SINÄ?!» → resepti: «Minä otin sen» → palapeli → luetaan, Pahvi ei tule (entiset 16 ja 17 yhdessä) | reseptipalapeli |
 
 - **Pois:** ensimmäisen juhlan jakotehtävä 12 → 6 (toisti luukun 15 seitsemän palan jakoa); juhla mainitaan Pahvin tarinassa yhdellä lauseella. Entisen luukun 17 otsikko «Joulupizzan oikea resepti» ja kuva poistuvat.
+- **Pahvi kirjaa vain yhtä asiaa:** riitoja, jotka hän näkee ikkunastaan (Marko 22.41). Ei joulujen laskentaa; joulupizzan katoamisvuosia ei ole käsikirjoituksessa määritelty.
 - **Luukut 18–24 ennallaan.** Tiedostonimet (luukku-NN-a/b/koukku) numeroitu uudelleen lukukäsikirjoitukseen.
 - **Kuvat:** entisen luukun 14 uusi päiväkuva (Pahvi keinutuolissa, pöydällä 7 palaa) on nyt luukun 15 kuva. Luukkuun 14 tehdään uusi päiväkuva (Pahvi ikkunassa kaukoputken kanssa, viivoja seinässä, Basso ja Poksi laatikoiden takana).
 - Codelle tehtävämuutokset kirjataan, kun Marko on hyväksynyt tekstit.
