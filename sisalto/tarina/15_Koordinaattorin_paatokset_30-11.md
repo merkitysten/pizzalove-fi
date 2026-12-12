@@ -1328,6 +1328,13 @@ Marko 19.34 (kuvakaappaus iPhonesta): «Kartan pitää olla selkeästi isompi, j
 5. **«Ohita tehtävä»** pienemmäksi tekstilinkiksi, joka saa jäädä ruudun alle vieritettäväksi.
 6. Kosketuskohteet vähintään 44 px. Testaa 390 × 664 ja 360 × 640: lauta, käskylista, nuolet ja Käynnistä näkyvät kerralla.
 
+### P102 (12.12.2026 klo 21.40): luukut 13 ja 14, käsikirjoitus lukukäsikirjoituksen mukaiseksi; luukun 14 uusi tehtävä
+
+1. **Luukku 13:** `kasikirjoitus.md` vastaa nyt lukukäsikirjoitusta (Marko hyväksyi): portaat jäässä, P1-ZZ4:n sulanut muisti muistaa huoltokäytävän ja johdattaa heidät alkuperäisen kuljetushihnan päähän ruosteiselle luukulle; Basso tunnistaa narinan äänestä; koukut vaihdettu. Lukukäsikirjoitukseen lisätty tehtävän kuvat (lauta ja törmäyskuvat) sekä uusi päiväkuva (`luukku-13.webp`, commit `7d0a76e`).
+2. **Luukku 14 (P98:n mukainen uusi rakenne, Marko hyväksyi tekstin):** Pahvi ei paljastu vielä hyväksi eikä perustajaksi. Vanha valokuvien järjestämistehtävä siirtyy luukkuun 15.
+3. **Luukun 14 tehtävä (Codelle, korvaa vanhan valokuvatehtävän):** pöydällä vanha pizza, leikattu seitsemään palaan, ja kolme lautasta: Basson, Poksin ja Pahvin pölyinen lautanen pöydän kulmassa. Lapsi jakaa palat lautasille (vetämällä tai napauttamalla palaa ja sitten lautasta). Tehtävä onnistuu, kun kaikki seitsemän palaa on jaettu ja Basson ja Poksin lautasilla on yhtä monta. Koska seitsemän on pariton, Pahville jää aina vähintään yksi (3 + 3 + 1 tai 2 + 2 + 3 tai 1 + 1 + 5 tai 0 + 0 + 7: kaikki kelpaavat, kunhan Basso = Poksi). Kun Basso ja Poksi ovat saaneet kolme kumpikin ja yksi pala on jäljellä, Pahvin lautanen alkaa hehkua. Apu kolmannen epäonnistumisen jälkeen: Poksi kysyy «Kuka muu täällä on?» ja Pahvin lautanen hehkuu. Kuvat (pöytä, lautaset, palat, jälkeen-kuva) tulevat koordinaattorilta erikseen.
+4. **Aja `tyokalut/tarina.py`.** Tarkistus: OK (24 luukkua, 26 lapsen vuoroa).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

@@ -830,11 +830,19 @@ Ja vettyykö jäätynyt pizzalaatikko pahvimössöksi, kun se sulaa?
 
 ## 13. joulukuuta – Salaisuus seinän takana
 
-Basso halusi ylimpään kerrokseen. Siellä oli seissyt varjo, joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.
+Basso halusi ylimpään kerrokseen. Koska oli aivan varma, että oli nähnyt siellä varjon, varjon joka seisoi ja joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.
 
-Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.
+Mutta vanhat portaat ylimpään kerrokseen olivat yhä jäässä.
 
-Tehtaan takanurkkaan kulki vanha, jäätynyt kuljetushihna, jota kukaan ei ollut käyttänyt vuosiin. Basso ja Poksi seurasivat sitä. Hihnan päässä seinässä oli ruosteinen huoltoluukku.
+– Voi ei, Poksi huokaisi. – Sinne ei pääse mitenkään.
+
+– Kunpa olisi joku toinen tie, Basso harmitteli.
+
+KLONK, KLONK. P1-ZZ4 kolisteli paikalle. Sen sisältä kuului taas rapinaa.
+
+– MUISTIA SULANUT LISÄÄ. TIEDOSTO: HUOLTOKÄYTÄVÄ. KULJIN SIELLÄ ENNEN. SEURATKAA MINUA.
+
+Robotti johdatti heidät tehtaan takanurkkaan, jäätyneen tehtaan alkuperäisen kuljetushihnan päähän. Siellä seinässä oli ruosteinen luukku.
 
 Luukun takana oli hylätty huoltokäytävä. Siellä oli pimeää ja hyytävän kylmää. Lattialla oli jääpaakkuja ja vanhoja putkia, joista tihkui ahneuden savua.
 
@@ -842,7 +850,7 @@ Käytävän perällä, aivan pimeyden reunalla, hehkui jotain punaista.
 
 – En minä tuonne mene, Poksi sanoi. – Jos siellä osuu savuun, jäätyy hetkessä.
 
-KLONK, KLONK. P1-ZZ4 kolisteli heidän perässään. Sen otsassa syttyi lamppu.
+P1-ZZ4:n otsassa syttyi lamppu.
 
 – MINÄ OLEN SULANUT. MINÄ KULJEN EDELLÄ. TE KULJETTE JÄLJISSÄNI. ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.
 
@@ -868,7 +876,7 @@ Sen takaa paljastui pölyinen portaikko.
 
 Portaiden yläpäästä kuului hidasta narinaa, kuin joku olisi keinunut vanhassa tuolissa.
 
-Basso tunnisti paikan heti.
+Basso tunnisti äänen heti. Sama narina oli kuulunut ylhäältä jo monta kertaa. Ja ylhäällä asui Pahvi.
 
 – Poksiiii... tämähän johtaa Pahvin luokse!
 
@@ -876,15 +884,15 @@ Portaiden yläpäässä jokin liikahti.
 
 NAAAAARSK!
 
-– Mitä te siellä oikein kolistelette? kuului vanha ääni.
+– Kuka siellä kolistelee? kuului vanha ääni.
 
 Basso puristi Poksin kättä.
 
 [[KOUKKU]]
 
-Kuka puhui portaiden yläpäässä?
-
 Miksi Pahvi piileskelee ylimmässä kerroksessa?
+
+Mitä muuta P1-ZZ4:n sulaneesta muistista vielä paljastuu?
 
 Ja kumpi pelkää enemmän: se, joka puristaa, vai se, jota puristetaan?
 
@@ -900,59 +908,53 @@ Pahvi istui vanhassa keinutuolissa.
 
 Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.
 
-Se ei näyttänytkään aivan niin pelottavalta kuin Basso oli kuvitellut.
+Se oli suurempi kuin Basso oli kuvitellut, ja sen kulmat olivat kurtussa kuin vanhassa kirjassa.
 
-Lähinnä se näytti väsyneeltä.
+Se näytti siltä, ettei ollut hymyillyt vuosiin.
 
-– Tulitteko tekin kysymään, olenko syönyt jonkun pizzan? Pahvi kysyi.
+– Tulitteko tekin kysymään, olenko syönyt jonkun pizzan? Pahvi murahti.
 
 Basso vilkaisi Poksia.
 
 – Me tulimme kysymään joulupizzan reseptistä.
 
-Poksi näytti löytämänsä valokuvan.
+Poksi huomasi Pahvin kyljessä vanhan, haalistuneen punaisen jäljen.
+
+– Reseptistä? Pahvi tuhahti. – Kaikki tulevat tänne vain hakemaan jotain itselleen.
+
+Pahvi työnsi pöydälle vanhan pizzan, joka oli leikattu seitsemään palaan. Pöydän kulmassa oli myös pölyinen, tyhjä lautanen.
+
+– Tässä on seitsemän palaa. Teitä on kaksi. Jakakaa ne. Sitten saatte mennä.
+
+Pahvi tiesi, miten tässä kävisi. Kaikki riitelivät aina siitä, kuka sai eniten.
+
+[[LAPSEN VUORO: Lapsi jakaa seitsemän pizzapalaa. Pöydällä on Basson ja Poksin lautaset sekä Pahvin pölyinen lautanen. Tehtävä onnistuu, kun kaikki palat on jaettu ja Basso ja Poksi saavat yhtä paljon. Koska seitsemän on pariton, Pahville jää aina vähintään yksi. Kun Basso ja Poksi ovat saaneet kolme kumpikin, Pahvin lautanen alkaa hehkua. Apu: Poksi kysyy «Kuka muu täällä on?»]]
+
+Pahvi tuijotti omaa lautastaan. Siinä oli pizzaa.
+
+– Mitä tämä on? Minä käskin jakaa kahdelle.
+
+– Sinäkin olet täällä, Poksi sanoi.
+
+– En tarvitse teidän pizzaanne, Pahvi tiuskaisi ja työnsi lautasen kauemmas.
+
+Poksi otti esiin valokuvan, jonka P1-ZZ4 oli tulostanut.
 
 – Tunnetko tämän laatikon?
 
-Pahvi katsoi kuvaa pitkään.
+Pahvi nappasi kuvan ja katsoi sitä pitkään.
 
-Sitten se osoitti vanhaa sydäntä kyljessään.
+– Ulos. Molemmat, Pahvi sanoi ja kääntyi selin.
 
-Sydämestä oli jäljellä vain pieniä punaisia kohtia.
-
-Poksi löysi pöydältä useita vanhoja valokuvia. Niissä sama laatikko oli kuvattu eri aikoina.
-
-– Missä järjestyksessä nämä on otettu? Poksi mietti. – Ja huomaatko kuvissa jotain samaa?
-
-[[LAPSEN VUORO: Lapsi järjestää kuvat vanhimmasta uusimpaan ja etsii piirteen, joka toistuu jokaisessa kuvassa: pieni, vino pahvikulma.]]
-
-– Sehän olet sinä! Basso huudahti.
-
-Pahvi nyökkäsi.
-
-– Niin olen.
-
-– Mutta mitä sinä teit tehtaan ensimmäisessä joulussa?
-
-Pahvi hymyili hieman.
-
-– Minä olin perustamassa koko tehdasta.
-
-Basso avasi suunsa.
-
-Sulki sen.
-
-Ja avasi uudelleen.
-
-– SINÄ?!
+Basso ja Poksi perääntyivät portaille. Juuri ennen kuin ovi narahti kiinni, Poksi näki raosta, että Pahvi veti lautasen takaisin luokseen. Se otti pizzapalan käsiinsä ja piteli sitä hetken, kuin olisi lämmitellyt sen äärellä.
 
 [[KOUKKU]]
 
-Miksi kaikki pelkäävät tehtaan perustajaa?
+Kuka kuvan sydänlaatikko oikein on?
 
-Mitä tehtaalle oikein tapahtui?
+Miksi Pahvi ajoi heidät pois?
 
-Ja saako Basso koskaan suutaan kiinni?
+Ja mitä Pahvi tekee pizzapalalla, kun kukaan ei näe?
 
 *Avaa huominen luukku.*
 
