@@ -830,9 +830,9 @@ Ja vettyykö jäätynyt pizzalaatikko pahvimössöksi, kun se sulaa?
 
 ## 13. joulukuuta – Salaisuus seinän takana
 
-Basso halusi ylimpään kerrokseen. Koska oli aivan varma, että oli nähnyt siellä varjon, varjon joka seisoi ja joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.
+Basso halusi päästä ylimpään kerrokseen. Koska hän oli aivan varma, että oli nähnyt siellä varjon, varjon joka seisoi ja joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.
 
-Mutta vanhat portaat ylimpään kerrokseen olivat yhä jäässä.
+Mutta tehtaan portaat ylimpään kerrokseen olivat yhä jäässä.
 
 – Voi ei, Poksi huokaisi. – Sinne ei pääse mitenkään.
 
@@ -840,9 +840,9 @@ Mutta vanhat portaat ylimpään kerrokseen olivat yhä jäässä.
 
 KLONK, KLONK. P1-ZZ4 kolisteli paikalle. Sen sisältä kuului taas rapinaa.
 
-– MUISTIA SULANUT LISÄÄ. TIEDOSTO: HUOLTOKÄYTÄVÄ. KULJIN SIELLÄ ENNEN. SEURATKAA MINUA.
+– MUISTIA SULANUT LISÄÄ. TIEDOSTO: REITTI: HUOLTOKÄYTÄVÄ. SEURATKAA MINUA.
 
-Robotti johdatti heidät tehtaan takanurkkaan, jäätyneen tehtaan alkuperäisen kuljetushihnan päähän. Siellä seinässä oli ruosteinen luukku.
+Robotti johdatti heidät tehtaan takanurkkaan, tehtaan ensimmäisen kuljetushihnan luo. Seinässä oli ruosteinen luukku.
 
 Luukun takana oli hylätty huoltokäytävä. Siellä oli pimeää ja hyytävän kylmää. Lattialla oli jääpaakkuja ja vanhoja putkia, joista tihkui ahneuden savua.
 
@@ -850,9 +850,9 @@ Käytävän perällä, aivan pimeyden reunalla, hehkui jotain punaista.
 
 – En minä tuonne mene, Poksi sanoi. – Jos siellä osuu savuun, jäätyy hetkessä.
 
-P1-ZZ4:n otsassa syttyi lamppu.
+P1-ZZ4:n päässä syttyi lamppu.
 
-– MINÄ OLEN SULANUT. MINÄ KULJEN EDELLÄ. TE KULJETTE JÄLJISSÄNI. ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.
+– MINÄ OLEN SULANUT. MINÄ KULJEN EDELLÄ. ANNA SUUNTA JA ASKELMÄÄRÄ.
 
 – Robotti tottelee vain tarkkoja käskyjä, Basso sanoi ja kääntyi lyhdyn suuntaan. – Autatko ohjaamaan sen perille?
 
@@ -864,23 +864,21 @@ P1-ZZ4 pysähtyi käytävän perälle. Basso ja Poksi tulivat perässä täsmäl
 
 Mutta käytävä päättyi seinään.
 
-– Umpikuja, Basso mutisi.
+– Umpikuja!
 
 Punainen hehku tuli seinän pienestä sydämenmuotoisesta painikkeesta. Poksi painoi sitä.
 
 Naps!
 
-Seinä siirtyi sivuun.
+Seinä siirtyi sivuun, ja sen takaa paljastui pölyinen portaikko.
 
-Sen takaa paljastui pölyinen portaikko.
+– Salareitti! Basso innostui.
 
-Portaiden yläpäästä kuului hidasta narinaa, kuin joku olisi keinunut vanhassa tuolissa.
+Portaiden yläpäästä kuului hidasta narinaa. Basso tunnisti äänen heti. Samaa narinaa he olivat kuulleet ylimmästä kerroksesta jo ensimmäisenä aamuna.
 
-Basso tunnisti äänen heti. Sama narina oli kuulunut ylhäältä jo monta kertaa. Ja ylhäällä asui Pahvi.
+– Se ei ole ovi, Poksi kuiskasi.
 
-– Poksiiii... tämähän johtaa Pahvin luokse!
-
-Portaiden yläpäässä jokin liikahti.
+– Ylimmässä kerroksessa asuu Pahvi! Basso henkäisi. – Nämä portaat johtavat hänen luokseen.
 
 NAAAAARSK!
 

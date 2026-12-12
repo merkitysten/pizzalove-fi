@@ -1071,7 +1071,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Basso halusi ylimpään kerrokseen. Koska oli aivan varma, että oli nähnyt siellä varjon, varjon joka seisoi ja joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.</p><p>Mutta vanhat portaat ylimpään kerrokseen olivat yhä jäässä.</p><p>– Voi ei, Poksi huokaisi. – Sinne ei pääse mitenkään.</p><p>– Kunpa olisi joku toinen tie, Basso harmitteli.</p><p>KLONK, KLONK. P1-ZZ4 kolisteli paikalle. Sen sisältä kuului taas rapinaa.</p><p>– MUISTIA SULANUT LISÄÄ. TIEDOSTO: HUOLTOKÄYTÄVÄ. KULJIN SIELLÄ ENNEN. SEURATKAA MINUA.</p><p>Robotti johdatti heidät tehtaan takanurkkaan, jäätyneen tehtaan alkuperäisen kuljetushihnan päähän. Siellä seinässä oli ruosteinen luukku.</p><p>Luukun takana oli hylätty huoltokäytävä. Siellä oli pimeää ja hyytävän kylmää. Lattialla oli jääpaakkuja ja vanhoja putkia, joista tihkui ahneuden savua.</p><p>Käytävän perällä, aivan pimeyden reunalla, hehkui jotain punaista.</p><p>– En minä tuonne mene, Poksi sanoi. – Jos siellä osuu savuun, jäätyy hetkessä.</p><p>P1-ZZ4:n otsassa syttyi lamppu.</p><p>– MINÄ OLEN SULANUT. MINÄ KULJEN EDELLÄ. TE KULJETTE JÄLJISSÄNI. ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.</p><p>– Robotti tottelee vain tarkkoja käskyjä, Basso sanoi ja kääntyi lyhdyn suuntaan. – Autatko ohjaamaan sen perille?</p>"
+     "html": "<p>Basso halusi päästä ylimpään kerrokseen. Koska hän oli aivan varma, että oli nähnyt siellä varjon, varjon joka seisoi ja joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.</p><p>Mutta tehtaan portaat ylimpään kerrokseen olivat yhä jäässä.</p><p>– Voi ei, Poksi huokaisi. – Sinne ei pääse mitenkään.</p><p>– Kunpa olisi joku toinen tie, Basso harmitteli.</p><p>KLONK, KLONK. P1-ZZ4 kolisteli paikalle. Sen sisältä kuului taas rapinaa.</p><p>– MUISTIA SULANUT LISÄÄ. TIEDOSTO: REITTI: HUOLTOKÄYTÄVÄ. SEURATKAA MINUA.</p><p>Robotti johdatti heidät tehtaan takanurkkaan, tehtaan ensimmäisen kuljetushihnan luo. Seinässä oli ruosteinen luukku.</p><p>Luukun takana oli hylätty huoltokäytävä. Siellä oli pimeää ja hyytävän kylmää. Lattialla oli jääpaakkuja ja vanhoja putkia, joista tihkui ahneuden savua.</p><p>Käytävän perällä, aivan pimeyden reunalla, hehkui jotain punaista.</p><p>– En minä tuonne mene, Poksi sanoi. – Jos siellä osuu savuun, jäätyy hetkessä.</p><p>P1-ZZ4:n päässä syttyi lamppu.</p><p>– MINÄ OLEN SULANUT. MINÄ KULJEN EDELLÄ. ANNA SUUNTA JA ASKELMÄÄRÄ.</p><p>– Robotti tottelee vain tarkkoja käskyjä, Basso sanoi ja kääntyi lyhdyn suuntaan. – Autatko ohjaamaan sen perille?</p>"
     },
     {
      "ohje": "Ohjaa P1-ZZ4 sydämelle.",
@@ -1120,7 +1120,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>P1-ZZ4 pysähtyi käytävän perälle. Basso ja Poksi tulivat perässä täsmälleen samoja laattoja pitkin.</p><p>– PERILLÄ.</p><p>Mutta käytävä päättyi seinään.</p><p>– Umpikuja, Basso mutisi.</p><p>Punainen hehku tuli seinän pienestä sydämenmuotoisesta painikkeesta. Poksi painoi sitä.</p><p>Naps!</p><p>Seinä siirtyi sivuun.</p><p>Sen takaa paljastui pölyinen portaikko.</p><p>Portaiden yläpäästä kuului hidasta narinaa, kuin joku olisi keinunut vanhassa tuolissa.</p><p>Basso tunnisti äänen heti. Sama narina oli kuulunut ylhäältä jo monta kertaa. Ja ylhäällä asui Pahvi.</p><p>– Poksiiii... tämähän johtaa Pahvin luokse!</p><p>Portaiden yläpäässä jokin liikahti.</p><p>NAAAAARSK!</p><p>– Kuka siellä kolistelee? kuului vanha ääni.</p><p>Basso puristi Poksin kättä.</p>"
+     "html": "<p>P1-ZZ4 pysähtyi käytävän perälle. Basso ja Poksi tulivat perässä täsmälleen samoja laattoja pitkin.</p><p>– PERILLÄ.</p><p>Mutta käytävä päättyi seinään.</p><p>– Umpikuja!</p><p>Punainen hehku tuli seinän pienestä sydämenmuotoisesta painikkeesta. Poksi painoi sitä.</p><p>Naps!</p><p>Seinä siirtyi sivuun, ja sen takaa paljastui pölyinen portaikko.</p><p>– Salareitti! Basso innostui.</p><p>Portaiden yläpäästä kuului hidasta narinaa. Basso tunnisti äänen heti. Samaa narinaa he olivat kuulleet ylimmästä kerroksesta jo ensimmäisenä aamuna.</p><p>– Se ei ole ovi, Poksi kuiskasi.</p><p>– Ylimmässä kerroksessa asuu Pahvi! Basso henkäisi. – Nämä portaat johtavat hänen luokseen.</p><p>NAAAAARSK!</p><p>– Kuka siellä kolistelee? kuului vanha ääni.</p><p>Basso puristi Poksin kättä.</p>"
     },
     {
      "laji": "koukku",
@@ -1133,7 +1133,7 @@ window.TARINA = {
    "otsikko": "Kuka sinä oikein olet?",
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-14.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-14-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
