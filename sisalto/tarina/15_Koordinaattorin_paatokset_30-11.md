@@ -1339,9 +1339,9 @@ Marko 19.34 (kuvakaappaus iPhonesta): «Kartan pitää olla selkeästi isompi, j
 
 Marko 21.36: «Miksi robotti muuten jäi matkasta?» ja 21.37: «Vai onko Pahvi hylännyt robotin sinne häkkivarastoon jostain syystä ja robotti ei halua kohdata vanhaa isäntäänsä?»
 
-- **Ajatus:** häkkivaraston perimmäinen häkki, «jota kukaan ei tiettävästi omistanut» (luukku 9), on Pahvin. Pahvi rakensi P1-ZZ4:n tehtaan alkuaikoina ja sulki sen häkkiin, kun katkeroitui. Robotin sulanut muisti (luukut 12 ja 13) pitää sen tiedoston lukittuna.
+- **Ajatus:** häkkivaraston perimmäinen häkki, «jota kukaan ei tiettävästi omistanut» (luukku 9), on Pahvin. **Apinat rakensivat P1-ZZ4:n** tehtaan alkuaikoina (Marko 21.40: Pahvi ei osaa rakentaa robottia, apinat ovat taitavia rakentajia), ja robotti oli Pahvin apulainen. Kun Pahvi katkeroitui, hän sulki robotin häkkiinsä. Robotin sulanut muisti (luukut 12 ja 13) pitää sen tiedoston lukittuna, eikä robotti halua kohdata vanhaa isäntäänsä.
 - **Luukku 14 (ehdotus lukukäsikirjoituksessa):** robotti pysähtyy portaiden alapäähän, valot vilkkuvat levottomasti: «EN MENE YLÖS. TIEDOSTO LUKITTU.» Basso kysyy, mikä tiedosto; robotti ei vastaa vaan peruuttaa varjoihin. Basso ja Poksi kiipeävät kahdestaan. Ei vielä paljasteta mitään.
-- **Myöhemmin (ehdotus, ei vielä kirjoitettu):** paljastus luukussa 15 tai 16 (Pahvin vanhoissa valokuvissa tai historiassa näkyy nuori robotti), ja sovinto Pahvin muutoksen yhteydessä (luukku 20 «P1-ZZ4 oppii kuuntelemaan» tai 22).
+- **Myöhemmin (ehdotus, ei vielä kirjoitettu):** paljastus luukussa 15 tai 16 (Pahvin vanhoissa valokuvissa näkyy nuori robotti Pahvin vierellä; robotti: «PERUSTAJA TUNNISTETTU»), ja sovinto Pahvin muutoksen yhteydessä (luukku 20 «P1-ZZ4 oppii kuuntelemaan» tai 22).
 
 ## Odottaa Markon päätöstä
 
