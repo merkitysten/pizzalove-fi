@@ -4020,22 +4020,22 @@ function koeAjo() {
     vaite(lukkoMitattu, 'luukun 4 kassakaapin lukkoa ei mitattu kertaakaan');
     vaite(valintaMitattu, 'valinnan jatkonappia ei mitattu kertaakaan');
     vaite(rekiMitattu, 'luukun 24 reen pizzoja ei laskettu kertaakaan');
-    vaite(tilausMitattu, 'luukun 20 kolmea tilausta ei mitattu kertaakaan');
-    /* ⚠️ `parit` ON KOODISSA MUTTEI KALENTERISSA (P113 kohta 1):
-       luukussa 20 on jo `tilaukset`, joten sille ei ollut paikkaa.
-       ⛔ Väitettä ei saa vain poistaa — se olisi hiljainen vaimennin.
-       Tämä kysyy sen sijaan: JOS jokin luukku käyttää paria, se on myös
-       mitattava. Kun koordinaattori antaa sille luukun, vartija herää
-       itsestään. */
-    var paritKalenterissa = (window.TARINA && window.TARINA.luukut || [])
-      .some(function (l) {
-        return (l.osat || []).some(function (x) {
-          return x && (x.laji === 'parit' || x.tehtava === 'parit');
-        });
-      });
-    vaite(!paritKalenterissa || paritMitattu,
-          'luukun 17 pareja ei mitattu kertaakaan');
-    vaite(paritKalenterissa || !!window.TEHTAVAT.parit,
+    /* ⚠️ `tilaukset` VAISTYI LUUKUSTA 20 (P114): samanarvoisuus on jo
+       luukuissa 10 ja 11, ja `parit` tuli tilalle. Sama kaannetty vartija
+       kuin parilla oli — ks. `kalenterissa`. */
+    vaite(!kalenterissa('tilaukset') || tilausMitattu,
+          'luukun 20 kolmea tilausta ei mitattu kertaakaan');
+    vaite(kalenterissa('tilaukset') || !!window.TEHTAVAT.tilaukset,
+          'tilaus-tehtävä hävisi sekä kalenterista että koodista');
+    /* ⚠️ TEHTAVA VOI ODOTTAA LUUKKUA (P113, P114): `parit` odotti
+       luukusta 17 luukkuun 20 asti, ja `tilaukset` odottaa nyt.
+       ⛔ Kattavuusväitettä ei saa vain poistaa — se olisi hiljainen
+       vaimennin. Se käännetään: JOS jokin luukku käyttää tehtävää, se on
+       myös mitattava, ja tehtävä ei saa kadota kummastakin paikasta.
+       Kun koordinaattori antaa sille luukun, vartija herää itsestään. */
+    vaite(!kalenterissa('parit') || paritMitattu,
+          'luukun 20 pareja ei mitattu kertaakaan');
+    vaite(kalenterissa('parit') || !!window.TEHTAVAT.parit,
           'pari-tehtävä hävisi sekä kalenterista että koodista');
     vaite(viivatMitattu, 'luukun 14 viivoja ei mitattu kertaakaan');
     vaite(sienetMitattu, 'luukun 9 sieniä ei mitattu kertaakaan');
@@ -4889,6 +4889,15 @@ function koeAjo() {
   var tilausMitattu = false;
   var paritMitattu = false;
   var viivatMitattu = false;
+
+  /* Käyttääkö jokin luukku tätä tehtävälajia juuri nyt? */
+  function kalenterissa(laji) {
+    return ((window.TARINA && window.TARINA.luukut) || []).some(function (l) {
+      return ((l && l.osat) || []).some(function (x) {
+        return x && (x.laji === laji || x.tehtava === laji);
+      });
+    });
+  }
   var sienetMitattu = false;
   /* ⚠️ LUUKULLA 9 ON KAKSI LIPPUA, VAIKKA TEHTAVA ON YKSI. `sienetMitattu`
      nousee jo kysymyksesta, ja kun se 7.12.2026 oli ainoa lippu, koko

@@ -1025,63 +1025,15 @@
    "en": ""
   },
   "luukut.20.0.ohje": {
-   "fi": "Tee jokaiselle laatikolle sen toivoma pizza.",
-   "en": ""
-  },
-  "luukut.20.0.tilaukset.0.nimi": {
-   "fi": "Poksin pizza",
-   "en": ""
-  },
-  "luukut.20.0.tilaukset.0.toive": {
-   "fi": "Poksi toivoo ananasta.",
-   "en": ""
-  },
-  "luukut.20.0.tilaukset.0.kuittaus": {
-   "fi": "Poksi sai pizzansa.",
-   "en": ""
-  },
-  "luukut.20.0.tilaukset.1.nimi": {
-   "fi": "Lootan pizza",
-   "en": ""
-  },
-  "luukut.20.0.tilaukset.1.toive": {
-   "fi": "Loota toivoo herkkusientä.",
-   "en": ""
-  },
-  "luukut.20.0.tilaukset.1.kuittaus": {
-   "fi": "Loota sai pizzansa.",
-   "en": ""
-  },
-  "luukut.20.0.tilaukset.2.nimi": {
-   "fi": "Kannen pizza",
-   "en": ""
-  },
-  "luukut.20.0.tilaukset.2.toive": {
-   "fi": "Kansi toivoo sinihomejuustoa.",
-   "en": ""
-  },
-  "luukut.20.0.tilaukset.2.kuittaus": {
-   "fi": "Kansi sai pizzansa.",
-   "en": ""
-  },
-  "luukut.20.0.vastaukset.arvo": {
-   "fi": "– ARVO ON OIKEA. TÄYTE EI OLE SE, JOTA PYYDETTIIN, P1-ZZ4 ilmoitti.",
-   "en": ""
-  },
-  "luukut.20.0.vastaukset.tayte": {
-   "fi": "– Oikea täyte. Arvo ei ole vielä kymmenen, P1-ZZ4 ilmoitti.",
-   "en": ""
-  },
-  "luukut.20.0.vastaukset.valmis": {
-   "fi": "Kolme laatikkoa sai juuri sen, mitä toivoi.",
+   "fi": "Kokeile, millaisia kahden täytteen pizzoja saat.",
    "en": ""
   },
   "luukut.20.0.kuittaus": {
-   "fi": "Teit kolme erilaista pizzaa, joilla on sama arvo.",
+   "fi": "Kokeilit, millaisia kahden täytteen pizzoja syntyy.",
    "en": ""
   },
   "luukut.20.0.kuittausApu": {
-   "fi": "P1-ZZ4 teki pizzat Poksin neuvolla.",
+   "fi": "Poksi kokeili pareja.",
    "en": ""
   },
   "luukut.21.0.ohje": {

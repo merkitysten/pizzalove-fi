@@ -1714,6 +1714,16 @@ MUTAATIOT = [
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
 
+    # ---- P114: parit korvasi luukun 20 tilaukset ----
+    # ⚠️ Tama todistaa, ETTEI kaannetty vartija ole tyhja: `parit` on nyt
+    #    kalenterissa, joten sen mittaamatta jaaminen ON virhe. Ilman tata
+    #    «!kalenterissa(...) || mitattu» nayttaisi vartijalta myos silloin,
+    #    kun se ei vartioi mitaan.
+    ('P114: pari-tehtavan vartija on tyhja luukussa 20',
+     'kalenteri.js',
+     "      paritMitattu = true;",
+     "      paritMitattu = false;"),
+
     # ---- P111: luukun 14 viivatehtava ----
     ('P111: muita rivaja ei himmenneta',
      'tehtavat.js',

@@ -1,4 +1,13 @@
-# «Parit» odottaa luukkua (P113 kohta 1)
+# ✅ RATKENNUT: «parit» sai luukun 20 (P114, 13.12.2026)
+
+> ⚠️ **Tämä muistio on historiaa, ei ohje.** Marko 00.16: *«Voidaan korvata, jos sillä
+> saadaan rikkaampi tehtävävalikoima.»* `parit` on nyt luukussa 20, ja sen tilalta
+> väistynyt `tilaukset` odottaa paikkaa muistiossa
+> [69_tilaukset_odottaa_luukkua.md](69_tilaukset_odottaa_luukkua.md).
+> Alla oleva data on sama, joka liitettiin — se jää tähän todisteeksi siitä, ettei mitään
+> kadonnut matkalla.
+
+# «Parit» odotti luukkua (P113 kohta 1)
 
 P113 siirsi pari-tehtävän luukkuun 20, mutta **luukussa 20 on jo tehtävä**: `tilaukset`
 (kolme tilausta). P113 sanoo: *«Jos luukussa 20 on jo tehtävä, älä siirrä sitä, vaan kerro
