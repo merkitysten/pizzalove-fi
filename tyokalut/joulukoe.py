@@ -1714,6 +1714,39 @@ MUTAATIOT = [
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
 
+    # ---- P111: luukun 14 viivatehtava ----
+    ('P111: muita rivaja ei himmenneta',
+     'tehtavat.js',
+     "      el.classList.toggle('viivat__rivi--himmea', !r.kaikki && i !== kierros);",
+     "      el.classList.toggle('viivat__rivi--himmea', false);"),
+
+    ('P111: kysyttya rivia ei korosteta',
+     'tehtavat.js',
+     "      el.classList.toggle('viivat__rivi--valittu', !r.kaikki && i === kierros);",
+     "      el.classList.toggle('viivat__rivi--valittu', false);"),
+
+    ('P111: kolmannella kierroksella himmennetaan yha',
+     'tehtavat.js',
+     "      el.classList.toggle('viivat__rivi--valittu', !r.kaikki && i === kierros);\n"
+     "      el.classList.toggle('viivat__rivi--himmea', !r.kaikki && i !== kierros);",
+     "      el.classList.toggle('viivat__rivi--valittu', i === kierros);\n"
+     "      el.classList.toggle('viivat__rivi--himmea', i !== kierros);"),
+
+    ('P111: palaute kertoo oikean luvun',
+     'tehtavat.js',
+     "      kerro(palaute, s.vaara || 'Ei ihan. Laske uudelleen.');",
+     "      kerro(palaute, 'Oikea luku on ' + r.vastaus + '.');"),
+
+    ('P111: vaara vastaus jaa painettavaksi',
+     'tehtavat.js',
+     "      vaaria += 1;\n      nappi.disabled = true;",
+     "      vaaria += 1;"),
+
+    ('P111: oikea luku ei jaa nakyviin',
+     'tehtavat.js',
+     "    luvut[kierros].classList.add('viivat__luku--nakyy');",
+     "    luvut[kierros].classList.remove('viivat__luku--nakyy');"),
+
     # ---- P110 (Marko 12.12. klo 22.45): ei emojeita kayttoliittymassa ----
     ('P110: kaynnistysnappi on ▶-merkki eika kuvake',
      'tehtavat.js',
@@ -1748,10 +1781,10 @@ MUTAATIOT = [
      ".ohjelmointi__robo--isku{z-index:4;\n"
      "  transform:translate(-50%,-50%) scale(1);"),
 
-    ('P101d: kompela «TORMAYS» -repliikki palaa',
+    ('P113: ruututeksti ajautuu aanitteesta',
      'tehtavat.js',
-     "        ? (s.liukastui || '– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.')",
-     "        ? '– TÖRMÄYS. PALAAN ALKUUN.'"),
+     "        ? (s.liukastui || '– LIUKASTUIN. PALAAN ALKUUN.')",
+     "        ? '– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.'"),
 
     ('P101c: nuolinapit venyvat numeroita korkeammiksi',
      'kalenteri.css',

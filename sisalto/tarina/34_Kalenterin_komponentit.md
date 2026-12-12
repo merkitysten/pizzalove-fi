@@ -52,7 +52,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
 | `14px` | 6 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
-| `15px` | 11 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
+| `15px` | 13 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
 | `16px` | 7 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
 | `17px` | 1 | `.tarina h3` |
@@ -97,6 +97,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.valikko__lapsinappi` | `background: transparent` · `color: #f6c862` · `border: 2px solid #d9a441` · `border-radius: 999px` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 12px 18px` · `min-height: 50px` · `width: 100%` | kalenteri.js |
 | `.valinta` | `background: #fff` · `color: var(--musta)` · `border: 2px solid #e6ded2` · `border-radius: 11px` · `font-size: 15px` · `font-weight: 800` · `line-height: 1` · `padding: 11px 16px` | tehtavat.js |
 | `.vihjenappi` | `background: rgba(255,255,255,.06)` · `color: #fff` · `border: 1px solid rgba(255,255,255,.2)` · `border-radius: 11px` · `font-size: 13.5px` · `font-weight: 700` · `line-height: 1` · `padding: 9px 16px` · `opacity: .75` | — |
+| `.viivat__nappi` | `background: #2b2650` · `color: #f3efff` · `border: 2px solid #4a4380` · `border-radius: 10px` · `min-height: 48px` | tehtavat.js |
 | `.zoomnappi` | `background: #fff` · `color: #5b5349` · `border: 2px solid #e6ded2` · `border-radius: 10px` · `font-size: 18px` · `font-weight: 800` · `line-height: 1` · `width: 40px` · `height: 36px` | tehtavat.js |
 
 ## 4 · Pinnat, kehykset ja ruudut

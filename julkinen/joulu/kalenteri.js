@@ -4021,7 +4021,23 @@ function koeAjo() {
     vaite(valintaMitattu, 'valinnan jatkonappia ei mitattu kertaakaan');
     vaite(rekiMitattu, 'luukun 24 reen pizzoja ei laskettu kertaakaan');
     vaite(tilausMitattu, 'luukun 20 kolmea tilausta ei mitattu kertaakaan');
-    vaite(paritMitattu, 'luukun 17 pareja ei mitattu kertaakaan');
+    /* ⚠️ `parit` ON KOODISSA MUTTEI KALENTERISSA (P113 kohta 1):
+       luukussa 20 on jo `tilaukset`, joten sille ei ollut paikkaa.
+       ⛔ Väitettä ei saa vain poistaa — se olisi hiljainen vaimennin.
+       Tämä kysyy sen sijaan: JOS jokin luukku käyttää paria, se on myös
+       mitattava. Kun koordinaattori antaa sille luukun, vartija herää
+       itsestään. */
+    var paritKalenterissa = (window.TARINA && window.TARINA.luukut || [])
+      .some(function (l) {
+        return (l.osat || []).some(function (x) {
+          return x && (x.laji === 'parit' || x.tehtava === 'parit');
+        });
+      });
+    vaite(!paritKalenterissa || paritMitattu,
+          'luukun 17 pareja ei mitattu kertaakaan');
+    vaite(paritKalenterissa || !!window.TEHTAVAT.parit,
+          'pari-tehtävä hävisi sekä kalenterista että koodista');
+    vaite(viivatMitattu, 'luukun 14 viivoja ei mitattu kertaakaan');
     vaite(sienetMitattu, 'luukun 9 sieniä ei mitattu kertaakaan');
     vaite(sienetVaiheetMitattu,
           'luukun 9 kahta sienivaihetta ei mitattu kertaakaan — '
@@ -4872,6 +4888,7 @@ function koeAjo() {
   var rekiMitattu = false;
   var tilausMitattu = false;
   var paritMitattu = false;
+  var viivatMitattu = false;
   var sienetMitattu = false;
   /* ⚠️ LUUKULLA 9 ON KAKSI LIPPUA, VAIKKA TEHTAVA ON YKSI. `sienetMitattu`
      nousee jo kysymyksesta, ja kun se 7.12.2026 oli ainoa lippu, koko
@@ -6589,6 +6606,106 @@ function koeAjo() {
         if (kohde) { kohde.querySelector('.pizza__alusta').click(); tehty = true; }
       }
     }
+    /* ---- luukku 14: viivat seinassa (P111) ----
+       Kolme kierrosta: ylin rivi 10, keskimmainen 17, koko seina 50.
+       ⚠️ KAVELIJA VASTAA ENSIN VAARIN kierroksella 1, koska oikea ajo ei
+       kay niissa tiloissa, joita P111 kohta 4 vaatii: nappi pois
+       kaytosta, palaute ILMAN oikeaa lukua, ja Poksin apu kolmannesta
+       vaarasta. Ilman tahta ne olisivat vartioimattomia. */
+    else if (sisus.querySelector('.viivat')) {
+      viivatMitattu = true;
+      var vNapit = function () {
+        return Array.prototype.slice.call(
+          sisus.querySelectorAll('.viivat__nappi'));
+      };
+      var vLuku = function (n) {
+        return vNapit().filter(function (b) {
+          return b.textContent.trim() === String(n);
+        })[0];
+      };
+      var vPalaute = function () {
+        var el = sisus.querySelector('.viivat__kupla');
+        return el ? (el.textContent || '').trim() : '';
+      };
+      var vVaihe = nyky.viivatVaihe || 0;
+      var OIKEA = [10, 17, 50];
+      var VAARA = [8, 15, 40];
+
+      if (vVaihe === 0) {
+        vaite(vNapit().length === 3,
+              'luukku ' + paiva + ': numeronappeja on ' + vNapit().length
+              + ' eika kolme');
+        vaite(!!sisus.querySelector('.viivat__seina'),
+              'luukku ' + paiva + ': seinakuva puuttuu');
+        vaite(sisus.querySelectorAll('.viivat__rivi--himmea').length === 2,
+              'luukku ' + paiva + ': kysytyn rivin lisaksi ei himmenneta '
+              + 'kahta muuta');
+        vaite(sisus.querySelectorAll('.viivat__rivi--valittu').length === 1,
+              'luukku ' + paiva + ': kysyttya rivia ei korosteta');
+        vaite(!vPalaute(),
+              'luukku ' + paiva + ': palautetta ennen ensimmaista vastausta');
+        nyky.viivatVaihe = 1;
+        nyky.viivatVaaria = 0;
+        vLuku(VAARA[0]).click();
+        tehty = true;
+      }
+      else if (vVaihe === 1) {
+        var vaaraNappi = vLuku(VAARA[0]);
+        vaite(!!vaaraNappi && vaaraNappi.disabled,
+              'luukku ' + paiva + ': vaara vastaus jai painettavaksi');
+        vaite(vPalaute().indexOf('10') < 0,
+              'luukku ' + paiva + ': palaute kertoo oikean luvun');
+        vaite(!!vPalaute(),
+              'luukku ' + paiva + ': vaarasta vastauksesta ei tullut '
+              + 'palautetta');
+        vaite(!sisus.querySelector('.viivat__luku--nakyy'),
+              'luukku ' + paiva + ': luku jai nakyviin vaarasta vastauksesta');
+        nyky.viivatVaaria = 1;
+        nyky.viivatVaihe = 2;
+        vLuku(12).click();
+        tehty = true;
+      }
+      else if (vVaihe === 2) {
+        nyky.viivatVaihe = 3;
+        /* Kolmas vaara samalla kierroksella: Poksin apu (P111 kohta 4). */
+        var jaljella = vNapit().filter(function (b) { return !b.disabled; });
+        vaite(jaljella.length === 1,
+              'luukku ' + paiva + ': kahden vaaran jalkeen avoimia nappeja '
+              + 'on ' + jaljella.length + ' eika yksi');
+        nyky.viivatApuEnnen = vPalaute();
+        vLuku(OIKEA[0]).click();
+        tehty = true;
+      }
+      else if (vVaihe === 3) {
+        vaite(sisus.querySelectorAll('.viivat__luku--nakyy').length === 1,
+              'luukku ' + paiva + ': oikea luku ei jaanyt lankun viereen');
+        vaite(vNapit().length === 3 && vNapit().every(function (b) {
+          return !b.disabled;
+        }), 'luukku ' + paiva + ': toinen kierros alkoi lukituilla napeilla');
+        nyky.viivatVaihe = 4;
+        vLuku(OIKEA[1]).click();
+        tehty = true;
+      }
+      else if (vVaihe === 4) {
+        vaite(sisus.querySelectorAll('.viivat__luku--nakyy').length === 2,
+              'luukku ' + paiva + ': toisen kierroksen luku ei jaanyt nakyviin');
+        /* Kierroksella 3 kysytaan koko seinaa: mitaan ei himmenneta. */
+        vaite(!sisus.querySelector('.viivat__rivi--himmea'),
+              'luukku ' + paiva + ': kolmannella kierroksella himmennetaan '
+              + 'yha, vaikka kysymys koskee koko seinaa');
+        nyky.viivatVaihe = 5;
+        vLuku(OIKEA[2]).click();
+        tehty = true;
+      }
+      else if (vVaihe === 5) {
+        vaite(sisus.querySelectorAll('.viivat__luku--nakyy').length === 3,
+              'luukku ' + paiva + ': kolmas luku ei jaanyt nakyviin');
+        vaite(!sisus.querySelector('.viivat__nappi'),
+              'luukku ' + paiva + ': numeronapit jaivat tehtavan jalkeen');
+        nyky.viivatVaihe = 6;
+        tehty = false;
+      }
+    }
     else if (sisus.querySelector('.parit')) {
       /* Luukku 17: kaksi täytettä, monta pizzaa.
 
@@ -7653,12 +7770,13 @@ function koeAjo() {
           }
           tehty = true;
         } else {
-          /* ⚠️ «ALOITAN ALUSTA», EI «TÖRMÄYS»: repliikki kertoo mitä
-             tapahtui (Marko 12.12. klo 21.42). */
-          vaite((sisus.innerText || '').indexOf('ALOITAN ALUSTA') >= 0,
+          /* 🎤 RUUTUTEKSTI = NAUHA (P113 kohta 4). «LIUKASTUIN. PALAAN
+             ALKUUN.» on `tehtava-13-liukas`in sanat; jos teksti ajautuu
+             siitä, lapsi kuulee yhden lauseen ja lukee toisen. */
+          vaite((sisus.innerText || '').indexOf('PALAAN ALKUUN') >= 0,
                 'luukku ' + paiva + ': robotti ei pysähtynyt esteeseen');
           vaite((sisus.innerText || '').indexOf('LIUKASTUIN') >= 0,
-                'luukku ' + paiva + ': repliikki ei kerro, mitä tapahtui');
+                'luukku ' + paiva + ': repliikki ei vastaa äänitettä');
           vaite((nyky.ohjIskuKoko || 0) >= 1.4,
                 'luukku ' + paiva + ': törmäyskuva ei suurentunut (laatan '
                 + Math.round((nyky.ohjIskuKoko || 0) * 100) + ' %)');

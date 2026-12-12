@@ -1106,11 +1106,11 @@ window.TARINA = {
       "maali": "sydän seinässä",
       "tayttyi": "Listaan mahtuu kuusi käskyä.",
       "tyhjaLista": "Lisää ensin käskyjä.",
-      "loppui": "– KÄSKYT LOPPUIVAT. EN OLE VIELÄ PERILLÄ.",
+      "loppui": "– OHJEET LOPPUI KESKEN. PALAAN ALKUUN.",
       "perilla": "– PERILLÄ. SYDÄN LÖYTYI.",
-      "liukastui": "– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.",
-      "jaatyi": "– BRRR! SAVU JÄÄDYTTI MINUT. ALOITAN ALUSTA.",
-      "seina": "– OHO! TÖRMÄSIN SEINÄÄN. ALOITAN ALUSTA."
+      "liukastui": "– LIUKASTUIN. PALAAN ALKUUN.",
+      "jaatyi": "– TÖRMÄYS. PALAAN ALKUUN.",
+      "seina": "– TÖRMÄYS. PALAAN ALKUUN."
      },
      "apuTeksti": "Poksi: Katso! Ensin neljä askelta ylös.",
      "kuittaus": "Ohjasit P1-ZZ4:n sydämelle.",
@@ -1143,68 +1143,53 @@ window.TARINA = {
      "html": "<p>Pahvi istui vanhassa keinutuolissa.</p><p>Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.</p><p>Se oli suurempi kuin Basso oli kuvitellut, ja sen kulmat olivat kurtussa kuin vanhassa kirjassa.</p><p>Se näytti siltä, ettei ollut hymyillyt vuosiin.</p><p>– Tulitteko tekin kysymään, olenko syönyt jonkun pizzan? Pahvi murahti.</p><p>Basso vilkaisi Poksia.</p><p>– Me tulimme kysymään joulupizzan reseptistä.</p><p>Poksi huomasi Pahvin kyljessä vanhan, haalistuneen punaisen jäljen.</p><p>– Reseptistä? Pahvi tuhahti. – Kaikki tulevat tänne vain hakemaan jotain itselleen.</p><p>Pahvi työnsi pöydälle vanhan pizzan, joka oli leikattu seitsemään palaan. Pöydän kulmassa oli myös pölyinen, tyhjä lautanen.</p><p>– Tässä on seitsemän palaa. Teitä on kaksi. Jakakaa ne. Sitten saatte mennä.</p><p>Pahvi tiesi, miten tässä kävisi. Kaikki riitelivät aina siitä, kuka sai eniten.</p>"
     },
     {
-     "ohje": "Järjestä kuvat vanhimmasta uusimpaan.",
-     "ohjeLoyda": "Etsi jokaisesta kuvasta sama pieni yksityiskohta.",
-     "aika1kuva": "door_14_kuva_1",
-     "aika2kuva": "door_14_kuva_2",
-     "aika3kuva": "door_14_kuva_3",
-     "aika4kuva": "door_14_kuva_4",
-     "paat": {
-      "vanhin": "vanhin",
-      "uusin": "uusin"
-     },
-     "kuvat": [
+     "ohje": "Pahvi on vetänyt seinään viivan joka päivä.",
+     "seinakuva": "luukku-14-seina.webp",
+     "x1": 6,
+     "x2": 92,
+     "rivit": [
       {
-       "ika": 1,
-       "teksti": "Laatikko, jonka sydän on kirkkaan punainen",
-       "kulma": {
-        "x": 0.78,
-        "y": 0.22
-       }
+       "kysymys": "Montako viivaa on ylimmässä rivissä?",
+       "ya": 5.7,
+       "yb": 20.0,
+       "vastaus": 10,
+       "vaihtoehdot": [
+        8,
+        10,
+        12
+       ]
       },
       {
-       "ika": 2,
-       "teksti": "Laatikko, jonka sydän on hieman kulunut",
-       "kulma": {
-        "x": 0.24,
-        "y": 0.3
-       }
+       "kysymys": "Montako viivaa on keskimmäisessä rivissä?",
+       "ya": 34.6,
+       "yb": 49.3,
+       "vastaus": 17,
+       "vaihtoehdot": [
+        15,
+        17,
+        21
+       ]
       },
       {
-       "ika": 3,
-       "teksti": "Laatikko, jonka sydämestä on jäljellä puolet",
-       "kulma": {
-        "x": 0.7,
-        "y": 0.74
-       }
-      },
-      {
-       "ika": 4,
-       "teksti": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
-       "kulma": {
-        "x": 0.3,
-        "y": 0.8
-       }
+       "kysymys": "Montako viivaa koko seinässä on?",
+       "ya": 64.3,
+       "yb": 79.1,
+       "vastaus": 50,
+       "vaihtoehdot": [
+        40,
+        50,
+        60
+       ],
+       "kaikki": true
       }
      ],
+     "apuKun": 3,
      "sanat": {
-      "kulma": "Pieni vino pahvikulma",
-      "tulossa": "kuva tulossa"
+      "vaara": "Ei ihan. Laske uudelleen.",
+      "apu": "Poksi: Laske nipuittain: viisi, kymmenen…",
+      "valmis": "Viisikymmentä viivaa."
      },
-     "apu": "Mistä järjestyksen näkee?",
-     "apuTeksti": "Katso sydäntä ja pahvin reunoja. Mitä kuluneempi laatikko on, sitä myöhemmin kuva on otettu.",
-     "apuLoyda": "Mitä etsin?",
-     "apuLoydaTeksti": "Jokaisessa kuvassa on pieni pahvikulma, joka on taittunut vinoon. Se on eri paikassa joka kuvassa.",
-     "vastaukset": {
-      "alku": "Poksi levitti kuvat pöydälle.",
-      "paikalleen": "Kuva jäi paikalleen.",
-      "palasi": "Kuva palasi takaisin.",
-      "jarjestyksessa": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet.",
-      "kulmaLoytyi": "Sama kulma tässäkin.",
-      "kaikkiLoytyi": "Joka kuvassa sama vino kulma."
-     },
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "valokuvat",
+     "tehtava": "viivat",
      "laji": "vuoro"
     },
     {
@@ -1274,6 +1259,91 @@ window.TARINA = {
      "html": "<p>Pahvi nousi keinutuolistaan ja avasi pienen laatikon.</p><p>Sen sisältä se otti esiin tutun paperikäärön.</p><p>Basso tunnisti sen heti.</p><p>– JOULUPIZZAN RESEPTI!</p><p>Pahvi nyökkäsi.</p><p>– Sinä siis veit sen! Basso huudahti.</p><p>– Pelastin sen.</p><p>Pahvi kertoi nähneensä, kuinka tehtaan väki oli alkanut riidellä joulupizzan reseptistä. Joku halusi myydä sen. Toinen halusi lukita sen kassakaappiin. Kolmas oli jo repäissyt sen kulmasta palan tehdäkseen itselleen täytevaraston omistuslapun.</p><p>Pahvi oli vienyt reseptin turvaan.</p><p>– Yritin kertoa muille, mitä oli tapahtumassa. Kukaan ei kuunnellut. Lopulta he alkoivat pelätä minua.</p><p>– Entä ne jäljet? Basso kysyi. – Miksi niitä tuli aina kaksi kertaa enemmän?</p><p>– Halusin, että minut löytää joku, joka ajattelee eikä vain usko huhuja, Pahvi sanoi.</p><p>Pahvi levitti käärön pöydälle.</p><p>Se oli revennyt useasta kohdasta.</p><p>– Autatko? Basso kysyi. – Minun käpäläni ovat liian jauhoiset.</p>"
     },
     {
+     "ohje": "Järjestä kuvat vanhimmasta uusimpaan.",
+     "ohjeLoyda": "Etsi jokaisesta kuvasta sama pieni yksityiskohta.",
+     "aika1kuva": "door_14_kuva_1",
+     "aika2kuva": "door_14_kuva_2",
+     "aika3kuva": "door_14_kuva_3",
+     "aika4kuva": "door_14_kuva_4",
+     "paat": {
+      "vanhin": "vanhin",
+      "uusin": "uusin"
+     },
+     "kuvat": [
+      {
+       "ika": 1,
+       "teksti": "Laatikko, jonka sydän on kirkkaan punainen",
+       "kulma": {
+        "x": 0.78,
+        "y": 0.22
+       }
+      },
+      {
+       "ika": 2,
+       "teksti": "Laatikko, jonka sydän on hieman kulunut",
+       "kulma": {
+        "x": 0.24,
+        "y": 0.3
+       }
+      },
+      {
+       "ika": 3,
+       "teksti": "Laatikko, jonka sydämestä on jäljellä puolet",
+       "kulma": {
+        "x": 0.7,
+        "y": 0.74
+       }
+      },
+      {
+       "ika": 4,
+       "teksti": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
+       "kulma": {
+        "x": 0.3,
+        "y": 0.8
+       }
+      }
+     ],
+     "sanat": {
+      "kulma": "Pieni vino pahvikulma",
+      "tulossa": "kuva tulossa"
+     },
+     "apu": "Mistä järjestyksen näkee?",
+     "apuTeksti": "Katso sydäntä ja pahvin reunoja. Mitä kuluneempi laatikko on, sitä myöhemmin kuva on otettu.",
+     "apuLoyda": "Mitä etsin?",
+     "apuLoydaTeksti": "Jokaisessa kuvassa on pieni pahvikulma, joka on taittunut vinoon. Se on eri paikassa joka kuvassa.",
+     "vastaukset": {
+      "alku": "Poksi levitti kuvat pöydälle.",
+      "paikalleen": "Kuva jäi paikalleen.",
+      "palasi": "Kuva palasi takaisin.",
+      "jarjestyksessa": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet.",
+      "kulmaLoytyi": "Sama kulma tässäkin.",
+      "kaikkiLoytyi": "Joka kuvassa sama vino kulma."
+     },
+     "kuittaus": "Tarina jatkuu.",
+     "tehtava": "valokuvat",
+     "laji": "vuoro"
+    },
+    {
+     "laji": "tarina",
+     "html": "<p>Vähitellen teksti alkoi hahmottua.</p><p>Basso kummastui.</p><p>– Tässä ei lue yhtäkään täytettä!</p>"
+    }
+   ]
+  },
+  {
+   "paiva": 17,
+   "otsikko": "Joulupizzan oikea resepti",
+   "osa": "OSA III – PAHVIN SALAISUUS",
+   "kuva": "luukku-17.webp",
+   "kuvaJalkeen": null,
+   "kyltti": null,
+   "muutos": "haivytys",
+   "varapolku": false,
+   "osat": [
+    {
+     "laji": "tarina",
+     "html": "<p>Basso luki reseptin ääneen.</p><h3>Joulupizzan resepti</h3><p><em>Kuuntele, mitä toinen toivoo.</em></p><p><em>Anna jotakin omastasi.</em></p><p><em>Tehkää yhdessä sellaista, mihin ette yksin pysty.</em></p><p><em>Jakakaa ilo.</em></p><p>Basso käänsi paperin ympäri.</p><p>– Missä paistoaika on?</p><p>Ei missään.</p><p>– Entä juuston määrä?</p><p>Ei missään.</p><p>– Edes vähän ananasta?</p><p>Ei.</p><p>Pahvi naurahti niin, että sen kansi narahti.</p><p>– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä. Eikä sitä oikeastaan kuulu säilyttää kaapissa.</p><p>Poksi hymyili.</p><p>– Ehkä tämän reseptin avulla voi valmistaa minkä tahansa toivepizzan.</p><p>Pahvi nyökkäsi.</p><p>– Jokaisen lempipizza voi olla erilainen. Mutta niiden kaikkien valmistamiseen tarvitaan samaa joulun reseptiä.</p><p>Basso mietti kymmentä täytettä.</p><p>Jos pizzalle sai valita kaksi erilaista täytettä, kuinka monta erilaista pizzaa niistä voisi syntyä?</p>"
+    },
+    {
      "ohje": "Kokoa resepti.",
      "reseptikuva": "door_16_resepti",
      "palat": [
@@ -1308,38 +1378,6 @@ window.TARINA = {
      },
      "kuittaus": "Tarina jatkuu.",
      "tehtava": "resepti",
-     "laji": "vuoro"
-    },
-    {
-     "laji": "tarina",
-     "html": "<p>Vähitellen teksti alkoi hahmottua.</p><p>Basso kummastui.</p><p>– Tässä ei lue yhtäkään täytettä!</p>"
-    }
-   ]
-  },
-  {
-   "paiva": 17,
-   "otsikko": "Joulupizzan oikea resepti",
-   "osa": "OSA III – PAHVIN SALAISUUS",
-   "kuva": "luukku-17.webp",
-   "kuvaJalkeen": null,
-   "kyltti": null,
-   "muutos": "haivytys",
-   "varapolku": false,
-   "osat": [
-    {
-     "laji": "tarina",
-     "html": "<p>Basso luki reseptin ääneen.</p><h3>Joulupizzan resepti</h3><p><em>Kuuntele, mitä toinen toivoo.</em></p><p><em>Anna jotakin omastasi.</em></p><p><em>Tehkää yhdessä sellaista, mihin ette yksin pysty.</em></p><p><em>Jakakaa ilo.</em></p><p>Basso käänsi paperin ympäri.</p><p>– Missä paistoaika on?</p><p>Ei missään.</p><p>– Entä juuston määrä?</p><p>Ei missään.</p><p>– Edes vähän ananasta?</p><p>Ei.</p><p>Pahvi naurahti niin, että sen kansi narahti.</p><p>– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä. Eikä sitä oikeastaan kuulu säilyttää kaapissa.</p><p>Poksi hymyili.</p><p>– Ehkä tämän reseptin avulla voi valmistaa minkä tahansa toivepizzan.</p><p>Pahvi nyökkäsi.</p><p>– Jokaisen lempipizza voi olla erilainen. Mutta niiden kaikkien valmistamiseen tarvitaan samaa joulun reseptiä.</p><p>Basso mietti kymmentä täytettä.</p><p>Jos pizzalle sai valita kaksi erilaista täytettä, kuinka monta erilaista pizzaa niistä voisi syntyä?</p>"
-    },
-    {
-     "ohje": "Kokeile, millaisia kahden täytteen pizzoja saat.",
-     "ohjeEnsin": "Valitse kaksi erilaista täytettä.",
-     "ohjeToinen": "Valitse toinen täyte.",
-     "uusi": "Uusi pari valmis. Kokeile seuraavaa.",
-     "jo": "Tämä pari on jo tehty. Kokeile toista.",
-     "teko": "Kokeilit erilaisia pareja.",
-     "kuittaus": "Kokeilit, millaisia kahden täytteen pizzoja syntyy.",
-     "kuittausApu": "Poksi kokeili pareja.",
-     "tehtava": "parit",
      "laji": "vuoro"
     },
     {

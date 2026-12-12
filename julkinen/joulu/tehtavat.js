@@ -5241,7 +5241,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     if (ohi) return;
     if (i >= ohjelma.length) {
       kehys.classList.remove('ohjelmointi--ajossa');
-      epaonnistui(s.loppui || '– KÄSKYT LOPPUIVAT. EN OLE VIELÄ PERILLÄ.',
+      epaonnistui(s.loppui || '– OHJEET LOPPUI KESKEN. PALAAN ALKUUN.',
                   'kesken');
       return;
     }
@@ -5249,16 +5249,16 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     if (s2 >= ohjelma[i][1]) { aAskel(i + 1, 0); return; }
     var d = SUUNNAT[ohjelma[i][0]];
     var x = nyt[0] + d[0], y = nyt[1] + d[1];
-    /* ⚠️ REPLIIKKI KERTOO, MITÄ TAPAHTUI — EI ETTÄ «TÖRMÄYS».
-       Marko 12.12. klo 21.42: teksti oli kömpelö, ja kuvasta ei ehdi
-       hoksata mitä tapahtui. Siksi jää ja savu sanovat eri asian, kuten
-       kuvatkin: `-liukas` ja `-jaassa`. 🎤 Äänitteitä on silloin kaksi
-       (`tehtava-13-liukastui`, `tehtava-13-jaatyi`); jos vain
-       `tehtava-13-tormays` on nauhalla, se soi molemmissa. */
+    /* 🎤 RUUTUTEKSTI ON SE, MITÄ NAUHALLA SANOTAAN (P113 kohta 4).
+       Marko äänitti kolme repliikkiä, ja teksti seuraa niitä — ei toisin
+       päin: tekstin muuttaminen on ilmaista, uudelleenäänitys ei.
+       ⚠️ Jää ja savu sanovat siis saman, vaikka KUVAT ovat eri: kuva
+       kertoo mitä tapahtui, teksti on se mitä robotti sanoo. ⛔ Älä
+       kirjoita tähän omaa sanamuotoa — silloin lapsi kuulee yhden
+       lauseen ja lukee toisen (P99:n vika luukussa 12). */
     if (x < 0 || y < 0 || x >= SARAKKEITA || y >= RIVEJA) {
       kehys.classList.remove('ohjelmointi--ajossa');
-      epaonnistui(s.seina || '– OHO! TÖRMÄSIN SEINÄÄN. ALOITAN ALUSTA.',
-                  'tormays');
+      epaonnistui(s.seina || '– TÖRMÄYS. PALAAN ALKUUN.', 'tormays');
       return;
     }
     var merkki = KARTTA[y][x];
@@ -5272,8 +5272,8 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
       robo.classList.add('ohjelmointi__robo--isku');
       kehys.classList.remove('ohjelmointi--ajossa');
       epaonnistui(merkki === 'J'
-        ? (s.liukastui || '– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.')
-        : (s.jaatyi || '– BRRR! SAVU JÄÄDYTTI MINUT. ALOITAN ALUSTA.'),
+        ? (s.liukastui || '– LIUKASTUIN. PALAAN ALKUUN.')
+        : (s.jaatyi || '– TÖRMÄYS. PALAAN ALKUUN.'),
         merkki === 'J' ? 'liukas' : 'tormays');
       return;
     }
@@ -5309,6 +5309,129 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   /* «Ohita tehtävä» ilmestyy korttiin vasta tämän jälkeen: yksi mittaus
      lisää, kun se on paikallaan (P110 kohta 2). */
   setTimeout(sovitaPian, 300);
+};
+
+/* ------------------------------------------------- 14 · viivat seinässä
+   P111 (Marko 12.12.2026). Pahvi on vetänyt seinään viivan joka päivä, ja
+   lapsi laskee ne nipuittain.
+
+   ⛔ CODE EI PIIRRÄ VIIVOJA. Ne ovat kuvassa `luukku-14-seina.webp`, johon
+   koordinaattori kokosi ChatGPT:n liitukuvat. 📐 Tarkistin määrät kuvasta
+   pikseleinä enkä listalta: pystyviivoja 8 · 14 · 19 P111:n antamilta
+   lankkualueilta — ja se vahvistaa luvut, koska sarakeprojektio ei näe
+   nipun POIKKIVIIVAA: 8 = 2x4, 14 = 3x4+2, 19 = 4x4+3, eli 10 · 17 · 23
+   ja yhteensä 50.
+
+   ⚠️ KYSYTTY RIVI KOROSTETAAN, MUUT HIMMENNETÄÄN — paitsi kierroksella 3,
+   jolla kysytään koko seinää. Himmennys on vastaus siihen, mitä lapsi
+   etsii: ilman sitä kolme riviä näyttää yhdeltä viivamereltä.
+
+   ⛔ Ei emojeita eikä emojina piirtyviä merkkejä (P110).
+   🎤 Ei tehtäväääniä (P112): Poksin apu on kupla, ei nauha. */
+TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
+  var RIVIT = o.rivit || [];
+  var X1 = typeof o.x1 === 'number' ? o.x1 : 6;
+  var X2 = typeof o.x2 === 'number' ? o.x2 : 92;
+  var APU_KUN = o.apuKun || 3;
+  var s = o.sanat || {};
+
+  var kehys = e('div', 'viivat');
+  paikka.appendChild(kehys);
+  var kortti = kehys.closest('.vuoro');
+  if (kortti) kortti.classList.add('vuoro--viivat');
+
+  var lauta = e('div', 'viivat__lauta');
+  kehys.appendChild(lauta);
+  var seina = document.createElement('img');
+  seina.className = 'viivat__seina';
+  seina.alt = '';
+  seina.src = 'kuvat/' + (o.seinakuva || 'luukku-14-seina') + '.webp';
+  lauta.appendChild(seina);
+
+  /* Yksi kerros per lankku: sama elementti on sekä kehys että himmennys,
+     jotta ne eivät voi joutua eri kohtiin. */
+  var kerrokset = RIVIT.map(function (r) {
+    var el = e('div', 'viivat__rivi');
+    el.style.left = X1 + '%';
+    el.style.width = (X2 - X1) + '%';
+    el.style.top = r.ya + '%';
+    el.style.height = (r.yb - r.ya) + '%';
+    lauta.appendChild(el);
+    return el;
+  });
+  var luvut = RIVIT.map(function (r) {
+    var el = e('span', 'viivat__luku');
+    el.style.left = (X2 - 14) + '%';
+    el.style.top = (r.yb + 0.8) + '%';
+    lauta.appendChild(el);
+    return el;
+  });
+
+  var kupla = e('div', 'viivat__kupla');
+  var palaute = palauteKentta(kupla);
+  lauta.appendChild(kupla);
+
+  var kysymys = e('p', 'viivat__kysymys');
+  kehys.appendChild(kysymys);
+  var napit = e('div', 'viivat__napit');
+  kehys.appendChild(napit);
+
+  var kierros = 0;
+  var vaaria = 0;
+  var ohi = false;
+
+  function piirra() {
+    var r = RIVIT[kierros];
+    if (!r) return;
+    kysymys.textContent = r.kysymys || '';
+    kerrokset.forEach(function (el, i) {
+      el.classList.toggle('viivat__rivi--valittu', !r.kaikki && i === kierros);
+      el.classList.toggle('viivat__rivi--himmea', !r.kaikki && i !== kierros);
+    });
+    napit.innerHTML = '';
+    (r.vaihtoehdot || []).forEach(function (n) {
+      var b = e('button', 'viivat__nappi');
+      b.type = 'button';
+      b.textContent = String(n);
+      b.addEventListener('click', function () { vastaa(n, b); });
+      napit.appendChild(b);
+    });
+  }
+
+  function vastaa(n, nappi) {
+    var r = RIVIT[kierros];
+    if (ohi || !r || nappi.disabled) return;
+    kerro(palaute, '');
+    if (n !== r.vastaus) {
+      /* ⛔ EI OIKEAA VASTAUSTA PALAUTTEESEEN (P111 kohta 4): tehtävä on
+         laskeminen, ja luvun kertominen tekee siitä napin painamisen. */
+      vaaria += 1;
+      nappi.disabled = true;
+      kerro(palaute, s.vaara || 'Ei ihan. Laske uudelleen.');
+      if (vaaria >= APU_KUN) {
+        kerro(palaute, s.apu || 'Poksi: Laske nipuittain: viisi, kymmenen…');
+      }
+      return;
+    }
+    luvut[kierros].textContent = String(r.vastaus);
+    luvut[kierros].classList.add('viivat__luku--nakyy');
+    kierros += 1;
+    vaaria = 0;
+    if (kierros >= RIVIT.length) {
+      ohi = true;
+      kerrokset.forEach(function (el) {
+        el.classList.remove('viivat__rivi--valittu', 'viivat__rivi--himmea');
+      });
+      kysymys.textContent = '';
+      napit.innerHTML = '';
+      kerro(palaute, s.valmis || 'Viisikymmentä viivaa.', true);
+      lopeta(paikka, valmis);
+      return;
+    }
+    piirra();
+  }
+
+  piirra();
 };
 
 /* ----------------------------------------------- 15 · palat ystäville

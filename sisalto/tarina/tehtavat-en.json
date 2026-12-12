@@ -761,7 +761,7 @@
    "en": ""
   },
   "luukut.13.0.sanat.loppui": {
-   "fi": "– KÄSKYT LOPPUIVAT. EN OLE VIELÄ PERILLÄ.",
+   "fi": "– OHJEET LOPPUI KESKEN. PALAAN ALKUUN.",
    "en": ""
   },
   "luukut.13.0.sanat.perilla": {
@@ -769,15 +769,15 @@
    "en": ""
   },
   "luukut.13.0.sanat.liukastui": {
-   "fi": "– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.",
+   "fi": "– LIUKASTUIN. PALAAN ALKUUN.",
    "en": ""
   },
   "luukut.13.0.sanat.jaatyi": {
-   "fi": "– BRRR! SAVU JÄÄDYTTI MINUT. ALOITAN ALUSTA.",
+   "fi": "– TÖRMÄYS. PALAAN ALKUUN.",
    "en": ""
   },
   "luukut.13.0.sanat.seina": {
-   "fi": "– OHO! TÖRMÄSIN SEINÄÄN. ALOITAN ALUSTA.",
+   "fi": "– TÖRMÄYS. PALAAN ALKUUN.",
    "en": ""
   },
   "luukut.13.0.apuTeksti": {
@@ -793,63 +793,19 @@
    "en": ""
   },
   "luukut.14.0.ohje": {
-   "fi": "Järjestä kuvat vanhimmasta uusimpaan.",
+   "fi": "Pahvi on vetänyt seinään viivan joka päivä.",
    "en": ""
   },
-  "luukut.14.0.kuvat.0.teksti": {
-   "fi": "Laatikko, jonka sydän on kirkkaan punainen",
+  "luukut.14.0.sanat.vaara": {
+   "fi": "Ei ihan. Laske uudelleen.",
    "en": ""
   },
-  "luukut.14.0.kuvat.1.teksti": {
-   "fi": "Laatikko, jonka sydän on hieman kulunut",
+  "luukut.14.0.sanat.apu": {
+   "fi": "Poksi: Laske nipuittain: viisi, kymmenen…",
    "en": ""
   },
-  "luukut.14.0.kuvat.2.teksti": {
-   "fi": "Laatikko, jonka sydämestä on jäljellä puolet",
-   "en": ""
-  },
-  "luukut.14.0.kuvat.3.teksti": {
-   "fi": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
-   "en": ""
-  },
-  "luukut.14.0.sanat.kulma": {
-   "fi": "Pieni vino pahvikulma",
-   "en": ""
-  },
-  "luukut.14.0.sanat.tulossa": {
-   "fi": "kuva tulossa",
-   "en": ""
-  },
-  "luukut.14.0.apuTeksti": {
-   "fi": "Katso sydäntä ja pahvin reunoja. Mitä kuluneempi laatikko on, sitä myöhemmin kuva on otettu.",
-   "en": ""
-  },
-  "luukut.14.0.vastaukset.alku": {
-   "fi": "Poksi levitti kuvat pöydälle.",
-   "en": ""
-  },
-  "luukut.14.0.vastaukset.paikalleen": {
-   "fi": "Kuva jäi paikalleen.",
-   "en": ""
-  },
-  "luukut.14.0.vastaukset.palasi": {
-   "fi": "Kuva palasi takaisin.",
-   "en": ""
-  },
-  "luukut.14.0.vastaukset.jarjestyksessa": {
-   "fi": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet.",
-   "en": ""
-  },
-  "luukut.14.0.vastaukset.kulmaLoytyi": {
-   "fi": "Sama kulma tässäkin.",
-   "en": ""
-  },
-  "luukut.14.0.vastaukset.kaikkiLoytyi": {
-   "fi": "Joka kuvassa sama vino kulma.",
-   "en": ""
-  },
-  "luukut.14.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+  "luukut.14.0.sanat.valmis": {
+   "fi": "Viisikymmentä viivaa.",
    "en": ""
   },
   "luukut.15.0.ohje": {
@@ -893,55 +849,59 @@
    "en": ""
   },
   "luukut.16.0.ohje": {
-   "fi": "Kokoa resepti.",
+   "fi": "Järjestä kuvat vanhimmasta uusimpaan.",
    "en": ""
   },
-  "luukut.16.0.palat.0.nimi": {
-   "fi": "yläreuna",
+  "luukut.16.0.kuvat.0.teksti": {
+   "fi": "Laatikko, jonka sydän on kirkkaan punainen",
    "en": ""
   },
-  "luukut.16.0.palat.1.nimi": {
-   "fi": "revitty kulma",
+  "luukut.16.0.kuvat.1.teksti": {
+   "fi": "Laatikko, jonka sydän on hieman kulunut",
    "en": ""
   },
-  "luukut.16.0.palat.2.nimi": {
-   "fi": "vasen alareuna",
+  "luukut.16.0.kuvat.2.teksti": {
+   "fi": "Laatikko, jonka sydämestä on jäljellä puolet",
    "en": ""
   },
-  "luukut.16.0.palat.3.nimi": {
-   "fi": "oikea alareuna",
+  "luukut.16.0.kuvat.3.teksti": {
+   "fi": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
    "en": ""
   },
-  "luukut.16.0.sanat.kaaro": {
-   "fi": "Revennyt paperikäärö",
+  "luukut.16.0.sanat.kulma": {
+   "fi": "Pieni vino pahvikulma",
    "en": ""
   },
-  "luukut.16.0.sanat.pala": {
-   "fi": "Reseptin pala: {N}",
+  "luukut.16.0.sanat.tulossa": {
+   "fi": "kuva tulossa",
    "en": ""
   },
-  "luukut.16.0.sanat.paikka": {
-   "fi": "Paikka käärössä: {N}",
+  "luukut.16.0.apuTeksti": {
+   "fi": "Katso sydäntä ja pahvin reunoja. Mitä kuluneempi laatikko on, sitä myöhemmin kuva on otettu.",
    "en": ""
   },
   "luukut.16.0.vastaukset.alku": {
-   "fi": "Pahvi levitti käärön pöydälle.",
+   "fi": "Poksi levitti kuvat pöydälle.",
    "en": ""
   },
-  "luukut.16.0.vastaukset.valitseEnsin": {
-   "fi": "Valitse ensin pala.",
+  "luukut.16.0.vastaukset.paikalleen": {
+   "fi": "Kuva jäi paikalleen.",
    "en": ""
   },
-  "luukut.16.0.vastaukset.eiIstunut": {
-   "fi": "Pala ei istunut tähän.",
+  "luukut.16.0.vastaukset.palasi": {
+   "fi": "Kuva palasi takaisin.",
    "en": ""
   },
-  "luukut.16.0.vastaukset.istui": {
-   "fi": "Pala istui paikalleen.",
+  "luukut.16.0.vastaukset.jarjestyksessa": {
+   "fi": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet.",
    "en": ""
   },
-  "luukut.16.0.vastaukset.kaikki": {
-   "fi": "Käärö on kokonainen.",
+  "luukut.16.0.vastaukset.kulmaLoytyi": {
+   "fi": "Sama kulma tässäkin.",
+   "en": ""
+  },
+  "luukut.16.0.vastaukset.kaikkiLoytyi": {
+   "fi": "Joka kuvassa sama vino kulma.",
    "en": ""
   },
   "luukut.16.0.kuittaus": {
@@ -949,15 +909,59 @@
    "en": ""
   },
   "luukut.17.0.ohje": {
-   "fi": "Kokeile, millaisia kahden täytteen pizzoja saat.",
+   "fi": "Kokoa resepti.",
+   "en": ""
+  },
+  "luukut.17.0.palat.0.nimi": {
+   "fi": "yläreuna",
+   "en": ""
+  },
+  "luukut.17.0.palat.1.nimi": {
+   "fi": "revitty kulma",
+   "en": ""
+  },
+  "luukut.17.0.palat.2.nimi": {
+   "fi": "vasen alareuna",
+   "en": ""
+  },
+  "luukut.17.0.palat.3.nimi": {
+   "fi": "oikea alareuna",
+   "en": ""
+  },
+  "luukut.17.0.sanat.kaaro": {
+   "fi": "Revennyt paperikäärö",
+   "en": ""
+  },
+  "luukut.17.0.sanat.pala": {
+   "fi": "Reseptin pala: {N}",
+   "en": ""
+  },
+  "luukut.17.0.sanat.paikka": {
+   "fi": "Paikka käärössä: {N}",
+   "en": ""
+  },
+  "luukut.17.0.vastaukset.alku": {
+   "fi": "Pahvi levitti käärön pöydälle.",
+   "en": ""
+  },
+  "luukut.17.0.vastaukset.valitseEnsin": {
+   "fi": "Valitse ensin pala.",
+   "en": ""
+  },
+  "luukut.17.0.vastaukset.eiIstunut": {
+   "fi": "Pala ei istunut tähän.",
+   "en": ""
+  },
+  "luukut.17.0.vastaukset.istui": {
+   "fi": "Pala istui paikalleen.",
+   "en": ""
+  },
+  "luukut.17.0.vastaukset.kaikki": {
+   "fi": "Käärö on kokonainen.",
    "en": ""
   },
   "luukut.17.0.kuittaus": {
-   "fi": "Kokeilit, millaisia kahden täytteen pizzoja syntyy.",
-   "en": ""
-  },
-  "luukut.17.0.kuittausApu": {
-   "fi": "Poksi kokeili pareja.",
+   "fi": "Tarina jatkuu.",
    "en": ""
   },
   "luukut.18.0.ohje": {
