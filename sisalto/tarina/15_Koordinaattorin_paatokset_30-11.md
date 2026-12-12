@@ -1364,6 +1364,13 @@ Kun Marko on hyväksynyt, koordinaattori vie tekstit `kasikirjoitus.md`:hen ja n
 
 Marko 21.55: «Olin ajatellut, että se on se pahvi joka narisee. Ei välttämättä se keinutuoli.» Toistuva NAAAAARSK (luukut 1, 3, 12, 13, 15) on vanhan Pahvin oma narina, kun se liikahtaa. Keinutuoli saa olla huoneessa, mutta ääni ei tule siitä. Korjattu ehdotuksina luukkuihin 13, 15 ja 19 («Ensimmäistä kertaa Pahvi ei narissut»). Kuvissa ja äänissä ei muutoksia.
 
+### P106 (12.12.2026 klo 22.05): perustajan paljastus hitaammaksi (korvaa P104:n rivit 15–17)
+
+Marko 21.56–21.57: «Paljastuuko se liian aikaisin edelleen se, että Pahvi on perustaja? … Ja jotenkin liian helposti.» Paljastus jaetaan kolmeen luukkuun:
+- **15:** vain epäily. Robotti ei kerro mitään («TIEDOSTO LUKITTU», valot sammuvat). Pahvi kieltää: «Älkää naurattako», mutta lipsauttaa «minun kuviini». Poksi huomaa sen.
+- **16:** Pahvi kertoo tehtaan tarinan kolmannessa persoonassa («yksi laatikko teki sopimuksen»). Lopussa: «Se sulki robotin häkkiin ja itsensä tänne ylös.» Basso: «Tänne ylös? Siis… SINÄ?!» Pahvi kääntää selkänsä vastaamatta.
+- **17:** alussa resepti: «Minä otin sen. Te ette ansaitse sitä.» Sitten palapeli ja kieltäytyminen kuten P104:ssä.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
