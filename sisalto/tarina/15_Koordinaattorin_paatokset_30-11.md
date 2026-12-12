@@ -1459,6 +1459,17 @@ Tiedostot `julkinen/joulu/aanet/`: `luukku-13-a`, `tehtava-13-1`, `tehtava-13-to
 
 `kasikirjoitus.md`:n ja v2-kopion luukku 13 vastaa nyt äänitystä. Luukkujen 14–17 teksti synkronoidaan lukukäsikirjoituksesta erikseen, ennen kuin luukku 14 aukeaa.
 
+### P113 (13.12.2026 klo 00.05): vastaukset Coden kysymyksiin P111:stä ja P112:sta
+
+1. **Ketjun pää:** luukun 17 «parit» (kymmenestä täytteestä kahden täytteen pizzat, 45) **siirtyy luukkuun 20**. Koko ketju: 14 viivat (uusi) · 15 lautaset (seitsemän palan jako) · 16 valokuvat · 17 resepti · 20 parit. Luukut 18 ja 19 pysyvät ennallaan. Jos luukussa 20 on jo tehtävä, älä siirrä sitä, vaan kerro koordinaattorille, mitä siellä on.
+2. **Luukun 14 jälkeen-kuva:** tulee kuten luukussa 13, «Jatka»-napista eikä ajastimella. P111:n «0,9 s» oli virhe.
+3. **Järjestys:** siirrä tehtävät nyt. Luukut 14–17 eivät ole vielä auki kenellekään. Koordinaattori päivittää luukkujen 14–17 tekstit ja otsikot `kasikirjoitus.md`:hen ennen kuin luukku 14 aukeaa (14.12.).
+4. **Robotin ruututekstit äänitteen mukaisiksi** (teksti muutetaan, ei äänitetä uudelleen):
+   - liukastuminen jääpaakkuun: «LIUKASTUIN. PALAAN ALKUUN.» ja ääni `tehtava-13-liukas`
+   - savuputki ja seinä: «TÖRMÄYS. PALAAN ALKUUN.» ja ääni `tehtava-13-tormays`
+   - käskyt loppuvat: «OHJEET LOPPUI KESKEN. PALAAN ALKUUN.» ja ääni `tehtava-13-kesken`
+   Kuvat (liukas ja jäässä) pysyvät ennallaan: kuva kertoo, mitä tapahtui, ja teksti on se, mitä robotti sanoo.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
