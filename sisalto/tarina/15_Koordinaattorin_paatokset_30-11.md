@@ -1377,6 +1377,15 @@ Marko 22.05: «sen jännitteen pitää nousta aivan loppuun saakka, kunnes tapah
 - **Periaate:** luukuissa 15–21 jokin pieni asia onnistuu, mutta uhka kasvaa joka kerta. Pahvi ei muutu, resepti ei tule alas, kahden apinan säkki pysyy kiinni, ja pakkanen kiristyy. Käänne (Basson neljä palaa, Pahvi tuo reseptin, sydän syttyy) tapahtuu vasta luukussa 22. Luukut 23–24 korjaavat kaiken.
 - **Pakkasmittari jatkumona (ehdotukset lukukäsikirjoituksessa):** luukku 18 «LÄMPÖTILA NOUSEE. MUTTA EI TARPEEKSI.», luukku 19 «ULKOLÄMPÖTILA: MIINUS KAKSIKYMMENTÄ. JA LASKEE.», luukku 20 «MIINUS KOLMEKYMMENTÄ … JOS SAVU PALAA, TEHDAS JÄÄTYY KOKONAAN.», luukku 21 lyhty lepattaa ja joku kuiskaa «Riittääkö pizzoja kaikille?», luukku 22 savumyrsky.
 
+### P108 (12.12.2026 klo 22.15): Pahvi pysyy julkisesti pahana luukkuun 22 asti
+
+Marko 22.08: «Entä Pahvi? Minusta hänen pitäisi pysyä pidempään "pahana".» Pahvin julkiset pehmenemiset poistettu luukuista 16–21 (ehdotuksina):
+- **16:** «Hetken Pahvin ääni oli melkein lämmin» → «Pahvi tuhahti, kuin koko muisto olisi ollut pelkkää typeryyttä.» (Samalla «meillä» → «heillä», koska Pahvi kertoo tarinan kolmannessa persoonassa.)
+- **17:** sydänjäljen välähdys pois → «Pahvi ei edes katsonut häneen.»
+- **19:** Pahvi ei ota pizzaa: «Viekää se pois. En minä tarvitse teidän sääliänne.» Ainoa vihje jää salaiseksi: «Kukaan ei nähnyt, että vähän myöhemmin pizza oli kadonnut oven edestä.» (Kuten luukun 14 salaa pidelty pizzapala: julkisesti tyly, salaa jotain muuta.)
+- **21:** Pahvi ei auta. Reen muistaa P1-ZZ4 («MINÄ LENNÄTIN SITÄ ENNEN»), ja Pahvi kylvää epäuskoa: «Unohtakaa koko reki. … Joulu on peruttu, niin kuin kaikki sanovat.»
+- **22:** ensimmäinen julkinen muutos.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
