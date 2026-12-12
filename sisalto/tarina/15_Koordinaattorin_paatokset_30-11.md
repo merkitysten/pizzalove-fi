@@ -1403,6 +1403,19 @@ Marko 22.30: Pahvi nähdään ensin salaa: «Poksi ja Basso voisivat olla vaikka
 - **Kuvat:** entisen luukun 14 uusi päiväkuva (Pahvi keinutuolissa, pöydällä 7 palaa) on nyt luukun 15 kuva. Luukkuun 14 tehdään uusi päiväkuva (Pahvi ikkunassa kaukoputken kanssa, viivoja seinässä, Basso ja Poksi laatikoiden takana).
 - Codelle tehtävämuutokset kirjataan, kun Marko on hyväksynyt tekstit.
 
+### P110 (12.12.2026 klo 22.50): ei emojeita käyttöliittymässä; luukun 13 käynnistysnappi SVG-kuvakkeeksi
+
+Marko 22.45 iPhone-kuvakaappauksen kanssa: «Tässä Code on nyt käyttänyt emojeita, vaikka ne on nimenomaisesti kiellettyjä.»
+
+**Sääntö (pysyvä):** kalenterin näkyvässä käyttöliittymässä ei ole emojeita. Tämä koskee myös merkkejä, jotka puhelin piirtää emojina, vaikka koodissa ne ovat tavallisia symboleja: esimerkiksi ▶ (U+25B6), ◀, ⏹, ✂, ✅, ❤, ⭐. iPhone näyttää ▶:n harmaana emojilaatikkona. Kuvakkeet tehdään upotettuna SVG:nä (`fill="currentColor"`), ei merkkeinä. Koodin kommenteissa merkit saavat olla.
+
+Sallitut merkit: tavalliset nuolet ↑ ↓ ← → ja ⌫, koska ne piirtyvät tekstinä (tarkistettu kuvakaappauksesta).
+
+**Codelle, luukku 13:**
+1. `tehtavat.js` noin rivi 5016: `aja.textContent = '▶'` korvataan upotetulla SVG-kolmiolla (valkoinen vihreällä napilla, samankokoinen kuin nuolet). `aria-label` ja `title` «Käynnistä» pysyvät.
+2. «Ohita tehtävä» näkyy nyt isona kehystettynä nappina, joka leikkautuu kortin alareunaan. P101:n mukaan se on pieni tekstilinkki ohjainten alla, ja sen pitää mahtua kokonaan näkyviin 390×664- ja 360×640-ruudulla.
+3. Käy läpi muutkin näkyvät tekstit (`textContent`, `innerHTML`, CSS `content`) ja vaihda emojit ja emojina piirtyvät merkit SVG:ksi tai pois. Hakuni löysi näkyvistä teksteistä vain tämän yhden ▶:n.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
