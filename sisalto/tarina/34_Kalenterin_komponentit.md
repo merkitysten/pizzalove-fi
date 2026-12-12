@@ -48,7 +48,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
 | `12px` | 4 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
-| `13px` | 8 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
+| `13px` | 9 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
 | `14px` | 6 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
@@ -59,7 +59,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
-| `20px` | 2 | `.ohjelmointi__aja`, `.ohjelmointi__poista` |
+| `20px` | 1 | `.ohjelmointi__poista` |
 | `22px` | 1 | `.opastus h2` |
 | `24px` | 2 | `.lasku10__rivi`, `.luku10` |
 | `26px` | 1 | `.tulostusnakyma__sulje` |
@@ -140,7 +140,5 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ## 6 · Poikkeamat säännöistä
 
-⚠️ 1 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
-
-- `.ohjelmointi__aja` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+Ei poikkeamia.
 

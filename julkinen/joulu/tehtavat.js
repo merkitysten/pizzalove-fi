@@ -524,6 +524,22 @@ function lyhtyKuva(pohjaKuva, paikallaAlussa) {
            tayta: tayta, syty: syty };
 }
 
+/* ▶-KOLMIO KUVAKKEENA, EI MERKKINÄ (P110, Marko 12.12.2026). iPhone
+   piirtää U+25B6:n harmaana emojilaatikkona, joten symbolimerkki ei ole
+   kuvake. ⚠️ Sama polku on `kuvakeJatka`ssa (kalenteri.js), eikä niitä voi
+   jakaa: kalenteri.js on IIFE eikä vie funktiota ulos. Kokeiltu — suora
+   kutsu kaatoi tehtävän (`kuvakeJatka is not defined`), ja hyvä niin:
+   hiljainen varareitti olisi jättänyt napin tyhjäksi.
+   📐 Siksi kaksoiskappaleella on vartija: `joulukoe` vertaa polkuja. */
+var KOLMIO_D = 'M8.4 5.6 18 12l-9.6 6.4z';
+
+function kuvakeKolmio() {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    + '<path d="' + KOLMIO_D + '" fill="currentColor"'
+    + ' stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+    + '</svg>';
+}
+
 var TEHTAVAT = {};
 
 /* ---------------------------------------------- kertomus (ei vielä omaa tekoa) */
@@ -5007,13 +5023,16 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   listarivi.appendChild(poista);
   var aja = e('button', 'ohjelmointi__nappi ohjelmointi__aja');
   aja.type = 'button';
-  /* ▶ EIKÄ «Käynnistä». Marko 12.12. klo 22.12: teksti ei näkynyt
-     kokonaan. 📐 Syy on mitta: sana vaatii 360 px:n ruudulla enemmän kuin
-     viidennes rivistä, joten se joko leikkautuu tai kutistaa nuolet.
-     Symboli mahtuu nuolen kokoiseen nappiin, ja merkitys luetaan
-     `aria-label`ista eikä arvata. ⛔ Älä palauta tekstiä rinnalle: silloin
-     ollaan samassa tilanteessa yhtä merkkiä leveämpänä. */
-  aja.textContent = '▶';
+  /* KUVAKE EIKÄ «Käynnistä» — eikä ▶-merkki (P110, Marko 12.12. klo
+     22.45: «Tässä Code on nyt käyttänyt emojeita, vaikka ne on
+     nimenomaisesti kiellettyjä»). iPhone piirtää U+25B6:n harmaana
+     emojilaatikkona, vaikka koodissa se on tavallinen symboli.
+     📐 Sana ei mahtunut: se vaatii 360 px:n ruudulla yli viidenneksen
+     rivistä, joten se joko leikkautuu tai kutistaa nuolet.
+     ⛔ Älä kirjoita tähän omaa SVG:tä: `kuvakeJatka()` on sama kolmio,
+     jota soitin jo käyttää (kalenteri.js). Kaksi kolmiota ajautuisi
+     erilleen. Merkitys luetaan `aria-label`ista eikä arvata. */
+  aja.innerHTML = kuvakeKolmio();
   aja.setAttribute('aria-label', s.aja || 'Käynnistä');
   aja.title = s.aja || 'Käynnistä';
   aja.addEventListener('click', kaynnista);
@@ -5032,11 +5051,19 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   function sovita() {
     if (!kehys.isConnected) return;
     lauta.style.width = '';
+    /* ⚠️ MITTA ON «OHITA TEHTÄVÄ» -NAPIN POHJA, EI OHJAINTEN (P110
+       kohta 2). Tässä luki «Ohita tehtävä saa jäädä alle», ja Marko näki
+       napin leikkautuvan kortin alareunaan. Nappi lisätään korttiin
+       tehtävän JÄLKEEN, joten se voi puuttua ensimmäisellä mittauksella —
+       siksi mittaus toistetaan vielä kerran alempana. */
+    var kortti13 = kehys.closest('.vuoro');
+    var apuRivi = kortti13 && kortti13.querySelector('.vuoro__apu');
     var arkki = kehys.closest('dialog') || kehys.closest('.arkki');
     var raja = arkki ? arkki.getBoundingClientRect().bottom
                      : (window.innerHeight || 0);
     for (var kierros = 0; kierros < 5; kierros++) {
-      var pohja = ohjaimet.getBoundingClientRect().bottom;
+      var pohja = (apuRivi && apuRivi.getBoundingClientRect().height
+                   ? apuRivi : ohjaimet).getBoundingClientRect().bottom;
       var yli = pohja - raja + 4;              // 4 px pelivara
       if (yli <= 0) break;
       var nyt2 = lauta.getBoundingClientRect().width;
@@ -5292,6 +5319,9 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
      robotilla on sanottavaa (tormays, perilla). Aaniohje soi silti. */
   soitaJosOn('tehtava-13-1');
   sovitaPian();
+  /* «Ohita tehtävä» ilmestyy korttiin vasta tämän jälkeen: yksi mittaus
+     lisää, kun se on paikallaan (P110 kohta 2). */
+  setTimeout(sovitaPian, 300);
 };
 
 /* ----------------------------------------------- 15 · palat ystäville

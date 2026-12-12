@@ -7501,15 +7501,26 @@ function koeAjo() {
              oli siksi punainen matalalla ruudulla, vaikka mikään ei ollut
              rikki. Vika, jota vastaan P101 kirjoitettiin, oli lauta joka
              jätti tilaa KÄYTTÄMÄTTÄ (puolet leveydestä, ruutua jäljellä). */
+          /* ⚠️ VARA MITATAAN «OHITA TEHTÄVÄ» -NAPIN ALTA, EI OHJAINTEN
+             (P110 kohta 2). Ohjainten alla oleva tila ei ole vapaata:
+             siinä on nappi, jonka on mahduttava kokonaan. Vanha mitta
+             teki tästä väitteestä punaisen heti, kun lauta väistyi
+             napin tieltä — eli se olisi vaatinut rikkomaan P110:n. */
+          var o13Apu0 = o13Kortti.querySelector('.vuoro__apu');
+          var o13Alin = (o13Apu0 && o13Apu0.getBoundingClientRect().height
+                         ? o13Apu0 : o13Oh0).getBoundingClientRect().bottom;
           var o13Osuus = o13L.width / o13Kortti.clientWidth;
-          var o13Vara = o13Raja0 - o13Oh0.getBoundingClientRect().bottom;
+          var o13Vara = o13Raja0 - o13Alin;
           vaite(o13Osuus > 0.9 || o13Vara < 28,
                 'luukku ' + paiva + ': lauta on vain '
                 + Math.round(o13Osuus * 100) + ' % kortin leveydestä, vaikka '
                 + 'ruutua on jäljellä ' + Math.round(o13Vara) + ' px');
         }
-        /* Ohjaimet mahtuvat ruudulle ilman vieritysta (P101 kohta 6).
-           «Ohita tehtava» saa jaada alle, joten mitta on OHJAINTEN. */
+        /* Ohjaimet JA «Ohita tehtava» mahtuvat ruudulle ilman vieritysta.
+           ⚠️ Tassa luki «Ohita tehtava saa jaada alle», ja Marko naki
+           napin leikkautuvan kortin alareunaan (P110 kohta 2). Nappi on
+           tehtavan ainoa ulospaasy, jos lapsi juuttuu — leikkautuneena se
+           on yhta hyvin poissa. */
         var o13Oh = sisus.querySelector('.ohjelmointi__ohjaimet');
         var o13Arkki = sisus.closest('dialog') || sisus.closest('.arkki');
         var o13Raja = o13Arkki ? o13Arkki.getBoundingClientRect().bottom
@@ -7520,18 +7531,31 @@ function koeAjo() {
         vaite(!ruututila() || (!!o13Oh
               && o13Oh.getBoundingClientRect().bottom <= o13Raja + 1),
               'luukku ' + paiva + ': ohjaimet jäävät ruudun alle');
+        var o13Apu = o13Kortti && o13Kortti.querySelector('.vuoro__apu');
+        var o13Ohita = o13Apu && o13Apu.querySelector('.nappi');
+        vaite(!ruututila() || (!!o13Ohita
+              && o13Ohita.getBoundingClientRect().bottom <= o13Raja + 1),
+              'luukku ' + paiva + ': «Ohita tehtävä» leikkautuu kortin '
+              + 'alareunaan');
         /* ⛔ EI YLIMAARAISIA OHJERIVEJA (Marko 12.12. klo 21.17).
            Kysymysrivi nimesi sen, minka lapsi nakee napeista, ja
            aloitusrepliikki peitti seinan sydamen. Molemmat palaisivat
            huomaamatta: lisattaessa ne nayttavat avuliailta. */
         vaite(!sisus.querySelector('.ohjelmointi__kysymys'),
               'luukku ' + paiva + ': kysymysrivi palasi ohjainten ylle');
-        /* ▶-napilla on oltava nimi: symboli yksin ei kerro mitään
+        /* Käynnistysnapilla on oltava nimi: kuvake yksin ei kerro mitään
            ruudunlukijalle (Marko 12.12. klo 22.12). */
         var o13AjaN = sisus.querySelector('.ohjelmointi__aja');
         vaite(!!o13AjaN
               && !!(o13AjaN.getAttribute('aria-label') || '').trim(),
-              'luukku ' + paiva + ': ▶-napilla ei ole nimeä');
+              'luukku ' + paiva + ': käynnistysnapilla ei ole nimeä');
+        /* ⛔ EI EMOJEITA EIKA EMOJINA PIIRTYVIA MERKKEJA (P110, Marko
+           12.12. klo 22.45). iPhone piirtaa ▶:n harmaana laatikkona, eika
+           sita nae koneen selaimesta — siksi vaite on merkista, ei
+           ulkoasusta: nappi on SVG-kuvake ja sen teksti on tyhja. */
+        vaite(!!o13AjaN && !!o13AjaN.querySelector('svg')
+              && !(o13AjaN.textContent || '').trim(),
+              'luukku ' + paiva + ': käynnistysnappi on merkki eikä kuvake');
         /* 📐 NUOLET JA NUMEROT OVAT SAMAN KORKUISIA (Marko 12.12. klo
            21.35). Vaiheet jakavat saman ruudun, joten korkeampi rivi
            venyttaa matalamman — ja venyminen nakyy VAIN mittaamalla,

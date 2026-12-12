@@ -2423,7 +2423,13 @@ button,input,select,textarea{font-family:inherit}
 .vuoro--ohjelmointi .vuoro__ohje{font-size:14px;margin:0 0 2px}
 /* «Ohita tehtava» pieneksi tekstilinkiksi: se saa jaada ruudun alle
    vieritettavaksi (P101 kohta 5). */
+/* ⚠️ «Ohita tehtava» on TOISSIJAINEN NAPPI (P51), ei tekstilinkki —
+   vain pienempi tassa tehtavassa, jotta se mahtuu kokonaan nakyviin
+   (P110 kohta 2). ⛔ Ala muuta sita linkiksi: P51 kieltaa sen
+   kaikissa luukuissa. */
 .vuoro--ohjelmointi .vuoro__apu{font-size:12px;opacity:.7;margin-top:4px}
+.vuoro--ohjelmointi .vuoro__apu .nappi{min-height:36px;padding:7px 14px;
+  font-size:13px}
 .ohjelmointi__lauta{position:relative;width:100%;margin:0 auto;
   aspect-ratio:1024 / 1413;border-radius:12px;overflow:hidden}
 .ohjelmointi__lattia{position:absolute;left:0;width:100%;height:auto;
@@ -2510,7 +2516,7 @@ button,input,select,textarea{font-family:inherit}
    kokonaan»). Viisi yhta leveaa nappia. */
 .ohjelmointi__rivi--suunnat{
   grid-template-columns:repeat(5,minmax(44px,1fr))}
-.ohjelmointi__aja{font-size:20px}
+
 .ohjelmointi__rivi--luvut{grid-template-columns:repeat(6,minmax(0,1fr))}
 .ohjelmointi__poista{min-width:52px;font-size:20px}
 .ohjelmointi__nappi{font:700 19px Poppins,sans-serif;min-height:44px;
@@ -2518,7 +2524,12 @@ button,input,select,textarea{font-family:inherit}
   color:#f3efff;cursor:pointer}
 .ohjelmointi__nappi--teksti{font-size:14px;font-weight:700}
 .ohjelmointi__nappi:disabled{opacity:.4;cursor:default}
-.ohjelmointi__aja{background:#3ec27a;border-color:#3ec27a;color:#0b2416}
+/* 📐 VIHREA ON #2f9f62 EIKA #3ec27a: valkoinen kolmio vaatii 3:1
+   kontrastin, ja vaaleammalla se oli 2,28:1 (mitattu). Tummennus
+   nostaa sen 3,36:1:een. ⛔ Ala palauta vaaleampaa vihreaa
+   valkoisen kuvakkeen alle. */
+.ohjelmointi__aja{background:#2f9f62;border-color:#2f9f62;color:#fff}
+.ohjelmointi__aja svg{width:22px;height:22px;display:block;margin:0 auto}
 .ohjelmointi__vihje{margin:6px 0 0}
 @media (prefers-reduced-motion: reduce){
   .ohjelmointi__robo{transition:none}

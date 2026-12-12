@@ -669,6 +669,28 @@ UUNI_AANET = ['tehtava-12-1', 'tehtava-12-savu', 'tehtava-12-apu']
 #    ei ollut etsimassa.
 # 🟡 eika 🔴: aanitys on Markon ja koordinaattorin tyota, ja tulevat
 #    luukut saavat olla ilman. Rajaus on siksi «luukku on jo auki».
+def kolmiot_samat(kansio=None):
+    """Onko ▶-kolmio sama tehtavat.js:ssa ja kalenteri.js:ssa?
+
+    ⚠️ Kaksoiskappale on tahallinen: kalenteri.js on IIFE eika vie
+    `kuvakeJatka`a ulos, joten tehtavat.js ei voi kutsua sita (kokeiltu:
+    kaatui). Kaksi kopiota ilman vartijaa ajautuu erilleen — tama on se
+    vartija, ja se on halpa: pelkka merkkijonovertailu.
+    """
+    # ⚠️ `kansio` osoittaa hiekkalaatikkoon mutaatioajossa — ilman sita
+    #    saanto lukisi OIKEAA tiedostoa ja olisi aina vihrea.
+    juuri = kansio or SIVU
+    teh = open(os.path.join(juuri, 'tehtavat.js'), encoding='utf-8').read()
+    kal = open(os.path.join(juuri, 'kalenteri.js'), encoding='utf-8').read()
+    m = re.search(r"var KOLMIO_D = '([^']+)'", teh)
+    if not m:
+        return 'tehtavat.js: KOLMIO_D puuttuu'
+    if m.group(1) not in kal:
+        return ('kolmion polku eroaa: tehtavat.js «%s» ei loydy '
+                'kalenteri.js:sta' % m.group(1))
+    return ''
+
+
 def kertoja_aanet_puuttuu(auki, levylla):
     return ['luukku-%02d-a' % p for p in range(1, auki + 1)
             if 'luukku-%02d-a' % p not in levylla]
@@ -947,6 +969,9 @@ def osa1():
             print('   🟡 P93 A.2: luukun 11 kierrosaanet (%d kpl) odottavat '
                   'aanitysta — kierros alkaa toistaiseksi ilman toivetta'
                   % _odottaa[0])
+    _kolmio = kolmiot_samat()
+    if _kolmio:
+        virheet.append(_kolmio)
     virheet.extend(kertoja_aanet_itsetesti())
     if os.path.isdir(_aanet):
         _levylla = {f[:-4] for f in os.listdir(_aanet) if f.endswith('.m4a')}
@@ -1674,6 +1699,23 @@ MUTAATIOT = [
      'tehtavat.js',
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
+
+    # ---- P110 (Marko 12.12. klo 22.45): ei emojeita kayttoliittymassa ----
+    ('P110: kaynnistysnappi on ▶-merkki eika kuvake',
+     'tehtavat.js',
+     "  aja.innerHTML = kuvakeKolmio();",
+     "  aja.textContent = '▶';"),
+
+    ('P110: «Ohita tehtava» leikkautuu kortin alareunaan',
+     'tehtavat.js',
+     "    var apuRivi = kortti13 && kortti13.querySelector('.vuoro__apu');",
+     "    var apuRivi = null;",
+     'PUHELIN'),
+
+    ('P110: kolmio ajautuu erilleen kalenteri.js:n kolmiosta',
+     'tehtavat.js',
+     "var KOLMIO_D = 'M8.4 5.6 18 12l-9.6 6.4z';",
+     "var KOLMIO_D = 'M7 5 19 12l-12 7z';"),
 
     ('P101e: repliikki jaa laudalle napautuksen jalkeen',
      'tehtavat.js',
@@ -3146,6 +3188,11 @@ def mutaatiot():
                             jono_lue(_f3.read().split('\n')), _t3)
             if jonovirheet:
                 print('   ✓ %s (jono-saanto huomasi)' % nimi)
+                continue
+            # Sama sääntö kolmiovartijalle (P110): staattinen tarkistus on
+            # ajettava mutantilla, tai se näyttäytyy vartioituna.
+            if kolmiot_samat(kohde):
+                print('   ✓ %s (kolmio-saanto huomasi)' % nimi)
                 continue
             # Sama sääntö P74:n staattiselle vartijalle (ks. `kysymys_lue`).
             with open(os.path.join(kohde, 'tehtavat.js'), encoding='utf-8') as _f5:

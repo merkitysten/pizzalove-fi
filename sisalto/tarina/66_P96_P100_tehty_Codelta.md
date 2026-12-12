@@ -75,3 +75,35 @@ elementtejään, joten vaihto ei koske mekaniikkaan.
 
 Kokeet: `joulukoe` OK (12 016 väitettä), ankkurit OK (230),
 P100-mutaatiot 5/5 kiinni.
+
+---
+
+## P110 tehty (12.12.2026) — ja yksi ristiriita koordinaattorille
+
+**1 · Käynnistysnappi on SVG-kuvake.** `kuvakeKolmio()` (tehtavat.js), valkoinen kolmio
+vihreällä napilla, `aria-label` ja `title` «Käynnistä» ennallaan.
+📐 Vihreä tummennettiin `#3ec27a` → `#2f9f62`: valkoinen kuvake vaatii 3:1 kontrastin, ja
+vaaleammalla se oli **2,28:1** (mitattu). Nyt 3,36:1.
+⚠️ **Kolmio on kaksoiskappale, ja se on tahallinen:** `kuvakeJatka()` on kalenteri.js:n
+IIFE:n sisällä eikä tule ulos — suora kutsu **kaatoi tehtävän** (`kuvakeJatka is not
+defined`), ja hyvä niin: hiljainen varareitti olisi jättänyt napin tyhjäksi. Siksi polulla
+on oma vartija (`kolmiot_samat`), joka vertaa tiedostojen polkuja toisiinsa.
+
+**2 · «Ohita tehtävä» mahtuu kokonaan — mutta EI tekstilinkkinä.**
+🔴 **P110 kohta 2 on ristiriidassa P51:n kanssa** (Marko 3.12.2026): *«TOISSIJAINEN NAPPI,
+EI TEKSTILINKKI … tehtävän ohitus ei ole tekstilinkki»*. Nappi on yhteinen kaikille 24
+luukulle, joten linkiksi muuttaminen olisi muuttanut jokaisen luukun — ja kumonnut Markon
+oman aiemman päätöksen ilman että hän on sitä pyytänyt.
+**Tein tavoitteen, en muotoa:** lauta mitoitetaan nyt napin pohjaan asti (ennen ohjainten
+pohjaan), ja nappi on tässä tehtävässä pienempi (36 px). 📐 Mitattu 360 × 640: napin pohja
+**603 px**, kortin pohja 608 px — mahtuu. Hinta: lauta 286 → **272 px**.
+➡️ Jos ohituksen halutaan sittenkin olevan tekstilinkki, se on **P51:n muutos** ja koskee
+kaikkia luukkuja. Kerro, niin teen sen kerralla.
+
+**3 · Muut emojit:** haku ei löytänyt muita näkyvistä teksteistä. Ainoa muu osuma
+(`✅ kaikki kunnossa`) on kävelijän **testituloste**, ei lapsen näkymä. ⌫ ja nuolet jäävät,
+kuten P110 sallii.
+
+**Vartijat:** käynnistysnappi on kuvake eikä merkki (teksti tyhjä, `svg` olemassa) ·
+«Ohita tehtävä» ei leikkaudu kortin alareunaan · kolmion polku on sama molemmissa
+tiedostoissa. Mutaatiot 3/3, luukun 13 koko sarja 23/23.
