@@ -660,6 +660,13 @@ def kierrosaanet_tuomio(kierroksia, levylla, keltaiset=None):
 
 UUNI_AANET = ['tehtava-12-1', 'tehtava-12-savu', 'tehtava-12-apu']
 
+# 🎤 LUUKUN 13 TEHTAVAAANET (P112). ⚠️ Nimet ovat nauhalta, eivat koodista:
+#    koodi soittaa `tehtava-13-<aani>`, ja nimi jota ei ole levylla on
+#    hiljaisuus — ei virhetta. Siksi lista on taalla eika vain koodissa.
+OHJELMOINTI_AANET = ['tehtava-13-1', 'tehtava-13-liukas',
+                     'tehtava-13-tormays', 'tehtava-13-kesken',
+                     'tehtava-13-apu']
+
 
 # ⚠️ AVATTU LUUKKU ILMAN KERTOJAN AANTA ON HILJAINEN PUUTE, JA SE LOYTYI
 #    VASTA KIERTOTIETA (12.12.2026). Luukulta 13 puuttui `luukku-13-a`,
@@ -982,6 +989,13 @@ def osa1():
             print('   🟡 kertojan aani puuttuu jo avatulta luukulta (%s) — '
                   'lapsi nakee tekstin, eika kuuntelukytkinta ole'
                   % ', '.join(_ilman))
+        _odottaa13 = []
+        virheet.extend(aanisarja_tuomio(OHJELMOINTI_AANET, _levylla,
+                                        'luukun 13 tehtavaaanet',
+                                        _odottaa13))
+        if _odottaa13:
+            print('   🟡 P112: luukun 13 tehtavaaanet (%d kpl) odottavat '
+                  'aanitysta' % _odottaa13[0])
         _odottaa12 = []
         virheet.extend(aanisarja_tuomio(UUNI_AANET, _levylla,
                                         'luukun 12 ohje ja Poksin apu',

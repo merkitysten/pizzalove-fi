@@ -61,3 +61,35 @@ Itse **viivatehtävä** (uusi `laji: "viivat"`, kolme kierrosta, korostus ja him
 numeronapit, väärän vastauksen palaute, Poksin vihje kolmannesta väärästä). Se ei riipu
 yhdestäkään yllä olevasta kysymyksestä. Siirrot ja jälkeen-kuvan ajoitus odottavat
 vastauksia.
+
+---
+
+## P112 (äänitteet) — tehty heti, koska luukku 13 aukeaa nyt
+
+Kytkin P112:n nimet: **jääpaakku → `tehtava-13-liukas`**, **seinä JA savuputki →
+`tehtava-13-tormays`**. Poistin oman varanimijärjestelmäni (`soitaVaralla`): nimet tulevat
+nyt nauhalta eivätkä arvauksesta, ja nimi jota ei ole levyllä on hiljaisuus. Lisäsin
+vartijan (`OHJELMOINTI_AANET`), joka sanoo 🟡 jos jokin viidestä puuttuu.
+
+### 🔴 Kysymys: kuultu ja luettu sanovat eri asian
+
+P112 lainaa äänitteen sanoiksi **«LIUKASTUIN. PALAAN ALKUUN.»**, mutta ruudulla lukee
+**«– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.»** — tekstin, jonka Marko pyysi klo 21.42
+(«kömpelö teksti»). Sama koskee savuputkea: ruudulla «BRRR! SAVU JÄÄDYTTI MINUT…», mutta
+ääni on yhteinen `tormays`.
+📐 Kestot tukevat sitä, että nauhalla on lyhyemmät lauseet: liukas 3,48 s · törmäys 3,07 s.
+⚠️ Tämä on tasan se, minkä P99 korjasi luukusta 12: lapsi kuulee yhden lauseen ja lukee
+toisen. **Kumpi muutetaan?** Tekstin muuttaminen on ilmaista, uudelleenäänitys ei.
+
+## 🔴 Punainen tarkistuksessa, joka ei ole minun
+
+`joulukoe` osa 5: **luukun 14 aikajana ylittää kortin sisäreunan** — 390 px:n ruudulla
+10 px ja 360 px:n ruudulla 11 px yli (`aikajana__paikka`, P76 kohta 1).
+Mitattu: **ei ailahtelua** (4/4 osumaa kolmella ajolla), **ei johdu luukun 14 äänistä**
+(siirsin ne hetkeksi pois — punainen pysyi), ja `door_14_kuva_1…4` **puuttuvat levyltä**
+(P47:n kuvatilausjono), joten aikajana piirtyy ilman kuvia.
+➡️ Tämä on juuri se tehtävä, jonka P111 siirtää luukkuun 16. **Korjaan sen siirron
+yhteydessä**, ellei sitä haluta aiemmin.
+
+Toinen punainen on odotettu: `luukku-14-seina.webp` on repossa mutta ei vielä käytössä,
+koska viivatehtävää ei ole rakennettu.

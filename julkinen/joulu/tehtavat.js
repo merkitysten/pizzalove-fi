@@ -5176,13 +5176,11 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   function epaonnistui(viesti, aani) {
     epaonnistumisia += 1;
     puhu(viesti);
-    /* ⚠️ Oma nimi ensin, yhteinen varalla: jos vain `tehtava-13-tormays`
-       on äänitetty, se soi molemmissa törmäyksissä. */
-    if (aani) {
-      soitaJosOn('tehtava-13-' + aani);
-      if (aani !== 'kesken') soitaVaralla('tehtava-13-' + aani,
-                                          'tehtava-13-tormays');
-    }
+    /* 🎤 ÄÄNINIMET OVAT P112:N, EIVÄT ARVAUKSIA. Marko äänitti
+       `tehtava-13-liukas` (jääpaakku) ja `tehtava-13-tormays` (seinä JA
+       savuputki) — ei siis omaa ääntä savulle. ⛔ Älä keksi tähän uutta
+       nimeä: nimi, jota ei ole nauhalla, on hiljaisuus. */
+    if (aani) soitaJosOn('tehtava-13-' + aani);
     if (epaonnistumisia >= APU_KUN && !vihjeAnnettu) vihje();
     setTimeout(function () {
       if (ohi) return;
@@ -5202,17 +5200,6 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
      kohta 6). Tulos olisi ollut 404 jokaisesta törmäyksestä. Tämä on sama
      kuvio, jota vastaan P11 kirjoitettiin: tehtävä toimii tekstinä, ja
      ääni soi vasta kun tiedosto on olemassa. */
-  /* Soittaa varanimen vain, JOS ensisijaista ei ole olemassa. */
-  function soitaVaralla(ensin, vara) {
-    if (!apu || !apu.soitaOhje || !apu.onkoAani) return;
-    apu.onkoAani(ensin).then(function (on) {
-      if (on || ohi) return;
-      apu.onkoAani(vara).then(function (on2) {
-        if (on2 && !ohi) apu.soitaOhje(vara);
-      });
-    });
-  }
-
   function soitaJosOn(nimi) {
     if (!apu || !apu.soitaOhje) return;
     if (!apu.onkoAani) { apu.soitaOhje(nimi); return; }
@@ -5287,7 +5274,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
       epaonnistui(merkki === 'J'
         ? (s.liukastui || '– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.')
         : (s.jaatyi || '– BRRR! SAVU JÄÄDYTTI MINUT. ALOITAN ALUSTA.'),
-        merkki === 'J' ? 'liukastui' : 'jaatyi');
+        merkki === 'J' ? 'liukas' : 'tormays');
       return;
     }
     ruutu(nyt[0], nyt[1]).classList.add('ohjelmointi__ruutu--polku');
