@@ -15,7 +15,13 @@ Code, 12.12.2026
 
 ---
 
-## 1. ⚠️ Luukun 13 käsikirjoitus puhuu yhä vanhasta tehtävästä
+> **Päivitys 12.12. klo 17 (commit `83bd8c3` + `1268d37`):** kohdat 1 ja 3
+> ovat poissa — koordinaattori kirjoitti käsikirjoituksen luukun 13
+> uudelleen ja toi ChatGPT:n kuvat, ja tehtävä on nyt kytketty niihin
+> kohdan 4 mitoilla. **Jäljellä on vain kohta 2: kertojan ääni puuttuu.**
+> Alkuperäinen teksti on alla sellaisenaan.
+
+## 1. ~~⚠️ Luukun 13 käsikirjoitus puhuu yhä vanhasta tehtävästä~~ (hoidettu)
 
 `kasikirjoitus.md` sanoo luukussa 13: *«Kartassa oli kaksi mahdollista
 reittiä…»* ja kysyy, kumpi on lyhyempi. Tehtävä ei enää kysy sitä — lapsi
@@ -39,7 +45,7 @@ ei kertonut siitä**, joten `joulukoe` sanoo sen nyt 🟡:llä — jokaiselta
 jo avatulta luukulta vaaditaan kertojan ääni. Tänään tarkistin on
 hiljainen; huomenna se nimeää `luukku-13-a`:n, ellei ääni saavu.
 
-## 3. Ruudukon kuvitus (P100 kohta 4)
+## 3. ~~Ruudukon kuvitus (P100 kohta 4)~~ (hoidettu)
 
 P100 sanoo: *«Marko kokeilee. Sen jälkeen kuvitus ruudukkoon (ChatGPT) ja
 vasta sitten Coden toteutus.»* Rakensin mekaniikan etukäteen, koska
