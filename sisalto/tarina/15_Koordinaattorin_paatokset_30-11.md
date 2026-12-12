@@ -1421,13 +1421,13 @@ Sallitut merkit: tavalliset nuolet ↑ ↓ ← → ja ⌫, koska ne piirtyvät t
 Marko 22.52: «Joo, mennään näillä. Alan äänittämään. Tee kuvat.» ja «Ja ohjeet Codelle viivatehtävään.» Teksti: lukukäsikirjoituksen luukku 14 «Pahvi vetää viivoja» (P109).
 
 **Kuvat (valmiina repossa, `julkinen/joulu/kuvat/`):**
-- `luukku-14.webp` (900×1350): päiväkuva. Basso ja Poksi kurkistavat ovelta, Pahvi kaukoputken ja liidun kanssa ikkunalla, viivoja seinässä. Vanha kuva arkistossa `kuvitukset/vanhat_versiot/luukku-14_vanha_ennen_P109_*.webp`.
-- `luukku-14-seina.webp` (1024×1536): tehtävän lauta. Lankkuseinä, ylhäällä pyöreä ikkuna, alla kolme vaakalankkua. **Liituviivat on jo koottu kuvaan** ChatGPT:n liitukuvista (`kuvitukset/door_14_liitu_*.png`, koostaja `kuvitukset/koosta_l14_seina.py`). Code ei piirrä viivoja.
-  - Rivi 1 (ylin lankku): 2 viiden nippua = **10**. Lankku y 47,9–55,9 % kuvan korkeudesta.
-  - Rivi 2: 3 nippua + 2 irtoviivaa = **17**. y 63,9–72,0 %.
-  - Rivi 3: 4 nippua + 3 irtoviivaa = **23**. y 80,3–88,5 %.
+- `luukku-14.webp` (900×1350): päiväkuva. Basso ja Poksi kurkistavat laatikoiden takaa, Pahvi seisoo parvekkeella kaukoputken ja liidun kanssa ja katsoo alas kylmenevään tehdashalliin, viivoja seinässä. (Marko 23.16: Pahvi katsoo sisälle tehtaaseen, ei ulos; pyöreä ikkuna vaihtui tekstissä parvekkeeksi.) Vanha kuva arkistossa `kuvitukset/vanhat_versiot/luukku-14_vanha_ennen_P109_*.webp`.
+- `luukku-14-seina.webp` (1024×848): tehtävän lauta. Lankkuseinä ja kolme vaakalankkua, ei ikkunaa. **Liituviivat on jo koottu kuvaan** ChatGPT:n liitukuvista (`kuvitukset/door_14_liitu_*.png`, koostaja `kuvitukset/koosta_l14_seina.py`). Code ei piirrä viivoja.
+  - Rivi 1 (ylin lankku): 2 viiden nippua = **10**. Lankku y 5,7–20,0 % kuvan korkeudesta.
+  - Rivi 2: 3 nippua + 2 irtoviivaa = **17**. y 34,6–49,3 %.
+  - Rivi 3: 4 nippua + 3 irtoviivaa = **23**. y 64,3–79,1 %.
   - Kaikilla lankuilla x 6–92 % kuvan leveydestä. Viivat alkavat vasemmalta noin 10 %:sta.
-- `luukku-14-jalkeen.webp` (900×1350): Poksi aivastaa, Basso peittää hänen suunsa liian myöhään, Pahvi kääntyy ikkunalta ovea kohti. Näytetään 0,9 s sen jälkeen, kun kierros 3 on oikein (sama kuvio kuin luukussa 13), ennen luukku-14-b:tä.
+- `luukku-14-jalkeen.webp` (900×1350): Poksi aivastaa, Basso peittää hänen suunsa liian myöhään, Pahvi kääntyy parvekkeelta ovea kohti. Näytetään 0,9 s sen jälkeen, kun kierros 3 on oikein (sama kuvio kuin luukussa 13), ennen luukku-14-b:tä.
 - `luukku-15.webp` (900×1350): uusi kohtaamiskuva (Pahvi keinutuolissa, pöydällä 7 palaa). Vanha arkistossa.
 
 **Tehtävä «viivat» (luukku 14), kolme kierrosta:**
