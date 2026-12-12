@@ -834,21 +834,35 @@ Valokuvassa näkyi myös vanha kuljetushihna, joka johti tehtaan sydämenmuotois
 
 Sellaista ovea ei Basso ollut koskaan nähnyt.
 
+Basso halusi ylimpään kerrokseen. Siellä oli seissyt varjo, joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.
+
 Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.
 
-Ystävykset löysivät vanhan tehdaskartan.
+Basso ja Poksi seurasivat valokuvan kuljetushihnaa tehtaan takanurkkaan. Hihnan päässä seinässä oli ruosteinen huoltoluukku.
 
-Kartassa oli kaksi mahdollista reittiä. Toinen kulki kolmen, neljän ja viiden ruudun pituisia käytäviä pitkin. Toinen kulki kuusi ruutua suoraan ja kolme sivulle.
+Luukun takana oli hylätty huoltokäytävä. Siellä oli pimeää ja hyytävän kylmää. Lattialla oli jääpaakkuja ja vanhoja putkia, joista tihkui ahneuden savua.
 
-Kumpi reitti olisi lyhyempi?
+Käytävän perällä, aivan pimeyden reunalla, hehkui jotain punaista.
 
-[[LAPSEN VUORO: Lapsi vertaa reittejä ja valitsee, kumpaa pitkin mennään. Kumpikin reitti päättyy samaan seinään.]]
+– En minä tuonne mene, Poksi sanoi. – Jos siellä osuu savuun, jäätyy hetkessä.
 
-Reitti johti suoraan seinään.
+KLONK, KLONK. P1-ZZ4 kolisteli heidän perässään. Sen otsassa syttyi lamppu.
 
-– Hieno kartta, Basso mutisi.
+– MINÄ OLEN SULANUT. MINÄ KULJEN EDELLÄ. TE KULJETTE JÄLJISSÄNI. ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.
 
-Poksi huomasi seinässä pienen sydämenmuotoisen painikkeen.
+– Robotti tottelee vain tarkkoja käskyjä, Basso sanoi ja kääntyi lyhdyn suuntaan. – Autatko ohjaamaan sen perille?
+
+[[LAPSEN VUORO: Robotin ohjelmointi (P100). Huoltokäytävän lattia 6 × 8, esteinä jääpaakkuja ja savuputkia. Lapsi kokoaa P1-ZZ4:lle enintään kuuden käskyn listan, ensin suunta ja sitten askelmäärä, ja painaa Käynnistä. Esteeseen tai seinään osuessaan robotti palaa alkuun. Maali on käytävän perällä seinän punaisen sydämen alla.]]
+
+P1-ZZ4 pysähtyi käytävän perälle. Basso ja Poksi tulivat perässä täsmälleen samoja laattoja pitkin.
+
+– PERILLÄ.
+
+Mutta käytävä päättyi seinään.
+
+– Umpikuja, Basso mutisi.
+
+Punainen hehku tuli seinän pienestä sydämenmuotoisesta painikkeesta. Poksi painoi sitä.
 
 Naps!
 
@@ -856,7 +870,7 @@ Seinä siirtyi sivuun.
 
 Sen takaa paljastui pölyinen portaikko.
 
-Portaiden yläpäässä näkyi kynttilänvalo.
+Portaiden yläpäästä kuului hidasta narinaa, kuin joku olisi keinunut vanhassa tuolissa.
 
 Basso tunnisti paikan heti.
 
@@ -874,7 +888,7 @@ Basso puristi Poksin kättä.
 
 Kuka puhui portaiden yläpäässä?
 
-Mitä Pahvi tekee kynttilänvalossa?
+Miksi Pahvi piileskelee ylimmässä kerroksessa?
 
 Ja kumpi pelkää enemmän: se, joka puristaa, vai se, jota puristetaan?
 
