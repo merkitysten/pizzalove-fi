@@ -2505,8 +2505,12 @@ button,input,select,textarea{font-family:inherit}
    44 px, ja 360 px:n ruudulla seitseman nappia samalla rivilla olisi
    40 px — siksi «Vaihda suunta» kietoutuu omalle rivilleen silloin kun
    numerot eivat muuten mahdu. Mitattu, ei arvattu. */
+/* ▶ on nuolen kokoinen: symboli ei tarvitse leveampaa nappia kuin sana,
+   eika sana mahtunut (Marko 12.12. klo 22.12: «Kaynnista ei nyt nay
+   kokonaan»). Viisi yhta leveaa nappia. */
 .ohjelmointi__rivi--suunnat{
-  grid-template-columns:repeat(4,minmax(44px,1fr)) minmax(80px,1.2fr)}
+  grid-template-columns:repeat(5,minmax(44px,1fr))}
+.ohjelmointi__aja{font-size:20px}
 .ohjelmointi__rivi--luvut{grid-template-columns:repeat(6,minmax(0,1fr))}
 .ohjelmointi__poista{min-width:52px;font-size:20px}
 .ohjelmointi__nappi{font:700 19px Poppins,sans-serif;min-height:44px;

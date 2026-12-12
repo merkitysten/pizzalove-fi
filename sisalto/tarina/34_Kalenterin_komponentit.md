@@ -59,7 +59,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
-| `20px` | 1 | `.ohjelmointi__poista` |
+| `20px` | 2 | `.ohjelmointi__aja`, `.ohjelmointi__poista` |
 | `22px` | 1 | `.opastus h2` |
 | `24px` | 2 | `.lasku10__rivi`, `.luku10` |
 | `26px` | 1 | `.tulostusnakyma__sulje` |
@@ -140,5 +140,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ## 6 · Poikkeamat säännöistä
 
-Ei poikkeamia.
+⚠️ 1 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
+
+- `.ohjelmointi__aja` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 

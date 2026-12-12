@@ -4937,6 +4937,14 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   listarivi.appendChild(lista);
   kehys.appendChild(listarivi);
 
+  /* ⚠️ YKSI KUUNTELIJA KEHYKSESSÄ, ei jokaiseen nappiin erikseen: nappeja
+     on kolmetoista, ja unohtunut nappi jättäisi kuplan päälle juuri siinä
+     kohdassa, jota kukaan ei testaa. Kaappausvaiheessa, jotta kupla
+     vaikenee ennen kuin nappi ehtii kirjoittaa siihen uutta.
+     ⛔ `click` eikä `pointerdown`: jälkimmäistä ei synny ohjelmallisesta
+     `.click()`-kutsusta, joten vartija ei pääsisi siihen käsiksi. */
+  kehys.addEventListener('click', function () { vaikene(); }, true);
+
   /* ---- napit ----
      ⛔ EI KYSYMYSRIVIA. Marko 12.12. klo 21.17: «Ota kaikki ylimaarainen
      pois, kuten mihin suuntaan robotti menee, koska sehan menee sydanta
@@ -4999,7 +5007,15 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   listarivi.appendChild(poista);
   var aja = e('button', 'ohjelmointi__nappi ohjelmointi__aja');
   aja.type = 'button';
-  aja.textContent = s.aja || 'Käynnistä';
+  /* ▶ EIKÄ «Käynnistä». Marko 12.12. klo 22.12: teksti ei näkynyt
+     kokonaan. 📐 Syy on mitta: sana vaatii 360 px:n ruudulla enemmän kuin
+     viidennes rivistä, joten se joko leikkautuu tai kutistaa nuolet.
+     Symboli mahtuu nuolen kokoiseen nappiin, ja merkitys luetaan
+     `aria-label`ista eikä arvata. ⛔ Älä palauta tekstiä rinnalle: silloin
+     ollaan samassa tilanteessa yhtä merkkiä leveämpänä. */
+  aja.textContent = '▶';
+  aja.setAttribute('aria-label', s.aja || 'Käynnistä');
+  aja.title = s.aja || 'Käynnistä';
   aja.addEventListener('click', kaynnista);
   suuntarivi.appendChild(aja);
 
@@ -5041,7 +5057,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   function valitseSuunta(k) {
     if (ajossa || ohi) return;
     if (ohjelma.length >= ENINTAAN) {
-      kerro(palaute, s.tayttyi || 'Lista on täynnä.');
+      puhu(s.tayttyi || 'Lista on täynnä.');
       return;
     }
     kesken = k;
@@ -5108,9 +5124,31 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     });
   }
 
+  /* ⏱️ KUPLA VAIKENEE ITSESTÄÄN. Marko 12.12. klo 22.09: «Tekstin pitäisi
+     hävitä, keskeltä ruutua viimeistään, kun jotain painaa, mutta muutenkin
+     esim. 5 sekunnin päästä.» Kupla on laudan päällä, joten jäädessään se
+     peittää laatat — eli juuri sen, mitä seuraavaksi pitää katsoa.
+     ⚠️ Kaksi reittiä, koska kumpikaan ei yksin riitä: lapsi, joka vain
+     katsoo, ei paina mitään, ja lapsi, joka painaa heti, ei odota 5 s. */
+  var vaikeneKello = 0;
+
+  function vaikene() {
+    if (vaikeneKello) { clearTimeout(vaikeneKello); vaikeneKello = 0; }
+    if (palaute) kerro(palaute, '');
+  }
+
+  function puhu(viesti, iloinen) {
+    if (vaikeneKello) clearTimeout(vaikeneKello);
+    kerro(palaute, viesti, iloinen);
+    vaikeneKello = setTimeout(function () {
+      vaikeneKello = 0;
+      if (!ohi && palaute) kerro(palaute, '');
+    }, 5000);
+  }
+
   function epaonnistui(viesti, aani) {
     epaonnistumisia += 1;
-    kerro(palaute, viesti);
+    puhu(viesti);
     /* ⚠️ Oma nimi ensin, yhteinen varalla: jos vain `tehtava-13-tormays`
        on äänitetty, se soi molemmissa törmäyksissä. */
     if (aani) {
@@ -5169,7 +5207,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   function kaynnista() {
     if (ajossa || ohi) return;
     if (!ohjelma.length) {
-      kerro(palaute, s.tyhjaLista || 'Lisää ensin käskyjä.');
+      puhu(s.tyhjaLista || 'Lisää ensin käskyjä.');
       return;
     }
     kesken = null;
@@ -5177,7 +5215,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     piirra();
     nollaaPolku();
     sijoita(alku[0], alku[1]);
-    kerro(palaute, '');
+    vaikene();
     kehys.classList.add('ohjelmointi--ajossa');
     setTimeout(function () { aAskel(0, 0); }, 300);
   }
@@ -5234,7 +5272,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
       kehys.classList.add('ohjelmointi--valmis');
       korosta(-1);
       piirra();
-      kerro(palaute, s.perilla || '– PERILLÄ. SYDÄN LÖYTYI.', true);
+      puhu(s.perilla || '– PERILLÄ. SYDÄN LÖYTYI.', true);
       lopeta(paikka, valmis);
       return;
     }

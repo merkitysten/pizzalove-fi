@@ -7526,6 +7526,12 @@ function koeAjo() {
            huomaamatta: lisattaessa ne nayttavat avuliailta. */
         vaite(!sisus.querySelector('.ohjelmointi__kysymys'),
               'luukku ' + paiva + ': kysymysrivi palasi ohjainten ylle');
+        /* ▶-napilla on oltava nimi: symboli yksin ei kerro mitään
+           ruudunlukijalle (Marko 12.12. klo 22.12). */
+        var o13AjaN = sisus.querySelector('.ohjelmointi__aja');
+        vaite(!!o13AjaN
+              && !!(o13AjaN.getAttribute('aria-label') || '').trim(),
+              'luukku ' + paiva + ': ▶-napilla ei ole nimeä');
         /* 📐 NUOLET JA NUMEROT OVAT SAMAN KORKUISIA (Marko 12.12. klo
            21.35). Vaiheet jakavat saman ruudun, joten korkeampi rivi
            venyttaa matalamman — ja venyminen nakyy VAIN mittaamalla,
@@ -7671,6 +7677,16 @@ function koeAjo() {
       else if (vaihe13 === 35) {
         vaite(!o13Lista().length,
               'luukku ' + paiva + ': käskyä ei voi poistaa napauttamalla');
+        /* ⏱️ KUPLA VAIKENEE NAPAUTUKSESTA (Marko 12.12. klo 22.09).
+           Edellinen vaihe napautti käskyä silloin, kun törmäysrepliikki oli
+           näkyvissä — eli tämä mittaa juuri sen hetken, jossa teksti jäi
+           ennen laudan päälle. ⚠️ 5 s:n itsestään vaikeneminen käyttää
+           samaa `vaikene`a, joten mekanismi on vartioitu; VIIVE ITSE EI
+           OLE — kävelijän askelbudjetti (60/päivä) ei riitä odottamaan. */
+        var o13Ku3 = sisus.querySelector('.ohjelmointi__kupla');
+        vaite(!!o13Ku3 && !o13Ku3.textContent.trim(),
+              'luukku ' + paiva + ': repliikki jäi laudalle napautuksen '
+              + 'jälkeen');
         nyky.ohjVaihe = 4;
         o13Suunta('↑').click();
         tehty = true;

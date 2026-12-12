@@ -1675,6 +1675,16 @@ MUTAATIOT = [
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
 
+    ('P101e: repliikki jaa laudalle napautuksen jalkeen',
+     'tehtavat.js',
+     "  kehys.addEventListener('click', function () { vaikene(); }, true);",
+     "  kehys.addEventListener('click', function () { /* ei mitaan */ }, true);"),
+
+    ('P101e: ▶-napilta puuttuu nimi',
+     'tehtavat.js',
+     "  aja.setAttribute('aria-label', s.aja || 'Käynnistä');",
+     "  aja.setAttribute('aria-label', '');"),
+
     ('P101d: tormayskuva jaa laatan kokoiseksi',
      'kalenteri.css',
      ".ohjelmointi__robo--isku{z-index:4;\n"
