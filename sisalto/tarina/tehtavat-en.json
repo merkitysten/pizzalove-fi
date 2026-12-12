@@ -776,28 +776,20 @@
    "fi": "Lisää ensin käskyjä.",
    "en": ""
   },
-  "luukut.13.0.sanat.seina": {
-   "fi": "– TÖRMÄYS SEINÄÄN. PALAAN ALKUUN.",
-   "en": ""
-  },
-  "luukut.13.0.sanat.tormaaJaa": {
-   "fi": "– TÖRMÄYS JÄÄHÄN. PALAAN ALKUUN.",
-   "en": ""
-  },
-  "luukut.13.0.sanat.tormaaSavu": {
-   "fi": "– TÖRMÄYS SAVUPUTKEEN. PALAAN ALKUUN.",
-   "en": ""
-  },
   "luukut.13.0.sanat.loppui": {
-   "fi": "– OHJELMA LOPPUI. EN OLE PERILLÄ. PALAAN ALKUUN.",
+   "fi": "– OHJELMA LOPPUI. EN OLE PERILLÄ.",
    "en": ""
   },
   "luukut.13.0.sanat.perilla": {
    "fi": "– PERILLÄ. SYDÄN LÖYTYI.",
    "en": ""
   },
+  "luukut.13.0.sanat.tormays": {
+   "fi": "– TÖRMÄYS. PALAAN ALKUUN.",
+   "en": ""
+  },
   "luukut.13.0.apuTeksti": {
-   "fi": "Poksi: Ensin neljä askelta ylös.",
+   "fi": "Poksi: Katso! Ensin neljä askelta ylös.",
    "en": ""
   },
   "luukut.13.0.kuittaus": {

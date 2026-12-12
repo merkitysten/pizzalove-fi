@@ -7463,6 +7463,28 @@ function koeAjo() {
               + O13.ruutuja);
         vaite(!!sisus.querySelector('.ohjelmointi__robo'),
               'luukku ' + paiva + ': robottia ei ole laudalla');
+        /* 📐 KUVITUKSEN MITAT OVAT HILJAISIA: vaara prosenttiluku ei kaada
+           mitaan, se vain irrottaa laatat kuvan saumoista — ja sen nakee
+           vain silmalla. Nama kaksi vaitetta lukevat kaksi eri suuntaa
+           samasta kaavasta (P100 kohta 4). */
+        var o13L = sisus.querySelector('.ohjelmointi__lauta')
+                        .getBoundingClientRect();
+        var o13Syd = sisus.querySelector('.ohjelmointi__sydan')
+                          .getBoundingClientRect();
+        var o13M = sisus.querySelector('.ohjelmointi__ruutu--maali')
+                        .getBoundingClientRect();
+        var o13Ero = Math.abs((o13Syd.left + o13Syd.width / 2)
+                              - (o13M.left + o13M.width / 2));
+        vaite(o13Ero <= 3,
+              'luukku ' + paiva + ': seinän sydän ei ole maaliruudun '
+              + 'yläpuolella (ero ' + Math.round(o13Ero) + ' px)');
+        var o13R = sisus.querySelector('.ohjelmointi__robo')
+                        .getBoundingClientRect();
+        var o13Y = (o13R.top + o13R.height / 2 - o13L.top) / o13L.height;
+        /* Lähtöruudun keskikohta on 14,5 % + 10,625 % x 7,5 = 94,2 %. */
+        vaite(o13Y > 0.88 && o13Y < 1,
+              'luukku ' + paiva + ': robotti ei ole lähtöruudussa (pystysuunta '
+              + Math.round(o13Y * 100) + ' %, odotus 94 %)');
         vaite(!o13Lista().length,
               'luukku ' + paiva + ': käskylista ei ole tyhjä alussa');
         vaite(!!o13Aja && o13Aja.disabled,

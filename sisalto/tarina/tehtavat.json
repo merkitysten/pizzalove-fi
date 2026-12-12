@@ -716,13 +716,11 @@
           "alku": "– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.",
           "tayttyi": "Listaan mahtuu kuusi käskyä.",
           "tyhjaLista": "Lisää ensin käskyjä.",
-          "seina": "– TÖRMÄYS SEINÄÄN. PALAAN ALKUUN.",
-          "tormaaJaa": "– TÖRMÄYS JÄÄHÄN. PALAAN ALKUUN.",
-          "tormaaSavu": "– TÖRMÄYS SAVUPUTKEEN. PALAAN ALKUUN.",
-          "loppui": "– OHJELMA LOPPUI. EN OLE PERILLÄ. PALAAN ALKUUN.",
-          "perilla": "– PERILLÄ. SYDÄN LÖYTYI."
+          "loppui": "– OHJELMA LOPPUI. EN OLE PERILLÄ.",
+          "perilla": "– PERILLÄ. SYDÄN LÖYTYI.",
+          "tormays": "– TÖRMÄYS. PALAAN ALKUUN."
         },
-        "apuTeksti": "Poksi: Ensin neljä askelta ylös.",
+        "apuTeksti": "Poksi: Katso! Ensin neljä askelta ylös.",
         "kuittaus": "Ohjasit P1-ZZ4:n sydämelle.",
         "kuittausApu": "Poksi ohjasi P1-ZZ4:n sydämelle."
       }

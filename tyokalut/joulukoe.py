@@ -1616,6 +1616,16 @@ MUTAATIOT = [
      "      ajossa = false;\n      korosta(-1);\n      nollaaPolku();",
      "      ajossa = false;\n      ohjelma = [];\n      korosta(-1);\n      nollaaPolku();"),
 
+    ('P100: laatat irtoavat kuvan saumoista',
+     'tehtavat.js',
+     "  var RY = 14.5, RK = 85;",
+     "  var RY = 0, RK = 85;"),
+
+    ('P100: seinan sydan ei ole maalisarakkeen kohdalla',
+     'tehtavat.js',
+     "  sydan.style.left = (RX + RL * 4.5 / SARAKKEITA) + '%';",
+     "  sydan.style.left = (RX + RL * 2.5 / SARAKKEITA) + '%';"),
+
     # ---- P97: savu kuvana ja kertojan repliikki ----
     ('P97: savu ei ole kuva',
      'tehtavat.js',

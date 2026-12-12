@@ -4805,6 +4805,15 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   var APU_KUN = o.apuKun || 3;
   var ASKEL = 380;                 // ms yhtä ruutua kohden (P100 kohta 2)
   var PALUU = 1100;                // kuinka kauan törmäys jää näkyviin
+  /* 📐 KUVAT JA MITAT OVAT P100 KOHDASTA 4, MITATTU LAATTOJEN SAUMOISTA
+     (heitto alle 5 px). ⛔ Älä arvaa näitä uudelleen silmämääräisesti:
+     ruudukko on kuvan sisällä, eikä sen reuna ole kuvan reuna. */
+  var LATTIAKUVA = 'luukku-13-lattia.webp';   // 1024 × 1536
+  var RX = 0.88, RL = 98.42;       // ruudukon vasen reuna ja leveys, % kuvasta
+  var RY = 14.5, RK = 85;          // ruudukon ylä ja korkeus, % kuvasta
+  var ESTEKUVAT = { J: 'luukku-13-jaa.webp', S: 'luukku-13-putki.webp' };
+  var ROBOKUVA = 'luukku-13-robotti.webp';
+  var SYDANKUVA = 'luukku-13-sydan.webp';
   var s = o.sanat || {};
   /* Suunta: tunnus -> [dx, dy, nuoli, lukuohje]. ⚠️ `y` on YLÖS, ja
      ruudukossa ylös on PIENEMPI rivinumero. */
@@ -4827,30 +4836,60 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   var lauta = e('div', 'ohjelmointi__lauta');
   lauta.setAttribute('role', 'img');
   lauta.setAttribute('aria-label', s.lauta || 'Lattia');
-  lauta.style.setProperty('--sar', SARAKKEITA);
-  lauta.style.setProperty('--riv', RIVEJA);
+  var lattia = e('img', 'ohjelmointi__lattia');
+  lattia.src = 'kuvat/' + LATTIAKUVA;
+  lattia.alt = '';
+  lauta.appendChild(lattia);
+  /* Ruudun koko prosentteina KUVASTA — sama laskukaava jokaiselle
+     elementille, jotta este, robotti ja hehku osuvat samaan laattaan. */
+  var LEV = RL / SARAKKEITA, KOR = RK / RIVEJA;
+  function aseta(el, x, y, osuus) {
+    var o2 = osuus || 1;
+    el.style.left = 'calc(' + (RX + LEV * (x + 0.5)) + '% )';
+    el.style.top = 'calc(' + (RY + KOR * (y + 0.5)) + '% )';
+    el.style.width = (LEV * o2) + '%';
+    el.style.height = (KOR * o2) + '%';
+  }
   var ruudut = [];
   KARTTA.forEach(function (rivi, y) {
     rivi.split('').forEach(function (merkki, x) {
       var r = e('div', 'ohjelmointi__ruutu');
-      if (merkki === 'J') r.classList.add('ohjelmointi__ruutu--jaa');
-      if (merkki === 'S') r.classList.add('ohjelmointi__ruutu--savu');
+      aseta(r, x, y);
+      if (ESTEKUVAT[merkki]) {
+        r.classList.add(merkki === 'J' ? 'ohjelmointi__ruutu--jaa'
+                                       : 'ohjelmointi__ruutu--savu');
+        var ek = e('img', 'ohjelmointi__este');
+        ek.src = 'kuvat/' + ESTEKUVAT[merkki];
+        ek.alt = (merkki === 'J' ? (s.jaa || 'jääpaakku')
+                                 : (s.savu || 'savuputki'));
+        r.appendChild(ek);
+      }
+      /* ⛔ EI SYDÄNTÄ MAALIRUUTUUN. Sydän on seinässä ruudukon YLÄPUOLELLA
+         (P100 kohta 4); maaliruutu vain hehkuu kultaisena. */
       if (merkki === 'M') { r.classList.add('ohjelmointi__ruutu--maali');
-                            r.textContent = '❤️'; maali = [x, y]; }
+                            maali = [x, y]; }
       if (merkki === 'A') alku = [x, y];
       lauta.appendChild(r);
       ruudut.push(r);
     });
   });
-  var robo = e('div', 'ohjelmointi__robo');
-  robo.appendChild(e('span', 'ohjelmointi__robonappi')).textContent = 'P1';
+  var sydan = e('img', 'ohjelmointi__sydan');
+  sydan.src = 'kuvat/' + SYDANKUVA;
+  sydan.alt = s.maali || 'sydän seinässä';
+  /* 📐 Keskikohta kohdasta 4: x = 0,88 % + 98,42 % × 4,5/6, y = 7,2 %. */
+  sydan.style.left = (RX + RL * 4.5 / SARAKKEITA) + '%';
+  sydan.style.top = '7.2%';
+  sydan.style.width = '11%';
+  lauta.appendChild(sydan);
+  var robo = e('img', 'ohjelmointi__robo');
+  robo.src = 'kuvat/' + ROBOKUVA;
+  robo.alt = s.robotti || 'P1-ZZ4';
   lauta.appendChild(robo);
   kehys.appendChild(lauta);
 
   var ruutu = function (x, y) { return ruudut[y * SARAKKEITA + x]; };
   function sijoita(x, y) {
-    robo.style.setProperty('--x', x);
-    robo.style.setProperty('--y', y);
+    aseta(robo, x, y, 1.05);        // robotti on ruutua aavistuksen isompi
     nyt = [x, y];
   }
 
@@ -4996,9 +5035,10 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     });
   }
 
-  function epaonnistui(viesti) {
+  function epaonnistui(viesti, aani) {
     epaonnistumisia += 1;
     kerro(palaute, viesti);
+    if (aani) soitaJosOn('tehtava-13-' + aani);
     if (epaonnistumisia >= APU_KUN && !vihjeAnnettu) vihje();
     setTimeout(function () {
       if (ohi) return;
@@ -5010,6 +5050,20 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     }, PALUU);
   }
 
+  /* ⚠️ `apu.onkoAani` PALAUTTAA LUPAUKSEN, EI TOTUUSARVOA. Ensimmäinen
+     versio luki sitä `&&`:lla, jolloin ehto oli tosi myös silloin kun
+     tiedostoa ei ole — ja luukun 13 äänet ovat vasta tulossa (P100
+     kohta 6). Tulos olisi ollut 404 jokaisesta törmäyksestä. Tämä on sama
+     kuvio, jota vastaan P11 kirjoitettiin: tehtävä toimii tekstinä, ja
+     ääni soi vasta kun tiedosto on olemassa. */
+  function soitaJosOn(nimi) {
+    if (!apu || !apu.soitaOhje) return;
+    if (!apu.onkoAani) { apu.soitaOhje(nimi); return; }
+    apu.onkoAani(nimi).then(function (on) {
+      if (on && !ohi) apu.soitaOhje(nimi);
+    });
+  }
+
   /* Poksi näyttää ENSIMMÄISEN käskyn, ei koko ratkaisua (P100 kohta 2). */
   function vihje() {
     vihjeAnnettu = true;
@@ -5017,9 +5071,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     p.textContent = (o.apuTeksti || 'Poksi näyttää ensimmäisen käskyn.')
       + ' ' + SUUNNAT[o.apuSuunta || 'y'][2] + (o.apuMaara || 4);
     kehys.parentNode.insertBefore(p, kehys.nextSibling);
-    if (apu && apu.onkoAani && apu.onkoAani('tehtava-13-apu') && apu.soitaOhje) {
-      apu.soitaOhje('tehtava-13-apu');
-    }
+    soitaJosOn('tehtava-13-apu');
   }
 
   function kaynnista() {
@@ -5045,25 +5097,27 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     if (ohi) return;
     if (i >= ohjelma.length) {
       kehys.classList.remove('ohjelmointi--ajossa');
-      epaonnistui(s.loppui || '– OHJELMA LOPPUI. EN OLE PERILLÄ.');
+      epaonnistui(s.loppui || '– OHJELMA LOPPUI. EN OLE PERILLÄ.', 'kesken');
       return;
     }
     korosta(i);
     if (s2 >= ohjelma[i][1]) { aAskel(i + 1, 0); return; }
     var d = SUUNNAT[ohjelma[i][0]];
     var x = nyt[0] + d[0], y = nyt[1] + d[1];
+    /* ⚠️ YKSI REPLIIKKI, KOSKA ÄÄNITE ON YKSI (P100 kohta 6:
+       `tehtava-13-tormays` = «TÖRMÄYS. PALAAN ALKUUN.»). Kolme eri
+       tekstiä olisi tarkoittanut, että kuultu ja luettu sanovat eri
+       asian — se on tasan se, minkä P99 korjasi luukusta 12. */
     if (x < 0 || y < 0 || x >= SARAKKEITA || y >= RIVEJA) {
       kehys.classList.remove('ohjelmointi--ajossa');
-      epaonnistui(s.seina || '– TÖRMÄYS SEINÄÄN. PALAAN ALKUUN.');
+      epaonnistui(s.tormays || '– TÖRMÄYS. PALAAN ALKUUN.', 'tormays');
       return;
     }
     var merkki = KARTTA[y][x];
     if (merkki === 'J' || merkki === 'S') {
       ruutu(x, y).classList.add('ohjelmointi__ruutu--osui');
       kehys.classList.remove('ohjelmointi--ajossa');
-      epaonnistui(merkki === 'J'
-        ? (s.tormaaJaa || '– TÖRMÄYS JÄÄHÄN. PALAAN ALKUUN.')
-        : (s.tormaaSavu || '– TÖRMÄYS SAVUPUTKEEN. PALAAN ALKUUN.'));
+      epaonnistui(s.tormays || '– TÖRMÄYS. PALAAN ALKUUN.', 'tormays');
       return;
     }
     ruutu(nyt[0], nyt[1]).classList.add('ohjelmointi__ruutu--polku');
@@ -5085,6 +5139,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   sijoita(alku[0], alku[1]);
   piirra();
   kerro(palaute, s.alku || '– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.');
+  soitaJosOn('tehtava-13-1');
 };
 
 /* ----------------------------------------------- 15 · palat ystäville

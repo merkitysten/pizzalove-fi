@@ -1071,7 +1071,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Valokuvassa näkyi myös vanha kuljetushihna, joka johti tehtaan sydämenmuotoiselle ovelle.</p><p>Sellaista ovea ei Basso ollut koskaan nähnyt.</p><p>Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.</p><p>Ystävykset löysivät vanhan tehdaskartan.</p><p>Kartassa oli kaksi mahdollista reittiä. Toinen kulki kolmen, neljän ja viiden ruudun pituisia käytäviä pitkin. Toinen kulki kuusi ruutua suoraan ja kolme sivulle.</p><p>Kumpi reitti olisi lyhyempi?</p>"
+     "html": "<p>Valokuvassa näkyi myös vanha kuljetushihna, joka johti tehtaan sydämenmuotoiselle ovelle.</p><p>Sellaista ovea ei Basso ollut koskaan nähnyt.</p><p>Basso halusi ylimpään kerrokseen. Siellä oli seissyt varjo, joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.</p><p>Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.</p><p>Basso ja Poksi seurasivat valokuvan kuljetushihnaa tehtaan takanurkkaan. Hihnan päässä seinässä oli ruosteinen huoltoluukku.</p><p>Luukun takana oli hylätty huoltokäytävä. Siellä oli pimeää ja hyytävän kylmää. Lattialla oli jääpaakkuja ja vanhoja putkia, joista tihkui ahneuden savua.</p><p>Käytävän perällä, aivan pimeyden reunalla, hehkui jotain punaista.</p><p>– En minä tuonne mene, Poksi sanoi. – Jos siellä osuu savuun, jäätyy hetkessä.</p><p>KLONK, KLONK. P1-ZZ4 kolisteli heidän perässään. Sen otsassa syttyi lamppu.</p><p>– MINÄ OLEN SULANUT. MINÄ KULJEN EDELLÄ. TE KULJETTE JÄLJISSÄNI. ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.</p><p>– Robotti tottelee vain tarkkoja käskyjä, Basso sanoi ja kääntyi lyhdyn suuntaan. – Autatko ohjaamaan sen perille?</p>"
     },
     {
      "ohje": "Ohjaa P1-ZZ4 sydämelle.",
@@ -1110,13 +1110,11 @@ window.TARINA = {
       "alku": "– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.",
       "tayttyi": "Listaan mahtuu kuusi käskyä.",
       "tyhjaLista": "Lisää ensin käskyjä.",
-      "seina": "– TÖRMÄYS SEINÄÄN. PALAAN ALKUUN.",
-      "tormaaJaa": "– TÖRMÄYS JÄÄHÄN. PALAAN ALKUUN.",
-      "tormaaSavu": "– TÖRMÄYS SAVUPUTKEEN. PALAAN ALKUUN.",
-      "loppui": "– OHJELMA LOPPUI. EN OLE PERILLÄ. PALAAN ALKUUN.",
-      "perilla": "– PERILLÄ. SYDÄN LÖYTYI."
+      "loppui": "– OHJELMA LOPPUI. EN OLE PERILLÄ.",
+      "perilla": "– PERILLÄ. SYDÄN LÖYTYI.",
+      "tormays": "– TÖRMÄYS. PALAAN ALKUUN."
      },
-     "apuTeksti": "Poksi: Ensin neljä askelta ylös.",
+     "apuTeksti": "Poksi: Katso! Ensin neljä askelta ylös.",
      "kuittaus": "Ohjasit P1-ZZ4:n sydämelle.",
      "kuittausApu": "Poksi ohjasi P1-ZZ4:n sydämelle.",
      "tehtava": "ohjelmointi",
@@ -1124,11 +1122,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Reitti johti suoraan seinään.</p><p>– Hieno kartta, Basso mutisi.</p><p>Poksi huomasi seinässä pienen sydämenmuotoisen painikkeen.</p><p>Naps!</p><p>Seinä siirtyi sivuun.</p><p>Sen takaa paljastui pölyinen portaikko.</p><p>Portaiden yläpäässä näkyi kynttilänvalo.</p><p>Basso tunnisti paikan heti.</p><p>– Poksiiii... tämähän johtaa Pahvin luokse!</p><p>Portaiden yläpäässä jokin liikahti.</p><p>NAAAAARSK!</p><p>– Mitä te siellä oikein kolistelette? kuului vanha ääni.</p><p>Basso puristi Poksin kättä.</p>"
+     "html": "<p>P1-ZZ4 pysähtyi käytävän perälle. Basso ja Poksi tulivat perässä täsmälleen samoja laattoja pitkin.</p><p>– PERILLÄ.</p><p>Mutta käytävä päättyi seinään.</p><p>– Umpikuja, Basso mutisi.</p><p>Punainen hehku tuli seinän pienestä sydämenmuotoisesta painikkeesta. Poksi painoi sitä.</p><p>Naps!</p><p>Seinä siirtyi sivuun.</p><p>Sen takaa paljastui pölyinen portaikko.</p><p>Portaiden yläpäästä kuului hidasta narinaa, kuin joku olisi keinunut vanhassa tuolissa.</p><p>Basso tunnisti paikan heti.</p><p>– Poksiiii... tämähän johtaa Pahvin luokse!</p><p>Portaiden yläpäässä jokin liikahti.</p><p>NAAAAARSK!</p><p>– Mitä te siellä oikein kolistelette? kuului vanha ääni.</p><p>Basso puristi Poksin kättä.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Kuka puhui portaiden yläpäässä?</p><p>Mitä Pahvi tekee kynttilänvalossa?</p><p>Ja kumpi pelkää enemmän: se, joka puristaa, vai se, jota puristetaan?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Kuka puhui portaiden yläpäässä?</p><p>Miksi Pahvi piileskelee ylimmässä kerroksessa?</p><p>Ja kumpi pelkää enemmän: se, joka puristaa, vai se, jota puristetaan?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
