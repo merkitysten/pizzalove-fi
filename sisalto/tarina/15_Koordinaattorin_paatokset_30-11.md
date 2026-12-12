@@ -1292,6 +1292,15 @@ Koordinaattori tekee muutokset lukukäsikirjoitukseen ehdotuksina luukku kerrall
 3. **Jälkeen-kuva vaihtui** (commit `9700eca`): Basson housut luonnolliset, venttiilitaulu sama kuin päiväkuvassa ja tehtävässä (4×3, yhdeksän kultaista, kolme jäässä), valokuvassa nuori laatikko punaisella poskisydämellä, pizza ja kolme iloista apinaa. Tiedostonimi ennallaan.
 4. Testaa luukku 12 kokonaan 390×664 ja 360×640: äänet a → tehtävä (ohje, savu ensimmäisellä kerralla, apu kolmannen epäonnistumisen jälkeen) → jälkeen-kuva → b → koukku.
 
+### P100 (12.12.2026 klo 12.10): luukku 13, tehtävä = P1-ZZ4:n ohjelmointi huoltokäytävässä (Marko hyväksyi idean, mekaniikka kokeilussa)
+
+Korvaa nykyisen valintatehtävän (reitit 3+4+5 vs. 6+3). Karttaa ei ole. Marko hylkäsi kartan, pelkän labyrintin ja «lyhin reitti» -version, koska niissä ei ollut aitoa selvitettävää.
+
+1. **Tarina:** sankarit löytävät hylätyn huoltokäytävän, joka on liian pimeä ja kylmä kulkea. P1-ZZ4:n otsalamppu valaisee, mutta robotti liikkuu vain tarkoilla käskyillä: «– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.» Maali on seinän pieni sydän, josta tarina jatkuu kuten ennen («Reitti johti suoraan seinään… Naps!»). Lukukäsikirjoituksen teksti tulee ehdotuksina erikseen.
+2. **Mekaniikka:** laattalattia 6 × 8, lähtö vasen alakulma, maali ylärivi. Esteinä jääpaakkuja ja savuputkia. Lapsi kokoaa enintään 6 käskyn listan napeilla: suunta (↑ ↓ ← →, ruudun suunnat) ja askelmäärä 1–6. Käynnistä ajaa listan askel kerrallaan (noin 0,38 s/askel), käynnissä oleva käsky korostuu. Esteeseen tai seinään osuminen: «TÖRMÄYS… PALAAN ALKUUN.», lista jää näkyviin korjattavaksi. Lista loppuu ennen maalia: «OHJELMA LOPPUI. EN OLE PERILLÄ.» Maaliin osuminen lopettaa heti. Kolmannen epäonnistumisen jälkeen Poksi näyttää ensimmäisen käskyn (↑4). Ei vetämistä.
+3. **Kokeiluversio (koordinaattori):** https://claude.ai/artifact/FsnPbstLgHDfQaVCCPxmV7 , ilman kuvitusta. Yksi ratkaisu: ↑4 →4 ↑3; muitakin on.
+4. **Seuraavaksi:** Marko kokeilee. Sen jälkeen kuvitus ruudukkoon (ChatGPT: lattia, esteet, robotti ylhäältä, sydän seinässä) ja vasta sitten Coden toteutus.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
