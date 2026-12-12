@@ -1470,6 +1470,15 @@ Tiedostot `julkinen/joulu/aanet/`: `luukku-13-a`, `tehtava-13-1`, `tehtava-13-to
    - käskyt loppuvat: «OHJEET LOPPUI KESKEN. PALAAN ALKUUN.» ja ääni `tehtava-13-kesken`
    Kuvat (liukas ja jäässä) pysyvät ennallaan: kuva kertoo, mitä tapahtui, ja teksti on se, mitä robotti sanoo.
 
+### P114 (13.12.2026 klo 00.20): parit korvaa luukun 20 tilaukset
+
+Code 00.15: luukussa 20 on jo `tilaukset` (kolme samanarvoista tilausta), joten `parit` odottaa paikkaa muistiossa 68_parit_odottaa_luukkua.md. Marko 00.16: «Voidaan korvata, jos sillä saadaan rikkaampi tehtävävalikoima.»
+
+**Codelle:**
+- Liitä `parit` (kahden täytteen pizzat kymmenestä täytteestä, 45) luukkuun 20 muistion 68 mukaan.
+- `tilaukset` poistuu luukusta 20 käytöstä, koska samanarvoisuus on jo luukuissa 10 ja 11. Älä poista sen koodia tai dataa: jätä se talteen samaan tapaan kuin `parit` odotti (oma muistio), jos sitä tarvitaan myöhemmin.
+- Luukku 20 aukeaa 20.12.; luukun 20 tarinateksti päivitetään `kasikirjoitus.md`:hen, kun Marko on käynyt läpi lukukäsikirjoituksen luukun 20 ehdotukset.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
