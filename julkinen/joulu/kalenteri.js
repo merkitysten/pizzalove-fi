@@ -3123,13 +3123,17 @@ function koeAjo() {
      vaimennus toistui KOLMANNEN kerran: mutaatio «kuuntelutila mitataan
      vain yhdestä luukusta» läpäisi, koska kuusi jäljelle jäävää riitti.
      Mitattu kuten edellinenkin, nostamalla luku 99:ään ja lukemalla
-     väitteen tulostama lista: 2, 7, 8, 9, 10, 11, 12.
-     ⚠️ Luukku 13 EI OLE listalla, ja syy on mitattu: `luukku-13-a.m4a`
-     puuttuu, joten `aaniKaytossa` on false eikä kuuntelutilaa ole.
-     Se ei ole tämän luvun vika vaan puuttuva äänitys — ja koska mikään
-     ei kertonut siitä, `joulukoe` sanoo sen nyt 🟡:llä (avattu luukku
-     ilman kertojan ääntä). Kun ääni saapuu, tämä luku nousee 8:aan. */
-  var KUUNTELU_ODOTUS = 7;
+     väitteen tulostama lista.
+     📐 13.12.2026: **9** (2, 7, 8, 9, 10, 11, 12, 13, 14). Luukun 13 ääni
+     on saapunut — tässä luki 8.12. että `luukku-13-a.m4a` puuttuu — ja
+     luukku 14 tuli mukaan P111:n myötä.
+     ⚠️ JA LATTIA OLI LÖYSTYNYT JUURI NIIN KUIN YLLÄ VAROITETAAN: lattia
+     jäi 7:ään, kun mitattu kattavuus nousi 9:ään, ja kahden luukun vara
+     söi vartijan — mutaatio «kuuntelutila mitataan vain yhdesta luukusta»
+     (joka poistaa luukun 7 mittauksesta) meni koko sarjassa läpi. Se EI
+     näkynyt tavallisessa ajossa, koska väite oli tosi; vain mutaatio
+     kertoi. Nosta tämä luku samalla kun kattavuus nousee. */
+  var KUUNTELU_ODOTUS = 9;
   var koePalautaAani = koeAaniHiljaiseksi();
 
   // 1 · data
