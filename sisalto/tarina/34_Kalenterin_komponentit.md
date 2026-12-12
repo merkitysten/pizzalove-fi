@@ -46,11 +46,11 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `10.5px` | 1 | `.kympit .valmispizza__lasku` |
 | `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
-| `12px` | 3 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
+| `12px` | 5 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 8 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
-| `14px` | 6 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
+| `14px` | 7 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
 | `15px` | 11 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
@@ -59,6 +59,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
+| `20px` | 1 | `.ohjelmointi__poista` |
 | `22px` | 1 | `.opastus h2` |
 | `24px` | 2 | `.lasku10__rivi`, `.luku10` |
 | `26px` | 1 | `.tulostusnakyma__sulje` |

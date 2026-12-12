@@ -7478,6 +7478,49 @@ function koeAjo() {
         vaite(o13Ero <= 3,
               'luukku ' + paiva + ': seinän sydän ei ole maaliruudun '
               + 'yläpuolella (ero ' + Math.round(o13Ero) + ' px)');
+        /* 📐 P101: LAUTA ON OLTAVA PELATTAVAN KOKOINEN. Marko mittasi
+           puhelimella, etta 160 px:n lauta (puolet kortin leveydesta) ei
+           riita. Vaite lukee SUHTEEN kortin sisaleveyteen, ei pikseleita:
+           pikseliraja olisi vaara jokaisella muulla laitteella. */
+        var o13Kortti = sisus.querySelector('.vuoro--ohjelmointi');
+        vaite(!!o13Kortti,
+              'luukku ' + paiva + ': tehtäväkortti ei saanut omaa luokkaansa');
+        var o13Oh0 = sisus.querySelector('.ohjelmointi__ohjaimet');
+        var o13Arkki0 = sisus.closest('dialog') || sisus.closest('.arkki');
+        var o13Raja0 = o13Arkki0 ? o13Arkki0.getBoundingClientRect().bottom
+                                 : window.innerHeight;
+        if (o13Kortti && o13Oh0) {
+          /* ⚠️ EHTO ON «ÄLÄ JÄTÄ TILAA KÄYTTÄMÄTTÄ», EI «OLE LEVEÄ».
+             Lauta kutistuu tarkoituksella, kun korkeus loppuu ensin —
+             ensimmäinen versio tästä väitteestä vaati 80 % leveyttä ja
+             oli siksi punainen matalalla ruudulla, vaikka mikään ei ollut
+             rikki. Vika, jota vastaan P101 kirjoitettiin, oli lauta joka
+             jätti tilaa KÄYTTÄMÄTTÄ (puolet leveydestä, ruutua jäljellä). */
+          var o13Osuus = o13L.width / o13Kortti.clientWidth;
+          var o13Vara = o13Raja0 - o13Oh0.getBoundingClientRect().bottom;
+          vaite(o13Osuus > 0.9 || o13Vara < 28,
+                'luukku ' + paiva + ': lauta on vain '
+                + Math.round(o13Osuus * 100) + ' % kortin leveydestä, vaikka '
+                + 'ruutua on jäljellä ' + Math.round(o13Vara) + ' px');
+        }
+        /* Ohjaimet mahtuvat ruudulle ilman vieritysta (P101 kohta 6).
+           «Ohita tehtava» saa jaada alle, joten mitta on OHJAINTEN. */
+        var o13Oh = sisus.querySelector('.ohjelmointi__ohjaimet');
+        var o13Arkki = sisus.closest('dialog') || sisus.closest('.arkki');
+        var o13Raja = o13Arkki ? o13Arkki.getBoundingClientRect().bottom
+                               : window.innerHeight;
+        /* ⚠️ VAIN RUUTUTILASSA. Vieritettavassa nakymassa kortti saa olla
+           ruutua pidempi — se on kehitysnakyma, ei lapsen nakyma, ja siella
+           vaite olisi pysyvasti punainen ilman etta mikaan on rikki. */
+        vaite(!ruututila() || (!!o13Oh
+              && o13Oh.getBoundingClientRect().bottom <= o13Raja + 1),
+              'luukku ' + paiva + ': ohjaimet jäävät ruudun alle');
+        /* Puhekupla on laudan PAALLA, ei sen alla (P101 kohta 3). */
+        var o13Kupla = sisus.querySelector('.ohjelmointi__kupla');
+        vaite(!!o13Kupla
+              && o13Kupla.getBoundingClientRect().top >= o13L.top - 1
+              && o13Kupla.getBoundingClientRect().bottom <= o13L.bottom + 1,
+              'luukku ' + paiva + ': robotin repliikki ei ole laudan päällä');
         var o13R = sisus.querySelector('.ohjelmointi__robo')
                         .getBoundingClientRect();
         var o13Y = (o13R.top + o13R.height / 2 - o13L.top) / o13L.height;

@@ -2399,23 +2399,33 @@ button,input,select,textarea{font-family:inherit}
 }
 /* --------------------------------- luukku 13 · robotin ohjelmointi (P100) *
    📐 RUUDUKKO ON KUVAN SISALLA, EI KUVAN REUNASSA. `luukku-13-lattia.webp`
-   on 1024 x 1536, ja laattojen alue alkaa 14,5 %:n korkeudelta: ylhaalla
-   on jainen seina, johon sydanpainike kuuluu. Siksi laudan kuvasuhde on
-   kuvan oma (2:3) eika ruudukon (6:8), ja jokainen laatta, este ja
-   robotti sijoitetaan PROSENTTEINA KUVASTA (tehtavat.js: `aseta`).
-   ⛔ Ala palauta `grid`ia: silloin ruudukko venyisi kuvan reunoihin ja
+   on 1024 x 1536, ja laattojen alue alkaa 14,5 %:n korkeudelta. P101
+   (Marko puhelimella 12.12.) leikkaa kuvan ylaosasta 8 % pois, jotta
+   laatoille jaa tilaa — siksi laatikon kuvasuhde on 1024 : (1536 x 0,92)
+   ja kuva on sen sisalla ylos nostettuna. Laatat, esteet, sydan ja
+   robotti sijoitetaan prosentteina LAATIKOSTA (tehtavat.js: `aseta`).
+   ⛔ Ala palauta `grid`ia: silloin ruudukko venyisi laatikon reunoihin ja
    laatat irtoaisivat saumoistaan.
-   📐 164 px ON MITATTU, EI VALITTU: kuvan korkeus on 1,5 x leveys, joten
-   170 px leveana kortti oli 360 x 640 ruudulla 1 px yli — ja «melkein
-   mahtuu» on sama asia kuin «ei mahdu». 164 px:lla lauta on 246 px korkea
-   ja kortti 632 px, eli varaa jaa kahdeksan pikselia (P100 kohta 7).
-   Pelkka ruudukko oli ennen kuvitusta 185 px leveana 247 px korkea; kuvan
-   seinakaista maksaa loput. ⛔ Jokainen lisatty pikseli maksaa 1,5 px
-   korkeutta — mittaa uudelleen, ala arvaa. */
+   📐 LAUDAN LEVEYS MITATAAN AJOSSA, EI TASSA. P101 kohta 1: lauta kortin
+   koko sisaleveydelle, ja kutistus vain sen verran kuin ylivuotoa on
+   (`sovita`). Tassa on vain yläraja 100 % ja alaraja, jota pienemmaksi
+   mittaus ei mene. ⛔ Ei nakymayksikoita (vh). */
 .ohjelmointi{display:flex;flex-direction:column;gap:6px;margin:2px 0}
-.ohjelmointi__lauta{position:relative;width:min(100%,164px);
-  aspect-ratio:1024 / 1536;margin:0 auto;border-radius:12px;overflow:hidden}
-.ohjelmointi__lattia{display:block;width:100%;height:100%;object-fit:fill}
+/* Kortti tehtavanakymassa: kapeammat sivupehmusteet, jotta lauta saa
+   leveytta (P101 kohta 1). */
+/* 📐 2 px EI OLE TYYLIVALINTA VAAN MITTA: 360 px:n ruudulla kuusi
+   44 px:n numeronappia ja viisi 4 px:n valia vaativat 284 px, ja
+   kortin sisaleveys on 6 px:n pehmusteella 278 px. Kosketuskohde
+   voitti pehmusteen (P101 kohta 6). */
+.vuoro--ohjelmointi{padding-left:2px;padding-right:2px}
+.vuoro--ohjelmointi .vuoro__ohje{font-size:14px;margin:0 0 2px}
+/* «Ohita tehtava» pieneksi tekstilinkiksi: se saa jaada ruudun alle
+   vieritettavaksi (P101 kohta 5). */
+.vuoro--ohjelmointi .vuoro__apu{font-size:12px;opacity:.7;margin-top:4px}
+.ohjelmointi__lauta{position:relative;width:100%;margin:0 auto;
+  aspect-ratio:1024 / 1413;border-radius:12px;overflow:hidden}
+.ohjelmointi__lattia{position:absolute;left:0;width:100%;height:auto;
+  display:block}
 /* Laatta on nakymaton kunnes siita tulee polku, maali tai tormays:
    kuva piirtaa lattian, koodi vain merkitsee sen. */
 .ohjelmointi__ruutu{position:absolute;transform:translate(-50%,-50%);
@@ -2431,29 +2441,52 @@ button,input,select,textarea{font-family:inherit}
 @keyframes ohjOsui{from{background:rgba(255,90,110,.85)}
   to{background:rgba(255,90,110,0)}}
 .ohjelmointi__sydan{position:absolute;transform:translate(-50%,-50%);
-  pointer-events:none}
+  pointer-events:none;z-index:2}
 .ohjelmointi__robo{position:absolute;transform:translate(-50%,-50%);
   object-fit:contain;pointer-events:none;
   filter:drop-shadow(0 0 10px rgba(255,236,170,.5));
   transition:left .3s ease,top .3s ease}
-.ohjelmointi__lista{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;
+/* Robotin repliikki puhekuplana laudan paalle (P101 kohta 3), ei omaksi
+   rivikseen laudan alle: jokainen rivi laudan alla on pois laatoilta. */
+.ohjelmointi__kupla{position:absolute;left:4%;right:4%;top:2%;z-index:3;
+  pointer-events:none}
+.ohjelmointi__kupla .palaute{margin:0;padding:5px 9px;border-radius:10px;
+  background:rgba(13,10,29,.78);color:#fff;font-size:12px;line-height:1.25;
+  text-align:center;backdrop-filter:blur(2px)}
+.ohjelmointi__kupla .palaute:empty{display:none}
+/* Rivi 1: kaskylista ja sen perassa ⌫ (P101 kohta 4). */
+.ohjelmointi__listarivi{display:grid;grid-template-columns:1fr auto;gap:6px}
+/* 📐 54 px = kaskynapin 44 px + pehmusteet. ⚠️ Ilman kiinteaa korkeutta
+   rivi kasvoi 10 px heti ensimmaisesta kaskysta, ja lauta kutistui
+   saman verran kesken tehtavan — mitattu 12.12. (252 -> 242 px). */
+.ohjelmointi__lista{display:flex;flex-wrap:wrap;gap:6px;min-height:54px;
   padding:5px;border-radius:10px;border:2px dashed #4a4380;
   align-items:center}
 .ohjelmointi__tyhja{font-size:13px;opacity:.6;padding-left:4px}
 .ohjelmointi__kasky{background:#f6c862;color:#1a1236;border:0;
   border-radius:8px;font:800 17px Poppins,sans-serif;padding:5px 10px;
-  min-height:38px;cursor:pointer}
+  min-height:44px;min-width:44px;cursor:pointer}
 .ohjelmointi__kasky--nyt{outline:3px solid #fff}
 .ohjelmointi__kasky--kesken{background:transparent;color:#f6c862;
   border:2px dashed #f6c862;animation:ohjVilk 1s infinite alternate}
 @keyframes ohjVilk{to{opacity:.45}}
 .ohjelmointi__kysymys{margin:0;text-align:center;font-size:14px;line-height:1.3}
-.ohjelmointi__rivi{display:grid;gap:6px}
-.ohjelmointi__rivi[hidden]{display:none}
-.ohjelmointi__rivi--suunnat{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ohjelmointi__ohjaimet{display:grid}
+.ohjelmointi__ohjaimet > .ohjelmointi__rivi{grid-area:1 / 1}
+.ohjelmointi__rivi{display:grid;gap:4px}
+/* ⚠️ `visibility`, EI `display`: rivit ovat paallekkain samassa
+   ruudussa, ja `display:none` romahduttaisi korkeuden takaisin
+   vaihteluun. Piilotettu rivi ei ota kosketuksia eika tarkennusta. */
+.ohjelmointi__rivi[hidden]{visibility:hidden;pointer-events:none}
+/* Rivi 2 (P101 kohta 4): suuntavaiheessa nelja nuolta + Kaynnista,
+   maaravaiheessa numerot 1-6 + Vaihda suunta. ⚠️ Kosketuskohde on
+   44 px, ja 360 px:n ruudulla seitseman nappia samalla rivilla olisi
+   40 px — siksi «Vaihda suunta» kietoutuu omalle rivilleen silloin kun
+   numerot eivat muuten mahdu. Mitattu, ei arvattu. */
+.ohjelmointi__rivi--suunnat{
+  grid-template-columns:repeat(4,minmax(44px,1fr)) minmax(80px,1.2fr)}
 .ohjelmointi__rivi--luvut{grid-template-columns:repeat(6,minmax(0,1fr))}
-.ohjelmointi__rivi--toiminnot{grid-template-columns:1fr 1fr 1.2fr}
-.ohjelmointi__rivi--toiminnot .ohjelmointi__nappi{min-height:40px}
+.ohjelmointi__poista{min-width:52px;font-size:20px}
 .ohjelmointi__nappi{font:700 19px Poppins,sans-serif;min-height:44px;
   border-radius:10px;border:2px solid #4a4380;background:#2b2650;
   color:#f3efff;cursor:pointer}

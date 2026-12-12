@@ -4811,6 +4811,18 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   var LATTIAKUVA = 'luukku-13-lattia.webp';   // 1024 × 1536
   var RX = 0.88, RL = 98.42;       // ruudukon vasen reuna ja leveys, % kuvasta
   var RY = 14.5, RK = 85;          // ruudukon ylä ja korkeus, % kuvasta
+  /* 📐 SEINAKAISTA LEIKATAAN (P101 kohta 2, Marko 12.12.): kuvasta
+     näytetään vain alaosa y = 8 %:sta alkaen, jotta laatoille jää tilaa.
+     Siitä seuraa, että KAIKKI pystymitat on muunnettava kuvan
+     prosenteista LAATIKON prosenteiksi — sama luku tarkoittaa kahta eri
+     asiaa ennen ja jälkeen leikkauksen. ⛔ Älä sekoita näitä: `RY` on
+     kuvassa 14,5 %, laatikossa 7,07 %. */
+  var LEIKKAUS = 8;                           // % kuvan ylaosasta pois
+  var JAA = 100 - LEIKKAUS;
+  function kuvasta(pros) { return (pros - LEIKKAUS) / JAA * 100; }
+  var LY = kuvasta(RY), LK = RK / JAA * 100;  // ruudukko laatikon sisalla
+  /* Laatikon kuvasuhde: leveys 1024, korkeus 1536 x 0,92. */
+  var SUHDE = 1024 / (1536 * JAA / 100);
   var ESTEKUVAT = { J: 'luukku-13-jaa.webp', S: 'luukku-13-putki.webp' };
   var ROBOKUVA = 'luukku-13-robotti.webp';
   /* ⚠️ NIMET HOUKUTTELEVAT PÄINVASTAISEEN KYTKENTÄÄN, JA TÄMÄ ON P100:n
@@ -4846,14 +4858,17 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   var lattia = e('img', 'ohjelmointi__lattia');
   lattia.src = 'kuvat/' + LATTIAKUVA;
   lattia.alt = '';
+  /* Kuva on laatikkoa korkeampi ja nostettu ylos: 8 % kuvan korkeudesta
+     on 8/92 = 8,696 % laatikon korkeudesta. */
+  lattia.style.top = (-LEIKKAUS / JAA * 100) + '%';
   lauta.appendChild(lattia);
   /* Ruudun koko prosentteina KUVASTA — sama laskukaava jokaiselle
      elementille, jotta este, robotti ja hehku osuvat samaan laattaan. */
-  var LEV = RL / SARAKKEITA, KOR = RK / RIVEJA;
+  var LEV = RL / SARAKKEITA, KOR = LK / RIVEJA;
   function aseta(el, x, y, osuus) {
     var o2 = osuus || 1;
     el.style.left = 'calc(' + (RX + LEV * (x + 0.5)) + '% )';
-    el.style.top = 'calc(' + (RY + KOR * (y + 0.5)) + '% )';
+    el.style.top = 'calc(' + (LY + KOR * (y + 0.5)) + '% )';
     el.style.width = (LEV * o2) + '%';
     el.style.height = (KOR * o2) + '%';
   }
@@ -4883,10 +4898,13 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   var sydan = e('img', 'ohjelmointi__sydan');
   sydan.src = 'kuvat/' + SYDANKUVA;
   sydan.alt = s.maali || 'sydän seinässä';
-  /* 📐 Keskikohta kohdasta 4: x = 0,88 % + 98,42 % × 4,5/6, y = 7,2 %. */
+  /* 📐 Vaakasuunta on kohdasta 4 (x = 0,88 % + 98,42 % × 4,5/6).
+     Pystysuunta on P101 kohdasta 2: sydän tulee jäljelle jäävän
+     seinäkaistan KESKELLE, eli puoliväliin laatikon ylareunan ja
+     ruudukon välissä — ja se saa ulottua vähän ylimmän rivin päälle. */
   sydan.style.left = (RX + RL * 4.5 / SARAKKEITA) + '%';
-  sydan.style.top = '7.2%';
-  sydan.style.width = '11%';
+  sydan.style.top = (LY / 2) + '%';
+  sydan.style.width = '13%';
   lauta.appendChild(sydan);
   var robo = e('img', 'ohjelmointi__robo');
   robo.src = 'kuvat/' + ROBOKUVA;
@@ -4900,13 +4918,22 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     nyt = [x, y];
   }
 
-  /* ---- robotin ääni ---- */
+  /* ---- robotin ääni: PUHEKUPLA LAUDAN PÄÄLLE (P101 kohta 3) ----
+     ⚠️ Kupla on KÄÄRE, ei itse palautekenttä. `kerro()` kirjoittaa
+     `className`in kokonaan uusiksi, joten kentälle annettu lisäluokka
+     katoaisi ensimmäisellä repliikillä — sama ansa kuin luukun 12
+     savutekstissä. Kääre pitää paikan, kenttä saa vaihtaa luokkaansa. */
+  var kupla = e('div', 'ohjelmointi__kupla');
+  lauta.appendChild(kupla);
   var palaute = palauteKentta(paikka);
+  kupla.appendChild(palaute);
 
   /* ---- käskylista ---- */
+  var listarivi = e('div', 'ohjelmointi__listarivi');
   var lista = e('div', 'ohjelmointi__lista');
   lista.setAttribute('aria-label', s.lista || 'Käskylista');
-  kehys.appendChild(lista);
+  listarivi.appendChild(lista);
+  kehys.appendChild(listarivi);
 
   /* ---- kysymys ja napit ---- */
   var kysymys = e('p', 'ohjelmointi__kysymys');
@@ -4915,8 +4942,15 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   suuntarivi.setAttribute('role', 'group');
   var maararivi = e('div', 'ohjelmointi__rivi ohjelmointi__rivi--luvut');
   maararivi.setAttribute('role', 'group');
-  kehys.appendChild(suuntarivi);
-  kehys.appendChild(maararivi);
+  /* ⚠️ RIVIT PÄÄLLEKKÄIN SAMAAN RUUTUUN, EI PERÄKKÄIN. Kumpikin vaihe
+     varaa saman tilan, joten lauta ei muuta kokoaan kesken tehtävän.
+     📐 Mitattu 12.12.: ilman tätä lauta kutistui 278 -> 241 px heti kun
+     lapsi valitsi suunnan, koska numerorivi on korkeampi. Hyppivä lauta
+     on pahempi kuin hieman pienempi lauta. */
+  var ohjaimet = e('div', 'ohjelmointi__ohjaimet');
+  ohjaimet.appendChild(suuntarivi);
+  ohjaimet.appendChild(maararivi);
+  kehys.appendChild(ohjaimet);
 
   Object.keys(SUUNNAT).forEach(function (k) {
     var b = e('button', 'ohjelmointi__nappi');
@@ -4942,32 +4976,59 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   vaihda.textContent = s.vaihda || 'Vaihda suunta';
   vaihda.addEventListener('click', function () { kesken = null; piirra(); });
   maararivi.appendChild(vaihda);
-
-  var toiminnot = e('div', 'ohjelmointi__rivi ohjelmointi__rivi--toiminnot');
-  var poista = e('button', 'ohjelmointi__nappi ohjelmointi__nappi--teksti');
+  /* ⌫ käskylistan perään (P101 kohta 4): poistaa viimeisen tai
+     keskeneräisen käskyn. «Tyhjennä» poistui — ⌫ ja käskyn napautus
+     riittävät, ja jokainen rivi maksaa pystytilaa laudalta. */
+  var poista = e('button', 'ohjelmointi__nappi ohjelmointi__poista');
   poista.type = 'button';
-  poista.textContent = s.poista || 'Poista viimeinen';
+  poista.textContent = '⌫';
+  poista.setAttribute('aria-label', s.poista || 'Poista viimeinen käsky');
   poista.addEventListener('click', function () {
     if (ajossa || ohi) return;
     if (kesken) kesken = null; else ohjelma.pop();
     piirra();
   });
-  var tyhjenna = e('button', 'ohjelmointi__nappi ohjelmointi__nappi--teksti');
-  tyhjenna.type = 'button';
-  tyhjenna.textContent = s.tyhjenna || 'Tyhjennä';
-  tyhjenna.addEventListener('click', function () {
-    if (ajossa || ohi) return;
-    ohjelma = []; kesken = null; nollaaPolku(); sijoita(alku[0], alku[1]);
-    piirra();
-  });
+  listarivi.appendChild(poista);
   var aja = e('button', 'ohjelmointi__nappi ohjelmointi__aja');
   aja.type = 'button';
   aja.textContent = s.aja || 'Käynnistä';
   aja.addEventListener('click', kaynnista);
-  toiminnot.appendChild(poista);
-  toiminnot.appendChild(tyhjenna);
-  toiminnot.appendChild(aja);
-  kehys.appendChild(toiminnot);
+  suuntarivi.appendChild(aja);
+
+  /* ---- 📐 LAUTA NIIN ISOKSI KUIN RUUTUUN MAHTUU (P101 kohta 1) ----
+     Marko puhelimella 12.12.: «Kartan pitää olla selkeästi isompi, jotta
+     tuota pystyy pelaamaan.»
+     ⚠️ Mitta on otettava RUUDULTA, ei arvattava: kortin sisäleveys,
+     turva-alueet ja ohjainten korkeus ovat eri jokaisella laitteella —
+     ja ⛔ näkymäyksiköitä (vh) ei saa käyttää, koska selaimen kromi
+     muuttaa ne kesken tehtävän. Siksi lauta levitetään täyteen leveyteen
+     ja kutistetaan sen jälkeen juuri sen verran kuin ylivuotoa on.
+     ⚠️ Mitta otetaan OHJAINRIVIN pohjasta, ei kortin: «Ohita tehtävä»
+     saa jäädä ruudun alle (P101 kohta 5). */
+  function sovita() {
+    if (!kehys.isConnected) return;
+    lauta.style.width = '';
+    var arkki = kehys.closest('dialog') || kehys.closest('.arkki');
+    var raja = arkki ? arkki.getBoundingClientRect().bottom
+                     : (window.innerHeight || 0);
+    for (var kierros = 0; kierros < 5; kierros++) {
+      var pohja = ohjaimet.getBoundingClientRect().bottom;
+      var yli = pohja - raja + 4;              // 4 px pelivara
+      if (yli <= 0) break;
+      var nyt2 = lauta.getBoundingClientRect().width;
+      var uusi = Math.max(150, nyt2 - yli * SUHDE - 1);
+      if (uusi >= nyt2) break;
+      lauta.style.width = uusi + 'px';
+    }
+  }
+  var sovitusAjastin = null;
+  function sovitaPian() {
+    clearTimeout(sovitusAjastin);
+    sovitusAjastin = setTimeout(sovita, 60);
+  }
+  window.addEventListener('resize', sovitaPian);
+  if (lattia.complete) sovitaPian(); else lattia.addEventListener('load', sovitaPian);
+
 
   function valitseSuunta(k) {
     if (ajossa || ohi) return;
@@ -5019,13 +5080,13 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     /* Vain toinen vaihe näkyy kerrallaan (P100 kohta 2). */
     suuntarivi.hidden = !!kesken;
     maararivi.hidden = !kesken;
+    sovitaPian();
     kysymys.textContent = kesken
       ? (s.maara || 'Montako askelta') + ' ' + SUUNNAT[kesken][2] + ' ?'
       : (s.suunta || 'Mihin suuntaan robotti menee?');
     var lukossa = ajossa || ohi;
     poista.disabled = lukossa || (!ohjelma.length && !kesken);
-    tyhjenna.disabled = lukossa || (!ohjelma.length && !kesken);
-    aja.disabled = lukossa || !ohjelma.length;
+    aja.disabled = lukossa || !ohjelma.length || !!kesken;
   }
 
   function nollaaPolku() {
@@ -5149,10 +5210,15 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     setTimeout(function () { aAskel(i, s2 + 1); }, ASKEL);
   }
 
+  /* Kortti saa oman luokkansa: tehtävänäkymässä sivupehmusteet ovat
+     kapeammat ja «Ohita tehtävä» on pieni tekstilinkki (P101 kohdat 1 ja 5). */
+  var kortti13 = kehys.closest('.vuoro');
+  if (kortti13) kortti13.classList.add('vuoro--ohjelmointi');
   sijoita(alku[0], alku[1]);
   piirra();
   kerro(palaute, s.alku || '– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.');
   soitaJosOn('tehtava-13-1');
+  sovitaPian();
 };
 
 /* ----------------------------------------------- 15 · palat ystäville

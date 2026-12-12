@@ -1626,6 +1626,28 @@ MUTAATIOT = [
      "      robo.src = 'kuvat/' + ROBOKUVA;   // takaisin tavallisena\n",
      ""),
 
+    # ---- P101: lauta pelattavan kokoiseksi (Marko puhelimella 12.12.) ----
+    # ⚠️ NAMA AJETAAN KEHYSSIVULLA (`PUHELIN`): P101 on puhelimen vika.
+    #    Oletusajossa (500 px leveä, korkea ikkuna) lauta mahtuu ilman
+    #    kutistusta ja ohjaimet ruudulle, joten molemmat mutaatiot olivat
+    #    vihreita — eli «ei huomattu» tarkoitti «ei mitattu».
+    ('P101: lauta jaa puoleen leveyteen',
+     'kalenteri.css',
+     ".ohjelmointi__lauta{position:relative;width:100%;margin:0 auto;",
+     ".ohjelmointi__lauta{position:relative;width:50%;margin:0 auto;",
+     'PUHELIN'),
+
+    ('P101: robotin repliikki valuu laudan alle',
+     'tehtavat.js',
+     "  var kupla = e('div', 'ohjelmointi__kupla');\n  lauta.appendChild(kupla);",
+     "  var kupla = e('div', 'ohjelmointi__kupla');\n  kehys.appendChild(kupla);"),
+
+    ('P101: ohjaimet valuvat ruudun alle',
+     'tehtavat.js',
+     "      var yli = pohja - raja + 4;              // 4 px pelivara",
+     "      var yli = pohja - raja - 400;",
+     'PUHELIN'),
+
     ('P100: laatat irtoavat kuvan saumoista',
      'tehtavat.js',
      "  var RY = 14.5, RK = 85;",
