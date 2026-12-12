@@ -5111,7 +5111,13 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   function epaonnistui(viesti, aani) {
     epaonnistumisia += 1;
     kerro(palaute, viesti);
-    if (aani) soitaJosOn('tehtava-13-' + aani);
+    /* ⚠️ Oma nimi ensin, yhteinen varalla: jos vain `tehtava-13-tormays`
+       on äänitetty, se soi molemmissa törmäyksissä. */
+    if (aani) {
+      soitaJosOn('tehtava-13-' + aani);
+      if (aani !== 'kesken') soitaVaralla('tehtava-13-' + aani,
+                                          'tehtava-13-tormays');
+    }
     if (epaonnistumisia >= APU_KUN && !vihjeAnnettu) vihje();
     setTimeout(function () {
       if (ohi) return;
@@ -5119,6 +5125,7 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
       korosta(-1);
       nollaaPolku();
       robo.src = 'kuvat/' + ROBOKUVA;   // takaisin tavallisena
+      robo.classList.remove('ohjelmointi__robo--isku');
       sijoita(alku[0], alku[1]);
       piirra();
     }, PALUU);
@@ -5130,6 +5137,17 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
      kohta 6). Tulos olisi ollut 404 jokaisesta törmäyksestä. Tämä on sama
      kuvio, jota vastaan P11 kirjoitettiin: tehtävä toimii tekstinä, ja
      ääni soi vasta kun tiedosto on olemassa. */
+  /* Soittaa varanimen vain, JOS ensisijaista ei ole olemassa. */
+  function soitaVaralla(ensin, vara) {
+    if (!apu || !apu.soitaOhje || !apu.onkoAani) return;
+    apu.onkoAani(ensin).then(function (on) {
+      if (on || ohi) return;
+      apu.onkoAani(vara).then(function (on2) {
+        if (on2 && !ohi) apu.soitaOhje(vara);
+      });
+    });
+  }
+
   function soitaJosOn(nimi) {
     if (!apu || !apu.soitaOhje) return;
     if (!apu.onkoAani) { apu.soitaOhje(nimi); return; }
@@ -5171,32 +5189,40 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     if (ohi) return;
     if (i >= ohjelma.length) {
       kehys.classList.remove('ohjelmointi--ajossa');
-      epaonnistui(s.loppui || '– OHJELMA LOPPUI. EN OLE PERILLÄ.', 'kesken');
+      epaonnistui(s.loppui || '– KÄSKYT LOPPUIVAT. EN OLE VIELÄ PERILLÄ.',
+                  'kesken');
       return;
     }
     korosta(i);
     if (s2 >= ohjelma[i][1]) { aAskel(i + 1, 0); return; }
     var d = SUUNNAT[ohjelma[i][0]];
     var x = nyt[0] + d[0], y = nyt[1] + d[1];
-    /* ⚠️ YKSI REPLIIKKI, KOSKA ÄÄNITE ON YKSI (P100 kohta 6:
-       `tehtava-13-tormays` = «TÖRMÄYS. PALAAN ALKUUN.»). Kolme eri
-       tekstiä olisi tarkoittanut, että kuultu ja luettu sanovat eri
-       asian — se on tasan se, minkä P99 korjasi luukusta 12. */
+    /* ⚠️ REPLIIKKI KERTOO, MITÄ TAPAHTUI — EI ETTÄ «TÖRMÄYS».
+       Marko 12.12. klo 21.42: teksti oli kömpelö, ja kuvasta ei ehdi
+       hoksata mitä tapahtui. Siksi jää ja savu sanovat eri asian, kuten
+       kuvatkin: `-liukas` ja `-jaassa`. 🎤 Äänitteitä on silloin kaksi
+       (`tehtava-13-liukastui`, `tehtava-13-jaatyi`); jos vain
+       `tehtava-13-tormays` on nauhalla, se soi molemmissa. */
     if (x < 0 || y < 0 || x >= SARAKKEITA || y >= RIVEJA) {
       kehys.classList.remove('ohjelmointi--ajossa');
-      epaonnistui(s.tormays || '– TÖRMÄYS. PALAAN ALKUUN.', 'tormays');
+      epaonnistui(s.seina || '– OHO! TÖRMÄSIN SEINÄÄN. ALOITAN ALUSTA.',
+                  'tormays');
       return;
     }
     var merkki = KARTTA[y][x];
     if (merkki === 'J' || merkki === 'S') {
-      /* Robotti menee kiinni esteeseen ja vaihtaa kuvaa (P100 kohta 4).
-         Ilman siirtoa lapsi näkee vain punaisen välähdyksen eikä sitä,
-         MIHIN robotti osui. */
+      /* Robotti menee kiinni esteeseen, vaihtaa kuvaa ja SUURENEE.
+         📐 Marko 12.12.: ruudun kokoisena kuva jäi liian pieneksi, jotta
+         sen hoksaa — siksi törmäyskuva on 1,8-kertainen. */
       ruutu(x, y).classList.add('ohjelmointi__ruutu--osui');
       sijoita(x, y);
       robo.src = 'kuvat/' + TORMAYSKUVAT[merkki];
+      robo.classList.add('ohjelmointi__robo--isku');
       kehys.classList.remove('ohjelmointi--ajossa');
-      epaonnistui(s.tormays || '– TÖRMÄYS. PALAAN ALKUUN.', 'tormays');
+      epaonnistui(merkki === 'J'
+        ? (s.liukastui || '– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.')
+        : (s.jaatyi || '– BRRR! SAVU JÄÄDYTTI MINUT. ALOITAN ALUSTA.'),
+        merkki === 'J' ? 'liukastui' : 'jaatyi');
       return;
     }
     ruutu(nyt[0], nyt[1]).classList.add('ohjelmointi__ruutu--polku');

@@ -1106,9 +1106,11 @@ window.TARINA = {
       "maali": "sydän seinässä",
       "tayttyi": "Listaan mahtuu kuusi käskyä.",
       "tyhjaLista": "Lisää ensin käskyjä.",
-      "loppui": "– OHJELMA LOPPUI. EN OLE PERILLÄ.",
+      "loppui": "– KÄSKYT LOPPUIVAT. EN OLE VIELÄ PERILLÄ.",
       "perilla": "– PERILLÄ. SYDÄN LÖYTYI.",
-      "tormays": "– TÖRMÄYS. PALAAN ALKUUN."
+      "liukastui": "– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.",
+      "jaatyi": "– BRRR! SAVU JÄÄDYTTI MINUT. ALOITAN ALUSTA.",
+      "seina": "– OHO! TÖRMÄSIN SEINÄÄN. ALOITAN ALUSTA."
      },
      "apuTeksti": "Poksi: Katso! Ensin neljä askelta ylös.",
      "kuittaus": "Ohjasit P1-ZZ4:n sydämelle.",

@@ -1665,13 +1665,27 @@ MUTAATIOT = [
 
     ('P101b: kupla palaa laudan ylareunaan sydamen paalle',
      'kalenteri.css',
-     ".ohjelmointi__kupla{position:absolute;left:4%;right:4%;bottom:2%;z-index:3;",
-     ".ohjelmointi__kupla{position:absolute;left:4%;right:4%;top:2%;z-index:3;"),
+     ".ohjelmointi__kupla{position:absolute;left:3%;right:3%;top:50%;z-index:3;\n"
+     "  transform:translateY(-50%);pointer-events:none}",
+     ".ohjelmointi__kupla{position:absolute;left:3%;right:3%;top:2%;z-index:3;\n"
+     "  pointer-events:none}"),
 
     ('P100: laatat irtoavat kuvan saumoista',
      'tehtavat.js',
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
+
+    ('P101d: tormayskuva jaa laatan kokoiseksi',
+     'kalenteri.css',
+     ".ohjelmointi__robo--isku{z-index:4;\n"
+     "  transform:translate(-50%,-50%) scale(1.8);",
+     ".ohjelmointi__robo--isku{z-index:4;\n"
+     "  transform:translate(-50%,-50%) scale(1);"),
+
+    ('P101d: kompela «TORMAYS» -repliikki palaa',
+     'tehtavat.js',
+     "        ? (s.liukastui || '– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.')",
+     "        ? '– TÖRMÄYS. PALAAN ALKUUN.'"),
 
     ('P101c: nuolinapit venyvat numeroita korkeammiksi',
      'kalenteri.css',

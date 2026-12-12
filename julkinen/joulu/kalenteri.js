@@ -7613,11 +7613,25 @@ function koeAjo() {
           var o13Rob = sisus.querySelector('.ohjelmointi__robo');
           if (o13Rob && /liukas/.test(o13Rob.getAttribute('src') || '')) {
             nyky.ohjKuvaNahty = true;
+            /* 📐 Suurennus mitataan TÖRMÄYSHETKELLÄ: 1,6 s:n kuluttua
+               robotti on taas tavallinen ja luku olisi 1,0. */
+            var o13Laatta = sisus.querySelector('.ohjelmointi__ruutu');
+            if (o13Laatta) {
+              nyky.ohjIskuKoko = o13Rob.getBoundingClientRect().width
+                / (o13Laatta.getBoundingClientRect().width || 1);
+            }
           }
           tehty = true;
         } else {
-          vaite((sisus.innerText || '').indexOf('TÖRMÄYS') >= 0,
+          /* ⚠️ «ALOITAN ALUSTA», EI «TÖRMÄYS»: repliikki kertoo mitä
+             tapahtui (Marko 12.12. klo 21.42). */
+          vaite((sisus.innerText || '').indexOf('ALOITAN ALUSTA') >= 0,
                 'luukku ' + paiva + ': robotti ei pysähtynyt esteeseen');
+          vaite((sisus.innerText || '').indexOf('LIUKASTUIN') >= 0,
+                'luukku ' + paiva + ': repliikki ei kerro, mitä tapahtui');
+          vaite((nyky.ohjIskuKoko || 0) >= 1.4,
+                'luukku ' + paiva + ': törmäyskuva ei suurentunut (laatan '
+                + Math.round((nyky.ohjIskuKoko || 0) * 100) + ' %)');
           /* «↑6» vie jääpaakkuun, joten odotettu kuva on `-liukas`
              (P100 kohta 4). */
           vaite(!!nyky.ohjKuvaNahty,

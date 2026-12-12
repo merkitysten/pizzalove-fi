@@ -46,7 +46,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `10.5px` | 1 | `.kympit .valmispizza__lasku` |
 | `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
-| `12px` | 5 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
+| `12px` | 4 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 8 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
@@ -54,7 +54,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
 | `15px` | 11 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
-| `16px` | 6 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
+| `16px` | 7 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
 | `17px` | 1 | `.tarina h3` |
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |

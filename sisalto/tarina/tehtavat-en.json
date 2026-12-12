@@ -761,15 +761,23 @@
    "en": ""
   },
   "luukut.13.0.sanat.loppui": {
-   "fi": "– OHJELMA LOPPUI. EN OLE PERILLÄ.",
+   "fi": "– KÄSKYT LOPPUIVAT. EN OLE VIELÄ PERILLÄ.",
    "en": ""
   },
   "luukut.13.0.sanat.perilla": {
    "fi": "– PERILLÄ. SYDÄN LÖYTYI.",
    "en": ""
   },
-  "luukut.13.0.sanat.tormays": {
-   "fi": "– TÖRMÄYS. PALAAN ALKUUN.",
+  "luukut.13.0.sanat.liukastui": {
+   "fi": "– OHO! LIUKASTUIN JÄÄHÄN. ALOITAN ALUSTA.",
+   "en": ""
+  },
+  "luukut.13.0.sanat.jaatyi": {
+   "fi": "– BRRR! SAVU JÄÄDYTTI MINUT. ALOITAN ALUSTA.",
+   "en": ""
+  },
+  "luukut.13.0.sanat.seina": {
+   "fi": "– OHO! TÖRMÄSIN SEINÄÄN. ALOITAN ALUSTA.",
    "en": ""
   },
   "luukut.13.0.apuTeksti": {
