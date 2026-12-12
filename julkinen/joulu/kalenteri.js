@@ -7473,11 +7473,16 @@ function koeAjo() {
                           .getBoundingClientRect();
         var o13M = sisus.querySelector('.ohjelmointi__ruutu--maali')
                         .getBoundingClientRect();
-        var o13Ero = Math.abs((o13Syd.left + o13Syd.width / 2)
-                              - (o13M.left + o13M.width / 2));
+        /* 📐 SYDÄN ON MAALIRUUDUSSA (Marko 12.12. klo 21.30, kumoaa
+           P100 kohdan 4). Mitataan keskipisteiden etäisyys MOLEMMISSA
+           suunnissa: pelkkä sarakevertailu oli tosi myös silloin, kun
+           sydän leijui ruudukon yläpuolella. */
+        var o13Ero = Math.hypot(
+          (o13Syd.left + o13Syd.width / 2) - (o13M.left + o13M.width / 2),
+          (o13Syd.top + o13Syd.height / 2) - (o13M.top + o13M.height / 2));
         vaite(o13Ero <= 3,
-              'luukku ' + paiva + ': seinän sydän ei ole maaliruudun '
-              + 'yläpuolella (ero ' + Math.round(o13Ero) + ' px)');
+              'luukku ' + paiva + ': sydän ei ole maaliruudussa (ero '
+              + Math.round(o13Ero) + ' px)');
         /* 📐 P101: LAUTA ON OLTAVA PELATTAVAN KOKOINEN. Marko mittasi
            puhelimella, etta 160 px:n lauta (puolet kortin leveydesta) ei
            riita. Vaite lukee SUHTEEN kortin sisaleveyteen, ei pikseleita:
@@ -7521,6 +7526,21 @@ function koeAjo() {
            huomaamatta: lisattaessa ne nayttavat avuliailta. */
         vaite(!sisus.querySelector('.ohjelmointi__kysymys'),
               'luukku ' + paiva + ': kysymysrivi palasi ohjainten ylle');
+        /* 📐 NUOLET JA NUMEROT OVAT SAMAN KORKUISIA (Marko 12.12. klo
+           21.35). Vaiheet jakavat saman ruudun, joten korkeampi rivi
+           venyttaa matalamman — ja venyminen nakyy VAIN mittaamalla,
+           koska nappi nayttaa silloinkin napilta. */
+        var o13Nuoli = sisus.querySelector(
+          '.ohjelmointi__rivi--suunnat .ohjelmointi__nappi');
+        var o13Luku = sisus.querySelector(
+          '.ohjelmointi__rivi--luvut .ohjelmointi__nappi');
+        if (o13Nuoli && o13Luku) {
+          var o13Kork = Math.abs(o13Nuoli.getBoundingClientRect().height
+                                 - o13Luku.getBoundingClientRect().height);
+          vaite(o13Kork <= 2,
+                'luukku ' + paiva + ': nuolinapit venyivät numeroita '
+                + Math.round(o13Kork) + ' px korkeammiksi');
+        }
         /* Puhekupla on laudan PAALLA, ei sen alla (P101 kohta 3). */
         var o13Kupla = sisus.querySelector('.ohjelmointi__kupla');
         vaite(!!o13Kupla && !o13Kupla.textContent.trim(),

@@ -2478,7 +2478,11 @@ button,input,select,textarea{font-family:inherit}
   border:2px dashed #f6c862;animation:ohjVilk 1s infinite alternate}
 @keyframes ohjVilk{to{opacity:.45}}
 .ohjelmointi__ohjaimet{display:grid}
-.ohjelmointi__ohjaimet > .ohjelmointi__rivi{grid-area:1 / 1}
+/* ⚠️ `align-content:start` ESTAA VENYMISEN. Rivit jakavat saman ruudun,
+   joten ilman tata matalampi rivi venyy korkeamman mittaiseksi — ja
+   juuri siita syntyivat «tarpeettoman suuret» nuolinapit. */
+.ohjelmointi__ohjaimet > .ohjelmointi__rivi{grid-area:1 / 1;
+  align-content:start}
 .ohjelmointi__rivi{display:grid;gap:4px}
 /* ⚠️ `visibility`, EI `display`: rivit ovat paallekkain samassa
    ruudussa, ja `display:none` romahduttaisi korkeuden takaisin
@@ -2497,7 +2501,6 @@ button,input,select,textarea{font-family:inherit}
   border-radius:10px;border:2px solid #4a4380;background:#2b2650;
   color:#f3efff;cursor:pointer}
 .ohjelmointi__nappi--teksti{font-size:14px;font-weight:700}
-.ohjelmointi__rivi--luvut .ohjelmointi__nappi--teksti{grid-column:1 / -1}
 .ohjelmointi__nappi:disabled{opacity:.4;cursor:default}
 .ohjelmointi__aja{background:#3ec27a;border-color:#3ec27a;color:#0b2416}
 .ohjelmointi__vihje{margin:6px 0 0}

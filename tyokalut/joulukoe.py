@@ -1673,10 +1673,18 @@ MUTAATIOT = [
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
 
-    ('P100: seinan sydan ei ole maalisarakkeen kohdalla',
+    ('P101c: nuolinapit venyvat numeroita korkeammiksi',
+     'kalenteri.css',
+     ".ohjelmointi__ohjaimet > .ohjelmointi__rivi{grid-area:1 / 1;\n"
+     "  align-content:start}",
+     ".ohjelmointi__ohjaimet > .ohjelmointi__rivi{grid-area:1 / 1}\n"
+     ".ohjelmointi__rivi--luvut .ohjelmointi__nappi:last-child{\n"
+     "  grid-column:1 / -1}"),
+
+    ('P101c: sydan ei ole maaliruudussa',
      'tehtavat.js',
-     "  sydan.style.left = (RX + RL * 4.5 / SARAKKEITA) + '%';",
-     "  sydan.style.left = (RX + RL * 2.5 / SARAKKEITA) + '%';"),
+     "  aseta(sydan, maali[0], maali[1], 0.82);",
+     "  aseta(sydan, 0, 0, 0.82);"),
 
     # ---- P97: savu kuvana ja kertojan repliikki ----
     ('P97: savu ei ole kuva',

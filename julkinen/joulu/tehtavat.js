@@ -4886,8 +4886,13 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
                                  : (s.savu || 'savuputki'));
         r.appendChild(ek);
       }
-      /* ⛔ EI SYDÄNTÄ MAALIRUUTUUN. Sydän on seinässä ruudukon YLÄPUOLELLA
-         (P100 kohta 4); maaliruutu vain hehkuu kultaisena. */
+      /* ⚠️ SYDÄN ON MAALIRUUDUSSA — JA TÄMÄ KUMOAA P100 KOHDAN 4.
+         Tässä luki «⛔ ei sydäntä maaliruutuun, sydän on seinässä
+         ruudukon yläpuolella». Marko 12.12. klo 21.30: «Laita se sydän
+         sinne ruutuun, jonne yritetään päästä. Vaikka se on oikeasti
+         seinässä, niin tässä kuvakulmassa se näyttää paremmalta.»
+         Ylhäältä katsotussa ruudukossa seinäkaista ei lue seinänä, ja
+         maali on se, mitä lapsi tähtää. */
       if (merkki === 'M') { r.classList.add('ohjelmointi__ruutu--maali');
                             maali = [x, y]; }
       if (merkki === 'A') alku = [x, y];
@@ -4898,13 +4903,10 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   var sydan = e('img', 'ohjelmointi__sydan');
   sydan.src = 'kuvat/' + SYDANKUVA;
   sydan.alt = s.maali || 'sydän seinässä';
-  /* 📐 Vaakasuunta on kohdasta 4 (x = 0,88 % + 98,42 % × 4,5/6).
-     Pystysuunta on P101 kohdasta 2: sydän tulee jäljelle jäävän
-     seinäkaistan KESKELLE, eli puoliväliin laatikon ylareunan ja
-     ruudukon välissä — ja se saa ulottua vähän ylimmän rivin päälle. */
-  sydan.style.left = (RX + RL * 4.5 / SARAKKEITA) + '%';
-  sydan.style.top = (LY / 2) + '%';
-  sydan.style.width = '13%';
+  /* Sydän istuu maaliruudussa, samalla kaavalla kuin esteet ja robotti.
+     ⛔ Älä sijoita sitä pikseleillä tai omalla prosentillaan: silloin se
+     irtoaisi ruudukosta heti, kun laudan koko muuttuu. */
+  aseta(sydan, maali[0], maali[1], 0.82);
   lauta.appendChild(sydan);
   var robo = e('img', 'ohjelmointi__robo');
   robo.src = 'kuvat/' + ROBOKUVA;
@@ -4975,11 +4977,13 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
       maaranapit.push(b);
     })(n);
   }
-  var vaihda = e('button', 'ohjelmointi__nappi ohjelmointi__nappi--teksti');
-  vaihda.type = 'button';
-  vaihda.textContent = s.vaihda || 'Vaihda suunta';
-  vaihda.addEventListener('click', function () { kesken = null; piirra(); });
-  maararivi.appendChild(vaihda);
+  /* ⛔ EI «VAIHDA SUUNTA» -NAPPIA, VAIKKA P101 KOHTA 4 SEN LISTAA.
+     Marko 12.12. klo 21.35: «Nuolinäppäimet ovat tarpeettoman suuret.»
+     Syy oli tämä nappi: se kietoutui numeroiden alle omalle rivilleen,
+     ja koska vaiheet jakavat saman ruudun, NUOLIRIVI venyi sen
+     korkuiseksi. 📐 Yksi nappi maksoi siis noin 48 px laudalta.
+     Suunnan peruminen on jäljellä kahdella tavalla: ⌫ ja vilkkuvan
+     «↑?»-sirun napautus. Kolmas tapa tehdä sama asia ei ole ominaisuus. */
   /* ⌫ käskylistan perään (P101 kohta 4): poistaa viimeisen tai
      keskeneräisen käskyn. «Tyhjennä» poistui — ⌫ ja käskyn napautus
      riittävät, ja jokainen rivi maksaa pystytilaa laudalta. */

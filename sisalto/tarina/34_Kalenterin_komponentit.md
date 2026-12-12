@@ -85,7 +85,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.nappi--toinen` | `background: transparent` · `color: var(--nappi-toinen-teksti,#f6c862)` · `border: 2px solid #d9a441` · `box-shadow: none` | index.html, kalenteri.js |
 | `.nappi--vaalea` | `background: #fff3d2` · `color: #6d4300` · `border: 2px solid #d9a441` · `box-shadow: 0 2px 0 rgba(217,164,65,.45)` · `font-weight: 800` | kalenteri.js |
 | `.ohjelmointi__nappi` | `background: #2b2650` · `color: #f3efff` · `border: 2px solid #4a4380` · `border-radius: 10px` · `min-height: 44px` | tehtavat.js |
-| `.ohjelmointi__nappi--teksti` | `font-size: 14px` · `font-weight: 700` | tehtavat.js |
+| `.ohjelmointi__nappi--teksti` | `font-size: 14px` · `font-weight: 700` | — |
 | `.saadin` | `background: none` · `color: #f6c862` · `border: 0` · `box-shadow: none` · `padding: 0` · `width: 44px` · `height: 44px` | kalenteri.js, tehtavat.js |
 | `.saadin--pois` | `color: #8d7a52` | — |
 | `.saadin__aalto` | — | — |
