@@ -1313,6 +1313,21 @@ Korvaa nykyisen valintatehtävän (reitit 3+4+5 vs. 6+3). Karttaa ei ole. Marko 
 6. **Äänitteet (Marko äänittää myöhemmin):** `luukku-13-a`, `tehtava-13-1` (ohje: «Anna robotille käskyt. Valitse ensin suunta ja sitten askelten määrä. Kun käskyt ovat valmiit, paina Käynnistä.»), `tehtava-13-tormays` («TÖRMÄYS. PALAAN ALKUUN.»), `tehtava-13-kesken` («OHJELMA LOPPUI. EN OLE PERILLÄ.»), `tehtava-13-apu` (Poksi: «Katso! Ensin neljä askelta ylös.», vasta kolmannen epäonnistumisen jälkeen), `luukku-13-b`, `luukku-13-koukku`. Tehtävä toimii ilman ääniä tekstinä (kuten kokeiluversiossa), äänet soivat kun tiedostot ovat olemassa.
 7. **Code:** toteuta tehtävä P100:n ja kokeiluversion mukaan, kuvat kohdan 4 mitoilla, ja testaa 390 × 664 ja 360 × 640. Koko lauta ja käskypaneeli mahtuvat ruudulle ilman vieritystä (kokeiluversiossa 360 × 640 ei vielä mahdu: pienennä lautaa tai kysymysriviä).
 
+### P101 (12.12.2026 klo 19.45): luukku 13, lauta selvästi isommaksi (Marko testasi puhelimella)
+
+Marko 19.34 (kuvakaappaus iPhonesta): «Kartan pitää olla selkeästi isompi, jotta tuota pystyy pelaamaan.» Nyt lauta on noin 160 px leveä, eli vain puolet kortin leveydestä, ja laatat ovat liian pieniä. Tavoite: **lauta kortin koko sisäleveydellä** (390 px puhelimella noin 290 px, laatta noin 48 px), ja kaikki mahtuu ruudulle ilman vieritystä 390 × 664 ja 360 × 640.
+
+1. **Lauta täyteen leveyteen:** leveys = min(kortin sisäleveys, (näkyvä korkeus − ohjainten korkeus) × kuvasuhde). Pienennä kortin sivupehmusteita tehtävänäkymässä.
+2. **Seinäkaista matalammaksi:** näytä lattiakuvasta vain alaosa alkaen y = 8 % (ruudukko alkaa 14,5 %:sta, joten seinää jää noin 6,5 %). Sydän (`luukku-13-sydan.webp`) siirtyy jäljelle jäävän seinäkaistan keskelle maalisarakkeen kohdalle, ja se saa ulottua vähän ylimmän laattarivin päälle.
+3. **Robotin repliikki puhekuplaksi laudan päälle** (yläreunaan, laattojen päälle puoliläpinäkyvänä), ei omaksi riviksi laudan alle.
+4. **Ohjaimet kahdelle riville:**
+   - rivi 1: käskylista; viimeisenä pieni ⌫-nappi (poistaa viimeisen tai keskeneräisen käskyn). Käskyn napautus poistaa sen kuten ennen.
+   - rivi 2: suuntavaiheessa neljä nuolta + Käynnistä samalla rivillä; määrävaiheessa numerot 1–6 + Vaihda suunta (Käynnistä piilossa, koska käsky on kesken).
+   - «Tyhjennä» pois (⌫ ja käskyn napautus riittävät).
+   - Kysymys («Mihin suuntaan robotti menee?» / «Montako askelta ↑ ?») pienenä rivinä ohjainten yläpuolella.
+5. **«Ohita tehtävä»** pienemmäksi tekstilinkiksi, joka saa jäädä ruudun alle vieritettäväksi.
+6. Kosketuskohteet vähintään 44 px. Testaa 390 × 664 ja 360 × 640: lauta, käskylista, nuolet ja Käynnistä näkyvät kerralla.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
