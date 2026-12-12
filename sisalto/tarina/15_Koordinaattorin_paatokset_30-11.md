@@ -1343,6 +1343,23 @@ Marko 21.36: «Miksi robotti muuten jäi matkasta?» ja 21.37: «Vai onko Pahvi 
 - **Luukku 14 (ehdotus lukukäsikirjoituksessa):** robotti pysähtyy portaiden alapäähän, valot vilkkuvat levottomasti: «EN MENE YLÖS. TIEDOSTO LUKITTU.» Basso kysyy, mikä tiedosto; robotti ei vastaa vaan peruuttaa varjoihin. Basso ja Poksi kiipeävät kahdestaan. Ei vielä paljasteta mitään.
 - **Myöhemmin (ehdotus, ei vielä kirjoitettu):** paljastus luukussa 15 tai 16 (Pahvin vanhoissa valokuvissa näkyy nuori robotti Pahvin vierellä; robotti: «PERUSTAJA TUNNISTETTU»), ja sovinto Pahvin muutoksen yhteydessä (luukku 20 «P1-ZZ4 oppii kuuntelemaan» tai 22).
 
+### P104 (12.12.2026 klo 22.00): luukut 15–22 uudelleen P98:n ja P103:n mukaan (ehdotuksina lukukäsikirjoituksessa, odottaa Markon hyväksyntää)
+
+Marko 21.46: «Kirjoita käsikirjoitus uusiksi luukusta 15 alkaen säilyttäen draaman jännityksen.» Pahvi pysyy tylynä luukkuun 22 asti. Luukut 23–24 ennallaan.
+
+| Luukku | Uusi sisältö | Tehtävä |
+|---|---|---|
+| 15 | Uusi nimi **«Kuvat keinutuolin alla»**. Valokuvat Pahvin keinutuolin alta; vanhimmassa robotti; P1-ZZ4: «PERUSTAJA TUNNISTETTU. HÄN OLI MINUN ISÄNTÄNI.»; Pahvi: «Ja katsokaa nyt, mitä siitä tuli.» «SINÄ?!» | valokuvien järjestys (oli luukussa 14) |
+| 16 | Historia: sopimus, apinat rakensivat tehtaan ja robotin; laskeminen; Pahvi sulki robotin häkkiin. Basso tunnistaa paperikäärön varjon kainalosta. «Minä otin sen. Te ette ansaitse sitä.» | ensimmäisen juhlan jako 12 → 6 (oli luukussa 15) |
+| 17 | Pahvi heittää revenneen reseptin pöydälle. Resepti luetaan, Basso opettelee sen ulkoa. Pahvi kieltäytyy tulemasta, jälki välähtää hetken. | reseptipalapeli (oli luukussa 16) |
+| 18 | Huhut selviävät (Loota, Kansi), kokki: «Toiveen mukaan!» Säkit aukeavat, mutta kahden apinan säkki jää kiinni. «LÄMPÖTILA NOUSEE. MUTTA EI TARPEEKSI.» | lukossa olevat säkit (ennallaan, viimeinen lukko ei aukea) |
+| 19 | Basso kysyy Pahvilta toivetta oven takaa; Pahvi ei kiitä, mutta keinutuoli lakkaa narisemasta. | sydänpizza (ennallaan) |
+| 20 | Robotti haluaa yhden täydellisen yhdistelmän; 45 vaihtoehtoa; muisti: «ISÄNTÄ SANOI KERRAN SAMAN. KYSY ENSIN. LASKE SITTEN.» Robotti ei vielä uskalla portaita. Pakkanen kiristyy. | kahden täytteen yhdistelmät (oli luukussa 17); vanha samanarvoisuustehtävä pois |
+| 21 | Pahvi nurisee portailta ja heittää rekipiirustuksen alas. Lentokoe. Lyhty lepattaa, joku kuiskaa «Riittääkö pizzoja kaikille?» | reen paikat 8 × 3 (ennallaan) |
+| 22 | Huipennus: huhu paisuu, savumyrsky, tehdas jäätyy, lyhty himmenee. Basso antaa neljä palaa, muut seuraavat, kahden apinan säkki aukeaa. Pahvi tulee alas, pyytää robotilta anteeksi ja tuo reseptin pöytään, sydän syttyy. Pizzamiljonäärin koodirepliikki poistettu. | jako yhteiseltä pöydältä (ennallaan) |
+
+Kun Marko on hyväksynyt, koordinaattori vie tekstit `kasikirjoitus.md`:hen ja nimet (`nimet.py`, otsikot) sekä kirjaa Codelle tehtävien siirrot (15, 16, 17, 20).
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
