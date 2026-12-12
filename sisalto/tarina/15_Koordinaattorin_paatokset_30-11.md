@@ -1371,6 +1371,12 @@ Marko 21.56–21.57: «Paljastuuko se liian aikaisin edelleen se, että Pahvi on
 - **16:** Pahvi kertoo tehtaan tarinan kolmannessa persoonassa («yksi laatikko teki sopimuksen»). Lopussa: «Se sulki robotin häkkiin ja itsensä tänne ylös.» Basso: «Tänne ylös? Siis… SINÄ?!» Pahvi kääntää selkänsä vastaamatta.
 - **17:** alussa resepti: «Minä otin sen. Te ette ansaitse sitä.» Sitten palapeli ja kieltäytyminen kuten P104:ssä.
 
+### P107 (12.12.2026 klo 22.10): jännite nousee luukkuun 22 asti, käänne vasta siellä
+
+Marko 22.05: «sen jännitteen pitää nousta aivan loppuun saakka, kunnes tapahtuu iso käänne. Eli käytännössä vasta 22 luukussa pitää tapahtua käänne, ja sitten on kaksi luukkua aikaa korjata kaikki.»
+- **Periaate:** luukuissa 15–21 jokin pieni asia onnistuu, mutta uhka kasvaa joka kerta. Pahvi ei muutu, resepti ei tule alas, kahden apinan säkki pysyy kiinni, ja pakkanen kiristyy. Käänne (Basson neljä palaa, Pahvi tuo reseptin, sydän syttyy) tapahtuu vasta luukussa 22. Luukut 23–24 korjaavat kaiken.
+- **Pakkasmittari jatkumona (ehdotukset lukukäsikirjoituksessa):** luukku 18 «LÄMPÖTILA NOUSEE. MUTTA EI TARPEEKSI.», luukku 19 «ULKOLÄMPÖTILA: MIINUS KAKSIKYMMENTÄ. JA LASKEE.», luukku 20 «MIINUS KOLMEKYMMENTÄ … JOS SAVU PALAA, TEHDAS JÄÄTYY KOKONAAN.», luukku 21 lyhty lepattaa ja joku kuiskaa «Riittääkö pizzoja kaikille?», luukku 22 savumyrsky.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
