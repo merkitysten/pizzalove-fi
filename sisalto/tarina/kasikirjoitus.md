@@ -830,15 +830,11 @@ Ja vettyykö jäätynyt pizzalaatikko pahvimössöksi, kun se sulaa?
 
 ## 13. joulukuuta – Salaisuus seinän takana
 
-Valokuvassa näkyi myös vanha kuljetushihna, joka johti tehtaan sydämenmuotoiselle ovelle.
-
-Sellaista ovea ei Basso ollut koskaan nähnyt.
-
 Basso halusi ylimpään kerrokseen. Siellä oli seissyt varjo, joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.
 
 Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.
 
-Basso ja Poksi seurasivat valokuvan kuljetushihnaa tehtaan takanurkkaan. Hihnan päässä seinässä oli ruosteinen huoltoluukku.
+Tehtaan takanurkkaan kulki vanha, jäätynyt kuljetushihna, jota kukaan ei ollut käyttänyt vuosiin. Basso ja Poksi seurasivat sitä. Hihnan päässä seinässä oli ruosteinen huoltoluukku.
 
 Luukun takana oli hylätty huoltokäytävä. Siellä oli pimeää ja hyytävän kylmää. Lattialla oli jääpaakkuja ja vanhoja putkia, joista tihkui ahneuden savua.
 
