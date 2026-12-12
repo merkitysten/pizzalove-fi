@@ -1447,6 +1447,18 @@ Marko 22.52: «Joo, mennään näillä. Alan äänittämään. Tee kuvat.» ja �
 
 **Koordinaattori tekee itse:** luukun 14 tekstin päivityksen `kasikirjoitus.md`:hen ja v2-kopioon, kun Markon äänitys on leikattu (sama järjestys kuin luukussa 12). Code ei muokkaa tarinatekstiä.
 
+### P112 (12.12.2026 klo 23.50): luukkujen 13 ja 14 äänitteet valmiina
+
+Marko äänitti nauhat 00087 (luukku 13), 00088 (luukku 14) ja 00089 (luukun 14 koukku). Leikkaus: `aanet/tee_jaot13_14.py` ja `jaot13_14.json` kalenterikansiossa. Kaikki noin −18…−19,5 LUFS.
+
+Tiedostot `julkinen/joulu/aanet/`: `luukku-13-a`, `tehtava-13-1`, `tehtava-13-tormays`, `tehtava-13-kesken`, `tehtava-13-apu`, **`tehtava-13-liukas`** (uusi), `luukku-13-b`, `luukku-13-koukku`, `luukku-14-a`, `luukku-14-b`, `luukku-14-koukku`.
+
+**Codelle:**
+- `tehtava-13-liukas` («LIUKASTUIN. PALAAN ALKUUN.») soi, kun robotti liukastuu jääpaakkuun (liukas-kuva). `tehtava-13-tormays` soi seinään tai savuputkeen osuessa.
+- Luukussa 14 ei ole tehtävä-äänitteitä. Poksin apu («Laske nipuittain…») on vain kupla (P111).
+
+`kasikirjoitus.md`:n ja v2-kopion luukku 13 vastaa nyt äänitystä. Luukkujen 14–17 teksti synkronoidaan lukukäsikirjoituksesta erikseen, ennen kuin luukku 14 aukeaa.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
