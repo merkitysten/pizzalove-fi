@@ -1551,6 +1551,35 @@ MUTAATIOT = [
      #    «ei mitattu». Mitattu 11.12.2026: ilman tata 2/2 ohi.
      'koe=1&ruudut=1'),
 
+    # ---- P100: luukku 13, robotin ohjelmointi ----
+    # ⚠️ Nama vartioivat juuri niita kohtia, joilla Marko hyvaksyi
+    #    mekaniikan: kaksi vaihetta, nuoli siirtyy riville, valmiin kaskyn
+    #    voi poistaa, este pysayttaa, eika epaonnistuminen pyyhi listaa.
+    ('P100: nuoli ei siirry kaskyriville',
+     'tehtavat.js',
+     "    if (kesken) {\n      var kb = e('button', 'ohjelmointi__kasky ohjelmointi__kasky--kesken');",
+     "    if (false) {\n      var kb = e('button', 'ohjelmointi__kasky ohjelmointi__kasky--kesken');"),
+
+    ('P100: suunta ja askelmaara nakyvat yhta aikaa',
+     'tehtavat.js',
+     "    suuntarivi.hidden = !!kesken;\n    maararivi.hidden = !kesken;",
+     "    suuntarivi.hidden = false;\n    maararivi.hidden = false;"),
+
+    ('P100: valmista kaskya ei voi poistaa napauttamalla',
+     'tehtavat.js',
+     "        ohjelma.splice(i, 1);\n        piirra();",
+     "        piirra();"),
+
+    ('P100: este ei pysayta robottia',
+     'tehtavat.js',
+     "    if (merkki === 'J' || merkki === 'S') {",
+     "    if (false) {"),
+
+    ('P100: epaonnistuminen pyyhkii kaskylistan',
+     'tehtavat.js',
+     "      ajossa = false;\n      korosta(-1);\n      nollaaPolku();",
+     "      ajossa = false;\n      ohjelma = [];\n      korosta(-1);\n      nollaaPolku();"),
+
     # ---- P97: savu kuvana ja kertojan repliikki ----
     ('P97: savu ei ole kuva',
      'tehtavat.js',

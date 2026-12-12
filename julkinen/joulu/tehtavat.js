@@ -4765,6 +4765,328 @@ TEHTAVAT.uuni = function (paikka, o, luukku, valmis, apu) {
   if (apu.soitaOhje) apu.soitaOhje('tehtava-12-1');
 };
 
+/* ---- 13 · P1-ZZ4:n ohjelmointi huoltokäytävässä (P100) ----
+   Marko 12.12.2026 klo 12.13 hyväksyi mekaniikan. Hän hylkäsi sitä ennen
+   kartan, pelkän labyrintin ja «lyhin reitti» -version, koska niissä ei
+   ollut aitoa selvitettävää: tässä lapsi KIRJOITTAA ohjelman, ajaa sen ja
+   korjaa sitä.
+
+   ⚠️ KÄSKY SYNTYY KAHDESSA VAIHEESSA, JA KERRALLAAN NÄKYY VAIN TOINEN
+   (P100 kohta 2). Ensin «Mihin suuntaan?» ja neljä nuolta, sitten
+   «Montako askelta ↑?» ja luvut 1–6. Syy on mitattu lapsella: kun suunta
+   ja määrä olivat yhtä aikaa näkyvissä, käsky jäi puolitiehen.
+
+   ⚠️ NUOLI SIIRTYY NÄKYVÄSTI KÄSKYRIVILLE. Lapsi yritti kokeilussa
+   RAAHATA nuolta riville. Siksi napautus vie nuolen heti listaan
+   vilkkuvaksi keskeneräiseksi käskyksi «↑?» — ⛔ vetämistä ei ole, eikä
+   sitä saa lisätä.
+
+   ⚠️ EPÄONNISTUMINEN EI PYYHI LISTAA. Robotti palaa alkuun, mutta käskyt
+   jäävät näkyviin korjattavaksi: ohjelman korjaaminen on tehtävän koko
+   idea. Kolmannen epäonnistumisen jälkeen Poksi näyttää ensimmäisen
+   käskyn (↑4) — ei koko ratkaisua.
+
+   📐 LAUDAN KOKO ON LASKETTU, EI ARVATTU. Ruudukko on 6 × 8, joten se on
+   korkeampi kuin leveä, ja sen alle tulee vielä viesti, käskylista,
+   kysymysrivi, napit ja «Ohita tehtävä». 240 px leveänä lauta on 320 px
+   korkea ja koko sarake noin 580 px — mahtuu 390 × 664 ja 360 × 640
+   ruudulle. ⛔ Älä anna laudalle näkymäyksiköitä (vh): selaimen kromi
+   muuttaa ne kesken tehtävän.
+
+   ⓘ Ulkoasu on kokeiluversion (P100 kohta 3) mukainen väripinta, kunnes
+   ruudukon kuvitus valmistuu (P100 kohta 4). Laatat, esteet ja robotti
+   ovat omia elementtejään juuri siksi, että kuva voidaan vaihtaa niiden
+   taustaksi koskematta logiikkaan. */
+TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
+  var KARTTA = o.kartta || [];
+  var RIVEJA = KARTTA.length;
+  var SARAKKEITA = RIVEJA ? KARTTA[0].length : 0;
+  var ENINTAAN = o.enintaan || 6;
+  var APU_KUN = o.apuKun || 3;
+  var ASKEL = 380;                 // ms yhtä ruutua kohden (P100 kohta 2)
+  var PALUU = 1100;                // kuinka kauan törmäys jää näkyviin
+  var s = o.sanat || {};
+  /* Suunta: tunnus -> [dx, dy, nuoli, lukuohje]. ⚠️ `y` on YLÖS, ja
+     ruudukossa ylös on PIENEMPI rivinumero. */
+  var SUUNNAT = {
+    y: [0, -1, '↑', s.ylos || 'ylös'],
+    a: [0, 1, '↓', s.alas || 'alas'],
+    v: [-1, 0, '←', s.vasen || 'vasemmalle'],
+    o: [1, 0, '→', s.oikea || 'oikealle']
+  };
+
+  var ohjelma = [];                // [[suunta, maara], ...]
+  var kesken = null;               // valittu suunta, jolta puuttuu määrä
+  var ajossa = false, ohi = false, epaonnistumisia = 0, vihjeAnnettu = false;
+  var alku = [0, RIVEJA - 1], maali = [0, 0], nyt = [0, 0];
+
+  var kehys = e('div', 'ohjelmointi');
+  paikka.appendChild(kehys);
+
+  /* ---- lauta ---- */
+  var lauta = e('div', 'ohjelmointi__lauta');
+  lauta.setAttribute('role', 'img');
+  lauta.setAttribute('aria-label', s.lauta || 'Lattia');
+  lauta.style.setProperty('--sar', SARAKKEITA);
+  lauta.style.setProperty('--riv', RIVEJA);
+  var ruudut = [];
+  KARTTA.forEach(function (rivi, y) {
+    rivi.split('').forEach(function (merkki, x) {
+      var r = e('div', 'ohjelmointi__ruutu');
+      if (merkki === 'J') r.classList.add('ohjelmointi__ruutu--jaa');
+      if (merkki === 'S') r.classList.add('ohjelmointi__ruutu--savu');
+      if (merkki === 'M') { r.classList.add('ohjelmointi__ruutu--maali');
+                            r.textContent = '❤️'; maali = [x, y]; }
+      if (merkki === 'A') alku = [x, y];
+      lauta.appendChild(r);
+      ruudut.push(r);
+    });
+  });
+  var robo = e('div', 'ohjelmointi__robo');
+  robo.appendChild(e('span', 'ohjelmointi__robonappi')).textContent = 'P1';
+  lauta.appendChild(robo);
+  kehys.appendChild(lauta);
+
+  var ruutu = function (x, y) { return ruudut[y * SARAKKEITA + x]; };
+  function sijoita(x, y) {
+    robo.style.setProperty('--x', x);
+    robo.style.setProperty('--y', y);
+    nyt = [x, y];
+  }
+
+  /* ---- robotin ääni ---- */
+  var palaute = palauteKentta(paikka);
+
+  /* ---- käskylista ---- */
+  var lista = e('div', 'ohjelmointi__lista');
+  lista.setAttribute('aria-label', s.lista || 'Käskylista');
+  kehys.appendChild(lista);
+
+  /* ---- kysymys ja napit ---- */
+  var kysymys = e('p', 'ohjelmointi__kysymys');
+  kehys.appendChild(kysymys);
+  var suuntarivi = e('div', 'ohjelmointi__rivi ohjelmointi__rivi--suunnat');
+  suuntarivi.setAttribute('role', 'group');
+  var maararivi = e('div', 'ohjelmointi__rivi ohjelmointi__rivi--luvut');
+  maararivi.setAttribute('role', 'group');
+  kehys.appendChild(suuntarivi);
+  kehys.appendChild(maararivi);
+
+  Object.keys(SUUNNAT).forEach(function (k) {
+    var b = e('button', 'ohjelmointi__nappi');
+    b.type = 'button';
+    b.textContent = SUUNNAT[k][2];
+    b.setAttribute('aria-label', SUUNNAT[k][3]);
+    b.addEventListener('click', function () { valitseSuunta(k); });
+    suuntarivi.appendChild(b);
+  });
+  var maaranapit = [];
+  for (var n = 1; n <= ENINTAAN; n++) {
+    (function (luku) {
+      var b = e('button', 'ohjelmointi__nappi');
+      b.type = 'button';
+      b.textContent = String(luku);
+      b.addEventListener('click', function () { valitseMaara(luku); });
+      maararivi.appendChild(b);
+      maaranapit.push(b);
+    })(n);
+  }
+  var vaihda = e('button', 'ohjelmointi__nappi ohjelmointi__nappi--teksti');
+  vaihda.type = 'button';
+  vaihda.textContent = s.vaihda || 'Vaihda suunta';
+  vaihda.addEventListener('click', function () { kesken = null; piirra(); });
+  maararivi.appendChild(vaihda);
+
+  var toiminnot = e('div', 'ohjelmointi__rivi ohjelmointi__rivi--toiminnot');
+  var poista = e('button', 'ohjelmointi__nappi ohjelmointi__nappi--teksti');
+  poista.type = 'button';
+  poista.textContent = s.poista || 'Poista viimeinen';
+  poista.addEventListener('click', function () {
+    if (ajossa || ohi) return;
+    if (kesken) kesken = null; else ohjelma.pop();
+    piirra();
+  });
+  var tyhjenna = e('button', 'ohjelmointi__nappi ohjelmointi__nappi--teksti');
+  tyhjenna.type = 'button';
+  tyhjenna.textContent = s.tyhjenna || 'Tyhjennä';
+  tyhjenna.addEventListener('click', function () {
+    if (ajossa || ohi) return;
+    ohjelma = []; kesken = null; nollaaPolku(); sijoita(alku[0], alku[1]);
+    piirra();
+  });
+  var aja = e('button', 'ohjelmointi__nappi ohjelmointi__aja');
+  aja.type = 'button';
+  aja.textContent = s.aja || 'Käynnistä';
+  aja.addEventListener('click', kaynnista);
+  toiminnot.appendChild(poista);
+  toiminnot.appendChild(tyhjenna);
+  toiminnot.appendChild(aja);
+  kehys.appendChild(toiminnot);
+
+  function valitseSuunta(k) {
+    if (ajossa || ohi) return;
+    if (ohjelma.length >= ENINTAAN) {
+      kerro(palaute, s.tayttyi || 'Lista on täynnä.');
+      return;
+    }
+    kesken = k;
+    piirra();
+  }
+  function valitseMaara(luku) {
+    if (ajossa || ohi || !kesken) return;
+    ohjelma.push([kesken, luku]);
+    kesken = null;
+    piirra();
+  }
+
+  function piirra() {
+    lista.textContent = '';
+    ohjelma.forEach(function (k, i) {
+      var b = e('button', 'ohjelmointi__kasky');
+      b.type = 'button';
+      b.textContent = SUUNNAT[k[0]][2] + k[1];
+      b.setAttribute('aria-label', SUUNNAT[k[0]][3] + ' ' + k[1]);
+      b.addEventListener('click', function () {
+        if (ajossa || ohi) return;
+        ohjelma.splice(i, 1);
+        piirra();
+      });
+      lista.appendChild(b);
+    });
+    if (kesken) {
+      var kb = e('button', 'ohjelmointi__kasky ohjelmointi__kasky--kesken');
+      kb.type = 'button';
+      kb.textContent = SUUNNAT[kesken][2] + '?';
+      kb.setAttribute('aria-label', SUUNNAT[kesken][3] + ', askelmäärä puuttuu');
+      kb.addEventListener('click', function () {
+        if (ajossa || ohi) return;
+        kesken = null;
+        piirra();
+      });
+      lista.appendChild(kb);
+    }
+    if (!ohjelma.length && !kesken) {
+      var tyhja = e('span', 'ohjelmointi__tyhja');
+      tyhja.textContent = s.tyhja || 'Käskylista on tyhjä';
+      lista.appendChild(tyhja);
+    }
+    /* Vain toinen vaihe näkyy kerrallaan (P100 kohta 2). */
+    suuntarivi.hidden = !!kesken;
+    maararivi.hidden = !kesken;
+    kysymys.textContent = kesken
+      ? (s.maara || 'Montako askelta') + ' ' + SUUNNAT[kesken][2] + ' ?'
+      : (s.suunta || 'Mihin suuntaan robotti menee?');
+    var lukossa = ajossa || ohi;
+    poista.disabled = lukossa || (!ohjelma.length && !kesken);
+    tyhjenna.disabled = lukossa || (!ohjelma.length && !kesken);
+    aja.disabled = lukossa || !ohjelma.length;
+  }
+
+  function nollaaPolku() {
+    ruudut.forEach(function (r) {
+      r.classList.remove('ohjelmointi__ruutu--polku',
+                         'ohjelmointi__ruutu--osui');
+    });
+  }
+
+  function korosta(i) {
+    var napit = lista.querySelectorAll('.ohjelmointi__kasky');
+    Array.prototype.forEach.call(napit, function (b, j) {
+      b.classList.toggle('ohjelmointi__kasky--nyt', j === i);
+    });
+  }
+
+  function epaonnistui(viesti) {
+    epaonnistumisia += 1;
+    kerro(palaute, viesti);
+    if (epaonnistumisia >= APU_KUN && !vihjeAnnettu) vihje();
+    setTimeout(function () {
+      if (ohi) return;
+      ajossa = false;
+      korosta(-1);
+      nollaaPolku();
+      sijoita(alku[0], alku[1]);
+      piirra();
+    }, PALUU);
+  }
+
+  /* Poksi näyttää ENSIMMÄISEN käskyn, ei koko ratkaisua (P100 kohta 2). */
+  function vihje() {
+    vihjeAnnettu = true;
+    var p = e('p', 'palaute palaute--iloinen ohjelmointi__vihje');
+    p.textContent = (o.apuTeksti || 'Poksi näyttää ensimmäisen käskyn.')
+      + ' ' + SUUNNAT[o.apuSuunta || 'y'][2] + (o.apuMaara || 4);
+    kehys.parentNode.insertBefore(p, kehys.nextSibling);
+    if (apu && apu.onkoAani && apu.onkoAani('tehtava-13-apu') && apu.soitaOhje) {
+      apu.soitaOhje('tehtava-13-apu');
+    }
+  }
+
+  function kaynnista() {
+    if (ajossa || ohi) return;
+    if (!ohjelma.length) {
+      kerro(palaute, s.tyhjaLista || 'Lisää ensin käskyjä.');
+      return;
+    }
+    kesken = null;
+    ajossa = true;
+    piirra();
+    nollaaPolku();
+    sijoita(alku[0], alku[1]);
+    kerro(palaute, '');
+    kehys.classList.add('ohjelmointi--ajossa');
+    setTimeout(function () { aAskel(0, 0); }, 300);
+  }
+
+  /* Yksi askel kerrallaan, ajastimilla — ⛔ ei silmukkaa `await`illa:
+     tehtävä voi sulkeutua kesken ajon, ja `ohi` on tarkistettava JOKA
+     askeleella. */
+  function aAskel(i, s2) {
+    if (ohi) return;
+    if (i >= ohjelma.length) {
+      kehys.classList.remove('ohjelmointi--ajossa');
+      epaonnistui(s.loppui || '– OHJELMA LOPPUI. EN OLE PERILLÄ.');
+      return;
+    }
+    korosta(i);
+    if (s2 >= ohjelma[i][1]) { aAskel(i + 1, 0); return; }
+    var d = SUUNNAT[ohjelma[i][0]];
+    var x = nyt[0] + d[0], y = nyt[1] + d[1];
+    if (x < 0 || y < 0 || x >= SARAKKEITA || y >= RIVEJA) {
+      kehys.classList.remove('ohjelmointi--ajossa');
+      epaonnistui(s.seina || '– TÖRMÄYS SEINÄÄN. PALAAN ALKUUN.');
+      return;
+    }
+    var merkki = KARTTA[y][x];
+    if (merkki === 'J' || merkki === 'S') {
+      ruutu(x, y).classList.add('ohjelmointi__ruutu--osui');
+      kehys.classList.remove('ohjelmointi--ajossa');
+      epaonnistui(merkki === 'J'
+        ? (s.tormaaJaa || '– TÖRMÄYS JÄÄHÄN. PALAAN ALKUUN.')
+        : (s.tormaaSavu || '– TÖRMÄYS SAVUPUTKEEN. PALAAN ALKUUN.'));
+      return;
+    }
+    ruutu(nyt[0], nyt[1]).classList.add('ohjelmointi__ruutu--polku');
+    sijoita(x, y);
+    if (x === maali[0] && y === maali[1]) {
+      ohi = true;
+      ajossa = false;
+      kehys.classList.remove('ohjelmointi--ajossa');
+      kehys.classList.add('ohjelmointi--valmis');
+      korosta(-1);
+      piirra();
+      kerro(palaute, s.perilla || '– PERILLÄ. SYDÄN LÖYTYI.', true);
+      lopeta(paikka, valmis);
+      return;
+    }
+    setTimeout(function () { aAskel(i, s2 + 1); }, ASKEL);
+  }
+
+  sijoita(alku[0], alku[1]);
+  piirra();
+  kerro(palaute, s.alku || '– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.');
+};
+
 /* ----------------------------------------------- 15 · palat ystäville
 
    Kolme pizzaa, jokainen neljään osaan, kuusi ystävää pöydässä.

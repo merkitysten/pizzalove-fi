@@ -693,39 +693,119 @@
    "en": ""
   },
   "luukut.13.0.ohje": {
-   "fi": "Valitse reitti.",
+   "fi": "Ohjaa P1-ZZ4 sydämelle.",
    "en": ""
   },
-  "luukut.13.0.valinnat.0.teksti": {
-   "fi": "Kolme, neljä ja viisi ruutua",
+  "luukut.13.0.sanat.lauta": {
+   "fi": "Huoltokäytävän lattia, 6 × 8 laattaa",
    "en": ""
   },
-  "luukut.13.0.valinnat.1.teksti": {
-   "fi": "Kuusi ja kolme ruutua",
+  "luukut.13.0.sanat.lista": {
+   "fi": "Käskylista",
    "en": ""
   },
-  "luukut.13.0.valinnat.2.teksti": {
-   "fi": "Yhtä pitkiä",
+  "luukut.13.0.sanat.tyhja": {
+   "fi": "Käskylista on tyhjä",
    "en": ""
   },
-  "luukut.13.0.vastaukset.63": {
-   "fi": "– Kolme, neljä ja viisi on kaksitoista. Kuusi ja kolme on yhdeksän, Poksi laski. – Mennään tätä!",
+  "luukut.13.0.sanat.suunta": {
+   "fi": "Mihin suuntaan robotti menee?",
    "en": ""
   },
-  "luukut.13.0.vastaukset.345": {
-   "fi": "– Kolme, neljä ja viisi on kaksitoista, Poksi laski. – Kuusi ja kolme on vain yhdeksän.",
+  "luukut.13.0.sanat.maara": {
+   "fi": "Montako askelta",
    "en": ""
   },
-  "luukut.13.0.vastaukset.sama": {
-   "fi": "– Ne päättyvät samaan paikkaan, mutta eivät ole yhtä pitkiä, Poksi sanoi. – Kaksitoista ruutua ja yhdeksän ruutua.",
+  "luukut.13.0.sanat.ylos": {
+   "fi": "ylös",
+   "en": ""
+  },
+  "luukut.13.0.sanat.alas": {
+   "fi": "alas",
+   "en": ""
+  },
+  "luukut.13.0.sanat.vasen": {
+   "fi": "vasemmalle",
+   "en": ""
+  },
+  "luukut.13.0.sanat.oikea": {
+   "fi": "oikealle",
+   "en": ""
+  },
+  "luukut.13.0.sanat.vaihda": {
+   "fi": "Vaihda suunta",
+   "en": ""
+  },
+  "luukut.13.0.sanat.poista": {
+   "fi": "Poista viimeinen",
+   "en": ""
+  },
+  "luukut.13.0.sanat.tyhjenna": {
+   "fi": "Tyhjennä",
+   "en": ""
+  },
+  "luukut.13.0.sanat.aja": {
+   "fi": "Käynnistä",
+   "en": ""
+  },
+  "luukut.13.0.sanat.robotti": {
+   "fi": "P1-ZZ4",
+   "en": ""
+  },
+  "luukut.13.0.sanat.jaa": {
+   "fi": "jääpaakku",
+   "en": ""
+  },
+  "luukut.13.0.sanat.savu": {
+   "fi": "savuputki",
+   "en": ""
+  },
+  "luukut.13.0.sanat.maali": {
+   "fi": "sydän seinässä",
+   "en": ""
+  },
+  "luukut.13.0.sanat.alku": {
+   "fi": "– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.",
+   "en": ""
+  },
+  "luukut.13.0.sanat.tayttyi": {
+   "fi": "Listaan mahtuu kuusi käskyä.",
+   "en": ""
+  },
+  "luukut.13.0.sanat.tyhjaLista": {
+   "fi": "Lisää ensin käskyjä.",
+   "en": ""
+  },
+  "luukut.13.0.sanat.seina": {
+   "fi": "– TÖRMÄYS SEINÄÄN. PALAAN ALKUUN.",
+   "en": ""
+  },
+  "luukut.13.0.sanat.tormaaJaa": {
+   "fi": "– TÖRMÄYS JÄÄHÄN. PALAAN ALKUUN.",
+   "en": ""
+  },
+  "luukut.13.0.sanat.tormaaSavu": {
+   "fi": "– TÖRMÄYS SAVUPUTKEEN. PALAAN ALKUUN.",
+   "en": ""
+  },
+  "luukut.13.0.sanat.loppui": {
+   "fi": "– OHJELMA LOPPUI. EN OLE PERILLÄ. PALAAN ALKUUN.",
+   "en": ""
+  },
+  "luukut.13.0.sanat.perilla": {
+   "fi": "– PERILLÄ. SYDÄN LÖYTYI.",
+   "en": ""
+  },
+  "luukut.13.0.apuTeksti": {
+   "fi": "Poksi: Ensin neljä askelta ylös.",
    "en": ""
   },
   "luukut.13.0.kuittaus": {
-   "fi": "Valitsit lyhyemmän reitin.",
+   "fi": "Ohjasit P1-ZZ4:n sydämelle.",
    "en": ""
   },
   "luukut.13.0.kuittausApu": {
-   "fi": "Poksi valitsi reitin.",
+   "fi": "Poksi ohjasi P1-ZZ4:n sydämelle.",
    "en": ""
   },
   "luukut.14.0.ohje": {

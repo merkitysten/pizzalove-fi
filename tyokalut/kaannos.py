@@ -94,6 +94,10 @@ EI = {
     'mika',            # luukkupaikan kuvaus meille, ei selaimeen
     'lyhty',           # lyhtykuvan tiedostonimi (P31/P32)
     'korttiKuva',      # lisatehtavakortin kuvan tiedostonimi (P57)
+    # Luukku 13 (P100): ruudukko ja Poksin vihjeen kasky ovat MEKANIIKKAA.
+    # ⛔ `kartta` ei saa kaantya: merkit J, S, M ja A ohjaavat koodia, ja
+    #    kaannetty rivi rikkoisi laudan hiljaa.
+    'apuSuunta',       # vihjeen suunta: y a v o
 }
 
 # Listat ja sanakirjat joiden ARVOT ovat tekstia tai eivat, riippumatta
@@ -102,7 +106,11 @@ EI = {
 # tekstia yhtalossa — ja samalla aanitiedoston nimen lahde, joten
 # kaannoksen on tultava yhdessa aanten kanssa (ks. `robottiAanet`).
 LISTA_TEKSTI = {'nakyvat', 'kaikki', 'luvut'}  # viikonpaivat luukussa 7
-LISTA_EI = {'paattaa', 'paikalla'}            # tunnuksia ja numeroita
+LISTA_EI = {'paattaa', 'paikalla',            # tunnuksia ja numeroita
+            # Luukku 13 (P100): ruudukon rivit. ⛔ Ei saa kaantya —
+            # merkit . J S M A ohjaavat koodia, ja kaannetty rivi
+            # rikkoisi laudan hiljaa.
+            'kartta'}
 # `sanat` (luukut 12 ja 18): venttiilin ja sakin tilat ruudunlukijalle
 # («Lampoventtiili, auki»). ⚠️ Jokainen arvo on jotain mita lapsi KUULEE,
 # joten kaantamatta jaanyt arvo olisi suomea englanninkielisessa

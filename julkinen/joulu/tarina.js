@@ -1074,32 +1074,52 @@ window.TARINA = {
      "html": "<p>Valokuvassa näkyi myös vanha kuljetushihna, joka johti tehtaan sydämenmuotoiselle ovelle.</p><p>Sellaista ovea ei Basso ollut koskaan nähnyt.</p><p>Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.</p><p>Ystävykset löysivät vanhan tehdaskartan.</p><p>Kartassa oli kaksi mahdollista reittiä. Toinen kulki kolmen, neljän ja viiden ruudun pituisia käytäviä pitkin. Toinen kulki kuusi ruutua suoraan ja kolme sivulle.</p><p>Kumpi reitti olisi lyhyempi?</p>"
     },
     {
-     "ohje": "Valitse reitti.",
-     "valinnat": [
-      {
-       "tunnus": "345",
-       "teksti": "Kolme, neljä ja viisi ruutua"
-      },
-      {
-       "tunnus": "63",
-       "teksti": "Kuusi ja kolme ruutua"
-      },
-      {
-       "tunnus": "sama",
-       "teksti": "Yhtä pitkiä"
-      }
+     "ohje": "Ohjaa P1-ZZ4 sydämelle.",
+     "kartta": [
+      "....M.",
+      ".J.S..",
+      "J..S.J",
+      "......",
+      ".JS.J.",
+      "......",
+      "..J..S",
+      "A.J..."
      ],
-     "vastaukset": {
-      "63": "– Kolme, neljä ja viisi on kaksitoista. Kuusi ja kolme on yhdeksän, Poksi laski. – Mennään tätä!",
-      "345": "– Kolme, neljä ja viisi on kaksitoista, Poksi laski. – Kuusi ja kolme on vain yhdeksän.",
-      "sama": "– Ne päättyvät samaan paikkaan, mutta eivät ole yhtä pitkiä, Poksi sanoi. – Kaksitoista ruutua ja yhdeksän ruutua."
+     "enintaan": 6,
+     "apuKun": 3,
+     "apuSuunta": "y",
+     "apuMaara": 4,
+     "sanat": {
+      "lauta": "Huoltokäytävän lattia, 6 × 8 laattaa",
+      "lista": "Käskylista",
+      "tyhja": "Käskylista on tyhjä",
+      "suunta": "Mihin suuntaan robotti menee?",
+      "maara": "Montako askelta",
+      "ylos": "ylös",
+      "alas": "alas",
+      "vasen": "vasemmalle",
+      "oikea": "oikealle",
+      "vaihda": "Vaihda suunta",
+      "poista": "Poista viimeinen",
+      "tyhjenna": "Tyhjennä",
+      "aja": "Käynnistä",
+      "robotti": "P1-ZZ4",
+      "jaa": "jääpaakku",
+      "savu": "savuputki",
+      "maali": "sydän seinässä",
+      "alku": "– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.",
+      "tayttyi": "Listaan mahtuu kuusi käskyä.",
+      "tyhjaLista": "Lisää ensin käskyjä.",
+      "seina": "– TÖRMÄYS SEINÄÄN. PALAAN ALKUUN.",
+      "tormaaJaa": "– TÖRMÄYS JÄÄHÄN. PALAAN ALKUUN.",
+      "tormaaSavu": "– TÖRMÄYS SAVUPUTKEEN. PALAAN ALKUUN.",
+      "loppui": "– OHJELMA LOPPUI. EN OLE PERILLÄ. PALAAN ALKUUN.",
+      "perilla": "– PERILLÄ. SYDÄN LÖYTYI."
      },
-     "paattaa": [
-      "63"
-     ],
-     "kuittaus": "Valitsit lyhyemmän reitin.",
-     "kuittausApu": "Poksi valitsi reitin.",
-     "tehtava": "valinta",
+     "apuTeksti": "Poksi: Ensin neljä askelta ylös.",
+     "kuittaus": "Ohjasit P1-ZZ4:n sydämelle.",
+     "kuittausApu": "Poksi ohjasi P1-ZZ4:n sydämelle.",
+     "tehtava": "ohjelmointi",
      "laji": "vuoro"
     },
     {

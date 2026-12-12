@@ -4027,6 +4027,8 @@ function koeAjo() {
     vaite(vaakaMitattu, 'luukun 11 vaakaa ei mitattu kertaakaan');
     vaite(avausMitattu, 'luukun 18 avaamista ei mitattu kertaakaan');
     vaite(uuniMitattu, 'luukun 12 venttiileitä ja uunia ei mitattu kertaakaan');
+    vaite(ohjelmointiMitattu,
+          'luukun 13 robotin ohjelmointia ei mitattu kertaakaan');
     vaite(lautasMitattu, 'luukun 15 lautasia ei mitattu kertaakaan');
     vaite(sydanMitattu, 'luukun 19 sydänpizzaa ei mitattu kertaakaan');
     vaite(hyllyMitattu, 'luukun 21 hyllyjä ei mitattu kertaakaan');
@@ -4887,6 +4889,7 @@ function koeAjo() {
   var vaakaMitattu = false;
   var avausMitattu = false;
   var uuniMitattu = false;
+  var ohjelmointiMitattu = false;
   var lautasMitattu = false;
   var sydanMitattu = false;
   var hyllyMitattu = false;
@@ -7405,6 +7408,173 @@ function koeAjo() {
                   + 'tiivistyksessä');
             tehty = true;
           }
+        }
+      }
+    }
+    /* ⚠️ LUUKKU 13 · ROBOTIN OHJELMOINTI (P100). Oma haara, ja se on ENNEN
+       muita: tehtävässä on nappeja, jotka näyttävät valintanapeilta.
+
+       ⚠️ KÄSKY SYNTYY KAHDESSA VAIHEESSA, ja juuri se on mitattava:
+       Marko hyväksyi mekaniikan sillä ehdolla, että kerrallaan näkyy vain
+       toinen kysymys ja että nuoli SIIRTYY näkyvästi käskyriville (lapsi
+       yritti raahata sitä). Molemmat ovat tässä omina väitteinään.
+
+       ⚠️ RATKAISU ON KIRJOITETTU TÄHÄN (↑4 →4 ↑3), ei luettu datasta.
+       Jos kartta muuttuu, tämän KUULUU mennä punaiseksi — muuten
+       kävelijä hyväksyisi kartan, jota ei voi ratkaista. */
+    else if (sisus.querySelector('.ohjelmointi')) {
+      nyky.lopetusOma = true;
+      var O13 = { ruutuja: 48, enintaan: 6 };
+      var o13 = function (v) { return sisus.querySelectorAll(v); };
+      var o13Lista = function () {
+        return o13('.ohjelmointi__kasky:not(.ohjelmointi__kasky--kesken)');
+      };
+      var o13Kesken = function () {
+        return sisus.querySelector('.ohjelmointi__kasky--kesken');
+      };
+      var o13Suunta = function (nuoli) {
+        return Array.prototype.slice.call(
+          o13('.ohjelmointi__rivi--suunnat .ohjelmointi__nappi'))
+          .filter(function (b) { return b.textContent === nuoli; })[0];
+      };
+      var o13Luku = function (n) {
+        return Array.prototype.slice.call(
+          o13('.ohjelmointi__rivi--luvut .ohjelmointi__nappi'))
+          .filter(function (b) { return b.textContent === String(n); })[0];
+      };
+      var o13Aja = sisus.querySelector('.ohjelmointi__aja');
+      var vaihe13 = nyky.ohjVaihe || 0;
+      ohjelmointiMitattu = true;
+
+      if (vaihe13 === 0) {
+        vaite(o13('.ohjelmointi__ruutu').length === O13.ruutuja,
+              'luukku ' + paiva + ': laudalla on '
+              + o13('.ohjelmointi__ruutu').length + ' ruutua eikä '
+              + O13.ruutuja);
+        vaite(!!sisus.querySelector('.ohjelmointi__robo'),
+              'luukku ' + paiva + ': robottia ei ole laudalla');
+        vaite(!o13Lista().length,
+              'luukku ' + paiva + ': käskylista ei ole tyhjä alussa');
+        vaite(!!o13Aja && o13Aja.disabled,
+              'luukku ' + paiva + ': tyhjän ohjelman voi käynnistää');
+        /* ⚠️ VAIN TOINEN KYSYMYS KERRALLAAN (P100 kohta 2) — JA TÄMÄ ON
+           MITATTAVA NÄKYVYYTENÄ. `querySelector` löytää myös `hidden`
+           elementin, joten «nappi on olemassa» olisi tosi kummassakin
+           tilassa: ensimmäinen versio tästä väitteestä oli siksi
+           pysyvästi punainen eikä mitannut mitään. */
+        vaite(sisus.querySelector('.ohjelmointi__rivi--luvut').hidden,
+              'luukku ' + paiva + ': askelmäärät näkyvät jo ennen suuntaa');
+        nyky.ohjVaihe = 1;
+        o13Suunta('↑').click();
+        tehty = true;
+      }
+      else if (vaihe13 === 1) {
+        /* ⚠️ TÄMÄ ON SE VÄITE, JOTA VARTEN LAPSI TESTASI: nuolen on
+           SIIRRYTTÄVÄ käskyriville, ei jäätävä nappiriviin. */
+        var k13 = o13Kesken();
+        vaite(!!k13 && k13.textContent === '↑?',
+              'luukku ' + paiva + ': nuoli ei siirtynyt käskyriville '
+              + 'keskeneräiseksi käskyksi (' + (k13 ? k13.textContent : '–')
+              + ')');
+        vaite(!sisus.querySelector('.ohjelmointi__rivi--luvut').hidden,
+              'luukku ' + paiva + ': askelmääriä ei kysytä suunnan jälkeen');
+        vaite(sisus.querySelector('.ohjelmointi__rivi--suunnat').hidden,
+              'luukku ' + paiva + ': suunta ja askelmäärä näkyvät yhtä aikaa');
+        nyky.ohjVaihe = 2;
+        /* ⚠️ ENSIN TAHALLAAN PÄIN JÄÄTÄ. «↑6» vie robotin jääpaakkuun
+           viidennellä askeleella, ja juuri se mittaa kaksi sääntöä, joita
+           onnistunut ajo ei mittaa: este pysäyttää, EIKÄ epäonnistuminen
+           pyyhi käskylistaa. Ilman tätä kierrosta molemmat läpäisivät
+           mutaation (mitattu 12.12.2026). */
+        o13Luku(6).click();
+        tehty = true;
+      }
+      else if (vaihe13 === 2) {
+        vaite(o13Lista().length === 1
+              && o13Lista()[0].textContent === '↑6',
+              'luukku ' + paiva + ': valmis käsky ei ole listassa muodossa ↑6');
+        vaite(!o13Kesken(),
+              'luukku ' + paiva + ': keskeneräinen käsky jäi listaan');
+        nyky.ohjVaihe = 3;
+        nyky.ohjOdotus = 0;
+        o13Aja.click();
+        tehty = true;
+      }
+      else if (vaihe13 === 3) {
+        /* Odotetaan, kunnes robotti on palannut alkuun (napit auki). */
+        if (o13Aja.disabled && nyky.ohjOdotus < 30) {
+          nyky.ohjOdotus += 1;
+          tehty = true;
+        } else {
+          vaite((sisus.innerText || '').indexOf('TÖRMÄYS') >= 0,
+                'luukku ' + paiva + ': robotti ei pysähtynyt esteeseen');
+          vaite(o13Lista().length === 1,
+                'luukku ' + paiva + ': epäonnistuminen pyyhki käskylistan ('
+                + o13Lista().length + ' käskyä jäljellä) — korjattavaa ei ole');
+          vaite(!sisus.querySelector('.ohjelmointi--valmis'),
+                'luukku ' + paiva + ': tehtävä meni läpi törmäyksestä');
+          /* Valmiin käskyn napautus poistaa sen (P100 kohta 2).
+             ⚠️ VARTIJA EI SAA KAATUA SIIHEN, MITÄ SE MITTAA. Jos lista on
+             pyyhitty, yllä oleva väite on jo punainen — mutta kaatuva
+             `.click()` korvaisi sen viestin sanoilla «sivu kaatui», eli
+             mittaus kertoisi vähemmän kuin se tietää. */
+          if (o13Lista()[0]) o13Lista()[0].click();
+          nyky.ohjVaihe = 35;
+          tehty = true;
+        }
+      }
+      else if (vaihe13 === 35) {
+        vaite(!o13Lista().length,
+              'luukku ' + paiva + ': käskyä ei voi poistaa napauttamalla');
+        nyky.ohjVaihe = 4;
+        o13Suunta('↑').click();
+        tehty = true;
+      }
+      else if (vaihe13 >= 4 && vaihe13 <= 8) {
+        /* ↑4 →4 ↑3: suunta ja luku vuorotellen. */
+        var jono13 = [['luku', 4], ['suunta', '→'], ['luku', 4],
+                      ['suunta', '↑'], ['luku', 3]];
+        var teko13 = jono13[vaihe13 - 4];
+        var nappi13 = teko13[0] === 'luku' ? o13Luku(teko13[1])
+                                           : o13Suunta(teko13[1]);
+        vaite(!!nappi13, 'luukku ' + paiva + ': nappi ' + teko13[1]
+              + ' puuttuu vaiheessa ' + vaihe13);
+        if (nappi13) nappi13.click();
+        nyky.ohjVaihe = vaihe13 + 1;
+        tehty = true;
+      }
+      else if (vaihe13 === 9) {
+        vaite(o13Lista().length === 3,
+              'luukku ' + paiva + ': listassa on ' + o13Lista().length
+              + ' käskyä eikä 3');
+        vaite(!!o13Aja && !o13Aja.disabled,
+              'luukku ' + paiva + ': valmista ohjelmaa ei voi käynnistää');
+        nyky.ohjVaihe = 10;
+        nyky.ohjOdotus = 0;
+        o13Aja.click();
+        tehty = true;
+      }
+      else {
+        /* Yksitoista askelta á 380 ms. Odotetaan, ei kiirehditä. */
+        if (!sisus.querySelector('.ohjelmointi--valmis')
+            && nyky.ohjOdotus < 30) {
+          nyky.ohjOdotus += 1;
+          tehty = true;
+        } else {
+          vaite(!!sisus.querySelector('.ohjelmointi--valmis'),
+                'luukku ' + paiva + ': robotti ei päässyt sydämelle '
+                + 'ohjelmalla ↑4 →4 ↑3');
+          vaite(o13Lista().length === 3,
+                'luukku ' + paiva + ': käskylista katosi ajon aikana');
+          var jatka13 = Array.prototype.slice.call(
+            sisus.querySelectorAll('.vuoro button'))
+            .filter(function (b) {
+              return b.textContent === 'Jatka' && !b.disabled;
+            })[0];
+          vaite(!!jatka13, 'luukku ' + paiva + ': perille päästyä ei ole '
+                + '«Jatka»-nappia (P57)');
+          if (jatka13) jatka13.click();
+          tehty = true;
         }
       }
     }

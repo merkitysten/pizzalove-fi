@@ -48,9 +48,9 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
 | `12px` | 3 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
-| `13px` | 7 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
+| `13px` | 8 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
-| `14px` | 4 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
+| `14px` | 6 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
 | `15px` | 11 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
@@ -58,7 +58,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `17px` | 1 | `.tarina h3` |
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
-| `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
+| `19px` | 2 | `.arkki--kuuntelu .vuoro__ohje`, `.ohjelmointi__ruutu` |
 | `22px` | 1 | `.opastus h2` |
 | `24px` | 2 | `.lasku10__rivi`, `.luku10` |
 | `26px` | 1 | `.tulostusnakyma__sulje` |
@@ -83,6 +83,9 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.nappi--kevyt` | `background: none` · `color: #6b6257` · `border-radius: 8px` · `box-shadow: none` · `font-size: 13.5px` · `font-weight: 600` · `line-height: 1.3` · `padding: 12px 4px` · `min-height: 44px` | index.html, tehtavat.js |
 | `.nappi--toinen` | `background: transparent` · `color: var(--nappi-toinen-teksti,#f6c862)` · `border: 2px solid #d9a441` · `box-shadow: none` | index.html, kalenteri.js |
 | `.nappi--vaalea` | `background: #fff3d2` · `color: #6d4300` · `border: 2px solid #d9a441` · `box-shadow: 0 2px 0 rgba(217,164,65,.45)` · `font-weight: 800` | kalenteri.js |
+| `.ohjelmointi__nappi` | `background: #2b2650` · `color: #f3efff` · `border: 2px solid #4a4380` · `border-radius: 10px` · `min-height: 44px` | tehtavat.js |
+| `.ohjelmointi__nappi--teksti` | `font-size: 14px` · `font-weight: 700` | tehtavat.js |
+| `.ohjelmointi__robonappi` | `background: #e2394e` · `color: #fff` · `border: 2px solid #f6c862` · `border-radius: 30%` · `box-shadow: 0 0 14px 5px rgba(255,236,170,.35)` · `width: 80%` · `height: 80%` | — |
 | `.saadin` | `background: none` · `color: #f6c862` · `border: 0` · `box-shadow: none` · `padding: 0` · `width: 44px` · `height: 44px` | kalenteri.js, tehtavat.js |
 | `.saadin--pois` | `color: #8d7a52` | — |
 | `.saadin__aalto` | — | — |
