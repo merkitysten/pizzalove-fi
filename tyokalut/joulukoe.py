@@ -1648,6 +1648,26 @@ MUTAATIOT = [
      "      var yli = pohja - raja - 400;",
      'PUHELIN'),
 
+    # ---- Marko 12.12. klo 21.17: ylimaarainen teksti pois, sydan nakyviin ----
+    ('P101b: kysymysrivi palaa ohjainten ylle',
+     'tehtavat.js',
+     "  var suuntarivi = e('div', 'ohjelmointi__rivi ohjelmointi__rivi--suunnat');",
+     "  var kysymys = e('p', 'ohjelmointi__kysymys');\n"
+     "  kysymys.textContent = 'Mihin suuntaan robotti menee?';\n"
+     "  kehys.appendChild(kysymys);\n"
+     "  var suuntarivi = e('div', 'ohjelmointi__rivi ohjelmointi__rivi--suunnat');"),
+
+    ('P101b: ohjeteksti peittaa sydamen heti alussa',
+     'tehtavat.js',
+     "  soitaJosOn('tehtava-13-1');\n  sovitaPian();",
+     "  kerro(palaute, '– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.');\n"
+     "  soitaJosOn('tehtava-13-1');\n  sovitaPian();"),
+
+    ('P101b: kupla palaa laudan ylareunaan sydamen paalle',
+     'kalenteri.css',
+     ".ohjelmointi__kupla{position:absolute;left:4%;right:4%;bottom:2%;z-index:3;",
+     ".ohjelmointi__kupla{position:absolute;left:4%;right:4%;top:2%;z-index:3;"),
+
     ('P100: laatat irtoavat kuvan saumoista',
      'tehtavat.js',
      "  var RY = 14.5, RK = 85;",

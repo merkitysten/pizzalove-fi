@@ -1071,7 +1071,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Valokuvassa näkyi myös vanha kuljetushihna, joka johti tehtaan sydämenmuotoiselle ovelle.</p><p>Sellaista ovea ei Basso ollut koskaan nähnyt.</p><p>Basso halusi ylimpään kerrokseen. Siellä oli seissyt varjo, joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.</p><p>Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.</p><p>Basso ja Poksi seurasivat valokuvan kuljetushihnaa tehtaan takanurkkaan. Hihnan päässä seinässä oli ruosteinen huoltoluukku.</p><p>Luukun takana oli hylätty huoltokäytävä. Siellä oli pimeää ja hyytävän kylmää. Lattialla oli jääpaakkuja ja vanhoja putkia, joista tihkui ahneuden savua.</p><p>Käytävän perällä, aivan pimeyden reunalla, hehkui jotain punaista.</p><p>– En minä tuonne mene, Poksi sanoi. – Jos siellä osuu savuun, jäätyy hetkessä.</p><p>KLONK, KLONK. P1-ZZ4 kolisteli heidän perässään. Sen otsassa syttyi lamppu.</p><p>– MINÄ OLEN SULANUT. MINÄ KULJEN EDELLÄ. TE KULJETTE JÄLJISSÄNI. ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.</p><p>– Robotti tottelee vain tarkkoja käskyjä, Basso sanoi ja kääntyi lyhdyn suuntaan. – Autatko ohjaamaan sen perille?</p>"
+     "html": "<p>Basso halusi ylimpään kerrokseen. Siellä oli seissyt varjo, joka ehkä tiesi jotain tehtaan ensimmäisestä joulusta.</p><p>Vanhat portaat ylimpään kerrokseen olivat yhä jäässä. Jos ylös halusi, piti löytää toinen tie.</p><p>Tehtaan takanurkkaan kulki vanha, jäätynyt kuljetushihna, jota kukaan ei ollut käyttänyt vuosiin. Basso ja Poksi seurasivat sitä. Hihnan päässä seinässä oli ruosteinen huoltoluukku.</p><p>Luukun takana oli hylätty huoltokäytävä. Siellä oli pimeää ja hyytävän kylmää. Lattialla oli jääpaakkuja ja vanhoja putkia, joista tihkui ahneuden savua.</p><p>Käytävän perällä, aivan pimeyden reunalla, hehkui jotain punaista.</p><p>– En minä tuonne mene, Poksi sanoi. – Jos siellä osuu savuun, jäätyy hetkessä.</p><p>KLONK, KLONK. P1-ZZ4 kolisteli heidän perässään. Sen otsassa syttyi lamppu.</p><p>– MINÄ OLEN SULANUT. MINÄ KULJEN EDELLÄ. TE KULJETTE JÄLJISSÄNI. ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.</p><p>– Robotti tottelee vain tarkkoja käskyjä, Basso sanoi ja kääntyi lyhdyn suuntaan. – Autatko ohjaamaan sen perille?</p>"
     },
     {
      "ohje": "Ohjaa P1-ZZ4 sydämelle.",
@@ -1092,9 +1092,7 @@ window.TARINA = {
      "sanat": {
       "lauta": "Huoltokäytävän lattia, 6 × 8 laattaa",
       "lista": "Käskylista",
-      "tyhja": "Käskylista on tyhjä",
-      "suunta": "Mihin suuntaan robotti menee?",
-      "maara": "Montako askelta",
+      "tyhja": "Käskyt tähän",
       "ylos": "ylös",
       "alas": "alas",
       "vasen": "vasemmalle",
@@ -1107,7 +1105,6 @@ window.TARINA = {
       "jaa": "jääpaakku",
       "savu": "savuputki",
       "maali": "sydän seinässä",
-      "alku": "– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.",
       "tayttyi": "Listaan mahtuu kuusi käskyä.",
       "tyhjaLista": "Lisää ensin käskyjä.",
       "loppui": "– OHJELMA LOPPUI. EN OLE PERILLÄ.",

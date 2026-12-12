@@ -705,15 +705,7 @@
    "en": ""
   },
   "luukut.13.0.sanat.tyhja": {
-   "fi": "Käskylista on tyhjä",
-   "en": ""
-  },
-  "luukut.13.0.sanat.suunta": {
-   "fi": "Mihin suuntaan robotti menee?",
-   "en": ""
-  },
-  "luukut.13.0.sanat.maara": {
-   "fi": "Montako askelta",
+   "fi": "Käskyt tähän",
    "en": ""
   },
   "luukut.13.0.sanat.ylos": {
@@ -762,10 +754,6 @@
   },
   "luukut.13.0.sanat.maali": {
    "fi": "sydän seinässä",
-   "en": ""
-  },
-  "luukut.13.0.sanat.alku": {
-   "fi": "– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.",
    "en": ""
   },
   "luukut.13.0.sanat.tayttyi": {

@@ -698,9 +698,7 @@
         "sanat": {
           "lauta": "Huoltokäytävän lattia, 6 × 8 laattaa",
           "lista": "Käskylista",
-          "tyhja": "Käskylista on tyhjä",
-          "suunta": "Mihin suuntaan robotti menee?",
-          "maara": "Montako askelta",
+          "tyhja": "Käskyt tähän",
           "ylos": "ylös",
           "alas": "alas",
           "vasen": "vasemmalle",
@@ -713,7 +711,6 @@
           "jaa": "jääpaakku",
           "savu": "savuputki",
           "maali": "sydän seinässä",
-          "alku": "– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.",
           "tayttyi": "Listaan mahtuu kuusi käskyä.",
           "tyhjaLista": "Lisää ensin käskyjä.",
           "loppui": "– OHJELMA LOPPUI. EN OLE PERILLÄ.",

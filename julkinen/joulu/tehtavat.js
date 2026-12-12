@@ -4935,9 +4935,13 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   listarivi.appendChild(lista);
   kehys.appendChild(listarivi);
 
-  /* ---- kysymys ja napit ---- */
-  var kysymys = e('p', 'ohjelmointi__kysymys');
-  kehys.appendChild(kysymys);
+  /* ---- napit ----
+     ⛔ EI KYSYMYSRIVIA. Marko 12.12. klo 21.17: «Ota kaikki ylimaarainen
+     pois, kuten mihin suuntaan robotti menee, koska sehan menee sydanta
+     kohti.» Nuolet ja numerot ovat napit, joita painetaan — rivi joka
+     nimeaa sen, nimeaa jotain minka pelaaja jo nakee. Vaihe nakyy
+     vilkkuvasta «↑?»-sirusta ja siita, mitka napit ovat rivissa.
+     📐 Jokainen poistettu rivi on noin 20 px lisaa laudalle. */
   var suuntarivi = e('div', 'ohjelmointi__rivi ohjelmointi__rivi--suunnat');
   suuntarivi.setAttribute('role', 'group');
   var maararivi = e('div', 'ohjelmointi__rivi ohjelmointi__rivi--luvut');
@@ -5081,9 +5085,6 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
     suuntarivi.hidden = !!kesken;
     maararivi.hidden = !kesken;
     sovitaPian();
-    kysymys.textContent = kesken
-      ? (s.maara || 'Montako askelta') + ' ' + SUUNNAT[kesken][2] + ' ?'
-      : (s.suunta || 'Mihin suuntaan robotti menee?');
     var lukossa = ajossa || ohi;
     poista.disabled = lukossa || (!ohjelma.length && !kesken);
     aja.disabled = lukossa || !ohjelma.length || !!kesken;
@@ -5216,7 +5217,11 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
   if (kortti13) kortti13.classList.add('vuoro--ohjelmointi');
   sijoita(alku[0], alku[1]);
   piirra();
-  kerro(palaute, s.alku || '– ANNA KÄSKYT. SUUNTA JA ASKELMÄÄRÄ.');
+  /* ⛔ EI ALOITUSREPLIIKKIA KUPLAAN. Marko 12.12.: «Anna kaskyt. Suunta
+     ja askelmaara on myos varmaan turha, koska siella on napit.» Ja
+     tarkeampi syy: kupla PEITTI SEINAN SYDAMEN, eli ohjeteksti piilotti
+     sen asian, jota tehtava pyytaa etsimaan. Kupla tayttyy vasta kun
+     robotilla on sanottavaa (tormays, perilla). Aaniohje soi silti. */
   soitaJosOn('tehtava-13-1');
   sovitaPian();
 };

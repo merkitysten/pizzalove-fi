@@ -7515,8 +7515,16 @@ function koeAjo() {
         vaite(!ruututila() || (!!o13Oh
               && o13Oh.getBoundingClientRect().bottom <= o13Raja + 1),
               'luukku ' + paiva + ': ohjaimet jäävät ruudun alle');
+        /* ⛔ EI YLIMAARAISIA OHJERIVEJA (Marko 12.12. klo 21.17).
+           Kysymysrivi nimesi sen, minka lapsi nakee napeista, ja
+           aloitusrepliikki peitti seinan sydamen. Molemmat palaisivat
+           huomaamatta: lisattaessa ne nayttavat avuliailta. */
+        vaite(!sisus.querySelector('.ohjelmointi__kysymys'),
+              'luukku ' + paiva + ': kysymysrivi palasi ohjainten ylle');
         /* Puhekupla on laudan PAALLA, ei sen alla (P101 kohta 3). */
         var o13Kupla = sisus.querySelector('.ohjelmointi__kupla');
+        vaite(!!o13Kupla && !o13Kupla.textContent.trim(),
+              'luukku ' + paiva + ': kuplassa on ohjetekstiä jo alussa');
         vaite(!!o13Kupla
               && o13Kupla.getBoundingClientRect().top >= o13L.top - 1
               && o13Kupla.getBoundingClientRect().bottom <= o13L.bottom + 1,
@@ -7594,6 +7602,19 @@ function koeAjo() {
              (P100 kohta 4). */
           vaite(!!nyky.ohjKuvaNahty,
                 'luukku ' + paiva + ': robotti ei vaihtanut törmäyskuvaan');
+          /* 📐 SYDAN EI SAA JAADA TEKSTIN ALLE (Marko 12.12. klo 21.17).
+             Nyt kuplassa LUKEE jotain, joten tama on se hetki, jolloin
+             peitto on mahdollinen — tyhjalla kuplalla vaite olisi tosi
+             mittaamatta mitaan. */
+          var o13K2 = sisus.querySelector('.ohjelmointi__kupla');
+          var o13S2 = sisus.querySelector('.ohjelmointi__sydan');
+          if (o13K2 && o13S2 && o13K2.textContent.trim()) {
+            var kr = o13K2.getBoundingClientRect();
+            var sr = o13S2.getBoundingClientRect();
+            vaite(kr.top > sr.bottom || kr.bottom < sr.top,
+                  'luukku ' + paiva + ': robotin repliikki peittää '
+                  + 'seinän sydämen');
+          }
           var o13Rob2 = sisus.querySelector('.ohjelmointi__robo');
           vaite(!!o13Rob2 && !/liukas|jaassa/.test(o13Rob2.getAttribute('src')
                                                    || ''),
