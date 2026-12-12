@@ -107,3 +107,41 @@ kuten P110 sallii.
 **Vartijat:** käynnistysnappi on kuvake eikä merkki (teksti tyhjä, `svg` olemassa) ·
 «Ohita tehtävä» ei leikkaudu kortin alareunaan · kolmion polku on sama molemmissa
 tiedostoissa. Mutaatiot 3/3, luukun 13 koko sarja 23/23.
+
+---
+
+## P115 — tarinakuva näytetään kokonaan (13.12.2026)
+
+Marko 00.23: *«Tässä kuvan rajaus on huonosti.»*
+
+**Mikä sen aiheutti, mitattuna.** Kaksi eri sääntöä rajasi samaa kuvaa:
+`.paivakuva` (luukun kortti) `object-fit:cover` + `min-height:54vh`, ja `.jatkokuva`
+(jatko-ruutu) `cover` + `max-height:46vh`. 📐 Jälkimmäinen on se, jonka Marko näki:
+46vh:n laatikko 366 px:n levyisellä kortilla on **366 × 305 eli lähes neliö**, ja
+`cover` leikkasi loput — ylhäältä jääpuikot, alhaalta Basson lyhty.
+
+**Mitä tehtiin.** Molemmat `contain`iin, ja laatikko kapenee kuvan mukaan
+(`width:auto; max-width:100%; margin:0 auto`) eikä jää beigeksi palkiksi kuvan ympärille.
+`max-height` jätettiin: se **ei rajaa kuvaa vaan sen tilan**, eli soitin pysyy näkyvissä.
+
+📐 Mitattu kolmella koolla, suhde joka kerta tasan 2:3 eli mitään ei leikkaudu:
+
+| ruutu | kuva | osuus kortin leveydestä |
+|---|---|---|
+| 390 × 844 (Markon iPhone) | 349 × 523 | **95 %** |
+| 390 × 664 | 274 × 412 | 75 % |
+| 360 × 640 | 265 × 397 | 79 % |
+
+**Vartija on suhde, ei tyylisääntö.** Kuvat ovat 900 × 1350, joten jos laatikon suhde
+eroaa kuvan omasta, jotain on leikattu — tuli leikkaus `cover`ista, `aspect-ratio`sta
+tai `min-height`istä. Yksi väite kattaa ne kaikki eikä vanhene, jos rajaus palaa jotain
+uutta tietä.
+
+⚠️ **Ja kaksi kertaa vartija oli tyhjä, ennen kuin se puri.** (1) Suhdeväite oli
+`naturalWidth`-ehdon sisällä, ja jatko-ruudun kuva on vasta luotu → `naturalWidth` on 0,
+joten väite ei ajanut. Nyt `cover` mitataan **aina** (tyylisääntö on luettavissa ilman
+latausta) ja suhde vain ladatusta kuvasta. (2) Mutaatio ajettiin oletuskyselyllä
+`koe=1`, mutta **jatko-ruutu syntyy vain ruututilassa** → mutaatio meni läpi, vaikka
+koodi oli rikki. Mutaatiolle annettiin `PUHELIN`-kysely.
+
+Kokeet: joulukoe OK, ankkurit 258, P115 3/3.

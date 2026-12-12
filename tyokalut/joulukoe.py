@@ -1714,6 +1714,26 @@ MUTAATIOT = [
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
 
+    # ---- P115: tarinakuva naytetaan kokonaan ----
+    ('P115: paivakuva rajataan coverilla',
+     'kalenteri.css',
+     "  max-height:62vh;object-fit:contain;cursor:zoom-in}",
+     "  max-height:62vh;object-fit:cover;cursor:zoom-in}"),
+
+    ('P115: paivakuva saa min-heightin, joka pakottaa rajauksen',
+     'kalenteri.css',
+     ".paivakuva{display:block;width:auto;max-width:100%;height:auto;",
+     ".paivakuva{display:block;width:100%;height:auto;min-height:54vh;"),
+
+    # ⚠️ `PUHELIN` eika oletus: jatko-ruutu syntyy VAIN ruututilassa, ja
+    #    `koe=1` ajaa tavallisen kavelyn. Mutaatio meni lapi kahdesti,
+    #    ennen kuin huomasin etten ajanut sita siella missa kuva on.
+    ('P115: jatkokuva rajataan nelioksi',
+     'kalenteri.css',
+     "  max-height:62vh;object-fit:contain}",
+     "  max-height:46vh;object-fit:cover}",
+     'PUHELIN'),
+
     # ---- P114: parit korvasi luukun 20 tilaukset ----
     # ⚠️ Tama todistaa, ETTEI kaannetty vartija ole tyhja: `parit` on nyt
     #    kalenterissa, joten sen mittaamatta jaaminen ON virhe. Ilman tata

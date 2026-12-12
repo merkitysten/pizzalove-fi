@@ -5593,6 +5593,27 @@ function koeAjo() {
               + 'Tekstit pois -tilassa ruutu olisi tyhja (P89 kohta 5)');
         if (jk89) {
           var jr89 = jk89.getBoundingClientRect();
+          /* ⚠️ SAMA SAANTO KUIN PAIVAKUVALLA (P115): naytetaan kokonaan.
+             📐 Tama vaite on TASSA eika luukkukavelyn yhteisessa
+             pyyhkaisyssa, koska jatko-kuva asuu toisen ruudun `sisus`issa
+             — mitattu: mutaatio «jatkokuva rajataan nelioksi» meni lapi,
+             kun vaite oli vain luukun kortissa. */
+          /* ⚠️ `cover` MITATAAN AINA, SUHDE VAIN LADATUSTA KUVASTA.
+             📐 Mitattu: jatko-ruudun kuva on vasta luotu, joten
+             `naturalWidth` on 0 — suhdevaite jai silloin ajamatta ja
+             mutaatio «jatkokuva rajataan nelioksi» meni lapi. Tyylisaanto
+             on luettavissa ilman latausta, suhde ei. */
+          vaite(getComputedStyle(jk89).objectFit !== 'cover',
+                'luukku ' + paiva + ': jatko-ruudun kuvassa on cover-rajaus');
+          if (jk89.naturalWidth && jk89.naturalHeight && jr89.width) {
+            var jEro = Math.abs((jr89.height / jr89.width)
+                                - (jk89.naturalHeight / jk89.naturalWidth));
+            vaite(jEro < 0.03,
+                  'luukku ' + paiva + ': jatko-ruudun kuva on rajattu '
+                  + '(laatikko ' + Math.round(jr89.width) + ' x '
+                  + Math.round(jr89.height) + ', kuva ' + jk89.naturalWidth
+                  + ' x ' + jk89.naturalHeight + ')');
+          }
           vaite(jr89.width > 0 && jr89.height > 0,
                 'luukku ' + paiva + ': jatko-ruudun kuva on 0-kokoinen ('
                 + Math.round(jr89.width) + 'x' + Math.round(jr89.height)
@@ -5989,6 +6010,33 @@ function koeAjo() {
        väite AJAA mekanismin itse: vaihtaa `src`:n kuten `naytaJalkeen`
        tekee, lukee tuloksen ja palauttaa kuvan. ⛔ Ei omaa jäljitelmää
        piilotuksesta — `load` ja `tarkistaKuva` ovat ne oikeat. */
+    /* ⚠️ TARINAKUVA NAYTETAAN KOKONAAN (P115, Marko 13.12. klo 00.23).
+       📐 Mitta on SUHDE eika tyylisaanto: kuvat ovat 900 x 1350 eli 2:3,
+       joten jos laatikon suhde eroaa siita, jotain on leikattu pois —
+       tuli leikkaus sitten `cover`ista, `aspect-ratio`sta tai
+       `min-height`ista. Yksi vaite kattaa ne kaikki, eika se vanhene jos
+       rajaus palaa jotain uutta tieta.
+       ⛔ `--rajaus` rajataan pois: silla luukulla EI OLE omaa kuvaa, ja
+       rajaus vaihekuvasta on silloin se mita naytetaan. */
+    Array.prototype.slice.call(
+      sisus.querySelectorAll('#paivakuva, .jatkokuva')
+    ).forEach(function (ku) {
+      if (ku.classList.contains('paivakuva--rajaus')) return;
+      /* Tyylisaanto on luettavissa ilman latausta, suhde ei — ks.
+         jatko-ruudun sama ero. */
+      vaite(getComputedStyle(ku).objectFit !== 'cover',
+            'luukku ' + paiva + ': tarinakuvassa on cover-rajaus');
+      if (!ku.naturalWidth || !ku.naturalHeight) return;
+      var ko = ku.getBoundingClientRect();
+      if (!ko.width || !ko.height) return;
+      var ero = Math.abs((ko.height / ko.width)
+                         - (ku.naturalHeight / ku.naturalWidth));
+      vaite(ero < 0.03,
+            'luukku ' + paiva + ': tarinakuva on rajattu (laatikko '
+            + Math.round(ko.width) + ' x ' + Math.round(ko.height)
+            + ', kuva ' + ku.naturalWidth + ' x ' + ku.naturalHeight + ')');
+    });
+
     var kuvaNyt = sisus.querySelector('#paivakuva');
     var kylttiNyt = sisus.querySelector('.kyltti');
     if (kuvaNyt && kylttiNyt && !kylttiJalkeenMitattu
