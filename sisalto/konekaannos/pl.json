@@ -187,5 +187,705 @@
   "kb": "KB",
   "desimaalierotin": ","
  },
- "taydennetty": "2026-11-16T09:23:43Z"
+ "taydennetty": "2026-11-16T09:23:43Z",
+ "lauta": {
+  "saannot": {
+   "title": "Pizza Love® – gra planszowa – zasady",
+   "h1": "Pizza Love® – gra planszowa",
+   "alaotsikko": "Gorąco zabawna gra rodzinna – z miłości do pizzy",
+   "ingressi": "Rób ulubione pizze kartonów na pizzę i jako pierwszy zbierz 10 różnych kawałków. Wtedy wygrywasz!",
+   "tiedot": [
+    "2–4 graczy",
+    "6+",
+    "3 sposoby gry",
+    "10–20 min lub dłużej"
+   ],
+   "iskulause": "KAŻDA PIZZA SIĘ LICZY",
+   "qr_teksti": "Zasady i<br>filmy w sieci",
+   "videot": "Więcej informacji i filmów na stronie",
+   "oikeudet": "Pizza Love® i Merkitysten® są zarejestrowanymi znakami towarowymi Merkitysten Oy. Wszelkie prawa zastrzeżone.",
+   "tarina_otsikko": "Historia gry",
+   "tarina": "Kartony na pizzę od zawsze mają problem, który łamie serce: kochają pizzę, ale nie umieją jej same zrobić! Genialne małpy usłyszały o tym problemie. One też kochają pizzę – na swój sposób – więc zaproponowały proste rozwiązanie: fabrykę pizzy, w której dodatki przenosi odkurzacz napędzany pompowaniem miechów. Pod jednym małym warunkiem: kartony podzielą się z małpami gorącymi, soczystymi kawałkami zrobionych pizz. Umowa została zawarta i małpy zbudowały fabrykę pizzy, w której każda pizza się liczy. Ale uważaj: nic nie zabiera zarobionych kawałków z twojego pudełka szybciej niż twój własny burczący brzuch…",
+   "osat_otsikko": "Elementy gry",
+   "sisalto": "Plansza · 10 dodatków (55 pionków) · 10 odważników · kostka Merkitysten® · 42 karty pizzy · 33 karty małpy · 4 pudełka · instrukcja · arkusz naklejek",
+   "osat": [
+    {
+     "otsikko": "Pudełka i kawałki",
+     "kuva": "boite-pleine",
+     "html": "Na początku gry każdy gracz ma puste pudełko, do którego zbiera kawałki. Kawałki zbiera się, robiąc pizze."
+    },
+    {
+     "otsikko": "Dodatki",
+     "kuva": "tours",
+     "html": "W grze jest 55 kolorowych pionków dodatków, które tworzą 10 różnych dodatków. Dodatki tego samego koloru zawsze traktuje się razem, <b>dlatego ich liczba to wartość danego dodatku.</b> Nie możesz więc wziąć tylko jednego brązowego pionka pieczarki: wszystkie pionki pieczarek przesuwa się naraz."
+    },
+    {
+     "otsikko": "Magazyn i linia",
+     "kuva": null,
+     "html": "Dodatki zawsze stoją na swoim miejscu: w magazynie albo na linii. Pizze można robić tylko z dodatków, które są na linii. Liczby widać na miejscu dodatku w magazynie i na kawałkach w pudełku."
+    },
+    {
+     "otsikko": "Karty pizzy",
+     "kuva": null,
+     "html": "W grze są 42 różne karty pizzy. Pizza ma jeden, dwa, trzy lub cztery dodatki. Wartość każdej pizzy wynosi od 1–10."
+    },
+    {
+     "otsikko": "Karty małpy",
+     "kuva": null,
+     "html": "Karty małpy wnoszą do gry przypadek, opowieść i gorące emocje, a do tego rozwijają matematyczne myślenie graczy. Kartę małpy dobiera się na koniec tury, jeśli w czasie swojej tury udało ci się zrobić jedną lub więcej pizz."
+    },
+    {
+     "otsikko": "Małpia waga i odważniki",
+     "kuva": null,
+     "html": "Małpia waga na środku planszy i 10 białych odważników pomagają przesuwać dodatki między magazynem a linią. <b>Nie trzeba ich używać.</b>"
+    }
+   ],
+   "taytteet_otsikko": "10 dodatków i ich wartości",
+   "taytteet": [
+    "oliwka",
+    "pomidor",
+    "ananas",
+    "ser pleśniowy",
+    "krewetka",
+    "bakłażan",
+    "rukola",
+    "pieczarka",
+    "szynka",
+    "ryba"
+   ],
+   "leima_torni": "WIEŻA<br>=<br>LICZBA",
+   "leima_lapsille": "DLA DZIECI",
+   "ennen_otsikko": "Przed pierwszą grą",
+   "ennen": [
+    "Przygotowanie pudełek: przyklej okrągłe dwustronne naklejki w zaznaczonych miejscach wewnątrz pudełka i szczelnie zamknij pudełko.",
+    "Przyklej naklejki 1–10 na białe odważniki.",
+    "Przyklej naklejki dodatków na pionki dodatków według koloru.",
+    "Uwaga! W grze jest jeden zapasowy biały pionek. Przyklej na nim białą naklejkę."
+   ],
+   "ennen_video": "Filmy pokazują, jak to zrobić (kod QR na górze).",
+   "valmistelut_otsikko": "Przygotowanie gry",
+   "valmistelut": [
+    "Ułóż pionki każdego koloru w wieże na ich miejscach w magazynie.",
+    "Każdy bierze pudełko i je opróżnia. Połóż wszystkie kawałki na kupce w łatwo dostępnym miejscu.",
+    "Potasuj karty pizzy i połóż 4 na planszy obrazkiem do góry. Pozostałe karty tworzą talię na stole.",
+    "Potasuj karty małpy i połóż je jako talię na stole."
+   ],
+   "vuoro_otsikko": "Przebieg tury",
+   "vuoro": "Gracz, który ostatnio jadł pizzę, zaczyna i rzuca kostką. W swojej turze wykonaj kroki 1–3 po kolei, potem tura się zmienia. Tura przechodzi zgodnie z ruchem wskazówek zegara.",
+   "vaiheet": [
+    "Rzut kostką i przesuwanie pionków",
+    "Robienie pizzy",
+    "Dobieranie karty małpy"
+   ],
+   "perusmuoto": "To są zasady gry podstawowej. Głodne małpy i Tajne pizze zmieniają tylko kilka zasad (strona 4).",
+   "siirto_otsikko": "1. Rzut kostką i przesuwanie pionków",
+   "siirto": "Rzuć kostką. <b>Kostka określa, o ile podczas ruchu wzrośnie wartość dodatków na linii.</b> Dodatki przesuwa się między magazynem a linią zawsze całą wieżą naraz, a ruch można wykonać na trzy sposoby. W przykładach na kostce wypadła liczba trzy.",
+   "tavat": [
+    {
+     "kirjain": "A",
+     "otsikko": "Ruch podstawowy – „równa się”",
+     "html": "Połóż na linii dodatek o wartości równej liczbie na kostce.",
+     "kuvat": [
+      "deplacement-a"
+     ],
+     "kuvateksti": [
+      "Ananas (3) na linię: 3 = 3."
+     ]
+    },
+    {
+     "kirjain": "B",
+     "otsikko": "Ruch sumy – „dodajemy małe dodatki”",
+     "html": "Bierz z magazynu dodatki mniejsze niż liczba na kostce, aż na prawej szali będzie właściwa liczba dodatków.",
+     "kuvat": [
+      "deplacement-b"
+     ],
+     "kuvateksti": [
+      "Oliwka (1) i pomidor (2) na linię: 3 = 1 + 2."
+     ]
+    },
+    {
+     "kirjain": "C",
+     "otsikko": "Ruch różnicy – „odejmujemy dodatki”",
+     "html": "Bierz z magazynu dodatki większe niż liczba na kostce i zdejmij z linii dodatek o wartości równej różnicy.",
+     "kuvat": [
+      "deplacement-c1",
+      "deplacement-c2",
+      "deplacement-c3"
+     ],
+     "kuvateksti": [
+      "Krewetka (5) to za dużo: 3 < 5.",
+      "Pomidor (2) z linii na odważniki: 3 + 2 = 5.",
+      "Krewetka na linię, pomidor do magazynu: 3 = 5 − 2."
+     ]
+    }
+   ],
+   "huomautukset_otsikko": "Uwagi",
+   "huomautukset": [
+    "Ruchu podstawowego (A) <b>nie można łączyć</b> z innymi ruchami.",
+    "W ruchu różnicy (C) możesz zdjąć z linii tylko <b>jeden</b> dodatek.",
+    "Ruch sumy (B) i ruch różnicy (C) można łączyć. Przykład, gdy na kostce wypadło 3: pomidor (2) i rukola (7) na linię, bakłażan (6) do magazynu. 3 = (2 + 7) − 6"
+   ],
+   "vinkki_otsikko": "Wskazówka",
+   "vinkki": "Gdy zdejmujesz z linii dodatek o dużej wartości, możesz wziąć z magazynu więcej małych dodatków.",
+   "ei_siirtoa_otsikko": "Brak ruchu?",
+   "ei_siirtoa": "Jeśli nie znajdujesz ruchu, inni mogą pomóc. Jeśli ktoś znajdzie ruch, wykonuje się go. Jeśli nikt nie znajdzie, twoja tura się kończy: bez ruchu nie robi się pizzy.",
+   "vaaka_otsikko": "Małpia waga",
+   "vaaka": "Waga pokazuje ruch za pomocą odważników i wież. Pomaga dziecku zrozumieć ruch.",
+   "vaaka_valmistelu": "Przed grą: ułóż odważniki po kolei (1, 2, 3…) po lewej stronie małpiej wagi.",
+   "kirjaset": {
+    "singes": {
+     "title": "Głodne małpy – Pizza Love® – gra planszowa – zasady",
+     "h1": "Głodne małpy",
+     "alaotsikko": "Pizza Love® – gra planszowa · gra kooperacyjna",
+     "ingressi": "Grajcie razem i wypełnijcie wspólne pudełko 10 różnymi kawałkami: to najłatwiejszy sposób, żeby zacząć grać w Pizza Love!",
+     "tiedot": [
+      "1–4 graczy",
+      "od 4 lat z dorosłym",
+      "gra kooperacyjna",
+      "ok. 10 min"
+     ],
+     "tarina": "Kartony na pizzę od zawsze mają problem, który łamie serce: kochają pizzę, ale nie umieją jej same zrobić! Genialne małpy usłyszały o tym problemie i zaproponowały proste rozwiązanie: fabrykę pizzy, w której dodatki przenosi odkurzacz napędzany pompowaniem miechów. Pod jednym małym warunkiem: kartony podzielą się z małpami gorącymi, soczystymi kawałkami pizzy. Waszym zadaniem jest robić ulubione pizze kartonów i zarabiać kawałki do wspólnego pudełka. Ale czekanie o pustym brzuchu jest trudne: zjadacie wszystkie kawałki, gdy tylko w pudełku nie pojawiają się nowe. Najecie się czy zostaniecie głodni? To zależy od was…",
+     "osat": [
+      {
+       "otsikko": "Jedno wspólne pudełko",
+       "kuva": "boite-pleine",
+       "html": "Na początku gry gracze mają jedno wspólne puste pudełko, do którego zbierają kawałki. Kawałki zbiera się, robiąc pizze. Gracze wygrywają, gdy wypełnią pudełko 10 różnymi kawałkami."
+      },
+      {
+       "otsikko": "Dodatki",
+       "kuva": "tours",
+       "html": "W grze jest 55 kolorowych pionków dodatków, które tworzą 10 różnych dodatków. Dodatki tego samego koloru zawsze traktuje się razem, <b>dlatego ich liczba to wartość danego dodatku.</b> Nie możesz więc wziąć tylko jednego brązowego pionka pieczarki: wszystkie pionki pieczarek przesuwa się naraz."
+      },
+      {
+       "otsikko": "Magazyn i linia",
+       "kuva": null,
+       "html": "Dodatki zawsze stoją na swoim miejscu: w magazynie albo na linii. Pizze można robić tylko z dodatków, które są na linii. Liczby widać na miejscu dodatku w magazynie i na kawałkach w pudełku."
+      },
+      {
+       "otsikko": "Karty pizzy",
+       "kuva": null,
+       "html": "W grze używa się 10 kart pizzy z jednym dodatkiem. Wartość pizzy to wartość jej dodatku: 1–10."
+      },
+      {
+       "otsikko": "Karty małpy",
+       "kuva": null,
+       "html": "W trybie Głodne małpy nie używa się kart małpy."
+      },
+      {
+       "otsikko": "Małpia waga i odważniki",
+       "kuva": null,
+       "html": "Małpia waga na środku planszy i 10 białych odważników pomagają przesuwać dodatki między magazynem a linią. <b>Nie trzeba ich używać.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Ustaw dodatki na ich miejscach w magazynie na planszy.",
+      "Gracze biorą wspólne pudełko i wyjmują z niego kawałki. Połóżcie kawałki w jednym miejscu, skąd łatwo je brać.",
+      "W Głodne małpy gra się pizzami z jednym dodatkiem. Znajdźcie 10 kart pizzy z jednym dodatkiem i potasujcie je. Połóżcie cztery na planszy pizzą do góry; reszta tworzy talię.",
+      "Kart małpy się nie używa."
+     ],
+     "vuoro": "Gracz, który ostatnio jadł pizzę, zaczyna i rzuca kostką. Gracze po kolei rzucają kostką i razem robią pizze. Potem kostką rzuca następny gracz. Kolejka rzutów przechodzi zgodnie z ruchem wskazówek zegara.",
+     "vaiheet": [
+      "Rzut kostką i przesuwanie pionków",
+      "Robienie pizzy"
+     ],
+     "perusmuoto": "",
+     "ei_siirtoa": "Jeśli nie znajdujesz ruchu, inni mogą pomóc. Jeśli ktoś znajdzie ruch, wykonuje się go. Jeśli nikt nie znajdzie, tura się kończy.",
+     "pizza_otsikko": "2. Robienie pizzy",
+     "pizza_vaiheet": [
+      "<b>Użyjcie dodatku</b>: połóżcie go na pizzy.",
+      "<b>Zaróbcie kawałek</b>: włóżcie kawałek pasujący do dodatku do wspólnego pudełka.",
+      "<b>Odłóżcie użyty dodatek do magazynu</b> od razu.",
+      "<b>Dobierzcie z talii nową pizzę</b>: zrobiona pizza odpada z gry, a na jej miejsce dobiera się nową. Możecie ją zrobić od razu, jeśli na linii jest pasujący dodatek."
+     ],
+     "pizza_saannot": [
+      "W jednej turze możecie zrobić kilka pizz, jeśli na linii jest dość dodatków.",
+      "Dodatku można użyć w jednej turze tylko do <b>jednej pizzy</b>."
+     ],
+     "sydan_otsikko": "Pizza z rybą (10)",
+     "sydan": "Pizza z rybą ma wartość 10: daje jeden dodatkowy kawałek do wyboru. Rozpoznasz ją po tym symbolu.",
+     "esimerkki": "Na linii są szynka i oliwka: możecie zrobić pizzę z szynką.",
+     "esimerkki_palat": [
+      [
+       9
+      ]
+     ],
+     "ei_pizzaa": "Gra kończy się, gdy pudełko jest pełne albo gdy w turze nie uda wam się zrobić pizzy."
+    },
+    "secretes": {
+     "title": "Tajne pizze – Pizza Love® – gra planszowa – zasady",
+     "h1": "Tajne pizze",
+     "alaotsikko": "Pizza Love® – gra planszowa · emocjonująca i strategiczna",
+     "ingressi": "Tajne pizze to emocjonujący i strategiczny sposób gry w Pizza Love, bo inni nie wiedzą, jakie pizze zamierzasz zrobić. Jako pierwszy wypełnij swoje pudełko 10 różnymi kawałkami, a wygrasz!",
+     "tiedot": [
+      "2–4 graczy",
+      "8+",
+      "emocjonująca i strategiczna",
+      "20 min lub dłużej"
+     ],
+     "osat": [
+      {
+       "otsikko": "Pudełka i kawałki",
+       "kuva": "boite-pleine",
+       "html": "Na początku gry każdy gracz ma puste pudełko, do którego zbiera kawałki. Kawałki zbiera się, robiąc pizze. Wygrywa gracz, który jako pierwszy wypełni swoje pudełko 10 różnymi kawałkami."
+      },
+      {
+       "otsikko": "Dodatki",
+       "kuva": "tours",
+       "html": "W grze jest 55 kolorowych pionków dodatków, które tworzą 10 różnych dodatków. Dodatki tego samego koloru zawsze traktuje się razem, <b>dlatego ich liczba to wartość danego dodatku.</b> Nie możesz więc wziąć tylko jednego brązowego pionka pieczarki: wszystkie pionki pieczarek przesuwa się naraz."
+      },
+      {
+       "otsikko": "Magazyn i linia",
+       "kuva": null,
+       "html": "Dodatki zawsze stoją na swoim miejscu: w magazynie albo na linii. Pizze można robić tylko z dodatków, które są na linii. Liczby widać na miejscu dodatku w magazynie i na kawałkach w pudełku."
+      },
+      {
+       "otsikko": "Karty pizzy",
+       "kuva": null,
+       "html": "W grze są 42 różne karty pizzy. Pizza ma jeden, dwa, trzy lub cztery dodatki. Wartość każdej pizzy wynosi od 1–10. Poza tym każdy ma w ręce dwie tajne pizze."
+      },
+      {
+       "otsikko": "Karty małpy",
+       "kuva": null,
+       "html": "Karty małpy wnoszą do gry przypadek, opowieść i gorące emocje, a do tego rozwijają matematyczne myślenie graczy. Kartę małpy dobierasz, jeśli na początku swojej tury zrobisz co najmniej jedną pizzę."
+      },
+      {
+       "otsikko": "Małpia waga i odważniki",
+       "kuva": null,
+       "html": "Małpia waga na środku planszy i 10 białych odważników pomagają przesuwać dodatki między magazynem a linią. <b>Nie trzeba ich używać.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Ustaw dodatki na ich miejscach w magazynie na planszy.",
+      "Każdy gracz bierze swoje pudełko i wyjmuje z niego kawałki. Połóżcie kawałki w jednym miejscu, skąd łatwo je brać.",
+      "Potasuj wszystkie karty pizzy. Połóż cztery karty na planszy pizzą do góry i rozdaj każdemu graczowi dwie tajne pizze. Każdy może oglądać swoje tajne pizze, ale lepiej nie pokazywać ich innym. Pozostałe karty zostają jako talia na stole.",
+      "Potasuj karty małpy i połóż je jako talię na stole."
+     ],
+     "vuoro": "Gracz, który ostatnio jadł pizzę, zaczyna i rzuca kostką. W swojej turze wykonaj kroki 1–3 po kolei, potem tura się zmienia. Tura przechodzi zgodnie z ruchem wskazówek zegara.",
+     "vaiheet": [
+      "Robienie pizzy",
+      "Dobieranie karty małpy",
+      "Rzut kostką i przesuwanie pionków"
+     ],
+     "perusmuoto": "W trybie Tajne pizze pizze robi się od razu na początku tury.",
+     "pizza_otsikko": "1. Robienie pizzy",
+     "pizza": "Na początku tury zrób pizze z dodatków na linii: pizze z planszy albo swoje tajne pizze.",
+     "pizza_vaiheet": [
+      "<b>Użyj dodatków</b>: połóż potrzebne dodatki na pizzach.",
+      "<b>Zarób kawałki do pudełka</b>: dostajesz do swojego pudełka kawałki pasujące do dodatków zrobionej pizzy. Jeśli masz już w pudełku jeden lub więcej dodatków tej pizzy, nie dostajesz tych kawałków.",
+      "<b>Odłóż użyte dodatki do magazynu</b> od razu.",
+      "<b>Dobierz z talii nową pizzę</b>: usuń zrobione pizze z gry i dobierz nowe na planszę albo do ręki. Możesz je zrobić od razu, jeśli na linii są pasujące dodatki."
+     ],
+     "ei_pizzaa": "Jeśli na początku tury nie zrobisz żadnej pizzy, rzuć kostką i przesuń dodatki na linię. Potem tura przechodzi na następnego gracza.",
+     "apina_otsikko": "2. Dobieranie karty małpy",
+     "apina": "Jeśli udało ci się zrobić co najmniej jedną pizzę, dobierz kartę małpy i postępuj według niej. Po dobraniu karty małpy nie możesz w tej samej turze robić nowych pizz. Karty są objaśnione na stronie 5.",
+     "siirto_otsikko": "3. Rzut kostką i przesuwanie pionków",
+     "siirto": "Na koniec tury rzuć kostką. <b>Wartość linii rośnie o liczbę na kostce.</b> W tym celu przesuwaj dodatki między magazynem a linią, zawsze całą wieżą naraz. Ruch można wykonać na trzy sposoby. W przykładach na kostce wypadło 3.",
+     "kaikille": "Grę można ułatwić, pomijając karty małpy. Możecie nawet wymyślić własne zasady.",
+     "kortit_ingressi": "Jeśli na początku tury zrobiłeś co najmniej jedną pizzę, dobierz kartę małpy. Znajdź numer karty i postępuj według niej.",
+     "kortit_yleista": "Kartę, którą można zachować, dostaje gracz, który ją dobrał."
+    }
+   },
+   "vaaka_vaiheet": [
+    "Kostka określa, o ile wzrośnie wartość linii.",
+    "Zostaw po lewej stronie małpiej wagi tyle odważników, ile wskazuje kostka. Resztę odważników odłóż na bok do końca swojej tury.",
+    "Zbuduj dwie wieże tej samej wysokości, kładąc dodatki na wadze (A, B lub C). Na lewą stronę kładzie się dodatki tylko w ruchu różnicy (C).",
+    "Przenieś dodatki z prawej strony na linię, a dodatki z lewej strony do magazynu.",
+    "Odłóż odważniki na miejsce."
+   ],
+   "pizza_otsikko": "2. Robienie pizzy",
+   "pizza": "Pizze robi się zawsze z dodatków na linii.",
+   "pizza_vaiheet": [
+    "<b>Użyj dodatków</b>: połóż potrzebne dodatki na pizzach.",
+    "<b>Zarób kawałki do pudełka</b>: dostajesz do swojego pudełka kawałki pasujące do dodatków zrobionej pizzy. Jeśli masz już w pudełku jeden lub więcej dodatków tej pizzy, nie dostajesz tych kawałków.",
+    "<b>Odłóż użyte dodatki do magazynu</b> od razu.",
+    "<b>Dobierz z talii nową pizzę</b>: zrobiona pizza odpada z gry, a na jej miejsce dobiera się nową. Możesz ją zrobić od razu, jeśli na linii są pasujące dodatki."
+   ],
+   "pizza_saannot": [
+    "Możesz zrobić kilka pizz, jeśli na linii wystarczy dodatków dla wszystkich.",
+    "Tego samego dodatku można użyć w jednej turze tylko do <b>jednej pizzy</b>."
+   ],
+   "esimerkki_otsikko": "Przykład",
+   "esimerkki": "W tym przykładzie z dodatków na linii możesz zrobić dwie pizze: z szynką oraz z oliwką, ananasem i krewetką.",
+   "sydan_otsikko": "Pizza z sercem",
+   "sydan": "Dodatki pizzy z sercem mają razem wartość 10. Gdy zrobisz taką pizzę, dostajesz do pudełka jeden dodatkowy kawałek do wyboru! Pizze z sercem rozpoznasz po tym symbolu:",
+   "ei_pizzaa": "Jeśli w swojej turze nie zrobisz żadnej pizzy, tura się kończy i przechodzi na następnego gracza. Wtedy nie dobiera się karty małpy.",
+   "apina_otsikko": "3. Dobieranie karty małpy",
+   "apina": "Jeśli udało ci się zrobić jedną lub więcej pizz, na koniec tury dobierz jedną kartę małpy i postępuj według niej. Karty i pasujące do nich instrukcje są ponumerowane: objaśnienia są na stronie 5.",
+   "erityis_otsikko": "Wyjątkowe sytuacje na linii",
+   "erityis": "Robi się emocjonująco, gdy linia jest prawie pełna. Wtedy możesz spowodować marnowanie jedzenia — albo w najlepszym razie urządzić pizza party!",
+   "havikki_otsikko": "Marnowanie jedzenia – z linii zdejmuje się dodatki",
+   "havikki": "Marnowanie jedzenia następuje, gdy wyrzucisz na kostce więcej, niż wynosi razem wartość dodatków w magazynie. Wtedy nie dokłada się żadnych dodatków na linię. Zamiast tego z linii zdejmuje się do magazynu dodatki o wartości wskazanej przez kostkę.",
+   "havikki_lista": [
+    "Dodatki zdejmuje się za pomocą ruchów A, B i C.",
+    "Tracisz z pudełka kawałki pasujące do dodatków, które zdjąłeś z linii.",
+    "Jeśli nie masz tych kawałków w pudełku, nic nie tracisz."
+   ],
+   "juhla_otsikko": "Pizza party – dostajesz nową turę",
+   "juhla": "Jeśli swoim rzutem zapełnisz linię, jest pizza party! Gracz, który urządził pizza party, czyli rzucił kostką, zaraz po swojej turze gra kolejną turę.",
+   "valinnaiset_otsikko": "Zasady dodatkowe",
+   "kaikille_otsikko": "Pizza Love jest dla wszystkich",
+   "kaikille": "Grając pizzami z jednym i dwoma dodatkami, w Pizza Love można grać razem już z dziećmi w wieku 4–5 lat. Grę można też uprościć, pomijając karty małpy. Mechanika gry pozwala też wymyślać własne zasady.",
+   "hoyry_otsikko": "Pełna para – wymiana kawałków",
+   "hoyry": "Dodaje grze taktyki i tempa. Na początku tury, przed rzutem kostką, możesz wymienić kawałki z pudełka na kawałki, których ci brakuje: dodając wartości kawałków, wymieniasz kawałki o tej samej łącznej wartości. Oddane kawałki kładzie się obok pozostałych kawałków. Grajcie z pełną parą, gdy znacie już grę podstawową.",
+   "hoyry_esimerkit": [
+    {
+     "lasku": "1 + 9 = 10",
+     "teksti": "Oliwka i szynka za rybę."
+    },
+    {
+     "lasku": "9 = 4 + 5",
+     "teksti": "Szynka za ser pleśniowy i krewetkę."
+    }
+   ],
+   "muodot_otsikko": "Dwa inne sposoby gry",
+   "muodot_ingressi": "Rzut kostką, przesuwanie dodatków i robienie pizzy działają jak w grze podstawowej. Oto co się zmienia.",
+   "apinat": {
+    "nimi": "Głodne małpy",
+    "kuvaus": "Gra kooperacyjna · od 4 lat z dorosłym · ok. 10 min · także w pojedynkę",
+    "ingressi": "Najłatwiejszy sposób na początek. Gracie razem i wypełniacie wspólne pudełko. Ale głodnym małpom trudno czekać: jeśli nie przychodzą nowe kawałki, zjadają wszystko!",
+    "osat": [
+     {
+      "otsikko": "Przygotowanie gry",
+      "html": "<ul class=\"lista\"><li>Jedno wspólne pudełko dla wszystkich.</li><li>Weźcie 10 kart pizzy z jednym dodatkiem, potasujcie je i połóżcie 4 na planszy. Reszta to talia.</li><li>Kart małpy się nie używa.</li></ul>"
+     },
+     {
+      "otsikko": "Tura",
+      "html": "<p>Jeden gracz rzuca kostką i przesuwa dodatki. Razem robicie pizze i wkładacie kawałki do wspólnego pudełka. Pizza z rybą (10) daje jeden dodatkowy kawałek do wyboru. Potem kostka przechodzi do następnego gracza zgodnie z ruchem wskazówek zegara.</p>"
+     },
+     {
+      "otsikko": "Koniec gry",
+      "html": "<p>Gra kończy się, gdy pudełko jest pełne albo gdy w turze nie zrobicie żadnej pizzy. Wtedy policzcie kawałki w pudełku:</p>"
+     }
+    ],
+    "pisteet": [
+     [
+      "1–3 kawałki",
+      "AARGH! Pusty brzuch."
+     ],
+     [
+      "4–6 kawałków",
+      "Yyy… To co teraz zjemy?"
+     ],
+     [
+      "7–9 kawałków",
+      "Mniam. Jeszcze kilka kawałków by się zmieściło."
+     ],
+     [
+      "10 kawałków",
+      "No i jest – ulubiona pizza małpy!"
+     ]
+    ],
+    "huom": "Czasem po pierwszym rzucie nie da się zrobić żadnej pizzy. Wtedy możecie grać dalej: rzućcie jeszcze raz i przesuńcie nowe dodatki."
+   },
+   "salatut": {
+    "nimi": "Tajne pizze",
+    "kuvaus": "Emocjonująca i strategiczna · 8+ · 20 min lub dłużej",
+    "ingressi": "Każdy ma dwie tajne pizze: nikt nie wie, jakie pizze zamierzasz zrobić. Wygrywa ten, kto jako pierwszy wypełni swoje pudełko 10 różnymi kawałkami.",
+    "osat": [
+     {
+      "otsikko": "Przygotowanie gry",
+      "html": "<p>Potasuj karty pizzy, połóż 4 na planszy i rozdaj każdemu 2 tajne pizze. Możesz oglądać swoje, ale lepiej ich nie pokazywać. Pozostałe karty to talia.</p>"
+     },
+     {
+      "otsikko": "Tura – w innej kolejności!",
+      "html": "<ol class=\"lista\"><li><b>Robienie pizzy</b> na początku tury z dodatków na linii: pizza z planszy albo jedna z twoich tajnych pizz. Zastąp zrobioną pizzę kartą z talii, na planszy albo w ręce.</li><li><b>Dobieranie karty małpy</b>, jeśli zrobiłeś co najmniej jedną pizzę. Po karcie małpy nie robisz już pizz w tej samej turze.</li><li><b>Rzut kostką i przesuwanie pionków.</b> Potem tura przechodzi na następnego gracza.</li></ol><p>Jeśli na początku tury nie zrobisz żadnej pizzy, rzuć kostką i przesuń dodatki, potem tura przechodzi na następnego gracza.</p>"
+     },
+     {
+      "otsikko": "Wymiana tajnej pizzy",
+      "html": "<p>W swojej turze możesz wymienić jedną ze swoich tajnych pizz. Kosztuje to jeden kawałek do wyboru z twojego pudełka (za darmo, jeśli twoje pudełko jest puste).</p><ol class=\"lista\"><li>Połóż pizzę, którą oddajesz, na spód talii.</li><li>Dobierz dwie górne karty z talii i wybierz jedną z nich.</li><li>Drugą połóż na spód talii.</li></ol>"
+     },
+     {
+      "otsikko": "Wariant",
+      "html": "<p>Rozdajcie każdemu 7 tajnych pizz. Wygrywa ten, kto pierwszy zrobi wszystkie swoje tajne pizze.</p>"
+     }
+    ]
+   },
+   "kortit_otsikko": "Karty małpy 01–33",
+   "kortit_huom": "Znajdź swoją kartę po numerze.",
+   "kortit_verkossa": "Wszystkie karty także w sieci, z animacjami:",
+   "guide": {
+    "lisez": "PRZECZYTAJ MNIE",
+    "nimi": "PIERWSZE KROKI",
+    "voitto_otsikko": "JAK WYGRAĆ",
+    "voitto": [
+     "Wygrywasz, gdy pierwszy zbierzesz w pudełku <b>10 różnych</b> kawałków (A).",
+     "Rób pizze z planszy (B), a dostaniesz pasujące kawałki do pudełka (C).",
+     "Pizza z sercem (D) daje jeden dodatkowy kawałek do wyboru."
+    ],
+    "valmistelut_otsikko": "PRZYGOTOWANIE GRY",
+    "valmistelut": [
+     "Przed pierwszą grą: przyklej naklejki na pionki i przygotuj pudełka (zob. instrukcja).",
+     "Ułóż kolorowe wieże dodatków (E) w magazynie (F).",
+     "Potasuj i połóż 4 karty pizzy na planszy (B). Resztę kart pizzy połóż jako talię na stole.",
+     "Potasuj i połóż karty małpy (G) jako talię na stole.",
+     "Daj każdemu graczowi puste pudełko (A)."
+    ],
+    "vaiheet": [
+     {
+      "otsikko": "1. RZUT KOSTKĄ I PRZESUWANIE PIONKÓW",
+      "kohdat": [
+       "Zaczyna gracz, który ostatnio jadł pizzę: rzuca kostką.",
+       "Kostka określa, ile pionków (E) się przesuwa.",
+       "Pionki przesuwa się między magazynem (F) a linią (H).",
+       "Pionki jednego koloru zawsze idą razem jako wieża.",
+       "Ruch można wykonać na trzy sposoby (zob. instrukcja).",
+       "Małpia waga i odważniki (I) pomagają dzieciom zobaczyć ruchy. <b>Nie trzeba ich używać.</b>",
+       "Jeśli nie możesz wykonać ruchu, twoja tura się kończy."
+      ]
+     },
+     {
+      "otsikko": "2. ROBIENIE PIZZY",
+      "kohdat": [
+       "Na linii (H) muszą być dodatki (E) potrzebne do pizzy (B).",
+       "W jednej turze możesz zrobić kilka pizz.",
+       "Dodatku można użyć w turze tylko do jednej pizzy.",
+       "Odłóż użyte dodatki do magazynu (F).",
+       "Zbierz kawałki do pudełka (C).",
+       "Dobierz z talii nową kartę pizzy na planszę."
+      ]
+     },
+     {
+      "otsikko": "3. DOBIERANIE KARTY MAŁPY",
+      "kohdat": [
+       "Jeśli zrobiłeś co najmniej jedną pizzę (B), na koniec tury dobierz kartę małpy (G) i postępuj według niej.",
+       "Tura przechodzi zgodnie z ruchem wskazówek zegara."
+      ]
+     }
+    ]
+   },
+   "vaaka_peli_otsikko": "Naucz się grać!",
+   "vaaka_peli": "Zeskanuj kod i graj na telefonie.",
+   "linjasto_nimi": "Linia",
+   "vaaka_kuvateksti": "Ruch sumy: 3 = 1 + 2",
+   "linjasto_teksti": "Gdy używasz dodatku, przesuwa się cała wieża.",
+   "varasto_nimi": "Magazyn",
+   "lahde": "Konekaannos suomesta ja englannista (tyokalut/kaannalauta.py).",
+   "osoite": "https://pizzalove.fi/pl/board-game.html",
+   "kortit_osoite": "https://pizzalove.fi/pl/monkey-cards",
+   "vaaka_peli_osoite": "https://pizzalove.fi/play/apinavaaka.html?kieli=pl&tila=harjoitus"
+  },
+  "kortit": {
+   "title": "Pizza Love® – gra planszowa: karty małp 01–33",
+   "kuvaus": "Wszystkie 33 karty małp z gry planszowej Pizza Love® i co robić. Znajdź kartę po numerze.",
+   "h1": "Karty małp",
+   "ingressi": "Jeśli w swojej turze zrobisz co najmniej jedną pizzę, na koniec tury dobierz kartę małpy. Znajdź numer karty i zrób to, co mówi.",
+   "kaytto": "Kart małp używa się w grze podstawowej i w Tajnych pizzach, ale nie w Głodnych małpach. Aby ułatwić grę, odłóż karty małp.",
+   "takaisin": "Gra planszowa",
+   "linkki": "Karty małp 01–33",
+   "hae": "Numer karty",
+   "huom": "UWAGA!",
+   "tarkennus": "Wyjaśnienie",
+   "yleista": "Twoja tura kończy się, gdy dobierasz kartę małpy. Następny gracz rzuca kostką i przesuwa dodatki, zanim zrobi pizze. Kartę, którą można zachować, zatrzymuje gracz, który ją dobrał.",
+   "kortit": [
+    {
+     "n": 1,
+     "nimi": "Łał, jakie cienkie i chrupiące ciasto!",
+     "ohje": "Rzuć kostką i zagraj kolejną turę."
+    },
+    {
+     "n": 2,
+     "nimi": "Miech jest wolny!",
+     "ohje": "Przenieś jeden dodatek z magazynu na linię. Jeśli chcesz, zdejmij jeden dodatek z linii."
+    },
+    {
+     "n": 3,
+     "nimi": "Coś dziwnego dzieje się z dodatkami.",
+     "ohje": "Dodaj jeden do liczby na kostce.",
+     "huom": "Kartę można zachować i zagrać w turze dowolnego gracza.",
+     "tarkennus": "Zagraj ją zaraz po rzucie kostką."
+    },
+    {
+     "n": 4,
+     "nimi": "Coś dziwnego dzieje się z dodatkami.",
+     "ohje": "Odejmij jeden od liczby na kostce.",
+     "huom": "Kartę można zachować i zagrać w turze dowolnego gracza.",
+     "tarkennus": "Zagraj ją zaraz po rzucie kostką. Liczba może wynosić 0. Wtedy nie przesuwa się dodatków."
+    },
+    {
+     "n": 5,
+     "nimi": "Linia potrzebuje więcej dodatków!",
+     "ohje": "Rzuć kostką dwa razy – za każdym razem dodaj dodatki na linię. Pizze robi się dopiero po obu rzutach.",
+     "huom": "Kartę można zachować i zagrać w turze dowolnego gracza.",
+     "tarkennus": "Gracz, którego jest tura, rzuca kostką jeszcze raz."
+    },
+    {
+     "n": 6,
+     "nimi": "Kontrola pudełek!",
+     "ohje": "Gracze dostają lub tracą kawałki: Jeśli prowadzisz, tracisz jeden kawałek. Jeśli jesteś w środku stawki, dostajesz jeden kawałek. Jeśli jesteś na ostatnim miejscu, dostajesz dwa kawałki.",
+     "huom": "Karta działa od razu na wszystkich graczy. Gracze sami wybierają kawałki.",
+     "tarkennus": "Najwięcej kawałków: prowadzisz. Najmniej: jesteś na ostatnim miejscu. Jeśli wszyscy mają tyle samo, każdy dostaje jeden."
+    },
+    {
+     "n": 7,
+     "nimi": "Spróbuj, jakie pyszne!",
+     "ohje": "Daj jeden kawałek ze swojego pudełka innemu graczowi.",
+     "huom": "Kawałek musi być nowy dla tego gracza.",
+     "tarkennus": "Daj kawałek, którego ten gracz jeszcze nie ma."
+    },
+    {
+     "n": 8,
+     "nimi": "Pompowanie miechem męczy.",
+     "ohje": "Odpocznij przez jedną kolejkę.",
+     "tarkennus": "Opuszczasz swój następny rzut."
+    },
+    {
+     "n": 9,
+     "nimi": "Pudełka się mieszają!",
+     "ohje": "Pudełka graczy zmieniają właściciela zgodnie z ruchem wskazówek zegara."
+    },
+    {
+     "n": 10,
+     "nimi": "Pudełka się mieszają!",
+     "ohje": "Pudełka graczy zmieniają właściciela przeciwnie do ruchu wskazówek zegara."
+    },
+    {
+     "n": 11,
+     "nimi": "Zmiana dobrze robi.",
+     "ohje": "Kierunek gry się zmienia.",
+     "huom": "W grze dwuosobowej od razu dostajesz nową turę."
+    },
+    {
+     "n": 12,
+     "nimi": "Zamiana pudełek!",
+     "ohje": "Zamień się pudełkiem z wybranym graczem."
+    },
+    {
+     "n": 13,
+     "nimi": "Przerwa na obiad! Małpy jedzą swoje kawałki.",
+     "ohje": "Wszyscy gracze tracą kawałki według liczby na karcie.",
+     "huom": "Jeśli gracz ma tylko jeden kawałek, nie traci go.",
+     "tarkennus": "2–3 kawałki: tracisz 1. 4–5 kawałków: tracisz 2. 6–7 kawałków: tracisz 3. 8–9 kawałków: tracisz 4."
+    },
+    {
+     "n": 14,
+     "nimi": "Ktoś nie wyczyścił odkurzacza i ten się zatkał.",
+     "ohje": "Wszystkie dodatki z linii wracają do magazynu."
+    },
+    {
+     "n": 15,
+     "nimi": "Pizza party!",
+     "ohje": "Wszystkie dodatki trafiają na linię.",
+     "huom": "Możesz kontynuować turę i robić pizze. Na koniec dobierasz nową kartę małpy.",
+     "tarkennus": "Jeśli robisz pizze, na koniec dobierz nową kartę małpy."
+    },
+    {
+     "n": 16,
+     "nimi": "Miech się psuje.",
+     "ohje": "Najmniejsze dodatki wracają do magazynu. Zdejmij z linii tyle dodatków, ilu jest graczy. Zacznij od najmniejszego.",
+     "tarkennus": "Na przykład w grze trzech graczy do magazynu trafiają trzy najmniejsze dodatki."
+    },
+    {
+     "n": 17,
+     "nimi": "Miech płata figle.",
+     "ohje": "Największe dodatki wracają do magazynu. Zdejmij z linii tyle dodatków, ilu jest graczy. Zacznij od największego.",
+     "tarkennus": "Na przykład w grze trzech graczy do magazynu trafiają trzy największe dodatki."
+    },
+    {
+     "n": 18,
+     "nimi": "Czas pompować!",
+     "ohje": "Wartość linii rośnie o jeden. Przesuń wybrane dodatki między linią a magazynem.",
+     "tarkennus": "Suma dodatków na linii rośnie o jeden. Przykład: ananas (3) + pomidor (2) = 5. Przenieś oliwkę (1) na linię, a suma wyniesie 6."
+    },
+    {
+     "n": 19,
+     "nimi": "Znowu czas pompować!",
+     "ohje": "Wartość linii maleje o jeden. Przesuń wybrane dodatki między linią a magazynem.",
+     "tarkennus": "Suma dodatków na linii maleje o jeden. Przykład: ananas (3) + pomidor (2) = 5. Zamień pomidor na oliwkę (1), a suma wyniesie 4."
+    },
+    {
+     "n": 20,
+     "nimi": "Kaszlesz i przy okazji naciskasz miech.",
+     "ohje": "Wszystkie nieparzyste dodatki zamieniają się miejscami między linią a magazynem.",
+     "tarkennus": "Nieparzyste: 1, 3, 5, 7 i 9."
+    },
+    {
+     "n": 21,
+     "nimi": "Kichasz i przypadkiem depczesz miech.",
+     "ohje": "Wszystkie parzyste dodatki zamieniają się miejscami między linią a magazynem.",
+     "tarkennus": "Parzyste: 2, 4, 6, 8 i 10."
+    },
+    {
+     "n": 22,
+     "nimi": "Pękasz ze śmiechu i turlasz się po miechu.",
+     "ohje": "Wszystkie dodatki podzielne przez trzy zamieniają się miejscami między linią a magazynem.",
+     "tarkennus": "Podzielne przez trzy: 3, 6 i 9."
+    },
+    {
+     "n": 23,
+     "nimi": "Wymyka ci się malutki bąk, który zmienia też ciśnienie w odkurzaczu.",
+     "ohje": "Wszystkie dodatki podzielne przez pięć zamieniają się miejscami między linią a magazynem.",
+     "tarkennus": "Podzielne przez pięć: 5 i 10."
+    },
+    {
+     "n": 24,
+     "nimi": "Szczególnie lubisz małe dodatki.",
+     "ohje": "Małe dodatki zamieniają się miejscami między linią a magazynem.",
+     "tarkennus": "Małe: 1–5."
+    },
+    {
+     "n": 25,
+     "nimi": "Ach, jak ty kochasz duże dodatki.",
+     "ohje": "Duże dodatki zamieniają się miejscami między linią a magazynem.",
+     "tarkennus": "Duże: 6–10."
+    },
+    {
+     "n": 26,
+     "nimi": "Nie możesz przestać pompować!",
+     "ohje": "Wszystkie dodatki zamieniają się miejscami między linią a magazynem.",
+     "tarkennus": "Jeśli linia była pusta, jest pizza party: kontynuuj turę jak przy karcie 15."
+    },
+    {
+     "n": 27,
+     "nimi": "Masz silną wolę!",
+     "ohje": "Możesz anulować działanie karty małpy.",
+     "huom": "Kartę można zachować i zagrać w turze dowolnego gracza.",
+     "tarkennus": "Zagraj ją, gdy tylko ktoś dobierze kartę małpy. Działanie tamtej karty zostaje anulowane."
+    },
+    {
+     "n": 28,
+     "nimi": "Pudełka na pizzę są ci wdzięczne.",
+     "ohje": "Dostajesz jeden dodatkowy kawałek do wyboru!"
+    },
+    {
+     "n": 29,
+     "nimi": "Szalejesz za pizzą!",
+     "ohje": "Dodatki na linii zmieniają się według obrazków na karcie.",
+     "huom": "Nic się nie dzieje, jeśli oba dodatki są na linii.",
+     "tarkennus": "Pary: oliwka–szynka, pomidor–pieczarka, ananas–rukola, ser pleśniowy–bakłażan, krewetka–ryba. Para zamienia się miejscami, jeśli jeden dodatek jest na linii, a drugi w magazynie."
+    },
+    {
+     "n": 30,
+     "nimi": "Według ciebie pizza jest najważniejsza.",
+     "ohje": "Zrób pizzę przed rzutem kostką albo po nim.",
+     "huom": "Kartę można zachować i zagrać później.",
+     "tarkennus": "Możesz robić pizze zarówno przed rzutem kostką, jak i po nim."
+    },
+    {
+     "n": 31,
+     "nimi": "Ale to wygląda smacznie!",
+     "ohje": "Gracze wybierają kawałek od poprzedniego gracza.",
+     "huom": "Zaczyna gracz, którego była tura. Kawałek musi być nowy. Jeśli nie ma nowego kawałka, gracz nic nie dostaje. Musi jednak oddać jeden ze swoich kawałków następnemu graczowi.",
+     "tarkennus": "Weź od poprzedniego gracza kawałek, którego jeszcze nie masz. Kawałki wkłada się do pudełek dopiero, gdy wszyscy wybiorą."
+    },
+    {
+     "n": 32,
+     "nimi": "Wśród pudełek na pizzę jesteś legendą!",
+     "ohje": "Dostajesz dwa dodatkowe kawałki!"
+    },
+    {
+     "n": 33,
+     "nimi": "Ojej! Pizzaiolo nagle zgłodniał.",
+     "ohje": "Tracisz wszystkie swoje kawałki."
+    }
+   ]
+  },
+  "tiedostot": {
+   "regles": "pizza-love-board-game-rules-pl.pdf",
+   "guide": "pizza-love-board-game-getting-started-pl.pdf",
+   "singes": "pizza-love-board-game-hungry-monkeys-pl.pdf",
+   "secretes": "pizza-love-board-game-secret-pizzas-pl.pdf"
+  },
+  "malli": "claude-opus-5-5",
+  "luotu": "2026-12-13T17:43:00Z"
+ }
 }
