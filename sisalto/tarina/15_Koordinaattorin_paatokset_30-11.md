@@ -1561,6 +1561,15 @@ Marko 7.58: «Päivitä kaikki kuvat käsikirjoitukseen.» ja 8.04: «luukun 15 
 - **Luukku 16 valokuvat (P47:n neljä aikakuvaa):** `kuvitukset/door_16_kuva_1–4.png` → `luukku-16-aika1–4.webp` (420 px, 3:4). `tehtavat.json`: `aika1–4kuva` = `door_16_kuva_N`, vinon kulman paikat mitattu kuvista (x/y: 0,16/0,42 · 0,12/0,33 · 0,18/0,22 · 0,16/0,17), kuvan 3 teksti «Laatikko, jonka sydän on haalistunut ja haljennut». Leima `tarina.js` → 2026121410.
 - **Codelle:** tarkista, että vinon kulman kohdat osuvat kuvissa laatikon taittuneeseen yläkulmaan, ja hienosäädä x/y tarvittaessa. Kuvat 1 ja 2: nuori laatikko ja robotti; 3 ja 4: ilman robottia.
 
+## P123 (14.12.) Luukkujen 15 ja 16 kuvat korjattu, luukun 15 värityskuva uusittu
+
+Marko 11.45: luukun 16 oviaukosta näkyi ulkoilma ja Poksi näytti avoimelta muuttolaatikolta. Sama virhe oli luukussa 15.
+
+- Commit 2de322e: uudet kuvat `luukku-15.webp`, `luukku-15-jalkeen.webp`, `luukku-16.webp`, `luukku-16-jalkeen.webp`. Oviaukossa on nyt sisäportaikko, ja Poksi on suljettu pizzalaatikko. Luukun 15 päiväkuvan pizzassa on 7 palaa, jälkeen-kuvassa palat 3, 3 ja 1.
+- Commit ce3da7a: luukun 15 värityskuva (`varityskuvat/luukku-15.pdf`, `iso-15.webp`, `esikatselu-15.webp`) tehty uusiksi korjatusta päiväkuvasta.
+- **Coden tehtävä:** värityskuvien webp-tiedostoilla ei ole `?v=`-leimaa, joten puhelin voi näyttää vanhaa luukun 15 värityskuvaa (sama kuin luukuissa 13 ja 14). Lisää värityskuvien osoitteisiin versioleima tai muu välimuistin ohitus.
+- Luukkujen 13 ja 14 päiväkuvat tarkistettu: niissä Poksi on jo suljettu laatikko, ei muutoksia.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
