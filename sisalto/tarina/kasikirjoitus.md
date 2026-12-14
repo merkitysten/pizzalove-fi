@@ -964,29 +964,29 @@ Seuraavana aamuna Basso ja Poksi istuivat portaiden alapäässä. Kumpikaan ei h
 
 Silloin ylhäällä ovi aukesi. NAAAAARSK!
 
-– Te kaksi siellä portaiden alla. Luuletteko, etten kuule aivastusta? Ylös. Nyt.
+– Hei te kaksi siellä portaiden alla! Luuletteko, etten kuule aivastusta? Ylös. Nyt!
 
 Kun he pääsivät ylös, Pahvi istui jo vanhassa keinutuolissaan.
 
 Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.
 
-Läheltä se näytti vielä vanhemmalta kuin parvekkeella. Sen kyljissä oli paikkoja, ja jokainen liike nostatti pölyä.
+Läheltä se näytti vielä vanhemmalta kuin parvekkeella. Sen kyljissä oli paikkoja, ja se näytti siltä, ettei ollut hymyillyt vuosiin.
 
-Se näytti siltä, ettei ollut hymyillyt vuosiin.
-
-– Vakoilijoita. Tulitteko tekin kysymään, olenko vienyt jonkun pizzan? Pahvi murahti.
+– Vakoilijoita! Tulitteko tekin kysymään, olenko vienyt jonkun pizzan? Pahvi murahti.
 
 Basso vilkaisi Poksia.
 
-– Me tulimme kysymään joulupizzan reseptistä.
+– Me tulimme kysymään joulupizzan reseptistä!
 
 Poksi huomasi Pahvin kyljessä vanhan, haalistuneen punaisen jäljen.
 
-– Reseptistä? Pahvi tuhahti. – Kaikki tulevat tänne vain hakemaan jotain itselleen.
+– Reseptistä! Pahvi tuhahti. – Kaikki tulevat tänne vain hakemaan jotain itselleen.
+
+– Ajattelimme sen avulla valmistaa pizzaa. Ja siitä voisi sitten jakaa kaikille, Basso jatkoi.
 
 Pahvi työnsi pöydälle vanhan pizzan, joka oli leikattu seitsemään palaan. Pöydän kulmassa oli myös pölyinen, tyhjä lautanen.
 
-– Tässä on seitsemän palaa. Teitä on kaksi. Jakakaa ne. Sitten saatte mennä.
+– No, tässä on seitsemän palaa. Teitä on kaksi. Jakakaa ne tasan. Sitten saatte mennä.
 
 Pahvi tiesi, miten tässä kävisi. Kaikki riitelivät aina siitä, kuka sai eniten.
 
@@ -994,21 +994,21 @@ Pahvi tiesi, miten tässä kävisi. Kaikki riitelivät aina siitä, kuka sai eni
 
 Pahvi tuijotti omaa lautastaan. Siinä oli pizzaa.
 
-– Mitä tämä on? Minä käskin jakaa kahdelle.
+– NARSK! Mitä tämä on? Minä käskin jakaa sen teidän kesken.
 
 – Sinäkin olet täällä, Poksi sanoi.
 
-– En tarvitse teidän pizzaanne, Pahvi tiuskaisi ja työnsi lautasen kauemmas.
+– En tarvitse mitään tyhmää pizzaa, Pahvi tiuskaisi ja työnsi lautasen kauemmas.
 
 Poksi otti esiin valokuvan, jonka P1-ZZ4 oli tulostanut.
 
 – Tunnetko tämän laatikon?
 
-Pahvi nappasi kuvan ja katsoi sitä pitkään.
+Pahvi hämmästyi ja nappasi kuvan.
 
-– Ulos. Molemmat, Pahvi sanoi ja kääntyi selin.
+– En. Menkää pois, Pahvi sanoi ja kääntyi selin.
 
-Basso ja Poksi perääntyivät portaille. Juuri ennen kuin ovi narahti kiinni, Poksi näki raosta, että Pahvi veti lautasen takaisin luokseen. Se otti pizzapalan käsiinsä ja piteli sitä hetken, kuin olisi lämmitellyt sen äärellä.
+Basso ja Poksi perääntyivät portaille. Juuri ennen kuin ovi painui kiinni, Basso näki raosta, että Pahvi veti lautasen takaisin luokseen. Se otti pizzapalan käsiinsä ja piteli sitä hetken, kuin olisi lämmitellyt sen äärellä.
 
 [[KOUKKU]]
 
@@ -1016,49 +1016,83 @@ Kuka kuvan sydänlaatikko oikein on?
 
 Miksi Pahvi ajoi heidät pois?
 
-Ja mitä Pahvi tekee pizzapalalla, kun kukaan ei näe?
+Ja miten käy tyhmille pizzapaloille?
 
 *Avaa huominen luukku.*
 
-## 16. joulukuuta – Varastettu resepti
+## 16. joulukuuta – Vanhat valokuvat
 
-Pahvi nousi keinutuolistaan ja avasi pienen laatikon.
+Seuraavana aamuna Basso ei saanut Pahvia mielestään.
 
-Sen sisältä se otti esiin tutun paperikäärön.
+– Se piteli pizzapalaa kuin aarretta, hän sanoi.
 
-Basso tunnisti sen heti.
+– Se sanoi sitä tyhmäksi.
 
-– JOULUPIZZAN RESEPTI!
+– No joo, mutta se ei tullut sydämestä. Minusta Pahvi esittää kovaa. Mennään sinne uudestaan! Basso päätti ja lähti jo edeltä.
 
-Pahvi nyökkäsi.
+– Tästä ei hyvää seuraa, Poksi sanoi, mutta lähti Basson perään.
 
-– Sinä siis veit sen! Basso huudahti.
+Portaikon alapäässä he tapasivat P1-ZZ4:n.
 
-– Pelastin sen.
+– Huomenta P1-ZZ4! Tuletko myös moikkaamaan Pahvia? Basso kysyi.
 
-Pahvi kertoi nähneensä, kuinka tehtaan väki oli alkanut riidellä joulupizzan reseptistä. Joku halusi myydä sen. Toinen halusi lukita sen kassakaappiin. Kolmas oli jo repäissyt sen kulmasta palan tehdäkseen itselleen täytevaraston omistuslapun.
+– EI PYSTY. MINÄ ODOTAN, P1-ZZ4 vastasi.
 
-Pahvi oli vienyt reseptin turvaan.
+Basso ja Poksi hiipivät portaat ylös.
 
-– Yritin kertoa muille, mitä oli tapahtumassa. Kukaan ei kuunnellut. Lopulta he alkoivat pelätä minua.
+Pahvi nukkui keinutuolissaan. Joka kerta, kun Pahvi hengitti, joku paikka narahti: NAAARSK.
 
-– Entä ne jäljet? Basso kysyi. – Miksi niitä tuli aina kaksi kertaa enemmän?
+Keinutuolin alta pilkisti nippu vanhoja valokuvia. Poksi kurotti ja nappasi ne.
 
-– Halusin, että minut löytää joku, joka ajattelee eikä vain usko huhuja, Pahvi sanoi.
+Kuvat olivat sekaisin, ja jokaisessa oli sama laatikko. Joissakin se oli pieni ja uudenkiiltävä, toisissa isompi ja vanhempi.
 
-Pahvi levitti käärön pöydälle.
+– Missä järjestyksessä nämä on otettu? Poksi kuiskasi.
 
-Se oli revennyt useasta kohdasta.
+[[LAPSEN VUORO: Lapsi järjestää neljä valokuvaa vanhimmasta uusimpaan. Vanhimmassa kuvassa laatikon vieressä seisoo pieni, uudenkiiltävä robotti, jolla on viikset. Uusimmissa kuvissa robottia ei enää ole.]]
 
-– Autatko? Basso kysyi. – Minun käpäläni ovat liian jauhoiset.
+– Katso tuota kuvan pizzalaatikkoa! Basso kuiskasi.
 
-[[LAPSEN VUORO: Lapsi kokoaa revenneen reseptin palapelinä. Repeämien muodot ja vierekkäiset kuviot auttavat.]]
+Hän vilkaisi nukkuvaa Pahvia. Pahvin kulmat olivat kurtussa ja kuluneet.
 
-Vähitellen teksti alkoi hahmottua.
+Vanhimmassa kuvassa laatikon vieressä seisoi pieni robotti, jolla oli komeat viikset.
 
-Basso kummastui.
+– Ja katso robottia, sehän on kuin P1-ZZ4, Poksi kuiskasi.
 
-– Tässä ei lue yhtäkään täytettä!
+He menivät portaat äänettä alas ja näyttivät kuvan P1-ZZ4:lle. Robotin valot alkoivat välkkyä, ja sen sisältä kuului rapinaa, kovempaa kuin koskaan.
+
+– TIEDOSTO LUKITTU. TIEDOSTO LUKITTU. TIEDOSTO…
+
+Sitten robotin valot sammuivat.
+
+NAAAAARSK!
+
+Portaiden yläpäässä seisoi Pahvi.
+
+– Arvasin! Tekin haluatte vain viedä minulta.
+
+– Mutta kun nukuit, eikä haluttu herättää, niin…
+
+– Varkaat vaiti! Antakaa muistoni takaisin!
+
+– Emme me ole varkaita! Haluamme selvittää, kuka vei joulupizzan salaisuuden, Poksi intti.
+
+– Höpöhöpö, Pahvi tuhahti. – Antakaa ne tänne. Ja pysykää poissa.
+
+Pahvi nappasi kuvat ja paiskasi oven kiinni.
+
+Basso katsoi Poksia.
+
+– Miten tässä nyt näin kävi?
+
+[[KOUKKU]]
+
+Onko Pahvilta viety jo aikaisemmin jotain?
+
+Miksi robotin tiedosto on lukittu?
+
+Ja voiko muistoja varastaa?
+
+*Avaa huominen luukku.*
 
 ## 17. joulukuuta – Joulupizzan oikea resepti
 

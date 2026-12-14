@@ -119,7 +119,7 @@
 <script src="paivat.js?v=20261203b"></script>
 <script src="laskuri.js?v=20261203b"></script>
 <script src="tulostus.js?v=2026120602"></script>
-<script src="tarina.js?v=2026121410"></script>
+<script src="tarina.js?v=2026121422"></script>
 <script>
 (function () {
   var ruudukko = document.getElementById('ruudukko');
@@ -139,7 +139,7 @@
     var n = nro(l.paiva);
     var kuva = document.createElement('img');
     kuva.className = 'vk__kuva';
-    kuva.src = 'varityskuvat/esikatselu-' + n + '.webp';
+    kuva.src = JOULUTULOSTUS.esikatseluPolku(n);
     kuva.width = 560; kuva.height = 792;
     kuva.loading = 'lazy';
     kuva.alt = 'Värityskuva: ' + l.otsikko;
@@ -171,7 +171,7 @@
     if (!JOULUTULOSTUS.omanaSovelluksena()) {
       var pdf = document.createElement('a');
       pdf.className = 'vk__pdf';
-      pdf.href = 'varityskuvat/luukku-' + n + '.pdf';
+      pdf.href = JOULUTULOSTUS.pdfPolku(n);
       pdf.target = '_blank';
       pdf.rel = 'noopener';
       pdf.textContent = 'Lataa PDF';

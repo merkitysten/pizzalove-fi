@@ -1570,6 +1570,16 @@ Marko 11.45: luukun 16 oviaukosta näkyi ulkoilma ja Poksi näytti avoimelta muu
 - **Coden tehtävä:** värityskuvien webp-tiedostoilla ei ole `?v=`-leimaa, joten puhelin voi näyttää vanhaa luukun 15 värityskuvaa (sama kuin luukuissa 13 ja 14). Lisää värityskuvien osoitteisiin versioleima tai muu välimuistin ohitus.
 - Luukkujen 13 ja 14 päiväkuvat tarkistettu: niissä Poksi on jo suljettu laatikko, ei muutoksia.
 
+## P124 (14.12.) Luukkujen 15 ja 16 äänet ja luukun 16 teksti
+
+Marko äänitti nauhat 90 (luukku 15) ja 91 (luukku 16). Leikkaukset: `aanet/tee_jaot15_16.py` ja `jaot15_16.json` kalenterikansiossa.
+
+- Uudet tiedostot `julkinen/joulu/aanet/`: `luukku-15-a`, `luukku-15-b`, `luukku-15-koukku`, `tehtava-15-1`, `luukku-16-a`, `luukku-16-b`, `luukku-16-koukku`, `tehtava-16-1` (.m4a).
+- `tehtava-15-1` = «Jaa seitsemän pizzan palaa tasan Bassolle ja Poksille.» Soi luukun 15 jakotehtävän ohjeena.
+- `tehtava-16-1` = «Järjestä kuvat vanhimmasta uusimpaan.» Soi luukun 16 valokuvatehtävän ohjeena. Äänitys oli hiljainen, nostettu käsin (−17.7 LUFS).
+- **Coden tehtävä:** kytke `tehtava-15-1` ja `tehtava-16-1` tehtävien ohjeääniksi samalla tavalla kuin `tehtava-13-1` luukussa 13. Luukussa 15 jakotehtävän data on yhä P117:n mukainen (seitsemän palaa).
+- `kasikirjoitus.md`: luukun 15 teksti synkattu äänitteeseen, ja luukku 16 on nyt «Vanhat valokuvat» (uusi teksti, valokuvatehtävä). Vanhan luukun 16 «Varastettu resepti» -teksti siirtyy luukkuun 17, kun luukku 17 synkataan. tarina.js leima 2026121422.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

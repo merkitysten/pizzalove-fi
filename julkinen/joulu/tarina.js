@@ -1230,7 +1230,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Seuraavana aamuna Basso ja Poksi istuivat portaiden alapäässä. Kumpikaan ei halunnut mennä ylös ensimmäisenä.</p><p>Silloin ylhäällä ovi aukesi. NAAAAARSK!</p><p>– Te kaksi siellä portaiden alla. Luuletteko, etten kuule aivastusta? Ylös. Nyt.</p><p>Kun he pääsivät ylös, Pahvi istui jo vanhassa keinutuolissaan.</p><p>Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.</p><p>Läheltä se näytti vielä vanhemmalta kuin parvekkeella. Sen kyljissä oli paikkoja, ja jokainen liike nostatti pölyä.</p><p>Se näytti siltä, ettei ollut hymyillyt vuosiin.</p><p>– Vakoilijoita. Tulitteko tekin kysymään, olenko vienyt jonkun pizzan? Pahvi murahti.</p><p>Basso vilkaisi Poksia.</p><p>– Me tulimme kysymään joulupizzan reseptistä.</p><p>Poksi huomasi Pahvin kyljessä vanhan, haalistuneen punaisen jäljen.</p><p>– Reseptistä? Pahvi tuhahti. – Kaikki tulevat tänne vain hakemaan jotain itselleen.</p><p>Pahvi työnsi pöydälle vanhan pizzan, joka oli leikattu seitsemään palaan. Pöydän kulmassa oli myös pölyinen, tyhjä lautanen.</p><p>– Tässä on seitsemän palaa. Teitä on kaksi. Jakakaa ne. Sitten saatte mennä.</p><p>Pahvi tiesi, miten tässä kävisi. Kaikki riitelivät aina siitä, kuka sai eniten.</p>"
+     "html": "<p>Seuraavana aamuna Basso ja Poksi istuivat portaiden alapäässä. Kumpikaan ei halunnut mennä ylös ensimmäisenä.</p><p>Silloin ylhäällä ovi aukesi. NAAAAARSK!</p><p>– Hei te kaksi siellä portaiden alla! Luuletteko, etten kuule aivastusta? Ylös. Nyt!</p><p>Kun he pääsivät ylös, Pahvi istui jo vanhassa keinutuolissaan.</p><p>Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.</p><p>Läheltä se näytti vielä vanhemmalta kuin parvekkeella. Sen kyljissä oli paikkoja, ja se näytti siltä, ettei ollut hymyillyt vuosiin.</p><p>– Vakoilijoita! Tulitteko tekin kysymään, olenko vienyt jonkun pizzan? Pahvi murahti.</p><p>Basso vilkaisi Poksia.</p><p>– Me tulimme kysymään joulupizzan reseptistä!</p><p>Poksi huomasi Pahvin kyljessä vanhan, haalistuneen punaisen jäljen.</p><p>– Reseptistä! Pahvi tuhahti. – Kaikki tulevat tänne vain hakemaan jotain itselleen.</p><p>– Ajattelimme sen avulla valmistaa pizzaa. Ja siitä voisi sitten jakaa kaikille, Basso jatkoi.</p><p>Pahvi työnsi pöydälle vanhan pizzan, joka oli leikattu seitsemään palaan. Pöydän kulmassa oli myös pölyinen, tyhjä lautanen.</p><p>– No, tässä on seitsemän palaa. Teitä on kaksi. Jakakaa ne tasan. Sitten saatte mennä.</p><p>Pahvi tiesi, miten tässä kävisi. Kaikki riitelivät aina siitä, kuka sai eniten.</p>"
     },
     {
      "ohje": "Jaa palat niin, että Basso ja Poksi saavat yhtä monta.",
@@ -1270,17 +1270,17 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Pahvi tuijotti omaa lautastaan. Siinä oli pizzaa.</p><p>– Mitä tämä on? Minä käskin jakaa kahdelle.</p><p>– Sinäkin olet täällä, Poksi sanoi.</p><p>– En tarvitse teidän pizzaanne, Pahvi tiuskaisi ja työnsi lautasen kauemmas.</p><p>Poksi otti esiin valokuvan, jonka P1-ZZ4 oli tulostanut.</p><p>– Tunnetko tämän laatikon?</p><p>Pahvi nappasi kuvan ja katsoi sitä pitkään.</p><p>– Ulos. Molemmat, Pahvi sanoi ja kääntyi selin.</p><p>Basso ja Poksi perääntyivät portaille. Juuri ennen kuin ovi narahti kiinni, Poksi näki raosta, että Pahvi veti lautasen takaisin luokseen. Se otti pizzapalan käsiinsä ja piteli sitä hetken, kuin olisi lämmitellyt sen äärellä.</p>"
+     "html": "<p>Pahvi tuijotti omaa lautastaan. Siinä oli pizzaa.</p><p>– NARSK! Mitä tämä on? Minä käskin jakaa sen teidän kesken.</p><p>– Sinäkin olet täällä, Poksi sanoi.</p><p>– En tarvitse mitään tyhmää pizzaa, Pahvi tiuskaisi ja työnsi lautasen kauemmas.</p><p>Poksi otti esiin valokuvan, jonka P1-ZZ4 oli tulostanut.</p><p>– Tunnetko tämän laatikon?</p><p>Pahvi hämmästyi ja nappasi kuvan.</p><p>– En. Menkää pois, Pahvi sanoi ja kääntyi selin.</p><p>Basso ja Poksi perääntyivät portaille. Juuri ennen kuin ovi painui kiinni, Basso näki raosta, että Pahvi veti lautasen takaisin luokseen. Se otti pizzapalan käsiinsä ja piteli sitä hetken, kuin olisi lämmitellyt sen äärellä.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Kuka kuvan sydänlaatikko oikein on?</p><p>Miksi Pahvi ajoi heidät pois?</p><p>Ja mitä Pahvi tekee pizzapalalla, kun kukaan ei näe?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Kuka kuvan sydänlaatikko oikein on?</p><p>Miksi Pahvi ajoi heidät pois?</p><p>Ja miten käy tyhmille pizzapaloille?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
   {
    "paiva": 16,
-   "otsikko": "Varastettu resepti",
+   "otsikko": "Vanhat valokuvat",
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-16.webp",
    "kuvaJalkeen": "luukku-16-jalkeen.webp",
@@ -1290,7 +1290,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Pahvi nousi keinutuolistaan ja avasi pienen laatikon.</p><p>Sen sisältä se otti esiin tutun paperikäärön.</p><p>Basso tunnisti sen heti.</p><p>– JOULUPIZZAN RESEPTI!</p><p>Pahvi nyökkäsi.</p><p>– Sinä siis veit sen! Basso huudahti.</p><p>– Pelastin sen.</p><p>Pahvi kertoi nähneensä, kuinka tehtaan väki oli alkanut riidellä joulupizzan reseptistä. Joku halusi myydä sen. Toinen halusi lukita sen kassakaappiin. Kolmas oli jo repäissyt sen kulmasta palan tehdäkseen itselleen täytevaraston omistuslapun.</p><p>Pahvi oli vienyt reseptin turvaan.</p><p>– Yritin kertoa muille, mitä oli tapahtumassa. Kukaan ei kuunnellut. Lopulta he alkoivat pelätä minua.</p><p>– Entä ne jäljet? Basso kysyi. – Miksi niitä tuli aina kaksi kertaa enemmän?</p><p>– Halusin, että minut löytää joku, joka ajattelee eikä vain usko huhuja, Pahvi sanoi.</p><p>Pahvi levitti käärön pöydälle.</p><p>Se oli revennyt useasta kohdasta.</p><p>– Autatko? Basso kysyi. – Minun käpäläni ovat liian jauhoiset.</p>"
+     "html": "<p>Seuraavana aamuna Basso ei saanut Pahvia mielestään.</p><p>– Se piteli pizzapalaa kuin aarretta, hän sanoi.</p><p>– Se sanoi sitä tyhmäksi.</p><p>– No joo, mutta se ei tullut sydämestä. Minusta Pahvi esittää kovaa. Mennään sinne uudestaan! Basso päätti ja lähti jo edeltä.</p><p>– Tästä ei hyvää seuraa, Poksi sanoi, mutta lähti Basson perään.</p><p>Portaikon alapäässä he tapasivat P1-ZZ4:n.</p><p>– Huomenta P1-ZZ4! Tuletko myös moikkaamaan Pahvia? Basso kysyi.</p><p>– EI PYSTY. MINÄ ODOTAN, P1-ZZ4 vastasi.</p><p>Basso ja Poksi hiipivät portaat ylös.</p><p>Pahvi nukkui keinutuolissaan. Joka kerta, kun Pahvi hengitti, joku paikka narahti: NAAARSK.</p><p>Keinutuolin alta pilkisti nippu vanhoja valokuvia. Poksi kurotti ja nappasi ne.</p><p>Kuvat olivat sekaisin, ja jokaisessa oli sama laatikko. Joissakin se oli pieni ja uudenkiiltävä, toisissa isompi ja vanhempi.</p><p>– Missä järjestyksessä nämä on otettu? Poksi kuiskasi.</p>"
     },
     {
      "ohje": "Järjestä kuvat vanhimmasta uusimpaan.",
@@ -1359,7 +1359,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Vähitellen teksti alkoi hahmottua.</p><p>Basso kummastui.</p><p>– Tässä ei lue yhtäkään täytettä!</p>"
+     "html": "<p>– Katso tuota kuvan pizzalaatikkoa! Basso kuiskasi.</p><p>Hän vilkaisi nukkuvaa Pahvia. Pahvin kulmat olivat kurtussa ja kuluneet.</p><p>Vanhimmassa kuvassa laatikon vieressä seisoi pieni robotti, jolla oli komeat viikset.</p><p>– Ja katso robottia, sehän on kuin P1-ZZ4, Poksi kuiskasi.</p><p>He menivät portaat äänettä alas ja näyttivät kuvan P1-ZZ4:lle. Robotin valot alkoivat välkkyä, ja sen sisältä kuului rapinaa, kovempaa kuin koskaan.</p><p>– TIEDOSTO LUKITTU. TIEDOSTO LUKITTU. TIEDOSTO…</p><p>Sitten robotin valot sammuivat.</p><p>NAAAAARSK!</p><p>Portaiden yläpäässä seisoi Pahvi.</p><p>– Arvasin! Tekin haluatte vain viedä minulta.</p><p>– Mutta kun nukuit, eikä haluttu herättää, niin…</p><p>– Varkaat vaiti! Antakaa muistoni takaisin!</p><p>– Emme me ole varkaita! Haluamme selvittää, kuka vei joulupizzan salaisuuden, Poksi intti.</p><p>– Höpöhöpö, Pahvi tuhahti. – Antakaa ne tänne. Ja pysykää poissa.</p><p>Pahvi nappasi kuvat ja paiskasi oven kiinni.</p><p>Basso katsoi Poksia.</p><p>– Miten tässä nyt näin kävi?</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Onko Pahvilta viety jo aikaisemmin jotain?</p><p>Miksi robotin tiedosto on lukittu?</p><p>Ja voiko muistoja varastaa?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
@@ -1770,5 +1774,79 @@ window.TARINA = {
     }
    ]
   }
- ]
+ ],
+ "varitysleimat": {
+  "esikatselu-01.webp": "3aba358a",
+  "esikatselu-02.webp": "65dcd9e4",
+  "esikatselu-03.webp": "9fbdf688",
+  "esikatselu-04.webp": "b550ae73",
+  "esikatselu-05.webp": "bf0bee12",
+  "esikatselu-06.webp": "4deb5cc7",
+  "esikatselu-07.webp": "e04c7efa",
+  "esikatselu-08.webp": "a3bfe8bb",
+  "esikatselu-09.webp": "9a9b0ffb",
+  "esikatselu-10.webp": "9dfec8f1",
+  "esikatselu-11.webp": "2fa31882",
+  "esikatselu-12.webp": "21df85c4",
+  "esikatselu-13.webp": "e21ae3f9",
+  "esikatselu-14.webp": "b45a1699",
+  "esikatselu-15.webp": "56426106",
+  "esikatselu-16.webp": "d48747e9",
+  "esikatselu-17.webp": "e449c23a",
+  "esikatselu-18.webp": "1c188eb0",
+  "esikatselu-19.webp": "c118e753",
+  "esikatselu-20.webp": "48ad751b",
+  "esikatselu-21.webp": "8a404dd2",
+  "esikatselu-22.webp": "e3253911",
+  "esikatselu-23.webp": "90887839",
+  "esikatselu-24.webp": "2a5108d3",
+  "iso-01.webp": "502fbb6a",
+  "iso-02.webp": "1fcb2331",
+  "iso-03.webp": "d6887e31",
+  "iso-04.webp": "9f66e819",
+  "iso-05.webp": "e9e03bc6",
+  "iso-06.webp": "423763ba",
+  "iso-07.webp": "5990ef50",
+  "iso-08.webp": "03f3addd",
+  "iso-09.webp": "0f4dbb08",
+  "iso-10.webp": "7351175f",
+  "iso-11.webp": "37548b13",
+  "iso-12.webp": "0ae89316",
+  "iso-13.webp": "e01b783f",
+  "iso-14.webp": "c241845f",
+  "iso-15.webp": "80bfb876",
+  "iso-16.webp": "f84db4b6",
+  "iso-17.webp": "3c0583f7",
+  "iso-18.webp": "b3ec698a",
+  "iso-19.webp": "ec0f55c2",
+  "iso-20.webp": "de52ec61",
+  "iso-21.webp": "1c0d29f6",
+  "iso-22.webp": "0933e69b",
+  "iso-23.webp": "e4041bb9",
+  "iso-24.webp": "db315c1e",
+  "luukku-01.pdf": "927245b0",
+  "luukku-02.pdf": "ef1b971f",
+  "luukku-03.pdf": "58b96429",
+  "luukku-04.pdf": "106bba0f",
+  "luukku-05.pdf": "83a7e2f5",
+  "luukku-06.pdf": "cc391b44",
+  "luukku-07.pdf": "553187f6",
+  "luukku-08.pdf": "54704390",
+  "luukku-09.pdf": "40919e7e",
+  "luukku-10.pdf": "510e2400",
+  "luukku-11.pdf": "9bf2c1ba",
+  "luukku-12.pdf": "a7ad476c",
+  "luukku-13.pdf": "03a010f2",
+  "luukku-14.pdf": "354fc6f1",
+  "luukku-15.pdf": "aa75a60f",
+  "luukku-16.pdf": "cfe92aa9",
+  "luukku-17.pdf": "f7279a78",
+  "luukku-18.pdf": "2dde2f3d",
+  "luukku-19.pdf": "b642f0cd",
+  "luukku-20.pdf": "219fbdf9",
+  "luukku-21.pdf": "5f9f72c0",
+  "luukku-22.pdf": "e80c44bf",
+  "luukku-23.pdf": "0dc7d265",
+  "luukku-24.pdf": "36fd1cfe"
+ }
 };
