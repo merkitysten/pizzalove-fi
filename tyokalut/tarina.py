@@ -581,10 +581,36 @@ def rakenna(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
         'vaiheet': vaiheet,
         'paikat': tehtavat['luukkupaikat'],
         'luukut': luukut,
+        'varitysleimat': varitysleimat(),
     }
     return ('/* Generoitu: tyokalut/tarina.py. Ala muokkaa kasin.\n'
             '   Lahde: sisalto/tarina/kasikirjoitus.md + tehtavat.json */\n'
             'window.TARINA = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
+
+
+def varitysleimat():
+    """Jokaisen varityskuvan (esikatselu, iso, pdf) sisaltotiiviste osoitteen leimaksi.
+
+    📐 P123 (14.12.2026): varityskuvilla ei ollut `?v=`-leimaa. GitHub Pages
+    lahettaa `max-age=600` (mitattu 14.12.), joten selain ja CDN tarjoilevat
+    vaihdettua kuvaa vanhana enintaan ~10 min — juuri silloin kun kuva
+    tarkistetaan heti pushin jalkeen. Leima on tiedoston oman sha256:n alku:
+    se ei voi unohtua, koska kuvan vaihto muuttaa sen itsestaan, ja
+    `joulukoe.py` vertaa sita levyn tiedostoihin.
+    ⛔ Ala kirjoita leimaa kasin tehtavat.jsoniin: se olisi vaite sisallosta
+    jota mikaan ei pida totena.
+    """
+    import hashlib
+    kansio = os.path.join(SIVU, 'varityskuvat')
+    leimat = {}
+    if not os.path.isdir(kansio):
+        return leimat
+    for nimi in sorted(os.listdir(kansio)):
+        if not re.match(r'^(esikatselu|iso|luukku)-\d\d\.(webp|pdf)$', nimi):
+            continue
+        with open(os.path.join(kansio, nimi), 'rb') as f:
+            leimat[nimi] = hashlib.sha256(f.read()).hexdigest()[:8]
+    return leimat
 
 
 def kirjoita(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):

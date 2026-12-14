@@ -5457,9 +5457,22 @@ TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
   piirra();
 };
 
+/* P124 (14.12.2026): luukun oma ohjeaani `tehtava-NN-1`, jos se on aanitetty.
+   Nimi tulee luukun numerosta, joten sama tehtavatyyppi toisessa luukussa ei
+   soita vaaraa aanta. ⚠️ `onkoAani` ensin: ilman sita aanittamaton luukku
+   antaisi 404:n (sama saanto kuin `soitaJosOn` luukussa 13). */
+function soitaLuukunOhje(luukku, apu) {
+  if (!apu || !apu.soitaOhje || !luukku || !luukku.paiva) return;
+  var nro = Number(luukku.paiva);
+  var nimi = 'tehtava-' + (nro < 10 ? '0' : '') + nro + '-1';
+  if (!apu.onkoAani) { apu.soitaOhje(nimi); return; }
+  apu.onkoAani(nimi).then(function (on) { if (on) apu.soitaOhje(nimi); });
+}
+
 /* ----------------------------------------------- 15 · palat ystäville
 
-   Kolme pizzaa, jokainen neljään osaan, kuusi ystävää pöydässä.
+   Seitsemän palaa, kolme nimettyä lautasta (P117): Basso, Poksi ja Pahvin
+   pölyinen lautanen. (Tässä luki kolme pizzaa kuudelle — se jako poistui P109:ssä.)
 
    ⚠️ EI UMPIKUJAA. Lapsi voi ottaa palan takaisin napauttamalla lautasta,
    joten väärin aloitettua jakoa ei tarvitse aloittaa alusta — eikä mitään
@@ -5472,6 +5485,7 @@ TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
 
    ⚠️ PALOJEN MÄÄRÄÄ EI SANOTA. Tarina kysyy «kuinka monta palaa
    jokaiselle», ja vastaus on se, minkä lapsi näkee lautasillaan. */
+
 TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
   /* ⚠️ KOLME NIMETTYA LAUTASTA, EI KUUTTA NIMETONTA (P117 kohta 1,
      14.12.2026). Tassa oli 15.12. asti ensimmaisen juhlan jako (3 pizzaa x
@@ -5619,6 +5633,7 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
   }
 
   piirra();
+  soitaLuukunOhje(luukku, apu);
 };
 
 /* ------------------------------------------- 19 · Pahvin toivepizza
@@ -6201,6 +6216,7 @@ TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
   paikka.appendChild(apurivi);
 
   kerro(palaute, o.vastaukset.alku || '');
+  soitaLuukunOhje(luukku, apu);
 };
 
 /* ----------------------------------- 16 · revennyt resepti

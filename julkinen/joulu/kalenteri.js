@@ -2690,7 +2690,7 @@ function varityskuva(rivi) {
   laatikko.setAttribute('aria-label', 'Värityskuva');
   var kuva = document.createElement('img');
   kuva.className = 'varitys__kuva';
-  kuva.src = 'varityskuvat/esikatselu-' + n + '.webp';
+  kuva.src = JOULUTULOSTUS.esikatseluPolku(n);
   kuva.width = 560; kuva.height = 792;
   kuva.loading = 'lazy';
   kuva.alt = 'Värityskuva: ' + (otsikko || '');
@@ -4270,12 +4270,21 @@ function koeAjo() {
          oikealta. ⚠️ Nappia «Avaa värityskuva» ei enää ole (Marko
          3.12.2026), joten yksi väite on siitä ettei se palaa. */
       var vn = nro(paiva);
+      /* P123: odotettu osoite lasketaan TASSA datasta eika `JOULUTULOSTUS`in
+         kautta — muuten vartija vertaisi funktiota itseensa. Leiman on oltava
+         datassa: ilman sita osoite toimii, mutta vaihdettu kuva nakyy vanhana. */
+      var varitysOdotus = function (nimi) {
+        var lm = (window.TARINA && window.TARINA.varitysleimat) || {};
+        return 'varityskuvat/' + nimi + '?v=' + lm[nimi];
+      };
+      vaite(!!((window.TARINA && window.TARINA.varitysleimat) || {})['esikatselu-' + vn + '.webp'],
+            'luukku ' + paiva + ': värityskuvalla ei ole leimaa (aja tyokalut/tarina.py, P123)');
       var vlaatikko = sisus.querySelector('.varitys');
       vaite(!!vlaatikko, 'luukku ' + paiva + ': värityskuva ei näy luukun lopussa');
       if (vlaatikko) {
         varitysMitattu = true;
         var vkuva = vlaatikko.querySelector('img');
-        vaite(vkuva && vkuva.getAttribute('src') === 'varityskuvat/esikatselu-' + vn + '.webp',
+        vaite(vkuva && vkuva.getAttribute('src') === varitysOdotus('esikatselu-' + vn + '.webp'),
               'luukku ' + paiva + ': värityskuva on väärästä luukusta ('
               + (vkuva ? vkuva.getAttribute('src') : 'ei kuvaa') + ')');
         vaite(!vlaatikko.querySelector('a'),
@@ -4293,7 +4302,7 @@ function koeAjo() {
         vaite(!!vtulosta && vtulosta.getAttribute('data-arkki') === vn,
               'luukku ' + paiva + ': tulostusnappi ei ole loppurivissä tai tulostaisi '
               + 'väärän arkin (' + (vtulosta ? vtulosta.getAttribute('data-arkki') : 'ei nappia') + ')');
-        vaite(JOULUTULOSTUS.kuvaPolku(vn) === 'varityskuvat/iso-' + vn + '.webp',
+        vaite(JOULUTULOSTUS.kuvaPolku(vn) === varitysOdotus('iso-' + vn + '.webp'),
               'luukku ' + paiva + ': tulostus hakisi arkin väärästä osoitteesta');
         vaite(!Array.prototype.slice.call(sisus.querySelectorAll('button'))
                .some(function (b) { return b.textContent === 'Avaa värityskuva'; }),
@@ -7142,6 +7151,14 @@ function koeAjo() {
               + 'jako 3 + 3 + 1 kelpasi');
         vaite(!!sisus.querySelector('.nappi--lopeta'),
               'luukku ' + paiva + ': jako 3 + 3 + 1 ei tuonut lopetusnappia');
+        /* P124: luukun oma ohjeaani. Ruututilassa soitettu ohje jaa osion
+           `ohjeNimi`-kenttaan (kuten luukussa 10), joten se on mitattavissa.
+           ⚠️ VAIN JOS TIEDOSTO ON: `soitaLuukunOhje` kysyy `onkoAani`lta. */
+        if (ruudut && ruudut.osiot && ruudut.osiot.tehtava) {
+          vaite(ruudut.osiot.tehtava.ohjeNimi === 'tehtava-' + nro(paiva) + '-1',
+                'luukku ' + paiva + ': tehtavan ohjeaani ei soinut ('
+                + ruudut.osiot.tehtava.ohjeNimi + ', P124)');
+        }
         tehty = true;
       }
     }
@@ -7342,6 +7359,14 @@ function koeAjo() {
         vaite(sisus.querySelectorAll('.kulmapiste--loydetty').length === 4,
               'luukku ' + paiva + ': kaikki kulmat eivat merkity loydetyiksi ('
               + sisus.querySelectorAll('.kulmapiste--loydetty').length + ')');
+        /* P124: luukun oma ohjeaani. Ruututilassa soitettu ohje jaa osion
+           `ohjeNimi`-kenttaan (kuten luukussa 10), joten se on mitattavissa.
+           ⚠️ VAIN JOS TIEDOSTO ON: `soitaLuukunOhje` kysyy `onkoAani`lta. */
+        if (ruudut && ruudut.osiot && ruudut.osiot.tehtava) {
+          vaite(ruudut.osiot.tehtava.ohjeNimi === 'tehtava-' + nro(paiva) + '-1',
+                'luukku ' + paiva + ': tehtavan ohjeaani ei soinut ('
+                + ruudut.osiot.tehtava.ohjeNimi + ', P124)');
+        }
         nyky.valokuvaVaihe = 3;
         tehty = true;
       }

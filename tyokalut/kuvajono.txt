@@ -18,10 +18,6 @@
 #    14 -> 16 ja resepti 16 -> 17. Jono viittaa LUUKKUUN, joten se
 #    vanhenee joka kerta kun tehtava vaihtaa luukkua — ja vanhentunut
 #    rivi on tassa punainen, ei hiljainen.
-16 tehtava.aika1kuva     # koordinaattori, ChatGPT
-16 tehtava.aika2kuva     # koordinaattori, ChatGPT
-16 tehtava.aika3kuva     # koordinaattori, ChatGPT
-16 tehtava.aika4kuva     # koordinaattori, ChatGPT
 17 tehtava.reseptikuva   # koordinaattori, ChatGPT
 18 tehtava.aukikuva      # koordinaattori, ChatGPT
 18 tehtava.runkokuva     # koordinaattori, ChatGPT

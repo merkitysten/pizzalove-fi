@@ -912,6 +912,68 @@ def robottisanat_itsetesti():
     return virheet
 
 
+
+def varitysleimat_tuomio(leimat, tiedostot):
+    """P123: vastaako `TARINA.varitysleimat` levyn varityskuvia?
+
+    `leimat` = tarina.js:n kentta (None = puuttuu), `tiedostot` = {nimi: sha256[:8]}.
+    Vanhentunut leima ei kaada mitaan — kuva vain nakyy vanhana ~10 min
+    pushin jalkeen. Siksi se on tarkistettava eika luotettava."""
+    if leimat is None:
+        return ['varityskuvien leimat puuttuvat tarina.js:sta — aja tyokalut/tarina.py (P123)']
+    virheet = []
+    for nimi in sorted(tiedostot):
+        if leimat.get(nimi) != tiedostot[nimi]:
+            virheet.append('varityskuvan leima vanhentunut: %s (tarina.js %s, tiedosto %s) '
+                           '— aja tyokalut/tarina.py (P123)'
+                           % (nimi, leimat.get(nimi), tiedostot[nimi]))
+    for nimi in sorted(set(leimat) - set(tiedostot)):
+        virheet.append('varityskuvan leima tiedostolle jota ei ole: %s (P123)' % nimi)
+    return virheet
+
+
+def varitysleimat_itsetesti():
+    """Osaako tuomio pettaa? Puhdas funktio, joten sen voi ajaa keksityilla arvoilla."""
+    t = {'iso-15.webp': 'aaaa1111', 'esikatselu-15.webp': 'bbbb2222'}
+    tapaukset = [
+        ('sama', dict(t), 0),
+        ('vaihdettu kuva', dict(t, **{'iso-15.webp': 'cccc3333'}), 1),
+        ('puuttuva leima', {'iso-15.webp': 'aaaa1111'}, 1),
+        ('ylimaarainen leima', dict(t, **{'iso-99.webp': 'dddd4444'}), 1),
+        ('kentta puuttuu', None, 1),
+    ]
+    virheet = []
+    for nimi, leimat, odotus in tapaukset:
+        saatu = len(varitysleimat_tuomio(leimat, t))
+        if saatu != odotus:
+            virheet.append('varitysleimat_itsetesti: «%s» antoi %d loydosta, odotus %d'
+                           % (nimi, saatu, odotus))
+    return virheet
+
+
+def varitysleimat_levylta(kansio=None):
+    """(tarina.js:n leimat tai None, {nimi: sha256[:8]} levylta)."""
+    import hashlib
+    juuri = kansio or SIVU
+    leimat = None
+    polku = os.path.join(juuri, 'tarina.js')
+    if os.path.exists(polku):
+        with open(polku, encoding='utf-8') as f:
+            teksti = f.read()
+        m = re.search(r'window\.TARINA\s*=\s*', teksti)
+        if m:
+            try:
+                leimat = json.loads(teksti[m.end():teksti.rindex(';')]).get('varitysleimat')
+            except ValueError:
+                leimat = None
+    tiedostot = {}
+    vk = os.path.join(juuri, 'varityskuvat')
+    for nimi in (sorted(os.listdir(vk)) if os.path.isdir(vk) else []):
+        if re.match(r'^(esikatselu|iso|luukku)-\d\d\.(webp|pdf)$', nimi):
+            with open(os.path.join(vk, nimi), 'rb') as f:
+                tiedostot[nimi] = hashlib.sha256(f.read()).hexdigest()[:8]
+    return leimat, tiedostot
+
 def osa1():
     virheet = []
     aja = [sys.executable, os.path.join(TANNE, 'tarina.py'), '--vain-tarkista']
@@ -939,6 +1001,11 @@ def osa1():
     elif '🔴' in rivit[tuomiot[0]]:
         virheet.append('tarina.js ja kasikirjoitus ovat eri mielta:\n'
                        + '\n'.join(rivit[tuomiot[0]:tuomiot[0] + 13]))
+    virheet.extend(varitysleimat_itsetesti())
+    _vl, _vt = varitysleimat_levylta()
+    if not _vt:
+        virheet.append('varityskuvia ei loytynyt — leimoja EI MITATTAVISSA, ei lapimeno')
+    virheet.extend(varitysleimat_tuomio(_vl, _vt))
     virheet.extend(jono_itsetesti())
     for _t in ('kalenteri.js', 'tehtavat.js'):
         _polku2 = os.path.join(SIVU, _t)
@@ -1713,6 +1780,46 @@ MUTAATIOT = [
      'tehtavat.js',
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
+
+    # ---- P123: varityskuvan osoitteessa sisaltotiiviste ----
+    # ⚠️ Puuttuva leima ei kaada mitaan: kuva vain nakyy vanhana ~10 min
+    #    pushin jalkeen (GitHub Pages max-age=600). Siksi se mitataan.
+    ('P123: varityskuvan leima putoaa osoitteesta',
+     'tulostus.js',
+     "    return 'varityskuvat/' + nimi + (leimat[nimi] ? '?v=' + leimat[nimi] : '');",
+     "    return 'varityskuvat/' + nimi;"),
+    ('P123: luukun varityskuva ohittaa yhteisen osoitteen',
+     'kalenteri.js',
+     "  kuva.src = JOULUTULOSTUS.esikatseluPolku(n);",
+     "  kuva.src = 'varityskuvat/esikatselu-' + n + '.webp';"),
+    ('P123: tarina.js ilman varityskuvien leimoja',
+     'tarina.js',
+     ' "varitysleimat": {',
+     ' "varitysleimatPois": {'),
+
+    # ---- P124: luukkujen 15 ja 16 ohjeaanet ----
+    ('P124: luukun 15 ohjeaani ei soi',
+     'tehtavat.js',
+     "  piirra();\n  soitaLuukunOhje(luukku, apu);\n};",
+     "  piirra();\n};",
+     'PUHELIN'),
+    ('P124: luukun 16 ohjeaani ei soi',
+     'tehtavat.js',
+     "  kerro(palaute, o.vastaukset.alku || '');\n  soitaLuukunOhje(luukku, apu);\n};",
+     "  kerro(palaute, o.vastaukset.alku || '');\n};",
+     'PUHELIN'),
+    ('P124: ohjeaanen nimi vaaraa muotoa',
+     'tehtavat.js',
+     "  var nimi = 'tehtava-' + (nro < 10 ? '0' : '') + nro + '-1';",
+     "  var nimi = 'tehtava-' + nro + '-01';",
+     'PUHELIN'),
+
+    # ---- P122: kulmapiste ei ylita kortin reunaa ----
+    ('P122: aikajanalta puuttuu reuna kulmapisteelle',
+     'kalenteri.css',
+     "  padding: 0 12px; box-sizing: border-box; }",
+     "  }",
+     'PUHELIN'),
 
     # ---- P117 kohta 1: luukku 15 on seitseman palan jako ----
     # ⚠️ Tasaisuus VAIN tasattavilta: jos sita vaaditaan kaikilta, seitseman

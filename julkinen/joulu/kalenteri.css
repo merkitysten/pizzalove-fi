@@ -2776,7 +2776,14 @@ button,input,select,textarea{font-family:inherit}
    alla; valittu kuva ei katoa vaan siirtyy, joten rivien yhteiskorkeus ei
    kasva kesken tehtavan. 390 px:n ruudulla nelja kuvaa mahtuu riviin, kun
    leveys on prosenttia eika pikseleita. */
-.aikajana { width: min(360px, 96%); margin: 0 auto 10px; }
+/* ⚠️ SIVUILLA TILAA KULMAPISTEELLE (P122, 14.12.2026). Taittunut kulma on
+   kuvissa vasemmassa reunassa (x 0,12–0,20), ja pisteen kosketusala on
+   vahintaan 36 px (P62 kohta 9) — vasemmanpuoleisimman kuvan piste ylitti
+   kortin sisareunan 7–10 px (mitattu 360 ja 390 px). Pistetta ei siirreta
+   pois kulmasta, vaan janalle annetaan reunaa: ⛔ ala korjaa tata
+   siirtamalla `kulma.x`aa, se veisi renkaan pois laatikon kulmasta. */
+.aikajana { width: min(360px, 96%); margin: 0 auto 10px;
+  padding: 0 12px; box-sizing: border-box; }
 .aikajana__paat {
   display: flex;
   justify-content: space-between;

@@ -30,7 +30,18 @@
 var JOULUTULOSTUS = (function () {
 
   /* Puhdas osa, jotta vartija voi mitata sen ilman tulostusikkunaa. */
-  function kuvaPolku(n) { return 'varityskuvat/iso-' + n + '.webp'; }
+  /* ⚠️ VARITYSKUVAN OSOITE SYNTYY VAIN TASSA (P123, 14.12.2026). `?v=` on
+     tiedoston oman sha256:n alku, jonka `tarina.py` laskee `TARINA.varitysleimat`iin.
+     📐 Ilman sita vaihdettu kuva naytti vanhalta ~10 min (GitHub Pages
+     `max-age=600`, mitattu 14.12.). Puuttuva leima ei kaada mitaan: osoite
+     toimii ilman sita. ⛔ Ala kirjoita `'varityskuvat/…'`-osoitetta muualle. */
+  function varitysPolku(nimi) {
+    var leimat = (window.TARINA && window.TARINA.varitysleimat) || {};
+    return 'varityskuvat/' + nimi + (leimat[nimi] ? '?v=' + leimat[nimi] : '');
+  }
+  function kuvaPolku(n) { return varitysPolku('iso-' + n + '.webp'); }
+  function esikatseluPolku(n) { return varitysPolku('esikatselu-' + n + '.webp'); }
+  function pdfPolku(n) { return varitysPolku('luukku-' + n + '.pdf'); }
 
   /* ⚠️ ASENNETTUNA `window.print()` EI TEE MITAAN. 📐 Marko 3.12.2026:
      «Tulosta-napit ei toimi» kotivalikon sovelluksessa. Mitattu samalta
@@ -134,6 +145,7 @@ var JOULUTULOSTUS = (function () {
     } catch (e) { return false; }
   }
 
-  return { kuvaPolku: kuvaPolku, tulosta: tulosta, naytaArkki: naytaArkki,
+  return { kuvaPolku: kuvaPolku, esikatseluPolku: esikatseluPolku, pdfPolku: pdfPolku,
+           varitysPolku: varitysPolku, tulosta: tulosta, naytaArkki: naytaArkki,
            omanaSovelluksena: omanaSovelluksena };
 })();
