@@ -1797,6 +1797,11 @@ MUTAATIOT = [
      ' "varitysleimat": {',
      ' "varitysleimatPois": {'),
 
+    ('P123: varityskuvasivu kutsuu funktiota jota ei ole (14.12. vika)',
+     'tulostus.js',
+     "  return { kuvaPolku: kuvaPolku, esikatseluPolku: esikatseluPolku, pdfPolku: pdfPolku,",
+     "  return { kuvaPolku: kuvaPolku, pdfPolku: pdfPolku,"),
+
     # ---- P124: luukkujen 15 ja 16 ohjeaanet ----
     ('P124: luukun 15 ohjeaani ei soi',
      'tehtavat.js',
@@ -3594,6 +3599,29 @@ def ankkurit():
 
 # ---------------------------------------------------------------- osa 4
 
+def varityssivu_tuomio(dom, odotus=24):
+    """Rakentuuko varityskuvasivu SELAIMESSA? (P123, 14.12.2026)
+
+    🔴 Tama sivu oli 14.12. livena rikki: HTML kutsui `tulostus.js`:n
+    funktiota, jota palvelimen versiossa ei viela ollut, ja sivu naytti
+    0 korttia. Mikaan ei huomannut, koska sivua mitattiin vain lahteesta
+    (P55). Kortit, leimat ja PDF-linkit luetaan valmiista DOMista."""
+    if dom is None:
+        return ['varityskuvasivu: selain ei vastannut (aikakatkaisu) — EI MITATTAVISSA']
+    kortit = len(re.findall(r'class="vk__kortti"', dom))
+    kuvat = re.findall(r'src="(varityskuvat/esikatselu-[^"]+)"', dom)
+    pdf = re.findall(r'href="(varityskuvat/luukku-[^"]+)"', dom)
+    virheet = []
+    if kortit != odotus:
+        virheet.append('varityskuvasivu: %d korttia, odotus %d (?kaikki=1) — '
+                       'sivu ei rakennu selaimessa' % (kortit, odotus))
+    ilman = [k for k in kuvat + pdf if '?v=' not in k]
+    if ilman:
+        virheet.append('varityskuvasivu: %d osoitetta ilman leimaa, esim. %s (P123)'
+                       % (len(ilman), ilman[0]))
+    return virheet
+
+
 def osa4():
     """Mita varityskuvan tulostuksesta tulee PAPERILLE? (P46, 3.12.2026)
 
@@ -3608,6 +3636,11 @@ def osa4():
     if not os.path.exists(CHROME):
         print('Osa 4 · tulostus: EI MITATTAVISSA (Chromea ei loydy)')
         return virheet
+    # ⚠️ `hiekka()` palauttaa (juuri, joulu-kansio): sivu on jalkimmaisessa.
+    #    Ensimmainen versio antoi juuren ja mittasi 404-sivua («0 korttia»).
+    _, _vk_kohde = hiekka()
+    virheet.extend(varityssivu_tuomio(
+        aja_kerran(_vk_kohde, 'kaikki=1', 'varityskuvat.html', 8000)))
     koe = os.path.join(SIVU, '_tulostuskoe.html')
     if not os.path.exists(koe):
         print('Osa 4 · tulostus: 🔴 koesivu _tulostuskoe.html puuttuu')
