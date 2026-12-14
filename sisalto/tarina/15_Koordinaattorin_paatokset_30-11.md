@@ -1498,6 +1498,22 @@ Korjattu heti, koska luukku on auki:
 
 Luukut 16 ja 17 ovat `kasikirjoitus.md`:ssä vielä vanhoina («Varastettu resepti», «Joulupizzan oikea resepti»). Ne synkronoidaan lukukäsikirjoituksesta ennen 16.12.
 
+### P117 (14.12.2026 klo 7.15): KIIRE: luukun 15 tehtävä on väärä; Ohita-nappi; kuvajonon järjestys
+
+**1. Luukku 15 aukeaa huomenna, ja sen tehtävädata on väärä.** `tehtavat.json` luukku 15: `lautaset` 3 pizzaa × 4 palaa kuudelle ystävälle. Se on ensimmäisen juhlan jako, joka **poistui** P109:ssä. P113:n «15 lautaset» tarkoitti **seitsemän palan jakoa**, jonka P102 kohta 3 määrittelee (siellä luukun numerona 14, koska numerot siirtyivät myöhemmin):
+- pöydällä vanha pizza, leikattu **seitsemään** palaan, ja **kolme** lautasta: Basson, Poksin ja **Pahvin pölyinen lautanen** pöydän kulmassa
+- onnistuu, kun kaikki 7 palaa on jaettu ja **Basso = Poksi** (3+3+1, 2+2+3, 1+1+5, 0+0+7 kelpaavat)
+- kun Basso ja Poksi ovat saaneet 3 kumpikin ja yksi pala on jäljellä, Pahvin lautanen alkaa hehkua
+- apu kolmannen epäonnistumisen jälkeen: Poksi kysyy «Kuka muu täällä on?» ja Pahvin lautanen hehkuu
+- ohje: «Jaa palat niin, että Basso ja Poksi saavat yhtä monta.» kuittaus: «Jaoit seitsemän palaa.»
+Jos `lautaset` ei taivu nimettyihin lautasiin, tee pienin muutos, jolla tämä toimii huomiseksi; kuvat palaan ja lautasiin voi lainata (`door_08_pala`), kunnes koordinaattori tuo omat.
+
+**2. P110 kohta 2 ↔ P51:** P51 (Markon päätös 3.12.) voittaa. «Ohita tehtävä» pysyy kultareunaisena nappina, ei tekstilinkkinä. Ehto: se näkyy kokonaan ilman leikkautumista 390×664- ja 360×640-ruudulla. P110 kohta 2 kumotaan siltä osin.
+
+**3. P47:n kuvajono:** koordinaattori tekee kuvat avautumisjärjestyksessä: luukun 16 neljä aikakuvaa (`door_14_kuva_1–4`, nyt luukussa 16) ensin, sitten 17 resepti, 18 säkki ja auki, 19 sydänpohja. Code ei tee kuvia.
+
+**4. Luukun 11 kierrosäänet (3):** Markon äänitettävät, eivät estä mitään.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
