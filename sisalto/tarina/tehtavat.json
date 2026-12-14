@@ -832,10 +832,10 @@
         "laji": "valokuvat",
         "ohje": "Järjestä kuvat vanhimmasta uusimpaan.",
         "ohjeLoyda": "Etsi jokaisesta kuvasta sama pieni yksityiskohta.",
-        "aika1kuva": "door_14_kuva_1",
-        "aika2kuva": "door_14_kuva_2",
-        "aika3kuva": "door_14_kuva_3",
-        "aika4kuva": "door_14_kuva_4",
+        "aika1kuva": "door_16_kuva_1",
+        "aika2kuva": "door_16_kuva_2",
+        "aika3kuva": "door_16_kuva_3",
+        "aika4kuva": "door_16_kuva_4",
         "paat": {
           "vanhin": "vanhin",
           "uusin": "uusin"
@@ -845,32 +845,32 @@
             "ika": 1,
             "teksti": "Laatikko, jonka sydän on kirkkaan punainen",
             "kulma": {
-              "x": 0.78,
-              "y": 0.22
+              "x": 0.16,
+              "y": 0.42
             }
           },
           {
             "ika": 2,
             "teksti": "Laatikko, jonka sydän on hieman kulunut",
             "kulma": {
-              "x": 0.24,
-              "y": 0.3
+              "x": 0.12,
+              "y": 0.33
             }
           },
           {
             "ika": 3,
-            "teksti": "Laatikko, jonka sydämestä on jäljellä puolet",
+            "teksti": "Laatikko, jonka sydän on haalistunut ja haljennut",
             "kulma": {
-              "x": 0.7,
-              "y": 0.74
+              "x": 0.18,
+              "y": 0.22
             }
           },
           {
             "ika": 4,
             "teksti": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
             "kulma": {
-              "x": 0.3,
-              "y": 0.8
+              "x": 0.16,
+              "y": 0.17
             }
           }
         ],

@@ -1552,6 +1552,15 @@ Marko 7.39: «Eikö se ole selvä, että Pahvi on pahvi? Tuo luukun otsikko on n
 - **15:** «Kuka sinä oikein olet?» → **«Pölyinen lautanen»**. Päivitetty `kasikirjoitus.md`:hen (ja v2), `tarina.py` ajettu, `tarina.js`-leima 2026121409. Lukukäsikirjoituksen otsikko päivitetty. Värityskuvan alarivi päivitetään samalla nimellä.
 - **16:** «Nariseva keinutuoli» → **«Vanhat valokuvat»** (narina on Pahvi, ei tuoli, P105). Viedään `kasikirjoitus.md`:hen, kun luukun 16 teksti synkronoidaan ennen 16.12.
 
+### P122 (14.12.2026 klo 8.20): luukun 16 kuvat (päiväkuva ja neljä valokuvaa), luukun 15 jälkeen-kuva
+
+Marko 7.58: «Päivitä kaikki kuvat käsikirjoitukseen.» ja 8.04: «luukun 15 jälkeen kuvaa en näe. Lisäksi toki tarvitaan ne uudet tulevien luukkujen kuvatkin.» Kuvat tehdään avautumisjärjestyksessä (P117).
+
+- **Luukku 15:** `luukku-15-jalkeen.webp` (palat 3, 3 ja 1, Pahvin pölyinen lautanen hehkuu, Pahvi tuijottaa kädet ristissä). Lukukäsikirjoituksessa.
+- **Luukku 16 päiväkuva:** `luukku-16.webp` (Pahvi nukkuu keinutuolissa, valokuvia tuolin alla, Poksi kurottaa, Basso sormi suulla). Vanha kuva arkistossa `kuvitukset/vanhat_versiot/`.
+- **Luukku 16 valokuvat (P47:n neljä aikakuvaa):** `kuvitukset/door_16_kuva_1–4.png` → `luukku-16-aika1–4.webp` (420 px, 3:4). `tehtavat.json`: `aika1–4kuva` = `door_16_kuva_N`, vinon kulman paikat mitattu kuvista (x/y: 0,16/0,42 · 0,12/0,33 · 0,18/0,22 · 0,16/0,17), kuvan 3 teksti «Laatikko, jonka sydän on haalistunut ja haljennut». Leima `tarina.js` → 2026121410.
+- **Codelle:** tarkista, että vinon kulman kohdat osuvat kuvissa laatikon taittuneeseen yläkulmaan, ja hienosäädä x/y tarvittaessa. Kuvat 1 ja 2: nuori laatikko ja robotti; 3 ja 4: ilman robottia.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
