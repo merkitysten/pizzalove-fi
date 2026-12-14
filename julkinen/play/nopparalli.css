@@ -65,6 +65,15 @@ body.nr{
   background:none;border:none;text-decoration:underline;cursor:pointer;padding:10px;min-height:44px;
 }
 
+/* Kaksi toissijaista linkkiä samalla rivillä: oma rivi kummallekin ei mahtunut
+   320 px:n ruudulle (ruutukoe 14.12.2026: 590 / 568). Paluu saa vain tarvitsemansa
+   leveyden, opettajalinkki loput — se on niistä kahdesta se, jota näkymää varten
+   tullaan etsimään. */
+.nr-linkkirivi{display:flex;align-items:stretch;gap:4px}
+.nr-linkkirivi .nr-linkki{padding-left:4px;padding-right:4px}
+.nr-linkkirivi #nrIsannaksi{flex:1 1 auto;min-width:0}
+.nr-linkki--paluu{flex:0 0 auto;display:flex;align-items:center;white-space:nowrap}
+
 /* ------------------------------------------------------------ koodi */
 .nr-koodi-laatikko{
   background:#fff;border:2px solid var(--raja);border-radius:16px;

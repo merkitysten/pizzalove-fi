@@ -10,7 +10,7 @@
 <script>window.HUONE_TIEDOSTO = 'nopparalli-huone.php';</script>
 <link rel="stylesheet" href="peli.css?v=20261111a">
 <link rel="stylesheet" href="apinavaaka/apinavaaka.css?v=20261113a">
-<link rel="stylesheet" href="nopparalli.css?v=20261210h">
+<link rel="stylesheet" href="nopparalli.css?v=20261214a">
 <link rel="icon" href="favicon-180.png">
 </head>
 <body class="nr">
@@ -29,7 +29,28 @@
   <button id="nrLiityNappi" class="nr-iso">Liity peliin</button>
   <button id="nrYksin" class="nr-iso nr-iso--toinen">Pelaa yksin apinaa vastaan</button>
   <button id="nrKaveri" class="nr-iso nr-iso--kolmas">Avaa kisa kaverin kanssa</button>
-  <button id="nrIsannaksi" class="nr-linkki">Olen opettaja — avaa uusi peli</button>
+  <!-- ⚠️ ULOSPÄÄSY (14.12.2026). Peliin tullaan osoitteella — se ei ole etuoven
+       pelilistalla, koska «mihin pelit kootaan» on auki (ks. LUE-MINUT). Ilman tätä
+       linkkiä pelistä ei pääse muihin peleihin mitenkään.
+       ⚠️ `?valitse=1` ON SE MIKÄ TEKEE LINKISTÄ LINKIN: etuovi ohjaa viimeksi
+       pelattuun peliin aina kun osoitteessa on vain `kieli`, joten paljas
+       `index.html` heittäisi Partysta tulleen takaisin Partyyn eikä näyttäisi
+       listaa koskaan. 📐 Mitattu päättömässä Chromessa: muisti=party + `index.html`
+       → Pizza Party, + `?valitse=1` → Pizza Love. ⛔ Älä vaihda paljaaksi.
+       ⓘ Nopparalli itse ei voi olla se muisti: avaimen kirjoittaa vain
+       `pelivalinta.js` (`PELIVALINTA_AVAIN`), jota tämä sivu ei lataa.
+       ⛔ Eikä tämä ole `pelivalinta.js`: se kutsuu `t()`:tä, eikä Nopparallissa ole
+       kielikerrosta. Yhden linkin hintaan ei oteta 157 kt:n katalogia.
+
+       ⚠️ JA SE JAKAA RIVIN OPETTAJALINKIN KANSSA, KOSKA OMA RIVI EI MAHTUNUT.
+       📐 Ruutukoe mittasi: oma rivi maksoi 44 px + 6 px väli, ja 320 × 568:lla
+       liittymisnäkymä meni 590 px:ään eli 22 px yli. ⛔ Kosketusalue EI ole se
+       mistä tilaa otetaan (44 px pysyy), ja ⛔ ei myöskään uutta media-kyselyä
+       pelkälle 320:lle — sama rivi toimii joka koolla. -->
+  <div class="nr-linkkirivi">
+    <button id="nrIsannaksi" class="nr-linkki">Olen opettaja — avaa uusi peli</button>
+    <a class="nr-linkki nr-linkki--paluu" href="index.html?valitse=1">← Muut pelit</a>
+  </div>
 </section>
 
 <!-- ================= AULA ================= -->
