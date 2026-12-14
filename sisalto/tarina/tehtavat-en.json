@@ -809,7 +809,19 @@
    "en": ""
   },
   "luukut.15.0.ohje": {
-   "fi": "Jaa palat ystäville.",
+   "fi": "Jaa palat niin, että Basso ja Poksi saavat yhtä monta.",
+   "en": ""
+  },
+  "luukut.15.0.lautaset.0.nimi": {
+   "fi": "Basso",
+   "en": ""
+  },
+  "luukut.15.0.lautaset.1.nimi": {
+   "fi": "Poksi",
+   "en": ""
+  },
+  "luukut.15.0.lautaset.2.nimi": {
+   "fi": "Pahvi",
    "en": ""
   },
   "luukut.15.0.sanat.poydalla": {
@@ -821,7 +833,7 @@
    "en": ""
   },
   "luukut.15.0.sanat.lautanen": {
-   "fi": "Lautasella {N} palaa",
+   "fi": "{nimi}: {N} palaa",
    "en": ""
   },
   "luukut.15.0.vastaukset.alku": {
@@ -829,11 +841,15 @@
    "en": ""
   },
   "luukut.15.0.vastaukset.kesken": {
-   "fi": "Napauta lautasta uudelleen, jos haluat ottaa palan pois.",
+   "fi": "Napauta palaa lautasella, jos haluat ottaa sen pois.",
    "en": ""
   },
   "luukut.15.0.vastaukset.eriSuuret": {
-   "fi": "Joku sai enemmän kuin toinen.",
+   "fi": "Basso ja Poksi eivät saaneet yhtä monta.",
+   "en": ""
+  },
+  "luukut.15.0.vastaukset.apu": {
+   "fi": "Poksi: «Kuka muu täällä on?»",
    "en": ""
   },
   "luukut.15.0.vastaukset.valmis": {
@@ -841,11 +857,11 @@
    "en": ""
   },
   "luukut.15.0.kuittaus": {
-   "fi": "Jaoit palat ystäville.",
+   "fi": "Jaoit seitsemän palaa.",
    "en": ""
   },
   "luukut.15.0.kuittausApu": {
-   "fi": "Pahvi jakoi palat ystäville.",
+   "fi": "Pahvi jakoi palat, ja yksi jäi hänelle itselleen.",
    "en": ""
   },
   "luukut.16.0.ohje": {

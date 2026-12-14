@@ -2641,6 +2641,26 @@ button,input,select,textarea{font-family:inherit}
    naapuri tekee saman asian, tassa viereinen LAUTANEN on eri lautanen,
    ja ruutunsa yli venynyt ala ottaisi palan vaarasta lautasesta. */
 .lautanen .kiila { width: 36px; height: 36px; }
+/* ---------- luukku 15: nimetyt lautaset (P117 kohta 1) ---------- */
+/* Nimi on lautasen alla eika sen sisalla: sisalto tyhjennetaan joka
+   piirrossa, ja nimi kuuluu paikkaan eika palojen joukkoon. */
+.lautaspaikka { display: flex; flex-direction: column; align-items: center;
+  gap: 4px; min-width: 0; }
+.lautaspaikka > .lautanen { width: 100%; }
+.lautaspaikka__nimi { font-size: 13px; color: var(--teksti-himmea, #6b5b47);
+  text-align: center; line-height: 1.1; }
+/* ⚠️ POLYINEN LAUTANEN ON HILJAINEN: se on poydan kulmassa eika kutsu
+   ketaan. Siksi se on HIMMEA eika korostettu — kunnes lapsi on jakanut
+   tasan ja yksi pala jaa poydalle. */
+.lautanen--polyinen { background: #efe9df; border-color: #b6a894; opacity: .72; }
+/* Hehku on vihje: sama kultareuna kuin muualla, mutta hengittava. */
+.lautanen--hehkuu { opacity: 1; border-color: var(--kulta, #f6c862);
+  box-shadow: 0 0 0 3px rgba(246, 200, 98, .45), 0 0 16px rgba(246, 200, 98, .55);
+  animation: lautanenHehku 1.6s ease-in-out infinite; }
+@keyframes lautanenHehku {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(246, 200, 98, .40), 0 0 12px rgba(246, 200, 98, .40); }
+  50% { box-shadow: 0 0 0 4px rgba(246, 200, 98, .60), 0 0 22px rgba(246, 200, 98, .70); } }
+@media (prefers-reduced-motion: reduce) { .lautanen--hehkuu { animation: none; } }
 
 /* ----------------------------------------------- luukku 19 · sydänpizza */
 /* ⚠️ Pohjan MUOTO tulee kuvasta, ei CSS:stä: taikinasta muotoiltu sydän ei

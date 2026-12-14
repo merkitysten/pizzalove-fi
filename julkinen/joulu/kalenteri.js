@@ -6068,6 +6068,60 @@ function koeAjo() {
       });
     }
 
+    /* 🔴 «OHITA TEHTAVA» ON NAPPI JA SEN ON NAYTTAVA KOKONAAN (P51, ja
+       P117 kohta 2: P51 voittaa P110 kohdan 2). Nappi on tehtavan ainoa
+       ulospaasy, jos lapsi juuttuu — leikkautuneena se on yhta hyvin
+       poissa. 📐 Tama oli ennen vain luukun 13 vaite, vaikka ehto koskee
+       jokaista luukkua.
+       ⚠️ MITTA ON LEIKKAUTUMINEN, EI «NAKYYKO NYT». 📐 Ensimmainen versio
+       vertasi napin paikkaa arkin alareunaan ja antoi 132 virhetta: useimmat
+       kortit VIERIVAT, eli nappi on ruudun alla mutta taysin saavutettavissa.
+       Siksi ruutu vieritetaan loppuun, mitataan, ja vieritys palautetaan —
+       kysymys on «paaseeko lapsi siihen kokonaisena», ei «onko se nyt
+       nakyvissa».
+       ⛔ VAIN RUUTUTILASSA ja kerran per luukku: vieritettava nakyma saa
+       olla ruutua pidempi, ja vieritys kesken kavelyn hairitsisi muita
+       mittauksia jos se toistuisi joka askeleella. */
+    if (ruututila() && !nyky.ohitusMitattu) {
+      var ohNappi = sisus.querySelector('.vuoro__apu .nappi');
+      if (ohNappi && ohNappi.offsetParent) {
+        nyky.ohitusMitattu = true;
+        /* 📐 KOLME MITATTUA UMPIKUJAA, ennen kuin mitta oli oikea:
+           (1) vertaa arkin alareunaan → 132 virhetta, koska useimmat
+               kortit VIERIVAT eli nappi on ruudun alla mutta
+               saavutettavissa;
+           (2) vierita loppuun ja mittaa → luukun 4 raahaus meni sekaisin,
+               kun kavely vieritti kesken eleen;
+           (3) etsi `overflow: hidden` -esi-isa → 21 virhetta karusellin
+               radasta, joka piilottaa VAAKASUUNNAN.
+           Oikea ero: kortti joko VIERII tai ei. Vierivassa kortissa nappi
+           on aina saavutettavissa; vierittamattomassa (kuten luukun 13
+           ohjelmointiruutu, josta P110 kohta 2 syntyi) sen on mahduttava
+           ruudulle sellaisenaan. */
+        var ohVieriva = false;
+        var ohEsi = ohNappi.parentNode;
+        while (ohEsi && ohEsi.nodeType === 1 && ohEsi !== document.body) {
+          var ohT = getComputedStyle(ohEsi);
+          if ((ohT.overflowY === 'auto' || ohT.overflowY === 'scroll')
+              && ohEsi.scrollHeight > ohEsi.clientHeight + 1) {
+            ohVieriva = true;
+            break;
+          }
+          ohEsi = ohEsi.parentNode;
+        }
+        if (!ohVieriva) {
+          var ohArkki = sisus.closest('dialog') || sisus.closest('.arkki');
+          var ohRaja = ohArkki ? ohArkki.getBoundingClientRect().bottom
+                               : window.innerHeight;
+          var ohR = ohNappi.getBoundingClientRect();
+          vaite(ohR.bottom <= ohRaja + 1 && ohR.height > 20,
+                'luukku ' + paiva + ': «' + (ohNappi.textContent || '').trim()
+                + '» leikkautuu kortin alareunaan (' + Math.round(ohR.bottom)
+                + ' > ' + Math.round(ohRaja) + '), eika kortti vieri');
+        }
+      }
+    }
+
     /* ⚠️ TARINAKUVA NAYTETAAN KOKONAAN (P115, Marko 13.12. klo 00.23).
        📐 Mitta on SUHDE eika tyylisaanto: kuvat ovat 900 x 1350 eli 2:3,
        joten jos laatikon suhde eroaa siita, jotain on leikattu pois —
@@ -6743,8 +6797,46 @@ function koeAjo() {
         return el ? (el.textContent || '').trim() : '';
       };
       var vVaihe = nyky.viivatVaihe || 0;
-      var OIKEA = [10, 17, 50];
-      var VAARA = [8, 15, 40];
+      /* ⚠️ NELJA KIERROSTA, EI KOLMEA (P118, Marko 14.12. klo 7.14):
+         «Eiko tuo kolmaskin rivi pitaisi ensin merkita numeromerkilla,
+         ennen kuin lasketaan rivien summaa?» Alin rivi (23) sai oman
+         kierroksensa, ja koko seina (50) siirtyi neljanneksi.
+         📐 Ilman tata paivitysta kavely kaatui: `vLuku(50)` ei loytynyt
+         kolmannelta kierrokselta, jolla kysytaan 23:a — «Cannot read
+         properties of undefined (reading 'click')», eika itsetesti
+         kirjoittanut tulosta lainkaan. */
+      var OIKEA = [10, 17, 23, 50];
+      var VAARA = [8, 15, 20, 40];
+      /* P118 (Codelle): luku tulee rivin viivojen peraan samalle lankulle.
+         Mitta on LAUDAN reuna: luku ei saa valua laudan yli puhelimen
+         levyisella ruudulla. ⛔ Viivojen peittoa ei voi mitata — ne ovat
+         maalattuna seinakuvaan — joten mitataan se, mika on mitattavissa. */
+      /* ⚠️ LUOKKA JAA PIILOTETTUUN KERROKSEEN. 📐 Mitattu P120:n jalkeen:
+         koko seinan kerros on `display: none` kolmella ensimmaisella
+         kierroksella, mutta se SAILYTTAA `--valittu`-luokkansa — joten
+         luokkien laskenta antoi kaksi korostettua, vaikka lapsi nakee
+         yhden. Nakyvyys on osa mittaa, ei luokka. */
+      var vNakyvat = function (luokka) {
+        return Array.prototype.slice.call(sisus.querySelectorAll(luokka))
+          .filter(function (el) {
+            return getComputedStyle(el).display !== 'none';
+          }).length;
+      };
+      var vHimmeatNakyvat = function () {
+        return vNakyvat('.viivat__rivi--himmea');
+      };
+      var vLuvutSisalla = function () {
+        var lauta = sisus.querySelector('.viivat__lauta');
+        if (!lauta) return true;
+        var lr = lauta.getBoundingClientRect();
+        return Array.prototype.slice
+          .call(sisus.querySelectorAll('.viivat__luku--nakyy'))
+          .every(function (el) {
+            var r = el.getBoundingClientRect();
+            return r.left >= lr.left - 1 && r.right <= lr.right + 1
+              && r.top >= lr.top - 1 && r.bottom <= lr.bottom + 1;
+          });
+      };
 
       if (vVaihe === 0) {
         vaite(vNapit().length === 3,
@@ -6752,11 +6844,15 @@ function koeAjo() {
               + ' eika kolme');
         vaite(!!sisus.querySelector('.viivat__seina'),
               'luukku ' + paiva + ': seinakuva puuttuu');
-        vaite(sisus.querySelectorAll('.viivat__rivi--himmea').length === 2,
+        /* ⚠️ KERROKSIA ON NELJA, MUTTA LAPSI NAKEE KOLME (P118): koko
+           seinan kerros on `display: none`, jotta se ei himmenna alinta
+           rivia. Siksi mitataan NAKYVAT himmennetyt, ei kaikkia. */
+        vaite(vHimmeatNakyvat() === 2,
               'luukku ' + paiva + ': kysytyn rivin lisaksi ei himmenneta '
-              + 'kahta muuta');
-        vaite(sisus.querySelectorAll('.viivat__rivi--valittu').length === 1,
-              'luukku ' + paiva + ': kysyttya rivia ei korosteta');
+              + 'kahta muuta (' + vHimmeatNakyvat() + ')');
+        vaite(vNakyvat('.viivat__rivi--valittu') === 1,
+              'luukku ' + paiva + ': kysyttya rivia ei korosteta ('
+              + vNakyvat('.viivat__rivi--valittu') + ')');
         vaite(!vPalaute(),
               'luukku ' + paiva + ': palautetta ennen ensimmaista vastausta');
         nyky.viivatVaihe = 1;
@@ -6804,20 +6900,45 @@ function koeAjo() {
       else if (vVaihe === 4) {
         vaite(sisus.querySelectorAll('.viivat__luku--nakyy').length === 2,
               'luukku ' + paiva + ': toisen kierroksen luku ei jaanyt nakyviin');
-        /* Kierroksella 3 kysytaan koko seinaa: mitaan ei himmenneta. */
-        vaite(!sisus.querySelector('.viivat__rivi--himmea'),
-              'luukku ' + paiva + ': kolmannella kierroksella himmennetaan '
-              + 'yha, vaikka kysymys koskee koko seinaa');
+        /* ⚠️ KOLMAS KIERROS ON YHA RIVI (P118): alin rivi kysytaan ennen
+           koko seinaa, joten himmennyksen ON oltava voimassa. */
+        vaite(vHimmeatNakyvat() === 2,
+              'luukku ' + paiva + ': kolmannella kierroksella (alin rivi) ei '
+              + 'himmenneta kahta muuta (' + vHimmeatNakyvat() + ')');
+        vaite(vLuvutSisalla(),
+              'luukku ' + paiva + ': luku valuu laudan ulkopuolelle');
         nyky.viivatVaihe = 5;
         vLuku(OIKEA[2]).click();
         tehty = true;
       }
       else if (vVaihe === 5) {
         vaite(sisus.querySelectorAll('.viivat__luku--nakyy').length === 3,
-              'luukku ' + paiva + ': kolmas luku ei jaanyt nakyviin');
+              'luukku ' + paiva + ': kolmannen rivin luku ei jaanyt nakyviin');
+        /* Nelja: koko seina. Nyt mitaan ei himmenneta. */
+        vaite(!sisus.querySelector('.viivat__rivi--himmea'),
+              'luukku ' + paiva + ': neljannella kierroksella himmennetaan '
+              + 'yha, vaikka kysymys koskee koko seinaa');
+        vaite(vNapit().length === 3 && vNapit().every(function (b) {
+          return !b.disabled;
+        }), 'luukku ' + paiva + ': neljas kierros alkoi lukituilla napeilla');
+        /* P120 (koordinaattori 14.12., Marko 7.26): koko seinan kierroksella
+           kultainen keha on KAIKKIEN lankkujen ymparilla — se mita lasketaan,
+           on kehystetty. */
+        vaite(vNakyvat('.viivat__rivi--valittu') === 1,
+              'luukku ' + paiva + ': koko seinan kierroksella ei ole kehysta');
+        nyky.viivatVaihe = 6;
+        vLuku(OIKEA[3]).click();
+        tehty = true;
+      }
+      else if (vVaihe === 6) {
+        vaite(sisus.querySelectorAll('.viivat__luku--nakyy').length === 4,
+              'luukku ' + paiva + ': koko seinan luku ei jaanyt nakyviin ('
+              + sisus.querySelectorAll('.viivat__luku--nakyy').length + '/4)');
+        vaite(vLuvutSisalla(),
+              'luukku ' + paiva + ': luku valuu laudan ulkopuolelle');
         vaite(!sisus.querySelector('.viivat__nappi'),
               'luukku ' + paiva + ': numeronapit jaivat tehtavan jalkeen');
-        nyky.viivatVaihe = 6;
+        nyky.viivatVaihe = 7;
         tehty = false;
       }
     }
@@ -6890,25 +7011,47 @@ function koeAjo() {
       }
     }
     else if (sisus.querySelector('.lautanen')) {
-      /* Luukku 15: kolme pizzaa neljään osaan, kuusi ystävää.
-         Kävelijä käy myös EPÄTASAISEN jaon läpi, koska se on tämän luukun
-         ainoa kieltäytyminen — ja siksi ainoa paikka, jossa «väärin» voisi
-         livahtaa tekstiin. */
+      /* ⚠️ LUUKKU 15 ON SEITSEMAN PALAN JAKO (P117 kohta 1), EI ENAA KUUDEN
+         YSTAVAN JAKO. Kavelija kay lapi senkin, mita lapsi tekee vaarin —
+         epatasaisen jaon — koska se on taman luukun ainoa kieltaytyminen,
+         ja siksi ainoa paikka, jossa «vaarin» voisi livahtaa tekstiin.
+         Ja se mittaa OIVALLUKSEN: Pahvin lautanen hehkuu vasta kun jako on
+         tasan ja yksi pala on YHA poydalla. */
       var lautaset15 = Array.prototype.slice.call(sisus.querySelectorAll('.lautanen'));
       var poydalla15 = function () { return sisus.querySelectorAll('.poyta .kiila').length; };
       var lautasella15 = function (i) {
         return lautaset15[i].querySelectorAll('.kiila').length;
       };
+      var polyinen15 = sisus.querySelector('.lautanen--polyinen');
       var pal15 = sisus.querySelector('.palaute');
       var vaihe15 = nyky.lautasVaihe || 0;
+      /* Palat pois lautaselta: PALAN napautus ottaa sen pois. */
+      var tyhjenna15 = function (i) {
+        for (var k = 0; k < 12; k++) {
+          var kiila = lautaset15[i].querySelector('.kiila');
+          if (!kiila) break;
+          kiila.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }
+      };
 
       if (vaihe15 === 0) {
         lautasMitattu = true;
-        vaite(lautaset15.length === 6,
-              'luukku ' + paiva + ': lautasia ei ole kuusi (' + lautaset15.length + ')');
-        vaite(poydalla15() === 12,
-              'luukku ' + paiva + ': p\u00f6yd\u00e4ll\u00e4 ei ole kaksitoista palaa (' + poydalla15() + ')');
-        /* \u26a0\ufe0f EI LUKUA: \u00abkuinka monta palaa jokaiselle\u00bb on lapsen vastaus. */
+        vaite(lautaset15.length === 3,
+              'luukku ' + paiva + ': lautasia ei ole kolme (' + lautaset15.length + ')');
+        vaite(poydalla15() === 7,
+              'luukku ' + paiva + ': p\u00f6yd\u00e4ll\u00e4 ei ole seitsem\u00e4\u00e4 palaa (' + poydalla15() + ')');
+        vaite(!!polyinen15,
+              'luukku ' + paiva + ': Pahvin p\u00f6lyinen lautanen puuttuu');
+        /* ⚠️ Nimet ovat se, mika tekee lautasista ihmisia — nimeton lautanen
+           ei voi herattaa kysymysta «kuka muu taalla on». */
+        var nimet15 = Array.prototype.slice
+          .call(sisus.querySelectorAll('.lautaspaikka__nimi'))
+          .map(function (x) { return (x.textContent || '').trim(); });
+        vaite(nimet15.length === 3 && nimet15.every(function (x) { return x.length > 1; }),
+              'luukku ' + paiva + ': lautasilla ei ole nimi\u00e4 (' + nimet15.join(',') + ')');
+        vaite(!polyinen15.classList.contains('lautanen--hehkuu'),
+              'luukku ' + paiva + ': Pahvin lautanen hehkuu jo ennen lapsen jakoa');
+        /* ⚠️ EI LUKUA: «kuinka monta palaa kummallekin» on lapsen vastaus. */
         var t15 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '');
         vaite(!/\d/.test(t15),
               'luukku ' + paiva + ': vuorossa n\u00e4kyy luku, jonka lapsi laskee itse: ' + t15);
@@ -6917,10 +7060,10 @@ function koeAjo() {
         tehty = true;
       }
       else if (vaihe15 === 1) {
-        vaite(lautasella15(0) === 1 && poydalla15() === 11,
+        vaite(lautasella15(0) === 1 && poydalla15() === 6,
               'luukku ' + paiva + ': pala ei siirtynyt lautaselle ('
               + lautasella15(0) + ' / ' + poydalla15() + ')');
-        /* \u26a0\ufe0f T\u00c4M\u00c4 V\u00c4ITE L\u00d6YSI OIKEAN VIAN: kun poisto oli lautasen
+        /* ⚠️ T\u00c4M\u00c4 V\u00c4ITE L\u00d6YSI OIKEAN VIAN: kun poisto oli lautasen
            napautus, lautanen ei voinut koskaan saada KAHTA palaa, eli
            teht\u00e4v\u00e4\u00e4 ei voinut ratkaista. */
         lautaset15[0].click();
@@ -6932,38 +7075,55 @@ function koeAjo() {
         tehty = true;
       }
       else if (vaihe15 === 2) {
-        vaite(poydalla15() === 0 && lautasella15(0) === 12,
+        vaite(poydalla15() === 0 && lautasella15(0) === 7,
               'luukku ' + paiva + ': kaikki palat eiv\u00e4t menneet yhdelle lautaselle ('
               + lautasella15(0) + ' / p\u00f6yd\u00e4ll\u00e4 ' + poydalla15() + ')');
         vaite(!sisus.querySelector('.vuoro--tehty'),
-              'luukku ' + paiva + ': vuoro valmistui, vaikka jako oli ep\u00e4tasainen');
+              'luukku ' + paiva + ': vuoro valmistui, vaikka Basso ja Poksi saivat eri m\u00e4\u00e4r\u00e4n');
         vaite(pal15 && pal15.textContent.length > 3,
               'luukku ' + paiva + ': ep\u00e4tasaisesta jaosta ei sanota mit\u00e4\u00e4n');
         vaite(!pal15 || pal15.textContent.toLowerCase().indexOf('v\u00e4\u00e4rin') < 0,
               'luukku ' + paiva + ': ep\u00e4tasaisesta jaosta sanotaan \u00abv\u00e4\u00e4rin\u00bb: '
               + (pal15 || {}).textContent);
         nyky.lautasVaihe = 3;
-        /* Palat takaisin p\u00f6yd\u00e4lle: PALAN napautus ottaa sen pois. */
-        for (var p15 = 0; p15 < 12; p15++) {
-          var kiila = lautaset15[0].querySelector('.kiila');
-          if (!kiila) break;
-          kiila.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        }
+        tyhjenna15(0);
         tehty = true;
       }
       else if (vaihe15 === 3) {
-        vaite(poydalla15() === 12,
+        vaite(poydalla15() === 7,
               'luukku ' + paiva + ': palat eiv\u00e4t palanneet p\u00f6yd\u00e4lle (' + poydalla15() + ')');
+        /* Tasan kummallekin, yksi jaa poydalle — tama on se hetki. */
         nyky.lautasVaihe = 4;
-        lautaset15.forEach(function (n) { n.click(); n.click(); });
+        for (var j15 = 0; j15 < 3; j15++) { lautaset15[0].click(); lautaset15[1].click(); }
+        tehty = true;
+      }
+      else if (vaihe15 === 4) {
+        vaite(lautasella15(0) === 3 && lautasella15(1) === 3 && poydalla15() === 1,
+              'luukku ' + paiva + ': tasainen jako ei j\u00e4tt\u00e4nyt yht\u00e4 palaa p\u00f6yd\u00e4lle ('
+              + lautasella15(0) + '/' + lautasella15(1) + ', p\u00f6yd\u00e4ll\u00e4 '
+              + poydalla15() + ')');
+        vaite(!sisus.querySelector('.vuoro--tehty'),
+              'luukku ' + paiva + ': vuoro valmistui, vaikka yksi pala on viel\u00e4 p\u00f6yd\u00e4ll\u00e4');
+        /* 🔴 OIVALLUKSEN MITTA: kolmas lautanen kutsuu vasta nyt. */
+        vaite(polyinen15.classList.contains('lautanen--hehkuu'),
+              'luukku ' + paiva + ': Pahvin lautanen ei hehku, vaikka jako on tasan '
+              + 'ja yksi pala j\u00e4i p\u00f6yd\u00e4lle');
+        nyky.lautasVaihe = 5;
+        polyinen15.click();
         tehty = true;
       }
       else {
-        vaite(lautaset15.every(function (n) { return n.querySelectorAll('.kiila').length === 2; }),
-              'luukku ' + paiva + ': tasainen jako ei antanut jokaiselle kahta palaa ('
-              + lautaset15.map(function (n) {
-                  return n.querySelectorAll('.kiila').length;
-                }).join(',') + ')');
+        vaite(poydalla15() === 0 && lautasella15(2) === 1,
+              'luukku ' + paiva + ': viimeinen pala ei menn\u00e4 Pahvin lautaselle ('
+              + lautasella15(2) + ' / p\u00f6yd\u00e4ll\u00e4 ' + poydalla15() + ')');
+        /* ⛔ EI `.vuoro--tehty`: `lopeta` tuo «Jatka»-napin, ja vuoro
+           merkitaan tehdyksi vasta kun lapsi painaa sita. Ensimmainen
+           versio vaati `--tehty`a tassa ja huusi oikeasta koodista. */
+        vaite(lautaset15.every(function (n) { return n.disabled; }),
+              'luukku ' + paiva + ': lautaset jaivat painettaviksi, vaikka '
+              + 'jako 3 + 3 + 1 kelpasi');
+        vaite(!!sisus.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': jako 3 + 3 + 1 ei tuonut lopetusnappia');
         tehty = true;
       }
     }

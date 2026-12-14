@@ -1714,6 +1714,42 @@ MUTAATIOT = [
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
 
+    # ---- P117 kohta 1: luukku 15 on seitseman palan jako ----
+    # ⚠️ Tasaisuus VAIN tasattavilta: jos sita vaaditaan kaikilta, seitseman
+    #    palaa ei mene kolmelle lautaselle ja tehtava on ratkaisematon.
+    ('P117: tasaisuutta vaaditaan kaikilta lautasilta',
+     'tehtavat.js',
+     "    var t = tasattavat();",
+     "    var t = jaetut;"),
+
+    # Oivallus on se kolmas lautanen: ilman hehkua mikaan ei kutsu siihen.
+    ('P117: Pahvin lautanen ei hehku koskaan',
+     'tehtavat.js',
+     "      n.classList.toggle('lautanen--hehkuu', !!(vihje && LAUTASET[nro].polyinen));",
+     "      n.classList.toggle('lautanen--hehkuu', false);"),
+
+    # Hehku ei saa syttya liian aikaisin: silloin se ei ole oivallus vaan ohje.
+    ('P117: Pahvin lautanen hehkuu heti alusta',
+     'tehtavat.js',
+     "    var vihje = (tasan() && tasattavat()[0] > 0 && jaljella === 1) || apuNaytetty;",
+     "    var vihje = true;"),
+
+    ('P117: lautasten nimet katoavat',
+     'tehtavat.js',
+     "    if (tiedot.nimi) kehys.appendChild(e('span', 'lautaspaikka__nimi', tiedot.nimi));",
+     "    if (false) kehys.appendChild(e('span', 'lautaspaikka__nimi', tiedot.nimi));"),
+
+    # ---- P118: nelja kierrosta, alin rivi ennen koko seinaa ----
+    ('P118: koko seinan kierros himmentaa rivit',
+     'tehtavat.js',
+     "      el.classList.toggle('viivat__rivi--himmea', !r.kaikki && i !== kierros);",
+     "      el.classList.toggle('viivat__rivi--himmea', i !== kierros);"),
+
+    ('P118: luku karkaa laudan ulkopuolelle',
+     'tehtavat.js',
+     "    el.style.left = (typeof r.lukuX === 'number' ? r.lukuX : X2 - 14) + '%';",
+     "    el.style.left = (typeof r.lukuX === 'number' ? r.lukuX + 60 : X2 - 14) + '%';"),
+
     # ---- P116: rikkinainen kuva on vika ----
     # ⚠️ TASMALLEEN SE VIKA JONKA MARKO NAKI: pääte liitetään nimeen, joka
     #    kantaa sen jo (`tarina.py` antaa sen) → `.webp.webp` → harmaa
