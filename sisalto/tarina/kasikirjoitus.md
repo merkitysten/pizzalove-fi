@@ -958,7 +958,7 @@ Ja miten voi kääntyä niin nopeasti, että huoneessa narahtaa?
 
 *Avaa huominen luukku.*
 
-## 15. joulukuuta – Kuka sinä oikein olet?
+## 15. joulukuuta – Pölyinen lautanen
 
 Seuraavana aamuna Basso ja Poksi istuivat portaiden alapäässä. Kumpikaan ei halunnut mennä ylös ensimmäisenä.
 

@@ -1545,6 +1545,13 @@ Koordinaattori teki (luukku on auki):
 
 **Codelle:** tarkista puhelimen ruudulla, että kehä ja luku 50 näkyvät eivätkä mene laudan reunan yli.
 
+### P121 (14.12.2026 klo 8.00): luukkujen otsikot: 15 «Pölyinen lautanen», 16 «Vanhat valokuvat»
+
+Marko 7.39: «Eikö se ole selvä, että Pahvi on pahvi? Tuo luukun otsikko on nyt huono. … Tarkasta muutkin luukkujen nimet.» 7.54–7.56: luukku 9 pysyy ennallaan; «Pölyinen lautanen on myös hyvä»; «Vanhat valokuvat tuntuisi tässä vaiheessa parhaalta.» Luukku 18 «Viimeinen lukko» odottaa, kunnes Marko on lukenut luukun 18 tekstin.
+
+- **15:** «Kuka sinä oikein olet?» → **«Pölyinen lautanen»**. Päivitetty `kasikirjoitus.md`:hen (ja v2), `tarina.py` ajettu, `tarina.js`-leima 2026121409. Lukukäsikirjoituksen otsikko päivitetty. Värityskuvan alarivi päivitetään samalla nimellä.
+- **16:** «Nariseva keinutuoli» → **«Vanhat valokuvat»** (narina on Pahvi, ei tuoli, P105). Viedään `kasikirjoitus.md`:hen, kun luukun 16 teksti synkronoidaan ennen 16.12.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

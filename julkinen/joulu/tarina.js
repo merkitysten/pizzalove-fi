@@ -1220,7 +1220,7 @@ window.TARINA = {
   },
   {
    "paiva": 15,
-   "otsikko": "Kuka sinä oikein olet?",
+   "otsikko": "Pölyinen lautanen",
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-15.webp",
    "kuvaJalkeen": null,
