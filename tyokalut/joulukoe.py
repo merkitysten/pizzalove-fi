@@ -2673,11 +2673,15 @@ MUTAATIOT = [
      '.jako__pala{width:min(260px,74vw);height:auto;aspect-ratio:1/1;',
      'PUHELIN'),
 
+    # ⚠️ `PUHELIN` eika `koe=1&ruudut=1`: ylivuoto syntyy vasta puhelimen
+    #    levyisella ruudulla. 📐 Luukun 15 muututtua (P117: 3 lautasta ja
+    #    7 palaa 6:n ja 12:n sijaan) mutaatio meni lapi 500 px:n ikkunassa,
+    #    jossa rivi mahtuu venyneenakin — sama ansa kuin P110:ssa.
     ('P76: luukun 15 lautanen venyy sisallon mukaan',
      'kalenteri.css',
      'grid-template-columns: repeat(3, minmax(0, 1fr));',
      'grid-template-columns: repeat(3, 1fr);',
-     'koe=1&ruudut=1'),
+     'PUHELIN'),
 
     ('P76: toistonappi osion loppuun eika ohjeen viereen',
      'kalenteri.js',

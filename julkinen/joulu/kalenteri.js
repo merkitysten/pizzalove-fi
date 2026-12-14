@@ -7085,6 +7085,24 @@ function koeAjo() {
         vaite(!pal15 || pal15.textContent.toLowerCase().indexOf('v\u00e4\u00e4rin') < 0,
               'luukku ' + paiva + ': ep\u00e4tasaisesta jaosta sanotaan \u00abv\u00e4\u00e4rin\u00bb: '
               + (pal15 || {}).textContent);
+        /* 🔴 P76 kohta 1: LAUTANEN EI SAA VENYA SISALLON MUKAAN. Tama on se
+           hetki, jolloin yhdella lautasella on KAIKKI palat — eli ainoa
+           hetki, jolloin `1fr` (= `minmax(auto, 1fr)`) venyttaisi ruudukon
+           kortin yli. 📐 Vanha vaite mittasi kuutta lautasta ja kahtatoista
+           palaa; luukun 15 muututtua (P117) se ei enaa laukennut, ja
+           mutaatio «lautanen venyy sisallon mukaan» meni koko sarjassa
+           lapi. Saanto ei muuttunut — mittauskohta muuttui. */
+        var rivi15 = sisus.querySelector('.lautaset');
+        var kortti15 = sisus.querySelector('.vuoro');
+        if (rivi15 && kortti15) {
+          var rr15 = rivi15.getBoundingClientRect();
+          var kr15 = kortti15.getBoundingClientRect();
+          vaite(rr15.right <= kr15.right + 1 && rr15.left >= kr15.left - 1,
+                'luukku ' + paiva + ': lautasrivi venyy kortin yli, kun yhdella '
+                + 'lautasella on kaikki palat (' + Math.round(rr15.left) + '-'
+                + Math.round(rr15.right) + ' vs. kortti ' + Math.round(kr15.left)
+                + '-' + Math.round(kr15.right) + ')');
+        }
         nyky.lautasVaihe = 3;
         tyhjenna15(0);
         tehty = true;
