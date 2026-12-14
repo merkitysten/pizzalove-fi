@@ -5369,8 +5369,12 @@ TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
   });
   var luvut = RIVIT.map(function (r) {
     var el = e('span', 'viivat__luku');
-    el.style.left = (X2 - 14) + '%';
-    el.style.top = (r.yb + 0.8) + '%';
+    /* Koordinaattori 14.12. (P118, Marko 7.15): luku heti rivin viivojen
+       perään samalle lankulle, kuin rivin summa kirjoitettuna perään.
+       `lukuX` tulee datasta, koska viivojen pituus on kuvassa. */
+    el.style.left = (typeof r.lukuX === 'number' ? r.lukuX : X2 - 14) + '%';
+    el.style.top = ((r.ya + r.yb) / 2) + '%';
+    el.style.transform = 'translateY(-50%)';
     lauta.appendChild(el);
     return el;
   });

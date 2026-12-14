@@ -1524,7 +1524,9 @@ Korjattu heti, koska luukku on auki:
 - `tehtavat.js` (koordinaattorin pieni korjaus): koko seinän kierroksen kerros piilotetaan (`display: none`), jotta se ei himmennä alinta riviä kolmannella kierroksella.
 - `kasikirjoitus.md`:n lapsen vuoro päivitetty. `tarina.py`: OK.
 
-**Codelle:** tarkista puhelimen kokoisella ruudulla, että luvut 10, 17, 23 ja 50 näkyvät eivätkä peitä viivoja. Kuvakaappauksessa luvut 10 ja 17 osuivat lankkujen väliin seuraavan lankun yläreunan päälle. Siirrä ne lankun oikeaan päähän lankun sisälle, jos se onnistuu.
+**Lukujen paikka** (Marko 7.15: «Nuo numerotkin on minusta vähän väärässä paikassa suhteessa noihin tukkimiehen kirjanpitoihin»): luku tulee nyt samalle lankulle heti rivin viivojen perään, pystysuunnassa lankun keskelle. Datassa `lukuX` (43, 66, 83 ja koko seinän 50:lle 44 alimman lankun alle). `tehtavat.js` lukee `lukuX`:n ja keskittää luvun `translateY(-50%)`.
+
+**Codelle:** tarkista puhelimen kokoisella ruudulla, että luvut eivät peitä viivoja eivätkä mene lankun yli.
 
 ## Odottaa Markon päätöstä
 

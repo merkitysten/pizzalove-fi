@@ -1150,6 +1150,7 @@ window.TARINA = {
      "rivit": [
       {
        "kysymys": "Montako viivaa on ylimmässä rivissä?",
+       "lukuX": 43,
        "ya": 5.7,
        "yb": 20.0,
        "vastaus": 10,
@@ -1161,6 +1162,7 @@ window.TARINA = {
       },
       {
        "kysymys": "Montako viivaa on keskimmäisessä rivissä?",
+       "lukuX": 66,
        "ya": 34.6,
        "yb": 49.3,
        "vastaus": 17,
@@ -1172,6 +1174,7 @@ window.TARINA = {
       },
       {
        "kysymys": "Montako viivaa on alimmassa rivissä?",
+       "lukuX": 83,
        "ya": 64.3,
        "yb": 79.1,
        "vastaus": 23,
@@ -1183,6 +1186,7 @@ window.TARINA = {
       },
       {
        "kysymys": "Montako viivaa koko seinässä on?",
+       "lukuX": 44,
        "ya": 80.5,
        "yb": 88.5,
        "vastaus": 50,
