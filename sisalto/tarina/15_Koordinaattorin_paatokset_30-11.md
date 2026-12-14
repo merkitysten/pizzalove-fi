@@ -1514,6 +1514,18 @@ Jos `lautaset` ei taivu nimettyihin lautasiin, tee pienin muutos, jolla tämä t
 
 **4. Luukun 11 kierrosäänet (3):** Markon äänitettävät, eivät estä mitään.
 
+### P118 (14.12.2026 klo 7.25): luukun 14 viivatehtävään neljäs kierros, alin rivi ensin
+
+Marko 7.14 iPhonelta: «Eikö tuo kolmaskin rivi pitäisi ensin merkitä numeromerkillä, ennen kuin lasketaan rivien summaa?» Kahden ensimmäisen rivin luku jää näkyviin, mutta kolmannen ei, joten koko seinän summaa ei voi laskea riveistä.
+
+Korjattu heti, koska luukku on auki:
+- `tehtavat.json`, luukku 14: kierrokset 10 (8/10/12), 17 (15/17/21), **23 (20/23/27)** ja koko seinä 50 (40/50/60). Väärät vaihtoehdot: 20 = irtoviivat unohtuneet, 27 = nippu laskettu kuudeksi.
+- Koko seinän kierroksen `ya`/`yb` on 80,5–88,5 %, joten sen luku (50) tulee alimman lankun alle eikä 23:n päälle.
+- `tehtavat.js` (koordinaattorin pieni korjaus): koko seinän kierroksen kerros piilotetaan (`display: none`), jotta se ei himmennä alinta riviä kolmannella kierroksella.
+- `kasikirjoitus.md`:n lapsen vuoro päivitetty. `tarina.py`: OK.
+
+**Codelle:** tarkista puhelimen kokoisella ruudulla, että luvut 10, 17, 23 ja 50 näkyvät eivätkä peitä viivoja. Kuvakaappauksessa luvut 10 ja 17 osuivat lankkujen väliin seuraavan lankun yläreunan päälle. Siirrä ne lankun oikeaan päähän lankun sisälle, jos se onnistuu.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

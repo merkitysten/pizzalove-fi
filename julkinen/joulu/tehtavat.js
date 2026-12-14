@@ -5360,6 +5360,10 @@ TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
     el.style.width = (X2 - X1) + '%';
     el.style.top = r.ya + '%';
     el.style.height = (r.yb - r.ya) + '%';
+    /* Koordinaattori 14.12. (P118): koko seinän kierroksella ei ole omaa
+       lankkua, joten sen kerros piilotetaan. Muuten se himmentäisi alimman
+       rivin kierroksella, jolla alin rivi on itse kysytty. */
+    if (r.kaikki) el.style.display = 'none';
     lauta.appendChild(el);
     return el;
   });

@@ -1171,9 +1171,20 @@ window.TARINA = {
        ]
       },
       {
-       "kysymys": "Montako viivaa koko seinässä on?",
+       "kysymys": "Montako viivaa on alimmassa rivissä?",
        "ya": 64.3,
        "yb": 79.1,
+       "vastaus": 23,
+       "vaihtoehdot": [
+        20,
+        23,
+        27
+       ]
+      },
+      {
+       "kysymys": "Montako viivaa koko seinässä on?",
+       "ya": 80.5,
+       "yb": 88.5,
        "vastaus": 50,
        "vaihtoehdot": [
         40,

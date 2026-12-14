@@ -928,7 +928,7 @@ Seinä oli täynnä viivoja. Ne oli piirretty nippuihin, neljä pystyviivaa ja y
 
 – Lasketaan, montako viivaa siinä on. Rivi kerrallaan! Basso kuiskasi lyhdyn suuntaan.
 
-[[LAPSEN VUORO: Tukkimiehen kirjanpito (P111). Pahvin seinässä on kolme riviä viiden nippuja: 10, 17 ja 23 viivaa. Lapsi laskee ensin ylimmän rivin, sitten keskimmäisen ja lopuksi koko seinän (50) ja valitsee luvun kolmesta. Apu: Poksi kuiskaa «Laske nipuittain: viisi, kymmenen…»]]
+[[LAPSEN VUORO: Tukkimiehen kirjanpito (P111). Pahvin seinässä on kolme riviä viiden nippuja: 10, 17 ja 23 viivaa. Lapsi laskee rivit yksi kerrallaan (10, 17, 23) ja lopuksi koko seinän (50) ja valitsee joka kerta luvun kolmesta. Apu: Poksi kuiskaa «Laske nipuittain: viisi, kymmenen…»]]
 
 – Viisikymmentä, Basso kuiskasi.
 
