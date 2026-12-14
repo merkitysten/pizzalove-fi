@@ -5373,7 +5373,7 @@ TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
        perään samalle lankulle, kuin rivin summa kirjoitettuna perään.
        `lukuX` tulee datasta, koska viivojen pituus on kuvassa. */
     el.style.left = (typeof r.lukuX === 'number' ? r.lukuX : X2 - 14) + '%';
-    el.style.top = ((r.ya + r.yb) / 2) + '%';
+    el.style.top = (typeof r.lukuY === 'number' ? r.lukuY : (r.ya + r.yb) / 2) + '%';
     el.style.transform = 'translateY(-50%)';
     lauta.appendChild(el);
     return el;
@@ -5397,6 +5397,16 @@ TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
     if (!r) return;
     kysymys.textContent = r.kysymys || '';
     kerrokset.forEach(function (el, i) {
+      /* Koordinaattori 14.12. (P120, Marko 7.26): koko seinän kierroksella
+         kultainen kehä kaikkien lankkujen ympärille, sama logiikka kuin
+         riveillä: se mitä lasketaan, on kehystetty. */
+      if (RIVIT[i].kaikki) {
+        var tama = r.kaikki && i === kierros;
+        el.style.display = tama ? '' : 'none';
+        el.classList.toggle('viivat__rivi--valittu', tama);
+        el.classList.remove('viivat__rivi--himmea');
+        return;
+      }
       el.classList.toggle('viivat__rivi--valittu', !r.kaikki && i === kierros);
       el.classList.toggle('viivat__rivi--himmea', !r.kaikki && i !== kierros);
     });
@@ -5431,8 +5441,9 @@ TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
     vaaria = 0;
     if (kierros >= RIVIT.length) {
       ohi = true;
-      kerrokset.forEach(function (el) {
+      kerrokset.forEach(function (el, i) {
         el.classList.remove('viivat__rivi--valittu', 'viivat__rivi--himmea');
+        if (RIVIT[i].kaikki) el.style.display = 'none';
       });
       kysymys.textContent = '';
       napit.innerHTML = '';
@@ -5462,14 +5473,35 @@ TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
    ⚠️ PALOJEN MÄÄRÄÄ EI SANOTA. Tarina kysyy «kuinka monta palaa
    jokaiselle», ja vastaus on se, minkä lapsi näkee lautasillaan. */
 TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
-  var PIZZOJA = o.pizzoja || 3;
-  var OSIIN = o.osiin || 4;
-  var YSTAVIA = o.ystavia || 6;
-  var PALOJA = PIZZOJA * OSIIN;
-  var jaetut = [];                   // lautasten palamäärät
+  /* ⚠️ KOLME NIMETTYA LAUTASTA, EI KUUTTA NIMETONTA (P117 kohta 1,
+     14.12.2026). Tassa oli 15.12. asti ensimmaisen juhlan jako (3 pizzaa x
+     4 palaa kuudelle ystavalle), joka POISTUI P109:ssa — eli luukku olisi
+     auennut tehtavalla, jota tarinassa ei enaa ole.
+     Nyt: seitseman palaa, Basso ja Poksi saavat yhta monta, ja Pahvin
+     polyinen lautanen odottaa poydan kulmassa. Oivallus ON se kolmas
+     lautanen, joten tehtava EI kerro siita mitaan ennen kuin lapsi on itse
+     jakanut tasan ja huomannut, etta yksi pala jai.
+     ⛔ Tasaisuutta vaaditaan VAIN `tasattava`-lautasilta: jos kaikilta
+     vaadittaisiin, seitseman palaa ei menisi kolmelle lautaselle lainkaan
+     ja tehtava olisi ratkaisematon. Sama vika kuin «lautanen ei voi saada
+     kahta palaa» -kierroksella, vain toisessa paassa. */
+  var PALOJA = o.paloja || ((o.pizzoja || 3) * (o.osiin || 4));
+  var APU_KUN = o.apuKun || 3;
+  /* Nimetty muoto on data; vanha nimeton muoto kaannetaan samaan muotoon,
+     jotta piirto ja saanto lukevat yhta rakennetta. */
+  var LAUTASET = (o.lautaset && o.lautaset.length)
+    ? o.lautaset
+    : (function () {
+        var lista = [];
+        for (var i = 0; i < (o.ystavia || 6); i++) lista.push({ tasattava: true });
+        return lista;
+      })();
+  var jaetut = [];
   var y;
-  for (y = 0; y < YSTAVIA; y++) jaetut.push(0);
+  for (y = 0; y < LAUTASET.length; y++) jaetut.push(0);
   var ohi = false;
+  var vaaria = 0;
+  var apuNaytetty = false;
   var palaute = palauteKentta(paikka);
 
   /* ⚠️ PALA ON KUVA, EI PIIRROS (P47 / tyylisaanto 7b) — ja tama oli sen
@@ -5477,10 +5509,7 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
      TASAN SAMA koodilla piirretty kiila kuin luukussa 8: `#f0c069`-kiila,
      `#dba65a`-kuori ja `#d8392b`-tomaatti. Luukusta 8 se poistettiin
      3.12., tasta ei — eli korjaus osui yhteen paikkaan kahdesta, vaikka
-     niiden oma kommentti sanoi ne samaksi geometriaksi.
-     Koordinaattori oli jo paattanyt saman kuvan (15_Koordinaattorin
-     paatokset, «luukku 15 `kiilakuva()` on SVG:ta → kayta samaa
-     door_08_pala.png:ta»). */
+     niiden oma kommentti sanoi ne samaksi geometriaksi. */
   var PALA_KUVA = 'kuvat/' + (/\.webp$/.test(o.palakuva || '')
                               ? o.palakuva : 'luukku-08-pala.webp');
   function kiilakuva() {
@@ -5496,32 +5525,46 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
   paikka.appendChild(lautasrivi);
 
   var lautaset = [];
-  for (y = 0; y < YSTAVIA; y++) {
-    (function (nro) {
-      var n = e('button', 'lautanen');
-      n.type = 'button';
-      /* ⚠️ LISÄÄMINEN JA POISTAMINEN OVAT ERI KOHTA, EIVÄT SAMA NAPAUTUS.
-         Ensimmäinen versio poisti palan aina kun lautasella oli jo jotain,
-         ja silloin lautanen EI VOINUT KOSKAAN SAADA KAHTA PALAA — eli
-         tehtävää ei voinut ratkaista lainkaan. Nyt lautasen tyhjä osa
-         lisää ja PALA itse ottaa pois: lapsi napauttaa sitä mitä haluaa
-         siirtää. */
-      n.addEventListener('click', function (ev) {
-        if (ohi) return;
-        var osuiPalaan = ev.target && ev.target.closest
-          && ev.target.closest('.kiila');
-        if (osuiPalaan && jaetut[nro] > 0) { jaetut[nro] -= 1; piirra(); return; }
-        if (jaettuja() >= PALOJA) { piirra(); return; }
-        jaetut[nro] += 1;
-        piirra();
-      });
-      lautaset.push(n);
-      lautasrivi.appendChild(n);
-    })(y);
-  }
+  LAUTASET.forEach(function (tiedot, nro) {
+    var kehys = e('div', 'lautaspaikka');
+    var n = e('button', 'lautanen');
+    n.type = 'button';
+    if (tiedot.polyinen) n.classList.add('lautanen--polyinen');
+    /* ⚠️ LISÄÄMINEN JA POISTAMINEN OVAT ERI KOHTA, EIVÄT SAMA NAPAUTUS.
+       Ensimmäinen versio poisti palan aina kun lautasella oli jo jotain,
+       ja silloin lautanen EI VOINUT KOSKAAN SAADA KAHTA PALAA — eli
+       tehtävää ei voinut ratkaista lainkaan. Nyt lautasen tyhjä osa
+       lisää ja PALA itse ottaa pois: lapsi napauttaa sitä mitä haluaa
+       siirtää. */
+    n.addEventListener('click', function (ev) {
+      if (ohi) return;
+      var osuiPalaan = ev.target && ev.target.closest
+        && ev.target.closest('.kiila');
+      if (osuiPalaan && jaetut[nro] > 0) { jaetut[nro] -= 1; piirra(); return; }
+      if (jaettuja() >= PALOJA) { piirra(); return; }
+      jaetut[nro] += 1;
+      piirra();
+    });
+    lautaset.push(n);
+    kehys.appendChild(n);
+    /* Nimi on lautasen ULKOPUOLELLA: `piirra` tyhjentaa napin sisallon
+       joka kerta, joten nimi nappiin kirjoitettuna katoaisi
+       ensimmaisesta napautuksesta. */
+    if (tiedot.nimi) kehys.appendChild(e('span', 'lautaspaikka__nimi', tiedot.nimi));
+    lautasrivi.appendChild(kehys);
+  });
 
   function jaettuja() {
     return jaetut.reduce(function (a, b) { return a + b; }, 0);
+  }
+
+  function tasattavat() {
+    return jaetut.filter(function (x, i) { return LAUTASET[i].tasattava; });
+  }
+
+  function tasan() {
+    var t = tasattavat();
+    return t.every(function (x) { return x === t[0]; });
   }
 
   function piirra() {
@@ -5535,21 +5578,43 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
     lautaset.forEach(function (n, nro) {
       n.innerHTML = '';
       for (var k = 0; k < jaetut[nro]; k++) n.appendChild(kiilakuva());
-      n.setAttribute('aria-label', o.sanat.lautanen.replace('{N}', String(jaetut[nro])));
+      n.setAttribute('aria-label', (o.sanat.lautanen || '{N}')
+        .replace('{nimi}', LAUTASET[nro].nimi || '')
+        .replace('{N}', String(jaetut[nro])));
     });
 
-    if (jaettuja() < PALOJA) {
-      kerro(palaute, jaettuja() ? o.vastaukset.kesken : o.vastaukset.alku);
+    /* ⚠️ HEHKU ON VIHJE, EI PALKINTO: se syttyy sina hetkena, jona lapsi on
+       jakanut tasan ja yksi pala on YHA poydalla — eli juuri silloin, kun
+       kysymys «kenelle tama jaa» syntyy itsestaan. ⛔ Ei tekstia tahan:
+       oivallus menetetaan, jos kone sanoo sen aanen. */
+    var vihje = (tasan() && tasattavat()[0] > 0 && jaljella === 1) || apuNaytetty;
+    lautaset.forEach(function (n, nro) {
+      n.classList.toggle('lautanen--hehkuu', !!(vihje && LAUTASET[nro].polyinen));
+    });
+
+    if (jaljella > 0) {
+      kerro(palaute, apuNaytetty ? (o.vastaukset.apu || '')
+            : (jaettuja() ? o.vastaukset.kesken : o.vastaukset.alku));
       return;
     }
-    var tasan = jaetut.every(function (x) { return x === jaetut[0]; });
-    if (!tasan) {
+    if (!tasan()) {
+      vaaria += 1;
       kerro(palaute, o.vastaukset.eriSuuret);
+      /* Apu vasta kolmannesta: kaksi ensimmaista ovat kokeilua, ei jumia. */
+      if (vaaria >= APU_KUN && !apuNaytetty) {
+        apuNaytetty = true;
+        kerro(palaute, o.vastaukset.apu || o.vastaukset.eriSuuret);
+        piirra();
+      }
       return;
     }
     ohi = true;
     lautaset.forEach(function (n) { n.disabled = true; });
     kerro(palaute, o.vastaukset.valmis, true);
+    /* ⛔ Ei `apu()`-kutsua: `apu` on APURIOLIO (taytteet, toive(), ...), ei
+       takaisinkutsu — ja kutsuttuna se kaataisi tehtavan. Vihje ei
+       myoskaan tee tekoa lapsen puolesta, joten kuittaus on sama; vain
+       «Ohita tehtava» vaihtaa sen `kuittausApu`un. */
     lopeta(paikka, valmis);
   }
 

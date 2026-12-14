@@ -1187,8 +1187,9 @@ window.TARINA = {
       {
        "kysymys": "Montako viivaa koko seinässä on?",
        "lukuX": 44,
-       "ya": 80.5,
-       "yb": 88.5,
+       "lukuY": 88.5,
+       "ya": 3.5,
+       "yb": 81.0,
        "vastaus": 50,
        "vaihtoehdot": [
         40,
@@ -1232,24 +1233,38 @@ window.TARINA = {
      "html": "<p>Seuraavana aamuna Basso ja Poksi istuivat portaiden alapäässä. Kumpikaan ei halunnut mennä ylös ensimmäisenä.</p><p>Silloin ylhäällä ovi aukesi. NAAAAARSK!</p><p>– Te kaksi siellä portaiden alla. Luuletteko, etten kuule aivastusta? Ylös. Nyt.</p><p>Kun he pääsivät ylös, Pahvi istui jo vanhassa keinutuolissaan.</p><p>Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.</p><p>Läheltä se näytti vielä vanhemmalta kuin parvekkeella. Sen kyljissä oli paikkoja, ja jokainen liike nostatti pölyä.</p><p>Se näytti siltä, ettei ollut hymyillyt vuosiin.</p><p>– Vakoilijoita. Tulitteko tekin kysymään, olenko vienyt jonkun pizzan? Pahvi murahti.</p><p>Basso vilkaisi Poksia.</p><p>– Me tulimme kysymään joulupizzan reseptistä.</p><p>Poksi huomasi Pahvin kyljessä vanhan, haalistuneen punaisen jäljen.</p><p>– Reseptistä? Pahvi tuhahti. – Kaikki tulevat tänne vain hakemaan jotain itselleen.</p><p>Pahvi työnsi pöydälle vanhan pizzan, joka oli leikattu seitsemään palaan. Pöydän kulmassa oli myös pölyinen, tyhjä lautanen.</p><p>– Tässä on seitsemän palaa. Teitä on kaksi. Jakakaa ne. Sitten saatte mennä.</p><p>Pahvi tiesi, miten tässä kävisi. Kaikki riitelivät aina siitä, kuka sai eniten.</p>"
     },
     {
-     "ohje": "Jaa palat ystäville.",
-     "pizzoja": 3,
-     "osiin": 4,
-     "ystavia": 6,
+     "ohje": "Jaa palat niin, että Basso ja Poksi saavat yhtä monta.",
+     "paloja": 7,
      "palakuva": "luukku-15-pala.webp",
+     "lautaset": [
+      {
+       "nimi": "Basso",
+       "tasattava": true
+      },
+      {
+       "nimi": "Poksi",
+       "tasattava": true
+      },
+      {
+       "nimi": "Pahvi",
+       "polyinen": true
+      }
+     ],
+     "apuKun": 3,
      "sanat": {
       "poydalla": "Pöydällä on paloja",
       "poytaTyhja": "Pöytä on tyhjä",
-      "lautanen": "Lautasella {N} palaa"
+      "lautanen": "{nimi}: {N} palaa"
      },
      "vastaukset": {
       "alku": "Napauta lautasta, niin se saa palan.",
-      "kesken": "Napauta lautasta uudelleen, jos haluat ottaa palan pois.",
-      "eriSuuret": "Joku sai enemmän kuin toinen.",
+      "kesken": "Napauta palaa lautasella, jos haluat ottaa sen pois.",
+      "eriSuuret": "Basso ja Poksi eivät saaneet yhtä monta.",
+      "apu": "Poksi: «Kuka muu täällä on?»",
       "valmis": ""
      },
-     "kuittaus": "Jaoit palat ystäville.",
-     "kuittausApu": "Pahvi jakoi palat ystäville.",
+     "kuittaus": "Jaoit seitsemän palaa.",
+     "kuittausApu": "Pahvi jakoi palat, ja yksi jäi hänelle itselleen.",
      "tehtava": "lautaset",
      "laji": "vuoro"
     },

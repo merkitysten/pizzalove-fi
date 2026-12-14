@@ -770,8 +770,9 @@
           {
             "kysymys": "Montako viivaa koko seinässä on?",
             "lukuX": 44,
-            "ya": 80.5,
-            "yb": 88.5,
+            "lukuY": 88.5,
+            "ya": 3.5,
+            "yb": 81.0,
             "vastaus": 50,
             "vaihtoehdot": [
               40,
@@ -792,24 +793,38 @@
     "15": [
       {
         "laji": "lautaset",
-        "ohje": "Jaa palat ystäville.",
-        "pizzoja": 3,
-        "osiin": 4,
-        "ystavia": 6,
+        "ohje": "Jaa palat niin, että Basso ja Poksi saavat yhtä monta.",
+        "paloja": 7,
         "palakuva": "door_08_pala",
+        "lautaset": [
+          {
+            "nimi": "Basso",
+            "tasattava": true
+          },
+          {
+            "nimi": "Poksi",
+            "tasattava": true
+          },
+          {
+            "nimi": "Pahvi",
+            "polyinen": true
+          }
+        ],
+        "apuKun": 3,
         "sanat": {
           "poydalla": "Pöydällä on paloja",
           "poytaTyhja": "Pöytä on tyhjä",
-          "lautanen": "Lautasella {N} palaa"
+          "lautanen": "{nimi}: {N} palaa"
         },
         "vastaukset": {
           "alku": "Napauta lautasta, niin se saa palan.",
-          "kesken": "Napauta lautasta uudelleen, jos haluat ottaa palan pois.",
-          "eriSuuret": "Joku sai enemmän kuin toinen.",
+          "kesken": "Napauta palaa lautasella, jos haluat ottaa sen pois.",
+          "eriSuuret": "Basso ja Poksi eivät saaneet yhtä monta.",
+          "apu": "Poksi: «Kuka muu täällä on?»",
           "valmis": ""
         },
-        "kuittaus": "Jaoit palat ystäville.",
-        "kuittausApu": "Pahvi jakoi palat ystäville."
+        "kuittaus": "Jaoit seitsemän palaa.",
+        "kuittausApu": "Pahvi jakoi palat, ja yksi jäi hänelle itselleen."
       }
     ],
     "16": [

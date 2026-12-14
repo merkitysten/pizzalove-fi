@@ -1534,6 +1534,17 @@ Marko 7.19: «Minusta tuntuu, että ne sinun muutokset eivät menneet julkiseen 
 
 **Opittu, pysyvä:** kun koordinaattori muuttaa `tarina.js`:ää tai `tehtavat.js`:ää, sama commit nostaa myös niiden `?v=`-leiman.
 
+### P120 (14.12.2026 klo 7.35): viivatehtävän viimeisellä kierroksella kultainen kehä koko seinän ympärille
+
+Marko 7.26: «Tähän viimeiseen voisi vielä tulla sellainen iso kultainen kehä kaikkien lankkujen ympärille. Eli kun aikaisemmissa on ollut aina ympyröitynä se mitä lasketaan, niin sama logiikka myös tähän viimeiseen.»
+
+Koordinaattori teki (luukku on auki):
+- `tehtavat.json`: koko seinän kierroksen `ya` 3,5 ja `yb` 81,0 (kaikki kolme lankkua), luku 50 omalla `lukuY` 88,5 alimman lankun alla.
+- `tehtavat.js`: koko seinän kerros näkyy vain omalla kierroksellaan kultaisella kehyksellä (`viivat__rivi--valittu`), ilman himmennystä, ja piilotetaan lopuksi. `lukuY` luetaan datasta, jos se on annettu.
+- Leimat `tarina.js` ja `tehtavat.js` → 2026121408 (P119).
+
+**Codelle:** tarkista puhelimen ruudulla, että kehä ja luku 50 näkyvät eivätkä mene laudan reunan yli.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
