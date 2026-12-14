@@ -1283,7 +1283,7 @@ window.TARINA = {
    "otsikko": "Varastettu resepti",
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-16.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-16-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
