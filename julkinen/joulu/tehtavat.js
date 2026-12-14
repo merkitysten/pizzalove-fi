@@ -5345,7 +5345,11 @@ TEHTAVAT.viivat = function (paikka, o, luukku, valmis) {
   var seina = document.createElement('img');
   seina.className = 'viivat__seina';
   seina.alt = '';
-  seina.src = 'kuvat/' + (o.seinakuva || 'luukku-14-seina') + '.webp';
+  /* Koordinaattori 14.12. klo 6.45 (P116): tarina.py antaa nimen jo
+     päätteen kanssa («luukku-14-seina.webp»), joten pääte lisätään vain,
+     jos sitä ei ole. Ennen tätä osoite oli .webp.webp ja kuva puuttui. */
+  var seinaNimi = o.seinakuva || 'luukku-14-seina';
+  seina.src = 'kuvat/' + (/\.webp$/.test(seinaNimi) ? seinaNimi : seinaNimi + '.webp');
   lauta.appendChild(seina);
 
   /* Yksi kerros per lankku: sama elementti on sekä kehys että himmennys,

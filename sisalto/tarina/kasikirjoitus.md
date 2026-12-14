@@ -900,17 +900,81 @@ Ja kumpi pelkää enemmän: se, joka puristaa, vai se, jota puristetaan?
 
 *Tunnetila: jännitys, yllätys, suru, myötätunto ja ymmärrys.*
 
-## 14. joulukuuta – Kuka sinä oikein olet?
+## 14. joulukuuta – Pahvi vetää viivoja
 
-Pahvi istui vanhassa keinutuolissa.
+P1-ZZ4 pysähtyi portaiden alapäähän. Sen valot vilkkuivat levottomasti.
+
+– EN MENE YLÖS. TIEDOSTO LUKITTU.
+
+– Mikä tiedosto? Basso kysyi.
+
+Mutta robotti ei vastannut. Se vain peruutti hiljaa varjoihin.
+
+Basso ja Poksi hiipivät portaat ylös kahdestaan. Ylhäällä oli ovi, ja se oli raollaan.
+
+He kyyristyivät vanhojen laatikoiden taakse ja kurkistivat raosta.
+
+Huoneen perältä aukesi parveke suoraan tehdashallin ylle. Parvekkeen kaiteen ääressä seisoi Pahvi. Se oli suurempi kuin Basso oli kuvitellut, ja sen kulmat olivat kurtussa kuin vanhassa kirjassa.
+
+Pahvi katsoi kaukoputkella alas tehtaaseen.
+
+– Taas ne riitelevät, se mutisi. – Kaikki haluavat eniten. Minulle, minulle ja nyt heti!
+
+Pahvi kurottui kohti seinää, ja taas kuului: NAAAAARSK! Nyt Basso näki, mistä ääni tuli. Pahvin vanhat, kuluneet kulmat narisivat joka kerta, kun se liikkui. Sitten Pahvi veti liidulla seinään viivan.
+
+Seinä oli täynnä viivoja. Ne oli piirretty nippuihin, neljä pystyviivaa ja yksi vino niiden poikki, ja ne kulkivat kolmena rivinä parvekkeen oviaukon vieressä.
+
+– Tukkimiehen kirjanpitoa, Poksi kuiskasi. – Mutta mitä se laskee?
+
+– Lasketaan, montako viivaa siinä on. Rivi kerrallaan! Basso kuiskasi lyhdyn suuntaan.
+
+[[LAPSEN VUORO: Tukkimiehen kirjanpito (P111). Pahvin seinässä on kolme riviä viiden nippuja: 10, 17 ja 23 viivaa. Lapsi laskee ensin ylimmän rivin, sitten keskimmäisen ja lopuksi koko seinän (50) ja valitsee luvun kolmesta. Apu: Poksi kuiskaa «Laske nipuittain: viisi, kymmenen…»]]
+
+– Viisikymmentä, Basso kuiskasi.
+
+Pahvi laski samaa itsekseen.
+
+– Viisikymmentä riitaa tässä joulukuussa. Ja joulua odotetaan vielä. Ha!
+
+Silloin pölyä lensi Poksin nenään.
+
+– A… a… ATSIIH!
+
+Pahvi kääntyi niin nopeasti, että huoneessa narahti.
+
+NAAAAARSK!
+
+– Kuka siellä?
+
+Basso ja Poksi syöksyivät portaat alas niin nopeasti, että melkein kaatuivat P1-ZZ4:n syliin. Ylhäällä ovi paiskautui kiinni.
+
+[[KOUKKU]]
+
+Miksi Pahvi vetää viivan aina, kun joku riitelee?
+
+Onko Poksi riita- vai pölyallergikko?
+
+Ja miten voi kääntyä niin nopeasti, että huoneessa narahtaa?
+
+*Avaa huominen luukku.*
+
+## 15. joulukuuta – Kuka sinä oikein olet?
+
+Seuraavana aamuna Basso ja Poksi istuivat portaiden alapäässä. Kumpikaan ei halunnut mennä ylös ensimmäisenä.
+
+Silloin ylhäällä ovi aukesi. NAAAAARSK!
+
+– Te kaksi siellä portaiden alla. Luuletteko, etten kuule aivastusta? Ylös. Nyt.
+
+Kun he pääsivät ylös, Pahvi istui jo vanhassa keinutuolissaan.
 
 Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.
 
-Se oli suurempi kuin Basso oli kuvitellut, ja sen kulmat olivat kurtussa kuin vanhassa kirjassa.
+Läheltä se näytti vielä vanhemmalta kuin parvekkeella. Sen kyljissä oli paikkoja, ja jokainen liike nostatti pölyä.
 
 Se näytti siltä, ettei ollut hymyillyt vuosiin.
 
-– Tulitteko tekin kysymään, olenko syönyt jonkun pizzan? Pahvi murahti.
+– Vakoilijoita. Tulitteko tekin kysymään, olenko vienyt jonkun pizzan? Pahvi murahti.
 
 Basso vilkaisi Poksia.
 
@@ -955,42 +1019,6 @@ Miksi Pahvi ajoi heidät pois?
 Ja mitä Pahvi tekee pizzapalalla, kun kukaan ei näe?
 
 *Avaa huominen luukku.*
-
-## 15. joulukuuta – Ensimmäinen sopimus
-
-Pahvi avasi suuren vanhan kirjan.
-
-– Kauan sitten me pizzalaatikot rakastimme pizzoja, mutta emme osanneet valmistaa niitä. Apinat puolestaan olivat taitavia rakentamaan koneita ja valmistamaan ruokaa.
-
-– Ja syömään! Basso lisäsi.
-
-– Erityisesti syömään, Pahvi myönsi.
-
-Pahvi kertoi, kuinka se oli lähestynyt apinoita ja ehdottanut sopimusta.
-
-Apinat rakentaisivat pizzatehtaan ja valmistaisivat laatikoiden toivomia pizzoja. Laatikot puolestaan jakaisivat valmistetuista pizzoista herkullisia paloja apinoille.
-
-Ensimmäiseen juhlaan valmistettiin kolme pizzaa. Jokainen leikattiin neljään osaan.
-
-Pöydässä istui kuusi ystävää.
-
-Kuinka monta palaa jokaiselle voitiin jakaa, jos kaikki saivat yhtä paljon?
-
-[[LAPSEN VUORO: Lapsi jakaa kolmen pizzan palat kuudelle ystävälle niin, että kaikki saavat yhtä paljon.]]
-
-Pahvi hymyili muistolle.
-
-– Meillä oli vain muutama pizza, mutta tuntui kuin meillä olisi ollut kaikkea.
-
-Basso katseli vanhaa valokuvaa.
-
-Siinä jokainen näytti onnelliselta.
-
-– Mitä sitten tapahtui?
-
-Pahvin kansi painui hieman alemmas.
-
-– Vuosien mittaan me aloimme laskea, kuka sai eniten. Ensin vähän, sitten yhä enemmän. Ja unohdimme, miksi olimme alun perin rakentaneet tehtaan. Niin tehdas kadotti sydämensä.
 
 ## 16. joulukuuta – Varastettu resepti
 

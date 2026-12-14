@@ -1487,6 +1487,17 @@ Marko 00.23 iPhone-kuvakaappauksella (luukku 13, kuuntelu kohdassa 0:18 / 1:05, 
 
 Tarkista 390×664 ja 360×640 sekä Markon iPhonen koko (kuvakaappaus 1170×2532). Koskee kaikkia luukkuja, ei vain luukkua 13.
 
+### P116 (14.12.2026 klo 6.50): luukku 14 auki väärin, kolme korjausta
+
+Marko 6.38 iPhonelta: luukun 14 otsikko oli yhä «Kuka sinä oikein olet?», seinäkuva puuttui (rikkinäisen kuvan merkki ja harmaat lankut) ja ohjeessa luki «Pahvi on vetänyt seinään viivan joka päivä». Koordinaattorin virhe: luukkujen 14–15 tekstiä ei ollut synkronoitu ennen avautumista, kuten P112 lupasi.
+
+Korjattu heti, koska luukku on auki:
+1. `kasikirjoitus.md` (ja v2): luukku 14 «Pahvi vetää viivoja» äänityksen mukaan; luukku 15 «Kuka sinä oikein olet?» on entinen luukku 14 uudella alulla (Pahvi kutsuu ylös). Entinen luukku 15 «Ensimmäinen sopimus» poistui (sen sisältö on Pahvin tarinassa luukussa 17, P109). `tarina.py`: OK, 24 luukkua, 26 lapsen vuoroa.
+2. **Seinäkuva:** `tehtavat.js` lisäsi `.webp`-päätteen nimeen, jonka `tarina.py` oli jo antanut päätteen kanssa, ja osoitteeksi tuli `luukku-14-seina.webp.webp`. Koordinaattori korjasi rivin (pääte lisätään vain, jos sitä ei ole). **Codelle:** tarkista, onko sama kaksoispääte muissa tehtävissä, jotka lukevat kuvan nimen `tarina.js`:stä.
+3. **Ohje** (`tehtavat.json`): «Pahvi vetää seinään viivan aina, kun joku riitelee.» Pahvi laskee riitoja, ei päiviä (P109).
+
+Luukut 16 ja 17 ovat `kasikirjoitus.md`:ssä vielä vanhoina («Varastettu resepti», «Joulupizzan oikea resepti»). Ne synkronoidaan lukukäsikirjoituksesta ennen 16.12.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).

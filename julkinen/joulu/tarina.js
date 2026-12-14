@@ -1130,7 +1130,7 @@ window.TARINA = {
   },
   {
    "paiva": 14,
-   "otsikko": "Kuka sinä oikein olet?",
+   "otsikko": "Pahvi vetää viivoja",
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-14.webp",
    "kuvaJalkeen": "luukku-14-jalkeen.webp",
@@ -1140,10 +1140,10 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Pahvi istui vanhassa keinutuolissa.</p><p>Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.</p><p>Se oli suurempi kuin Basso oli kuvitellut, ja sen kulmat olivat kurtussa kuin vanhassa kirjassa.</p><p>Se näytti siltä, ettei ollut hymyillyt vuosiin.</p><p>– Tulitteko tekin kysymään, olenko syönyt jonkun pizzan? Pahvi murahti.</p><p>Basso vilkaisi Poksia.</p><p>– Me tulimme kysymään joulupizzan reseptistä.</p><p>Poksi huomasi Pahvin kyljessä vanhan, haalistuneen punaisen jäljen.</p><p>– Reseptistä? Pahvi tuhahti. – Kaikki tulevat tänne vain hakemaan jotain itselleen.</p><p>Pahvi työnsi pöydälle vanhan pizzan, joka oli leikattu seitsemään palaan. Pöydän kulmassa oli myös pölyinen, tyhjä lautanen.</p><p>– Tässä on seitsemän palaa. Teitä on kaksi. Jakakaa ne. Sitten saatte mennä.</p><p>Pahvi tiesi, miten tässä kävisi. Kaikki riitelivät aina siitä, kuka sai eniten.</p>"
+     "html": "<p>P1-ZZ4 pysähtyi portaiden alapäähän. Sen valot vilkkuivat levottomasti.</p><p>– EN MENE YLÖS. TIEDOSTO LUKITTU.</p><p>– Mikä tiedosto? Basso kysyi.</p><p>Mutta robotti ei vastannut. Se vain peruutti hiljaa varjoihin.</p><p>Basso ja Poksi hiipivät portaat ylös kahdestaan. Ylhäällä oli ovi, ja se oli raollaan.</p><p>He kyyristyivät vanhojen laatikoiden taakse ja kurkistivat raosta.</p><p>Huoneen perältä aukesi parveke suoraan tehdashallin ylle. Parvekkeen kaiteen ääressä seisoi Pahvi. Se oli suurempi kuin Basso oli kuvitellut, ja sen kulmat olivat kurtussa kuin vanhassa kirjassa.</p><p>Pahvi katsoi kaukoputkella alas tehtaaseen.</p><p>– Taas ne riitelevät, se mutisi. – Kaikki haluavat eniten. Minulle, minulle ja nyt heti!</p><p>Pahvi kurottui kohti seinää, ja taas kuului: NAAAAARSK! Nyt Basso näki, mistä ääni tuli. Pahvin vanhat, kuluneet kulmat narisivat joka kerta, kun se liikkui. Sitten Pahvi veti liidulla seinään viivan.</p><p>Seinä oli täynnä viivoja. Ne oli piirretty nippuihin, neljä pystyviivaa ja yksi vino niiden poikki, ja ne kulkivat kolmena rivinä parvekkeen oviaukon vieressä.</p><p>– Tukkimiehen kirjanpitoa, Poksi kuiskasi. – Mutta mitä se laskee?</p><p>– Lasketaan, montako viivaa siinä on. Rivi kerrallaan! Basso kuiskasi lyhdyn suuntaan.</p>"
     },
     {
-     "ohje": "Pahvi on vetänyt seinään viivan joka päivä.",
+     "ohje": "Pahvi vetää seinään viivan aina, kun joku riitelee.",
      "seinakuva": "luukku-14-seina.webp",
      "x1": 6,
      "x2": 92,
@@ -1194,17 +1194,17 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Pahvi tuijotti omaa lautastaan. Siinä oli pizzaa.</p><p>– Mitä tämä on? Minä käskin jakaa kahdelle.</p><p>– Sinäkin olet täällä, Poksi sanoi.</p><p>– En tarvitse teidän pizzaanne, Pahvi tiuskaisi ja työnsi lautasen kauemmas.</p><p>Poksi otti esiin valokuvan, jonka P1-ZZ4 oli tulostanut.</p><p>– Tunnetko tämän laatikon?</p><p>Pahvi nappasi kuvan ja katsoi sitä pitkään.</p><p>– Ulos. Molemmat, Pahvi sanoi ja kääntyi selin.</p><p>Basso ja Poksi perääntyivät portaille. Juuri ennen kuin ovi narahti kiinni, Poksi näki raosta, että Pahvi veti lautasen takaisin luokseen. Se otti pizzapalan käsiinsä ja piteli sitä hetken, kuin olisi lämmitellyt sen äärellä.</p>"
+     "html": "<p>– Viisikymmentä, Basso kuiskasi.</p><p>Pahvi laski samaa itsekseen.</p><p>– Viisikymmentä riitaa tässä joulukuussa. Ja joulua odotetaan vielä. Ha!</p><p>Silloin pölyä lensi Poksin nenään.</p><p>– A… a… ATSIIH!</p><p>Pahvi kääntyi niin nopeasti, että huoneessa narahti.</p><p>NAAAAARSK!</p><p>– Kuka siellä?</p><p>Basso ja Poksi syöksyivät portaat alas niin nopeasti, että melkein kaatuivat P1-ZZ4:n syliin. Ylhäällä ovi paiskautui kiinni.</p>"
     },
     {
      "laji": "koukku",
-     "html": "<p>Kuka kuvan sydänlaatikko oikein on?</p><p>Miksi Pahvi ajoi heidät pois?</p><p>Ja mitä Pahvi tekee pizzapalalla, kun kukaan ei näe?</p><p><em>Avaa huominen luukku.</em></p>"
+     "html": "<p>Miksi Pahvi vetää viivan aina, kun joku riitelee?</p><p>Onko Poksi riita- vai pölyallergikko?</p><p>Ja miten voi kääntyä niin nopeasti, että huoneessa narahtaa?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
   {
    "paiva": 15,
-   "otsikko": "Ensimmäinen sopimus",
+   "otsikko": "Kuka sinä oikein olet?",
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-15.webp",
    "kuvaJalkeen": null,
@@ -1214,7 +1214,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Pahvi avasi suuren vanhan kirjan.</p><p>– Kauan sitten me pizzalaatikot rakastimme pizzoja, mutta emme osanneet valmistaa niitä. Apinat puolestaan olivat taitavia rakentamaan koneita ja valmistamaan ruokaa.</p><p>– Ja syömään! Basso lisäsi.</p><p>– Erityisesti syömään, Pahvi myönsi.</p><p>Pahvi kertoi, kuinka se oli lähestynyt apinoita ja ehdottanut sopimusta.</p><p>Apinat rakentaisivat pizzatehtaan ja valmistaisivat laatikoiden toivomia pizzoja. Laatikot puolestaan jakaisivat valmistetuista pizzoista herkullisia paloja apinoille.</p><p>Ensimmäiseen juhlaan valmistettiin kolme pizzaa. Jokainen leikattiin neljään osaan.</p><p>Pöydässä istui kuusi ystävää.</p><p>Kuinka monta palaa jokaiselle voitiin jakaa, jos kaikki saivat yhtä paljon?</p>"
+     "html": "<p>Seuraavana aamuna Basso ja Poksi istuivat portaiden alapäässä. Kumpikaan ei halunnut mennä ylös ensimmäisenä.</p><p>Silloin ylhäällä ovi aukesi. NAAAAARSK!</p><p>– Te kaksi siellä portaiden alla. Luuletteko, etten kuule aivastusta? Ylös. Nyt.</p><p>Kun he pääsivät ylös, Pahvi istui jo vanhassa keinutuolissaan.</p><p>Sen ympärillä oli piirustuksia, kirjoja, pieniä työkaluja ja pölyisiä pizzalapioita.</p><p>Läheltä se näytti vielä vanhemmalta kuin parvekkeella. Sen kyljissä oli paikkoja, ja jokainen liike nostatti pölyä.</p><p>Se näytti siltä, ettei ollut hymyillyt vuosiin.</p><p>– Vakoilijoita. Tulitteko tekin kysymään, olenko vienyt jonkun pizzan? Pahvi murahti.</p><p>Basso vilkaisi Poksia.</p><p>– Me tulimme kysymään joulupizzan reseptistä.</p><p>Poksi huomasi Pahvin kyljessä vanhan, haalistuneen punaisen jäljen.</p><p>– Reseptistä? Pahvi tuhahti. – Kaikki tulevat tänne vain hakemaan jotain itselleen.</p><p>Pahvi työnsi pöydälle vanhan pizzan, joka oli leikattu seitsemään palaan. Pöydän kulmassa oli myös pölyinen, tyhjä lautanen.</p><p>– Tässä on seitsemän palaa. Teitä on kaksi. Jakakaa ne. Sitten saatte mennä.</p><p>Pahvi tiesi, miten tässä kävisi. Kaikki riitelivät aina siitä, kuka sai eniten.</p>"
     },
     {
      "ohje": "Jaa palat ystäville.",
@@ -1240,7 +1240,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Pahvi hymyili muistolle.</p><p>– Meillä oli vain muutama pizza, mutta tuntui kuin meillä olisi ollut kaikkea.</p><p>Basso katseli vanhaa valokuvaa.</p><p>Siinä jokainen näytti onnelliselta.</p><p>– Mitä sitten tapahtui?</p><p>Pahvin kansi painui hieman alemmas.</p><p>– Vuosien mittaan me aloimme laskea, kuka sai eniten. Ensin vähän, sitten yhä enemmän. Ja unohdimme, miksi olimme alun perin rakentaneet tehtaan. Niin tehdas kadotti sydämensä.</p>"
+     "html": "<p>Pahvi tuijotti omaa lautastaan. Siinä oli pizzaa.</p><p>– Mitä tämä on? Minä käskin jakaa kahdelle.</p><p>– Sinäkin olet täällä, Poksi sanoi.</p><p>– En tarvitse teidän pizzaanne, Pahvi tiuskaisi ja työnsi lautasen kauemmas.</p><p>Poksi otti esiin valokuvan, jonka P1-ZZ4 oli tulostanut.</p><p>– Tunnetko tämän laatikon?</p><p>Pahvi nappasi kuvan ja katsoi sitä pitkään.</p><p>– Ulos. Molemmat, Pahvi sanoi ja kääntyi selin.</p><p>Basso ja Poksi perääntyivät portaille. Juuri ennen kuin ovi narahti kiinni, Poksi näki raosta, että Pahvi veti lautasen takaisin luokseen. Se otti pizzapalan käsiinsä ja piteli sitä hetken, kuin olisi lämmitellyt sen äärellä.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Kuka kuvan sydänlaatikko oikein on?</p><p>Miksi Pahvi ajoi heidät pois?</p><p>Ja mitä Pahvi tekee pizzapalalla, kun kukaan ei näe?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
