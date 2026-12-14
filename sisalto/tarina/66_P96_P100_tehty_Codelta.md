@@ -145,3 +145,47 @@ latausta) ja suhde vain ladatusta kuvasta. (2) Mutaatio ajettiin oletuskyselyll�
 koodi oli rikki. Mutaatiolle annettiin `PUHELIN`-kysely.
 
 Kokeet: joulukoe OK, ankkurit 258, P115 3/3.
+
+---
+
+## P116 — rikkinäinen kuva on nyt vartioitu (14.12.2026)
+
+Koordinaattori korjasi itse kaikki kolme kohtaa (`d27bf7a`). Codelle jäi kohta 2:
+*«tarkista, onko sama kaksoispääte muissa tehtävissä»*.
+
+**Vastaus: ei ole.** Mitattu kaikista `...kuva`-kentän lukupaikoista — muut käyttävät
+joko `'kuvat/' + o.x` (ei liitosta) tai kuviota `/\.webp$/.test(o.x) ? o.x : 'oletus.webp'`.
+Seinäkuva oli ainoa liittäjä.
+
+**Mutta pelkkä tarkistus ei estä seuraavaa, joten tehtiin vartija.** 🔴 Vika on luokkaa
+*«ei kaada mitään»*: osoite on kelvollinen merkkijono, mikään ei heitä, konsoli on tyhjä
+ja koe oli vihreä — ainoa oire on harmaa lauta lapsen ruudulla. Nyt kävely kuuntelee
+jokaisen kuvan `error`-tapahtuman (kaappausvaiheessa, koska `error` ei kupli) ja
+raportoi sen luukun, jossa kuva näytettiin.
+
+⚠️ **Ja vartija oli kolme kertaa väärässä, ennen kuin se oli oikein — jokainen kierros
+mitattu, ei päätelty:**
+
+| yritys | mitä mittaus sanoi |
+|---|---|
+| pyyhkäisy luukun kortista | mutaatio «luukun 4 nupin kuva» meni läpi: lisätehtävän kuvat ovat kortin ulkopuolella |
+| pyyhkäisy koko näytöstä | sama mutaatio meni yhä läpi: `complete && naturalWidth === 0` näkee vain kuvat, jotka ovat jo **ehtineet** epäonnistua |
+| kuuntelija + väite joka askeleella | **12 728 väitettä**: `tilattuKuva` (luukut 9, 16–19) korvaa puuttuvan kuvan «kuva tulossa» -merkillä, eli käsitelty virhe ei ole vika |
+
+**Ratkaiseva ero on, onko `<img>` yhä DOMissa virheen jälkeen:** käsitelty on poistettu,
+käsittelemätön jää harmaaksi merkiksi ruudulle. Ja koska kaappausvaihe ajaa **ennen**
+elementin omaa kuuntelijaa, tarkistus on tehtävä vasta seuraavalla askeleella.
+
+⚠️ **Neljäs virhe oli minun, ja se kaatoi koko itsetestin:** `var rikkiKuvat = []` muualla
+tiedostossa on **nostettu mutta arvo asetetaan vasta kun rivi ajetaan**, ja kävely alkaa
+ennen sitä → `undefined.length` → sivu ei kirjoittanut tulosta lainkaan («#koetulos
+puuttuu», 1,3 s). Kaatuminen näytti tasan samalta kuin aikakatkaisu. Alustus on nyt
+`window`-kentässä eli järjestyksestä riippumaton.
+
+📐 **Ja vartija löysi heti yhden vanhentuneen nimen:** luukun 16 valokuvatehtävän varanimi
+oli `luukku-14-aikaN.webp` — tehtävä siirtyi luukkuun 16 P113:ssa, mutta käsin kirjoitettu
+numero jäi. Kuvaa ei olisi koskaan ollut olemassa sillä nimellä. Varanimi luetaan nyt
+luukusta samalla säännöllä kuin `tarina.py` nimeää kuvan.
+
+Kokeet: joulukoe OK, ankkurit 260, P116 2/2.
+

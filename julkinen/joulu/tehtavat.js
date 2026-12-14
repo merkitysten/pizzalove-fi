@@ -6043,9 +6043,15 @@ TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
        olisi: tehtävä toimii sinä hetkenä kun kuva saapuu (sama kuvio kuin
        luukussa 9). Varakuva on tahallaan väärän näköinen, jotta puuttuva
        kuva ei näytä rikkinäiseltä koneistolta. */
+    /* ⚠️ LUUKUN NUMERO LUETAAN LUUKUSTA, EI KIRJOITETA KASIN. 📐 Tassa luki
+       `luukku-14-aika`, ja tehtava siirtyi P113:ssa luukkuun 16 — varanimi
+       jai osoittamaan vanhaan numeroon, jollaista kuvaa ei tule koskaan
+       olemaan. `tarina.py` nimeaa kuvan luukun mukaan, joten varanimen on
+       seurattava samaa saantoa. */
     var kentta = o['aika' + ika + 'kuva'] || '';
-    return 'kuvat/' + (/\.webp$/.test(kentta) ? kentta
-                       : 'luukku-14-aika' + ika + '.webp');
+    var nro = Number((luukku && luukku.paiva) || 0);
+    var vara = 'luukku-' + (nro < 10 ? '0' : '') + nro + '-aika' + ika + '.webp';
+    return 'kuvat/' + (/\.webp$/.test(kentta) ? kentta : vara);
   }
 
   var napit = kuvat.map(function (k) {

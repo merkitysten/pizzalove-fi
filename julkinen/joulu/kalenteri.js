@@ -4879,6 +4879,7 @@ function koeAjo() {
   var topsyMitattu = false;
   var kylttiJalkeenMitattu = false;
   var sulkuMitattu = false;
+
   /* Luukun 10 kattavuusliput (P87). ⚠️ Haara, jota ei kuljeta, näyttää
      tasan samalta kuin haara joka pitää — siksi jokainen näistä on
      asetettava käynnin aikana ja väitetään kävelyn lopussa. */
@@ -6014,6 +6015,59 @@ function koeAjo() {
        väite AJAA mekanismin itse: vaihtaa `src`:n kuten `naytaJalkeen`
        tekee, lukee tuloksen ja palauttaa kuvan. ⛔ Ei omaa jäljitelmää
        piilotuksesta — `load` ja `tarkistaKuva` ovat ne oikeat. */
+    /* 🔴 RIKKINAISEN KUVAN MERKKI ON VIKA, JOKA EI KAADA MITAAN (P116).
+       📐 Marko 14.12. klo 6.38: luukku 14 avautui harmaana, koska osoite oli
+       `luukku-14-seina.webp.webp` — `tarina.py` antaa `...kuva`-kentan jo
+       paatteen kanssa, ja tehtava liitti sen toiseen kertaan. Mikaan ei
+       kaatunut, konsoli oli tyhja, ja koe oli vihrea.
+       ⛔ EI PYYHKAISY VAAN KUUNTELIJA. 📐 Mitattu: `complete &&
+       naturalWidth === 0` nakee vain kuvat jotka ovat jo EHTINEET
+       epaonnistua, ja mutaatio «luukun 4 nupin kuva» meni siita lapi.
+       ⛔ `error` ei kupli → kaappausvaihe (`true`).
+       ⛔ ALUSTUS TAPAHTUU TASSA, EI MUUTTUJALOHKOSSA. 📐 Mitattu kahdesti:
+       `var`-rivi muualla on nostettu mutta ARVO asetetaan vasta kun rivi
+       ajetaan, ja kavely alkaa ennen sita → `undefined.length` kaatoi koko
+       itsetestin, joka ei kirjoittanut tulosta lainkaan («#koetulos
+       puuttuu», 1,3 s). `window`-kentta on jarjestyksesta riippumaton.
+       ⛔ Paatteeton nimi rajataan pois: se on P47:n kuvatilaus, jota EI OLE
+       VIELA OLEMASSA, ja `joulukoe` sanoo sen jo 🟡:lla. */
+    if (!window.koeRikkiKuvat) {
+      window.koeRikkiKuvat = [];
+      window.koeRikkiNahty = {};
+      document.addEventListener('error', function (ev) {
+        var im = ev && ev.target;
+        if (!im || im.tagName !== 'IMG') return;
+        var osoite = im.getAttribute('src') || '';
+        if (!osoite || osoite.indexOf('data:') === 0) return;
+        if (!/\.webp(\?|$)/.test(osoite)) return;
+        window.koeRikkiKuvat.push({ src: osoite, im: im });
+      }, true);
+    }
+    var rikkiKuvat = window.koeRikkiKuvat;
+    var rikkiNahty = window.koeRikkiNahty;
+
+    /* Vaite on tassa, jotta se nimeaa luukun jossa kuva naytettiin.
+       ⚠️ EPAONNISTUMINEN EI OLE SAMA KUIN RIKKINAINEN NAKYMA. 📐 Mitattu:
+       `tilattuKuva` (luukut 9, 16-19) KUUNTELEE virhetta ja korvaa kuvan
+       «kuva tulossa» -merkilla, eli P47:n tilaamaton kuva nayttaa oikealta
+       — ja ensimmainen versio tasta vaitteesta huusi siita 12 728 kertaa.
+       Ratkaiseva ero on, onko <img> YHA DOMissa virheen jalkeen: kasittelty
+       on poistettu, kasittelematta jaanyt jaa harmaaksi merkiksi ruudulle.
+       Kaappausvaihe ajaa ennen elementin omaa kuuntelijaa, joten tarkistus
+       on tehtava VASTA tassa, seuraavalla askeleella.
+       ⛔ Kerran per osoite (`rikkiNahty`): sama kuva piirtyy uudelleen joka
+       askeleella, ja vaitetulva kaatoi itsetestin kesken kavelyn. */
+    if (rikkiKuvat.length) {
+      var rikki = rikkiKuvat.slice();
+      rikkiKuvat.length = 0;
+      rikki.forEach(function (r) {
+        if (!r.im || !r.im.parentNode || rikkiNahty[r.src]) return;
+        rikkiNahty[r.src] = true;
+        vaite(false, 'luukku ' + paiva + ': kuva ei latautunut ('
+              + r.src + ')');
+      });
+    }
+
     /* ⚠️ TARINAKUVA NAYTETAAN KOKONAAN (P115, Marko 13.12. klo 00.23).
        📐 Mitta on SUHDE eika tyylisaanto: kuvat ovat 900 x 1350 eli 2:3,
        joten jos laatikon suhde eroaa siita, jotain on leikattu pois —

@@ -1714,6 +1714,22 @@ MUTAATIOT = [
      "  var RY = 14.5, RK = 85;",
      "  var RY = 0, RK = 85;"),
 
+    # ---- P116: rikkinainen kuva on vika ----
+    # ⚠️ TASMALLEEN SE VIKA JONKA MARKO NAKI: pääte liitetään nimeen, joka
+    #    kantaa sen jo (`tarina.py` antaa sen) → `.webp.webp` → harmaa
+    #    lauta. Mikaan muu vartija ei nay tata: osoite on kelvollinen
+    #    merkkijono, mikaan ei kaadu, konsoli on tyhja.
+    ('P116: seinakuvan nimeen liitetaan paate toiseen kertaan',
+     'tehtavat.js',
+     "  seina.src = 'kuvat/' + (/\\.webp$/.test(seinaNimi) ? seinaNimi : seinaNimi + '.webp');",
+     "  seina.src = 'kuvat/' + seinaNimi + '.webp';"),
+
+    # Sama luokka toisessa kohdassa: luukun 4 nupin kuva.
+    ('P116: luukun 4 nupin kuva osoittaa olemattomaan tiedostoon',
+     'tehtavat.js',
+     "  nuppi.src = 'kuvat/' + o.nuppikuva;",
+     "  nuppi.src = 'kuvat/' + o.nuppikuva + '.webp';"),
+
     # ---- P115: tarinakuva naytetaan kokonaan ----
     ('P115: paivakuva rajataan coverilla',
      'kalenteri.css',
