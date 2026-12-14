@@ -1528,6 +1528,12 @@ Korjattu heti, koska luukku on auki:
 
 **Codelle:** tarkista puhelimen kokoisella ruudulla, että luvut eivät peitä viivoja eivätkä mene lankun yli.
 
+### P119 (14.12.2026 klo 7.25): leima nostettu, jotta P116–P118 näkyvät puhelimissa
+
+Marko 7.19: «Minusta tuntuu, että ne sinun muutokset eivät menneet julkiseen kalenteriin.» Palvelimella oli jo uusi `tarina.js` (tarkistettu: otsikko «Pahvi vetää viivoja», «alimmassa rivissä», `lukuX`), mutta osoite oli sama `?v=2026121117`, joten puhelin käytti välimuistissa olevaa vanhaa versiota. Koordinaattori nosti `index.html`:n ja `varityskuvat.html`:n `tarina.js`- ja `tehtavat.js`-leimat arvoon **2026121407**. `kalenteri.js`/`.css`-leimoihin ei koskettu, koska niissä on Coden kesken oleva työ.
+
+**Opittu, pysyvä:** kun koordinaattori muuttaa `tarina.js`:ää tai `tehtavat.js`:ää, sama commit nostaa myös niiden `?v=`-leiman.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
