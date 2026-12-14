@@ -2641,6 +2641,42 @@ button,input,select,textarea{font-family:inherit}
    naapuri tekee saman asian, tassa viereinen LAUTANEN on eri lautanen,
    ja ruutunsa yli venynyt ala ottaisi palan vaarasta lautasesta. */
 .lautanen .kiila { width: 36px; height: 36px; }
+/* ⚠️ PALAN KOKO LAUTASEN LEVEYDESTA, EI PIKSELEINA (15.12.2026). 📐 Mitattu
+   375 px:n ruudulla: lautasen sisaltoa on ~68 px, joten kaksi 36 px:n palaa
+   ei mahtunut riviin — kolme palaa pinoutui allekkain ja venytti lautasen
+   soikeaksi (100 x 145 px). Kaksi riviin kun paloja on 1–4, kolme kun 5–7:
+   rivit mahtuvat aina neliöön. ⛔ Ala palauta kiintea leveytta. */
+.lautanen .kiila { width: min(36px, calc((100% - 6px) / 2)); height: auto; aspect-ratio: 1; }
+.lautanen[data-n="5"] .kiila, .lautanen[data-n="6"] .kiila,
+.lautanen[data-n="7"] .kiila { width: calc((100% - 8px) / 3); }
+/* ---- luukku 15: valitse, sitten kohde — tai veda (Marko 15.12.2026) ----
+   📐 Poydan pala oli pelkka 38 px:n kuva ilman omaa kohdetta. Nyt se on
+   nappi (44 px), joka valitaan; valittu pala nousee ja saa kultareunan.
+   ⚠️ `touch-action: none` VAIN paloille: muuten veto vierittaisi korttia.
+   `-webkit-touch-callout` estaa iOS:n pitkan painalluksen kuvavalikon. */
+.kiila-nappi { display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; background: none;
+  cursor: grab; touch-action: none; }
+.kiila-nappi:focus-visible { outline: 3px solid var(--kulta, #f6c862); outline-offset: 1px;
+  border-radius: 10px; }
+.poyta .kiila, .lautanen .kiila { touch-action: none; -webkit-user-select: none;
+  user-select: none; -webkit-touch-callout: none; }
+/* Lautasen pala on kuvaa: kohde on lautanen (≥ 80 px), ei yksittainen pala. */
+.lautanen .kiila { pointer-events: none; }
+.lautanen { touch-action: none; }
+.lautanen[data-n="0"] { touch-action: manipulation; }   /* tyhja lautanen: sormi saa vierittaa */
+.kiila--valittu { transform: translateY(-5px) scale(1.18);
+  filter: drop-shadow(0 0 3px rgba(246, 200, 98, 1)) drop-shadow(0 0 6px rgba(246, 200, 98, .9)); }
+.kiila--matkalla { opacity: .35; }
+.poyta--jako { min-height: 91px; align-content: flex-start; }
+.kiila--haamu { position: fixed; z-index: 9999; width: 52px; height: 52px;
+  transform: translate(-50%, -60%); pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
+/* Kun pala on valittu, kohteet sanovat sen reunallaan — ei tekstilla. */
+.lautanen--kohde { border-color: var(--kulta, #f6c862); border-style: solid; }
+.poyta--kohde { outline: 2px dashed var(--kulta, #f6c862); outline-offset: 2px;
+  border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .kiila--valittu { transform: none; } }
 /* ---------- luukku 15: nimetyt lautaset (P117 kohta 1) ---------- */
 /* Nimi on lautasen alla eika sen sisalla: sisalto tyhjennetaan joka
    piirrossa, ja nimi kuuluu paikkaan eika palojen joukkoon. */

@@ -5530,11 +5530,64 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
     var kuva = e('img', 'kiila');
     kuva.src = PALA_KUVA;
     kuva.alt = '';
+    kuva.draggable = false;   // muuten selaimen oma kuvaveto ohittaa omamme
     return kuva;
   }
 
-  var poyta = e('div', 'poyta');
+  /* ⚠️ VALITSE, SITTEN KOHDE — TAI VEDA (Marko 15.12.2026 klo 0.17).
+     *«Näitä pizzan paloja on vaikea saada lautasille jaettua. Myös
+     liu'uttaminen olisi hyvä keino. Jos se pala tulisi aktiiviseksi kun
+     sitä painaa ja sitten seuraava painallus määräisi minne se menee, niin
+     osumatarkkuus tulisi paremmaksi.»*
+     📐 Syy oli mitattavissa: lautasen TYHJA kohta lisasi ja PALA poisti.
+     Kun lautasella oli 2–3 palaa, ne peittivat lautasen lahes kokonaan,
+     joten melkein jokainen napautus poisti palan — kolmatta oli lahes
+     mahdoton saada. Nyt palan napautus EI KOSKAAN POISTA: se valitsee,
+     ja seuraava napautus (lautanen tai poyta, mihin kohtaan tahansa)
+     vie sen sinne. Sama siirto onnistuu vetamalla.
+     Lautasen palat ovat KUVAA (`pointer-events: none`): kohde on koko
+     lautanen, koska «valitse pala tasta lautasesta» on sama teko osui
+     sormi mihin palaan tahansa. ⛔ Ala palauta «pala poistaa» -saantoa. */
+  var valittu = null;          // null · -1 = poyta · lautasen nro
+  var estaKlikki = false;      // vedon jalkeinen klikkaus ei saa tehda toista siirtoa
+
+  function siirra(mista, minne) {
+    if (mista === minne) return false;
+    if (mista === -1) {
+      if (PALOJA - jaettuja() <= 0) return false;
+    } else if (jaetut[mista] <= 0) return false;
+    if (mista !== -1) jaetut[mista] -= 1;
+    if (minne !== -1) jaetut[minne] += 1;
+    return true;
+  }
+
+  function kohteeseen(minne) {
+    if (ohi || valittu === null) return false;
+    var mista = valittu;
+    valittu = null;
+    siirra(mista, minne);
+    piirra();
+    return true;
+  }
+
+  /* ⚠️ `poyta--jako` PITAA KORKEUDEN VAKIONA. 📐 Mitattu 15.12. 375 px:lla:
+     kun seitsemasta palasta lahti yksi, loput mahtuivat yhdelle riville ja
+     poyta madaltui 46 px — koko nakyma hyppasi, ja seuraava napautus osui
+     siihen kohtaan jossa pala OLI. */
+  var poyta = e('div', 'poyta poyta--jako');
   paikka.appendChild(poyta);
+  /* Poyta on kohde: valitun lautaspalan saa takaisin napauttamalla poytaa
+     mihin kohtaan tahansa. Poydan oma pala valitaan omalla napillaan. */
+  poyta.addEventListener('click', function (ev) {
+    if (ohi) return;
+    if (estaKlikki) { estaKlikki = false; return; }
+    var nappi = ev.target && ev.target.closest && ev.target.closest('.kiila-nappi');
+    if (valittu !== null && valittu !== -1) { kohteeseen(-1); return; }
+    if (!nappi) { valittu = null; piirra(); return; }
+    valittu = (valittu === -1) ? null : -1;
+    piirra();
+  });
+
   var lautasrivi = e('div', 'lautaset sailyta');
   paikka.appendChild(lautasrivi);
 
@@ -5543,21 +5596,27 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
     var kehys = e('div', 'lautaspaikka');
     var n = e('button', 'lautanen');
     n.type = 'button';
+    n.setAttribute('data-lautanen', String(nro));
     if (tiedot.polyinen) n.classList.add('lautanen--polyinen');
-    /* ⚠️ LISÄÄMINEN JA POISTAMINEN OVAT ERI KOHTA, EIVÄT SAMA NAPAUTUS.
-       Ensimmäinen versio poisti palan aina kun lautasella oli jo jotain,
-       ja silloin lautanen EI VOINUT KOSKAAN SAADA KAHTA PALAA — eli
-       tehtävää ei voinut ratkaista lainkaan. Nyt lautasen tyhjä osa
-       lisää ja PALA itse ottaa pois: lapsi napauttaa sitä mitä haluaa
-       siirtää. */
     n.addEventListener('click', function (ev) {
       if (ohi) return;
-      var osuiPalaan = ev.target && ev.target.closest
-        && ev.target.closest('.kiila');
-      if (osuiPalaan && jaetut[nro] > 0) { jaetut[nro] -= 1; piirra(); return; }
-      if (jaettuja() >= PALOJA) { piirra(); return; }
-      jaetut[nro] += 1;
-      piirra();
+      if (estaKlikki) { estaKlikki = false; return; }
+      /* Valinta odottaa kohdetta: koko lautanen on kohde, myos sen palat. */
+      if (valittu !== null) {
+        if (valittu === nro) { valittu = null; piirra(); return; }
+        kohteeseen(nro);
+        return;
+      }
+      /* Ilman valintaa lautanen VALITSEE oman palansa. ⛔ Ei pikatieta
+         «lautasen napautus tuo palan poydalta»: silloin toinen napautus
+         samaan lautaseen valitsisikin sen palan, ja seuraava napautus
+         siirtaisi sen pois — lapsi luulisi antavansa ja ottaisikin. */
+      if (jaetut[nro] > 0) { valittu = nro; piirra(); return; }
+      kerro(palaute, o.vastaukset.ensinPala || o.vastaukset.alku || '');
+    });
+    /* Veto lautaselta: pala lahtee siita lautasesta, jota painetaan. */
+    n.addEventListener('pointerdown', function (ev) {
+      if (jaetut[nro] > 0) vetoAlkaa(ev, nro);
     });
     lautaset.push(n);
     kehys.appendChild(n);
@@ -5566,6 +5625,56 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
        ensimmaisesta napautuksesta. */
     if (tiedot.nimi) kehys.appendChild(e('span', 'lautaspaikka__nimi', tiedot.nimi));
     lautasrivi.appendChild(kehys);
+  });
+
+  /* ---- VETO: pala sormen alla, pudotus sinne minne sormi nousee ----
+     Alle 8 px:n liike on napautus, joka hoidetaan klikkauksena (valinta).
+     ⚠️ `touch-action: none` vain paloille (CSS), jotta kortti vierii yha
+     kaikkialta muualta. */
+  var veto = null;
+  function vetoAlkaa(ev, mista) {
+    if (ohi || ev.button > 0) return;
+    veto = { mista: mista, x: ev.clientX, y: ev.clientY, haamu: null,
+             id: ev.pointerId, lahde: ev.target };
+  }
+  function vetoLiikkuu(ev) {
+    if (!veto || ev.pointerId !== veto.id) return;
+    var dx = ev.clientX - veto.x, dy = ev.clientY - veto.y;
+    if (!veto.haamu) {
+      if (dx * dx + dy * dy < 64) return;
+      veto.haamu = kiilakuva();
+      veto.haamu.classList.add('kiila--haamu');
+      document.body.appendChild(veto.haamu);
+      if (veto.lahde && veto.lahde.classList) veto.lahde.classList.add('kiila--matkalla');
+    }
+    ev.preventDefault();
+    veto.haamu.style.left = ev.clientX + 'px';
+    veto.haamu.style.top = ev.clientY + 'px';
+  }
+  function vetoPaattyy(ev) {
+    if (!veto || ev.pointerId !== veto.id) return;
+    var v = veto;
+    veto = null;
+    if (!v.haamu) return;              // napautus: klikkaus hoitaa
+    v.haamu.remove();
+    estaKlikki = true;
+    setTimeout(function () { estaKlikki = false; }, 0);
+    var alla = document.elementFromPoint(ev.clientX, ev.clientY);
+    var lautanen = alla && alla.closest && alla.closest('.lautanen');
+    var minne = null;
+    if (lautanen && lautaset.indexOf(lautanen) >= 0) minne = lautaset.indexOf(lautanen);
+    else if (alla && alla.closest && alla.closest('.poyta') === poyta) minne = -1;
+    valittu = null;
+    if (minne !== null) siirra(v.mista, minne);
+    piirra();
+  }
+  document.addEventListener('pointermove', vetoLiikkuu, { passive: false });
+  document.addEventListener('pointerup', vetoPaattyy);
+  document.addEventListener('pointercancel', function (ev) {
+    if (!veto || ev.pointerId !== veto.id) return;
+    if (veto.haamu) veto.haamu.remove();
+    veto = null;
+    piirra();
   });
 
   function jaettuja() {
@@ -5585,13 +5694,34 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
     /* Pöydällä olevat palat: ne, joita ei ole vielä jaettu. */
     poyta.innerHTML = '';
     var jaljella = PALOJA - jaettuja();
-    for (var i = 0; i < jaljella; i++) poyta.appendChild(kiilakuva());
+    if (valittu === -1 && jaljella <= 0) valittu = null;
+    if (valittu !== null && valittu >= 0 && jaetut[valittu] <= 0) valittu = null;
+    for (var i = 0; i < jaljella; i++) {
+      var pn = e('button', 'kiila-nappi');
+      pn.type = 'button';
+      pn.setAttribute('aria-label', o.sanat.pala || 'Pizzan pala');
+      var pk = kiilakuva();
+      /* Valittuna nakyy YKSI pala: se joka lahtee seuraavalla napautuksella. */
+      var tamaValittu = valittu === -1 && i === jaljella - 1;
+      if (tamaValittu) pk.classList.add('kiila--valittu');
+      pn.setAttribute('aria-pressed', tamaValittu ? 'true' : 'false');
+      pn.appendChild(pk);
+      pn.addEventListener('pointerdown', function (ev) { vetoAlkaa(ev, -1); });
+      poyta.appendChild(pn);
+    }
     poyta.setAttribute('aria-label', jaljella
       ? o.sanat.poydalla : o.sanat.poytaTyhja);
+    poyta.classList.toggle('poyta--kohde', valittu !== null && valittu !== -1);
 
     lautaset.forEach(function (n, nro) {
       n.innerHTML = '';
-      for (var k = 0; k < jaetut[nro]; k++) n.appendChild(kiilakuva());
+      for (var k = 0; k < jaetut[nro]; k++) {
+        var lk = kiilakuva();
+        if (valittu === nro && k === jaetut[nro] - 1) lk.classList.add('kiila--valittu');
+        n.appendChild(lk);
+      }
+      n.classList.toggle('lautanen--kohde', valittu !== null && valittu !== nro);
+      n.setAttribute('data-n', String(jaetut[nro]));   // palan koko CSS:ssa
       n.setAttribute('aria-label', (o.sanat.lautanen || '{N}')
         .replace('{nimi}', LAUTASET[nro].nimi || '')
         .replace('{N}', String(jaetut[nro])));
@@ -5623,7 +5753,11 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
       return;
     }
     ohi = true;
-    lautaset.forEach(function (n) { n.disabled = true; });
+    valittu = null;
+    lautaset.forEach(function (n) { n.disabled = true; n.classList.remove('lautanen--kohde'); });
+    Array.prototype.forEach.call(poyta.querySelectorAll('button'), function (b) { b.disabled = true; });
+    document.removeEventListener('pointermove', vetoLiikkuu);
+    document.removeEventListener('pointerup', vetoPaattyy);
     kerro(palaute, o.vastaukset.valmis, true);
     /* ⛔ Ei `apu()`-kutsua: `apu` on APURIOLIO (taytteet, toive(), ...), ei
        takaisinkutsu — ja kutsuttuna se kaataisi tehtavan. Vihje ei

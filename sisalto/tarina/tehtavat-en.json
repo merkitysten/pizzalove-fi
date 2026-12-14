@@ -836,12 +836,16 @@
    "fi": "{nimi}: {N} palaa",
    "en": ""
   },
+  "luukut.15.0.sanat.pala": {
+   "fi": "Pizzan pala",
+   "en": ""
+  },
   "luukut.15.0.vastaukset.alku": {
-   "fi": "Napauta lautasta, niin se saa palan.",
+   "fi": "Napauta palaa ja sitten lautasta. Voit myös vetää palan sormella.",
    "en": ""
   },
   "luukut.15.0.vastaukset.kesken": {
-   "fi": "Napauta palaa lautasella, jos haluat ottaa sen pois.",
+   "fi": "Voit siirtää palaa: napauta sitä ja sitten uutta paikkaa.",
    "en": ""
   },
   "luukut.15.0.vastaukset.eriSuuret": {

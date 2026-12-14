@@ -814,11 +814,13 @@
         "sanat": {
           "poydalla": "Pöydällä on paloja",
           "poytaTyhja": "Pöytä on tyhjä",
-          "lautanen": "{nimi}: {N} palaa"
+          "lautanen": "{nimi}: {N} palaa",
+            "pala": "Pizzan pala"
         },
         "vastaukset": {
-          "alku": "Napauta lautasta, niin se saa palan.",
-          "kesken": "Napauta palaa lautasella, jos haluat ottaa sen pois.",
+          "alku": "Napauta palaa ja sitten lautasta. Voit myös vetää palan sormella.",
+          "kesken": "Voit siirtää palaa: napauta sitä ja sitten uutta paikkaa.",
+          "ensinPala": "Napauta ensin palaa.",
           "eriSuuret": "Basso ja Poksi eivät saaneet yhtä monta.",
           "apu": "Poksi: «Kuka muu täällä on?»",
           "valmis": ""

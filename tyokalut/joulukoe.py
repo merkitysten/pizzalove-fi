@@ -1826,6 +1826,45 @@ MUTAATIOT = [
      "  }",
      'PUHELIN'),
 
+    # ---- Luukku 15: valitse, sitten kohde — tai veda (Marko 15.12.2026) ----
+    # 📐 Vanhassa saannossa palan napautus poisti sen, ja 2–3 palaa peitti
+    #    lautasen: kolmatta palaa ei saanut juuri millaan.
+    ('L15 (Marko 15.12.): palan napautus lautasella poistaa taas',
+     'tehtavat.js',
+     "      if (jaetut[nro] > 0) { valittu = nro; piirra(); return; }",
+     "      if (jaetut[nro] > 0) { jaetut[nro] -= 1; piirra(); return; }"),
+    ('L15 (Marko 15.12.): tyhja lautanen tuo palan ilman valintaa (kaksi merkitysta yhdelle napautukselle)',
+     'tehtavat.js',
+     "      kerro(palaute, o.vastaukset.ensinPala || o.vastaukset.alku || '');",
+     "      siirra(-1, nro); piirra();"),
+    ('L15 (Marko 15.12.): valittu pala ei liiku napautettuun lautaseen',
+     'tehtavat.js',
+     "        kohteeseen(nro);\n        return;",
+     "        valittu = null; piirra();\n        return;"),
+    ('L15 (Marko 15.12.): valittu pala ei erotu',
+     'tehtavat.js',
+     "      if (tamaValittu) pk.classList.add('kiila--valittu');",
+     ""),
+    ('L15 (Marko 15.12.): poyta madaltuu kun pala lahtee',
+     'kalenteri.css',
+     ".poyta--jako { min-height: 91px; align-content: flex-start; }",
+     "",
+     'PUHELIN'),
+    ('L15: palan koko ei seuraa palamaaraa (lautanen venyy soikeaksi)',
+     'tehtavat.js',
+     "      n.setAttribute('data-n', String(jaetut[nro]));   // palan koko CSS:ssa",
+     "",
+     'PUHELIN'),
+    ('L15: palat kiintean kokoisia lautasella (lautanen venyy soikeaksi)',
+     'kalenteri.css',
+     ".lautanen .kiila { width: min(36px, calc((100% - 6px) / 2)); height: auto; aspect-ratio: 1; }",
+     "",
+     'PUHELIN'),
+    ('L15 (Marko 15.12.): palaa ei voi vetaa',
+     'tehtavat.js',
+     "    if (ohi || ev.button > 0) return;\n    veto = {",
+     "    return;\n    veto = {"),
+
     # ---- P117 kohta 1: luukku 15 on seitseman palan jako ----
     # ⚠️ Tasaisuus VAIN tasattavilta: jos sita vaaditaan kaikilta, seitseman
     #    palaa ei mene kolmelle lautaselle ja tehtava on ratkaisematon.
@@ -3040,10 +3079,16 @@ MUTAATIOT = [
      "    var kuva = svg('svg', { viewBox: '0 0 100 100', class: 'kiila' });"),
 
     # P62 kohta 9 kaikille luukuille: kosketuskohde on 36 px.
-    ('luukun 15 pala lautasella kutistuu alle 36 px:n',
+    # 15.12.2026: lautasen pala on KUVAA ja kohde on lautanen. Jos pala
+    # muuttuu taas napattavaksi, sen pienuus (5–7 palaa: ~21 px) on vika.
+    ('luukun 15 pala lautasella muuttuu taas pieneksi kosketuskohteeksi',
      'kalenteri.css',
-     '.lautanen .kiila { width: 36px; height: 36px; }',
-     '.lautanen .kiila { width: 30px; height: 30px; }'),
+     '.lautanen .kiila { pointer-events: none; }',
+     ''),
+    ('luukun 15 poydan pala kutistuu alle 36 px:n',
+     'kalenteri.css',
+     '.kiila-nappi {',
+     '.kiila-nappi { width: 28px !important; height: 28px !important; min-width: 0 !important; min-height: 0 !important;'),
 
     # Kalenterin eniten napautettu kontrolli. Kaksi eri mutaatiota:
     # ala kutistuu (vaite a) ja ala kasvaa naapurin paalle (vaite b).

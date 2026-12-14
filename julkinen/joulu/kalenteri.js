@@ -5906,13 +5906,19 @@ function koeAjo() {
        (`ev.target.closest('.kiila')`): lisataanko pala vai otetaanko se
        pois. Sormen kannalta pala on siis kosketuskohde, vaikka DOM sanoo
        muuta — ja juuri siksi se jai ensin mittaamatta, ja mutaatio meni
-       lapi. ⛔ Ala kavenna tata takaisin pelkkiin nappeihin. */
+       lapi. ⛔ Ala kavenna tata takaisin pelkkiin nappeihin.
+       ⚠️ 15.12.2026 (Marko: «vaikea saada lautasille»): lautasen pala on nyt
+       KUVAA (`pointer-events: none`), ja kohde on koko lautanen — sormi ei
+       osu palaan vaan lautaseen. Siksi mitataan se mihin sormi OSUU:
+       elementti jonka `pointer-events` on `none` ei ole kosketuskohde, ja
+       sen pienuus ei haittaa. Pala joka on taas napattava mitataan yha. */
     Array.prototype.slice
       .call(sisus.querySelectorAll('.vuoro button, .vuoro [role="slider"], '
                                    + '.vuoro .lautanen .kiila'))
       .forEach(function (x) {
         if (x.getAttribute('data-koe-kosketus')) return;
         if (x.disabled || !x.offsetParent) return;
+        if (getComputedStyle(x).pointerEvents === 'none') return;
         var kr = x.getBoundingClientRect();
         if (!kr.width) return;
         x.setAttribute('data-koe-kosketus', '1');
@@ -7034,13 +7040,46 @@ function koeAjo() {
       var polyinen15 = sisus.querySelector('.lautanen--polyinen');
       var pal15 = sisus.querySelector('.palaute');
       var vaihe15 = nyky.lautasVaihe || 0;
-      /* Palat pois lautaselta: PALAN napautus ottaa sen pois. */
+      /* Palat pois lautaselta: VALITSE pala, sitten poyta (Marko 15.12.).
+         ⛔ Palan napautus ei enaa poista — se valitsee. */
+      var poyta15 = sisus.querySelector('.poyta');
+      /* 📐 15.12.: 375 px:lla kolme palaa pinoutui allekkain ja venytti
+         lautasen soikeaksi (100 x 145). Lautanen on pyorea kaikilla maarilla. */
+      var pyorea15 = function (i, hetki) {
+        var r = lautaset15[i].getBoundingClientRect();
+        vaite(Math.abs(r.height - r.width) <= 2,
+              'luukku ' + paiva + ': lautanen venyi soikeaksi ' + hetki + ' ('
+              + Math.round(r.width) + ' x ' + Math.round(r.height) + ' px, '
+              + lautasella15(i) + ' palaa)');
+      };
+      var klikkaa15 = function (el) {
+        el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      };
+      /* Anna pala poydalta lautaselle: valitse pala, sitten lautanen.
+         ⛔ Ei `lautaset15[i].click()` yksin: tyhja lautanen ilman valintaa
+         ei tee mitaan (Marko 15.12. — jokainen napautus on yksikasitteinen). */
+      var anna15 = function (i) {
+        var pk = poyta15.querySelector('.kiila-nappi');
+        if (!pk) return;
+        klikkaa15(pk);
+        klikkaa15(lautaset15[i]);
+      };
       var tyhjenna15 = function (i) {
         for (var k = 0; k < 12; k++) {
           var kiila = lautaset15[i].querySelector('.kiila');
           if (!kiila) break;
-          kiila.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          klikkaa15(kiila);
+          klikkaa15(poyta15);
         }
+      };
+      var keski15 = function (el) {
+        var r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      };
+      var osoitin15 = function (el, tyyppi, piste) {
+        el.dispatchEvent(new PointerEvent(tyyppi, { bubbles: true, cancelable: true,
+          pointerId: 15, pointerType: 'touch', isPrimary: true, button: 0,
+          clientX: piste.x, clientY: piste.y }));
       };
 
       if (vaihe15 === 0) {
@@ -7064,8 +7103,14 @@ function koeAjo() {
         var t15 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '');
         vaite(!/\d/.test(t15),
               'luukku ' + paiva + ': vuorossa n\u00e4kyy luku, jonka lapsi laskee itse: ' + t15);
+        /* Tyhja lautanen ilman valittua palaa ei tee mitaan — se pyytaa
+           valitsemaan palan. ⛔ Ei pikatieta: yksi napautus, yksi merkitys. */
+        klikkaa15(lautaset15[0]);
+        vaite(lautasella15(0) === 0 && poydalla15() === 7,
+              'luukku ' + paiva + ': tyhj\u00e4 lautanen otti palan ilman valintaa ('
+              + lautasella15(0) + ' / ' + poydalla15() + ')');
         nyky.lautasVaihe = 1;
-        lautaset15[0].click();
+        anna15(0);
         tehty = true;
       }
       else if (vaihe15 === 1) {
@@ -7075,12 +7120,12 @@ function koeAjo() {
         /* ⚠️ T\u00c4M\u00c4 V\u00c4ITE L\u00d6YSI OIKEAN VIAN: kun poisto oli lautasen
            napautus, lautanen ei voinut koskaan saada KAHTA palaa, eli
            teht\u00e4v\u00e4\u00e4 ei voinut ratkaista. */
-        lautaset15[0].click();
+        anna15(0);
         vaite(lautasella15(0) === 2,
               'luukku ' + paiva + ': lautanen ei voi saada kahta palaa ('
               + lautasella15(0) + ')');
         nyky.lautasVaihe = 2;
-        for (var i15 = 0; i15 < 10; i15++) lautaset15[0].click();   // tahallaan ep\u00e4tasan
+        for (var i15 = 0; i15 < 10; i15++) anna15(0);   // tahallaan ep\u00e4tasan
         tehty = true;
       }
       else if (vaihe15 === 2) {
@@ -7101,6 +7146,7 @@ function koeAjo() {
            palaa; luukun 15 muututtua (P117) se ei enaa laukennut, ja
            mutaatio «lautanen venyy sisallon mukaan» meni koko sarjassa
            lapi. Saanto ei muuttunut — mittauskohta muuttui. */
+        pyorea15(0, 'kun kaikki palat ovat yhdell\u00e4 lautasella');
         var rivi15 = sisus.querySelector('.lautaset');
         var kortti15 = sisus.querySelector('.vuoro');
         if (rivi15 && kortti15) {
@@ -7119,12 +7165,79 @@ function koeAjo() {
       else if (vaihe15 === 3) {
         vaite(poydalla15() === 7,
               'luukku ' + paiva + ': palat eiv\u00e4t palanneet p\u00f6yd\u00e4lle (' + poydalla15() + ')');
+        /* ---- VALITSE, SITTEN KOHDE (Marko 15.12.2026) ----
+           📐 Vanhassa saannossa palan napautus poisti sen, ja 2–3 palaa
+           peitti lautasen: kolmatta palaa ei saanut juuri millaan. */
+        var poytanappi15 = poyta15.querySelector('.kiila-nappi');
+        vaite(!!poytanappi15,
+              'luukku ' + paiva + ': p\u00f6yd\u00e4n pala ei ole nappi, jota voi napauttaa (Marko 15.12.)');
+        if (poytanappi15) {
+          var poytaK15 = poyta15.getBoundingClientRect().height;
+          klikkaa15(poytanappi15);
+          vaite(sisus.querySelectorAll('.kiila--valittu').length === 1
+                && poydalla15() === 7,
+                'luukku ' + paiva + ': p\u00f6yd\u00e4n palan napautus ei valinnut palaa '
+                + '(valittuja ' + sisus.querySelectorAll('.kiila--valittu').length
+                + ', p\u00f6yd\u00e4ll\u00e4 ' + poydalla15() + ')');
+          klikkaa15(lautaset15[1]);
+          vaite(lautasella15(1) === 1 && poydalla15() === 6
+                && !sisus.querySelector('.kiila--valittu'),
+                'luukku ' + paiva + ': valittu pala ei siirtynyt napautettuun lautaseen ('
+                + lautasella15(1) + ' / ' + poydalla15() + ')');
+          /* 📐 15.12.: kun palojen maara putosi rivirajan alle, poyta madaltui
+             46 px ja koko nakyma hyppasi kesken jakamisen. Mitataan vasta
+             KOLMELLA jaljella, jotta jokainen riviraja on ylitetty (7 ja 6
+             palaa mahtuvat kokeen leveyksilla samaan maaraan riveja). */
+          for (var m15 = 0; m15 < 3; m15++) anna15(2);
+          vaite(poydalla15() === 3
+                && Math.abs(poyta15.getBoundingClientRect().height - poytaK15) < 1,
+                'luukku ' + paiva + ': p\u00f6yt\u00e4 muutti korkeuttaan palojen l\u00e4hdetty\u00e4 ('
+                + Math.round(poytaK15) + ' \u2192 '
+                + Math.round(poyta15.getBoundingClientRect().height) + ' px, p\u00f6yd\u00e4ll\u00e4 '
+                + poydalla15() + ') \u2014 n\u00e4kym\u00e4 hypp\u00e4\u00e4');
+          tyhjenna15(2);
+          /* Pala lautasella: napautus VALITSEE, ei poista. */
+          klikkaa15(lautaset15[1].querySelector('.kiila'));
+          vaite(lautasella15(1) === 1 && !!lautaset15[1].querySelector('.kiila--valittu'),
+                'luukku ' + paiva + ': palan napautus lautasella poisti palan tai ei valinnut '
+                + 'sit\u00e4 (' + lautasella15(1) + ')');
+          klikkaa15(lautaset15[0]);
+          vaite(lautasella15(0) === 1 && lautasella15(1) === 0,
+                'luukku ' + paiva + ': pala ei siirtynyt lautaselta toiselle ('
+                + lautasella15(0) + '/' + lautasella15(1) + ')');
+          tyhjenna15(0);
+          vaite(poydalla15() === 7,
+                'luukku ' + paiva + ': valittu pala ei palannut p\u00f6yd\u00e4lle ('
+                + poydalla15() + ')');
+          /* ---- VETO: pala p\u00f6yd\u00e4lt\u00e4 Poksin lautaselle ----
+             Seuraava vaihe tarkistaa: vedon jalkeinen klikkauksen esto
+             vapautuu vasta ajastimella, joten jatko on omassa vaiheessaan. */
+          sisus.querySelector('.lautaset').scrollIntoView({ block: 'center' });
+          var veto15 = poyta15.querySelector('.kiila-nappi');
+          var a15 = keski15(veto15), b15 = keski15(lautaset15[1]);
+          osoitin15(veto15, 'pointerdown', a15);
+          osoitin15(document, 'pointermove', { x: (a15.x + b15.x) / 2, y: (a15.y + b15.y) / 2 });
+          osoitin15(document, 'pointermove', b15);
+          osoitin15(document, 'pointerup', b15);
+          nyky.lautasVaihe = 31;
+          tehty = true;
+        }
+        else { nyky.lautasVaihe = 31; tehty = true; }
+      }
+      else if (vaihe15 === 31) {
+        vaite(lautasella15(1) === 1 && poydalla15() === 6,
+              'luukku ' + paiva + ': vet\u00e4m\u00e4ll\u00e4 pala ei siirtynyt lautaselle ('
+              + lautasella15(1) + ' / p\u00f6yd\u00e4ll\u00e4 ' + poydalla15() + ')');
+        vaite(!document.querySelector('.kiila--haamu'),
+              'luukku ' + paiva + ': vedon haamukuva j\u00e4i ruudulle');
+        tyhjenna15(1);
         /* Tasan kummallekin, yksi jaa poydalle — tama on se hetki. */
         nyky.lautasVaihe = 4;
-        for (var j15 = 0; j15 < 3; j15++) { lautaset15[0].click(); lautaset15[1].click(); }
+        for (var j15 = 0; j15 < 3; j15++) { anna15(0); anna15(1); }
         tehty = true;
       }
       else if (vaihe15 === 4) {
+        pyorea15(0, 'kolmella palalla');
         vaite(lautasella15(0) === 3 && lautasella15(1) === 3 && poydalla15() === 1,
               'luukku ' + paiva + ': tasainen jako ei j\u00e4tt\u00e4nyt yht\u00e4 palaa p\u00f6yd\u00e4lle ('
               + lautasella15(0) + '/' + lautasella15(1) + ', p\u00f6yd\u00e4ll\u00e4 '
@@ -7136,7 +7249,8 @@ function koeAjo() {
               'luukku ' + paiva + ': Pahvin lautanen ei hehku, vaikka jako on tasan '
               + 'ja yksi pala j\u00e4i p\u00f6yd\u00e4lle');
         nyky.lautasVaihe = 5;
-        polyinen15.click();
+        klikkaa15(poyta15.querySelector(".kiila-nappi") || poyta15);
+        klikkaa15(polyinen15);
         tehty = true;
       }
       else {

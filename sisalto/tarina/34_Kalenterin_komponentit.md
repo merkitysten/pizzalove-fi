@@ -74,6 +74,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 | luokka | tyyli | mistä syntyy |
 |---|---|---|
+| `.kiila-nappi` | `background: none` · `border: 0` · `padding: 0` · `width: 44px` · `height: 44px` | tehtavat.js |
 | `.kuuntele` | `background: transparent` · `color: #f6c862` · `border: 2px solid #d9a441` · `border-radius: 999px` · `font-size: 16px` · `font-weight: 700` · `line-height: 1.2` · `padding: 12px 22px` · `min-height: 50px` | kalenteri.js |
 | `.kuuntele--soi` | `background: rgba(246,200,98,.22)` · `border-color: #f6c862` | — |
 | `.lista__nappi` | `background: rgba(255,255,255,.07)` · `color: #fff` · `border: 1px solid rgba(255,255,255,.22)` · `border-radius: 9px` · `font-size: 13px` · `font-weight: 700` · `line-height: 1` · `padding: 6px 10px` | kalenteri.js |
@@ -141,5 +142,8 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ## 6 · Poikkeamat säännöistä
 
-Ei poikkeamia.
+⚠️ 2 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
+
+- `.lautanen` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `.lautanen .kiila` on määritelty 3 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 
