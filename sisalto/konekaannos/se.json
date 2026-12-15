@@ -224,5 +224,705 @@
   "ristiin_otsikko": "Boahtte: Pizza Love® beavdespeallu",
   "ristiin_teksti": "Seamma pizzamáilbmi speallofielas: ráhkat pizzaboksaid buoremus pizzaid ja čoagge vuosttažin 10 iešguđetlágan bihtá. Golbma vuogi speallat, maiddái ovttasbarggus.",
   "ristiin_saannot": "Beavdespealu njuolggadusat"
+ },
+ "lauta": {
+  "saannot": {
+   "title": "Pizza Love® lávdespeallu – njuolggadusat",
+   "h1": "Pizza Love® lávdespeallu",
+   "alaotsikko": "Suovvaladdi suohtas bearašspeallu – ráhkisvuođas pizzii",
+   "ingressi": "Ráhkat pizzalihtiid buoremus pizzaid ja čoakke vuosttažin 10 iešguđetlágan bihtá. Nu vuoittát!",
+   "tiedot": [
+    "2–4 speallára",
+    "6+",
+    "3 vuogi speallat",
+    "10–20 min dahje eanet"
+   ],
+   "iskulause": "JUOHKE PIZZA LOHKKOJUVVO",
+   "qr_teksti": "Njuolggadusat ja<br>videot neahtas",
+   "videot": "Eanet dieđut ja videot čujuhusas",
+   "oikeudet": "Pizza Love® ja Merkitysten® leat Merkitysten Oy registrerejuvvon gávpemearkkat. Buot vuoigatvuođat várrejuvvon.",
+   "tarina_otsikko": "Spealu muitalus",
+   "tarina": "Pizzalihtiin lea álo leamaš váibmobávččas váttisvuohta: dat ráhkistit pizzaid, muhto eai máhte ieža daid ráhkadit! Čeahpes apat gulle váttisvuođa birra. Go maiddái sii ráhkistit pizzaid – iežaset láhkai – de sii evttohedje álkis čovdosa: pizzafabrihka, mas njammanmašiidna fievrrida deavdimiid ja doaibmá bálggaid pumpemiin. Okta unna eaktu: ahte lihtit juogadit ráhkaduvvon pizzaid suovvaladdi njálgga bihtáid apaiguin. Soahpamuš šattai, ja nu apat huksejedje pizzafabrihka, mas juohke pizza lohkkojuvvo. Muhto várut: mihkkege ii guorut du boksa juo ánssášuvvon bihtáin jođáneappot go du iežat gurgadeaddji čoavji…",
+   "osat_otsikko": "Spealu oasit",
+   "sisalto": "Speallolávdi · 10 deavdima (55 boalu) · 10 deattu · Merkitysten®-dearpa · 42 pizzakoartta · 33 apakoartta · 4 boksa · rávvagat · tárrabláđđi",
+   "osat": [
+    {
+     "otsikko": "Boksat ja bihtát",
+     "kuva": "boite-pleine",
+     "html": "Juohke spealláris lea spealu álggus guorus boksa, masa son čoaggá bihtáid. Bihtát čoggojuvvojit go ráhkaduvvojit pizzat."
+    },
+    {
+     "otsikko": "Deavdimat",
+     "kuva": "tours",
+     "html": "Spealus leat 55 ivdnás deavdinboalu, mat dahket spealu 10 iešguđet deavdima. Seamma ivnnat deavdimat gieđahallojuvvojit álo ovttas, <b>ja nu daid lohku dahká dan deavdima árvvu.</b> It nappo sáhte váldit dušše ovtta ruškes guopparboalu, muhto buot guopparboalut sirdojuvvojit seamma áigge."
+    },
+    {
+     "otsikko": "Vurkkodat ja linjá",
+     "kuva": null,
+     "html": "Deavdimat leat álo iežaset sajis, juogo vurkkodagas dahje linjás. Dušše linjá deavdimiiguin sáhttá ráhkadit pizzaid. Nummirat oidnojit deavdima sajis vurkkodagas ja boksa bihtáin."
+    },
+    {
+     "otsikko": "Pizzakoarttat",
+     "kuva": null,
+     "html": "Spealus leat 42 iešguđetlágan pizzakoartta. Pizzain lea okta, guokte, golbma dahje njeallje deavdima. Juohke pizza árvu lea 1–10."
+    },
+    {
+     "otsikko": "Apakoarttat",
+     "kuva": null,
+     "html": "Apakoarttat buktet speallui soaittáhagaid, muitalusaid ja suovvaladdi dovdduid, ja koarttat ovddidit speallariid matemáhtalaš jurddašeami. Apakoarta váldojuvvo vuoru loahpas, jus speallár lea lihkostuvvan ráhkadit ovtta dahje eanet pizzaid iežas vuorus."
+    },
+    {
+     "otsikko": "Apavákta ja deattut",
+     "kuva": null,
+     "html": "Speallolávddi gaskkas apavákta ja 10 vilges deaddoboalu veahkehit sirdit deavdimiid vurkkodaga ja linjá gaskka. <b>Daid ii leat bággu geavahit.</b>"
+    }
+   ],
+   "taytteet_otsikko": "10 deavdima ja daid árvvut",
+   "taytteet": [
+    "oliivva",
+    "tomáhtta",
+    "ananas",
+    "blávuostá",
+    "reahka",
+    "aubergiidna",
+    "rucola",
+    "guoppar",
+    "skiŋka",
+    "guolli"
+   ],
+   "leima_torni": "TORNNA<br>=<br>LOHKU",
+   "leima_lapsille": "MÁNÁIDE",
+   "ennen_otsikko": "Ovdal vuosttaš spealu",
+   "ennen": [
+    "Boksaid ráhkkaneapmi: bija jorba guovttebealat tárraid merkejuvvon sajiide boksa siskkobeallái ja gidde boksa čavgadit.",
+    "Bija 1–10-tárraid vilges deaddoboaluide.",
+    "Bija deavdintárraid deavdinboaluide ivnni mielde.",
+    "Fuomáš: spealus lea okta vilges várreboallu. Dasa liimejuvvo vilges tárra."
+   ],
+   "ennen_video": "Videot čájehit, mo dat dahkkojuvvo (QR-kodu bajábealde).",
+   "valmistelut_otsikko": "Spealu ráhkkaneapmi",
+   "valmistelut": [
+    "Bija juohke ivnni boaluid tornnan iežaset sadjái vurkkodahkii.",
+    "Juohkehaš váldá boksa ja guorusmahttá dan. Bija buot bihtáid čoahkkái álkis olámuddui.",
+    "Seagut pizzakoarttaid ja bija 4 speallolávdái govvabealli bajás. Eará koarttat báhcet báhkkan beavddi ala.",
+    "Seagut apakoarttaid ja bija daid báhkkan beavddi ala."
+   ],
+   "vuoro_otsikko": "Vuoru johtu",
+   "vuoro": "Speallár, gii maŋimuččat borai pizza, álgá bálkestit dearpa. Daga vuorustat lávkkiid 1–3 ortnegis, ja dasto vuorru molsašuvvá. Vuorru manná diimmu jođu mielde.",
+   "vaiheet": [
+    "Dearpa bálkesteapmi ja boaluid sirdin",
+    "Pizza ráhkadeapmi",
+    "Apakoartta váldin"
+   ],
+   "perusmuoto": "Dát leat vuođđospealu njuolggadusat. Nealgon apat ja Čiegus pizzat rievdadit dušše moadde njuolggadusa (siidu 4).",
+   "siirto_otsikko": "1. Dearpa bálkesteapmi ja boaluid sirdin",
+   "siirto": "Bálkes dearpa. <b>Dearpa mearrida, man ollu linjá deavdimiid árvu lassána sirdima áigge.</b> Deavdimat sirdojuvvojit vurkkodaga ja linjá gaskka álo olles tornna hávil, ja sirdima sáhttá dahkat golmma iešguđet láhkai. Ovdamearkkain dearpa čájeha logu golbma.",
+   "tavat": [
+    {
+     "kirjain": "A",
+     "otsikko": "Vuođđosirdin – ”seamma stuoris go”",
+     "html": "Buvtte linjái deavdima, mii vástida dearpa logu.",
+     "kuvat": [
+      "deplacement-a"
+     ],
+     "kuvateksti": [
+      "Ananas (3) linjái: 3 = 3."
+     ]
+    },
+    {
+     "kirjain": "B",
+     "otsikko": "Submisirdin – ”lasihit uhca deavdimiid”",
+     "html": "Buvtte vurkkodagas deavdimiid, main lea unnit árvu go dearpa lohku, dassážii go olgeš symbála alde lea riekta mearri deavdimiid.",
+     "kuvat": [
+      "deplacement-b"
+     ],
+     "kuvateksti": [
+      "Oliivva (1) ja tomáhtta (2) linjái: 3 = 1 + 2."
+     ]
+    },
+    {
+     "kirjain": "C",
+     "otsikko": "Erohussirdin – ”geahpedit deavdimiid”",
+     "html": "Buvtte vurkkodagas deavdimiid, main lea stuorát árvu go dearpa lohku, ja geahpet linjás deavdima, man árvu lea seamma go erohus.",
+     "kuvat": [
+      "deplacement-c1",
+      "deplacement-c2",
+      "deplacement-c3"
+     ],
+     "kuvateksti": [
+      "Reahka (5) lea beare ollu: 3 < 5.",
+      "Linjá tomáhtta (2) deattuid ala: 3 + 2 = 5.",
+      "Reahka linjái, tomáhtta vurkkodahkii: 3 = 5 − 2."
+     ]
+    }
+   ],
+   "huomautukset_otsikko": "Fuomášumit",
+   "huomautukset": [
+    "Vuođđosirdimii (A) <b>ii sáhte ovttastit</b> eará sirdinvugiid.",
+    "Erohussirdimis (C) sáhtát geahpedit linjás dušše <b>ovtta</b> deavdima.",
+    "Submisirdima (B) ja erohussirdima (C) sáhttá ovttastit. Ovdamearka, go dearpa čájeha 3: tomáhtta (2) ja rucola (7) linjái, aubergiidna (6) vurkkodahkii. 3 = (2 + 7) − 6"
+   ],
+   "vinkki_otsikko": "Rávva",
+   "vinkki": "Go geahpedat linjás deavdima, mas lea stuorra árvu, sáhtát buktit vurkkodagas eanet uhca deavdimiid.",
+   "ei_siirtoa_otsikko": "Ii sirdin?",
+   "ei_siirtoa": "Jus it gávnna sirdima, earát sáhttet veahkehit. Jus muhtun gávdná sirdima, de dat dahkkojuvvo. Jus ii oktage gávnna, de du vuorru nohká: sirdima haga ii ráhkaduvvo pizza.",
+   "vaaka_otsikko": "Apavákta",
+   "vaaka": "Vákta čájeha sirdima deattuiguin ja tornnaiguin. Dat veahkeha máná ipmirdit sirdima.",
+   "vaaka_valmistelu": "Ovdal spealu: bija deattuid nummirortnegii (1, 2, 3…) apavávtta gurut bellii.",
+   "kirjaset": {
+    "singes": {
+     "title": "Nealgon apat – Pizza Love® lávdespeallu – spealu rávvagat",
+     "h1": "Nealgon apat",
+     "alaotsikko": "Pizza Love® lávdespeallu · ovttasbargospeallu",
+     "ingressi": "Speallet ovttas ja deavdet oktasaš boksa 10 iešguđetlágan bihtáin: dat lea álkimus vuohki álgit speallat Pizza Love!",
+     "tiedot": [
+      "1–4 speallára",
+      "4-jahkásaččas ollesolbmuin",
+      "ovttasbargospeallu",
+      "sullii 10 min"
+     ],
+     "tarina": "Pizzalihtiin lea álo leamaš váibmobávččas váttisvuohta: dat ráhkistit pizzaid, muhto eai máhte ieža daid ráhkadit! Čeahpes apat gulle váttisvuođa birra ja evttohedje álkis čovdosa: pizzafabrihka, mas njammanmašiidna fievrrida deavdimiid ja doaibmá bálggaid pumpemiin. Okta unna eaktu: ahte lihtit juogadit pizzaid suovvaladdi njálgga bihtáid apaiguin. Din bargu lea ráhkadit lihtiid buoremus pizzaid ja ánssášit bihtáid iežadet oktasaš boksii. Muhto nealgumin vuordit lea váttis: dii borrabehtet buot bihtáidet dakkaviđe, go ođđa bihtát eai boađe boksii. Dievvet go din čoavjjit vai báhcábehtet nelgii? Dat lea din bargguin gitta…",
+     "osat": [
+      {
+       "otsikko": "Okta oktasaš boksa",
+       "kuva": "boite-pleine",
+       "html": "Speallariin lea spealu álggus okta oktasaš guorus boksa, masa speallárat čoggot bihtáid. Bihtát čoggojuvvojit go ráhkaduvvojit pizzat. Speallu vuitojuvvo, go boksa deavdojuvvo 10 iešguđetlágan bihtáin."
+      },
+      {
+       "otsikko": "Deavdimat",
+       "kuva": "tours",
+       "html": "Spealus leat 55 ivdnás deavdinboalu, mat dahket spealu 10 iešguđet deavdima. Seamma ivnnat deavdimat gieđahallojuvvojit álo ovttas, <b>ja nu daid lohku dahká dan deavdima árvvu.</b> It nappo sáhte váldit dušše ovtta ruškes guopparboalu, muhto buot guopparboalut sirdojuvvojit seamma áigge."
+      },
+      {
+       "otsikko": "Vurkkodat ja linjá",
+       "kuva": null,
+       "html": "Deavdimat leat álo iežaset sajis, juogo vurkkodagas dahje linjás. Dušše linjá deavdimiiguin sáhttá ráhkadit pizzaid. Nummirat oidnojit deavdima sajis vurkkodagas ja boksa bihtáin."
+      },
+      {
+       "otsikko": "Pizzakoarttat",
+       "kuva": null,
+       "html": "Spealus geavahuvvojit 10 ovtta deavdima pizzakoartta. Pizza árvu lea dan deavdima árvu: 1–10."
+      },
+      {
+       "otsikko": "Apakoarttat",
+       "kuva": null,
+       "html": "Apakoarttat eai geavahuvvo Nealgon apat -spealluvuogis."
+      },
+      {
+       "otsikko": "Apavákta ja deattut",
+       "kuva": null,
+       "html": "Speallolávddi gaskkas apavákta ja 10 vilges deaddoboalu veahkehit sirdit deavdimiid vurkkodaga ja linjá gaskka. <b>Daid ii leat bággu geavahit.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Bija deavdimiid iežaset sajiide speallolávddi vurkkodahkii.",
+      "Speallárat váldet oktasaš boksa ja guorusmahttet dan bihtáin. Bidjet bihtáid ovtta sadjái, gos dat leat álkit olámuttos.",
+      "Nealgon apat -speallu speallojuvvo ovtta deavdima pizzaiguin. Ohcet 10 ovtta deavdima pizzakoartta ja seaguhehket daid. Bidjet njeallje speallolávdái pizzabealli bajás; eará koarttat báhcet báhkkan.",
+      "Apakoarttat eai geavahuvvo."
+     ],
+     "vuoro": "Speallár, gii maŋimuččat borai pizza, álgá bálkestit dearpa. Speallárat bálkestit dearpa vuorus ja geahččalit ovttas ráhkadit pizzaid. Dasto dearpabálkesteaddji molsašuvvá. Bálkestanvuorru manná diimmu jođu mielde.",
+     "vaiheet": [
+      "Dearpa bálkesteapmi ja boaluid sirdin",
+      "Pizza ráhkadeapmi"
+     ],
+     "perusmuoto": "",
+     "ei_siirtoa": "Jus it gávnna sirdima, earát sáhttet veahkehit. Jus muhtun gávdná sirdima, de dat dahkkojuvvo. Jus ii oktage gávnna, de vuorru nohká.",
+     "pizza_otsikko": "2. Pizza ráhkadeapmi",
+     "pizza_vaiheet": [
+      "<b>Geavahehket deavdima</b>: bidjet dan pizza ala.",
+      "<b>Ánssášehket bihtá</b>: bidjet deavdima mielde bihtá iežadet oktasaš boksii.",
+      "<b>Máhcahehket geavahuvvon deavdima vurkkodahkii</b> dakkaviđe.",
+      "<b>Váldet báhkas ođđa pizza</b>: ráhkaduvvon pizza váldojuvvo eret spealus ja dan sadjái váldojuvvo ođđa. Sáhttibehtet ráhkadit dan dakkaviđe, jus linjás lea dasa heivvolaš deavdin."
+     ],
+     "pizza_saannot": [
+      "Sáhttibehtet ráhkadit vuorus máŋga pizza, jus linjás leat doarvái deavdimat daidda.",
+      "Deavdima sáhttá geavahit vuorus dušše <b>ovtta pizzii</b>."
+     ],
+     "sydan_otsikko": "Guollepizza (10)",
+     "sydan": "Guollepizza árvu lea 10: das oažžu ovtta lassebihtá, maid ieš vállje. Dovddát dan dán symbolas.",
+     "esimerkki": "Linjás leat skiŋka ja oliivva: sáhttibehtet ráhkadit skiŋkapizza.",
+     "esimerkki_palat": [
+      [
+       9
+      ]
+     ],
+     "ei_pizzaa": "Speallu nohká, go boksa dievvá dahje go ehpet lihkostuva ráhkadit pizza vuoru áigge."
+    },
+    "secretes": {
+     "title": "Čiegus pizzat – Pizza Love® lávdespeallu – spealu rávvagat",
+     "h1": "Čiegus pizzat",
+     "alaotsikko": "Pizza Love® lávdespeallu · gelddolaš ja strategalaš",
+     "ingressi": "Čiegus pizzat lea gelddolaš ja strategalaš vuohki speallat Pizza Love, go earát eai dieđe, maid pizzaid don áiggut ráhkadit. Deavdde iežat boksa vuosttažin 10 iešguđetlágan bihtáin, de vuoittát!",
+     "tiedot": [
+      "2–4 speallára",
+      "8+",
+      "gelddolaš ja strategalaš",
+      "20 min dahje eanet"
+     ],
+     "osat": [
+      {
+       "otsikko": "Boksat ja bihtát",
+       "kuva": "boite-pleine",
+       "html": "Juohke spealláris lea spealu álggus guorus boksa, masa speallár čoaggá bihtáid. Bihtát čoggojuvvojit go ráhkaduvvojit pizzat. Speallár, gii vuosttažin deavdá boksas 10 iešguđetlágan bihtáin, vuoitá."
+      },
+      {
+       "otsikko": "Deavdimat",
+       "kuva": "tours",
+       "html": "Spealus leat 55 ivdnás deavdinboalu, mat dahket spealu 10 iešguđet deavdima. Seamma ivnnat deavdimat gieđahallojuvvojit álo ovttas, <b>ja nu daid lohku dahká dan deavdima árvvu.</b> It nappo sáhte váldit dušše ovtta ruškes guopparboalu, muhto buot guopparboalut sirdojuvvojit seamma áigge."
+      },
+      {
+       "otsikko": "Vurkkodat ja linjá",
+       "kuva": null,
+       "html": "Deavdimat leat álo iežaset sajis, juogo vurkkodagas dahje linjás. Dušše linjá deavdimiiguin sáhttá ráhkadit pizzaid. Nummirat oidnojit deavdima sajis vurkkodagas ja boksa bihtáin."
+      },
+      {
+       "otsikko": "Pizzakoarttat",
+       "kuva": null,
+       "html": "Spealus leat 42 iešguđetlágan pizzakoartta. Pizzain lea okta, guokte, golbma dahje njeallje deavdima. Juohke pizza árvu lea 1–10. Dasa lassin juohkehaččas leat gieđas guokte čiegus pizza."
+      },
+      {
+       "otsikko": "Apakoarttat",
+       "kuva": null,
+       "html": "Apakoarttat buktet speallui soaittáhagaid, muitalusaid ja suovvaladdi dovdduid, ja koarttat ovddidit speallariid matemáhtalaš jurddašeami. Apakoarta váldojuvvo, jus leat ráhkadan vuoru álggus unnimusat ovtta pizza."
+      },
+      {
+       "otsikko": "Apavákta ja deattut",
+       "kuva": null,
+       "html": "Speallolávddi gaskkas apavákta ja 10 vilges deaddoboalu veahkehit sirdit deavdimiid vurkkodaga ja linjá gaskka. <b>Daid ii leat bággu geavahit.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Bija deavdimiid iežaset sajiide speallolávddi vurkkodahkii.",
+      "Juohke speallár váldá iežas boksa ja guorusmahttá dan bihtáin. Bidjet bihtáid ovtta sadjái, gos dat leat álkit olámuttos.",
+      "Seagut buot pizzakoarttaid. Bija njeallje koartta speallolávdái pizzabealli bajás ja atte juohke speallárii guokte čiegus pizza. Speallár oažžu ieš geahččat iežas čiegus pizzaid, muhto daid ii gánnát earáide čájehit. Eará koarttat báhcet báhkkan beavddi ala.",
+      "Seagut apakoarttaid ja bija daid báhkkan beavddi ala."
+     ],
+     "vuoro": "Speallár, gii maŋimuččat borai pizza, álgá bálkestit dearpa. Daga vuorustat lávkkiid 1–3 ortnegis, ja dasto vuorru molsašuvvá. Vuorru manná diimmu jođu mielde.",
+     "vaiheet": [
+      "Pizza ráhkadeapmi",
+      "Apakoartta váldin",
+      "Dearpa bálkesteapmi ja boaluid sirdin"
+     ],
+     "perusmuoto": "Čiegus pizzat -spealluvuogis pizzat ráhkaduvvojit dakkaviđe vuoru álggus.",
+     "pizza_otsikko": "1. Pizza ráhkadeapmi",
+     "pizza": "Ráhkat vuorustat álggus pizzaid linjá deavdimiiguin: speallolávddi pizzaid dahje iežat čiegus pizzaid.",
+     "pizza_vaiheet": [
+      "<b>Geavat deavdimiid</b>: bija dárbbašlaš deavdimiid pizzaid ala.",
+      "<b>Ánssáš bihtáid boksii</b>: ánssášat iežat boksii bihtáid, mat vástidit du ráhkadan pizza deavdimiid. Jus dus juo leat boksasat okta dahje eanet dan pizza deavdimiin, it oaččo daid bihtáid.",
+      "<b>Máhcat geavahuvvon deavdimiid vurkkodahkii</b> dakkaviđe.",
+      "<b>Válde báhkas ođđa pizza</b>: váldde ráhkaduvvon pizzaid eret spealus ja válde ođđa pizzaid speallolávdái dahje gihtii. Sáhtát ráhkadit daid dakkaviđe, jus linjás leat daidda heivvolaš deavdimat."
+     ],
+     "ei_pizzaa": "Jus it ráhkat vuorustat álggus ovttage pizza, bálkes dearpa ja sirdde deavdimiid linjái. Dasto vuorru manná čuovvovaš speallárii.",
+     "apina_otsikko": "2. Apakoartta váldin",
+     "apina": "Jus ráhkadit unnimusat ovtta pizza, válde apakoartta ja daga dan mielde. Apakoartta váldima maŋŋá it sáhte seamma vuorus ráhkadit ođđa pizzaid. Koarttat čilgejuvvojit siiddus 5.",
+     "siirto_otsikko": "3. Dearpa bálkesteapmi ja boaluid sirdin",
+     "siirto": "Loahpat vuorustat bálkestemiin dearpa. <b>Linjá árvu lassána dearpa logu mielde.</b> Dan dihte sirdde deavdimiid vurkkodaga ja linjá gaskka, álo olles tornna hávil. Sirdima sáhttá dahkat golmma láhkai. Ovdamearkkain dearpa čájeha 3.",
+     "kaikille": "Speallu šaddá álkibun, go apakoarttat guđđojuvvojit eret. Sáhttibehtet vel hutkat iežadet njuolggadusaid.",
+     "kortit_ingressi": "Jus ráhkadit vuorustat álggus unnimusat ovtta pizza, válde apakoartta. Oza koartta nummira ja daga dan mielde.",
+     "kortit_yleista": "Koarta, man sáhttá seastit, gullá dan speallárii, gii dan válddii."
+    }
+   },
+   "vaaka_vaiheet": [
+    "Dearpa mearrida, man ollu linjá árvu lassána.",
+    "Guođe apavávtta gurut bellii nu ollu deattuid go dearpa čájeha. Bija báhcán deattuid eret dassážii go du vuorru nohká.",
+    "Ráhkat guokte seamma alu tornna, go buvttát deavdimiid váktii (A, B dahje C). Gurut bellii buktojuvvojit deavdimat dušše erohussirdimis (C).",
+    "Doalvvo olgeš beali deavdimiid linjái ja gurut beali deavdimiid vurkkodahkii.",
+    "Bija deattuid ruovttoluotta iežaset sadjái."
+   ],
+   "pizza_otsikko": "2. Pizza ráhkadeapmi",
+   "pizza": "Pizzat ráhkaduvvojit álo linjá deavdimiiguin.",
+   "pizza_vaiheet": [
+    "<b>Geavat deavdimiid</b>: bija dárbbašlaš deavdimiid pizzaid ala.",
+    "<b>Ánssáš bihtáid boksii</b>: ánssášat iežat boksii bihtáid, mat vástidit du ráhkadan pizza deavdimiid. Jus dus juo leat boksasat okta dahje eanet dan pizza deavdimiin, it oaččo daid bihtáid.",
+    "<b>Máhcat geavahuvvon deavdimiid vurkkodahkii</b> dakkaviđe.",
+    "<b>Válde báhkas ođđa pizza</b>: ráhkaduvvon pizza váldojuvvo eret spealus ja dan sadjái váldojuvvo ođđa. Sáhtát ráhkadit dan dakkaviđe, jus linjás leat dasa heivvolaš deavdimat."
+   ],
+   "pizza_saannot": [
+    "Sáhtát ráhkadit máŋga pizza, jus linjás leat doarvái deavdimat buot daidda.",
+    "Seamma deavdima sáhttá geavahit vuorus dušše <b>ovtta pizza</b> ráhkadeapmái."
+   ],
+   "esimerkki_otsikko": "Ovdamearka",
+   "esimerkki": "Dán ovdamearkkas sáhtát linjá deavdimiiguin ráhkadit guokte pizza: skiŋkapizza ja oliivva-ananas-reahkapizza.",
+   "sydan_otsikko": "Váibmopizza",
+   "sydan": "Váibmopizza deavdimiid oktiibuot árvu lea 10. Go ráhkadat dakkár pizza, de oaččut boksasat ovtta lassebihtá, maid ieš válljet! Dovddát váibmopizzaid dán symbolas:",
+   "ei_pizzaa": "Jus it ráhkat vuorustat ovttage pizza, de vuorru nohká ja manná čuovvovaš speallárii. Dalle apakoarta ii váldojuvvo.",
+   "apina_otsikko": "3. Apakoartta váldin",
+   "apina": "Jus lihkostuvat ráhkadit ovtta dahje eanet pizzaid, válde vuoru loahpas ovtta apakoartta ja daga dan rávvaga mielde. Koarttat ja daidda gullevaš rávvagat leat nummirastojuvvon: čilgehusat leat siiddus 5.",
+   "erityis_otsikko": "Erenoamáš dilálašvuođat linjás",
+   "erityis": "Gelddolašvuohta lassána, go linjá lea measta dievva. Dalle lea vára, ahte dagat biebmoduššadeami — dahje buoremus dáhpáhusas lágidat pizzafeastta!",
+   "havikki_otsikko": "Biebmoduššadeapmi – linjás váldojuvvojit deavdimat eret",
+   "havikki": "Biebmoduššadeapmi dáhpáhuvvá, jus bálkestat dearpain stuorát logu go vurkkodaga deavdimiid oktiibuot árvu. Dalle linjái ii lasihuvvo oktage deavdin, muhto linjás sirdojuvvojit deavdimat vurkkodahkii dearpa logu mielde.",
+   "havikki_lista": [
+    "Deavdimat váldojuvvojit eret sirdimiiguin A, B ja C.",
+    "Massát boksastat daid bihtáid, mat vástidit deavdimiid, maid váldet linjás eret.",
+    "Jus dus eai leat dat bihtát boksasat, de it masse daid."
+   ],
+   "juhla_otsikko": "Pizzafeasta – oaččut ođđa vuoru",
+   "juhla": "Jus iežat bálkestemiin deavdát linjá, de lágiduvvo pizzafeasta! Speallár, gii lágidii pizzafeastta, nappo gii bálkestii dearpa, oažžu speallat ođđa vuoru dakkaviđe iežas vuoru maŋŋá.",
+   "valinnaiset_otsikko": "Válljenvejolaš njuolggadusat",
+   "kaikille_otsikko": "Pizza Love heive buohkaide",
+   "kaikille": "Go speallá ovtta ja guovtti deavdima pizzaiguin, Pizza Love heive speallat ovttas juo 4–5-jahkásaš mánáiguin. Speallu sáhttá maiddái álkiduvvot, go apakoarttat guđđojuvvojit eret. Spealu mekanihkka dahká vejolažžan maiddái hutkat iežas njuolggadusaid.",
+   "hoyry_otsikko": "Lassehoahppu – bihtáid lonuheapmi",
+   "hoyry": "Lasit speallui taktihka ja johtilvuođa. Vuorustat álggus, ovdal dearpa bálkesteami, sáhtát lonuhit boksa bihtáid bihtáide, mat dus váilot: go lasihat bihtáid árvvuid oktii, sáhtát lonuhit bihtáid, main lea oktiibuot seamma árvu. Addojuvvon bihtát biddjojuvvojit eará bihtáid bálddalassii. Váldet lassehoahpu atnui, go vuođđospeallu lea oahpis.",
+   "hoyry_esimerkit": [
+    {
+     "lasku": "1 + 9 = 10",
+     "teksti": "Oliivva ja skiŋka guollái."
+    },
+    {
+     "lasku": "9 = 4 + 5",
+     "teksti": "Skiŋka blávuostái ja reahkii."
+    }
+   ],
+   "muodot_otsikko": "Guokte eará vuogi speallat",
+   "muodot_ingressi": "Dearpa bálkesteapmi, deavdimiid sirdin ja pizza ráhkadeapmi dahkkojuvvojit nu go vuođđospealus. Dás lea dat, mii rievdá.",
+   "apinat": {
+    "nimi": "Nealgon apat",
+    "kuvaus": "Ovttasbargospeallu · 4-jahkásaččas ollesolbmuin · sullii 10 min · maiddái okto",
+    "ingressi": "Álkimus vuohki álgit. Speallabehtet ovttas ja deavdibehtet oktasaš boksa. Muhto nealgon apaide lea váttis vuordit: jus ođđa bihtát eai boađe, de dat borret buot!",
+    "osat": [
+     {
+      "otsikko": "Spealu ráhkkaneapmi",
+      "html": "<ul class=\"lista\"><li>Okta oktasaš boksa buohkaide.</li><li>Váldet 10 ovtta deavdima pizzakoartta, seaguhehket daid ja bidjet 4 speallolávdái. Eará koarttat leat báhkka.</li><li>Apakoarttat eai geavahuvvo.</li></ul>"
+     },
+     {
+      "otsikko": "Vuorru",
+      "html": "<p>Okta speallár bálkesta dearpa ja sirde deavdimiid. Ráhkadehpet pizzaid ovttas ja bidjabehtet bihtáid oktasaš boksii. Guollepizzas (10) oažžu ovtta lassebihtá, maid ieš vállje. Dasto dearpa manná čuovvovaš speallárii diimmu jođu mielde.</p>"
+     },
+     {
+      "otsikko": "Spealu loahppa",
+      "html": "<p>Speallu nohká, go boksa dievvá dahje go ehpet ráhkat ovttage pizza vuoru áigge. Lohkket dalle boksa bihtáid:</p>"
+     }
+    ],
+    "pisteet": [
+     [
+      "1–3 bihtá",
+      "AARGH! Guorus čoavji."
+     ],
+     [
+      "4–6 bihtá",
+      "Ee… Maid mii dalle borrat?"
+     ],
+     [
+      "7–9 bihtá",
+      "Njam. Moadde bihtá livčče vel njálgan."
+     ],
+     [
+      "10 bihtá",
+      "Dat lea dat – Apa buoremus pizza!"
+     ]
+    ],
+    "huom": "Muhtumin ii sáhte ráhkadit ovttage pizza vuosttaš bálkestusa maŋŋá. Dalle sáhttibehtet joatkit: bálkestehket ođđasit ja sirdet ođđa deavdimiid."
+   },
+   "salatut": {
+    "nimi": "Čiegus pizzat",
+    "kuvaus": "Gelddolaš ja strategalaš · 8+ · 20 min dahje eanet",
+    "ingressi": "Juohkehaččas leat guokte čiegus pizza: ii oktage dieđe, maid pizzaid don áiggut ráhkadit. Dat, gii vuosttažin deavdá boksas 10 iešguđetlágan bihtáin, vuoitá.",
+    "osat": [
+     {
+      "otsikko": "Spealu ráhkkaneapmi",
+      "html": "<p>Seagut pizzakoarttaid, bija 4 speallolávdái ja atte juohkehažžii 2 čiegus pizza. Sáhtát geahččat iežat pizzaid, muhto daid ii gánnát čájehit. Eará koarttat leat báhkka.</p>"
+     },
+     {
+      "otsikko": "Vuorru – eará ortnegis!",
+      "html": "<ol class=\"lista\"><li><b>Pizza ráhkadeapmi</b> vuoru álggus linjá deavdimiiguin: speallolávddi pizza dahje okta du čiegus pizzain. Buhtte ráhkaduvvon pizza báhka koarttain, speallolávdái dahje gihtii.</li><li><b>Apakoartta váldin</b>, jus ráhkadit unnimusat ovtta pizza. Apakoartta maŋŋá it šat ráhkat pizzaid seamma vuorus.</li><li><b>Dearpa bálkesteapmi ja boaluid sirdin.</b> Dasto vuorru manná čuovvovaš speallárii.</li></ol><p>Jus it ráhkat vuorustat álggus ovttage pizza, bálkes dearpa ja sirdde deavdimiid, dasto vuorru manná čuovvovaš speallárii.</p>"
+     },
+     {
+      "otsikko": "Čiegus pizza lonuheapmi",
+      "html": "<p>Vuorustat sáhtát lonuhit nuppi du čiegus pizzain. Dat máksá ovtta bihtá boksastat, maid ieš válljet (nuvttá, jus du boksa lea guorus).</p><ol class=\"lista\"><li>Bija pizza, mas luobát, báhka vulimussii.</li><li>Válde báhkas guokte bajimus koartta ja vállje nuppi dain.</li><li>Bija nuppi báhka vulimussii.</li></ol>"
+     },
+     {
+      "otsikko": "Molssaeaktu",
+      "html": "<p>Atte juohkehažžii 7 čiegus pizza. Dat, gii vuosttažin ráhkada buot iežas čiegus pizzaid, vuoitá.</p>"
+     }
+    ]
+   },
+   "kortit_otsikko": "Apakoarttat 01–33",
+   "kortit_huom": "Oza koartta nummira mielde.",
+   "kortit_verkossa": "Buot koarttat maiddái neahtas animašuvnnaiguin:",
+   "guide": {
+    "lisez": "LOGA MU",
+    "nimi": "ÁLGGAHANBAGADUS",
+    "voitto_otsikko": "SPEALU VUOITIN",
+    "voitto": [
+     "Vuoitte go čoaggát vuosttažin <b>10 iešguđetlágan</b> bihtá boksasat (A).",
+     "Ráhkat pizzaid (B), de oaččut heivvolaš bihtáid boksasat (C).",
+     "Váibmopizzas (D) oaččut ovtta lassebihtá, maid ieš válljet."
+    ],
+    "valmistelut_otsikko": "SPEALU RÁHKKANEAPMI",
+    "valmistelut": [
+     "Ovdal vuosttaš spealu: bija tárraid boaluide ja ráhkkanahte boksaid (geahča rávvagiid).",
+     "Bija ivdnás deavdintornnaid (E) vurkkodahkii (F).",
+     "Seagut ja bija 4 pizzakoartta speallolávdái (B). Bija eará pizzakoarttaid báhkkan beavddi ala.",
+     "Seagut ja bija apakoarttaid (G) báhkkan beavddi ala.",
+     "Atte juohke speallárii guorus boksa (A)."
+    ],
+    "vaiheet": [
+     {
+      "otsikko": "1. DEARPA BÁLKESTEAPMI JA BOALUID SIRDIN",
+      "kohdat": [
+       "Speallár, gii maŋimuččat borai pizza, álgá bálkestit dearpa.",
+       "Dearpa mearrida, galle boalu (E) sirdojuvvojit.",
+       "Boalut sirdojuvvojit vurkkodaga (F) ja linjá (H) gaskka.",
+       "Seamma ivnnat boalut johtet álo ovtta tornnan.",
+       "Sirdima sáhttá dahkat golmma láhkai (geahča rávvagiid).",
+       "Apavákta ja deattut (I) veahkehit mánáid ipmirdit sirdimiid. <b>Daid ii leat bággu geavahit.</b>",
+       "Jus it sáhte sirdit, du vuorru nohká."
+      ]
+     },
+     {
+      "otsikko": "2. PIZZA RÁHKADEAPMI",
+      "kohdat": [
+       "Pizzat (B) ráhkaduvvojit linjá (H) deavdimiiguin (E).",
+       "Sáhtát ráhkadit máŋga pizza vuorus.",
+       "Deavdima sáhttá geavahit vuorus dušše ovtta pizzii.",
+       "Máhcat geavahuvvon deavdimiid vurkkodahkii (F).",
+       "Čoakke bihtáid boksasat (C).",
+       "Válde báhkas ođđa pizzakoartta speallolávdái."
+      ]
+     },
+     {
+      "otsikko": "3. APAKOARTTA VÁLDIN",
+      "kohdat": [
+       "Jus ráhkadit unnimusat ovtta pizza (B), válde vuoru loahpas ovtta apakoartta (G) ja daga dan mielde.",
+       "Vuorru manná diimmu jođu mielde."
+      ]
+     }
+    ]
+   },
+   "vaaka_peli_otsikko": "Oahpa speallat!",
+   "vaaka_peli": "Skánne kodu ja speala telefovnnastat.",
+   "linjasto_nimi": "Linjá",
+   "vaaka_kuvateksti": "Submisirdin: 3 = 1 + 2",
+   "linjasto_teksti": "Go deavdin geavahuvvo, olles tornna sirdása.",
+   "varasto_nimi": "Vurkkodat",
+   "lahde": "Konekaannos suomesta ja englannista (tyokalut/kaannalauta.py).",
+   "osoite": "https://pizzalove.fi/se/board-game.html",
+   "kortit_osoite": "https://pizzalove.fi/se/monkey-cards",
+   "vaaka_peli_osoite": "https://pizzalove.fi/play/apinavaaka.html?kieli=se&tila=harjoitus"
+  },
+  "kortit": {
+   "title": "Pizza Love® -fiellospeallu: ápekoarttat 01–33",
+   "kuvaus": "Buot 33 Pizza Love® -fiellospealu ápekoartta ja maid daiguin dahkat. Oza koartta nummara mielde.",
+   "h1": "Ápekoarttat",
+   "ingressi": "Jus ráhkadit unnimusat ovtta pizza iežat vuorus, váldde ápekoartta vuoru loahpas. Oza koartta nummara ja daga nugo das čuožžu.",
+   "kaytto": "Ápekoarttat geavahuvvojit vuođđospealus ja Čiegus pizzain, muhto eai Nealgon ápiin. Speallu šaddá álkit go guođát ápekoarttaid eret.",
+   "takaisin": "Fiellospeallu",
+   "linkki": "Ápekoarttat 01–33",
+   "hae": "Koartta nummar",
+   "huom": "FUOMÁŠ!",
+   "tarkennus": "Čielggadus",
+   "yleista": "Du vuorru nohká go válddát ápekoartta. Boahtte speallár bálkesta terdnega ja sirdá devddaid ovdal go ráhkada pizzaid. Koarta man sáhttá vurket, gullá dasa guhte dan válddii.",
+   "kortit": [
+    {
+     "n": 1,
+     "nimi": "Vau, man asehis ja garas pizzavuođđu!",
+     "ohje": "Bálkes terdnega ja speala ođđa vuoru."
+    },
+    {
+     "n": 2,
+     "nimi": "Bossu lea friddja!",
+     "ohje": "Buvtte ovtta devdda vuorkkás linjái, ja jus háliidat, váldde ovtta devdda eret linjás."
+    },
+    {
+     "n": 3,
+     "nimi": "Devddain lea juoga ártet.",
+     "ohje": "Lasit terdnega lohkui ovtta.",
+     "huom": "Koartta sáhttá vurket ja speallat geas beare vuorus.",
+     "tarkennus": "Speala dan dakkaviđe go terdnet lea bálkestuvvon."
+    },
+    {
+     "n": 4,
+     "nimi": "Devddain lea juoga ártet.",
+     "ohje": "Geasse terdnega logus ovtta.",
+     "huom": "Koartta sáhttá vurket ja speallat geas beare vuorus.",
+     "tarkennus": "Speala dan dakkaviđe go terdnet lea bálkestuvvon. Lohku sáhttá šaddat 0, ja de devddat eai sirdojuvvo."
+    },
+    {
+     "n": 5,
+     "nimi": "Linjái dárbbašuvvojit eanet devddat!",
+     "ohje": "Bálkes terdnega guktii – lasit devddaid linjái goappašii háve. Pizzat ráhkaduvvojit easkka goappašiid bálkestemiid maŋŋá.",
+     "huom": "Koartta sáhttá vurket ja speallat geas beare vuorus.",
+     "tarkennus": "Speallár geas lea vuorru, bálkesta terdnega ođđasit."
+    },
+    {
+     "n": 6,
+     "nimi": "Boksadárkkisteapmi!",
+     "ohje": "Spealárat ožžot dahje massijit bihtáid: Jus jođihat, massát ovtta bihtá. Jus leat gaskkas, oaččut ovtta bihtá. Jus leat maŋimuččat, oaččut guokte bihtá.",
+     "huom": "Koarta váikkuha dakkaviđe buot spealáriidda. Spealárat besset válljet bihtáid.",
+     "tarkennus": "Eanemus bihtát: don jođihat. Unnimus: leat maŋimuččat. Jus buohkain leat seamma ollu, juohkehaš oažžu ovtta."
+    },
+    {
+     "n": 7,
+     "nimi": "Maista man buorre!",
+     "ohje": "Atte ovtta bihtá iežat boksas nubbi spellárii.",
+     "huom": "Bihtá ferte leat ođas oažžui.",
+     "tarkennus": "Atte bihtá mii oažžus ii vel leat."
+    },
+    {
+     "n": 8,
+     "nimi": "Bossu pumpen váibbaha.",
+     "ohje": "Vuoiŋŋas ovtta bálkestanjorru.",
+     "tarkennus": "Don guođát iežat boahtte bálkestanvuoru."
+    },
+    {
+     "n": 9,
+     "nimi": "Boksat seahkanit!",
+     "ohje": "Spealáriid boksat molsot eaiggáda diimmu jođu mielde."
+    },
+    {
+     "n": 10,
+     "nimi": "Boksat seahkanit!",
+     "ohje": "Spealáriid boksat molsot eaiggáda diimmu jođu vuostá."
+    },
+    {
+     "n": 11,
+     "nimi": "Molsašupmi ođasmahttá.",
+     "ohje": "Speallojođu guovlu molsašuvvá.",
+     "huom": "Guovtteolbmo spealus oaččut dakkaviđe ođđa vuoru."
+    },
+    {
+     "n": 12,
+     "nimi": "Boksat molsašuvvet!",
+     "ohje": "Lonut iežat boksa dan spealáriin gean háliidat."
+    },
+    {
+     "n": 13,
+     "nimi": "Borranbottu! Ápet borret iežaset bihtáid.",
+     "ohje": "Buot spealáriid bihtát unnánit dan mielde maid koarta čájeha.",
+     "huom": "Jus spealáris lea okta bihtá, dat ii váldojuvvo eret.",
+     "tarkennus": "2–3 bihtá: massát 1. 4–5 bihtá: massát 2. 6–7 bihtá: massát 3. 8–9 bihtá: massát 4."
+    },
+    {
+     "n": 14,
+     "nimi": "Muhtun ii lean dikšon njammanrusttega, ja dat dohppehii.",
+     "ohje": "Buot linjá devddat sirdojit vuorkkái."
+    },
+    {
+     "n": 15,
+     "nimi": "Pizzaparty!",
+     "ohje": "Buot devddat sirdojit linjái.",
+     "huom": "Beasat joatkit vuoru ráhkadettiin pizzaid. Ráhkadeami maŋŋá válddát ođđa ápekoartta.",
+     "tarkennus": "Jus ráhkadat pizzaid, váldde loahpas ođđa ápekoartta."
+    },
+    {
+     "n": 16,
+     "nimi": "Bossu vigaha.",
+     "ohje": "Unnimus devddat sirdojit vuorkkái. Váldde linjá devddaid eret unnimusas álggahettiin nu ollu go spealárat leat.",
+     "tarkennus": "Ovdamearkka dihte golmma spealára spealus golbma unnimus devdda mannet vuorkkái."
+    },
+    {
+     "n": 17,
+     "nimi": "Bossu ii doaimma riekta.",
+     "ohje": "Stuorimus devddat sirdojit vuorkkái. Váldde linjá devddaid eret stuorimusas álggahettiin nu ollu go spealárat leat.",
+     "tarkennus": "Ovdamearkka dihte golmma spealára spealus golbma stuorimus devdda mannet vuorkkái."
+    },
+    {
+     "n": 18,
+     "nimi": "Dál lea áigi pumpet!",
+     "ohje": "Linjá árvu stuorru ovttain. Sirdde devddaid maid háliidat linjá ja vuorkká gaskkas.",
+     "tarkennus": "Linjá devddaid submi stuorru ovttain. Ovdamearka: ananas (3) + tomáhtta (2) = 5. Buvtte oliivva (1) linjái, de submi lea 6."
+    },
+    {
+     "n": 19,
+     "nimi": "Fas lea áigi pumpet!",
+     "ohje": "Linjá árvu unnu ovttain. Sirdde devddaid maid háliidat linjá ja vuorkká gaskkas.",
+     "tarkennus": "Linjá devddaid submi unnu ovttain. Ovdamearka: ananas (3) + tomáhtta (2) = 5. Lonut tomáhta oliivvain (1), de submi lea 4."
+    },
+    {
+     "n": 20,
+     "nimi": "Gosát ja seammás deaddilat bossu.",
+     "ohje": "Buot bárahis devddat molsot báikki linjá ja vuorkká gaskkas.",
+     "tarkennus": "Bárahis logut: 1, 3, 5, 7 ja 9."
+    },
+    {
+     "n": 21,
+     "nimi": "Gásttašat ja duolmmastat bossu.",
+     "ohje": "Buot bárra devddat molsot báikki linjá ja vuorkká gaskkas.",
+     "tarkennus": "Bárralogut: 2, 4, 6, 8 ja 10."
+    },
+    {
+     "n": 22,
+     "nimi": "Boagustat garrasit ja jorrat bossu alde.",
+     "ohje": "Buot devddat mat juhkkojuvvojit golmmain, molsot báikki linjá ja vuorkká gaskkas.",
+     "tarkennus": "Golmmain juhkkojuvvon: 3, 6 ja 9."
+    },
+    {
+     "n": 23,
+     "nimi": "Dus beassá unna boahkka, mii seammás váikkuha maiddái njammanrusttega deaddagii.",
+     "ohje": "Buot devddat mat juhkkojuvvojit viđain, molsot báikki linjá ja vuorkká gaskkas.",
+     "tarkennus": "Viđain juhkkojuvvon: 5 ja 10."
+    },
+    {
+     "n": 24,
+     "nimi": "Don beroštat erenoamážit smávva devddain.",
+     "ohje": "Smávva devddat molsot báikki linjá ja vuorkká gaskkas.",
+     "tarkennus": "Smávvát: 1–5."
+    },
+    {
+     "n": 25,
+     "nimi": "Ai, man ollu don ráhkistat stuorra devddaid.",
+     "ohje": "Stuorra devddat molsot báikki linjá ja vuorkká gaskkas.",
+     "tarkennus": "Stuorrát: 6–10."
+    },
+    {
+     "n": 26,
+     "nimi": "It nagot mange láhkái heaitit pumpemis!",
+     "ohje": "Buot devddat molsot báikki linjá ja vuorkká gaskkas.",
+     "tarkennus": "Jus linjá lei guoros, šaddá pizzaparty: joatkke vuoru nugo koarttas 15."
+    },
+    {
+     "n": 27,
+     "nimi": "Dus lea dáhttofápmu!",
+     "ohje": "Sáhtát gomihit ápekoartta váikkuhusa.",
+     "huom": "Koartta sáhttá vurket ja speallat geas beare vuorus.",
+     "tarkennus": "Speala dakkaviđe go muhtun váldá ápekoartta. Dan váikkuhus gomihuvvo."
+    },
+    {
+     "n": 28,
+     "nimi": "Pizzalávkkat leat dutnje giitevaččat.",
+     "ohje": "Oaččut ovtta lassebihtá maid ieš válljet!"
+    },
+    {
+     "n": 29,
+     "nimi": "Don leat šaddan pizzajallan!",
+     "ohje": "Linjá devddat molsašuvvet koartta govažiid mielde.",
+     "huom": "Devddaide ii dáhpáhuva mihkkege, jus goappašat devddat leat linjás.",
+     "tarkennus": "Bárat: oliivva–skiŋka, tomáhtta–guoppar, ananas–rucola, alitvuostá–aubergiidna, reahkka–guolli. Bárra molsu báikki, jus nubbi lea linjás ja nubbi vuorkkás."
+    },
+    {
+     "n": 30,
+     "nimi": "Du mielas pizza lea váldoášši.",
+     "ohje": "Ráhkat pizza juogo ovdal dahje maŋŋá go bálkestat terdnega.",
+     "huom": "Koartta sáhttá vurket ja speallat maŋŋelaš.",
+     "tarkennus": "Beasat ráhkadit pizzaid sihke ovdal go bálkestat terdnega ja dan maŋŋá."
+    },
+    {
+     "n": 31,
+     "nimi": "Biebmogáđašeapmi!",
+     "ohje": "Spealárat besset válljet bihtá ovddit spealáris.",
+     "huom": "Speallár geas lei vuorru, álgá. Bihtá ferte leat ođas. Jus ođđa bihtá ii leat, speallár ii oaččo maidege. Speallár ferte goittot addit ovtta iežas bihtáin boahtte spellárii.",
+     "tarkennus": "Váldde ovddit spealáris bihtá mii dus ii vel leat. Bihtát biddjojit boksii easkka go buohkat leat válljen."
+    },
+    {
+     "n": 32,
+     "nimi": "Pizzalávkkaid gaskkas don leat legenda!",
+     "ohje": "Oaččut guokte lassebihtá!"
+    },
+    {
+     "n": 33,
+     "nimi": "Oho! Nealggi fáhkkestii pizzabasseheaddji.",
+     "ohje": "Massát buot iežat bihtáid."
+    }
+   ]
+  },
+  "tiedostot": {
+   "regles": "pizza-love-board-game-rules-se.pdf",
+   "guide": "pizza-love-board-game-getting-started-se.pdf",
+   "singes": "pizza-love-board-game-hungry-monkeys-se.pdf",
+   "secretes": "pizza-love-board-game-secret-pizzas-se.pdf"
+  },
+  "malli": "claude-opus-5-5",
+  "luotu": "2026-12-15T23:10:36Z"
  }
 }
