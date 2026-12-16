@@ -608,6 +608,17 @@ main>.videot{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video.on::after{display:none}
 .video-kortti figcaption{font-size:14px;font-weight:600;margin-top:6px;line-height:1.35}
+/* Pitkä ohjevideo (rakenna.py PAAVIDEOT, Marko 16.12.2026). Kansi on vaaka (16:9),
+   video pysty: soittaessa (.on, sivu.js) ruutu kääntyy 9:16:ksi, ettei pystykuva
+   kutistu vaakaruudun keskelle. */
+.paavideo{margin:14px 0 26px;max-width:560px}
+.paavideo .video{aspect-ratio:16/9}
+.paavideo .video.on{aspect-ratio:9/16;max-width:min(100%,380px)}
+.video__kesto{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;
+  font-size:12.5px;font-weight:700;line-height:1;padding:4px 6px;border-radius:6px}
+.paavideo figcaption{font-size:15.5px;margin-top:8px}
+.paavideo figcaption strong{font-weight:700}
+.paavideo__kuvaus{display:block;font-weight:400;color:var(--soft);font-size:14.5px;margin-top:2px}
 .kieli-merkki{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;
   background:var(--line);color:var(--soft);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
 

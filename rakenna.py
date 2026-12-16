@@ -211,6 +211,23 @@ KORTTI_VIDEOT = {
 LAUTA_VIDEOT_KOKOAMINEN = ['HE9301owOKI', 'RbLfhUyXHKw', 'Ya73FhJfj54']
 LAUTA_VIDEO_VUORO = ('IN2LvbXo9eA', 'fi')
 
+# 🔵 PITKÄT OHJEVIDEOT, YKSI PER PELI (Marko 16.12.2026: «nämä ovat varmaan nyt
+# parhaat olemassa olevat ohjevideot suomeksi. Ei kauhean lyhyet videot, mutta
+# jotka kyllä näyttävät, että peli on oikeasti pelattavissa.»)
+# (YouTube-tunnus, videon kieli, kesto sekunteina — ffprobe 16.12.2026 Markon
+# exporteista). Avain on korttipelin pelimuodon `avain` tai 'lauta'.
+# ⚠️ Video on PYSTY (1080×1920), mutta kansikuva on VAAKA (16:9, oma kansi).
+# Siksi nosto näyttää kannen vaakana ja kääntyy pystyyn vasta soittaessa
+# (`.paavideo .video.on` tyyli.css:ssä). Pystykortti rajaisi kannesta keskikaistaleen.
+# ⚠️ Otsikko on «Katso, miten peliä pelataan», EI «koko peli alusta loppuun»:
+# lautapelivideo päättyy yhden vuoron loppuun (tekstitys 12:26–12:35).
+PAAVIDEOT = {
+    'party': ('hDsP3GI1sQw', 'fi', 684),
+    'basso': ('RI6LcR5Sefo', 'fi', 267),
+    'love':  ('N4SqwYS45hw', 'fi', 791),
+    'lauta': ('KmShVHCSx8c', 'fi', 757),
+}
+
 # ⚠️ PELIN NIMI ON YKSI VAKIO, KOSKA SE ON VIELA AUKI. Marko 20.10.2026:
 # «Topping Ten on varmaan se paras tässä kohtaa. Jos keksitään parempi, niin
 # muutetaan.» Nimi ei kaanny, joten se EI ole kielitiedostoissa — niissa se
@@ -728,6 +745,28 @@ def video(tunnus, otsikko, kieli, t, muoto='vaaka'):
 </figure>''' % (tunnus, e(t['ui']['katso_video']), e(otsikko), tunnus, e(otsikko), merkki)
 
 
+def paavideo(avain, nimi, t):
+    """Pelin pitkä ohjevideo nostona (PAAVIDEOT). Tyhjä, jos pelillä ei ole sellaista.
+    Otsikko ja kuvaus ovat `ui`:ssa, koska konekäännöskielet saavat puuttuvat
+    `ui`-avaimet englannista (`konekieli_sivu`), mutta `korttipeli`-osion ne
+    korvaavat kokonaan — `korttipeli.videot`-avain kaataisi ja/pl-sivut."""
+    if avain not in PAAVIDEOT:
+        return ''
+    tunnus, kieli, kesto = PAAVIDEOT[avain]
+    ui = t['ui']
+    merkki = ''
+    if kieli != t['lang']:
+        merkki = ' <span class="kieli-merkki">%s</span>' % e(ui['video_kieli'].get(kieli, kieli.upper()))
+    return '''<figure class="video-kortti paavideo">
+  <button class="video" type="button" data-id="%s" aria-label="%s: %s">
+    <img src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+    <span class="video__kesto">%d:%02d</span>
+  </button>
+  <figcaption><strong>%s</strong>%s<span class="paavideo__kuvaus">%s</span></figcaption>
+</figure>''' % (tunnus, e(ui['katso_video']), e(nimi), tunnus, kesto // 60, kesto % 60,
+                e(ui['paavideo_otsikko']), merkki, e(ui['paavideo_kuvaus']))
+
+
 def videoruudukko(videot, t, muoto):
     if not videot:
         return ''
@@ -1144,9 +1183,10 @@ def korttipeli(t, kaikki):
         jarj = sorted(vids, key=lambda v: (v[1] != lang, v[1] != 'en'))
         osat = [video(v[0], s['videot'][v[3]], v[1], t) for v in jarj]
         muoto = jarj[0][2] if jarj else 'pysty'
+        nosto = paavideo(m['avain'], m['nimi'], t)
         vblock = ''
-        if osat:
-            vblock = '<h3>%s</h3>%s' % (e(s['videot_otsikko']), videoruudukko(osat, t, muoto))
+        if osat or nosto:
+            vblock = '<h3>%s</h3>%s%s' % (e(s['videot_otsikko']), nosto, videoruudukko(osat, t, muoto))
         muodot.append('''<details class="muoto" id="%s"%s>
   <summary><span class="muoto__numero">%s</span><span class="muoto__nimi">%s</span><span class="muoto__kuvaus">%s</span></summary>
   <div class="muoto__sisus">%s%s%s</div>
@@ -1550,6 +1590,9 @@ def lautapeli(t, kaikki):
      ja pelimuodot. Siksi luvun otsikko jää ennalleen ja LAUTA saa omansa,
      samalla tasolla kuin «Pelin voittaminen» ja «Pelivalmistelut». Nyt
      jokaisen kuvan yläpuolella lukee mikä se on. -->
+<!-- Pitkä ohjevideo ensin (Marko 16.12.2026): se näyttää koko luvun pelattuna,
+     ja kirjoitetut säännöt tarkentavat alla. Otsikkonsa on kuvatekstissä. -->
+%s
 <h3 style="margin-top:0">%s</h3>
 %s
 <div class="laatikko">
@@ -1597,7 +1640,7 @@ def lautapeli(t, kaikki):
 %s
 ''' % (e(s['h1']), e(s['ingressi']), tiedot, opasnappi(s), hyppy,
        e(s['kokoaminen_otsikko']), e(s['kokoaminen']), pikaohje(s), kok,
-       e(s['peli_otsikko']), e(s.get('lauta_otsikko', '')), lautakartta(s, t),
+       e(s['peli_otsikko']), paavideo('lauta', s['h1'], t), e(s.get('lauta_otsikko', '')), lautakartta(s, t),
        e(s['voittaminen_otsikko']), opasmountti('voitto', t), s['voittaminen'],
        e(s['valmistelut_otsikko']), opasmountti('valmistelut', t), valm,
        e(s['vuoro_otsikko']), vaiheet, vuoro,
