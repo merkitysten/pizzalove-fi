@@ -1617,6 +1617,19 @@ Leikkauksen ja käsittelyn ohje on nyt vaihe vaiheelta kalenterikansion tiedosto
 
 **Coden tehtävä:** lisää `CLAUDE.md`:n lukuun «Joulukalenteri» yksi rivi: äänet leikataan ja käsitellään kalenterikansion `aanet/00_Aanitysohje_ja_jaot.md`:n ohjeen mukaan; Code ei käsittele valmiita ääniä uudelleen.
 
+## P129 (16.12.) Vaihekuvien aloitusluukut uuden tarinan mukaan
+
+Marko hyväksyi 16.12. Kalenterin viisi vaihekuvaa on kuvitettu vanhan tarinan mukaan. Uudessa tarinassa savu pahenee luukuissa 18–21 ja käänne tulee luukussa 22, joten vaiheiden aloitusta siirretään. Kuvia ei tehdä uudelleen.
+
+**Coden tehtävä:** muuta `sisalto/tarina/tehtavat.json` → `vaiheet` → `alkaen`:
+- vaihe 1 Ahneuden varjo: 1 (ennallaan)
+- vaihe 2 Ensimmäinen kipinä: 9 (ennallaan, jatkuu nyt luukkuun 21 asti)
+- vaihe 3 Pahvin sydän: **22** (oli 18)
+- vaihe 4 Sydän herää: **23** (oli 21)
+- vaihe 5 Joulun ihme: 25 (ennallaan)
+
+Aja `tyokalut/tarina.py` ja nosta leima P119:n mukaan.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
