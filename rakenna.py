@@ -228,6 +228,29 @@ PAAVIDEOT = {
     'lauta': ('KmShVHCSx8c', 'fi', 757),
 }
 
+# 🔵 TEKSTITYSRAIDAT PITKIIN VIDEOIHIN (Marko 16.12.2026: «Entä englannin ja ruotsin kieliset
+# tekstitykset? … videon tekstit on silti suomeksi» → «Tee molemmat»). Markon korjatuista
+# suomitekstityksistä käännetyt raidat on ladattu YouTubeen (PizzaLove_video/project/srt/
+# kaannokset/). Vieraskielisellä sivulla soitin avaa tekstityksen sivun kielellä, tai
+# englanniksi, jos sivun kielelle ei ole raitaa (data-cc → sivu.js). Lautapeli puuttuu,
+# koska Marko tarkastaa ensin sen suomitekstityksen (sources.json srt_tarkastus).
+PAAVIDEO_TEKSTITYKSET = {
+    'hDsP3GI1sQw': ('en', 'sv'),
+    'RI6LcR5Sefo': ('en', 'sv'),
+    'N4SqwYS45hw': ('en', 'sv'),
+}
+
+
+def tekstityskieli(tunnus, kieli, lang):
+    """Raita, jonka soitin avaa: sivun kieli, muuten englanti, muuten ei mitään.
+    Ei tekstitystä, jos video on jo sivun kielellä."""
+    raidat = PAAVIDEO_TEKSTITYKSET.get(tunnus, ())
+    if kieli == lang:
+        return ''
+    if lang in raidat:
+        return lang
+    return 'en' if 'en' in raidat else ''
+
 # 🔵 AIHELINKIT PITKIIN OHJEVIDEOIHIN (Marko 16.12.2026: «Käy lisäämässä linkit.» ja «Tee kaikki,
 # mikä tuottaa arvoa asiakkaille jo tänään.») Napista video alkaa suoraan aiheen kohdasta.
 # (sekunti, ui.aiheet-avain). Ajat ja aiheet ovat Markon omista YouTube-kappaleista
@@ -800,13 +823,18 @@ def paavideo(avain, nimi, t):
     merkki = ''
     if kieli != t['lang']:
         merkki = ' <span class="kieli-merkki">%s</span>' % e(ui['video_kieli'].get(kieli, kieli.upper()))
+    cc = tekstityskieli(tunnus, kieli, t['lang'])
+    cc_attr = ''
+    if cc:
+        cc_attr = ' data-cc="%s"' % cc
+        merkki += ' <span class="kieli-merkki">%s</span>' % e(ui['tekstitys_kieli'][cc])
     return '''<figure class="video-kortti paavideo">
-  <button class="video" type="button" data-id="%s" aria-label="%s: %s">
+  <button class="video" type="button" data-id="%s"%s aria-label="%s: %s">
     <img src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
     <span class="video__kesto">%d:%02d</span>
   </button>
   <figcaption><strong>%s</strong>%s<span class="paavideo__kuvaus">%s</span></figcaption>%s
-</figure>''' % (tunnus, e(ui['katso_video']), e(nimi), tunnus, kesto // 60, kesto % 60,
+</figure>''' % (tunnus, cc_attr, e(ui['katso_video']), e(nimi), tunnus, kesto // 60, kesto % 60,
                 e(ui['paavideo_otsikko']), merkki, e(ui['paavideo_kuvaus']), aiheet(avain, ui))
 
 

@@ -74,6 +74,9 @@
       "fi": "in het Fins",
       "en": "in het Engels"
     },
+    "tekstitys_kieli": {
+      "en": "Engelse ondertitels"
+    },
     "lataa": "Downloaden",
     "edellinen": "Vorige",
     "seuraava": "Volgende",

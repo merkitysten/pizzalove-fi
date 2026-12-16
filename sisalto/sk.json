@@ -74,6 +74,9 @@
       "fi": "po fínsky",
       "en": "po anglicky"
     },
+    "tekstitys_kieli": {
+      "en": "anglické titulky"
+    },
     "lataa": "Stiahnuť",
     "edellinen": "Predchádzajúca",
     "seuraava": "Ďalšia",

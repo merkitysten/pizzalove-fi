@@ -7,8 +7,12 @@
  */
 (function () {
   function soita(b, alku) {
+    /* data-cc (rakenna.py PAAVIDEO_TEKSTITYKSET): vieraskielisellä sivulla tekstitys
+       päälle sivun kielellä, ei suomeksi. */
+    var cc = b.getAttribute('data-cc');
     var src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-id') +
-      '?autoplay=1&rel=0&playsinline=1' + (alku ? '&start=' + alku : '');
+      '?autoplay=1&rel=0&playsinline=1' + (alku ? '&start=' + alku : '') +
+      (cc ? '&cc_load_policy=1&cc_lang_pref=' + cc : '');
     var f = b.querySelector('iframe');
     if (f) { f.src = src; return; }
     f = document.createElement('iframe');

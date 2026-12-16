@@ -74,6 +74,9 @@
       "fi": "en finlandés",
       "en": "en inglés"
     },
+    "tekstitys_kieli": {
+      "en": "subtítulos en inglés"
+    },
     "lataa": "Descargar",
     "edellinen": "Anterior",
     "seuraava": "Siguiente",

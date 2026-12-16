@@ -74,6 +74,10 @@
       "fi": "på finska",
       "en": "på engelska"
     },
+    "tekstitys_kieli": {
+      "sv": "svensk text",
+      "en": "engelsk text"
+    },
     "lataa": "Ladda ner",
     "edellinen": "Föregående",
     "seuraava": "Nästa",

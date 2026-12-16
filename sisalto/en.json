@@ -74,6 +74,9 @@
       "fi": "in Finnish",
       "en": "in English"
     },
+    "tekstitys_kieli": {
+      "en": "English subtitles"
+    },
     "lataa": "Download",
     "edellinen": "Previous",
     "seuraava": "Next",
