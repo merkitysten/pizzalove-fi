@@ -4064,7 +4064,16 @@ function koeAjo() {
     vaite(hyllyMitattu, 'luukun 21 hyllyjä ei mitattu kertaakaan');
     vaite(todisteMitattu, 'luukun 23 todisteita ei mitattu kertaakaan');
     vaite(valokuvaMitattu, 'luukun 14 valokuvia ei mitattu kertaakaan');
-    vaite(reseptiMitattu, 'luukun 16 reseptia ei mitattu kertaakaan');
+    /* ⚠️ RESEPTI ODOTTAA LUUKKUA (P126, muistio 70): luukku 17 on nyt
+       paristot. Vartija KAANNETTIIN eika poistettu, kuten `parit` ja
+       `tilaukset`: jos jokin luukku ottaa reseptin kayttoon, kavelijan on
+       mitattava se — ja tehtava ei saa kadota kummastakin paikasta. */
+    vaite(!kalenterissa('resepti') || reseptiMitattu,
+          'reseptiä ei mitattu kertaakaan, vaikka se on kalenterissa');
+    vaite(kalenterissa('resepti') || !!window.TEHTAVAT.resepti,
+          'resepti-tehtävä hävisi sekä kalenterista että koodista');
+    vaite(!kalenterissa('paristot') || paristotMitattu,
+          'luukun 17 paristoja ei mitattu kertaakaan');
     vaite(vetoMitattu, 'luukun 4 raahausta ei mitattu kertaakaan');
     vaite(taustaMitattu, 'yläpalkin ja sivun taustaa ei mitattu kertaakaan');
     vaite(tunnusMitattu, 'luukun tunnistetta ei mitattu kertaakaan (P55)');
@@ -4946,6 +4955,7 @@ function koeAjo() {
   var todisteMitattu = false;
   var valokuvaMitattu = false;
   var reseptiMitattu = false;
+  var paristotMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -7485,6 +7495,268 @@ function koeAjo() {
                 + ruudut.osiot.tehtava.ohjeNimi + ', P124)');
         }
         nyky.valokuvaVaihe = 3;
+        tehty = true;
+      }
+      else { tehty = true; }
+    }
+    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .paneeli17')) {
+      /* ⚠️ LUUKKU 17 (P126): PARISTOT ROBOTIN RINTALUUKKUUN. Kavelija tekee
+         sen, mita lapsi tekee vaarin — vajaa lokero, liikaa virtaa, taysi
+         lokero — koska juuri niissa saanto «taynna tai tyhja» joko pitaa
+         tai ei. Ja se mittaa KIERROKSEN VAIHDON: paristot jaavat lokeroihin,
+         ja naytto vaihtuu vasta pidon jalkeen.
+         ⚠️ Vain AKTIIVINEN vuoro: valmis paneeli jaa kuittaukseen
+         (`sailyta`), eika haara saa osua siihen. */
+      var data17 = null;
+      nyky.luukku.osat.forEach(function (x) { if (x.tehtava === 'paristot') data17 = x; });
+      var K17 = (data17 && data17.kierrokset) || [];
+      var kortti17 = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+      var lok17 = Array.prototype.slice.call(kortti17.querySelectorAll('.paneeli17__lokero'));
+      var laat17 = kortti17.querySelector('.paristot17');
+      var vaihe17p = nyky.paristoVaihe || 0;
+      var klik17 = function (el) {
+        if (el) el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      };
+      var lokerossa17 = function (i) { return parseInt(lok17[i].getAttribute('data-n'), 10); };
+      var tila17 = function () { return lok17.map(function (n, i) { return lokerossa17(i); }).join(','); };
+      var laatikossa17 = function () {
+        return laat17 ? laat17.querySelectorAll('.paristot17__nappi').length : 0;
+      };
+      var valot17 = function () {
+        return Array.prototype.slice.call(kortti17.querySelectorAll('.paneeli17__lamppu'))
+          .map(function (l) { return l.classList.contains('paneeli17__lamppu--palaa') ? 1 : 0; })
+          .join('');
+      };
+      var rivit17 = function () {
+        return Array.prototype.slice.call(kortti17.querySelectorAll('.paristonaytto__rivi'));
+      };
+      var pal17 = function () { return kortti17.querySelector('.palaute'); };
+      var eiVaarin17 = function (hetki) {
+        var p = pal17();
+        vaite(p && p.textContent.length > 3,
+              'luukku ' + paiva + ': ' + hetki + ' ei sano mitään');
+        vaite(!p || !/väärin/i.test(p.textContent),
+              'luukku ' + paiva + ': ' + hetki + ' sanoo «väärin»: ' + (p || {}).textContent);
+      };
+      /* Paristo laatikosta lokeroon napauttamalla: valinta PYSYY, joten
+         ensimmainen napautus valitsee vain, jos mitaan ei ole valittuna. */
+      var valitseLaatikko17 = function () {
+        if (!laat17.querySelector('.paristo17--valittu')) klik17(laat17.querySelector('.paristot17__nappi'));
+      };
+      /* ⚠️ HAIVYTYS POIS MITTAUKSEN AJAKSI (sama kuin lyhdyssa yllä).
+         📐 Mitattu 16.12.: kokeen selaimessa siirtyma ei etene, ja 17
+         kuvaa 19:sta kertoi lapinakyvyydeksi alle 0,9 viela askelia
+         myohemmin. Mitataan saantoa, ei animaation hetkea. */
+      var nakyvyys17 = function (x) {
+        var s = x.style.transition;
+        x.style.transition = 'none';
+        var o = parseFloat(getComputedStyle(x).opacity);
+        x.style.transition = s;
+        return o;
+      };
+      var odotaKierros17 = function (seuraava) {
+        nyky.paristoVaihe = seuraava;
+        /* 🔴 OMA AJASTIN, EI `tehty = true`: pito on 1,5 s, ja ketjun 260 ms
+           askeleet sotisivat 60 askeleen rajan luukun muilta osilta. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 1800);
+      };
+
+      if (vaihe17p === 0) {
+        paristotMitattu = true;
+        vaite(lok17.length === 4
+              && lok17.map(function (n) { return n.getAttribute('data-koko'); }).join(',') === '8,4,2,1',
+              'luukku ' + paiva + ': lokerot eivät ole 8, 4, 2 ja 1 ('
+              + lok17.map(function (n) { return n.getAttribute('data-koko'); }).join(',') + ', P126)');
+        vaite(laatikossa17() === 15,
+              'luukku ' + paiva + ': laatikossa ei ole viittätoista paristoa (' + laatikossa17() + ')');
+        vaite(K17.length === 4,
+              'luukku ' + paiva + ': kierroksia ei ole neljä (' + K17.length + ', P126)');
+        var r0 = rivit17();
+        vaite(r0.length === 1 && K17[0]
+              && r0[0].textContent.indexOf(K17[0].nimi) >= 0
+              && r0[0].textContent.indexOf(String(K17[0].maara)) >= 0,
+              'luukku ' + paiva + ': näyttö ei kerro ensimmäistä osaa ja määrää ('
+              + r0.map(function (r) { return r.textContent; }).join(' | ') + ')');
+        vaite(valot17() === '0000',
+              'luukku ' + paiva + ': valoja palaa ennen yhtään paristoa (' + valot17() + ')');
+        /* Sammunut valo ja tyhja reika: kuvat ovat paneelissa valmiina,
+           joten piilossa olon on oltava tyylin, ei puuttuvan kuvan, ansiota. */
+        var naky0 = Array.prototype.slice.call(kortti17.querySelectorAll(
+          '.paneeli17__lamppu, .paneeli17__paristo')).filter(function (x) {
+            return nakyvyys17(x) > 0.1;
+          });
+        vaite(naky0.length === 0,
+              'luukku ' + paiva + ': ' + naky0.length + ' sammunutta valoa tai tyhjän '
+              + 'reiän paristoa näkyy ennen yhtään paristoa');
+        /* ⛔ P126: «ykkösiä ja nollia ei näytetä lapselle». */
+        var teksti17p = (kortti17.innerText || '');
+        vaite(!/[01]{4}/.test(teksti17p.replace(/\s+/g, '')),
+              'luukku ' + paiva + ': ruudulla näkyy binääriluku: ' + teksti17p);
+        vaite(lok17.every(function (n) { return !(n.textContent || '').trim(); }),
+              'luukku ' + paiva + ': lokeroon on kirjoitettu jotain');
+        /* P76: paneeli kortin sisällä, valot ja paristot paneelin sisällä. */
+        var pan17 = kortti17.querySelector('.paneeli17').getBoundingClientRect();
+        var kr17 = kortti17.getBoundingClientRect();
+        vaite(pan17.left >= kr17.left - 1 && pan17.right <= kr17.right + 1 && pan17.width > 200,
+              'luukku ' + paiva + ': paneeli ei mahdu korttiin (' + Math.round(pan17.left) + '–'
+              + Math.round(pan17.right) + ' vs. ' + Math.round(kr17.left) + '–' + Math.round(kr17.right) + ')');
+        var ulos17 = Array.prototype.slice
+          .call(kortti17.querySelectorAll('.paneeli17__lamppu, .paneeli17__paristo'))
+          .filter(function (x) {
+            var r = x.getBoundingClientRect();
+            return r.left < pan17.left - 1 || r.right > pan17.right + 1
+                || r.top < pan17.top - 1 || r.bottom > pan17.bottom + 1;
+          });
+        vaite(ulos17.length === 0,
+              'luukku ' + paiva + ': ' + ulos17.length + ' valoa tai paristoa paneelin ulkopuolella');
+        /* Lokeron kosketusala (P62 kohta 9). */
+        var kapein17 = Math.min.apply(null, lok17.map(function (n) { return n.getBoundingClientRect().width; }));
+        vaite(kapein17 >= 36,
+              'luukku ' + paiva + ': kapein lokero on vain ' + Math.round(kapein17) + ' px leveä');
+        /* Tyhjä lokero ilman valintaa ei tee mitään — se pyytää paristoa. */
+        klik17(lok17[0]);
+        vaite(tila17() === '0,0,0,0' && laatikossa17() === 15,
+              'luukku ' + paiva + ': tyhjä lokero otti pariston ilman valintaa (' + tila17() + ')');
+        eiVaarin17('tyhjän lokeron napautus');
+        /* VAJAA LOKERO: valo välkähtää eikä jää palamaan. */
+        valitseLaatikko17();
+        klik17(lok17[2]);
+        vaite(lokerossa17(2) === 1 && laatikossa17() === 14,
+              'luukku ' + paiva + ': paristo ei siirtynyt lokeroon (' + tila17() + ')');
+        vaite(valot17() === '0000',
+              'luukku ' + paiva + ': vajaan lokeron valo palaa (' + valot17() + ', P126)');
+        vaite(!!kortti17.querySelector('.paneeli17__lamppu--valkahtaa'),
+              'luukku ' + paiva + ': vajaan lokeron valo ei välkähdä (P126)');
+        /* Valinta pysyy: seuraava napautus lokeroon tuo seuraavan pariston. */
+        vaite(!!laat17.querySelector('.paristo17--valittu'),
+              'luukku ' + paiva + ': valinta ei pysynyt laatikossa — kahdeksikko vaatisi '
+              + 'kuusitoista napautusta');
+        nyky.paristoVaihe = 1;
+        tehty = true;
+      }
+      else if (vaihe17p === 1) {
+        /* Nelonen ja ykkönen täyteen, mutta kakkonen jää vajaaksi: 4 + 1 = 5
+           palaa, eikä kierros silti saa valmistua. */
+        valitseLaatikko17();
+        for (var a17 = 0; a17 < 4; a17++) klik17(lok17[1]);
+        klik17(lok17[3]);
+        vaite(tila17() === '0,4,1,1' && valot17() === '0101',
+              'luukku ' + paiva + ': nelonen ja ykkönen eivät täyttyneet (' + tila17()
+              + ', valot ' + valot17() + ')');
+        vaite(rivit17().length === 1
+              && !kortti17.querySelector('.paristonaytto--valmis'),
+              'luukku ' + paiva + ': kierros valmistui, vaikka yksi lokero on vajaa (P126)');
+        /* Liikaa: kakkonen täyteen → 4 + 2 + 1 = 7. */
+        klik17(lok17[2]);
+        vaite(valot17() === '0111' && rivit17().length === 1
+              && !kortti17.querySelector('.paristonaytto--valmis'),
+              'luukku ' + paiva + ': liika virta kelpasi (' + valot17() + ')');
+        eiVaarin17('liika virta');
+        /* Täyden lokeron napautus valinnan aikana VALITSEE sen pariston. */
+        klik17(lok17[2]);
+        vaite(lokerossa17(2) === 2
+              && !!kortti17.querySelector('.paneeli17__paristo.paristo17--valittu'),
+              'luukku ' + paiva + ': täyden lokeron napautus ei valinnut sen paristoa ('
+              + tila17() + ')');
+        klik17(laat17);
+        klik17(laat17);
+        vaite(tila17() === '0,4,0,1',
+              'luukku ' + paiva + ': kakkonen ei tyhjentynyt laatikkoon (' + tila17() + ')');
+        vaite(!!kortti17.querySelector('.paristonaytto--valmis')
+              && !!kortti17.querySelector('.palaute--iloinen'),
+              'luukku ' + paiva + ': 4 + 1 ei valmistanut ensimmäistä kierrosta');
+        /* Pidon aikana kosketus odottaa. */
+        valitseLaatikko17();
+        klik17(lok17[0]);
+        vaite(tila17() === '0,4,0,1',
+              'luukku ' + paiva + ': lokero otti pariston kierroksen vaihdon aikana');
+        odotaKierros17(2);
+        return;
+      }
+      else if (vaihe17p === 2) {
+        var r2 = rivit17();
+        vaite(r2.length === 2 && r2[0].classList.contains('paristonaytto__rivi--valmis')
+              && K17[1] && r2[1].textContent.indexOf(K17[1].nimi) >= 0
+              && r2[1].textContent.indexOf(String(K17[1].maara)) >= 0,
+              'luukku ' + paiva + ': näyttö ei siirtynyt toiseen kierrokseen ('
+              + r2.map(function (r) { return r.textContent; }).join(' | ') + ')');
+        vaite(tila17() === '0,4,0,1',
+              'luukku ' + paiva + ': paristot eivät jääneet lokeroihin kierroksen vaihtuessa ('
+              + tila17() + ')');
+        /* ---- VETO kosketuksella: laatikosta kakkoseen (P75) ---- */
+        kortti17.querySelector('.paneeli17').scrollIntoView({ block: 'center' });
+        var veto17 = laat17.querySelector('.paristot17__nappi');
+        var keski17 = function (el) {
+          var r = el.getBoundingClientRect();
+          return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        };
+        var os17 = function (el, tyyppi, piste) {
+          el.dispatchEvent(new PointerEvent(tyyppi, { bubbles: true, cancelable: true,
+            pointerId: 17, pointerType: 'touch', isPrimary: true, button: 0,
+            clientX: piste.x, clientY: piste.y }));
+        };
+        var va17 = keski17(veto17), vb17 = keski17(lok17[2]);
+        os17(veto17, 'pointerdown', va17);
+        os17(document, 'pointermove', { x: (va17.x + vb17.x) / 2, y: (va17.y + vb17.y) / 2 });
+        os17(document, 'pointermove', vb17);
+        os17(document, 'pointerup', vb17);
+        nyky.paristoVaihe = 21;
+        tehty = true;
+      }
+      else if (vaihe17p === 21) {
+        vaite(lokerossa17(2) === 1,
+              'luukku ' + paiva + ': vetämällä paristo ei siirtynyt lokeroon (' + tila17() + ')');
+        vaite(!document.querySelector('.paristo17--haamu'),
+              'luukku ' + paiva + ': vedon haamukuva jäi ruudulle');
+        valitseLaatikko17();
+        klik17(lok17[2]);                 // 4 + 2 + 1 = 7
+        klik17(lok17[3]);                 // täysi: valitsee
+        klik17(laat17);                   // 4 + 2 = 6
+        vaite(tila17() === '0,4,2,0' && !!kortti17.querySelector('.paristonaytto--valmis'),
+              'luukku ' + paiva + ': 4 + 2 ei valmistanut toista kierrosta (' + tila17() + ')');
+        odotaKierros17(3);
+        return;
+      }
+      else if (vaihe17p === 3) {
+        valitseLaatikko17();
+        for (var b17 = 0; b17 < 8; b17++) klik17(lok17[0]);   // 8 + 4 + 2 = 14
+        vaite(valot17() === '1110' && !kortti17.querySelector('.paristonaytto--valmis'),
+              'luukku ' + paiva + ': kahdeksikko ei täyttynyt tai 14 kelpasi (' + valot17() + ')');
+        klik17(lok17[1]);                 // täysi nelonen: valitsee
+        for (var c17 = 0; c17 < 4; c17++) klik17(laat17);
+        vaite(tila17() === '8,0,2,0',
+              'luukku ' + paiva + ': valinta ei pysynyt nelosessa tyhjennettäessä (' + tila17() + ')');
+        eiVaarin17('vajaa virta');
+        valitseLaatikko17();
+        klik17(lok17[3]);                 // 8 + 2 + 1 = 11
+        vaite(!!kortti17.querySelector('.paristonaytto--valmis'),
+              'luukku ' + paiva + ': 8 + 2 + 1 ei valmistanut kolmatta kierrosta (' + tila17() + ')');
+        odotaKierros17(4);
+        return;
+      }
+      else if (vaihe17p === 4) {
+        valitseLaatikko17();
+        for (var d17 = 0; d17 < 4; d17++) klik17(lok17[1]);   // 15
+        vaite(valot17() === '1111',
+              'luukku ' + paiva + ': kaikki valot eivät pala lopussa (' + valot17() + ')');
+        /* Luokka yksin ei todista mitaan, jos tyyli ei nayta sita. */
+        var nakyvat17 = Array.prototype.slice.call(kortti17.querySelectorAll(
+          '.paneeli17__lamppu--palaa, .paneeli17__paristo--nakyy'));
+        var himmeat17 = nakyvat17.filter(function (x) { return !(nakyvyys17(x) > 0.9); });
+        vaite(nakyvat17.length === 4 + 15 && himmeat17.length === 0,
+              'luukku ' + paiva + ': palava valo tai lokeron paristo ei näy ('
+              + himmeat17.length + ' himmeää, ' + nakyvat17.length + ' näkyväksi merkittyä)');
+        var r4 = rivit17();
+        vaite(r4.length === 4 && r4.every(function (r) {
+                return r.classList.contains('paristonaytto__rivi--valmis'); }),
+              'luukku ' + paiva + ': näytöllä ei ole neljää valmista riviä (P77)');
+        vaite(lok17.every(function (n) { return n.disabled; }),
+              'luukku ' + paiva + ': lokerot jäivät painettaviksi valmiin työn jälkeen');
+        vaite(!kortti17.querySelector('.paristot17'),
+              'luukku ' + paiva + ': tyhjä paristolaatikko jäi ruudulle');
+        vaite(!!kortti17.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': täysi virta ei tuonut lopetusnappia');
+        nyky.paristoVaihe = 5;
         tehty = true;
       }
       else { tehty = true; }

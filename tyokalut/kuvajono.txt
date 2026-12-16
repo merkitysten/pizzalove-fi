@@ -18,7 +18,9 @@
 #    14 -> 16 ja resepti 16 -> 17. Jono viittaa LUUKKUUN, joten se
 #    vanhenee joka kerta kun tehtava vaihtaa luukkua — ja vanhentunut
 #    rivi on tassa punainen, ei hiljainen.
-17 tehtava.reseptikuva   # koordinaattori, ChatGPT
+# ⚠️ P126 (16.12.2026): resepti lahti luukusta 17 odottamaan luukkua
+#    (muistio 70). Sen `reseptikuva`-rivi palaa tanne, kun resepti saa
+#    uuden luukun eika kuvaa viela ole.
 18 tehtava.aukikuva      # koordinaattori, ChatGPT
 18 tehtava.runkokuva     # koordinaattori, ChatGPT
 19 tehtava.pohjakuva     # koordinaattori itse (P67:n yhteydessa: tyhja ja paistettu)

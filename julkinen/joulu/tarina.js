@@ -1352,7 +1352,7 @@ window.TARINA = {
    "otsikko": "Joulupizzan oikea resepti",
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-17.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-17-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
@@ -1362,40 +1362,120 @@ window.TARINA = {
      "html": "<p>Basso luki reseptin ääneen.</p><h3>Joulupizzan resepti</h3><p><em>Kuuntele, mitä toinen toivoo.</em></p><p><em>Anna jotakin omastasi.</em></p><p><em>Tehkää yhdessä sellaista, mihin ette yksin pysty.</em></p><p><em>Jakakaa ilo.</em></p><p>Basso käänsi paperin ympäri.</p><p>– Missä paistoaika on?</p><p>Ei missään.</p><p>– Entä juuston määrä?</p><p>Ei missään.</p><p>– Edes vähän ananasta?</p><p>Ei.</p><p>Pahvi naurahti niin, että sen kansi narahti.</p><p>– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä. Eikä sitä oikeastaan kuulu säilyttää kaapissa.</p><p>Poksi hymyili.</p><p>– Ehkä tämän reseptin avulla voi valmistaa minkä tahansa toivepizzan.</p><p>Pahvi nyökkäsi.</p><p>– Jokaisen lempipizza voi olla erilainen. Mutta niiden kaikkien valmistamiseen tarvitaan samaa joulun reseptiä.</p><p>Basso mietti kymmentä täytettä.</p><p>Jos pizzalle sai valita kaksi erilaista täytettä, kuinka monta erilaista pizzaa niistä voisi syntyä?</p>"
     },
     {
-     "ohje": "Kokoa resepti.",
-     "reseptikuva": "door_16_resepti",
-     "palat": [
+     "ohje": "Anna P1-ZZ4:lle juuri niin paljon virtaa kuin näyttö pyytää.",
+     "paneelikuva": "luukku-17-paneeli.webp",
+     "paristokuva": "luukku-17-paristo.webp",
+     "lamppukuva": "luukku-17-lamppu.webp",
+     "paristoja": 15,
+     "geometria": {
+      "leveys": 1200,
+      "korkeus": 800,
+      "rajaus": [
+       100,
+       1140
+      ],
+      "valoY": 261,
+      "valoSade": 33,
+      "reikaY": 486,
+      "paristoLeveys": 80,
+      "paristoSuhde": 1.555,
+      "lokeroYla": 215,
+      "lokeroAla": 535
+     },
+     "lokerot": [
       {
-       "nimi": "yläreuna",
-       "muoto": "polygon(0% 0%, 62% 0%, 58% 34%, 0% 44%)"
+       "koko": 8,
+       "vasen": 100,
+       "oikea": 584,
+       "valo": 350,
+       "reiat": [
+        168,
+        220,
+        272,
+        324,
+        376,
+        427,
+        479,
+        531
+       ]
       },
       {
-       "nimi": "revitty kulma",
-       "muoto": "polygon(62% 0%, 100% 0%, 100% 38%, 58% 34%)"
+       "koko": 4,
+       "vasen": 584,
+       "oikea": 812,
+       "valo": 696,
+       "reiat": [
+        630,
+        676,
+        722,
+        769
+       ]
       },
       {
-       "nimi": "vasen alareuna",
-       "muoto": "polygon(0% 44%, 58% 34%, 52% 100%, 0% 100%)"
+       "koko": 2,
+       "vasen": 812,
+       "oikea": 975,
+       "valo": 894,
+       "reiat": [
+        869,
+        922
+       ]
       },
       {
-       "nimi": "oikea alareuna",
-       "muoto": "polygon(58% 34%, 100% 38%, 100% 100%, 52% 100%)"
+       "koko": 1,
+       "vasen": 975,
+       "oikea": 1140,
+       "valo": 1025,
+       "reiat": [
+        1028
+       ]
       }
      ],
+     "kierrokset": [
+      {
+       "nimi": "SILMÄ",
+       "maara": 5,
+       "teksti": "P1-ZZ4:n silmä välähti."
+      },
+      {
+       "nimi": "VIIKSET",
+       "maara": 6,
+       "teksti": "P1-ZZ4:n viikset värähtivät."
+      },
+      {
+       "nimi": "KÄDET",
+       "maara": 11,
+       "teksti": "P1-ZZ4:n kädet nytkähtivät."
+      },
+      {
+       "nimi": "SYDÄN",
+       "maara": 15,
+       "teksti": "Kaikki valot palavat. P1-ZZ4:n sydän syttyi."
+      }
+     ],
+     "apuKun": 2,
      "sanat": {
-      "kaaro": "Revennyt paperikäärö",
-      "pala": "Reseptin pala: {N}",
-      "paikka": "Paikka käärössä: {N}"
+      "naytto": "Robotin näyttö",
+      "paristo": "Paristo",
+      "laatikko": "Paristoja odottaa",
+      "laatikkoTyhja": "Kaikki paristot ovat lokeroissa",
+      "lokero": "Lokero: {N} paristoa, tilaa {K}",
+      "valoPalaa": "valo palaa",
+      "valoPimea": "valo on pimeänä",
+      "tulossa": "kuva tulossa"
      },
      "vastaukset": {
-      "alku": "Pahvi levitti käärön pöydälle.",
-      "valitseEnsin": "Valitse ensin pala.",
-      "eiIstunut": "Pala ei istunut tähän.",
-      "istui": "Pala istui paikalleen.",
-      "kaikki": "Käärö on kokonainen."
+      "alku": "Napauta paristoa ja sitten lokeroa. Voit myös vetää pariston sormella.",
+      "ensinParisto": "Napauta ensin paristoa.",
+      "kesken": "Valo syttyy vasta, kun lokero on täynnä.",
+      "taynna": "Tämä lokero on jo täynnä.",
+      "vahan": "Valot palavat, mutta virtaa tarvitaan lisää.",
+      "liikaa": "Nyt virtaa on liikaa.",
+      "apu": "Poksi: «Täytä ensin isoin lokero, joka ei anna liikaa.»"
      },
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "resepti",
+     "kuittaus": "Herätit P1-ZZ4:n.",
+     "kuittausApu": "Basso ja Poksi herättivät P1-ZZ4:n.",
+     "tehtava": "paristot",
      "laji": "vuoro"
     },
     {

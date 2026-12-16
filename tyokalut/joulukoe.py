@@ -1831,6 +1831,105 @@ MUTAATIOT = [
      "  pakassa.forEach(function (n) { pakka.appendChild(n); });",
      "  napit.forEach(function (n) { pakka.appendChild(n); });"),
 
+    # ---- P126: luukku 17 «Sammunut robotti», paristot lokeroihin ----
+    # Saanto «taynna tai tyhja», kierrokset 5 / 6 / 11 / 15, paristot jaavat
+    # lokeroihin, ja nayton rivit jaavat (P77). Jokainen kaataa vaitteen
+    # kavelyssa (`kalenteri.js`, haara `.paneeli17`).
+    ('P126: luukun 17 haara ei osu (vartija)',
+     'kalenteri.js',
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .paneeli17')) {",
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .paneeli17-ei')) {"),
+    ('P126: vajaa lokero antaa virtaa',
+     'tehtavat.js',
+     "  function taynna(i) { return lokerossa[i] >= LOKEROT[i].koko; }",
+     "  function taynna(i) { return lokerossa[i] > 0; }"),
+    ('P126: kierros valmistuu vaikka lokero on vajaa',
+     'tehtavat.js',
+     "    if (!vajaita && v === k.maara) { kierrosValmis(); return; }",
+     "    if (v === k.maara) { kierrosValmis(); return; }"),
+    ('P126: liika virta kelpaa',
+     'tehtavat.js',
+     "    if (!vajaita && v === k.maara) { kierrosValmis(); return; }",
+     "    if (!vajaita && v >= k.maara) { kierrosValmis(); return; }"),
+    ('P126: vajaan lokeron valo ei valkahda',
+     'tehtavat.js',
+     "    if (muuttui !== undefined && muuttui !== -1 && vajaa(muuttui)) valkahda(muuttui);\n",
+     ""),
+    ('P126: valinta ei pysy (kahdeksikko vaatisi 16 napautusta)',
+     'tehtavat.js',
+     "    else if (mista === -1 ? laatikossa() <= 0 : lokerossa[mista] <= 0) valittu = null;",
+     "    else valittu = null;"),
+    ('P126: tayden lokeron napautus vastaa «taynna» eika valitse',
+     'tehtavat.js',
+     "      if (taynna(nro)) { valittu = nro; piirra(); return; }\n",
+     ""),
+    ('P126: tyhja lokero ottaa pariston ilman valintaa',
+     'tehtavat.js',
+     "        kerro(palaute, V.ensinParisto || V.alku || '');\n        return;",
+     "        valittu = -1; siirra(-1, nro, true);\n        return;"),
+    ('P126: paristot nollautuvat kierrosten valissa',
+     'tehtavat.js',
+     "      kierros += 1;\n      liikaa = 0;",
+     "      kierros += 1;\n      lokerossa = lokerossa.map(function () { return 0; });\n"
+     "      piirra();\n      liikaa = 0;"),
+    ('P126: kierroksen vaihdon aikana lokero ottaa paristoja',
+     'tehtavat.js',
+     "    lukko = true;\n    naytto.classList.add('paristonaytto--valmis');",
+     "    lukko = false;\n    naytto.classList.add('paristonaytto--valmis');"),
+    ('P126: naytolla vain nykyinen kierros (valmiit rivit katoavat, P77)',
+     'tehtavat.js',
+     "      if (i > kierros) return;\n      var valmisRivi",
+     "      if (i !== kierros) return;\n      var valmisRivi"),
+    ('P126: naytolla binaariluku («ykkosia ja nollia ei nayteta»)',
+     'tehtavat.js',
+     "      rivi.appendChild(e('span', 'paristonaytto__maara', String(k.maara)));",
+     "      rivi.appendChild(e('span', 'paristonaytto__maara', String(k.maara)));\n"
+     "      rivi.appendChild(e('span', '', ('000' + k.maara.toString(2)).slice(-4)));"),
+    ('P126: veto ei pudota paristoa lokeroon',
+     'tehtavat.js',
+     "    if (lokero && napit.indexOf(lokero) >= 0) minne = napit.indexOf(lokero);",
+     "    if (false) minne = napit.indexOf(lokero);"),
+    ('P126: vedon haamukuva jaa ruudulle',
+     'tehtavat.js',
+     "    v.haamu.remove();\n    estaKlikki = true;\n    setTimeout(function () { estaKlikki = false; }, 0);\n"
+     "    var alla = document.elementFromPoint(ev.clientX, ev.clientY);\n"
+     "    var lokero = alla && alla.closest && alla.closest('.paneeli17__lokero');",
+     "    estaKlikki = true;\n    setTimeout(function () { estaKlikki = false; }, 0);\n"
+     "    var alla = document.elementFromPoint(ev.clientX, ev.clientY);\n"
+     "    var lokero = alla && alla.closest && alla.closest('.paneeli17__lokero');"),
+    ('P126: lokerot jaavat painettaviksi valmiin tyon jalkeen',
+     'tehtavat.js',
+     "      napit.forEach(function (n) { n.disabled = true; n.classList.remove('paneeli17__lokero--kohde'); });",
+     "      napit.forEach(function (n) { n.classList.remove('paneeli17__lokero--kohde'); });"),
+    ('P126: tyhja paristolaatikko jaa ruudulle',
+     'tehtavat.js',
+     "      laatikko.remove();\n      document.removeEventListener('pointermove', vetoLiikkuu);",
+     "      document.removeEventListener('pointermove', vetoLiikkuu);"),
+    ('P126: lokeron kosketusala puolittuu (P62 kohta 9)',
+     'tehtavat.js',
+     "    n.style.width = l17(l.oikea - l.vasen);",
+     "    n.style.width = l17((l.oikea - l.vasen) / 2);"),
+    ('P126: palava valo ei nay (luokka on, kuva ei)',
+     'kalenteri.css',
+     ".paneeli17__lamppu--palaa { opacity: 1;",
+     ".paneeli17__lamppu--palaa { opacity: .3;"),
+    ('P126: valkahdys peittaa juuri syttyneen valon',
+     'tehtavat.js',
+     "      if (taynna(nro)) lamput[nro].classList.remove('paneeli17__lamppu--valkahtaa');\n",
+     ""),
+    ('P126: sammunut valo nakyy palavana',
+     'kalenteri.css',
+     ".paneeli17__lamppu { opacity: 0;",
+     ".paneeli17__lamppu { opacity: 1;"),
+    ('P126: lokeron paristo ei nay',
+     'kalenteri.css',
+     ".paneeli17__paristo--nakyy { opacity: 1; }",
+     ".paneeli17__paristo--nakyy { opacity: .2; }"),
+    ('P126: paneeli vuotaa kortin yli (P76)',
+     'kalenteri.css',
+     ".paneeli17 { position: relative; width: 100%;",
+     ".paneeli17 { position: relative; width: 130%;"),
+
     # ---- Luukku 15: valitse, sitten kohde — tai veda (Marko 15.12.2026) ----
     # 📐 Vanhassa saannossa palan napautus poisti sen, ja 2–3 palaa peitti
     #    lautasen: kolmatta palaa ei saanut juuri millaan.
@@ -3189,19 +3288,22 @@ MUTAATIOT = [
      '.pala--valittu{transform:translateY(-8px) scale(1.18) rotate(var(--pala-kierto, 0deg));',
      '.pala--valittu{transform:translateY(-8px) scale(1.18);'),
 
-    # P54 (3.12.2026): koordinaattori mittasi ruudulta «iso harmaanbeige
-    # suorakulmio ohuin vaalein viivoin». Se oli `.resepti`n oma taustavari.
-    ('luukun 16 kaaro on taas koodilla piirretty laatikko',
-     'kalenteri.css',
-     '     nayttaa koodilla piirretylta. Pohja on nyt reseptikuva itse. */\n}',
-     '     nayttaa koodilla piirretylta. Pohja on nyt reseptikuva itse. */\n'
-     '  background: rgba(120, 85, 50, .18);\n}'),
-
-    # Himmea pohja taydella peitolla olisi valmis resepti: tehtavaa ei olisi.
-    ('luukun 16 reseptipohja ei ole himmea',
-     'kalenteri.css',
-     '  opacity: .22;',
-     '  opacity: 1;'),
+    # ⛔ P126: RESEPTI ODOTTAA LUUKKUA (muistio 70). Yksikaan luukku ei
+    # kayta `TEHTAVAT.resepti`a, joten kavelija ei mittaa sita, ja nama
+    # kaksi jaisivat hengiin. Palauta ne, kun resepti saa luukun.
+    # # P54 (3.12.2026): koordinaattori mittasi ruudulta «iso harmaanbeige
+    # # suorakulmio ohuin vaalein viivoin». Se oli `.resepti`n oma taustavari.
+    # ('luukun 16 kaaro on taas koodilla piirretty laatikko',
+    #  'kalenteri.css',
+    #  '     nayttaa koodilla piirretylta. Pohja on nyt reseptikuva itse. */\n}',
+    #  '     nayttaa koodilla piirretylta. Pohja on nyt reseptikuva itse. */\n'
+    #  '  background: rgba(120, 85, 50, .18);\n}'),
+    #
+    # # Himmea pohja taydella peitolla olisi valmis resepti: tehtavaa ei olisi.
+    # ('luukun 16 reseptipohja ei ole himmea',
+    #  'kalenteri.css',
+    #  '  opacity: .22;',
+    #  '  opacity: 1;'),
 
     ('luukussa 7 paperin pala peilataan',
      'kalenteri.css',

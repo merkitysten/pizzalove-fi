@@ -6351,7 +6351,427 @@ TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
   soitaLuukunOhje(luukku, apu);
 };
 
+/* -------------------------------- 17 · paristot robotin rintaluukkuun
+
+   P126 (16.12.2026): P1-ZZ4 sammui luukun 16 lopussa. Rintaluukussa on
+   nelja paristolokeroa vierekkain: 8, 4, 2 ja 1 paristoa. Lokeron
+   ylapuolella on merkkivalo, joka syttyy VASTA KUN LOKERO ON TAYNNA.
+   Nayttö kertoo osan ja maaran, nelja kierrosta: SILMA 5, VIIKSET 6,
+   KADET 11, SYDAN 15. Viimeisella kierroksella kaikki valot palavat ja
+   robotti kaynnistyy (jalkeen-kuva).
+
+   ⚠️ VALORIVI ON BINAARILUKU, MUTTA YKKOSIA JA NOLLIA EI NAYTETA (P126).
+   Lapsi nakee vain valot ja paristot. ⛔ Ala lisaa naytolle «1011»-riviä
+   tai lokeroihin numeroita: lokeron koon nakee sen reiista.
+
+   ⚠️ PUOLILLAAN OLEVA LOKERO EI ANNA VIRTAA (P126: «taynna tai tyhja»).
+   Sen valo valkahtaa ja sammuu — se on saannon ainoa opettaja, joten
+   valkahdys tulee JOKA kerta kun lokero jaa vajaaksi. Kierros valmistuu
+   vain, kun yhtaan vajaata lokeroa ei ole JA palavien lokeroiden paristot
+   ovat tasan naytön maara.
+
+   ⚠️ PARISTOT JAAVAT LOKEROIHIN KIERROKSELTA TOISELLE. Seuraava kierros
+   alkaa edellisen valoista: 5 → 6 on «ota ykkonen pois, tayta kakkonen»,
+   ja 11 → 15 on «tayta nelonen». Jos lokerot tyhjennettaisiin joka
+   kierroksella, viimeinen kierros olisi viisitoista samaa napautusta
+   eika lapsi nakisi, miten luvut muuttuvat toisikseen.
+
+   ⚠️ VALITSE, SITTEN KOHDE — TAI VEDA. Sama tapa kuin luukussa 15 (Marko
+   15.12.2026), jotta lapsi ei opettele kahta. Ero: valinta PYSYY, kun
+   lahteessa on viela paristoja, joten kahdeksan lokero taytetaan yhdella
+   valinnalla ja kahdeksalla napautuksella eika kuudellatoista.
+
+   ⚠️ VALOT JA PARISTOT OVAT KUVITUSTA (P126, tyylisaanto 7b). Paristo on
+   `luukku-17-paristo.webp`; palava valo on rajattu jalkeen-kuvan
+   otsalampusta (`luukku-17-lamppu.webp`). Paneelin omat valot ovat
+   sammuneet, ja palava valo nostetaan niiden paalle. ⛔ Ei piirrettya
+   valoa (radial-gradient, ympyra) sen tilalle. */
+TEHTAVAT.paristot = function (paikka, o, luukku, valmis, apu) {
+  var G = o.geometria || {};
+  var KL = G.leveys || 1200, KK = G.korkeus || 800;
+  var LOKEROT = o.lokerot || [];
+  var KIERROKSET = o.kierrokset || [];
+  var PARISTOJA = o.paristoja || LOKEROT.reduce(function (a, l) { return a + l.koko; }, 0);
+  var APU_KUN = o.apuKun || 2;
+  var PITO = 1500;           // 📐 sama pito kuin luukun 11 kierroksilla (P93 D.1)
+  var V = o.vastaukset || {};
+  var S = o.sanat || {};
+
+  var lokerossa = LOKEROT.map(function () { return 0; });
+  var kierros = 0;
+  var lukko = false;          // kierroksen vaihto kesken: napautukset odottavat
+  var ohi = false;
+  var valittu = null;         // null · -1 = laatikko · lokeron nro
+  var estaKlikki = false;     // vedon jalkeinen klikkaus ei saa tehda toista siirtoa
+  var liikaa = 0;             // montako kertaa tama kierros meni yli
+  var apuNaytetty = false;
+  var palaute;
+
+  function kuva(nimi, vara) {
+    return 'kuvat/' + (/\.webp$/.test(nimi || '') ? nimi : vara);
+  }
+  var PARISTO = kuva(o.paristokuva, 'luukku-17-paristo.webp');
+  var LAMPPU = kuva(o.lamppukuva, 'luukku-17-lamppu.webp');
+  function pros(x, koko) { return (100 * x / koko) + '%'; }
+  /* ⚠️ RAJAUS: paneelikuvasta naytetaan vain rintaluukun leveys (`G.rajaus`,
+     kuvan pikseleina). 📐 Mitattu 16.12. joulukokeen osassa 5: koko kuva
+     258 px:n levyisena antoi kakkosen lokerolle 34 px ja ykkoselle 36 px,
+     alle kosketusrajan 36 (P62 kohta 9). Robotin kasivarret reunoilla eivat
+     ole tehtavaa, joten ne rajataan pois ja lokerot levenevat. Vaaka-
+     asemat lasketaan rajauksen vasemmasta reunasta, pystyasemat koko
+     kuvasta (pystyssa ei rajata). */
+  var R0 = (G.rajaus || [0, KL])[0], RL = (G.rajaus || [0, KL])[1] - R0;
+  function x17(x) { return pros(x - R0, RL); }
+  function l17(w) { return pros(w, RL); }
+
+  /* ---- naytto: osa ja maara ----
+     Valmiit kierrokset jaavat naytolle pienina (P77: lapsen oma tyo ei
+     katoa), nykyinen on iso. Sama ratkaisu kuin luukun 11 vaa'an
+     yhtaloissa. `sailyta`: naytto jaa kuittaukseen. */
+  var naytto = e('div', 'paristonaytto sailyta');
+  naytto.setAttribute('aria-live', 'polite');
+  naytto.setAttribute('aria-label', S.naytto || 'Näyttö');
+  paikka.appendChild(naytto);
+  function piirraNaytto() {
+    naytto.textContent = '';
+    KIERROKSET.forEach(function (k, i) {
+      if (i > kierros) return;
+      var valmisRivi = i < kierros || (i === kierros && ohi);
+      var rivi = e('div', 'paristonaytto__rivi'
+        + (valmisRivi ? ' paristonaytto__rivi--valmis' : ''));
+      rivi.appendChild(e('span', 'paristonaytto__osa', k.nimi));
+      rivi.appendChild(e('span', 'paristonaytto__maara', String(k.maara)));
+      naytto.appendChild(rivi);
+    });
+  }
+
+  /* ---- rintaluukku: kuva, valot, paristot ja lokerot kohteina ---- */
+  var paneeli = e('div', 'paneeli17 sailyta');
+  paneeli.style.aspectRatio = RL + ' / ' + KK;
+  var pkuva = tilattuKuva(kuva(o.paneelikuva, 'luukku-17-paneeli.webp'),
+                          'paneeli17__kuva', S.tulossa);
+  pkuva.style.width = l17(KL);
+  pkuva.style.left = pros(-R0, RL);
+  paneeli.appendChild(pkuva);
+  paikka.appendChild(paneeli);
+
+  var lamput = [], napit = [], paristoKuvat = [];
+  LOKEROT.forEach(function (l, nro) {
+    var lamppu = e('img', 'paneeli17__lamppu');
+    lamppu.src = LAMPPU;
+    lamppu.alt = '';
+    lamppu.draggable = false;
+    var sade = G.valoSade || 33;
+    lamppu.style.left = x17(l.valo - sade);
+    lamppu.style.top = pros((G.valoY || 261) - sade, KK);
+    lamppu.style.width = l17(2 * sade);
+    paneeli.appendChild(lamppu);
+    lamput.push(lamppu);
+
+    /* Paristot seisovat lokeron reiissa: kuvan alareuna reian kohdalle.
+       Kuvat ovat valmiina piilossa, ja `piirra` nayttaa niista `lokerossa`
+       kappaletta — jokaisella paristolla on oma reikansa. */
+    var omat = [];
+    var pl = G.paristoLeveys || 80;
+    var pk = pl * (G.paristoSuhde || 311 / 200);
+    (l.reiat || []).forEach(function (x) {
+      var p = e('img', 'paneeli17__paristo');
+      p.src = PARISTO;
+      p.alt = '';
+      p.draggable = false;
+      p.style.left = x17(x - pl / 2);
+      p.style.top = pros((G.reikaY || 486) - pk, KK);
+      p.style.width = l17(pl);
+      paneeli.appendChild(p);
+      omat.push(p);
+    });
+    paristoKuvat.push(omat);
+
+    /* Lokero on nappi valon ylareunasta lokeron alareunaan: koko lokero on
+       kohde, ei yksittainen reika. ⚠️ Nappien rajat (`vasen`/`oikea`) ovat
+       kuvan lokeroita leveammat: naapurit koskettavat toisiaan, ja ykkonen
+       ulottuu rajauksen reunaan asti. 📐 Ykkosen oma lokero on vain 110
+       kuvapikselia, eli puhelimella alle kosketusrajan (P62 kohta 9). */
+    var n = e('button', 'paneeli17__lokero');
+    n.type = 'button';
+    n.setAttribute('data-lokero', String(nro));
+    n.setAttribute('data-koko', String(l.koko));
+    n.style.left = x17(l.vasen);
+    n.style.width = l17(l.oikea - l.vasen);
+    n.style.top = pros(G.lokeroYla || 215, KK);
+    n.style.height = pros((G.lokeroAla || 535) - (G.lokeroYla || 215), KK);
+    n.addEventListener('click', function () {
+      if (ohi || lukko) return;
+      if (estaKlikki) { estaKlikki = false; return; }
+      if (valittu === null) {
+        /* Ilman valintaa lokero VALITSEE oman paristonsa (kuten luukun 15
+           lautanen). Tyhja lokero pyytaa valitsemaan pariston. */
+        if (lokerossa[nro] > 0) { valittu = nro; piirra(); return; }
+        kerro(palaute, V.ensinParisto || V.alku || '');
+        return;
+      }
+      if (valittu === nro) { valittu = null; piirra(); return; }
+      /* ⚠️ TAYSI LOKERO VALITSEE OMAN PARISTONSA, VAIKKA JOKIN MUU OLISI
+         VALITTUNA. 📐 Mitattu selaimessa 16.12.: kun kahdeksikko oli
+         taytetty, laatikon paristo jai valituksi (valinta pysyy), ja lapsen
+         seuraava teko «ota nelosesta pois» sai vastaukseksi «lokero on jo
+         taynna». Tayteen lokeroon ei voi lisata, joten ainoa jarkeva
+         tulkinta napautukselle on «otan tasta». Vedolla taysi lokero
+         kieltaytyy edelleen (`siirra`), koska veto kertoo kohteen. */
+      if (taynna(nro)) { valittu = nro; piirra(); return; }
+      siirra(valittu, nro, true);
+    });
+    n.addEventListener('pointerdown', function (ev) {
+      if (lokerossa[nro] > 0) vetoAlkaa(ev, nro);
+    });
+    paneeli.appendChild(n);
+    napit.push(n);
+  });
+
+  /* ---- paristolaatikko: paikat ovat vakiot, jotta nakyma ei hypi ----
+     📐 Sama syy kuin luukun 15 `poyta--jako`ssa: kun paristot vahenevat,
+     rivi lyhenee ja seuraava napautus osuisi siihen kohtaan, jossa paristo
+     OLI. Laatikossa on aina `PARISTOJA` paikkaa; tyhja paikka on nakymaton
+     eika nappi. */
+  var laatikko = e('div', 'paristot17');
+  laatikko.setAttribute('role', 'group');
+  paikka.appendChild(laatikko);
+  laatikko.addEventListener('click', function (ev) {
+    if (ohi || lukko) return;
+    if (estaKlikki) { estaKlikki = false; return; }
+    var nappi = ev.target && ev.target.closest && ev.target.closest('.paristot17__nappi');
+    if (valittu !== null && valittu !== -1) { siirra(valittu, -1, true); return; }
+    if (!nappi) { valittu = null; piirra(); return; }
+    valittu = (valittu === -1) ? null : -1;
+    piirra();
+  });
+
+  palaute = palauteKentta(paikka);
+
+  function laatikossa() {
+    return PARISTOJA - lokerossa.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function taynna(i) { return lokerossa[i] >= LOKEROT[i].koko; }
+  function vajaa(i) { return lokerossa[i] > 0 && !taynna(i); }
+  function virta() {
+    return LOKEROT.reduce(function (a, l, i) { return a + (taynna(i) ? l.koko : 0); }, 0);
+  }
+
+  /* Yksi paristo lahteesta kohteeseen. `pysy`: napautuksella valinta jaa
+     lahteeseen, jos siella on viela paristoja (ks. alun selitys). */
+  function siirra(mista, minne, pysy) {
+    if (mista === minne || ohi || lukko) return false;
+    if (mista === -1 ? laatikossa() <= 0 : lokerossa[mista] <= 0) return false;
+    if (minne !== -1 && taynna(minne)) {
+      /* Taysi lokero ei ota: sen paristot heilahtavat, ja valinta jaa.
+         (Lokeron nappi on lapinakyva, joten heilahdus on paristoissa.) */
+      paristoKuvat[minne].forEach(function (p) {
+        p.classList.remove('paneeli17__paristo--ei');
+        void p.offsetWidth;
+        p.classList.add('paneeli17__paristo--ei');
+        setTimeout(function () { p.classList.remove('paneeli17__paristo--ei'); }, 450);
+      });
+      kerro(palaute, V.taynna || '');
+      return false;
+    }
+    if (mista !== -1) lokerossa[mista] -= 1;
+    if (minne !== -1) lokerossa[minne] += 1;
+    if (!pysy) valittu = null;
+    else if (mista === -1 ? laatikossa() <= 0 : lokerossa[mista] <= 0) valittu = null;
+    piirra();
+    arvioi(minne !== -1 ? minne : mista);
+    return true;
+  }
+
+  /* ---- VETO: paristo sormen alla, pudotus sinne minne sormi nousee ----
+     Alle 8 px:n liike on napautus, joka hoidetaan klikkauksena. */
+  var veto = null;
+  function vetoAlkaa(ev, mista) {
+    if (ohi || lukko || ev.button > 0) return;
+    veto = { mista: mista, x: ev.clientX, y: ev.clientY, haamu: null, id: ev.pointerId };
+  }
+  function vetoLiikkuu(ev) {
+    if (!veto || ev.pointerId !== veto.id) return;
+    var dx = ev.clientX - veto.x, dy = ev.clientY - veto.y;
+    if (!veto.haamu) {
+      if (dx * dx + dy * dy < 64) return;
+      veto.haamu = e('img', 'paristo17--haamu');
+      veto.haamu.src = PARISTO;
+      veto.haamu.alt = '';
+      document.body.appendChild(veto.haamu);
+    }
+    ev.preventDefault();
+    veto.haamu.style.left = ev.clientX + 'px';
+    veto.haamu.style.top = ev.clientY + 'px';
+  }
+  function vetoPaattyy(ev) {
+    if (!veto || ev.pointerId !== veto.id) return;
+    var v = veto;
+    veto = null;
+    if (!v.haamu) return;              // napautus: klikkaus hoitaa
+    v.haamu.remove();
+    estaKlikki = true;
+    setTimeout(function () { estaKlikki = false; }, 0);
+    var alla = document.elementFromPoint(ev.clientX, ev.clientY);
+    var lokero = alla && alla.closest && alla.closest('.paneeli17__lokero');
+    var minne = null;
+    if (lokero && napit.indexOf(lokero) >= 0) minne = napit.indexOf(lokero);
+    else if (alla && alla.closest && alla.closest('.paristot17') === laatikko) minne = -1;
+    valittu = null;
+    if (minne === null || !siirra(v.mista, minne, false)) piirra();
+  }
+  function vetoPeruttu(ev) {
+    if (!veto || ev.pointerId !== veto.id) return;
+    if (veto.haamu) veto.haamu.remove();
+    veto = null;
+    piirra();
+  }
+  document.addEventListener('pointermove', vetoLiikkuu, { passive: false });
+  document.addEventListener('pointerup', vetoPaattyy);
+  document.addEventListener('pointercancel', vetoPeruttu);
+
+  function piirra() {
+    var jaljella = laatikossa();
+    if (valittu === -1 && jaljella <= 0) valittu = null;
+    if (valittu !== null && valittu >= 0 && lokerossa[valittu] <= 0) valittu = null;
+
+    laatikko.innerHTML = '';
+    for (var i = 0; i < PARISTOJA; i++) {
+      if (i >= jaljella) { laatikko.appendChild(e('span', 'paristot17__tyhja')); continue; }
+      var pn = e('button', 'paristot17__nappi');
+      pn.type = 'button';
+      pn.setAttribute('aria-label', S.paristo || 'Paristo');
+      var pk = e('img', 'paristo17');
+      pk.src = PARISTO;
+      pk.alt = '';
+      pk.draggable = false;
+      /* Valittuna nakyy YKSI paristo: se joka lahtee seuraavalla napautuksella. */
+      var tamaValittu = valittu === -1 && i === jaljella - 1;
+      if (tamaValittu) pk.classList.add('paristo17--valittu');
+      pn.setAttribute('aria-pressed', tamaValittu ? 'true' : 'false');
+      pn.appendChild(pk);
+      pn.addEventListener('pointerdown', function (ev) { vetoAlkaa(ev, -1); });
+      laatikko.appendChild(pn);
+    }
+    laatikko.setAttribute('aria-label', jaljella ? (S.laatikko || '') : (S.laatikkoTyhja || ''));
+    laatikko.classList.toggle('paristot17--kohde', valittu !== null && valittu !== -1);
+
+    LOKEROT.forEach(function (l, nro) {
+      paristoKuvat[nro].forEach(function (p, k) {
+        p.classList.toggle('paneeli17__paristo--nakyy', k < lokerossa[nro]);
+        p.classList.toggle('paristo17--valittu',
+                           valittu === nro && k === lokerossa[nro] - 1);
+      });
+      lamput[nro].classList.toggle('paneeli17__lamppu--palaa', taynna(nro));
+      /* ⚠️ TAYSI LOKERO KATKAISEE VALKAHDYKSEN. 📐 Mitattu 16.12.: kun
+         neljas paristo tuli alle 0,7 s kolmannen jalkeen, edellisen
+         valkahdyksen animaatio peitti palavan valon (animaatio voittaa
+         luokan `opacity`n), ja valo nayttaisi sammuneelta kunnes ajastin
+         poisti luokan. */
+      if (taynna(nro)) lamput[nro].classList.remove('paneeli17__lamppu--valkahtaa');
+      var n = napit[nro];
+      n.classList.toggle('paneeli17__lokero--kohde', valittu !== null && valittu !== nro);
+      n.setAttribute('data-n', String(lokerossa[nro]));
+      n.setAttribute('aria-label', (S.lokero || '{N}/{K}')
+        .replace('{K}', String(l.koko)).replace('{N}', String(lokerossa[nro]))
+        + ', ' + (taynna(nro) ? (S.valoPalaa || '') : (S.valoPimea || '')));
+    });
+  }
+
+  /* Vajaan lokeron valo valkahtaa ja sammuu. Luokka otetaan pois ja
+     lisataan uudelleen, jotta toinen paristo samaan lokeroon valkahtaa
+     myos. ⚠️ Valkahdys ei ole palava valo: `--palaa` ja `--valkahtaa`
+     eivat ole koskaan paalla yhta aikaa — `piirra` poistaa valkahdyksen
+     tayden lokeron valosta, ja `arvioi` valkahduttaa vain vajaan. */
+  function valkahda(i) {
+    var l = lamput[i];
+    l.classList.remove('paneeli17__lamppu--valkahtaa');
+    void l.offsetWidth;
+    l.classList.add('paneeli17__lamppu--valkahtaa');
+    setTimeout(function () { l.classList.remove('paneeli17__lamppu--valkahtaa'); }, 700);
+  }
+
+  function arvioi(muuttui) {
+    if (muuttui !== undefined && muuttui !== -1 && vajaa(muuttui)) valkahda(muuttui);
+    var k = KIERROKSET[kierros];
+    if (!k) return;
+    var vajaita = LOKEROT.some(function (l, i) { return vajaa(i); });
+    var v = virta();
+    if (!vajaita && v === k.maara) { kierrosValmis(); return; }
+    if (vajaita) { kerro(palaute, V.kesken || ''); return; }
+    if (v === 0) { kerro(palaute, apuNaytetty ? (V.apu || '') : (V.alku || '')); return; }
+    if (v < k.maara) { kerro(palaute, apuNaytetty ? (V.apu || '') : (V.vahan || '')); return; }
+    /* Liikaa virtaa. ⚠️ Ei lukua: «virtaa on kolme liikaa» olisi vastaus. */
+    liikaa += 1;
+    if (liikaa >= APU_KUN) apuNaytetty = true;
+    kerro(palaute, apuNaytetty ? (V.apu || V.liikaa || '') : (V.liikaa || ''));
+  }
+
+  function kierrosValmis() {
+    var k = KIERROKSET[kierros];
+    valittu = null;
+    piirra();
+    kerro(palaute, k.teksti || '', true);
+    if (kierros >= KIERROKSET.length - 1) {
+      /* SYDAN: kaikki valot palavat. Tulos jaa ruudulle (P77), ja lapsi
+         jatkaa itse — sen jalkeen kalenteri nayttaa jalkeen-kuvan. */
+      ohi = true;
+      piirraNaytto();
+      napit.forEach(function (n) { n.disabled = true; n.classList.remove('paneeli17__lokero--kohde'); });
+      /* Tyhja laatikko lahtee: se ei ole lapsen tyota vaan 110 px tyhjaa
+         paneelin ja palautteen valissa (📐 390 px:n ruudulla 16.12.).
+         Sama kuin luukun 16 kuvapakka. */
+      laatikko.remove();
+      document.removeEventListener('pointermove', vetoLiikkuu);
+      document.removeEventListener('pointerup', vetoPaattyy);
+      document.removeEventListener('pointercancel', vetoPeruttu);
+      lopeta(paikka, valmis);
+      return;
+    }
+    /* ⚠️ PITO ENNEN UUTTA KIERROSTA, JA SEN AIKANA KOSKETUS ODOTTAA. Lapsi
+       nakee valojen palavan ja nayton rivin valmistuvan ennen kuin naytto
+       pyytaa uutta. Paristot jaavat lokeroihin (ks. alku). */
+    lukko = true;
+    naytto.classList.add('paristonaytto--valmis');
+    var valmisNro = kierros + 1;
+    setTimeout(function () {
+      if (ohi) return;
+      kierros += 1;
+      liikaa = 0;
+      apuNaytetty = false;
+      lukko = false;
+      naytto.classList.remove('paristonaytto--valmis');
+      piirraNaytto();
+      kerroKierros(valmisNro);
+    }, PITO);
+  }
+
+  /* Kierrosaani `tehtava-17-kierros-N` soi, kun N:s kierros on valmis ja
+     uusi alkaa (P126: kolme kierrosaanta neljalle kierrokselle — ohje
+     `tehtava-17-1` kertoo ensimmaisen). ⛔ EI ILMOITETA OHJEEKSI NIMEA,
+     JOTA EI OLE AANITETTY: «Kuuntele uudelleen» soittaisi hiljaisuutta
+     (sama saanto kuin luukussa 11). */
+  function kerroKierros(n) {
+    if (!apu || !apu.soitaOhje || !luukku || !luukku.paiva) return;
+    var nro = Number(luukku.paiva);
+    var nimi = 'tehtava-' + (nro < 10 ? '0' : '') + nro + '-kierros-' + n;
+    if (!apu.onkoAani) { apu.soitaOhje(nimi); return; }
+    apu.onkoAani(nimi).then(function (on) { if (on && !ohi) apu.soitaOhje(nimi); });
+  }
+
+  piirraNaytto();
+  piirra();
+  kerro(palaute, V.alku || '');
+  soitaLuukunOhje(luukku, apu);
+};
+
 /* ----------------------------------- 16 · revennyt resepti
+
+   ⚠️ ODOTTAA LUUKKUA (P126, 16.12.2026): luukku 17 on nyt «Sammunut robotti»
+   (`TEHTAVAT.paristot`), ja vanha luukun 17 teksti resepteineen on
+   säästössä myöhempiin luukkuihin. Koodi jää koskematta ja data on
+   muistiossa `sisalto/tarina/70_resepti_odottaa_luukkua.md` — yksi liitos
+   `tehtavat.json`:iin palauttaa sen. ⛔ Älä poista tätä funktiota.
 
    ⚠️ YKSI KUVA, JONKA KOODI REPII — EI NELJÄ PALAKUVAA. Erillisinä kuvina
    repeämien reunat eivät osuisi yhteen pikselilleen, ja kokoamisesta tulisi

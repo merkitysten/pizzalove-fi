@@ -2698,6 +2698,84 @@ button,input,select,textarea{font-family:inherit}
   50% { box-shadow: 0 0 0 4px rgba(246, 200, 98, .60), 0 0 22px rgba(246, 200, 98, .70); } }
 @media (prefers-reduced-motion: reduce) { .lautanen--hehkuu { animation: none; } }
 
+/* ------------------------------ luukku 17 · paristot rintaluukkuun (P126) */
+/* Näyttö on TEKSTIÄ eikä piirretty ruutu (P47): sama ratkaisu kuin luukun
+   11 vaa'an näytössä. Valmiit kierrokset jäävät pieninä vihreinä (P77). */
+.paristonaytto { margin: 2px 0 6px; text-align: center; line-height: 1.2;
+  font-weight: 800; color: var(--ruskea, #3a2204); font-variant-numeric: tabular-nums; }
+.paristonaytto__rivi { font-size: clamp(26px, 8vw, 36px); white-space: nowrap;
+  letter-spacing: .04em; }
+.paristonaytto__maara { margin-left: .4em; }
+.paristonaytto__rivi--valmis { font-size: clamp(15px, 4.4vw, 19px); color: #17893f; }
+.paristonaytto--valmis .paristonaytto__rivi:last-child { color: #17893f; }
+/* ⚠️ VALOT JA PARISTOT OVAT KUVIA PANEELIKUVAN PÄÄLLÄ, prosentteina sen
+   koosta (`tehtavat.json` → `geometria`), joten ne pysyvät reikien ja
+   lasien kohdalla joka leveydellä. ⛔ Ei piirrettyä valoa tai paristoa. */
+/* ⚠️ KUVASTA NÄYTETÄÄN VAIN RINTALUUKKU (`geometria.rajaus`), ei robotin
+   käsivarsia. 📐 Mitattu 16.12. 360 px:n ruudulla: koko kuvana kakkosen ja
+   ykkösen lokerot jäivät 34–36 px:iin, alle kosketusrajan (P62 kohta 9).
+   ⛔ Paneelia ei levennetä kortin reunojen yli: P76 kohta 1 kieltää sen,
+   ja `vuoro-reunasta` on luukun 12 oma linjaus (P96), ei tämän. */
+.paneeli17 { position: relative; width: 100%; margin: 0 auto 8px;
+  border-radius: 12px; overflow: hidden; }
+.paneeli17__kuva { position: absolute; top: 0; height: 100%; max-width: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.paneeli17__lamppu, .paneeli17__paristo { position: absolute; height: auto;
+  pointer-events: none; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; }
+.paneeli17__lamppu { opacity: 0; transition: opacity .25s ease; }
+.paneeli17__lamppu--palaa { opacity: 1;
+  filter: drop-shadow(0 0 4px rgba(255, 214, 90, .95)) drop-shadow(0 0 10px rgba(255, 197, 61, .8)); }
+/* Vajaa lokero: valo välkähtää ja sammuu (P126 «täynnä tai tyhjä»). */
+.paneeli17__lamppu--valkahtaa { animation: lamppu17Valkahdus .7s linear; }
+@keyframes lamppu17Valkahdus {
+  0% { opacity: 0; } 12% { opacity: .9; } 25% { opacity: .15; }
+  40% { opacity: .7; } 55%, 100% { opacity: 0; } }
+.paneeli17__paristo { opacity: 0; transition: opacity .15s ease, transform .15s ease; }
+.paneeli17__paristo--nakyy { opacity: 1; }
+.paneeli17__paristo.paristo17--valittu { transform: translateY(-12%);
+  filter: drop-shadow(0 0 3px rgba(246, 200, 98, 1)) drop-shadow(0 0 6px rgba(246, 200, 98, .9)); }
+.paneeli17__paristo--ei { animation: paristo17Ei .45s ease; }
+@keyframes paristo17Ei { 0%, 100% { translate: 0 0; } 25% { translate: -6% 0; } 75% { translate: 6% 0; } }
+/* Lokero on läpinäkyvä nappi koko lokeron päällä: kohde on lokero, ei reikä.
+   ⚠️ `touch-action: none` vain kun lokerossa on paristo (veto alkaa siitä);
+   tyhjästä lokerosta sormi saa vierittää korttia. */
+.paneeli17__lokero { position: absolute; padding: 0; border: 0; background: none;
+  border-radius: 10px; cursor: pointer; touch-action: none;
+  -webkit-tap-highlight-color: transparent; }
+.paneeli17__lokero[data-n="0"] { touch-action: manipulation; }
+.paneeli17__lokero:disabled { cursor: default; }
+.paneeli17__lokero:focus-visible { outline: 3px solid var(--kulta); outline-offset: -3px; }
+.paneeli17__lokero--kohde { outline: 2px dashed var(--kulta); outline-offset: -4px; }
+/* Paristolaatikko: aina kaksi kahdeksan paikan riviä, joten korkeus ei muutu
+   paristojen lähtiessä (sama syy kuin `.poyta--jako`). */
+.paristot17 { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 4px 2px; width: min(420px, 100%); margin: 4px auto 8px; padding: 2px;
+  border-radius: 12px; }
+/* ⚠️ `auto-fill`, EI kahdeksaa saraketta: 📐 kahdeksan saraketta antoi
+   360 px:n ruudulla 30 px:n napit (P62 kohta 9: vähintään 36). Rivejä on
+   puhelimella kolme ja leveämmällä kaksi, mutta paikkoja on aina
+   viisitoista, joten korkeus ei muutu kesken tehtävän. */
+.paristot17__nappi, .paristot17__tyhja { height: 50px; min-width: 0; }
+.paristot17__nappi { display: flex; align-items: center; justify-content: center;
+  padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
+.paristot17__nappi:focus-visible { outline: 3px solid var(--kulta);
+  outline-offset: 1px; border-radius: 10px; }
+.paristo17 { display: block; height: 46px; width: auto; max-width: 100%;
+  object-fit: contain; pointer-events: none; -webkit-user-select: none;
+  user-select: none; -webkit-touch-callout: none; }
+.paristot17 .paristo17--valittu { transform: translateY(-5px) scale(1.12);
+  filter: drop-shadow(0 0 3px rgba(246, 200, 98, 1)) drop-shadow(0 0 6px rgba(246, 200, 98, .9)); }
+.paristot17--kohde { outline: 2px dashed var(--kulta); outline-offset: 2px; }
+.paristo17--haamu { position: fixed; z-index: 9999; height: 60px; width: auto;
+  transform: translate(-50%, -60%); pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
+@media (prefers-reduced-motion: reduce) {
+  .paristot17 .paristo17--valittu, .paneeli17__paristo.paristo17--valittu { transform: none; }
+  .paneeli17__lamppu--valkahtaa { animation: none; opacity: .45; }
+  .paneeli17__paristo--ei { animation: none; }
+}
+
 /* ----------------------------------------------- luukku 19 · sydänpizza */
 /* ⚠️ Pohjan MUOTO tulee kuvasta, ei CSS:stä: taikinasta muotoiltu sydän ei
    ole pyöreä pizza. */

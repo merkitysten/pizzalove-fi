@@ -921,59 +921,107 @@
    "en": ""
   },
   "luukut.17.0.ohje": {
-   "fi": "Kokoa resepti.",
+   "fi": "Anna P1-ZZ4:lle juuri niin paljon virtaa kuin näyttö pyytää.",
    "en": ""
   },
-  "luukut.17.0.palat.0.nimi": {
-   "fi": "yläreuna",
+  "luukut.17.0.kierrokset.0.nimi": {
+   "fi": "SILMÄ",
    "en": ""
   },
-  "luukut.17.0.palat.1.nimi": {
-   "fi": "revitty kulma",
+  "luukut.17.0.kierrokset.0.teksti": {
+   "fi": "P1-ZZ4:n silmä välähti.",
    "en": ""
   },
-  "luukut.17.0.palat.2.nimi": {
-   "fi": "vasen alareuna",
+  "luukut.17.0.kierrokset.1.nimi": {
+   "fi": "VIIKSET",
    "en": ""
   },
-  "luukut.17.0.palat.3.nimi": {
-   "fi": "oikea alareuna",
+  "luukut.17.0.kierrokset.1.teksti": {
+   "fi": "P1-ZZ4:n viikset värähtivät.",
    "en": ""
   },
-  "luukut.17.0.sanat.kaaro": {
-   "fi": "Revennyt paperikäärö",
+  "luukut.17.0.kierrokset.2.nimi": {
+   "fi": "KÄDET",
    "en": ""
   },
-  "luukut.17.0.sanat.pala": {
-   "fi": "Reseptin pala: {N}",
+  "luukut.17.0.kierrokset.2.teksti": {
+   "fi": "P1-ZZ4:n kädet nytkähtivät.",
    "en": ""
   },
-  "luukut.17.0.sanat.paikka": {
-   "fi": "Paikka käärössä: {N}",
+  "luukut.17.0.kierrokset.3.nimi": {
+   "fi": "SYDÄN",
+   "en": ""
+  },
+  "luukut.17.0.kierrokset.3.teksti": {
+   "fi": "Kaikki valot palavat. P1-ZZ4:n sydän syttyi.",
+   "en": ""
+  },
+  "luukut.17.0.sanat.naytto": {
+   "fi": "Robotin näyttö",
+   "en": ""
+  },
+  "luukut.17.0.sanat.paristo": {
+   "fi": "Paristo",
+   "en": ""
+  },
+  "luukut.17.0.sanat.laatikko": {
+   "fi": "Paristoja odottaa",
+   "en": ""
+  },
+  "luukut.17.0.sanat.laatikkoTyhja": {
+   "fi": "Kaikki paristot ovat lokeroissa",
+   "en": ""
+  },
+  "luukut.17.0.sanat.lokero": {
+   "fi": "Lokero: {N} paristoa, tilaa {K}",
+   "en": ""
+  },
+  "luukut.17.0.sanat.valoPalaa": {
+   "fi": "valo palaa",
+   "en": ""
+  },
+  "luukut.17.0.sanat.valoPimea": {
+   "fi": "valo on pimeänä",
+   "en": ""
+  },
+  "luukut.17.0.sanat.tulossa": {
+   "fi": "kuva tulossa",
    "en": ""
   },
   "luukut.17.0.vastaukset.alku": {
-   "fi": "Pahvi levitti käärön pöydälle.",
+   "fi": "Napauta paristoa ja sitten lokeroa. Voit myös vetää pariston sormella.",
    "en": ""
   },
-  "luukut.17.0.vastaukset.valitseEnsin": {
-   "fi": "Valitse ensin pala.",
+  "luukut.17.0.vastaukset.ensinParisto": {
+   "fi": "Napauta ensin paristoa.",
    "en": ""
   },
-  "luukut.17.0.vastaukset.eiIstunut": {
-   "fi": "Pala ei istunut tähän.",
+  "luukut.17.0.vastaukset.kesken": {
+   "fi": "Valo syttyy vasta, kun lokero on täynnä.",
    "en": ""
   },
-  "luukut.17.0.vastaukset.istui": {
-   "fi": "Pala istui paikalleen.",
+  "luukut.17.0.vastaukset.taynna": {
+   "fi": "Tämä lokero on jo täynnä.",
    "en": ""
   },
-  "luukut.17.0.vastaukset.kaikki": {
-   "fi": "Käärö on kokonainen.",
+  "luukut.17.0.vastaukset.vahan": {
+   "fi": "Valot palavat, mutta virtaa tarvitaan lisää.",
+   "en": ""
+  },
+  "luukut.17.0.vastaukset.liikaa": {
+   "fi": "Nyt virtaa on liikaa.",
+   "en": ""
+  },
+  "luukut.17.0.vastaukset.apu": {
+   "fi": "Poksi: «Täytä ensin isoin lokero, joka ei anna liikaa.»",
    "en": ""
   },
   "luukut.17.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Herätit P1-ZZ4:n.",
+   "en": ""
+  },
+  "luukut.17.0.kuittausApu": {
+   "fi": "Basso ja Poksi herättivät P1-ZZ4:n.",
    "en": ""
   },
   "luukut.18.0.ohje": {
