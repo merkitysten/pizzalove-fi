@@ -3284,13 +3284,17 @@ function koeAjo() {
   tila.avatut = vanhatAvatut;
 
   // 4 · vaihe seuraa edistymistä eikä palaa taaksepäin
+  //     P129 (16.12.): uudessa tarinassa savu pahenee luukuissa 18–21 ja
+  //     käänne tulee luukussa 22, joten vaihe 2 jatkuu luukkuun 21 asti,
+  //     vaihe 3 alkaa luukusta 22 ja vaihe 4 luukusta 23.
   var vanhatKoetut = tila.koetut;
   tila.koetut = [];                vaite(vaihe().nro === 1, 'alkuvaihe ei ole 1');
   tila.koetut = [8];               vaite(vaihe().nro === 2, 'luukku 8 ei vaihda vaihetta 2:een');
-  tila.koetut = [8, 17];           vaite(vaihe().nro === 3, 'luukku 17 ei vaihda vaihetta 3:een');
-  tila.koetut = [8, 17, 20];       vaite(vaihe().nro === 4, 'luukku 20 ei vaihda vaihetta 4:een');
-  tila.koetut = [8, 17, 20, 24];   vaite(vaihe().nro === 5, 'luukku 24 ei vaihda vaihetta 5:een');
-  tila.koetut = [8, 17, 20, 24, 1];vaite(vaihe().nro === 5, 'vanhan luukun avaaminen synkensi tehtaan');
+  tila.koetut = [8, 17, 20];       vaite(vaihe().nro === 2, 'tehdas kirkastui ennen luukun 21 käännettä (P129: vaihe 2 jatkuu luukkuun 21)');
+  tila.koetut = [8, 21];           vaite(vaihe().nro === 3, 'luukku 21 ei vaihda vaihetta 3:een (P129)');
+  tila.koetut = [8, 21, 22];       vaite(vaihe().nro === 4, 'luukku 22 ei vaihda vaihetta 4:een (P129)');
+  tila.koetut = [8, 21, 22, 24];   vaite(vaihe().nro === 5, 'luukku 24 ei vaihda vaihetta 5:een');
+  tila.koetut = [8, 21, 22, 24, 1];vaite(vaihe().nro === 5, 'vanhan luukun avaaminen synkensi tehtaan');
   tila.koetut = vanhatKoetut;
 
   // 5 · jokainen luukku piirtyy, ja jokaisessa vuorossa on avustettu

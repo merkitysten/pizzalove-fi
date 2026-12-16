@@ -125,13 +125,13 @@ window.TARINA = {
   {
    "nro": 3,
    "nimi": "Pahvin sydän",
-   "alkaen": 18,
+   "alkaen": 22,
    "kuva": "vaihe-3.webp"
   },
   {
    "nro": 4,
    "nimi": "Sydän herää",
-   "alkaen": 21,
+   "alkaen": 23,
    "kuva": "vaihe-4.webp"
   },
   {
@@ -1856,7 +1856,7 @@ window.TARINA = {
   "esikatselu-14.webp": "b45a1699",
   "esikatselu-15.webp": "56426106",
   "esikatselu-16.webp": "23ba2207",
-  "esikatselu-17.webp": "e449c23a",
+  "esikatselu-17.webp": "37ff6853",
   "esikatselu-18.webp": "1c188eb0",
   "esikatselu-19.webp": "c118e753",
   "esikatselu-20.webp": "48ad751b",
@@ -1880,7 +1880,7 @@ window.TARINA = {
   "iso-14.webp": "c241845f",
   "iso-15.webp": "80bfb876",
   "iso-16.webp": "2890071a",
-  "iso-17.webp": "3c0583f7",
+  "iso-17.webp": "bc03c640",
   "iso-18.webp": "b3ec698a",
   "iso-19.webp": "ec0f55c2",
   "iso-20.webp": "de52ec61",
@@ -1904,7 +1904,7 @@ window.TARINA = {
   "luukku-14.pdf": "354fc6f1",
   "luukku-15.pdf": "aa75a60f",
   "luukku-16.pdf": "18a985f3",
-  "luukku-17.pdf": "f7279a78",
+  "luukku-17.pdf": "c2e66230",
   "luukku-18.pdf": "2dde2f3d",
   "luukku-19.pdf": "b642f0cd",
   "luukku-20.pdf": "219fbdf9",

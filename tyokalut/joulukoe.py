@@ -1946,6 +1946,18 @@ MUTAATIOT = [
      ".paneeli17 { position: relative; width: 100%;",
      ".paneeli17 { position: relative; width: 130%;"),
 
+    # ---- P129: vaihekuvien aloitusluukut uuden tarinan mukaan ----
+    # Savu pahenee luukuissa 18-21, kaanne tulee luukussa 22. Vanhat rajat
+    # (18 ja 21) kaatavat itsetestin kohdan 4 (`kalenteri.js`).
+    ('P129: Pahvin sydan alkaa taas luukusta 18',
+     'tarina.js',
+     '   "alkaen": 22,',
+     '   "alkaen": 18,'),
+    ('P129: Sydan heraa alkaa taas luukusta 21',
+     'tarina.js',
+     '   "alkaen": 23,',
+     '   "alkaen": 21,'),
+
     # ---- Luukku 15: valitse, sitten kohde — tai veda (Marko 15.12.2026) ----
     # 📐 Vanhassa saannossa palan napautus poisti sen, ja 2–3 palaa peitti
     #    lautasen: kolmatta palaa ei saanut juuri millaan.
