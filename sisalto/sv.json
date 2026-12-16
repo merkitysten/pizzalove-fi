@@ -125,20 +125,21 @@
     }
   },
   "tekijat": {
-    "title": "Skaparna bakom Pizza Love – Marko Blomqvist och barnen",
-    "kuvaus": "Pizza Love®-spelen görs av Marko Blomqvist, prisbelönt lärare och manusförfattare från Tammerfors, och hans barn. Merkitysten Oy, Tammerfors.",
+    "title": "Skaparna bakom Pizza Love – Marko Blomqvist, Hilla och Ukko",
+    "kuvaus": "Pizza Love®-spelen har utvecklats av Marko Blomqvist, prisbelönt lärare och manusförfattare från Tammerfors. Hans barn Hilla och Ukko hjälper till. Merkitysten Oy, Tammerfors.",
     "h1": "Skaparna bakom Pizza Love",
-    "ingressi": "Pizza Love görs av Marko Blomqvist från Tammerfors och hans barn.",
-    "kuva_alt": "Marko Blomqvist och hans barn i Pizza Love-tröjor.",
+    "ingressi": "Pizza Love har utvecklats av Marko Blomqvist från Tammerfors. Hans barn Hilla och Ukko hjälper till.",
+    "kuva_alt": "Marko Blomqvist och hans barn Hilla och Ukko i Pizza Love-tröjor.",
     "marko_otsikko": "Marko Blomqvist",
-    "marko_rooli": "Spelets skapare · prisbelönt lärare och manusförfattare",
+    "marko_rooli": "Spelets utvecklare · prisbelönt lärare och manusförfattare",
     "marko": [
       "Marko Blomqvist är en prisbelönt lärare och manusförfattare från Tammerfors. I hans undervisningsmetod närmar man sig matematiken genom att rita bilder och berätta historier.",
       "Pizza Love föddes ur en enda fråga: tänk om matematiken hände av en slump? I spelet gör man pizzor, och varje val av fyllning är i smyg en räkneoperation."
     ],
-    "lapset_otsikko": "Barnen",
+    "lapset_otsikko": "Hilla och Ukko",
     "lapset": [
-      "Barnen är med och gör spelen. I instruktionsvideorna spelar de ett riktigt parti, och reglerna förklaras under spelets gång."
+      "Hilla och Ukko har spelat Pizza Love-spelen väldigt mycket med sin pappa. De hjälper till när de hinner och orkar, och är ofta med på mässor och evenemang.",
+      "I instruktionsvideorna spelar de ett riktigt parti, och reglerna förklaras under spelets gång."
     ],
     "yritys_otsikko": "Merkitysten Oy",
     "yritys": [

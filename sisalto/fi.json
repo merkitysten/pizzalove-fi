@@ -158,20 +158,21 @@
     }
   },
   "tekijat": {
-    "title": "Pizza Loven tekijät – Marko Blomqvist ja lapset",
-    "kuvaus": "Pizza Love® -pelejä tekevät palkittu tamperelainen opettaja ja käsikirjoittaja Marko Blomqvist ja hänen lapsensa. Merkitysten Oy, Tampere.",
+    "title": "Pizza Loven tekijät – Marko Blomqvist, Hilla ja Ukko",
+    "kuvaus": "Pizza Love® -pelit on kehittänyt palkittu tamperelainen opettaja ja käsikirjoittaja Marko Blomqvist. Apuna ovat hänen lapsensa Hilla ja Ukko. Merkitysten Oy, Tampere.",
     "h1": "Pizza Loven tekijät",
-    "ingressi": "Pizza Lovea tekevät tamperelainen Marko Blomqvist ja hänen lapsensa.",
-    "kuva_alt": "Marko Blomqvist ja hänen lapsensa Pizza Love -paidoissa.",
+    "ingressi": "Pizza Loven on kehittänyt tamperelainen Marko Blomqvist. Apuna ovat hänen lapsensa Hilla ja Ukko.",
+    "kuva_alt": "Marko Blomqvist ja hänen lapsensa Hilla ja Ukko Pizza Love -paidoissa.",
     "marko_otsikko": "Marko Blomqvist",
-    "marko_rooli": "Pelin tekijä · palkittu opettaja ja käsikirjoittaja",
+    "marko_rooli": "Pelin kehittäjä · palkittu opettaja ja käsikirjoittaja",
     "marko": [
       "Marko Blomqvist on palkittu tamperelainen opettaja ja käsikirjoittaja. Hänen opetusmenetelmässään matematiikkaa lähestytään piirtämällä kuvia ja kertomalla tarinoita.",
       "Pizza Love syntyi yhdestä kysymyksestä: mitä jos matematiikka tapahtuisi vahingossa? Pelissä tehdään pizzoja, ja jokainen täytteen valinta on huomaamatta laskutoimitus."
     ],
-    "lapset_otsikko": "Lapset",
+    "lapset_otsikko": "Hilla ja Ukko",
     "lapset": [
-      "Lapset ovat mukana tekemässä pelejä. Ohjevideoissa he pelaavat oikeaa peliä, ja säännöt selitetään pelin lomassa."
+      "Hilla ja Ukko ovat pelanneet Pizza Love -pelejä isänsä kanssa todella paljon. He auttavat aina, kun ehtivät ja jaksavat, ja ovat usein mukana messuilla ja tapahtumissa.",
+      "Ohjevideoissa he pelaavat oikeaa peliä, ja säännöt selitetään pelin lomassa."
     ],
     "yritys_otsikko": "Merkitysten Oy",
     "yritys": [

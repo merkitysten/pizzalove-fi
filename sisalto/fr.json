@@ -130,20 +130,21 @@
     }
   },
   "tekijat": {
-    "title": "Les créateurs de Pizza Love – Marko Blomqvist et ses enfants",
-    "kuvaus": "Les jeux Pizza Love® sont créés par Marko Blomqvist, enseignant et scénariste primé de Tampere (Finlande), et ses enfants. Merkitysten Oy, Tampere.",
+    "title": "Les créateurs de Pizza Love – Marko Blomqvist, Hilla et Ukko",
+    "kuvaus": "Les jeux Pizza Love® sont conçus par Marko Blomqvist, enseignant et scénariste primé de Tampere (Finlande), avec l’aide de ses enfants Hilla et Ukko. Merkitysten Oy, Tampere.",
     "h1": "Les créateurs de Pizza Love",
-    "ingressi": "Pizza Love est créé par Marko Blomqvist, de Tampere en Finlande, et ses enfants.",
-    "kuva_alt": "Marko Blomqvist et ses enfants en t-shirts Pizza Love.",
+    "ingressi": "Pizza Love est conçu par Marko Blomqvist, de Tampere en Finlande. Ses enfants Hilla et Ukko lui donnent un coup de main.",
+    "kuva_alt": "Marko Blomqvist et ses enfants Hilla et Ukko en t-shirts Pizza Love.",
     "marko_otsikko": "Marko Blomqvist",
-    "marko_rooli": "Créateur du jeu · enseignant et scénariste primé",
+    "marko_rooli": "Auteur du jeu · enseignant et scénariste primé",
     "marko": [
       "Marko Blomqvist est un enseignant et scénariste primé de Tampere, en Finlande. Dans sa méthode d’enseignement, on aborde les mathématiques en dessinant des images et en racontant des histoires.",
       "Pizza Love est né d’une seule question : et si les mathématiques arrivaient par hasard ? Dans le jeu, on fabrique des pizzas, et chaque ingrédient que l’on choisit est en secret un calcul."
     ],
-    "lapset_otsikko": "Les enfants",
+    "lapset_otsikko": "Hilla et Ukko",
     "lapset": [
-      "Les enfants participent à la création des jeux. Dans les vidéos explicatives, ils jouent une vraie partie, et les règles sont expliquées en cours de jeu."
+      "Hilla et Ukko ont énormément joué aux jeux Pizza Love avec leur père. Ils l’aident dès qu’ils en ont le temps et l’envie, et l’accompagnent souvent sur les salons et les événements.",
+      "Dans les vidéos explicatives, ils jouent une vraie partie, et les règles sont expliquées en cours de jeu."
     ],
     "yritys_otsikko": "Merkitysten Oy",
     "yritys": [

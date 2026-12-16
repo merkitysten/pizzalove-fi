@@ -117,8 +117,12 @@ SAHKOPOSTI = 'info@merkitysten.fi'
 # pizzalove.fi:n valikossa joka kielellä. Sivun nimi on kielen oma kuten pelisivuilla.
 # Konekäännetyillä kielillä (ja, pl) linkki vie englanninkieliselle sivulle.
 # ⚠️ Kuva `kuvat/tekijat.webp` on varainhankinnan `tiimi.webp`. Marko antoi luvan lasten kuvaan
-# 2.9.2026 (varainhankinnan index.html:n kommentti). ⚠️ Lasten nimiä ei mainita: lupaa ei ole
-# kysytty, vaikka nimet kuuluvat videoilla. Tekstit on otettu vain tarkistetuista lähteistä
+# 2.9.2026 (varainhankinnan index.html:n kommentti). 🔵 Lasten nimet: Marko 16.12.2026 «Saa
+# mainita Hillana ja Ukkona. Minähän olen se pelin virallinen kehittäjä, mutta lasten kanssa on
+# pelejä tosi paljon pelattu ja he auttavat iskäänsä aina kun kerkiivät ja jaksavat. He ovat myös
+# usein mukana messuilla yms.» Siksi Marko on sivulla pelin kehittäjä ja lapset auttajia: älä
+# kirjoita lapsia pelin tekijöiksi tai suunnittelijoiksi. Nimet ovat vain tekstissä; rakenteisiin
+# tietoihin (JSON-LD) ei lisätä alaikäisiä henkilöinä. Tekstit on otettu vain tarkistetuista lähteistä
 # (Markkinointi/pizzalove_tuotekuvaus.md, markoblomqvist.fi, alaosa_teksti, Marko 1.9.2026
 # «Sitä on tuhansissa»). Sitaatteja ei keksitä (ks. varainhankinnan IHMISET-kommentit).
 TEKIJAT_SIVU = {'fi': 'tekijat', 'sv': 'skaparna', 'en': 'makers', 'de': 'macher',
@@ -294,7 +298,7 @@ def tekstityskieli(tunnus, kieli, lang):
 # (videoiden kuvausten «Videon sisältö» -luettelo, luettu YouTube Studiosta 16.12.2026),
 # joten sivu ja YouTuben kappalemerkit näyttävät samat kohdat. Mukana ovat sääntöjä
 # opettavat kappaleet; pois on jätetty tervehdykset ja pelkät pelitilanteet (esim.
-# «Ukko yllättää…», «Kumpi voitti?»), eikä sivulla mainita lasten nimiä. «Kymppipizza»
+# «Ukko yllättää…», «Kumpi voitti?»); lapset esitellään Tekijät-sivulla. «Kymppipizza»
 # on sivun sääntöteksteissä «sydänpizza», joten sivu käyttää sitä.
 PAAVIDEO_AIHEET = {
     'party': [(25, 'valmistus'), (61, 'kolme_tapaa'), (82, 'party_saannot'), (158, 'haaste'), (198, 'monta_ratkaisua'), (278, 'nelja_korttia'), (490, 'paattyminen'), (533, 'pisteet_sydan')],

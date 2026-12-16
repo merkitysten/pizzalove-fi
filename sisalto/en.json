@@ -130,20 +130,21 @@
     }
   },
   "tekijat": {
-    "title": "The makers of Pizza Love – Marko Blomqvist and his kids",
-    "kuvaus": "Pizza Love® games are made by Marko Blomqvist, an award-winning teacher and scriptwriter from Tampere, Finland, and his kids. Merkitysten Oy, Tampere.",
+    "title": "The makers of Pizza Love – Marko Blomqvist, Hilla and Ukko",
+    "kuvaus": "Pizza Love® games are designed by Marko Blomqvist, an award-winning teacher and scriptwriter from Tampere, Finland, with help from his kids Hilla and Ukko. Merkitysten Oy, Tampere.",
     "h1": "The makers of Pizza Love",
-    "ingressi": "Pizza Love is made by Marko Blomqvist from Tampere, Finland, and his kids.",
-    "kuva_alt": "Marko Blomqvist and his kids in Pizza Love T-shirts.",
+    "ingressi": "Pizza Love is designed by Marko Blomqvist from Tampere, Finland. His kids Hilla and Ukko help out.",
+    "kuva_alt": "Marko Blomqvist and his kids Hilla and Ukko in Pizza Love T-shirts.",
     "marko_otsikko": "Marko Blomqvist",
-    "marko_rooli": "Game creator · award-winning teacher and scriptwriter",
+    "marko_rooli": "Game designer · award-winning teacher and scriptwriter",
     "marko": [
       "Marko Blomqvist is an award-winning teacher and scriptwriter from Tampere, Finland. In his teaching method, maths is approached by drawing pictures and telling stories.",
       "Pizza Love was born from one question: what if maths happened by accident? In the game you make pizzas, and every topping you choose is secretly a calculation."
     ],
-    "lapset_otsikko": "The kids",
+    "lapset_otsikko": "Hilla and Ukko",
     "lapset": [
-      "The kids help make the games. In the instruction videos they play a real game, and the rules are explained as they play."
+      "Hilla and Ukko have played the Pizza Love games with their dad a lot. They help out whenever they have the time and energy, and they often come along to fairs and events.",
+      "In the instruction videos they play a real game, and the rules are explained as they play."
     ],
     "yritys_otsikko": "Merkitysten Oy",
     "yritys": [

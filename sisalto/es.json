@@ -130,20 +130,21 @@
     }
   },
   "tekijat": {
-    "title": "Los creadores de Pizza Love – Marko Blomqvist y sus hijos",
-    "kuvaus": "Los juegos Pizza Love® los crean Marko Blomqvist, profesor y guionista premiado de Tampere (Finlandia), y sus hijos. Merkitysten Oy, Tampere.",
+    "title": "Los creadores de Pizza Love – Marko Blomqvist, Hilla y Ukko",
+    "kuvaus": "Los juegos Pizza Love® los diseña Marko Blomqvist, profesor y guionista premiado de Tampere (Finlandia), con la ayuda de sus hijos Hilla y Ukko. Merkitysten Oy, Tampere.",
     "h1": "Los creadores de Pizza Love",
-    "ingressi": "Pizza Love lo crean Marko Blomqvist, de Tampere (Finlandia), y sus hijos.",
-    "kuva_alt": "Marko Blomqvist y sus hijos con camisetas de Pizza Love.",
+    "ingressi": "Pizza Love lo diseña Marko Blomqvist, de Tampere (Finlandia). Sus hijos Hilla y Ukko le echan una mano.",
+    "kuva_alt": "Marko Blomqvist y sus hijos Hilla y Ukko con camisetas de Pizza Love.",
     "marko_otsikko": "Marko Blomqvist",
-    "marko_rooli": "Creador del juego · profesor y guionista premiado",
+    "marko_rooli": "Autor del juego · profesor y guionista premiado",
     "marko": [
       "Marko Blomqvist es un profesor y guionista premiado de Tampere, Finlandia. En su método de enseñanza, las matemáticas se abordan dibujando y contando historias.",
       "Pizza Love nació de una sola pregunta: ¿y si las matemáticas ocurrieran sin querer? En el juego se hacen pizzas, y cada ingrediente que eliges es, en secreto, una operación."
     ],
-    "lapset_otsikko": "Los niños",
+    "lapset_otsikko": "Hilla y Ukko",
     "lapset": [
-      "Los niños participan en la creación de los juegos. En los vídeos explicativos juegan una partida de verdad, y las reglas se explican mientras juegan."
+      "Hilla y Ukko han jugado muchísimo a los juegos Pizza Love con su padre. Le ayudan siempre que tienen tiempo y ganas, y a menudo le acompañan a ferias y eventos.",
+      "En los vídeos explicativos juegan una partida de verdad, y las reglas se explican mientras juegan."
     ],
     "yritys_otsikko": "Merkitysten Oy",
     "yritys": [

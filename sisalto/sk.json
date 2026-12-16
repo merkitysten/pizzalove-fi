@@ -130,20 +130,21 @@
     }
   },
   "tekijat": {
-    "title": "Tvorcovia hry Pizza Love – Marko Blomqvist a jeho deti",
-    "kuvaus": "Hry Pizza Love® vytvárajú Marko Blomqvist, ocenený učiteľ a scenárista z Tampere (Fínsko), a jeho deti. Merkitysten Oy, Tampere.",
+    "title": "Tvorcovia hry Pizza Love – Marko Blomqvist, Hilla a Ukko",
+    "kuvaus": "Hry Pizza Love® navrhuje Marko Blomqvist, ocenený učiteľ a scenárista z fínskeho Tampere. Pomáhajú mu jeho deti Hilla a Ukko. Merkitysten Oy, Tampere.",
     "h1": "Tvorcovia hry Pizza Love",
-    "ingressi": "Pizza Love vytvárajú Marko Blomqvist z fínskeho Tampere a jeho deti.",
-    "kuva_alt": "Marko Blomqvist a jeho deti v tričkách Pizza Love.",
+    "ingressi": "Pizza Love navrhuje Marko Blomqvist z fínskeho Tampere. Pomáhajú mu jeho deti Hilla a Ukko.",
+    "kuva_alt": "Marko Blomqvist a jeho deti Hilla a Ukko v tričkách Pizza Love.",
     "marko_otsikko": "Marko Blomqvist",
     "marko_rooli": "Autor hry · ocenený učiteľ a scenárista",
     "marko": [
       "Marko Blomqvist je ocenený učiteľ a scenárista z fínskeho Tampere. V jeho vyučovacej metóde sa k matematike pristupuje kreslením obrázkov a rozprávaním príbehov.",
       "Pizza Love vznikla z jedinej otázky: čo keby sa matematika diala len tak mimochodom? V hre sa pripravujú pizze a každý výber prísady je v skutočnosti počtová operácia."
     ],
-    "lapset_otsikko": "Deti",
+    "lapset_otsikko": "Hilla a Ukko",
     "lapset": [
-      "Deti sa podieľajú na tvorbe hier. V inštruktážnych videách hrajú skutočnú hru a pravidlá sa vysvetľujú počas hrania."
+      "Hilla a Ukko hrali hry Pizza Love s otcom naozaj veľa. Pomáhajú mu vždy, keď majú čas a chuť, a často s ním chodia na veľtrhy a podujatia.",
+      "V inštruktážnych videách hrajú skutočnú hru a pravidlá sa vysvetľujú počas hrania."
     ],
     "yritys_otsikko": "Merkitysten Oy",
     "yritys": [
