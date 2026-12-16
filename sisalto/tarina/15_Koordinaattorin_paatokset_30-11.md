@@ -1611,6 +1611,12 @@ Markon ajatus, ei vielä päätetty:
 - Päätetty (Marko 16.12.): luukussa 17 annetaan jo hologrammin vihje: robotin sydänvalosta välähtää hetkeksi himmeä kuva, joka katoaa.
 - Luukun 17 kuvat tehty uudelleen niin, että robotti ja Poksi näyttävät samalta kuin luukussa 12 (`door_12_jalkeen.png` on hahmoviite).
 
+## P128 (16.12.) Äänten leikkausohje yhteen paikkaan
+
+Leikkauksen ja käsittelyn ohje on nyt vaihe vaiheelta kalenterikansion tiedostossa `aanet/00_Aanitysohje_ja_jaot.md`, luku «Leikkaus ja käsittely vaihe vaiheelta». Samassa kansiossa ovat kaikki työkalut: `leikkaa.py`, `osat_mod.py`, `kasittele.sh` ja mallit `tee_jaot13_14.py` ja `tee_jaot15_16.py`.
+
+**Coden tehtävä:** lisää `CLAUDE.md`:n lukuun «Joulukalenteri» yksi rivi: äänet leikataan ja käsitellään kalenterikansion `aanet/00_Aanitysohje_ja_jaot.md`:n ohjeen mukaan; Code ei käsittele valmiita ääniä uudelleen.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
