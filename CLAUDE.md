@@ -10,7 +10,7 @@
 ## Joulukalenteri (`julkinen/joulu/`, `sisalto/tarina/`, `tyokalut/`) — 16.12.2026
 
 - **⛔ Käsikirjoitukseen (`sisalto/tarina/kasikirjoitus.md`) ei kosketa.** Sitä hoitavat Marko ja koordinaattorisessio. `tyokalut/tarina.py`:n ajaminen on sallittua ja usein pakollista.
-- **Päätökset:** koordinaattorin P-loki `sisalto/tarina/15_Koordinaattorin_paatokset_30-11.md`. Uusi P-kohta on työmääräys. Kun Marko linjaa jotain chatissa, kerro siitä koordinaattorille, jotta päätös kirjataan lokiin.
+- **Päätökset:** koordinaattorin P-loki `sisalto/tarina/15_Koordinaattorin_paatokset_30-11.md`. Uusi P-kohta on työmääräys. Kun Marko linjaa jotain chatissa, kirjaa linjaus commit-viestiin («Marko pv.kk», sitaatti tai tiivistys ja perustelu); koordinaattori lukee sen reposta pushin jälkeen. **⛔ Ei viestejä koordinaattorille eikä muille sessioille** (Marko 16.12.2026): koordinaattori ei ole tavoitettavissa sessioviestillä, ja viestit vain kiertävät sessiolta toiselle.
 - **Datan kulku:** `tehtavat.json` + käsikirjoitus → `python3 tyokalut/tarina.py` → `julkinen/joulu/tarina.js`. Sen jälkeen ajetaan aina `python3 tyokalut/kaannos.py --pohja en` ja `python3 tyokalut/komponentit.py`.
 - **Ennen committia:**
   - `python3 tyokalut/joulukoe.py`: kaikki viisi osaa, myös puhelinleveydet.
