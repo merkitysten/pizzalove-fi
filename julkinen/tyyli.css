@@ -628,6 +628,8 @@ main>.videot{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
 .aihe:hover{border-color:var(--orange);background:var(--warm)}
 .aihe:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .aihe__aika{color:var(--deep);font-variant-numeric:tabular-nums;margin-right:7px}
+/* Soittolistalinkki ES01:n alla (rakenna.py LYHYET_SOITTOLISTA, vain fi). */
+.soittolista{margin:4px 0 18px;font-size:14.5px;font-weight:600}
 .kieli-merkki{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;
   background:var(--line);color:var(--soft);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
 

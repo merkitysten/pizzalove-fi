@@ -265,6 +265,11 @@ KORTTI_LYHYET = {
 }
 # Kolmen pelimuodon esittely (ES01) «Kolme peliä» -otsikon alle.
 KORTTI_ESITTELY = ('Bny0vyTMxhw', 'es01')
+# Julkinen soittolista «Pizza Love® – lyhyet ohjeet» (Marko 16.12.2026 «Tee soittolista»,
+# «Lisää soittolistan linkki myös pizzalove.fi:n korttipelisivulle jos se on tarpeen»):
+# samat leikkeet oppimisjärjestyksessä. Sivulla kortit soitetaan yksi kerrallaan; lista
+# antaa puhelimella tavan katsoa ne YouTubessa putkeen. Linkki ES01:n alle, vain fi.
+LYHYET_SOITTOLISTA = 'PLbx5NVd7fAMw'
 
 # ⚠️ PELIN NIMI ON YKSI VAKIO, KOSKA SE ON VIELA AUKI. Marko 20.10.2026:
 # «Topping Ten on varmaan se paras tässä kohtaa. Jos keksitään parempi, niin
@@ -1242,6 +1247,8 @@ def korttipeli(t, kaikki):
     if lang == LYHYET_KIELI:
         esittely = videoruudukko([video(KORTTI_ESITTELY[0], t['ui']['lyhyet'][KORTTI_ESITTELY[1]],
                                         LYHYET_KIELI, t)], t, 'pysty') + '\n'
+        esittely += '<p class="soittolista"><a href="https://www.youtube.com/playlist?list=%s">%s</a></p>\n' % (
+            LYHYET_SOITTOLISTA, e(t['ui']['lyhyet_soittolista']))
     muodot = []
     for i, m in enumerate(s['muodot']):
         # (tunnus, kieli, muoto, otsikko)
