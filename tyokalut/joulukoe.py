@@ -1824,6 +1824,12 @@ MUTAATIOT = [
      'tehtavat.js',
      "    kerro(palaute, o.vastaukset.jarjestyksessa, true);\n    lopeta(paikka, valmis);",
      "    kerro(palaute, o.vastaukset.jarjestyksessa, true);"),
+    # 📐 16.12.: pakka rakennettiin datan jarjestyksessa, ja lapsi napautti
+    #    kuvat vain vasemmalta oikealle.
+    ('L16 (Marko 16.12.): pakka valmiiksi oikeassa jarjestyksessa',
+     'tehtavat.js',
+     "  pakassa.forEach(function (n) { pakka.appendChild(n); });",
+     "  napit.forEach(function (n) { pakka.appendChild(n); });"),
 
     # ---- Luukku 15: valitse, sitten kohde — tai veda (Marko 15.12.2026) ----
     # 📐 Vanhassa saannossa palan napautus poisti sen, ja 2–3 palaa peitti

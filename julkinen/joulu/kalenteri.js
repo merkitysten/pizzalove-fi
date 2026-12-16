@@ -7425,6 +7425,13 @@ function koeAjo() {
               'luukku ' + paiva + ': aikajanalla ei ole nelja paikkaa (' + paikat14.length + ')');
         vaite(sisus.querySelectorAll('.aikajana__paikka--taynna').length === 0,
               'luukku ' + paiva + ': aikajanalla on kuvia ennen lapsen napautusta');
+        /* ⛔ PAKKA SEKOITETTU (Marko 16.12.2026): yksikaan kuva ei saa olla
+           valmiiksi kohdallaan, muuten lapsi napauttaa vain vasemmalta
+           oikealle. Jarjestys luetaan DOMista, koska lapsi nakee sen. */
+        var kohdallaan14 = kuvat14.filter(function (n, j) { return ika(n) === j + 1; });
+        vaite(kohdallaan14.length === 0,
+              'luukku ' + paiva + ': pakassa on kuvia valmiiksi kohdallaan ('
+              + kuvat14.map(ika).join(',') + ')');
         /* ⚠️ TAHALLAAN VAARA KUVA ENSIN: ainoa kohta, jossa maailma
            kieltaytyy — ja siksi ainoa paikka, jossa «vaarin» voisi livahtaa. */
         var vaara14 = kuvat14.filter(function (n) { return ika(n) !== 1; })[0];

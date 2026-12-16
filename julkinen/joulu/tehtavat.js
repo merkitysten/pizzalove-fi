@@ -6291,9 +6291,29 @@ TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
       }
       siirra(n, k);
     });
-    pakka.appendChild(n);
     return n;
   });
+
+  /* ⛔ PAKKA EI SAA OLLA VALMIIKSI JARJESTYKSESSA (Marko 16.12.2026: «kuvat
+     ovat valmiiksi oikeassa jarjestyksessa ... sekoita kuvat, jotta
+     ratkaisijan pitaa vahan enemman tehda»). Data luettelee kuvat ian
+     mukaan, ja pakka rakennettiin samassa jarjestyksessa: lapsi napautti
+     vain vasemmalta oikealle katsomatta kuvia. Sekoitus on nakyma, ei dataa
+     — `data-ika` kertoo yha, mihin kukin kuuluu.
+     ⚠️ ARVOTAAN, KUNNES YKSIKAAN KUVA EI OLE OMALLA PAIKALLAAN. Pelkka
+     sekoitus jattaa joka 24. kerta koko oikean jarjestyksen ja useimmiten
+     ainakin yhden kuvan valmiiksi kohdalleen. Yrityksia on rajattu, jottei
+     outo data (yksi kuva, sama ika kahdesti) jaa pyorimaan. */
+  var pakassa = napit.slice();
+  var omallaan = function (n, j) { return Number(n.getAttribute('data-ika')) === j + 1; };
+  for (var yritys = 0; N > 1 && yritys < 50; yritys++) {
+    for (var s = N - 1; s > 0; s--) {
+      var r = Math.floor(Math.random() * (s + 1));
+      var vaihto = pakassa[s]; pakassa[s] = pakassa[r]; pakassa[r] = vaihto;
+    }
+    if (!pakassa.some(omallaan)) break;
+  }
+  pakassa.forEach(function (n) { pakka.appendChild(n); });
   paikka.appendChild(pakka);
 
   function siirra(n, k) {
