@@ -6730,10 +6730,13 @@ TEHTAVAT.paristot = function (paikka, o, luukku, valmis, apu) {
     }
     /* ⚠️ PITO ENNEN UUTTA KIERROSTA, JA SEN AIKANA KOSKETUS ODOTTAA. Lapsi
        nakee valojen palavan ja nayton rivin valmistuvan ennen kuin naytto
-       pyytaa uutta. Paristot jaavat lokeroihin (ks. alku). */
+       pyytaa uutta. Paristot jaavat lokeroihin (ks. alku).
+       Kierrosaani soi HETI, ei pidon jalkeen: «Robotin silma syttyi!» on
+       vastaus siihen mita lapsi juuri teki, ja sen loppu «Seuraavaksi
+       viikset» osuu hetkeen jolloin uusi rivi tulee naytolle. */
     lukko = true;
     naytto.classList.add('paristonaytto--valmis');
-    var valmisNro = kierros + 1;
+    kerroKierros(kierros + 1);
     setTimeout(function () {
       if (ohi) return;
       kierros += 1;
@@ -6742,13 +6745,14 @@ TEHTAVAT.paristot = function (paikka, o, luukku, valmis, apu) {
       lukko = false;
       naytto.classList.remove('paristonaytto--valmis');
       piirraNaytto();
-      kerroKierros(valmisNro);
     }, PITO);
   }
 
-  /* Kierrosaani `tehtava-17-kierros-N` soi, kun N:s kierros on valmis ja
-     uusi alkaa (P126: kolme kierrosaanta neljalle kierrokselle — ohje
-     `tehtava-17-1` kertoo ensimmaisen). ⛔ EI ILMOITETA OHJEEKSI NIMEA,
+  /* Kierrosaani `tehtava-17-kierros-N` soi, kun N:s kierros on valmis
+     (P126: kolme kierrosaanta neljalle kierrokselle — ohje `tehtava-17-1`
+     kertoo ensimmaisen; nauha 97: «Robotin silma syttyi! Seuraavaksi
+     viikset.»). Se jaa «Kuuntele uudelleen» -napin ohjeeksi, joten napista
+     kuulee, mita robotti nyt tarvitsee. ⛔ EI ILMOITETA OHJEEKSI NIMEA,
      JOTA EI OLE AANITETTY: «Kuuntele uudelleen» soittaisi hiljaisuutta
      (sama saanto kuin luukussa 11). */
   function kerroKierros(n) {

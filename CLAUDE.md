@@ -12,6 +12,7 @@
 - **⛔ Käsikirjoitukseen (`sisalto/tarina/kasikirjoitus.md`) ei kosketa.** Sitä hoitavat Marko ja koordinaattorisessio. `tyokalut/tarina.py`:n ajaminen on sallittua ja usein pakollista.
 - **Päätökset:** koordinaattorin P-loki `sisalto/tarina/15_Koordinaattorin_paatokset_30-11.md`. Uusi P-kohta on työmääräys. Kun Marko linjaa jotain chatissa, kirjaa linjaus commit-viestiin («Marko pv.kk», sitaatti tai tiivistys ja perustelu); koordinaattori lukee sen reposta pushin jälkeen. **⛔ Ei viestejä koordinaattorille eikä muille sessioille** (Marko 16.12.2026): koordinaattori ei ole tavoitettavissa sessioviestillä, ja viestit vain kiertävät sessiolta toiselle.
 - **Datan kulku:** `tehtavat.json` + käsikirjoitus → `python3 tyokalut/tarina.py` → `julkinen/joulu/tarina.js`. Sen jälkeen ajetaan aina `python3 tyokalut/kaannos.py --pohja en` ja `python3 tyokalut/komponentit.py`.
+- **Äänet (P128):** äänet leikataan ja käsitellään kalenterikansion `aanet/00_Aanitysohje_ja_jaot.md`:n ohjeen mukaan (luku «Leikkaus ja käsittely vaihe vaiheelta»); Code ei käsittele valmiita ääniä uudelleen. Kalenterikansio on tällä koneella `~/Downloads/Pizza_Love_Pizzatehtaan_kadonnut_sydan_Claude/`, ja `leikkaa.py` olettaa polun `~/mnt/…`, joten aseta `leikkaa.A` ennen ajoa.
 - **Ennen committia:**
   - `python3 tyokalut/joulukoe.py`: kaikki viisi osaa, myös puhelinleveydet.
   - `--ankkurit`

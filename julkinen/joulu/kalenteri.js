@@ -7554,6 +7554,15 @@ function koeAjo() {
         x.style.transition = s;
         return o;
       };
+      /* Ohje- ja kierrosaanet (P126, nauha 97). Ruututilassa soitettu ohje
+         jaa osion `ohjeNimi`-kenttaan (kuten luukuissa 15 ja 16, P124).
+         ⚠️ VAIN JOS TIEDOSTO ON: `onkoAani` kysyy sen ennen soittoa. */
+      var aani17 = function (odotettu, hetki) {
+        if (!(ruudut && ruudut.osiot && ruudut.osiot.tehtava)) return;
+        vaite(ruudut.osiot.tehtava.ohjeNimi === odotettu,
+              'luukku ' + paiva + ': ' + hetki + ' ei soinut ('
+              + ruudut.osiot.tehtava.ohjeNimi + ', odotettiin ' + odotettu + ')');
+      };
       var odotaKierros17 = function (seuraava) {
         nyky.paristoVaihe = seuraava;
         /* 🔴 OMA AJASTIN, EI `tehty = true`: pito on 1,5 s, ja ketjun 260 ms
@@ -7635,6 +7644,7 @@ function koeAjo() {
         tehty = true;
       }
       else if (vaihe17p === 1) {
+        aani17('tehtava-' + nro(paiva) + '-1', 'tehtävän ohjeääni');
         /* Nelonen ja ykkönen täyteen, mutta kakkonen jää vajaaksi: 4 + 1 = 5
            palaa, eikä kierros silti saa valmistua. */
         valitseLaatikko17();
@@ -7674,6 +7684,7 @@ function koeAjo() {
         return;
       }
       else if (vaihe17p === 2) {
+        aani17('tehtava-' + nro(paiva) + '-kierros-1', 'ensimmäisen kierroksen ääni');
         var r2 = rivit17();
         vaite(r2.length === 2 && r2[0].classList.contains('paristonaytto__rivi--valmis')
               && K17[1] && r2[1].textContent.indexOf(K17[1].nimi) >= 0
@@ -7718,6 +7729,7 @@ function koeAjo() {
         return;
       }
       else if (vaihe17p === 3) {
+        aani17('tehtava-' + nro(paiva) + '-kierros-2', 'toisen kierroksen ääni');
         valitseLaatikko17();
         for (var b17 = 0; b17 < 8; b17++) klik17(lok17[0]);   // 8 + 4 + 2 = 14
         vaite(valot17() === '1110' && !kortti17.querySelector('.paristonaytto--valmis'),
@@ -7735,6 +7747,7 @@ function koeAjo() {
         return;
       }
       else if (vaihe17p === 4) {
+        aani17('tehtava-' + nro(paiva) + '-kierros-3', 'kolmannen kierroksen ääni');
         valitseLaatikko17();
         for (var d17 = 0; d17 < 4; d17++) klik17(lok17[1]);   // 15
         vaite(valot17() === '1111',

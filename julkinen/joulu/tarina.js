@@ -1362,7 +1362,7 @@ window.TARINA = {
      "html": "<p>Basso luki reseptin ääneen.</p><h3>Joulupizzan resepti</h3><p><em>Kuuntele, mitä toinen toivoo.</em></p><p><em>Anna jotakin omastasi.</em></p><p><em>Tehkää yhdessä sellaista, mihin ette yksin pysty.</em></p><p><em>Jakakaa ilo.</em></p><p>Basso käänsi paperin ympäri.</p><p>– Missä paistoaika on?</p><p>Ei missään.</p><p>– Entä juuston määrä?</p><p>Ei missään.</p><p>– Edes vähän ananasta?</p><p>Ei.</p><p>Pahvi naurahti niin, että sen kansi narahti.</p><p>– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä. Eikä sitä oikeastaan kuulu säilyttää kaapissa.</p><p>Poksi hymyili.</p><p>– Ehkä tämän reseptin avulla voi valmistaa minkä tahansa toivepizzan.</p><p>Pahvi nyökkäsi.</p><p>– Jokaisen lempipizza voi olla erilainen. Mutta niiden kaikkien valmistamiseen tarvitaan samaa joulun reseptiä.</p><p>Basso mietti kymmentä täytettä.</p><p>Jos pizzalle sai valita kaksi erilaista täytettä, kuinka monta erilaista pizzaa niistä voisi syntyä?</p>"
     },
     {
-     "ohje": "Anna P1-ZZ4:lle juuri niin paljon virtaa kuin näyttö pyytää.",
+     "ohje": "Täytä robotin lokerot niin, että paristoja on juuri niin monta kuin robotti tarvitsee. Lokero on joko täynnä tai tyhjä.",
      "paneelikuva": "luukku-17-paneeli.webp",
      "paristokuva": "luukku-17-paristo.webp",
      "lamppukuva": "luukku-17-lamppu.webp",
@@ -1435,17 +1435,17 @@ window.TARINA = {
       {
        "nimi": "SILMÄ",
        "maara": 5,
-       "teksti": "P1-ZZ4:n silmä välähti."
+       "teksti": "Robotin silmä syttyi! Seuraavaksi viikset."
       },
       {
        "nimi": "VIIKSET",
        "maara": 6,
-       "teksti": "P1-ZZ4:n viikset värähtivät."
+       "teksti": "Robotin viikset värähtivät! Seuraavaksi kädet."
       },
       {
        "nimi": "KÄDET",
        "maara": 11,
-       "teksti": "P1-ZZ4:n kädet nytkähtivät."
+       "teksti": "Robotin kädet nytkähtivät! Enää sydän."
       },
       {
        "nimi": "SYDÄN",

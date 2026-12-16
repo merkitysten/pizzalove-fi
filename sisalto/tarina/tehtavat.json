@@ -876,7 +876,7 @@
     "17": [
       {
         "laji": "paristot",
-        "ohje": "Anna P1-ZZ4:lle juuri niin paljon virtaa kuin näyttö pyytää.",
+        "ohje": "Täytä robotin lokerot niin, että paristoja on juuri niin monta kuin robotti tarvitsee. Lokero on joko täynnä tai tyhjä.",
         "paneelikuva": "luukku-17-paneeli.webp",
         "paristokuva": "luukku-17-paristo.webp",
         "lamppukuva": "luukku-17-lamppu.webp",
@@ -949,17 +949,17 @@
           {
             "nimi": "SILMÄ",
             "maara": 5,
-            "teksti": "P1-ZZ4:n silmä välähti."
+            "teksti": "Robotin silmä syttyi! Seuraavaksi viikset."
           },
           {
             "nimi": "VIIKSET",
             "maara": 6,
-            "teksti": "P1-ZZ4:n viikset värähtivät."
+            "teksti": "Robotin viikset värähtivät! Seuraavaksi kädet."
           },
           {
             "nimi": "KÄDET",
             "maara": 11,
-            "teksti": "P1-ZZ4:n kädet nytkähtivät."
+            "teksti": "Robotin kädet nytkähtivät! Enää sydän."
           },
           {
             "nimi": "SYDÄN",
