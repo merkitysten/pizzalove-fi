@@ -1607,6 +1607,9 @@ Markon ajatus, ei vielä päätetty:
 - Apinat käyttävät robottia hyväkseen ja ahneuden savu valtaa tehtaan.
 - Pahvi tulee alas tornistaan, ja sillä on keino saada ensimmäinen joulu näkyviin robotin hologrammisydämestä: kaikki pizzat jaettiin ja kaikilla oli sopivasti. Lopussa paljastuu, että Pahvi suojeli vanhinta ja luotettavinta ystäväänsä tehtaan itsekkyydeltä.
 - «KUUSI» robotin muistinpalasessa voi tarkoittaa joulukuusta.
+- Fakta (Marko 16.12.): P1-ZZ4 oli häkkivaraston perimmäisessä häkissä, josta Basso ja Poksi sen löysivät.
+- Päätetty (Marko 16.12.): luukussa 17 annetaan jo hologrammin vihje: robotin sydänvalosta välähtää hetkeksi himmeä kuva, joka katoaa.
+- Luukun 17 kuvat tehty uudelleen niin, että robotti ja Poksi näyttävät samalta kuin luukussa 12 (`door_12_jalkeen.png` on hahmoviite).
 
 ## Odottaa Markon päätöstä
 
