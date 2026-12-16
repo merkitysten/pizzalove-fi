@@ -1819,12 +1819,11 @@ MUTAATIOT = [
      "  var nimi = 'tehtava-' + nro + '-01';",
      'PUHELIN'),
 
-    # ---- P122: kulmapiste ei ylita kortin reunaa ----
-    ('P122: aikajanalta puuttuu reuna kulmapisteelle',
-     'kalenteri.css',
-     "  padding: 0 12px; box-sizing: border-box; }",
-     "  }",
-     'PUHELIN'),
+    # ---- Luukku 16: jarjestys on koko tehtava (Marko 16.12.2026) ----
+    ('L16 (Marko 16.12.): jarjestaminen ei paata tehtavaa',
+     'tehtavat.js',
+     "    kerro(palaute, o.vastaukset.jarjestyksessa, true);\n    lopeta(paikka, valmis);",
+     "    kerro(palaute, o.vastaukset.jarjestyksessa, true);"),
 
     # ---- Luukku 15: valitse, sitten kohde — tai veda (Marko 15.12.2026) ----
     # 📐 Vanhassa saannossa palan napautus poisti sen, ja 2–3 palaa peitti
@@ -3101,11 +3100,6 @@ MUTAATIOT = [
      'kalenteri.css',
      '  width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%}',
      '  width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%}'),
-
-    ('luukun 14 kulmapiste kutistuu alle 36 px:n',
-     'kalenteri.css',
-     'width:clamp(36px, 42%, 46px)' if 'width:clamp(36px, 42%, 46px)' in open('julkinen/joulu/kalenteri.css',encoding='utf-8').read() else '  width: clamp(36px, 42%, 46px);',
-     '  width: clamp(30px, 42%, 46px);'),
 
     # 📐 4.12.2026: tassa oli mutaatio «luukun 6 tomaatti hyppaa
     # keltaisesta siniseen», ja se EI MENNYT LAPI — rivi, jota se

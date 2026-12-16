@@ -7409,11 +7409,11 @@ function koeAjo() {
       else { tehty = true; }
     }
     else if (sisus.querySelector('.aikajana__paikka')) {
-      /* Luukku 14: jarjesta nelja kuvaa, sitten etsi sama kulma jokaisesta.
-         Kaksi vaihetta, joten kaksi eri mittausta samassa haarassa. */
+      /* Luukku 16: jarjesta nelja kuvaa — ja se on koko tehtava.
+         ⛔ Toinen vaihe («etsi sama vino kulma») poistettiin 16.12.2026
+         (Marko: joka kuvassa on ilmeisesti sama laatikko). */
       var kuvat14 = uudet('.valokuvat__pakka .valokuva');
       var paikat14 = Array.prototype.slice.call(sisus.querySelectorAll('.aikajana__paikka'));
-      var pisteet14 = uudet('.kulmapiste');
       var vaihe14 = nyky.valokuvaVaihe || 0;
       var ika = function (n) { return parseInt(n.getAttribute('data-ika'), 10); };
 
@@ -7425,10 +7425,6 @@ function koeAjo() {
               'luukku ' + paiva + ': aikajanalla ei ole nelja paikkaa (' + paikat14.length + ')');
         vaite(sisus.querySelectorAll('.aikajana__paikka--taynna').length === 0,
               'luukku ' + paiva + ': aikajanalla on kuvia ennen lapsen napautusta');
-        /* Kulmaa ei saa voida etsia ennen kuin kuvat ovat jarjestyksessa:
-           jarjestys on se, joka tekee toistuvasta kulmasta havainnon. */
-        vaite(pisteet14.length === 0,
-              'luukku ' + paiva + ': kulmia voi etsia ennen jarjestamista');
         /* ⚠️ TAHALLAAN VAARA KUVA ENSIN: ainoa kohta, jossa maailma
            kieltaytyy — ja siksi ainoa paikka, jossa «vaarin» voisi livahtaa. */
         var vaara14 = kuvat14.filter(function (n) { return ika(n) !== 1; })[0];
@@ -7461,18 +7457,18 @@ function koeAjo() {
           .map(function (x) { return x.classList.contains('aikajana__paikka--taynna'); });
         vaite(jarjestys14.every(function (x) { return x; }),
               'luukku ' + paiva + ': aikajanalle jai tyhja paikka');
-        vaite(uudet('.kulmapiste').length === 4,
-              'luukku ' + paiva + ': kulmaa ei voi etsia jarjestamisen jalkeen ('
-              + uudet('.kulmapiste').length + ')');
-        nyky.valokuvaVaihe = 2;
-        tehty = true;
-      }
-      else if (vaihe14 === 2) {
-        var p14 = uudet('.kulmapiste');
-        p14.forEach(function (x) { x.click(); });
-        vaite(sisus.querySelectorAll('.kulmapiste--loydetty').length === 4,
-              'luukku ' + paiva + ': kaikki kulmat eivat merkity loydetyiksi ('
-              + sisus.querySelectorAll('.kulmapiste--loydetty').length + ')');
+        /* ⛔ EI TOISTA VAIHETTA (Marko 16.12.2026): jarjestys paattaa
+           tehtavan. Ohjerivi ei vaihdu, kulmia ei tule, lopetusnappi tulee. */
+        vaite(sisus.querySelectorAll('.kulmapiste').length === 0,
+              'luukku ' + paiva + ': j\u00e4rjest\u00e4misen j\u00e4lkeen tuli taas '
+              + 'kulmien etsint\u00e4 (' + sisus.querySelectorAll('.kulmapiste').length + ')');
+        var ohje14 = sisus.querySelector('.vuoro:not(.vuoro--tehty) .vuoro__ohje, .vuoro__ohje');
+        vaite(!ohje14 || /J\u00e4rjest\u00e4/.test(ohje14.textContent),
+              'luukku ' + paiva + ': ohjerivi vaihtui j\u00e4rjest\u00e4misen j\u00e4lkeen: '
+              + (ohje14 || {}).textContent);
+        vaite(!!sisus.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': j\u00e4rjest\u00e4minen ei p\u00e4\u00e4tt\u00e4nyt teht\u00e4v\u00e4\u00e4 '
+              + '(lopetusnappia ei tullut)');
         /* P124: luukun oma ohjeaani. Ruututilassa soitettu ohje jaa osion
            `ohjeNimi`-kenttaan (kuten luukussa 10), joten se on mitattavissa.
            ⚠️ VAIN JOS TIEDOSTO ON: `soitaLuukunOhje` kysyy `onkoAani`lta. */

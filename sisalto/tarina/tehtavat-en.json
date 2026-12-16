@@ -848,6 +848,10 @@
    "fi": "Voit siirtää palaa: napauta sitä ja sitten uutta paikkaa.",
    "en": ""
   },
+  "luukut.15.0.vastaukset.ensinPala": {
+   "fi": "Napauta ensin palaa.",
+   "en": ""
+  },
   "luukut.15.0.vastaukset.eriSuuret": {
    "fi": "Basso ja Poksi eivät saaneet yhtä monta.",
    "en": ""
@@ -888,10 +892,6 @@
    "fi": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
    "en": ""
   },
-  "luukut.16.0.sanat.kulma": {
-   "fi": "Pieni vino pahvikulma",
-   "en": ""
-  },
   "luukut.16.0.sanat.tulossa": {
    "fi": "kuva tulossa",
    "en": ""
@@ -914,14 +914,6 @@
   },
   "luukut.16.0.vastaukset.jarjestyksessa": {
    "fi": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet.",
-   "en": ""
-  },
-  "luukut.16.0.vastaukset.kulmaLoytyi": {
-   "fi": "Sama kulma tässäkin.",
-   "en": ""
-  },
-  "luukut.16.0.vastaukset.kaikkiLoytyi": {
-   "fi": "Joka kuvassa sama vino kulma.",
    "en": ""
   },
   "luukut.16.0.kuittaus": {

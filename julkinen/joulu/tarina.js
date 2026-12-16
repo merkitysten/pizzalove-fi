@@ -1296,7 +1296,6 @@ window.TARINA = {
     },
     {
      "ohje": "Järjestä kuvat vanhimmasta uusimpaan.",
-     "ohjeLoyda": "Etsi jokaisesta kuvasta sama pieni yksityiskohta.",
      "aika1kuva": "luukku-16-aika1.webp",
      "aika2kuva": "luukku-16-aika2.webp",
      "aika3kuva": "luukku-16-aika3.webp",
@@ -1308,52 +1307,31 @@ window.TARINA = {
      "kuvat": [
       {
        "ika": 1,
-       "teksti": "Laatikko, jonka sydän on kirkkaan punainen",
-       "kulma": {
-        "x": 0.16,
-        "y": 0.42
-       }
+       "teksti": "Laatikko, jonka sydän on kirkkaan punainen"
       },
       {
        "ika": 2,
-       "teksti": "Laatikko, jonka sydän on hieman kulunut",
-       "kulma": {
-        "x": 0.12,
-        "y": 0.33
-       }
+       "teksti": "Laatikko, jonka sydän on hieman kulunut"
       },
       {
        "ika": 3,
-       "teksti": "Laatikko, jonka sydän on haalistunut ja haljennut",
-       "kulma": {
-        "x": 0.18,
-        "y": 0.22
-       }
+       "teksti": "Laatikko, jonka sydän on haalistunut ja haljennut"
       },
       {
        "ika": 4,
-       "teksti": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia",
-       "kulma": {
-        "x": 0.2,
-        "y": 0.2
-       }
+       "teksti": "Laatikko, jonka sydämestä on jäljellä pieniä punaisia kohtia"
       }
      ],
      "sanat": {
-      "kulma": "Pieni vino pahvikulma",
       "tulossa": "kuva tulossa"
      },
      "apu": "Mistä järjestyksen näkee?",
      "apuTeksti": "Katso sydäntä ja pahvin reunoja. Mitä kuluneempi laatikko on, sitä myöhemmin kuva on otettu.",
-     "apuLoyda": "Mitä etsin?",
-     "apuLoydaTeksti": "Jokaisessa kuvassa on pieni pahvikulma, joka on taittunut vinoon. Se on eri paikassa joka kuvassa.",
      "vastaukset": {
       "alku": "Poksi levitti kuvat pöydälle.",
       "paikalleen": "Kuva jäi paikalleen.",
       "palasi": "Kuva palasi takaisin.",
-      "jarjestyksessa": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet.",
-      "kulmaLoytyi": "Sama kulma tässäkin.",
-      "kaikkiLoytyi": "Joka kuvassa sama vino kulma."
+      "jarjestyksessa": "Nyt kuvat ovat järjestyksessä. Sama laatikko, eri vuodet."
      },
      "kuittaus": "Tarina jatkuu.",
      "tehtava": "valokuvat",

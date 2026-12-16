@@ -6229,19 +6229,17 @@ TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
   var kuvat = o.kuvat || [];
   var N = kuvat.length;
   var seuraava = 0;                  // montako on jo aikajanalla
-  var loydetty = 0;
-  var vaihe = 1;                     // 1 = järjestä, 2 = etsi
   var ohi = false;
   var palaute = palauteKentta(paikka);
 
-  /* ⚠️ YKSI OHJERIVI, EI KAHTA. Kehys luo `.vuoro__ohje`n `o.ohje`sta
-     (`lisaaVuoro`), joten oma kappale naytti saman tekstin kahdesti —
-     mitattu ruudulta 2.12.2026. Toisen vaiheen ohje VAIHTAA saman rivin
-     tekstin, koska ruudulla saa olla yksi tavoite kerrallaan. */
-  var ohje = (paikka.parentNode || paikka).querySelector('.vuoro__ohje');
+  /* ⛔ YKSI VAIHE: JARJESTA, JA SE ON TEHTAVA (Marko 16.12.2026). Tassa oli
+     toinen vaihe «etsi jokaisesta kuvasta sama vino kulma», ja Marko poisti
+     kulman kasikirjoituksesta: *«oli tosi ilmeista, etta joka kuvassa on sama
+     laatikko»*. Jarjestetty rivi kertoo sen jo itse — toinen vaihe pyysi
+     lasta etsimaan sita minka han oli juuri nahnyt. ⛔ Ala palauta kulmia. */
 
   /* Aikajana: `sailyta`, koska lapsen järjestämä rivi on se, josta tarina
-     jatkaa («Sehän olet sinä!») — ja koska löydetyt kulmat näkyvät siinä. */
+     jatkaa («Sehän olet sinä!»). */
   var jana = e('div', 'aikajana sailyta');
   var paat = e('div', 'aikajana__paat');
   paat.appendChild(e('span', 'aikajana__pää', (o.paat || {}).vanhin || 'vanhin'));
@@ -6283,7 +6281,7 @@ TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
     n.appendChild(tilattuKuva(kuvanOsoite(k.ika), 'valokuva__kuva', o.sanat.tulossa));
     n.setAttribute('aria-label', k.teksti || '');
     n.addEventListener('click', function () {
-      if (ohi || vaihe !== 1 || n.disabled) return;
+      if (ohi || n.disabled) return;
       if (k.ika !== seuraava + 1) {
         /* ⚠️ Ei kerrota, mikä olisi oikein — vain että tämä ei jäänyt. */
         n.classList.add('valokuva--palasi');
@@ -6310,31 +6308,11 @@ TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
     kohta.appendChild(kuoret);
     kohta.classList.add('aikajana__paikka--taynna');
     if (seuraava < N) { kerro(palaute, o.vastaukset.paikalleen); return; }
+    ohi = true;
     pakka.remove();
-    vaihe = 2;
-    if (ohje) ohje.textContent = o.ohjeLoyda || '';
-    kerro(palaute, o.vastaukset.jarjestyksessa);
-    kuvat.forEach(function (x) { lisaaKulma(paikat[x.ika - 1], x); });
-    apunappi.textContent = o.apuLoyda || o.apu || '';
-  }
-
-  function lisaaKulma(kohta, k) {
-    var piste = e('button', 'kulmapiste');
-    piste.type = 'button';
-    piste.style.left = ((k.kulma || {}).x * 100 || 50) + '%';
-    piste.style.top = ((k.kulma || {}).y * 100 || 50) + '%';
-    piste.setAttribute('aria-label', o.sanat.kulma);
-    piste.addEventListener('click', function () {
-      if (ohi || piste.disabled) return;
-      piste.disabled = true;
-      piste.classList.add('kulmapiste--loydetty');
-      loydetty += 1;
-      if (loydetty < N) { kerro(palaute, o.vastaukset.kulmaLoytyi); return; }
-      ohi = true;
-      kerro(palaute, o.vastaukset.kaikkiLoytyi, true);
-      lopeta(paikka, valmis);
-    });
-    kohta.appendChild(piste);
+    apurivi.remove();
+    kerro(palaute, o.vastaukset.jarjestyksessa, true);
+    lopeta(paikka, valmis);
   }
 
   /* ⚠️ APU KERTOO MISTÄ KATSOA, EI MITÄ VASTATA. Luukussa 7 sama nappi
@@ -6344,7 +6322,7 @@ TEHTAVAT.valokuvat = function (paikka, o, luukku, valmis, apu) {
   var apunappi = e('button', 'nappi nappi--kevyt', o.apu || '');
   apunappi.type = 'button';
   apunappi.addEventListener('click', function () {
-    kerro(palaute, vaihe === 1 ? o.apuTeksti : o.apuLoydaTeksti);
+    kerro(palaute, o.apuTeksti);
   });
   apurivi.appendChild(apunappi);
   paikka.appendChild(apurivi);
