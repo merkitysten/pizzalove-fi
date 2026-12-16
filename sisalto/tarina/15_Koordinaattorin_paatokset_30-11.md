@@ -1580,6 +1580,12 @@ Marko äänitti nauhat 90 (luukku 15) ja 91 (luukku 16). Leikkaukset: `aanet/tee
 - **Coden tehtävä:** kytke `tehtava-15-1` ja `tehtava-16-1` tehtävien ohjeääniksi samalla tavalla kuin `tehtava-13-1` luukussa 13. Luukussa 15 jakotehtävän data on yhä P117:n mukainen (seitsemän palaa).
 - `kasikirjoitus.md`: luukun 15 teksti synkattu äänitteeseen, ja luukku 16 on nyt «Vanhat valokuvat» (uusi teksti, valokuvatehtävä). Vanhan luukun 16 «Varastettu resepti» -teksti siirtyy luukkuun 17, kun luukku 17 synkataan. tarina.js leima 2026121422.
 
+## P125 (15.–16.12.) Markon linjaukset luukkujen 15 ja 16 tehtäviin
+
+1. **Luukku 15:** lapsi jakaa palan joko napauttamalla ensin palaa ja sitten lautasta tai vetämällä palan sormella lautaselle. Palan napautus ei enää poista palaa. Toteutettu: Code `8ea0f27`.
+2. **Luukku 16:** tehtävä on pelkkä valokuvien järjestäminen vanhimmasta uusimpaan. Kulmien etsintä on poistettu myös koodista ja datasta (P122:n kulma-kohdat eivät enää ole voimassa). Toteutettu: Code `7c4db99`.
+3. **Työsäännöt:** kalenterin koodisessioiden työsäännöt ovat nyt yhdessä paikassa, `pizzalove-fi/CLAUDE.md`, luku «Joulukalenteri». Lue se ennen kalenterin koodimuutoksia.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
