@@ -220,5 +220,705 @@
   "ristiin_otsikko": "Sırada: Pizza Love® masa oyunu",
   "ristiin_teksti": "Aynı pizza dünyası bir oyun tahtasında: pizza kutularının en sevdiği pizzaları yapın ve 10 farklı dilimi ilk toplayan olun. Oynamanın üç yolu var, iş birliğiyle oynanan oyun da dahil.",
   "ristiin_saannot": "Masa oyunu kuralları"
+ },
+ "lauta": {
+  "saannot": {
+   "title": "Pizza Love® masa oyunu – kurallar",
+   "h1": "Pizza Love® masa oyunu",
+   "alaotsikko": "Cızır cızır eğlenceli bir aile oyunu – pizza aşkına",
+   "ingressi": "Pizza kutularının en sevdiği pizzaları yap ve 10 farklı dilimi ilk toplayan sen ol. Böylece kazanırsın!",
+   "tiedot": [
+    "2–4 oyuncu",
+    "6+",
+    "3 oynama şekli",
+    "10–20 dk veya daha fazla"
+   ],
+   "iskulause": "HER PİZZA SAYILIR",
+   "qr_teksti": "Kurallar ve<br>videolar internette",
+   "videot": "Daha fazla bilgi ve video şu adreste:",
+   "oikeudet": "Pizza Love® ve Merkitysten®, Merkitysten Oy’nin tescilli ticari markalarıdır. Tüm hakları saklıdır.",
+   "tarina_otsikko": "Oyunun hikâyesi",
+   "tarina": "Pizza kutularının çok eskiden beri yürek burkan bir sorunu var: Pizzaları çok seviyorlar ama kendileri pizza yapamıyorlar! Dâhi maymunlar bu sorunu duydu. Onlar da pizzayı – kendi usullerince – çok sevdikleri için basit bir çözüm önerdiler: malzemeleri taşıyan ve körükle pompalanarak çalışan bir emme sistemi olan bir pizza fabrikası. Tek bir küçük şartla: Kutular, yapılan pizzaların dumanı tüten sulu dilimlerini maymunlarla paylaşacaktı. Anlaşma yapıldı ve maymunlar her pizzanın sayıldığı bir pizza fabrikası kurdu. Ama dikkat: Kutundaki kazandığın dilimleri hiçbir şey kendi guruldayan midenden daha hızlı yok edemez…",
+   "osat_otsikko": "Oyun içeriği",
+   "sisalto": "Oyun tahtası · 10 malzeme (55 taş) · 10 ağırlık · Merkitysten® zarı · 42 pizza kartı · 33 maymun kartı · 4 kutu · kurallar · çıkartma sayfası",
+   "osat": [
+    {
+     "otsikko": "Kutular ve dilimler",
+     "kuva": "boite-pleine",
+     "html": "Oyunun başında her oyuncunun dilim toplayacağı boş bir kutusu vardır. Dilimler pizza yaparak toplanır."
+    },
+    {
+     "otsikko": "Malzemeler",
+     "kuva": "tours",
+     "html": "Oyunda 55 renkli malzeme taşı vardır. Bu taşlar oyunun 10 farklı malzemesini oluşturur. Aynı renkteki malzemeler her zaman birlikte kullanılır, <b>böylece taşların sayısı o malzemenin değerini oluşturur.</b> Yani sadece bir kahverengi mantar taşını alamazsın; tüm mantar taşları aynı anda hareket ettirilir."
+    },
+    {
+     "otsikko": "Depo ve hat",
+     "kuva": null,
+     "html": "Malzemeler her zaman kendi yerlerindedir: ya depoda ya da hatta. Pizzalar yalnızca hattaki malzemelerle yapılabilir. Sayılar, malzemenin depodaki yerinde ve kutudaki dilimlerin üzerinde görünür."
+    },
+    {
+     "otsikko": "Pizza kartları",
+     "kuva": null,
+     "html": "Oyunda 42 farklı pizza kartı vardır. Pizzalarda bir, iki, üç ya da dört malzeme bulunur. Her pizzanın değeri 1–10 arasındadır."
+    },
+    {
+     "otsikko": "Maymun kartları",
+     "kuva": null,
+     "html": "Maymun kartları oyuna şans, hikâye ve cızır cızır duygular katar. Kartlar oyuncuların matematiksel düşünmesini de geliştirir. Oyuncu kendi sırasında bir ya da daha fazla pizza yapmayı başardıysa, sırasının sonunda bir maymun kartı çeker."
+    },
+    {
+     "otsikko": "Maymun terazisi ve ağırlıklar",
+     "kuva": null,
+     "html": "Oyun tahtasının ortasındaki maymun terazisi ve 10 beyaz ağırlık taşı, malzemeleri depo ile hat arasında taşımaya yardımcı olur. <b>Bunları kullanmak zorunlu değildir.</b>"
+    }
+   ],
+   "taytteet_otsikko": "10 malzeme ve değerleri",
+   "taytteet": [
+    "zeytin",
+    "domates",
+    "ananas",
+    "küflü peynir",
+    "karides",
+    "patlıcan",
+    "roka",
+    "mantar",
+    "jambon",
+    "balık"
+   ],
+   "leima_torni": "KULE<br>=<br>SAYI",
+   "leima_lapsille": "ÇOCUKLAR İÇİN",
+   "ennen_otsikko": "İlk oyundan önce",
+   "ennen": [
+    "Kutuların hazırlanması: Yuvarlak çift taraflı yapışkanları kutunun içindeki işaretli yerlere yapıştır ve kutuyu sıkıca kapat.",
+    "1–10 çıkartmalarını beyaz ağırlık taşlarına yapıştır.",
+    "Malzeme çıkartmalarını renklerine göre malzeme taşlarına yapıştır.",
+    "Not: Oyunda bir yedek beyaz taş vardır. Üzerine beyaz çıkartma yapıştırılır."
+   ],
+   "ennen_video": "Videolar bunun nasıl yapıldığını gösteriyor (QR kod yukarıda).",
+   "valmistelut_otsikko": "Oyun hazırlığı",
+   "valmistelut": [
+    "Her rengin taşlarını kule hâlinde depodaki yerlerine diz.",
+    "Herkes bir kutu alır ve boşaltır. Tüm dilimleri kolayca uzanılabilecek bir yere yığın hâlinde koy.",
+    "Pizza kartlarını karıştır ve 4 tanesini yüzü yukarı bakacak şekilde oyun tahtasına koy. Diğer kartlar masada deste olarak kalır.",
+    "Maymun kartlarını karıştır ve masaya deste olarak koy."
+   ],
+   "vuoro_otsikko": "Sıranın akışı",
+   "vuoro": "En son pizza yiyen oyuncu zarı atarak başlar. Sıran geldiğinde 1–3 arasındaki adımları sırayla yap; ardından sıra değişir. Sıra saat yönünde ilerler.",
+   "vaiheet": [
+    "Zar atma ve taşları hareket ettirme",
+    "Pizza yapma",
+    "Maymun kartı çekme"
+   ],
+   "perusmuoto": "Bunlar temel oyunun kurallarıdır. Aç Maymunlar ve Gizli Pizzalar yalnızca birkaç kuralı değiştirir (sayfa 4).",
+   "siirto_otsikko": "1. Zar atma ve taşları hareket ettirme",
+   "siirto": "Zarı at. <b>Zar, hamle sırasında hattaki malzemelerin değerinin ne kadar artacağını belirler.</b> Malzemeler depo ile hat arasında her zaman bütün bir kule olarak taşınır. Hamle üç farklı şekilde yapılabilir. Örneklerde zarda üç gelmiştir.",
+   "tavat": [
+    {
+     "kirjain": "A",
+     "otsikko": "Temel hamle – “eşittir”",
+     "html": "Zardaki sayıya karşılık gelen malzemeyi hatta getir.",
+     "kuvat": [
+      "deplacement-a"
+     ],
+     "kuvateksti": [
+      "Ananas (3) hatta: 3 = 3."
+     ]
+    },
+    {
+     "kirjain": "B",
+     "otsikko": "Toplama hamlesi – “küçük malzemeler eklenir”",
+     "html": "Depodan zardaki sayıdan küçük malzemeler getir. Sağ kefede doğru miktarda malzeme olana kadar devam et.",
+     "kuvat": [
+      "deplacement-b"
+     ],
+     "kuvateksti": [
+      "Zeytin (1) ve domates (2) hatta: 3 = 1 + 2."
+     ]
+    },
+    {
+     "kirjain": "C",
+     "otsikko": "Fark hamlesi – “malzeme çıkarılır”",
+     "html": "Depodan zardaki sayıdan büyük malzemeler getir. Hattan, değeri aradaki farka eşit olan bir malzemeyi çıkar.",
+     "kuvat": [
+      "deplacement-c1",
+      "deplacement-c2",
+      "deplacement-c3"
+     ],
+     "kuvateksti": [
+      "Karides (5) fazla: 3 < 5.",
+      "Hattaki domates (2) ağırlıkların üstüne: 3 + 2 = 5.",
+      "Karides hatta, domates depoya: 3 = 5 − 2."
+     ]
+    }
+   ],
+   "huomautukset_otsikko": "Notlar",
+   "huomautukset": [
+    "Temel hamle (A) diğer hamle türleriyle <b>birleştirilemez</b>.",
+    "Fark hamlesinde (C) hattan yalnızca <b>bir</b> malzeme çıkarabilirsin.",
+    "Toplama hamlesi (B) ile fark hamlesi (C) birleştirilebilir. Örnek, zarda 3 geldiğinde: domates (2) ve roka (7) hatta, patlıcan (6) depoya. 3 = (2 + 7) − 6"
+   ],
+   "vinkki_otsikko": "İpucu",
+   "vinkki": "Hattan değeri yüksek bir malzeme çıkardığında depodan daha fazla küçük malzeme getirebilirsin.",
+   "ei_siirtoa_otsikko": "Hamle yok mu?",
+   "ei_siirtoa": "Hamle bulamazsan diğerleri yardım edebilir. Biri hamle bulursa o hamle yapılır. Kimse bulamazsa sıran biter: Hamle olmadan pizza yapılmaz.",
+   "vaaka_otsikko": "Maymun terazisi",
+   "vaaka": "Terazi, hamleyi ağırlıklar ve kulelerle gösterir. Çocuğun hamleyi anlamasına yardımcı olur.",
+   "vaaka_valmistelu": "Oyundan önce: Ağırlıkları sayı sırasına göre (1, 2, 3…) maymun terazisinin sol tarafına diz.",
+   "kirjaset": {
+    "singes": {
+     "title": "Aç Maymunlar – Pizza Love® masa oyunu – oyun kuralları",
+     "h1": "Aç Maymunlar",
+     "alaotsikko": "Pizza Love® masa oyunu · işbirliği oyunu",
+     "ingressi": "Birlikte oynayın ve ortak kutuyu 10 farklı dilimle doldurun: Pizza Love oynamaya başlamanın en kolay yolu bu!",
+     "tiedot": [
+      "1–4 oyuncu",
+      "4 yaştan itibaren bir yetişkinle",
+      "işbirliği oyunu",
+      "yaklaşık 10 dk"
+     ],
+     "tarina": "Pizza kutularının çok eskiden beri yürek burkan bir sorunu var: Pizzaları çok seviyorlar ama kendileri pizza yapamıyorlar! Dâhi maymunlar bu sorunu duydu ve basit bir çözüm önerdi: malzemeleri taşıyan ve körükle pompalanarak çalışan bir emme sistemi olan bir pizza fabrikası. Tek bir küçük şartla: Kutular, pizzaların dumanı tüten sulu dilimlerini maymunlarla paylaşacaktı. Göreviniz, kutuların en sevdiği pizzaları yapmak ve ortak kutunuz için dilim kazanmak. Ama aç aç beklemek zordur: Kutuya yeni dilimler gelmediği anda bütün dilimlerinizi yersiniz. Karnınız doyacak mı, yoksa aç mı kalacaksınız? Bu, nasıl oynadığınıza bağlı…",
+     "osat": [
+      {
+       "otsikko": "Tek bir ortak kutu",
+       "kuva": "boite-pleine",
+       "html": "Oyunun başında oyuncuların dilim toplayacakları tek bir ortak boş kutu vardır. Dilimler pizza yaparak toplanır. Kutu 10 farklı dilimle doldurulunca oyun kazanılır."
+      },
+      {
+       "otsikko": "Malzemeler",
+       "kuva": "tours",
+       "html": "Oyunda 55 renkli malzeme taşı vardır. Bu taşlar oyunun 10 farklı malzemesini oluşturur. Aynı renkteki malzemeler her zaman birlikte kullanılır, <b>böylece taşların sayısı o malzemenin değerini oluşturur.</b> Yani sadece bir kahverengi mantar taşını alamazsın; tüm mantar taşları aynı anda hareket ettirilir."
+      },
+      {
+       "otsikko": "Depo ve hat",
+       "kuva": null,
+       "html": "Malzemeler her zaman kendi yerlerindedir: ya depoda ya da hatta. Pizzalar yalnızca hattaki malzemelerle yapılabilir. Sayılar, malzemenin depodaki yerinde ve kutudaki dilimlerin üzerinde görünür."
+      },
+      {
+       "otsikko": "Pizza kartları",
+       "kuva": null,
+       "html": "Oyunda tek malzemeli 10 pizza kartı kullanılır. Pizzanın değeri, malzemesinin değeridir: 1–10."
+      },
+      {
+       "otsikko": "Maymun kartları",
+       "kuva": null,
+       "html": "Aç Maymunlar oyun modunda maymun kartları kullanılmaz."
+      },
+      {
+       "otsikko": "Maymun terazisi ve ağırlıklar",
+       "kuva": null,
+       "html": "Oyun tahtasının ortasındaki maymun terazisi ve 10 beyaz ağırlık taşı, malzemeleri depo ile hat arasında taşımaya yardımcı olur. <b>Bunları kullanmak zorunlu değildir.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Malzemeleri oyun tahtasındaki depoda kendi yerlerine koy.",
+      "Oyuncular ortak kutuyu alır ve içindeki dilimleri boşaltır. Dilimleri kolayca oynanabilecek tek bir yere koyun.",
+      "Aç Maymunlar tek malzemeli pizzalarla oynanır. Tek malzemeli 10 pizza kartını bulun ve karıştırın. Dördünü pizza yüzü yukarı bakacak şekilde oyun tahtasına koyun; geri kalanlar deste olarak kalır.",
+      "Maymun kartları kullanılmaz."
+     ],
+     "vuoro": "En son pizza yiyen oyuncu zarı atarak başlar. Oyuncular sırayla zar atar ve birlikte pizza yapmaya çalışır. Ardından zarı atan kişi değişir. Zar atma sırası saat yönünde ilerler.",
+     "vaiheet": [
+      "Zar atma ve taşları hareket ettirme",
+      "Pizza yapma"
+     ],
+     "perusmuoto": "",
+     "ei_siirtoa": "Hamle bulamazsan diğerleri yardım edebilir. Biri hamle bulursa o hamle yapılır. Kimse bulamazsa sıra biter.",
+     "pizza_otsikko": "2. Pizza yapma",
+     "pizza_vaiheet": [
+      "<b>Malzemeyi kullanın</b>: Onu pizzanın üzerine koyun.",
+      "<b>Dilimi kazanın</b>: Malzemeye uygun dilimi ortak kutunuza koyun.",
+      "<b>Kullanılan malzemeyi depoya geri koyun</b> – hemen.",
+      "<b>Desteden yeni bir pizza çekin</b>: Yapılan pizza oyundan çıkar ve yerine yenisi çekilir. Hatta ona uygun malzeme varsa onu hemen yapabilirsiniz."
+     ],
+     "pizza_saannot": [
+      "Hatta yeterli malzeme varsa bir sırada birden fazla pizza yapabilirsiniz.",
+      "Bir malzeme bir sırada yalnızca <b>bir pizza</b> için kullanılabilir."
+     ],
+     "sydan_otsikko": "Balıklı pizza (10)",
+     "sydan": "Balıklı pizzanın değeri 10’dur: İstediğin bir ekstra dilim kazandırır. Onu bu simgeden tanırsın.",
+     "esimerkki": "Hatta jambon ve zeytin var: Jambonlu pizzayı yapabilirsiniz.",
+     "esimerkki_palat": [
+      [
+       9
+      ]
+     ],
+     "ei_pizzaa": "Kutu dolduğunda ya da bir sırada pizza yapamadığınızda oyun biter."
+    },
+    "secretes": {
+     "title": "Gizli Pizzalar – Pizza Love® masa oyunu – oyun kuralları",
+     "h1": "Gizli Pizzalar",
+     "alaotsikko": "Pizza Love® masa oyunu · heyecanlı ve stratejik",
+     "ingressi": "Gizli Pizzalar, Pizza Love’ı oynamanın heyecanlı ve stratejik bir yoludur, çünkü diğerleri hangi pizzaları yapacağını bilmez. Kendi kutunu 10 farklı dilimle ilk dolduran sen ol ve kazan!",
+     "tiedot": [
+      "2–4 oyuncu",
+      "8+",
+      "heyecanlı ve stratejik",
+      "20 dk veya daha fazla"
+     ],
+     "osat": [
+      {
+       "otsikko": "Kutular ve dilimler",
+       "kuva": "boite-pleine",
+       "html": "Oyunun başında her oyuncunun dilim toplayacağı boş bir kutusu vardır. Dilimler pizza yaparak toplanır. Kutusunu 10 farklı dilimle ilk dolduran oyuncu kazanır."
+      },
+      {
+       "otsikko": "Malzemeler",
+       "kuva": "tours",
+       "html": "Oyunda 55 renkli malzeme taşı vardır. Bu taşlar oyunun 10 farklı malzemesini oluşturur. Aynı renkteki malzemeler her zaman birlikte kullanılır, <b>böylece taşların sayısı o malzemenin değerini oluşturur.</b> Yani sadece bir kahverengi mantar taşını alamazsın; tüm mantar taşları aynı anda hareket ettirilir."
+      },
+      {
+       "otsikko": "Depo ve hat",
+       "kuva": null,
+       "html": "Malzemeler her zaman kendi yerlerindedir: ya depoda ya da hatta. Pizzalar yalnızca hattaki malzemelerle yapılabilir. Sayılar, malzemenin depodaki yerinde ve kutudaki dilimlerin üzerinde görünür."
+      },
+      {
+       "otsikko": "Pizza kartları",
+       "kuva": null,
+       "html": "Oyunda 42 farklı pizza kartı vardır. Pizzalarda bir, iki, üç ya da dört malzeme bulunur. Her pizzanın değeri 1–10 arasındadır. Ayrıca herkesin elinde iki gizli pizza vardır."
+      },
+      {
+       "otsikko": "Maymun kartları",
+       "kuva": null,
+       "html": "Maymun kartları oyuna şans, hikâye ve cızır cızır duygular katar. Kartlar oyuncuların matematiksel düşünmesini de geliştirir. Sıranın başında en az bir pizza yaptıysan bir maymun kartı çekersin."
+      },
+      {
+       "otsikko": "Maymun terazisi ve ağırlıklar",
+       "kuva": null,
+       "html": "Oyun tahtasının ortasındaki maymun terazisi ve 10 beyaz ağırlık taşı, malzemeleri depo ile hat arasında taşımaya yardımcı olur. <b>Bunları kullanmak zorunlu değildir.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Malzemeleri oyun tahtasındaki depoda kendi yerlerine koy.",
+      "Her oyuncu kendi kutusunu alır ve içindeki dilimleri boşaltır. Dilimleri kolayca oynanabilecek tek bir yere koyun.",
+      "Tüm pizza kartlarını karıştır. Dört kartı pizza yüzü yukarı bakacak şekilde oyun tahtasına koy ve her oyuncuya iki gizli pizza dağıt. Oyuncu kendi gizli pizzalarına bakabilir ama onları başkalarına göstermemesi iyi olur. Geri kalan kartlar masada deste olarak kalır.",
+      "Maymun kartlarını karıştır ve masaya deste olarak koy."
+     ],
+     "vuoro": "En son pizza yiyen oyuncu zarı atarak başlar. Sıran geldiğinde 1–3 arasındaki adımları sırayla yap; ardından sıra değişir. Sıra saat yönünde ilerler.",
+     "vaiheet": [
+      "Pizza yapma",
+      "Maymun kartı çekme",
+      "Zar atma ve taşları hareket ettirme"
+     ],
+     "perusmuoto": "Gizli Pizzalar oyun modunda pizzalar sıranın hemen başında yapılır.",
+     "pizza_otsikko": "1. Pizza yapma",
+     "pizza": "Sıranın başında hattaki malzemelerle pizza yap: oyun tahtasındaki pizzaları ya da kendi gizli pizzalarını.",
+     "pizza_vaiheet": [
+      "<b>Malzemeleri kullan</b>: Gerekli malzemeleri pizzaların üzerine koy.",
+      "<b>Kutun için dilimleri kazan</b>: Yaptığın pizzanın malzemelerine uygun dilimleri kendi kutuna kazanırsın. Pizzanın malzemelerinden birinin ya da birkaçının dilimi kutunda zaten varsa o dilimleri alamazsın.",
+      "<b>Kullanılan malzemeleri depoya geri koy</b> – hemen.",
+      "<b>Desteden yeni bir pizza çek</b>: Yapılan pizzaları oyundan çıkar ve yerlerine yenilerini oyun tahtasına ya da eline çek. Hatta onlara uygun malzemeler varsa onları hemen yapabilirsin."
+     ],
+     "ei_pizzaa": "Sıranın başında hiç pizza yapmazsan zarı at ve malzemeleri hatta taşı. Ardından sıra bir sonraki oyuncuya geçer.",
+     "apina_otsikko": "2. Maymun kartı çekme",
+     "apina": "En az bir pizza yapabildiysen bir maymun kartı çek ve kartta yazanı yap. Maymun kartını çektikten sonra aynı sırada yeni pizza yapamazsın. Kartlar sayfa 5’te açıklanmıştır.",
+     "siirto_otsikko": "3. Zar atma ve taşları hareket ettirme",
+     "siirto": "Sıranı zar atarak bitir. <b>Hattın değeri zardaki sayı kadar artar.</b> Bunun için malzemeleri depo ile hat arasında, her zaman bütün bir kule olarak taşı. Hamle üç şekilde yapılabilir. Örneklerde zarda 3 gelmiştir.",
+     "kaikille": "Maymun kartlarını çıkararak oyunu kolaylaştırabilirsiniz. Hatta kendi kurallarınızı bile uydurabilirsiniz.",
+     "kortit_ingressi": "Sıranın başında en az bir pizza yaptıysan bir maymun kartı çek. Kartın numarasını bul ve ona göre davran.",
+     "kortit_yleista": "Saklanabilen bir kart, onu çeken oyuncuya aittir."
+    }
+   },
+   "vaaka_vaiheet": [
+    "Zar, hattın değerinin ne kadar artacağını belirler.",
+    "Maymun terazisinin sol tarafında zardaki sayı kadar ağırlık bırak. Kalan ağırlıkları sıran bitene kadar kenara koy.",
+    "Teraziye malzeme getirerek eşit yükseklikte iki kule oluştur (A, B ya da C). Sol tarafa yalnızca fark hamlesinde (C) malzeme getirilir.",
+    "Sağ taraftaki malzemeleri hatta, sol taraftaki malzemeleri depoya götür.",
+    "Ağırlıkları yerlerine geri koy."
+   ],
+   "pizza_otsikko": "2. Pizza yapma",
+   "pizza": "Pizzalar her zaman hattaki malzemelerle yapılır.",
+   "pizza_vaiheet": [
+    "<b>Malzemeleri kullan</b>: Gerekli malzemeleri pizzaların üzerine koy.",
+    "<b>Kutun için dilimleri kazan</b>: Yaptığın pizzanın malzemelerine uygun dilimleri kendi kutuna kazanırsın. Pizzanın malzemelerinden birinin ya da birkaçının dilimi kutunda zaten varsa o dilimleri alamazsın.",
+    "<b>Kullanılan malzemeleri depoya geri koy</b> – hemen.",
+    "<b>Desteden yeni bir pizza çek</b>: Yapılan pizza oyundan çıkar ve yerine yenisi çekilir. Hatta ona uygun malzemeler varsa onu hemen yapabilirsin."
+   ],
+   "pizza_saannot": [
+    "Hattaki malzemeler hepsine yetiyorsa birden fazla pizza yapabilirsin.",
+    "Aynı malzeme bir sırada yalnızca <b>bir pizza</b> yapmak için kullanılabilir."
+   ],
+   "esimerkki_otsikko": "Örnek",
+   "esimerkki": "Bu örnekte hattaki malzemelerle iki pizza yapabilirsin: jambonlu ve zeytin-ananas-karidesli.",
+   "sydan_otsikko": "Kalp pizza",
+   "sydan": "Kalp pizzanın malzemelerinin toplam değeri 10’dur. Böyle bir pizza yaptığında kutuna istediğin bir ekstra dilim kazanırsın! Kalp pizzaları bu simgeden tanırsın:",
+   "ei_pizzaa": "Sıranda hiç pizza yapmazsan sıran biter ve bir sonraki oyuncuya geçer. Bu durumda maymun kartı çekilmez.",
+   "apina_otsikko": "3. Maymun kartı çekme",
+   "apina": "Bir ya da daha fazla pizza yapmayı başardıysan sıranın sonunda bir maymun kartı çek ve kartta yazanı yap. Kartlar ve onlara ait talimatlar numaralandırılmıştır: Açıklamalar sayfa 5’tedir.",
+   "erityis_otsikko": "Hattaki özel durumlar",
+   "erityis": "Hat neredeyse dolduğunda heyecan artar. Bu durumda israfa yol açma riski vardır — ya da en iyi ihtimalle bir pizza partisi düzenlersin!",
+   "havikki_otsikko": "İsraf – hattan malzeme çıkarılır",
+   "havikki": "Zarda, depodaki malzemelerin toplam değerinden büyük bir sayı atarsan israf olur. Bu durumda hatta hiç malzeme eklenmez. Bunun yerine zardaki sayı kadar malzeme hattan depoya çıkarılır.",
+   "havikki_lista": [
+    "Malzemeler A, B ve C hamleleriyle çıkarılır.",
+    "Hattan çıkardığın malzemelere karşılık gelen dilimleri kutundan kaybedersin.",
+    "Kutunda bu dilimler yoksa onları kaybetmezsin."
+   ],
+   "juhla_otsikko": "Pizza partisi – yeni bir sıra kazanırsın",
+   "juhla": "Kendi zar atışınla hattı doldurursan pizza partisi düzenlenir! Pizza partisini düzenleyen, yani zarı atan oyuncu, sırasının hemen ardından yeni bir sıra oynar.",
+   "valinnaiset_otsikko": "İsteğe bağlı kurallar",
+   "kaikille_otsikko": "Pizza Love herkes için",
+   "kaikille": "Tek ve iki malzemeli pizzalarla oynandığında Pizza Love, 4–5 yaşındaki çocuklarla birlikte bile oynanabilir. Maymun kartlarını çıkararak oyunu basitleştirmek de mümkündür. Oyun mekaniği, kendi kurallarınızı geliştirmenize de olanak tanır.",
+   "hoyry_otsikko": "Ekstra buhar – dilim değiştirme",
+   "hoyry": "Oyuna taktik ve hız katar. Sıranın başında, zarı atmadan önce, kutundaki dilimleri eksik olan dilimlerle değiştirebilirsin: Dilimlerin değerlerini toplayarak toplam değeri aynı olan dilimleri birbiriyle değiştirebilirsin. Verdiğin dilimler diğer dilimlerin yanına konur. Temel oyunu öğrendiğinizde ekstra buharı kullanmaya başlayın.",
+   "hoyry_esimerkit": [
+    {
+     "lasku": "1 + 9 = 10",
+     "teksti": "Zeytin ve jambon yerine balık."
+    },
+    {
+     "lasku": "9 = 4 + 5",
+     "teksti": "Jambon yerine küflü peynir ve karides."
+    }
+   ],
+   "muodot_otsikko": "İki farklı oynama şekli",
+   "muodot_ingressi": "Zar atma, malzemeleri hareket ettirme ve pizza yapma temel oyundaki gibidir. Değişenler şunlar.",
+   "apinat": {
+    "nimi": "Aç Maymunlar",
+    "kuvaus": "İşbirliği oyunu · 4 yaştan itibaren bir yetişkinle · yaklaşık 10 dk · tek başına da oynanır",
+    "ingressi": "Başlamanın en kolay yolu. Birlikte oynar ve ortak bir kutuyu doldurursunuz. Ama aç maymunlar beklemekte zorlanır: Yeni dilimler gelmezse her şeyi yerler!",
+    "osat": [
+     {
+      "otsikko": "Oyun hazırlığı",
+      "html": "<ul class=\"lista\"><li>Herkes için tek bir ortak kutu.</li><li>Tek malzemeli 10 pizza kartını alın, karıştırın ve 4 tanesini oyun tahtasına koyun. Geri kalanlar destedir.</li><li>Maymun kartları kullanılmaz.</li></ul>"
+     },
+     {
+      "otsikko": "Sıra",
+      "html": "<p>Bir oyuncu zarı atar ve malzemeleri taşır. Pizzaları birlikte yapar ve dilimleri ortak kutuya koyarsınız. Balıklı pizza (10) istediğiniz bir ekstra dilim kazandırır. Sonra zar saat yönünde bir sonraki oyuncuya geçer.</p>"
+     },
+     {
+      "otsikko": "Oyunun sonu",
+      "html": "<p>Kutu dolduğunda ya da bir sırada hiç pizza yapamadığınızda oyun biter. O zaman kutudaki dilimleri sayın:</p>"
+     }
+    ],
+    "pisteet": [
+     [
+      "1–3 dilim",
+      "AARGH! Bomboş mide."
+     ],
+     [
+      "4–6 dilim",
+      "Eee… Şimdi ne yiyeceğiz?"
+     ],
+     [
+      "7–9 dilim",
+      "Mmm. Birkaç dilim daha iyi olurdu."
+     ],
+     [
+      "10 dilim",
+      "İşte bu – Maymunun en sevdiği pizza!"
+     ]
+    ],
+    "huom": "Bazen ilk atıştan sonra hiç pizza yapılamaz. O zaman devam edebilirsiniz: Zarı tekrar atın ve yeni malzemeler taşıyın."
+   },
+   "salatut": {
+    "nimi": "Gizli Pizzalar",
+    "kuvaus": "Heyecanlı ve stratejik · 8+ · 20 dk veya daha fazla",
+    "ingressi": "Herkesin iki gizli pizzası vardır: Kimse hangi pizzaları yapacağını bilmez. Kutusunu 10 farklı dilimle ilk dolduran kazanır.",
+    "osat": [
+     {
+      "otsikko": "Oyun hazırlığı",
+      "html": "<p>Pizza kartlarını karıştır, 4 tanesini oyun tahtasına koy ve herkese 2 gizli pizza dağıt. Kendi kartlarına bakabilirsin ama onları göstermemek daha iyidir. Diğer kartlar destedir.</p>"
+     },
+     {
+      "otsikko": "Sıra – farklı bir düzende!",
+      "html": "<ol class=\"lista\"><li><b>Pizza yapma</b> sıranın başında, hattaki malzemelerle: oyun tahtasındaki bir pizza ya da gizli pizzalarından biri. Yaptığın pizzanın yerine desteden bir kart çek; oyun tahtasına ya da eline.</li><li><b>Maymun kartı çekme</b>, en az bir pizza yaptıysan. Maymun kartından sonra aynı sırada artık pizza yapmazsın.</li><li><b>Zar atma ve taşları hareket ettirme.</b> Sonra sıra bir sonraki oyuncuya geçer.</li></ol><p>Sıranın başında hiç pizza yapmazsan zarı at ve malzemeleri taşı; sonra sıra bir sonraki oyuncuya geçer.</p>"
+     },
+     {
+      "otsikko": "Gizli pizzayı değiştirme",
+      "html": "<p>Sıranda gizli pizzalarından birini değiştirebilirsin. Bunun bedeli, kutundan istediğin bir dilimdir (kutun boşsa ücretsiz).</p><ol class=\"lista\"><li>Vazgeçtiğin pizzayı destenin en altına koy.</li><li>Desteden en üstteki iki kartı çek ve birini seç.</li><li>Diğerini destenin en altına koy.</li></ol>"
+     },
+     {
+      "otsikko": "Varyant",
+      "html": "<p>Herkese 7 gizli pizza dağıtın. Tüm gizli pizzalarını ilk yapan kazanır.</p>"
+     }
+    ]
+   },
+   "kortit_otsikko": "Maymun kartları 01–33",
+   "kortit_huom": "Kartını numarasından bul.",
+   "kortit_verkossa": "Tüm kartlar internette animasyonlu olarak da var:",
+   "guide": {
+    "lisez": "BENİ OKU",
+    "nimi": "BAŞLANGIÇ REHBERİ",
+    "voitto_otsikko": "OYUNU KAZANMAK",
+    "voitto": [
+     "<b>10 farklı</b> dilimi kutuna (A) ilk toplayan sen ol ve kazan.",
+     "Oyun tahtasındaki pizzaları (B) yap, malzemelere uygun dilimleri kutuna (C) kazan.",
+     "Kalp pizza (D) sana istediğin bir ekstra dilim kazandırır."
+    ],
+    "valmistelut_otsikko": "OYUN HAZIRLIĞI",
+    "valmistelut": [
+     "İlk oyundan önce: Çıkartmaları taşlara yapıştır ve kutuları hazırla (bkz. kurallar).",
+     "Renkli malzeme kulelerini (E) depodaki (F) yerlerine diz.",
+     "Karıştır ve 4 pizza kartını oyun tahtasına (B) koy. Diğer pizza kartlarını masaya deste olarak koy.",
+     "Maymun kartlarını (G) karıştır ve masaya deste olarak koy.",
+     "Her oyuncuya boş bir kutu (A) ver."
+    ],
+    "vaiheet": [
+     {
+      "otsikko": "1. ZAR ATMA VE TAŞLARI HAREKET ETTİRME",
+      "kohdat": [
+       "En son pizza yiyen oyuncu zarı atarak başlar.",
+       "Zar, kaç taşın (E) hareket ettirileceğini belirler.",
+       "Taşlar depo (F) ile hat (H) arasında taşınır.",
+       "Aynı renkteki taşlar her zaman tek bir kule olarak hareket eder.",
+       "Hamle üç şekilde yapılabilir (bkz. kurallar).",
+       "Maymun terazisi ve ağırlıklar (I), çocukların hamleleri anlamasına yardımcı olur. <b>Bunları kullanmak zorunlu değildir.</b>",
+       "Hamle yapamazsan sıran biter."
+      ]
+     },
+     {
+      "otsikko": "2. PİZZA YAPMA",
+      "kohdat": [
+       "Pizza (B) için gereken malzemeler (E) hatta (H) olmalıdır.",
+       "Bir sırada birden fazla pizza yapabilirsin.",
+       "Bir malzeme bir sırada yalnızca bir pizza için kullanılabilir.",
+       "Kullanılan malzemeleri depoya (F) geri koy.",
+       "Dilimleri kutuna (C) topla.",
+       "Desteden oyun tahtasına yeni bir pizza kartı çek."
+      ]
+     },
+     {
+      "otsikko": "3. MAYMUN KARTI ÇEKME",
+      "kohdat": [
+       "En az bir pizza (B) yaptıysan sıranın sonunda bir maymun kartı (G) çek ve ona göre davran.",
+       "Sıra saat yönünde ilerler."
+      ]
+     }
+    ]
+   },
+   "vaaka_peli_otsikko": "Oynamayı öğren!",
+   "vaaka_peli": "Kodu tara ve telefonunda oyna.",
+   "linjasto_nimi": "Hat",
+   "vaaka_kuvateksti": "Toplama hamlesi: 3 = 1 + 2",
+   "linjasto_teksti": "Bir malzeme kullanıldığında bütün kule hareket eder.",
+   "varasto_nimi": "Depo",
+   "lahde": "Konekaannos suomesta ja englannista (tyokalut/kaannalauta.py).",
+   "osoite": "https://pizzalove.fi/tr/board-game.html",
+   "kortit_osoite": "https://pizzalove.fi/tr/monkey-cards",
+   "vaaka_peli_osoite": "https://pizzalove.fi/play/apinavaaka.html?kieli=tr&tila=harjoitus"
+  },
+  "kortit": {
+   "title": "Pizza Love® masa oyunu: maymun kartları 01–33",
+   "kuvaus": "Pizza Love® masa oyununun 33 maymun kartının tümü ve ne yapılacağı. Kartını numarasından bul.",
+   "h1": "Maymun kartları",
+   "ingressi": "Sıranda en az bir pizza yaptıysan, sıranın sonunda bir maymun kartı çek. Kartın numarasını bul ve kartta yazanı yap.",
+   "kaytto": "Maymun kartları temel oyunda ve Gizli Pizzalar oyununda kullanılır, Aç Maymunlar oyununda kullanılmaz. Oyunu kolaylaştırmak için maymun kartlarını oyun dışında bırakabilirsiniz.",
+   "takaisin": "Masa oyunu",
+   "linkki": "Maymun kartları 01–33",
+   "hae": "Kart numarası",
+   "huom": "DİKKAT!",
+   "tarkennus": "Açıklama",
+   "yleista": "Maymun kartını çektiğinde sıran biter. Sonraki oyuncu zarı atar ve pizza yapmadan önce malzemeleri taşır. Saklanabilen bir kart, onu çeken oyuncunundur.",
+   "kortit": [
+    {
+     "n": 1,
+     "nimi": "Vay, ne ince ve çıtır bir pizza tabanı!",
+     "ohje": "Zarı at ve bir sıra daha oyna."
+    },
+    {
+     "n": 2,
+     "nimi": "Körükler boşta!",
+     "ohje": "Depodan hatta bir malzeme getir. İstersen hattan bir malzeme çıkar."
+    },
+    {
+     "n": 3,
+     "nimi": "Malzemelerde bir tuhaflık var.",
+     "ohje": "Zardaki sayıya bir ekle.",
+     "huom": "Bu kart saklanabilir ve herhangi bir oyuncunun sırasında oynanabilir.",
+     "tarkennus": "Zar atılır atılmaz oyna."
+    },
+    {
+     "n": 4,
+     "nimi": "Malzemelerde bir tuhaflık var.",
+     "ohje": "Zardaki sayıdan bir çıkar.",
+     "huom": "Bu kart saklanabilir ve herhangi bir oyuncunun sırasında oynanabilir.",
+     "tarkennus": "Zar atılır atılmaz oyna. Sayı 0 olabilir. O zaman hiç malzeme taşınmaz."
+    },
+    {
+     "n": 5,
+     "nimi": "Hatta daha fazla malzeme lazım!",
+     "ohje": "Zarı iki kez at – iki seferde de hatta malzeme ekle. Pizzalar ancak iki atıştan sonra yapılır.",
+     "huom": "Bu kart saklanabilir ve herhangi bir oyuncunun sırasında oynanabilir.",
+     "tarkennus": "Sırası olan oyuncu zarı yeniden atar."
+    },
+    {
+     "n": 6,
+     "nimi": "Kutu denetimi!",
+     "ohje": "Oyuncular dilim kazanır ya da kaybeder: Öndeysen bir dilim kaybedersin. Ortadaysan bir dilim kazanırsın. Sondaysan iki dilim kazanırsın.",
+     "huom": "Kart hemen tüm oyuncuları etkiler. Oyuncular dilimleri kendileri seçer.",
+     "tarkennus": "En çok dilim: öndesin. En az dilim: sondasın. Herkesin dilim sayısı aynıysa herkes bir dilim kazanır."
+    },
+    {
+     "n": 7,
+     "nimi": "Tadına bak, ne güzel!",
+     "ohje": "Kutundan bir dilimi başka bir oyuncuya ver.",
+     "huom": "Dilim, alan oyuncu için yeni olmalı.",
+     "tarkennus": "Alan oyuncuda henüz olmayan bir dilim ver."
+    },
+    {
+     "n": 8,
+     "nimi": "Körük pompalamak yorucu.",
+     "ohje": "Bir tur ara ver.",
+     "tarkennus": "Bir sonraki zar atma sıranı atlarsın."
+    },
+    {
+     "n": 9,
+     "nimi": "Kutular karışıyor!",
+     "ohje": "Oyuncuların kutuları saat yönünde el değiştirir."
+    },
+    {
+     "n": 10,
+     "nimi": "Kutular karışıyor!",
+     "ohje": "Oyuncuların kutuları saat yönünün tersine el değiştirir."
+    },
+    {
+     "n": 11,
+     "nimi": "Değişiklik iyi gelir.",
+     "ohje": "Oyunun yönü değişir.",
+     "huom": "İki kişilik oyunda hemen yeni bir sıra alırsın."
+    },
+    {
+     "n": 12,
+     "nimi": "Kutular değişiyor!",
+     "ohje": "Kutunu istediğin bir oyuncunun kutusuyla değiştir."
+    },
+    {
+     "n": 13,
+     "nimi": "Yemek molası! Maymunlar dilimlerini yiyor.",
+     "ohje": "Tüm oyuncular kartta gösterilen sayı kadar dilim kaybeder.",
+     "huom": "Bir oyuncunun tek dilimi varsa o dilim alınmaz.",
+     "tarkennus": "2–3 dilim: 1 kaybedersin. 4–5 dilim: 2 kaybedersin. 6–7 dilim: 3 kaybedersin. 8–9 dilim: 4 kaybedersin."
+    },
+    {
+     "n": 14,
+     "nimi": "Biri vakumun bakımını yapmamış, vakum sıkışıp kaldı.",
+     "ohje": "Hattaki tüm malzemeler depoya taşınır."
+    },
+    {
+     "n": 15,
+     "nimi": "Pizza partisi!",
+     "ohje": "Tüm malzemeler hatta taşınır.",
+     "huom": "Pizza yaparak sırana devam edebilirsin. Pizzaları yaptıktan sonra yeni bir maymun kartı çekersin.",
+     "tarkennus": "Pizza yaparsan, sonunda yeni bir maymun kartı çek."
+    },
+    {
+     "n": 16,
+     "nimi": "Körükler naz yapıyor.",
+     "ohje": "En küçük malzemeler depoya taşınır. Hattaki en küçük malzemeden başlayarak oyuncu sayısı kadar malzeme çıkar.",
+     "tarkennus": "Örneğin üç kişilik oyunda en küçük üç malzeme depoya gider."
+    },
+    {
+     "n": 17,
+     "nimi": "Körükler tekliyor.",
+     "ohje": "En büyük malzemeler depoya taşınır. Hattaki en büyük malzemeden başlayarak oyuncu sayısı kadar malzeme çıkar.",
+     "tarkennus": "Örneğin üç kişilik oyunda en büyük üç malzeme depoya gider."
+    },
+    {
+     "n": 18,
+     "nimi": "Pompalama zamanı!",
+     "ohje": "Hattın değeri bir artar. İstediğin malzemeleri hat ile depo arasında taşı.",
+     "tarkennus": "Hattaki malzemelerin toplamı bir artar. Örnek: ananas (3) + domates (2) = 5. Hatta bir zeytin (1) getir, toplam 6 olur."
+    },
+    {
+     "n": 19,
+     "nimi": "Yine pompalama zamanı!",
+     "ohje": "Hattın değeri bir azalır. İstediğin malzemeleri hat ile depo arasında taşı.",
+     "tarkennus": "Hattaki malzemelerin toplamı bir azalır. Örnek: ananas (3) + domates (2) = 5. Domatesi zeytinle (1) değiştir, toplam 4 olur."
+    },
+    {
+     "n": 20,
+     "nimi": "Öksürüyorsun ve aynı anda körüğe basıyorsun.",
+     "ohje": "Tüm tek sayılı malzemeler hat ile depo arasında yer değiştirir.",
+     "tarkennus": "Tek sayılar: 1, 3, 5, 7 ve 9."
+    },
+    {
+     "n": 21,
+     "nimi": "Hapşırıyorsun ve körüğe basıveriyorsun.",
+     "ohje": "Tüm çift sayılı malzemeler hat ile depo arasında yer değiştirir.",
+     "tarkennus": "Çift sayılar: 2, 4, 6, 8 ve 10."
+    },
+    {
+     "n": 22,
+     "nimi": "Kahkahalarla gülüp körüklerin üstünde yuvarlanıyorsun.",
+     "ohje": "Üçe bölünebilen tüm malzemeler hat ile depo arasında yer değiştirir.",
+     "tarkennus": "Üçe bölünebilenler: 3, 6 ve 9."
+    },
+    {
+     "n": 23,
+     "nimi": "Minicik bir gaz kaçırıyorsun ve bu, vakumun basıncını da etkiliyor.",
+     "ohje": "Beşe bölünebilen tüm malzemeler hat ile depo arasında yer değiştirir.",
+     "tarkennus": "Beşe bölünebilenler: 5 ve 10."
+    },
+    {
+     "n": 24,
+     "nimi": "Küçük malzemelere özellikle meraklısın.",
+     "ohje": "Küçük malzemeler hat ile depo arasında yer değiştirir.",
+     "tarkennus": "Küçükler: 1–5."
+    },
+    {
+     "n": 25,
+     "nimi": "Ah, büyük malzemelere nasıl da bayılıyorsun.",
+     "ohje": "Büyük malzemeler hat ile depo arasında yer değiştirir.",
+     "tarkennus": "Büyükler: 6–10."
+    },
+    {
+     "n": 26,
+     "nimi": "Pompalamayı bir türlü bırakamıyorsun!",
+     "ohje": "Tüm malzemeler hat ile depo arasında yer değiştirir.",
+     "tarkennus": "Hat boştuysa pizza partisi olur: 15 numaralı karttaki gibi sırana devam et."
+    },
+    {
+     "n": 27,
+     "nimi": "Çok iradelisin!",
+     "ohje": "Bir maymun kartının etkisini iptal edebilirsin.",
+     "huom": "Bu kart saklanabilir ve herhangi bir oyuncunun sırasında oynanabilir.",
+     "tarkennus": "Biri maymun kartı çeker çekmez oyna. O kartın etkisi iptal olur."
+    },
+    {
+     "n": 28,
+     "nimi": "Pizza kutuları sana minnettar.",
+     "ohje": "İstediğin bir ek dilim kazanırsın!"
+    },
+    {
+     "n": 29,
+     "nimi": "Pizza için deliriyorsun!",
+     "ohje": "Hattaki malzemeler karttaki simgelere göre değişir.",
+     "huom": "İki malzeme de hattaysa malzemelere bir şey olmaz.",
+     "tarkennus": "Çiftler: zeytin–jambon, domates–mantar, ananas–roka, küflü peynir–patlıcan, karides–balık. Çiftin biri hatta, diğeri depodaysa ikisi yer değiştirir."
+    },
+    {
+     "n": 30,
+     "nimi": "Senin için en önemli şey pizza.",
+     "ohje": "Zarı atmadan önce ya da attıktan sonra pizza yap.",
+     "huom": "Bu kart saklanabilir ve daha sonra oynanabilir.",
+     "tarkennus": "Zarı atmadan önce de attıktan sonra da pizza yapabilirsin."
+    },
+    {
+     "n": 31,
+     "nimi": "Tabak kıskançlığı!",
+     "ohje": "Oyuncular bir önceki oyuncudan bir dilim seçebilir.",
+     "huom": "Sırası olan oyuncu başlar. Dilim yeni olmalı. Yeni dilim yoksa oyuncu dilimsiz kalır. Yine de kendi dilimlerinden birini sonraki oyuncuya vermek zorundadır.",
+     "tarkennus": "Senden önceki oyuncudan, sende henüz olmayan bir dilim al. Dilimler ancak herkes seçtikten sonra kutulara konur."
+    },
+    {
+     "n": 32,
+     "nimi": "Pizza kutuları arasında bir efsanesin!",
+     "ohje": "İki ek dilim kazanırsın!"
+    },
+    {
+     "n": 33,
+     "nimi": "Hoppala! Pizzacıyı birden açlık bastı.",
+     "ohje": "Tüm dilimlerini kaybedersin."
+    }
+   ]
+  },
+  "tiedostot": {
+   "regles": "pizza-love-board-game-rules-tr.pdf",
+   "guide": "pizza-love-board-game-getting-started-tr.pdf",
+   "singes": "pizza-love-board-game-hungry-monkeys-tr.pdf",
+   "secretes": "pizza-love-board-game-secret-pizzas-tr.pdf"
+  },
+  "malli": "claude-opus-5-5",
+  "luotu": "2026-12-16T14:26:19Z"
  }
 }
