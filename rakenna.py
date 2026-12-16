@@ -273,12 +273,14 @@ PAAVIDEO_JULKAISU = {
 # tekstitykset? … videon tekstit on silti suomeksi» → «Tee molemmat»). Markon korjatuista
 # suomitekstityksistä käännetyt raidat on ladattu YouTubeen (PizzaLove_video/project/srt/
 # kaannokset/). Vieraskielisellä sivulla soitin avaa tekstityksen sivun kielellä, tai
-# englanniksi, jos sivun kielelle ei ole raitaa (data-cc → sivu.js). Lautapeli puuttuu,
-# koska Marko tarkastaa ensin sen suomitekstityksen (sources.json srt_tarkastus).
+# englanniksi, jos sivun kielelle ei ole raitaa (data-cc → sivu.js). Lautapeli tuli mukaan
+# 16.12.2026, kun Marko oli tarkastanut sen suomitekstityksen.
 PAAVIDEO_TEKSTITYKSET = {
     'hDsP3GI1sQw': ('en', 'sv'),
     'RI6LcR5Sefo': ('en', 'sv'),
     'N4SqwYS45hw': ('en', 'sv'),
+    # Lautapeli: Markon korjaama suomi 16.12.2026 + en/sv (julkaistu YouTubeen 16.12.).
+    'KmShVHCSx8c': ('en', 'sv'),
 }
 
 
