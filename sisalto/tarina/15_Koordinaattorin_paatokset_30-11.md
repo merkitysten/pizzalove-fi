@@ -1586,6 +1586,28 @@ Marko äänitti nauhat 90 (luukku 15) ja 91 (luukku 16). Leikkaukset: `aanet/tee
 2. **Luukku 16:** tehtävä on pelkkä valokuvien järjestäminen vanhimmasta uusimpaan. Kulmien etsintä on poistettu myös koodista ja datasta (P122:n kulma-kohdat eivät enää ole voimassa). Toteutettu: Code `7c4db99`.
 3. **Työsäännöt:** kalenterin koodisessioiden työsäännöt ovat nyt yhdessä paikassa, `pizzalove-fi/CLAUDE.md`, luku «Joulukalenteri». Lue se ennen kalenterin koodimuutoksia.
 
+## P126 (16.12.) Luukku 17 «Sammunut robotti»: paristotehtävä ja kuvat
+
+Luukun 17 teksti on lukukäsikirjoituksessa (Marko hyväksynyt), synkataan `kasikirjoitus.md`:hen äänityksen jälkeen. Vanha luukun 17 teksti (tehtaan tarina ja resepti) on säästössä myöhempiin luukkuihin.
+
+**Tehtävä (Codelle):** robotin avoin rintaluukku, neljä paristolokeroa vierekkäin vasemmalta oikealle: 8, 4, 2 ja 1 paristoa. Lokeron yläpuolella merkkivalo, joka syttyy vasta kun lokero on täynnä; puolillaan oleva lokero välkähtää eikä ota virtaa (sääntö: täynnä tai tyhjä). Lapsi vetää tai napauttaa paristoja lokeroihin. Näyttö kertoo osan ja määrän, neljä kierrosta:
+1. SILMÄ 5 (4+1)
+2. VIIKSET 6 (4+2)
+3. KÄDET 11 (8+2+1)
+4. SYDÄN 15 (kaikki täynnä, kaikki valot palavat, robotti käynnistyy, jälkeen-kuva)
+Valorivi luetaan kuin binääriluku, mutta ykkösiä ja nollia ei näytetä lapselle. Ohjeääni `tehtava-17-1`, kierrosäänet `tehtava-17-kierros-1`…`-3` (äänitetään).
+
+**Kuvat** (ChatGPT, `julkinen/joulu/kuvat/`): `luukku-17.webp` (sammunut robotti portaiden alapäässä), `luukku-17-paneeli.webp` (avoin rintaluukku, tyhjät lokerot 8/4/2/1 ja sammuneet valot, 1200×800), `luukku-17-paristo.webp` (yksi paristo, läpinäkyvä tausta), `luukku-17-jalkeen.webp` (robotti herännyt, sydänvalo palaa). Code sommittelee paristot lokeroihin ja sytyttää valot; valot ja paristot ovat kuvitusta, ei piirrettyä grafiikkaa.
+
+## P127 (16.12.) HARKINNASSA: tarinan suunta luukuista 18–24
+
+Markon ajatus, ei vielä päätetty:
+- Robotin sydämestä hohtaa hologrammi, joka näyttää muistoja.
+- Noin luukussa 19 nähdään ensimmäinen näky: Pahvi lukitsee P1-ZZ4:n häkkivarastoon «ikiajoiksi». Annetaan luulla, että se tehtiin pahuuttaan.
+- Apinat käyttävät robottia hyväkseen ja ahneuden savu valtaa tehtaan.
+- Pahvi tulee alas tornistaan, ja sillä on keino saada ensimmäinen joulu näkyviin robotin hologrammisydämestä: kaikki pizzat jaettiin ja kaikilla oli sopivasti. Lopussa paljastuu, että Pahvi suojeli vanhinta ja luotettavinta ystäväänsä tehtaan itsekkyydeltä.
+- «KUUSI» robotin muistinpalasessa voi tarkoittaa joulukuusta.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
