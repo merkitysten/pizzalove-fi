@@ -1094,65 +1094,63 @@ Ja voiko muistoja varastaa?
 
 *Avaa huominen luukku.*
 
-## 17. joulukuuta – Joulupizzan oikea resepti
+## 17. joulukuuta – Sammunut robotti
 
-Basso luki reseptin ääneen.
+Pöly leijui vielä portaikossa.
 
-### Joulupizzan resepti
+Basso ja Poksi seisoivat P1-ZZ4:n vieressä. Varkaita. Pahvi oli kutsunut heitä varkaiksi.
 
-*Kuuntele, mitä toinen toivoo.*
+Robotti seisoi paikallaan pimeänä ja hiljaisena.
 
-*Anna jotakin omastasi.*
+– Se tietää jotain, Poksi sanoi. – Herätetään se.
 
-*Tehkää yhdessä sellaista, mihin ette yksin pysty.*
+– P1-ZZ4 on aika herätä. Herätys! Basso huhuili ja koputti robotin kylkeä.
 
-*Jakakaa ilo.*
+Ei mitään.
 
-Basso käänsi paperin ympäri.
+Poksi avasi robotin rintaluukun. Sen takana oli neljä paristolokeroa täynnä vanhoja, kärventyneitä paristoja. Vasemmanpuoleiseen lokeroon mahtui kahdeksan paristoa, seuraavaan neljä, sitten kaksi ja oikeanpuoleiseen yksi. Luukun sisäpuolelle oli raapustettu vanha ohje: Täytä lokero kokonaan tai jätä se tyhjäksi.
 
-– Missä paistoaika on?
+Basso otti kärventyneet paristot pois. Robotin selästä löytyi pieni varaosaluukku, ja siellä oli pussillinen uusia paristoja. Pussin pohjalla oli vanha, kellastunut ohjekortti. Basso luki sen ääneen: – Herätysjärjestys. Silmä: viisi paristoa. Viikset: kuusi. Kädet: yksitoista. Sydän: viisitoista.
 
-Ei missään.
+– P1-ZZ4 tarvitsee paljon paristoja. Mutta mihin lokeroihin? Poksi mietti.
 
-– Entä juuston määrä?
+[[LAPSEN VUORO: Lapsi herättää P1-ZZ4:n paristoilla. Robotin rinnassa on neljä lokeroa vierekkäin: 8, 4, 2 ja 1 paristoa. Lokeron valo syttyy vasta, kun lokero on täynnä; puolillaan oleva lokero välkähtää eikä anna virtaa. Neljä kierrosta: silmä 5, viikset 6, kädet 11 ja sydän 15 (P126).]]
 
-Ei missään.
+Kun viimeinenkin lokero oli täynnä, kaikki neljä valoa paloivat. P1-ZZ4:n sydänvalo syttyi, ja robotti suoristi viiksensä.
 
-– Edes vähän ananasta?
+– UUDELLEENKÄYNNISTYS VALMIS. HUOMENTA.
 
-Ei.
+– Huomenta! Basso innostui. – Mikä se lukittu tiedosto oikein oli?
 
-Pahvi naurahti niin, että sen kansi narahti.
+Robotin valot välkkyivät, ja sen sisältä kuului rapinaa.
 
-– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä. Eikä sitä oikeastaan kuulu säilyttää kaapissa.
+– AVATAAN… ENSIMMÄINEN JUHLA. YSTÄVÄT. KUUSI…
 
-Poksi hymyili.
+Robotin sydänvalosta välähti hetkeksi himmeä, väreilevä kuva, mutta se katosi ennen kuin kukaan ehti kunnolla nähdä, mitä siinä oli.
 
-– Ehkä tämän reseptin avulla voi valmistaa minkä tahansa toivepizzan.
+Sitten rapina lakkasi.
 
-Pahvi nyökkäsi.
+– TIEDOSTO LUKITTU.
 
-– Jokaisen lempipizza voi olla erilainen. Mutta niiden kaikkien valmistamiseen tarvitaan samaa joulun reseptiä.
+Basso ja Poksi katsoivat toisiaan.
 
-Basso mietti kymmentä täytettä.
+– Mitäh tapahtui? Basso kysyi.
 
-Jos pizzalle sai valita kaksi erilaista täytettä, kuinka monta erilaista pizzaa niistä voisi syntyä?
+– En tiedä ja taas tiedosto meni lukkoon, Poksi sanoi.
 
-[[LAPSEN VUORO: Lapsi tutkii, kuinka monta erilaista kahden täytteen pizzaa kymmenestä täytteestä voi tehdä. Vastausta ei paljasteta tässä luukussa. Tarinan oma vastaus tulee luukun 18 alussa.]]
+– Nii’in. Se tiedosto tarttis varmaan saada jotenkin auki, Basso pohti.
 
-Mahdollisuuksia oli valtavasti.
+Portaiden yläpäästä oven takaa kuului hiljainen NARSK.
 
-Miksi kukaan oli edes yrittänyt löytää vain yhtä oikeaa joulupizzaa?
+[[KOUKKU]]
 
-Basso taitteli reseptin huolellisesti.
+Mitä himmeässä väreilevässä kuvassa näkyi?
 
-– Pahvi, tuletko meidän mukaamme?
+Onko kuusi siinä viitosen ja seiskan välissä?
 
-– Minäkö?
+Miksi aina jossain lähellä narahtaa?
 
-– Niin. Sinä kuulut tähän tehtaaseen siinä missä me muutkin.
-
-Pahvin kyljessä oleva vanha sydän välähti punaisena.
+*Avaa huominen luukku.*
 
 # OSA IV – TEHTAAN SYDÄN HERÄÄ
 

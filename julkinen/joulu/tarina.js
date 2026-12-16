@@ -1349,7 +1349,7 @@ window.TARINA = {
   },
   {
    "paiva": 17,
-   "otsikko": "Joulupizzan oikea resepti",
+   "otsikko": "Sammunut robotti",
    "osa": "OSA III – PAHVIN SALAISUUS",
    "kuva": "luukku-17.webp",
    "kuvaJalkeen": "luukku-17-jalkeen.webp",
@@ -1359,7 +1359,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Basso luki reseptin ääneen.</p><h3>Joulupizzan resepti</h3><p><em>Kuuntele, mitä toinen toivoo.</em></p><p><em>Anna jotakin omastasi.</em></p><p><em>Tehkää yhdessä sellaista, mihin ette yksin pysty.</em></p><p><em>Jakakaa ilo.</em></p><p>Basso käänsi paperin ympäri.</p><p>– Missä paistoaika on?</p><p>Ei missään.</p><p>– Entä juuston määrä?</p><p>Ei missään.</p><p>– Edes vähän ananasta?</p><p>Ei.</p><p>Pahvi naurahti niin, että sen kansi narahti.</p><p>– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä. Eikä sitä oikeastaan kuulu säilyttää kaapissa.</p><p>Poksi hymyili.</p><p>– Ehkä tämän reseptin avulla voi valmistaa minkä tahansa toivepizzan.</p><p>Pahvi nyökkäsi.</p><p>– Jokaisen lempipizza voi olla erilainen. Mutta niiden kaikkien valmistamiseen tarvitaan samaa joulun reseptiä.</p><p>Basso mietti kymmentä täytettä.</p><p>Jos pizzalle sai valita kaksi erilaista täytettä, kuinka monta erilaista pizzaa niistä voisi syntyä?</p>"
+     "html": "<p>Pöly leijui vielä portaikossa.</p><p>Basso ja Poksi seisoivat P1-ZZ4:n vieressä. Varkaita. Pahvi oli kutsunut heitä varkaiksi.</p><p>Robotti seisoi paikallaan pimeänä ja hiljaisena.</p><p>– Se tietää jotain, Poksi sanoi. – Herätetään se.</p><p>– P1-ZZ4 on aika herätä. Herätys! Basso huhuili ja koputti robotin kylkeä.</p><p>Ei mitään.</p><p>Poksi avasi robotin rintaluukun. Sen takana oli neljä paristolokeroa täynnä vanhoja, kärventyneitä paristoja. Vasemmanpuoleiseen lokeroon mahtui kahdeksan paristoa, seuraavaan neljä, sitten kaksi ja oikeanpuoleiseen yksi. Luukun sisäpuolelle oli raapustettu vanha ohje: Täytä lokero kokonaan tai jätä se tyhjäksi.</p><p>Basso otti kärventyneet paristot pois. Robotin selästä löytyi pieni varaosaluukku, ja siellä oli pussillinen uusia paristoja. Pussin pohjalla oli vanha, kellastunut ohjekortti. Basso luki sen ääneen: – Herätysjärjestys. Silmä: viisi paristoa. Viikset: kuusi. Kädet: yksitoista. Sydän: viisitoista.</p><p>– P1-ZZ4 tarvitsee paljon paristoja. Mutta mihin lokeroihin? Poksi mietti.</p>"
     },
     {
      "ohje": "Täytä robotin lokerot niin, että paristoja on juuri niin monta kuin robotti tarvitsee. Lokero on joko täynnä tai tyhjä.",
@@ -1480,7 +1480,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Mahdollisuuksia oli valtavasti.</p><p>Miksi kukaan oli edes yrittänyt löytää vain yhtä oikeaa joulupizzaa?</p><p>Basso taitteli reseptin huolellisesti.</p><p>– Pahvi, tuletko meidän mukaamme?</p><p>– Minäkö?</p><p>– Niin. Sinä kuulut tähän tehtaaseen siinä missä me muutkin.</p><p>Pahvin kyljessä oleva vanha sydän välähti punaisena.</p>"
+     "html": "<p>Kun viimeinenkin lokero oli täynnä, kaikki neljä valoa paloivat. P1-ZZ4:n sydänvalo syttyi, ja robotti suoristi viiksensä.</p><p>– UUDELLEENKÄYNNISTYS VALMIS. HUOMENTA.</p><p>– Huomenta! Basso innostui. – Mikä se lukittu tiedosto oikein oli?</p><p>Robotin valot välkkyivät, ja sen sisältä kuului rapinaa.</p><p>– AVATAAN… ENSIMMÄINEN JUHLA. YSTÄVÄT. KUUSI…</p><p>Robotin sydänvalosta välähti hetkeksi himmeä, väreilevä kuva, mutta se katosi ennen kuin kukaan ehti kunnolla nähdä, mitä siinä oli.</p><p>Sitten rapina lakkasi.</p><p>– TIEDOSTO LUKITTU.</p><p>Basso ja Poksi katsoivat toisiaan.</p><p>– Mitäh tapahtui? Basso kysyi.</p><p>– En tiedä ja taas tiedosto meni lukkoon, Poksi sanoi.</p><p>– Nii’in. Se tiedosto tarttis varmaan saada jotenkin auki, Basso pohti.</p><p>Portaiden yläpäästä oven takaa kuului hiljainen NARSK.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Mitä himmeässä väreilevässä kuvassa näkyi?</p><p>Onko kuusi siinä viitosen ja seiskan välissä?</p><p>Miksi aina jossain lähellä narahtaa?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

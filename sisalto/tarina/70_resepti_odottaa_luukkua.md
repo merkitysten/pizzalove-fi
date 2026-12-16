@@ -57,3 +57,72 @@ sen mihin tahansa luukkuun.
   "kuittaus": "Tarina jatkuu."
 }
 ```
+
+## Vanha luukun 17 teksti kasikirjoitus.md:stä (poistettu 16.12.2026)
+
+Marko 16.12.: «Synkkaa ja lisää». Luukku 17 on nyt lukukäsikirjoituksen «Sammunut
+robotti» (P126). Lukukäsikirjoituksen omaan säästöön (🗄) on talletettu vielä vanhempi
+versio («Pahvi avasi suuren vanhan kirjan…»). Alla oleva teksti oli `kasikirjoitus.md`:ssä
+juuri ennen synkkausta, ja se säilytetään sellaisenaan.
+
+```markdown
+## 17. joulukuuta – Joulupizzan oikea resepti
+
+Basso luki reseptin ääneen.
+
+### Joulupizzan resepti
+
+*Kuuntele, mitä toinen toivoo.*
+
+*Anna jotakin omastasi.*
+
+*Tehkää yhdessä sellaista, mihin ette yksin pysty.*
+
+*Jakakaa ilo.*
+
+Basso käänsi paperin ympäri.
+
+– Missä paistoaika on?
+
+Ei missään.
+
+– Entä juuston määrä?
+
+Ei missään.
+
+– Edes vähän ananasta?
+
+Ei.
+
+Pahvi naurahti niin, että sen kansi narahti.
+
+– Kaikki lukivat reseptiä joka joulu, mutta kukaan ei enää ymmärtänyt sitä. Jokainen etsi siitä salaista täytettä. Eikä sitä oikeastaan kuulu säilyttää kaapissa.
+
+Poksi hymyili.
+
+– Ehkä tämän reseptin avulla voi valmistaa minkä tahansa toivepizzan.
+
+Pahvi nyökkäsi.
+
+– Jokaisen lempipizza voi olla erilainen. Mutta niiden kaikkien valmistamiseen tarvitaan samaa joulun reseptiä.
+
+Basso mietti kymmentä täytettä.
+
+Jos pizzalle sai valita kaksi erilaista täytettä, kuinka monta erilaista pizzaa niistä voisi syntyä?
+
+[[LAPSEN VUORO: Lapsi tutkii, kuinka monta erilaista kahden täytteen pizzaa kymmenestä täytteestä voi tehdä. Vastausta ei paljasteta tässä luukussa. Tarinan oma vastaus tulee luukun 18 alussa.]]
+
+Mahdollisuuksia oli valtavasti.
+
+Miksi kukaan oli edes yrittänyt löytää vain yhtä oikeaa joulupizzaa?
+
+Basso taitteli reseptin huolellisesti.
+
+– Pahvi, tuletko meidän mukaamme?
+
+– Minäkö?
+
+– Niin. Sinä kuulut tähän tehtaaseen siinä missä me muutkin.
+
+Pahvin kyljessä oleva vanha sydän välähti punaisena.
+```
