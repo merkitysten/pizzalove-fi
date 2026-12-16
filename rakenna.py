@@ -111,6 +111,34 @@ APINAKORTIT_SIVU = {'fi': 'apinakortit', 'sv': 'apakort', 'en': 'monkey-cards', 
                     'nl': 'apenkaarten', 'fr': 'cartes-singe', 'es': 'cartas-de-mono', 'sk': 'opicie-karty'}
 SAHKOPOSTI = 'info@merkitysten.fi'
 
+# 🔵 TEKIJÄT-SIVU (Marko 16.12.2026: «Mieti myös sivustojen rakenne oikeasti kuntoon … Esim se
+# tekijät (eli minä ja lapset) on nyt tosi hyvin piilotettu (sarkasmia) sinne varainhankinnan
+# taustalle.») Tekijät olivat vain varainhankinta.merkitysten.fi/meista-sivulla. Nyt ne ovat
+# pizzalove.fi:n valikossa joka kielellä. Sivun nimi on kielen oma kuten pelisivuilla.
+# Konekäännetyillä kielillä (ja, pl) linkki vie englanninkieliselle sivulle.
+# ⚠️ Kuva `kuvat/tekijat.webp` on varainhankinnan `tiimi.webp`. Marko antoi luvan lasten kuvaan
+# 2.9.2026 (varainhankinnan index.html:n kommentti). ⚠️ Lasten nimiä ei mainita: lupaa ei ole
+# kysytty, vaikka nimet kuuluvat videoilla. Tekstit on otettu vain tarkistetuista lähteistä
+# (Markkinointi/pizzalove_tuotekuvaus.md, markoblomqvist.fi, alaosa_teksti, Marko 1.9.2026
+# «Sitä on tuhansissa»). Sitaatteja ei keksitä (ks. varainhankinnan IHMISET-kommentit).
+TEKIJAT_SIVU = {'fi': 'tekijat', 'sv': 'skaparna', 'en': 'makers', 'de': 'macher',
+                'nl': 'makers', 'fr': 'createurs', 'es': 'creadores', 'sk': 'tvorcovia'}
+YOUTUBE_KANAVA = 'https://www.youtube.com/channel/UC6hKTw_YZyR9EnbFCahuHVg'
+INSTAGRAM = 'https://www.instagram.com/pizzalove_game/'
+MARKON_SIVU = 'https://www.markoblomqvist.fi'
+# Organisaatio rakenteisena tietona (schema.org). Sama @id kaikilla sivuilla, jotta hakukone ja
+# tekoäly yhdistävät pelit, videot ja tekijät samaan yritykseen. Faktat: alatunniste, Y-tunnus
+# varainhankinnan alapalkista, perustaja yrityksen_tietokartta.md:stä.
+ORGANISAATIO = {
+    '@type': 'Organization', '@id': 'https://merkitysten.fi/#organization',
+    'name': 'Merkitysten Oy', 'url': 'https://merkitysten.fi/', 'email': SAHKOPOSTI,
+    'address': {'@type': 'PostalAddress', 'addressLocality': 'Tampere', 'addressCountry': 'FI'},
+    'founder': {'@type': 'Person', '@id': 'https://pizzalove.fi/#marko', 'name': 'Marko Blomqvist',
+                'url': MARKON_SIVU},
+    'brand': {'@type': 'Brand', 'name': 'Pizza Love®'},
+    'sameAs': [YOUTUBE_KANAVA, INSTAGRAM],
+}
+
 # ⚠️ OMA DOMAIN PÄÄLLE VASTA DNS-VAIHDOSSA. Kun docs/CNAME on olemassa, GitHub
 # ohjaa merkitysten.github.io/pizzalove-fi/ -testiosoitteen pizzalove.fi:hin,
 # joka osoittaa vielä vanhaan paikkaan, eikä sivua voi testata. Vaihda True:ksi
@@ -226,6 +254,15 @@ PAAVIDEOT = {
     'basso': ('RI6LcR5Sefo', 'fi', 267),
     'love':  ('N4SqwYS45hw', 'fi', 791),
     'lauta': ('KmShVHCSx8c', 'fi', 757),
+}
+# Julkaisuajat YouTubesta (watch-sivun uploadDate, luettu 16.12.2026). Tarvitaan videoiden
+# rakenteiseen tietoon (VideoObject), jonka avulla Google voi näyttää videon ja sen kohdat
+# («Hyppää kohtaan» = Clip) hakutuloksissa.
+PAAVIDEO_JULKAISU = {
+    'hDsP3GI1sQw': '2026-12-14T22:53:27-08:00',
+    'RI6LcR5Sefo': '2026-12-15T02:35:57-08:00',
+    'N4SqwYS45hw': '2026-12-15T06:05:06-08:00',
+    'KmShVHCSx8c': '2026-12-14T14:28:42-08:00',
 }
 
 # 🔵 TEKSTITYSRAIDAT PITKIIN VIDEOIHIN (Marko 16.12.2026: «Entä englannin ja ruotsin kieliset
@@ -510,13 +547,17 @@ def ylaosa(t, sivu, kaikki):
     #    kertoisi vain siita paivasta jona ajo satuttiin tekemaan.
     if ui.get('nav_joulu') and t['etusivu'].get('joulu'):
         nav.append((t['etusivu']['joulu']['url'], ui['nav_joulu'], 'joulu'))
+    # 🔵 Essen 2026 pois valikosta (16.12.2026, rakenteen siivous): messut olivat
+    # 22.–25.10.2026, ja pussin QR vie suoraan sivulle (qr_hyppy). Sivu jää paikalleen ja
+    # alatunnisteeseen. Tilalle Tekijät (TEKIJAT_SIVU).
     nav += [(sivutiedosto('korttipeli', t['lang']), ui['nav_korttipeli'], 'korttipeli'),
             ('lautapeli.html', ui['nav_lautapeli'], 'lautapeli'),
-            ('essen-2026.html', 'Essen 2026', 'essen'),
             ('../play/?kieli=' + t['lang'], ui['nav_pelaa'], 'pelaa')]
     # Varainhankinta on vain suomeksi, joten välilehti näkyy vain kielillä joilla avain on.
     if ui.get('nav_varainhankinta') and t['etusivu'].get('varainhankinta'):
         nav.append((t['etusivu']['varainhankinta']['url'], ui['nav_varainhankinta'], 'varainhankinta'))
+    if ui.get('nav_tekijat'):
+        nav.append(('tekijat.html', ui['nav_tekijat'], 'tekijat'))
     osio = 'lautapeli' if sivu == 'apinakortit' else sivu
     navi = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == osio else '', e(n))
                    for h, n, k in nav)
@@ -605,13 +646,14 @@ def sivutiedosto(sivu, lang):
     return {'etusivu': '', 'korttipeli': KORTTIPELI_SIVU.get(lang, KONE_SIVU) + '.html',
             'lautapeli': LAUTAPELI_SIVU.get(lang, KONE_LAUTA_SIVU) + '.html',
             'apinakortit': APINAKORTIT_SIVU.get(lang, KONE_KORTIT_SIVU) + '.html',
+            'tekijat': TEKIJAT_SIVU.get(lang, TEKIJAT_SIVU['en']) + '.html',
             'essen': 'essen-2026.html'}[sivu]
 
 
 def omat_linkit(h, lang):
     """Sivupohjat linkittävät suomenkielisiin nimiin (korttipeli.html, lautapeli.html,
-    apinakortit.html); vaihdetaan kielen omiin. #-osa säilyy (lautapeli.html#peli)."""
-    for sivu in ('korttipeli', 'lautapeli', 'apinakortit'):
+    apinakortit.html, tekijat.html); vaihdetaan kielen omiin. #-osa säilyy (lautapeli.html#peli)."""
+    for sivu in ('korttipeli', 'lautapeli', 'apinakortit', 'tekijat'):
         h = re.sub(r'href="%s\.html(?=["#?])' % sivu, 'href="%s' % sivutiedosto(sivu, lang), h)
     return h
 
@@ -621,6 +663,13 @@ def alaosa(t):
     varain = ''
     if t['lang'] == 'fi':
         varain = '<a href="https://varainhankinta.merkitysten.fi/">%s</a>' % e(ui['alaosa_varainhankinta'])
+    # Alatunnisteen toinen rivi (16.12.2026): tekijät, Essen-sivu (pois valikosta) ja
+    # kanavat. Kanavien nimet ovat palvelujen omia, joten niitä ei käännetä.
+    muut = ''
+    if ui.get('nav_tekijat'):
+        muut += '<a href="tekijat.html">%s</a>\n      ' % e(ui['nav_tekijat'])
+    muut += ('<a href="essen-2026.html">Essen 2026 · Topping Ten</a>\n      '
+             '<a href="%s">YouTube</a>\n      <a href="%s">Instagram</a>' % (YOUTUBE_KANAVA, INSTAGRAM))
     return '''<footer class="alaosa">
   <div class="alaosa__sisus">
     <p>%s</p>
@@ -630,13 +679,16 @@ def alaosa(t):
       <a href="%s">%s</a>
       %s
     </div>
+    <div class="alaosa__linkit">
+      %s
+    </div>
     <!-- EU-TUNNUS: lisää tähän tarvittaessa, ks. LUE-MINUT.md -->
     <div class="eu-tunnus" id="eu-tunnus" hidden></div>
     <p class="alaosa__pieni">%s © Merkitysten Oy</p>
   </div>
 </footer>''' % (e(ui['alaosa_teksti']), e(ui['alaosa_yhteys']), SAHKOPOSTI, SAHKOPOSTI,
                 e(ui['alaosa_yritys']), e(kauppa(t, 'korttipeli', 'alaosa')), e(ui['kauppaan']), varain,
-                e(ui['alaosa_tavaramerkki']))
+                muut, e(ui['alaosa_tavaramerkki']))
 
 
 def leima(nimi):
@@ -835,7 +887,40 @@ def paavideo(avain, nimi, t):
   </button>
   <figcaption><strong>%s</strong>%s<span class="paavideo__kuvaus">%s</span></figcaption>%s
 </figure>''' % (tunnus, cc_attr, e(ui['katso_video']), e(nimi), tunnus, kesto // 60, kesto % 60,
-                e(ui['paavideo_otsikko']), merkki, e(ui['paavideo_kuvaus']), aiheet(avain, ui))
+                e(ui['paavideo_otsikko']), merkki, e(ui['paavideo_kuvaus']), aiheet(avain, ui)) + paavideo_ld(avain, nimi, t)
+
+
+def rakennetieto(data):
+    """schema.org-tieto <script type="application/ld+json">-lohkona. eristatunnisteet()
+    ohittaa skriptit, joten ®-merkit ja luvut säilyvät JSONissa ehjinä."""
+    if '@context' not in data:
+        data = dict({'@context': 'https://schema.org'}, **data)
+    return '\n<script type="application/ld+json">%s</script>' % json.dumps(
+        data, ensure_ascii=False).replace('</', '<\\/')
+
+
+def paavideo_ld(avain, nimi, t):
+    """Pitkä ohjevideo rakenteisena tietona (VideoObject). 🔵 16.12.2026 (Marko: «että sivut on
+    hakukone ja tekoälyystävälliset»). Aihelinkit ovat Clip-osia: niiden avulla Google voi näyttää
+    hakutuloksessa videon kohdat («Avainkohdat»), ja tekoäly näkee, mitä videolla opetetaan."""
+    tunnus, kieli, kesto = PAAVIDEOT[avain]
+    if tunnus not in PAAVIDEO_JULKAISU:
+        return ''
+    ui = t['ui']
+    data = {'@type': 'VideoObject', 'name': '%s – %s' % (nimi, ui['paavideo_otsikko']),
+            'description': ui['paavideo_kuvaus'],
+            'thumbnailUrl': 'https://i.ytimg.com/vi/%s/maxresdefault.jpg' % tunnus,
+            'uploadDate': PAAVIDEO_JULKAISU[tunnus], 'duration': 'PT%dM%dS' % (kesto // 60, kesto % 60),
+            'embedUrl': 'https://www.youtube-nocookie.com/embed/%s' % tunnus,
+            'url': 'https://www.youtube.com/watch?v=%s' % tunnus, 'inLanguage': kieli,
+            'publisher': {'@id': ORGANISAATIO['@id']}}
+    rivit = PAAVIDEO_AIHEET.get(avain, [])
+    if rivit:
+        data['hasPart'] = [{'@type': 'Clip', 'name': ui['aiheet'][k], 'startOffset': sek,
+                            'endOffset': rivit[i + 1][0] if i + 1 < len(rivit) else kesto,
+                            'url': 'https://www.youtube.com/watch?v=%s&t=%d' % (tunnus, sek)}
+                           for i, (sek, k) in enumerate(rivit)]
+    return rakennetieto(data)
 
 
 def aiheet(avain, ui):
@@ -1021,7 +1106,55 @@ def etusivu(t, kaikki):
                       [(kauppa(t, 'korttipeli', 'etusivu'), t['ui']['kauppa_korttipeli']),
                        (kauppa(t, 'lautapeli', 'etusivu'), t['ui']['kauppa_lautapeli']),
                        (kauppa(t, 'molemmat', 'etusivu'), t['ui']['kauppa_molemmat'])]))
+    # 🔵 16.12.2026: kuka sivuston ja pelit tekee (Organization) ja mikä sivusto on (WebSite).
+    runko += rakennetieto({'@graph': [
+        {'@type': 'WebSite', '@id': OSOITE + '/#website', 'url': '%s/%s/' % (OSOITE, lang),
+         'name': 'Pizza Love®', 'inLanguage': lang, 'publisher': {'@id': ORGANISAATIO['@id']}},
+        ORGANISAATIO]})
     return kehys(t, kaikki, 'etusivu', s['title'], s['kuvaus'], runko)
+
+
+def tekijat(t, kaikki):
+    """Tekijät-sivu (TEKIJAT_SIVU). Kuka pelit tekee, mistä ne tulevat ja kehen saa yhteyden."""
+    s = t['tekijat']
+    lang = t['lang']
+    kappaleet = lambda rivit: ''.join('<p>%s</p>\n' % e(r) for r in rivit)
+    ryhmat = ''.join('<li><a href="%s">%s</a></li>' % (e(t['etusivu'][a]['url']), e(t['etusivu'][a]['otsikko']))
+                     for a in ('varainhankinta', 'brandedition', 'jalleenmyyjat') if t['etusivu'].get(a))
+    runko = '''
+<section class="tekijat">
+  <h1>%s</h1>
+  <p class="ingressi">%s</p>
+  <img class="tekijat__kuva" src="../kuvat/tekijat.webp" width="1100" height="733" alt="%s">
+
+  <h2>%s</h2>
+  <p class="tekijat__rooli">%s</p>
+  %s<p><a href="%s">markoblomqvist.fi</a></p>
+
+  <h2>%s</h2>
+  %s<div class="napit"><a class="nappi" href="korttipeli.html">%s</a><a class="nappi nappi--toinen" href="lautapeli.html">%s</a></div>
+
+  <h2>%s</h2>
+  %s<ul class="tekijat__linkit">%s<li><a href="%s">%s</a></li></ul>
+
+  <h2>%s</h2>
+  <p>%s</p>
+  <ul class="tekijat__linkit">
+    <li><a href="mailto:%s">%s</a></li>
+    <li><a href="%s">YouTube</a> · <a href="%s">Instagram</a></li>
+  </ul>
+</section>
+''' % (e(s['h1']), e(s['ingressi']), e(s['kuva_alt']),
+       e(s['marko_otsikko']), e(s['marko_rooli']), kappaleet(s['marko']), MARKON_SIVU,
+       e(s['lapset_otsikko']), kappaleet(s['lapset']), e(t['ui']['nav_korttipeli']), e(t['ui']['nav_lautapeli']),
+       e(s['yritys_otsikko']), kappaleet(s['yritys']), ryhmat, e(kauppa(t, 'korttipeli', 'tekijat')), e(t['ui']['kauppaan']),
+       e(s['yhteys_otsikko']), e(s['yhteys']), SAHKOPOSTI, SAHKOPOSTI, YOUTUBE_KANAVA, INSTAGRAM)
+    marko = dict(ORGANISAATIO['founder'], jobTitle=s['marko_rooli'], worksFor={'@id': ORGANISAATIO['@id']},
+                 image='%s/kuvat/tekijat.webp' % OSOITE)
+    runko += rakennetieto({'@type': 'AboutPage', 'url': '%s/%s/%s' % (OSOITE, lang, sivutiedosto('tekijat', lang)),
+                           'name': s['title'], 'inLanguage': lang,
+                           'about': dict(ORGANISAATIO, founder=marko)})
+    return kehys(t, kaikki, 'tekijat', s['title'], s['kuvaus'], runko)
 
 
 # ── Pizzakeittiö: sääntösivun esimerkki, jota lukija saa kokeilla ──────────
@@ -2159,6 +2292,7 @@ def konekieli_sivu(k, d, kaikki):
     h = korttipeli(t, kaikki)
     for sivu in ('index.html', 'essen-2026.html'):
         h = h.replace('href="%s"' % sivu, 'href="../en/%s"' % sivu)
+    h = re.sub(r'href="tekijat\.html(?=["#?])', 'href="../en/%s' % sivutiedosto('tekijat', 'en'), h)
     for sivu in ('lautapeli', 'apinakortit'):
         # 🔵 A.6 (9.12.2026): lautapelisivu on nyt omalla kielella, JOS lautapeli
         # on kaannetty. ⚠️ Ehto on `lauta`-avain eika kielilista: muuten valikko
@@ -2168,6 +2302,12 @@ def konekieli_sivu(k, d, kaikki):
                    'href="%s' % sivutiedosto(sivu, k) if oma
                    else 'href="../en/%s' % sivutiedosto(sivu, 'en'), h)
     h = h.replace('../play/?kieli=%s' % k, '../play/?kieli=en')
+    # 🔴 16.12.2026: ristiinmyynnin «Lautapelin säännöt» -nappi on valmiiksi kielen omalla
+    # nimellä (board-game.html), joten yllä oleva lautapeli.html-korvaus ei osu siihen. Kun
+    # lautapeliä ei ole käännetty (ja, pl), sivua ei ole: nappi vei 404:ään.
+    if not d.get('lauta'):
+        h = re.sub(r'href="%s\.html(?=["#?])' % KONE_LAUTA_SIVU,
+                   'href="../en/%s' % sivutiedosto('lautapeli', 'en'), h)
     aihe = quote('Pizza Love – käännösvirhe / translation error (%s)' % k)
     ilmoitus = ('<div class="konekaannos" lang="%s"><p><strong>%s</strong> '
                 '<a href="mailto:%s?subject=%s">%s</a></p></div>'
@@ -2255,6 +2395,7 @@ def konekieli_lautapeli(k, d, kaikki):
     h = lautapeli(t, kaikki)
     for sivu in ('index.html', 'essen-2026.html'):
         h = h.replace('href="%s"' % sivu, 'href="../en/%s"' % sivu)
+    h = re.sub(r'href="tekijat\.html(?=["#?])', 'href="../en/%s' % sivutiedosto('tekijat', 'en'), h)
     # Apinakorttisivua ei ole konekielella: linkit englantiin.
     h = re.sub(r'href="apinakortit\.html(?=["#?])', 'href="../en/%s' % sivutiedosto('apinakortit', 'en'), h)
     h = re.sub(r'href="lautapeli\.html(?=["#?])', 'href="%s' % sivutiedosto('lautapeli', k), h)
@@ -2347,6 +2488,49 @@ def hakukonetiedostot(ulos):
     return len(sivut)
 
 
+def llms_txt(kaikki):
+    """/llms.txt (llmstxt.org): lyhyt kartta tekoälyavustajille ja -hakukoneille. 🔵 Marko
+    16.12.2026: «että sivut on hakukone ja tekoälyystävälliset, että ihminen myös löytää
+    sivuillemme». Rakennetaan samoista vakioista kuin sivut, joten osoitteet eivät vanhene.
+    Englanniksi, koska avustajat lukevat sen kielestä riippumatta; kielten nimet omillaan."""
+    def rivit(sivu):
+        return ''.join('- [%s](%s/%s/%s)\n' % (kaikki[k]['nimi'], OSOITE, k, sivutiedosto(sivu, k)) for k in KIELET)
+    en = kaikki['en']
+    kone = ''.join('- [%s, machine translation](%s/%s/%s.html)\n' % (d['nimi'], OSOITE, k, KONE_SIVU)
+                   for k, d in sorted(KONEKIELET.items()))
+    return ("""# Pizza Love®
+
+> Pizza Love® is a family card game and board game by Merkitysten Oy from Tampere, Finland. The games are made by Marko Blomqvist, an award-winning teacher and scriptwriter, and his kids. You make pizzas, and every topping you choose is secretly a calculation. This site has the official rules, instruction videos and free online versions of the games.
+
+## Card game: rules and videos (three games in one deck: Pizza Party, Pizza Basso, Pizza Love)
+""" + rivit('korttipeli') + kone + """
+## Board game: rules and videos
+""" + rivit('lautapeli') + """
+## The makers
+""" + rivit('tekijat') + """
+## Play online
+- [Pizza Party and Pizza Basso online, multiplayer on your own phones](%(osoite)s/play/?kieli=en)
+- [Monkey Scales, board game practice](%(osoite)s/pizzaparty/apinavaaka.html?kieli=en)
+
+## Buy
+- [Card game in the Merkitysten shop](%(kortti)s)
+- [Board game in the Merkitysten shop](%(lauta)s)
+
+## Groups, clubs and companies
+- [Fundraising for school classes and sports teams (Finnish)](https://varainhankinta.merkitysten.fi/)
+- [Brand Edition: the game in your own box and colours, from 100 games (Finnish)](https://merkitysten.fi/brandedition/)
+
+## Videos
+- [YouTube channel Merkitysten® matematiikka](%(kanava)s)
+- [Short rule videos, playlist (Finnish)](https://www.youtube.com/playlist?list=%(lista)s)
+
+## Contact
+- Email: %(posti)s
+- [Instagram](%(insta)s)
+""") % {'osoite': OSOITE, 'kortti': kauppa(en, 'korttipeli'), 'lauta': kauppa(en, 'lautapeli'),
+        'kanava': YOUTUBE_KANAVA, 'lista': LYHYET_SOITTOLISTA, 'posti': SAHKOPOSTI, 'insta': INSTAGRAM}
+
+
 def main():
     KONEKIELET.update(lue_konekaannokset())
     kaikki = {k: lue(k) for k in KIELET if os.path.exists(os.path.join(SISALTO, k + '.json'))}
@@ -2371,9 +2555,9 @@ def main():
         os.makedirs(os.path.join(ULOS, k), exist_ok=True)
         for nimi, f in (('index.html', etusivu), ('korttipeli.html', korttipeli), ('lautapeli.html', lautapeli),
                         ('apinakortit.html', apinakortit),
-                        ('essen-2026.html', essen2026)):
+                        ('essen-2026.html', essen2026), ('tekijat.html', tekijat)):
             sisalto = omat_linkit(f(t, kaikki), k)
-            if nimi in ('korttipeli.html', 'lautapeli.html', 'apinakortit.html'):
+            if nimi in ('korttipeli.html', 'lautapeli.html', 'apinakortit.html', 'tekijat.html'):
                 nimi = sivutiedosto(nimi[:-5], k)
             with open(os.path.join(ULOS, k, nimi), 'w', encoding='utf-8') as out:
                 out.write(sisalto)
@@ -2413,6 +2597,8 @@ def main():
             out.write('pizzalove.fi')  # sama muoto kuin GitHubin asetussivun luoma tiedosto
     with open(os.path.join(ULOS, '.nojekyll'), 'w') as out:
         out.write('')
+    with open(os.path.join(ULOS, 'llms.txt'), 'w', encoding='utf-8') as out:
+        out.write(llms_txt(kaikki))
     print('sivukartta:', hakukonetiedostot(ULOS), 'indeksoitavaa sivua')
     print('valmis:', ULOS)
 

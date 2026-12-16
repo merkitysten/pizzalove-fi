@@ -8,6 +8,7 @@
     "nav_korttipeli": "Korttipeli",
     "nav_lautapeli": "Lautapeli",
     "nav_pelaa": "Pelaa verkossa",
+    "nav_tekijat": "Tekijät",
     "kielivalinta": "Kieli",
     "pyynto_avaa": "Pyydä oma kielesi",
     "pyynto_otsikko": "Kaikki kielet",
@@ -155,6 +156,30 @@
       "nappi": "Lue lisää Brand Editionista",
       "url": "https://merkitysten.fi/brandedition/"
     }
+  },
+  "tekijat": {
+    "title": "Pizza Loven tekijät – Marko Blomqvist ja lapset",
+    "kuvaus": "Pizza Love® -pelejä tekevät palkittu tamperelainen opettaja ja käsikirjoittaja Marko Blomqvist ja hänen lapsensa. Merkitysten Oy, Tampere.",
+    "h1": "Pizza Loven tekijät",
+    "ingressi": "Pizza Lovea tekevät tamperelainen Marko Blomqvist ja hänen lapsensa.",
+    "kuva_alt": "Marko Blomqvist ja hänen lapsensa Pizza Love -paidoissa.",
+    "marko_otsikko": "Marko Blomqvist",
+    "marko_rooli": "Pelin tekijä · palkittu opettaja ja käsikirjoittaja",
+    "marko": [
+      "Marko Blomqvist on palkittu tamperelainen opettaja ja käsikirjoittaja. Hänen opetusmenetelmässään matematiikkaa lähestytään piirtämällä kuvia ja kertomalla tarinoita.",
+      "Pizza Love syntyi yhdestä kysymyksestä: mitä jos matematiikka tapahtuisi vahingossa? Pelissä tehdään pizzoja, ja jokainen täytteen valinta on huomaamatta laskutoimitus."
+    ],
+    "lapset_otsikko": "Lapset",
+    "lapset": [
+      "Lapset ovat mukana tekemässä pelejä. Ohjevideoissa he pelaavat oikeaa peliä, ja säännöt selitetään pelin lomassa."
+    ],
+    "yritys_otsikko": "Merkitysten Oy",
+    "yritys": [
+      "Pizza Love® on tamperelaisen Merkitysten Oy:n peli (Y-tunnus 3394641-7). Pelit on suunniteltu Suomessa, ja ne kootaan ja pakataan Suomessa.",
+      "Pizza Love on jo tuhansissa kodeissa."
+    ],
+    "yhteys_otsikko": "Ota yhteyttä",
+    "yhteys": "Kysymykset, tilaukset ja yhteistyö:"
   },
   "korttipeli": {
     "title": "Pizza Love® -korttipeli – ohjeet, säännöt ja videot",

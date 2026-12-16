@@ -7,6 +7,7 @@
     "nav_korttipeli": "Jeu de cartes",
     "nav_lautapeli": "Jeu de plateau",
     "nav_pelaa": "Jouer en ligne",
+    "nav_tekijat": "Les créateurs",
     "kielivalinta": "Langue",
     "pyynto_avaa": "Demandez votre langue",
     "pyynto_otsikko": "Toutes les langues",
@@ -127,6 +128,30 @@
       "nappi": "Nous contacter",
       "url": "mailto:info@merkitysten.fi?subject=Pizza%20Love%20%E2%80%93%20retail%20and%20distribution"
     }
+  },
+  "tekijat": {
+    "title": "Les créateurs de Pizza Love – Marko Blomqvist et ses enfants",
+    "kuvaus": "Les jeux Pizza Love® sont créés par Marko Blomqvist, enseignant et scénariste primé de Tampere (Finlande), et ses enfants. Merkitysten Oy, Tampere.",
+    "h1": "Les créateurs de Pizza Love",
+    "ingressi": "Pizza Love est créé par Marko Blomqvist, de Tampere en Finlande, et ses enfants.",
+    "kuva_alt": "Marko Blomqvist et ses enfants en t-shirts Pizza Love.",
+    "marko_otsikko": "Marko Blomqvist",
+    "marko_rooli": "Créateur du jeu · enseignant et scénariste primé",
+    "marko": [
+      "Marko Blomqvist est un enseignant et scénariste primé de Tampere, en Finlande. Dans sa méthode d’enseignement, on aborde les mathématiques en dessinant des images et en racontant des histoires.",
+      "Pizza Love est né d’une seule question : et si les mathématiques arrivaient par hasard ? Dans le jeu, on fabrique des pizzas, et chaque ingrédient que l’on choisit est en secret un calcul."
+    ],
+    "lapset_otsikko": "Les enfants",
+    "lapset": [
+      "Les enfants participent à la création des jeux. Dans les vidéos explicatives, ils jouent une vraie partie, et les règles sont expliquées en cours de jeu."
+    ],
+    "yritys_otsikko": "Merkitysten Oy",
+    "yritys": [
+      "Pizza Love® est un jeu de Merkitysten Oy, à Tampere, en Finlande (numéro d’entreprise 3394641-7). Les jeux sont conçus en Finlande, puis assemblés et emballés en Finlande.",
+      "Pizza Love est déjà présent dans des milliers de foyers."
+    ],
+    "yhteys_otsikko": "Contact",
+    "yhteys": "Questions, commandes et partenariats :"
   },
   "korttipeli": {
     "title": "Jeu de cartes Pizza Love® – règles et vidéos",

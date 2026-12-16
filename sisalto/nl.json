@@ -7,6 +7,7 @@
     "nav_korttipeli": "Kaartspel",
     "nav_lautapeli": "Bordspel",
     "nav_pelaa": "Online spelen",
+    "nav_tekijat": "De makers",
     "kielivalinta": "Taal",
     "pyynto_avaa": "Vraag je taal aan",
     "pyynto_otsikko": "Alle talen",
@@ -127,6 +128,30 @@
       "nappi": "Neem contact op",
       "url": "mailto:info@merkitysten.fi?subject=Pizza%20Love%20%E2%80%93%20retail%20and%20distribution"
     }
+  },
+  "tekijat": {
+    "title": "De makers van Pizza Love – Marko Blomqvist en zijn kinderen",
+    "kuvaus": "De Pizza Love®-spellen worden gemaakt door Marko Blomqvist, bekroonde leraar en scenarioschrijver uit Tampere (Finland), en zijn kinderen. Merkitysten Oy, Tampere.",
+    "h1": "De makers van Pizza Love",
+    "ingressi": "Pizza Love wordt gemaakt door Marko Blomqvist uit Tampere (Finland) en zijn kinderen.",
+    "kuva_alt": "Marko Blomqvist en zijn kinderen in Pizza Love-shirts.",
+    "marko_otsikko": "Marko Blomqvist",
+    "marko_rooli": "Bedenker van het spel · bekroonde leraar en scenarioschrijver",
+    "marko": [
+      "Marko Blomqvist is een bekroonde leraar en scenarioschrijver uit Tampere in Finland. In zijn lesmethode benader je wiskunde door tekeningen te maken en verhalen te vertellen.",
+      "Pizza Love ontstond uit één vraag: wat als wiskunde per ongeluk gebeurt? In het spel maak je pizza’s, en elke topping die je kiest is stiekem een rekensom."
+    ],
+    "lapset_otsikko": "De kinderen",
+    "lapset": [
+      "De kinderen maken de spellen mee. In de instructievideo’s spelen ze een echt potje, en de regels worden tijdens het spelen uitgelegd."
+    ],
+    "yritys_otsikko": "Merkitysten Oy",
+    "yritys": [
+      "Pizza Love® is een spel van Merkitysten Oy uit Tampere, Finland (bedrijfs-ID 3394641-7). De spellen zijn ontworpen in Finland en worden in Finland samengesteld en verpakt.",
+      "Pizza Love is al in duizenden huishoudens te vinden."
+    ],
+    "yhteys_otsikko": "Contact",
+    "yhteys": "Vragen, bestellingen en samenwerking:"
   },
   "korttipeli": {
     "title": "Pizza Love®-kaartspel – regels en video’s",

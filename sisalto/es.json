@@ -7,6 +7,7 @@
     "nav_korttipeli": "Juego de cartas",
     "nav_lautapeli": "Juego de mesa",
     "nav_pelaa": "Jugar en línea",
+    "nav_tekijat": "Los creadores",
     "kielivalinta": "Idioma",
     "pyynto_avaa": "Pide tu idioma",
     "pyynto_otsikko": "Todos los idiomas",
@@ -127,6 +128,30 @@
       "nappi": "Contactar",
       "url": "mailto:info@merkitysten.fi?subject=Pizza%20Love%20%E2%80%93%20retail%20and%20distribution"
     }
+  },
+  "tekijat": {
+    "title": "Los creadores de Pizza Love – Marko Blomqvist y sus hijos",
+    "kuvaus": "Los juegos Pizza Love® los crean Marko Blomqvist, profesor y guionista premiado de Tampere (Finlandia), y sus hijos. Merkitysten Oy, Tampere.",
+    "h1": "Los creadores de Pizza Love",
+    "ingressi": "Pizza Love lo crean Marko Blomqvist, de Tampere (Finlandia), y sus hijos.",
+    "kuva_alt": "Marko Blomqvist y sus hijos con camisetas de Pizza Love.",
+    "marko_otsikko": "Marko Blomqvist",
+    "marko_rooli": "Creador del juego · profesor y guionista premiado",
+    "marko": [
+      "Marko Blomqvist es un profesor y guionista premiado de Tampere, Finlandia. En su método de enseñanza, las matemáticas se abordan dibujando y contando historias.",
+      "Pizza Love nació de una sola pregunta: ¿y si las matemáticas ocurrieran sin querer? En el juego se hacen pizzas, y cada ingrediente que eliges es, en secreto, una operación."
+    ],
+    "lapset_otsikko": "Los niños",
+    "lapset": [
+      "Los niños participan en la creación de los juegos. En los vídeos explicativos juegan una partida de verdad, y las reglas se explican mientras juegan."
+    ],
+    "yritys_otsikko": "Merkitysten Oy",
+    "yritys": [
+      "Pizza Love® es un juego de Merkitysten Oy, de Tampere, Finlandia (número de empresa 3394641-7). Los juegos se diseñan en Finlandia y se montan y empaquetan en Finlandia.",
+      "Pizza Love ya está en miles de hogares."
+    ],
+    "yhteys_otsikko": "Contacto",
+    "yhteys": "Preguntas, pedidos y colaboraciones:"
   },
   "korttipeli": {
     "title": "Juego de cartas Pizza Love® – reglas y vídeos",

@@ -7,6 +7,7 @@
     "nav_korttipeli": "Kortspelet",
     "nav_lautapeli": "Brädspelet",
     "nav_pelaa": "Spela online",
+    "nav_tekijat": "Skaparna",
     "kielivalinta": "Språk",
     "pyynto_avaa": "Beställ ditt språk",
     "pyynto_otsikko": "Alla språk",
@@ -122,6 +123,30 @@
       "nappi": "Be om en offert",
       "url": "mailto:info@merkitysten.fi?subject=Pizza%20Love%20Brand%20Edition"
     }
+  },
+  "tekijat": {
+    "title": "Skaparna bakom Pizza Love – Marko Blomqvist och barnen",
+    "kuvaus": "Pizza Love®-spelen görs av Marko Blomqvist, prisbelönt lärare och manusförfattare från Tammerfors, och hans barn. Merkitysten Oy, Tammerfors.",
+    "h1": "Skaparna bakom Pizza Love",
+    "ingressi": "Pizza Love görs av Marko Blomqvist från Tammerfors och hans barn.",
+    "kuva_alt": "Marko Blomqvist och hans barn i Pizza Love-tröjor.",
+    "marko_otsikko": "Marko Blomqvist",
+    "marko_rooli": "Spelets skapare · prisbelönt lärare och manusförfattare",
+    "marko": [
+      "Marko Blomqvist är en prisbelönt lärare och manusförfattare från Tammerfors. I hans undervisningsmetod närmar man sig matematiken genom att rita bilder och berätta historier.",
+      "Pizza Love föddes ur en enda fråga: tänk om matematiken hände av en slump? I spelet gör man pizzor, och varje val av fyllning är i smyg en räkneoperation."
+    ],
+    "lapset_otsikko": "Barnen",
+    "lapset": [
+      "Barnen är med och gör spelen. I instruktionsvideorna spelar de ett riktigt parti, och reglerna förklaras under spelets gång."
+    ],
+    "yritys_otsikko": "Merkitysten Oy",
+    "yritys": [
+      "Pizza Love® är ett spel från Merkitysten Oy i Tammerfors (FO-nummer 3394641-7). Spelen är designade i Finland och monteras och packas i Finland.",
+      "Pizza Love finns redan i tusentals hem."
+    ],
+    "yhteys_otsikko": "Kontakt",
+    "yhteys": "Frågor, beställningar och samarbete:"
   },
   "korttipeli": {
     "title": "Pizza Love® kortspel – regler och videor",

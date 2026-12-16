@@ -1098,3 +1098,9 @@ html[data-suunta="rtl"][lang] :is(
     .lautakartta,.lautakartta *,.ak-lava,.ak-lava *,.apinakortti__lava,.apinakortti__lava *,
     .kielet,.kielet *,.korttinumerot,.korttinumerot *){
   direction:ltr}
+
+/* Tekijät-sivu (16.12.2026). Kuva palstan levyinen, pyöristys brändin mukaan (ei kapselia). */
+.tekijat p,.tekijat__linkit{max-width:680px}
+.tekijat__kuva{display:block;width:100%;max-width:760px;height:auto;border-radius:var(--radius);margin:24px 0 0}
+.tekijat__rooli{font-weight:700;color:var(--soft);margin:-4px 0 10px}
+.tekijat__linkit{padding-left:1.2em;line-height:1.9}

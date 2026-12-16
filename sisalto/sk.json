@@ -7,6 +7,7 @@
     "nav_korttipeli": "Kartová hra",
     "nav_lautapeli": "Stolová hra",
     "nav_pelaa": "Hrať online",
+    "nav_tekijat": "Tvorcovia",
     "kielivalinta": "Jazyk",
     "pyynto_avaa": "Vyžiadajte si svoj jazyk",
     "pyynto_otsikko": "Všetky jazyky",
@@ -127,6 +128,30 @@
       "nappi": "Kontaktujte nás",
       "url": "mailto:info@merkitysten.fi?subject=Pizza%20Love%20%E2%80%93%20retail%20and%20distribution"
     }
+  },
+  "tekijat": {
+    "title": "Tvorcovia hry Pizza Love – Marko Blomqvist a jeho deti",
+    "kuvaus": "Hry Pizza Love® vytvárajú Marko Blomqvist, ocenený učiteľ a scenárista z Tampere (Fínsko), a jeho deti. Merkitysten Oy, Tampere.",
+    "h1": "Tvorcovia hry Pizza Love",
+    "ingressi": "Pizza Love vytvárajú Marko Blomqvist z fínskeho Tampere a jeho deti.",
+    "kuva_alt": "Marko Blomqvist a jeho deti v tričkách Pizza Love.",
+    "marko_otsikko": "Marko Blomqvist",
+    "marko_rooli": "Autor hry · ocenený učiteľ a scenárista",
+    "marko": [
+      "Marko Blomqvist je ocenený učiteľ a scenárista z fínskeho Tampere. V jeho vyučovacej metóde sa k matematike pristupuje kreslením obrázkov a rozprávaním príbehov.",
+      "Pizza Love vznikla z jedinej otázky: čo keby sa matematika diala len tak mimochodom? V hre sa pripravujú pizze a každý výber prísady je v skutočnosti počtová operácia."
+    ],
+    "lapset_otsikko": "Deti",
+    "lapset": [
+      "Deti sa podieľajú na tvorbe hier. V inštruktážnych videách hrajú skutočnú hru a pravidlá sa vysvetľujú počas hrania."
+    ],
+    "yritys_otsikko": "Merkitysten Oy",
+    "yritys": [
+      "Pizza Love® je hra spoločnosti Merkitysten Oy z fínskeho Tampere (IČO 3394641-7). Hry sú navrhnuté vo Fínsku a vo Fínsku sa aj kompletizujú a balia.",
+      "Pizza Love je už v tisíckach domácností."
+    ],
+    "yhteys_otsikko": "Kontakt",
+    "yhteys": "Otázky, objednávky a spolupráca:"
   },
   "korttipeli": {
     "title": "Kartová hra Pizza Love® – pravidlá a videá",
