@@ -6,17 +6,31 @@
  *    seuraavalla kerralla suoraan samaan kieleen.
  */
 (function () {
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.video');
-    if (!b || b.classList.contains('on')) return;
-    var id = b.getAttribute('data-id');
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+  function soita(b, alku) {
+    var src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-id') +
+      '?autoplay=1&rel=0&playsinline=1' + (alku ? '&start=' + alku : '');
+    var f = b.querySelector('iframe');
+    if (f) { f.src = src; return; }
+    f = document.createElement('iframe');
+    f.src = src;
     f.title = b.getAttribute('aria-label') || 'YouTube';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     b.classList.add('on');
     b.appendChild(f);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.video');
+    if (!b || b.classList.contains('on')) return;
+    soita(b, 0);
+  });
+  /* Aihelinkit pitkän videon alla (rakenna.py PAAVIDEO_AIHEET): sama soitin alkaa aiheen kohdasta. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.aihe');
+    if (!a) return;
+    var b = a.closest('figure').querySelector('.video');
+    soita(b, a.getAttribute('data-t'));
+    if (b.getBoundingClientRect().top < 0) b.scrollIntoView({block: 'start', behavior: 'smooth'});
   });
 
   /* Kielivalikko sulkeutuu, kun painetaan sen ulkopuolelle tai Esc. */

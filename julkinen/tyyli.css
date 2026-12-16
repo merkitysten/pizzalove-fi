@@ -619,6 +619,15 @@ main>.videot{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
 .paavideo figcaption{font-size:15.5px;margin-top:8px}
 .paavideo figcaption strong{font-weight:700}
 .paavideo__kuvaus{display:block;font-weight:400;color:var(--soft);font-size:14.5px;margin-top:2px}
+/* Aihelinkit (rakenna.py PAAVIDEO_AIHEET): nappi käynnistää videon aiheen kohdasta (sivu.js). */
+.aiheet{margin-top:12px}
+.aiheet__otsikko{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--soft)}
+.aiheet ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.aihe{font:inherit;font-size:14px;font-weight:600;line-height:1.25;color:var(--ink);text-align:left;
+  background:var(--surface);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;cursor:pointer}
+.aihe:hover{border-color:var(--orange);background:var(--warm)}
+.aihe:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.aihe__aika{color:var(--deep);font-variant-numeric:tabular-nums;margin-right:7px}
 .kieli-merkki{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;
   background:var(--line);color:var(--soft);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
 

@@ -228,6 +228,44 @@ PAAVIDEOT = {
     'lauta': ('KmShVHCSx8c', 'fi', 757),
 }
 
+# 🔵 AIHELINKIT PITKIIN OHJEVIDEOIHIN (Marko 16.12.2026: «Käy lisäämässä linkit.» ja «Tee kaikki,
+# mikä tuottaa arvoa asiakkaille jo tänään.») Napista video alkaa suoraan aiheen kohdasta.
+# (sekunti, ui.aiheet-avain). Ajat ja aiheet ovat Markon omista YouTube-kappaleista
+# (videoiden kuvausten «Videon sisältö» -luettelo, luettu YouTube Studiosta 16.12.2026),
+# joten sivu ja YouTuben kappalemerkit näyttävät samat kohdat. Mukana ovat sääntöjä
+# opettavat kappaleet; pois on jätetty tervehdykset ja pelkät pelitilanteet (esim.
+# «Ukko yllättää…», «Kumpi voitti?»), eikä sivulla mainita lasten nimiä. «Kymppipizza»
+# on sivun sääntöteksteissä «sydänpizza», joten sivu käyttää sitä.
+PAAVIDEO_AIHEET = {
+    'party': [(25, 'valmistus'), (61, 'kolme_tapaa'), (82, 'party_saannot'), (158, 'haaste'), (198, 'monta_ratkaisua'), (278, 'nelja_korttia'), (490, 'paattyminen'), (533, 'pisteet_sydan')],
+    'basso': [(39, 'valmistelu'), (65, 'tavoite_vuoro'), (79, 'yksi_tayte'), (118, 'laskut'), (147, 'luova_ratkaisu'), (177, 'kierros_pisteet'), (226, 'fair_play')],
+    'love': [(17, 'pinkat'), (65, 'valmistus'), (92, 'vaihtopizza'), (147, 'kaverin_kortit'), (218, 'sydanpizza'), (246, 'vuoro_paattyy'), (539, 'lukitseminen'), (623, 'vastustajan_kortti'), (666, 'ratkaisu')],
+    'lauta': [(12, 'laatikko'), (44, 'tavoite'), (60, 'palat'), (84, 'tehdas'), (176, 'noppa'), (289, 'vaaka'), (374, 'apinakortit'), (557, 'pelatyin'), (639, 'vuoro')],
+}
+
+# 🔵 LYHYET LEIKKEET PITKISTÄ OHJEVIDEOISTA (Marko 16.12.2026: «käy lataamassa hyvät videot
+# sinne … Käy lisäämässä linkit.» ja «Tee kaikki, mikä tuottaa arvoa asiakkaille jo tänään.»)
+# Leikattu PAAVIDEOT-videoista (PizzaLove_video/, julkaistu YouTubeen 16.12.2026; tunnukset
+# PizzaLove_video/reports/youtube_tunnukset_v1.txt). (YouTube-tunnus, ui.lyhyet-avain), Shorts.
+# ⚠️ VAIN SUOMEKSI. Puhe ja tekstitys ovat suomea, ja muilla kielillä 15 suomenkielistä
+# leikettä peittäisi kielen omat videot. Siksi otsikot ovat vain fi.json:n `ui.lyhyet`:ssä:
+# `ui` ei kaada konekielten sivuja eikä konekäännöksen avainvertailua (kaanna.ui_lahde
+# ottaa vain englannin avaimet), `korttipeli`-osioon lisätty avain kaataisi kumman tahansa.
+# Pois jätetyt (PL03 ääneen ajattelu, PL04/PL07 kokoomien osia, lautapeli ennen kuin Marko on
+# tarkastanut sen tekstityksen) ks. PizzaLove_video/reports/youtube_tekstit_v1.md.
+LYHYET_KIELI = 'fi'
+KORTTI_LYHYET = {
+    'party': [('7YyLDavhRDI', 'pp01'), ('a9gAZOQ6dRM', 'pp02'), ('bIgovmz74os', 'pp03'),
+              ('A7dvlccVLgg', 'pp04'), ('hRlVbVEAy7Y', 'pp05'), ('MvnFuufEk-Q', 'pp06'),
+              ('gxL9SGs9QKc', 'pp07')],
+    'basso': [('IKuqtL2nycE', 'pb01'), ('DNY_-i35I5o', 'pb02'), ('XVeNG4P_kQY', 'pb03'),
+              ('vVDN-VWR62c', 'pb04')],
+    'love':  [('wCtB2XR5BhQ', 'pl01'), ('562bY0RseSM', 'pl02'), ('iGEyI7lnQGk', 'pl05'),
+              ('pmkKok7WSh8', 'pl06')],
+}
+# Kolmen pelimuodon esittely (ES01) «Kolme peliä» -otsikon alle.
+KORTTI_ESITTELY = ('Bny0vyTMxhw', 'es01')
+
 # ⚠️ PELIN NIMI ON YKSI VAKIO, KOSKA SE ON VIELA AUKI. Marko 20.10.2026:
 # «Topping Ten on varmaan se paras tässä kohtaa. Jos keksitään parempi, niin
 # muutetaan.» Nimi ei kaanny, joten se EI ole kielitiedostoissa — niissa se
@@ -762,9 +800,21 @@ def paavideo(avain, nimi, t):
     <img src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
     <span class="video__kesto">%d:%02d</span>
   </button>
-  <figcaption><strong>%s</strong>%s<span class="paavideo__kuvaus">%s</span></figcaption>
+  <figcaption><strong>%s</strong>%s<span class="paavideo__kuvaus">%s</span></figcaption>%s
 </figure>''' % (tunnus, e(ui['katso_video']), e(nimi), tunnus, kesto // 60, kesto % 60,
-                e(ui['paavideo_otsikko']), merkki, e(ui['paavideo_kuvaus']))
+                e(ui['paavideo_otsikko']), merkki, e(ui['paavideo_kuvaus']), aiheet(avain, ui))
+
+
+def aiheet(avain, ui):
+    """Aihelinkit pitkän videon alle (PAAVIDEO_AIHEET). Nappi käynnistää saman soittimen
+    kohdasta (sivu.js, data-t), ei avaa YouTubea uuteen ikkunaan."""
+    rivit = PAAVIDEO_AIHEET.get(avain)
+    if not rivit:
+        return ''
+    napit = ''.join('<li><button class="aihe" type="button" data-t="%d"><span class="aihe__aika">%d:%02d</span>'
+                    '%s</button></li>' % (s, s // 60, s % 60, e(ui['aiheet'][k])) for s, k in rivit)
+    return '\n  <div class="aiheet"><p class="aiheet__otsikko">%s</p><ul>%s</ul></div>' % (
+        e(ui['aiheet_otsikko']), napit)
 
 
 def videoruudukko(videot, t, muoto):
@@ -772,6 +822,17 @@ def videoruudukko(videot, t, muoto):
         return ''
     luokka = 'videot' + (' videot--vaaka' if muoto == 'vaaka' else '')
     return '<div class="%s">%s</div>' % (luokka, ''.join(videot))
+
+
+def ruudukot(osat, t):
+    """[(muoto, html)] omiin ruudukkoihin muodoittain, ensiesiintymisen järjestyksessä.
+    Yksi ruudukko otti muodon ensimmäisestä videosta, jolloin Basson vaakavideon perään
+    tulleet Shortsit olisivat saaneet vaakakortin ja rajautuneet keskikaistaleeksi."""
+    muodot = []
+    for m, _ in osat:
+        if m not in muodot:
+            muodot.append(m)
+    return ''.join(videoruudukko([h for mm, h in osat if mm == m], t, m) for m in muodot)
 
 
 def lataukset(avaimet, nimet, polut, lang):
@@ -1176,17 +1237,24 @@ def korttipeli(t, kaikki):
         lataukset(lataa_avaimet, {'korttipeli': s['lataa_tiedosto']}, polut, lang))
     ) if lataa_avaimet else ''
 
+    # ES01 (KORTTI_ESITTELY): kolme pelimuotoa yhdellä videolla ennen muotojen avattavia osioita.
+    esittely = ''
+    if lang == LYHYET_KIELI:
+        esittely = videoruudukko([video(KORTTI_ESITTELY[0], t['ui']['lyhyet'][KORTTI_ESITTELY[1]],
+                                        LYHYET_KIELI, t)], t, 'pysty') + '\n'
     muodot = []
     for i, m in enumerate(s['muodot']):
-        vids = KORTTI_VIDEOT.get(m['avain'], [])
+        # (tunnus, kieli, muoto, otsikko)
+        vids = [(v[0], v[1], v[2], s['videot'][v[3]]) for v in KORTTI_VIDEOT.get(m['avain'], [])]
+        if lang == LYHYET_KIELI:
+            vids += [(v, LYHYET_KIELI, 'pysty', t['ui']['lyhyet'][a]) for v, a in KORTTI_LYHYET.get(m['avain'], [])]
         # oman kielen videot ensin, sitten englanti, sitten muut
         jarj = sorted(vids, key=lambda v: (v[1] != lang, v[1] != 'en'))
-        osat = [video(v[0], s['videot'][v[3]], v[1], t) for v in jarj]
-        muoto = jarj[0][2] if jarj else 'pysty'
+        osat = [(v[2], video(v[0], v[3], v[1], t)) for v in jarj]
         nosto = paavideo(m['avain'], m['nimi'], t)
         vblock = ''
         if osat or nosto:
-            vblock = '<h3>%s</h3>%s%s' % (e(s['videot_otsikko']), nosto, videoruudukko(osat, t, muoto))
+            vblock = '<h3>%s</h3>%s%s' % (e(s['videot_otsikko']), nosto, ruudukot(osat, t))
         muodot.append('''<details class="muoto" id="%s"%s>
   <summary><span class="muoto__numero">%s</span><span class="muoto__nimi">%s</span><span class="muoto__kuvaus">%s</span></summary>
   <div class="muoto__sisus">%s%s%s</div>
@@ -1241,7 +1309,7 @@ def korttipeli(t, kaikki):
 
 <h2 id="muodot">%s</h2>
 <p>%s</p>
-%s
+%s%s
 
 <div class="pelaa-banneri" style="margin-top:28px">
   <img src="../kuvat/basso-syo.webp" width="438" height="520" alt="">
@@ -1265,7 +1333,7 @@ def korttipeli(t, kaikki):
        e(s['laskut']['otsikko']), s['laskut']['html'],
        portaat(t),
        s['huomio_bruno'],
-       e(s['muodot_otsikko']), e(s['muodot_ingressi']), '\n'.join(muodot),
+       e(s['muodot_otsikko']), e(s['muodot_ingressi']), esittely, '\n'.join(muodot),
        e(s['pelaa_otsikko']), e(s['pelaa_teksti']), lang, e(t['ui']['nav_pelaa']),
        latauslohko + ukk(t, 'kortti'),
        ristiinmyynti(t, 'lautapeli', 'korttipelisivu'))
