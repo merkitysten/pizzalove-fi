@@ -1644,6 +1644,26 @@ Täydentää P127:ää. Jännite kasvaa luukkuun 22, Pahvi pysyy julkisesti paha
 - **23:** resepti ja salapoliisitehtävä (kuka on tehtaan joulupukki).
 - **24:** kuusi koristellaan yhdessä, ja se syttyy.
 
+## P131 (17.12.) Luukku 18 «Violetti sydän»: pizzanleikkuutehtävä ja kuvat
+
+Teksti on lukukäsikirjoituksessa (Markon muokkaama ja äänittämä 17.12.). Synkkaa `kasikirjoitus.md` äänitteen mukaan (otsikko «Violetti sydän»), aja `tyokalut/tarina.py` ja nosta leima (P119). Vanha luukun 18 teksti (resepti ja lukot) jää dokissa säästöön; vanha `tehtavat.json`-rivi `luukut.18` (laji `avaa`, säkit) korvataan alla olevalla.
+
+**Tehtävä (uusi laji, esim. `leikkaa`):**
+- Kuva `kuvat/luukku-18-pizza.webp`: kokonainen pizza ylhäältä puulaudalla, laudan reunassa 12 kultaista nastaa tasavälein kuin kellotaulussa (ylin = 12, alin = 6). Läpinäkyvä tausta, 900 px.
+- Lapsi napauttaa nastoja. Jokainen napautus tekee leikkauksen pizzan keskipisteestä nastan kohdalle (robotin leikkuri). Uusi napautus samaan nastaan poistaa leikkauksen. Palat syntyvät pizzakuvasta rajaamalla (sektorit), ei piirrettynä grafiikkana.
+- Kolme kierrosta, joka kierroksella uusi kokonainen pizza ja uusi apinaporukka (apinat ovat kuvituksessa, eivät koodissa piirrettyjä):
+  1. 2 apinaa → hyväksytään leikkaukset, jotka jakavat pizzan kahteen yhtä suureen osaan (esim. 12 ja 6, tai 3 ja 9).
+  2. 4 apinaa → neljä yhtä suurta osaa (esim. 12, 3, 6, 9).
+  3. 3 apinaa → kolme yhtä suurta osaa (esim. 12, 4, 8). Puolittaminen ei tässä auta.
+- Oikein: tasavälein N leikkausta. Väärin (palat eri kokoisia, kun leikkauksia on N): soitetaan `tehtava-18-riita`, robotin sydänvalo välkähtää ja savu sakenee hetkeksi; lapsi voi poistaa leikkauksen.
+- Kierroksen jälkeen valmiit palat jäävät näkyviin pienenä (kaksikon, nelikon ja kolmikon palat vierekkäin), jotta loppuosassa puolikas, neljännes ja kolmannes näkyvät rinnakkain.
+- Äänet (Marko äänittänyt, Code käsittelee 17.12.): `tehtava-18-1` (ohje), `tehtava-18-kierros-1` (neljä apinaa), `tehtava-18-kierros-2` (kolme apinaa), `tehtava-18-riita`.
+- Kuittaus esim. «Leikkasit jokaiselle porukalle yhtä isot palat.», apukuittaus «Robotti leikkasi palat.»
+
+**Kuvat:** `luukku-18.webp` (robotti hallissa, pizza tulee uunista liukuhihnalla, ahneet apinat), `luukku-18-pizza.webp`, `luukku-18-jalkeen.webp` (kolme pöytää: kaksikko puolikkailla, nelikko neljänneksillä, kolmikko kolmanneksilla; apinat riitelevät; robotin sydän ja silmät leimahtavat violetteina).
+
+**Violetti sydän (P130):** luukun 18 lopussa robotin sydän leimahtaa violetiksi ja reunaan jää ohut violetti kiemura. Jatkossa kuvissa violetti kasvaa.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
