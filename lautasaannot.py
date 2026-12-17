@@ -207,7 +207,7 @@ RAKENTEET = {
     'singes': [('otsake', 0), ('tarina', 0), ('materiel', 0), ('valmistelu', 0),
                ('vuoro', 1), ('siirto', 0), ('vaaka', 0),
                ('pizza', 1), ('nalka_loppu', 0), ('alatunniste', 0)],
-    'secretes': [('otsake', 0), ('tarina', 0), ('materiel', 0), ('valmistelu', 0),
+    'secretes': [('otsake', 0), ('tarina', 0), ('materiel_tasattu', 0), ('valmistelu', 0),
                  ('vuoro', 1), ('pizza', 0), ('salaiset_vaihto', 0), ('apina', 0),
                  ('siirto', 1), ('vaaka', 0),
                  ('erityis', 1), ('koti', 0), ('kortit', 1), ('alatunniste', 0)],
@@ -684,6 +684,14 @@ BLOKIT = {
   </div>
 </section>''',
 }
+# 🔵 Marko 17.12.2026 («Tee se»): Salattujen pizzojen etusivulla osat
+# tasataan palstoihin. Vakiojaossa oikea palsta (laatikot, pizzakortit,
+# apinakortit, apinavaaka) oli saksaksi 80–120 pt muita pidempi ja
+# valmistelut valuivat sivulle 2 (6 sivua, katto 5). Apinavaaka siirtyy
+# keskipalstaan täytteiden alle: vaaka punnitsee täytteitä. Vain tämä
+# vihko; koko säännöt ja Nälkäiset apinat pysyvät vakiojaossa.
+BLOKIT['materiel_tasattu'] = (BLOKIT['materiel'].replace('{osat_b}', '{osat_b_tasattu}')
+                              .replace('{osat_c}', '{osat_c_tasattu}'))
 
 
 # 🔵 Marko 13.11.2026: sydänpizzojen (arvo 10) kuvake on halaava pizzalaatikko
@@ -782,6 +790,8 @@ def regles_html(kieli, s, a, rakenne):
         kuva_plateau=kuva('plateau', 'plateau'),
         osat_a=osat_html([s['osat'][2]], s), osat_b=osat_html([s['osat'][1]], s),
         osat_c=osat_html([s['osat'][0]] + s['osat'][3:], s),
+        osat_b_tasattu=osat_html([s['osat'][1]] + s['osat'][5:], s),
+        osat_c_tasattu=osat_html([s['osat'][0]] + s['osat'][3:5], s),
         taytteet_otsikko=e(s['taytteet_otsikko']), taytteet=taytteet,
         ennen_otsikko=e(s['ennen_otsikko']), ennen=lista(s['ennen']),
         ennen_video=e(s['ennen_video']),
