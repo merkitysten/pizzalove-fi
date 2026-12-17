@@ -348,6 +348,9 @@ PAAVIDEO_AIHEET = {
 # ja «Julkaise PP08 ja korvaa PP03 PP09:llä». PP08 (M1-2AwkPJRA) on se kohta; PP09 (bzXJOXv5cs8)
 # on PP03:n pidempi versio, jossa ensimmäinen nopea selitys ja Ukon «Selvemmin» ovat mukana.
 # Vanha PP03 (bIgovmz74os) on piilotettu.
+# PP08 vaihdettu pidempään leikkaukseen (zC3LeLK5dR8; vanha M1-2AwkPJRA piilotettu). Marko 17.12.:
+# «Lapsi on nopeampi -video loppuu vähän liian aikaisin, koska ukko sanoo siinä lopussa, että "Sä oot
+# säkki." … jos video olisi n. sekunnin pidempi, niin se kuuluisi kokonaan.»
 # PL06:n otsikko «Kun lapsi voittaa pelin kehittäjän» → «Rottamainen pelityyli vei voiton» (YouTube ja
 # sivu), koska se oli liian lähellä PP08:aa. Marko: «Jos otsikot ovat liian samanlaiset, niin sitten
 # kannattaa toista vähän muuttaa.» Uusi otsikko tulee Markon repliikistä «Sä oot kyl keksinyt rottamaisen
@@ -355,7 +358,7 @@ PAAVIDEO_AIHEET = {
 # alun otsikko (0–3 s) on edelleen vanha.
 LYHYET_KIELI = 'fi'
 KORTTI_LYHYET = {
-    'party': [('7YyLDavhRDI', 'pp01'), ('a9gAZOQ6dRM', 'pp02'), ('M1-2AwkPJRA', 'pp08'),
+    'party': [('7YyLDavhRDI', 'pp01'), ('a9gAZOQ6dRM', 'pp02'), ('zC3LeLK5dR8', 'pp08'),
               ('bzXJOXv5cs8', 'pp09'), ('A7dvlccVLgg', 'pp04'), ('hRlVbVEAy7Y', 'pp05'),
               ('MvnFuufEk-Q', 'pp06')],
     'basso': [('IKuqtL2nycE', 'pb01'), ('DNY_-i35I5o', 'pb02'), ('XVeNG4P_kQY', 'pb03'),
