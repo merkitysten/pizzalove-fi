@@ -220,5 +220,705 @@
   "ristiin_otsikko": "Tiếp theo: trò chơi bàn cờ Pizza Love®",
   "ristiin_teksti": "Cùng thế giới pizza trên bàn cờ: làm những chiếc pizza yêu thích của các hộp pizza và là người đầu tiên thu thập 10 miếng pizza khác nhau. Ba cách chơi, có cả cách chơi hợp tác.",
   "ristiin_saannot": "Luật trò chơi bàn cờ"
+ },
+ "lauta": {
+  "saannot": {
+   "title": "Trò chơi bàn cờ Pizza Love® – luật chơi",
+   "h1": "Trò chơi bàn cờ Pizza Love®",
+   "alaotsikko": "Trò chơi gia đình vui nóng hổi – vì tình yêu pizza",
+   "ingressi": "Hãy làm những chiếc pizza mà các hộp pizza yêu thích và là người đầu tiên thu thập 10 miếng khác nhau. Thế là bạn thắng!",
+   "tiedot": [
+    "2–4 người chơi",
+    "6+",
+    "3 cách chơi",
+    "10–20 phút hoặc hơn"
+   ],
+   "iskulause": "MỌI CHIẾC PIZZA ĐỀU ĐƯỢC TÍNH",
+   "qr_teksti": "Luật chơi và<br>video trực tuyến",
+   "videot": "Thêm thông tin và video tại",
+   "oikeudet": "Pizza Love® và Merkitysten® là nhãn hiệu đã đăng ký của Merkitysten Oy. Bảo lưu mọi quyền.",
+   "tarina_otsikko": "Câu chuyện của trò chơi",
+   "tarina": "Từ xưa đến nay, các hộp pizza luôn có một nỗi buồn tan nát cõi lòng: chúng yêu pizza, nhưng không tự làm được pizza! Những chú khỉ thông minh nghe về vấn đề này. Vì chúng cũng yêu pizza – theo cách riêng của mình – chúng đề xuất một giải pháp đơn giản: một nhà máy pizza, nơi một máy hút vận chuyển nhân, chạy bằng cách bơm ống thổi. Với một điều kiện nhỏ: các hộp phải chia những miếng pizza nóng hổi, thơm ngon với các chú khỉ. Thỏa thuận được lập, và thế là các chú khỉ xây một nhà máy pizza, nơi mọi chiếc pizza đều được tính. Nhưng hãy cẩn thận: không gì lấy đi những miếng bạn đã giành được khỏi hộp nhanh hơn cái bụng đang réo của chính bạn…",
+   "osat_otsikko": "Thành phần trò chơi",
+   "sisalto": "Bàn chơi · 10 nhân (55 quân) · 10 quả cân · xúc xắc Merkitysten® · 42 thẻ pizza · 33 thẻ khỉ · 4 hộp · hướng dẫn · tờ nhãn dán",
+   "osat": [
+    {
+     "otsikko": "Hộp và miếng",
+     "kuva": "boite-pleine",
+     "html": "Khi bắt đầu, mỗi người chơi có một hộp trống để thu thập miếng. Bạn thu thập miếng bằng cách làm pizza."
+    },
+    {
+     "otsikko": "Nhân",
+     "kuva": "tours",
+     "html": "Trò chơi có 55 quân nhân nhiều màu, tạo thành 10 loại nhân khác nhau. Các nhân cùng màu luôn được xử lý cùng nhau, <b>vì vậy số lượng của chúng tạo nên giá trị của loại nhân đó.</b> Vì thế bạn không thể chỉ lấy một quân nấm màu nâu, mà phải di chuyển tất cả các quân nấm cùng một lúc."
+    },
+    {
+     "otsikko": "Kho và dây chuyền",
+     "kuva": null,
+     "html": "Các nhân luôn ở đúng chỗ của mình, hoặc trong kho hoặc trên dây chuyền. Chỉ các nhân trên dây chuyền mới dùng được để làm pizza. Các con số được in ở chỗ của nhân trong kho và trên các miếng trong hộp."
+    },
+    {
+     "otsikko": "Thẻ pizza",
+     "kuva": null,
+     "html": "Trò chơi có 42 thẻ pizza khác nhau. Mỗi pizza có một, hai, ba hoặc bốn nhân. Giá trị của mỗi chiếc pizza là từ 1–10."
+    },
+    {
+     "otsikko": "Thẻ khỉ",
+     "kuva": null,
+     "html": "Thẻ khỉ mang đến cho trò chơi sự ngẫu nhiên, những câu chuyện và cảm xúc nóng hổi. Các thẻ cũng giúp người chơi phát triển tư duy toán học. Bạn rút một thẻ khỉ vào cuối lượt nếu bạn đã làm được một hoặc nhiều pizza trong lượt của mình."
+    },
+    {
+     "otsikko": "Cân khỉ và quả cân",
+     "kuva": null,
+     "html": "Cân khỉ ở giữa bàn chơi và 10 quân quả cân màu trắng giúp bạn di chuyển nhân giữa kho và dây chuyền. <b>Không bắt buộc phải dùng chúng.</b>"
+    }
+   ],
+   "taytteet_otsikko": "10 loại nhân và giá trị của chúng",
+   "taytteet": [
+    "ô liu",
+    "cà chua",
+    "dứa",
+    "phô mai xanh",
+    "tôm",
+    "cà tím",
+    "rau rocket",
+    "nấm",
+    "giăm bông",
+    "cá"
+   ],
+   "leima_torni": "THÁP<br>=<br>SỐ",
+   "leima_lapsille": "CHO TRẺ EM",
+   "ennen_otsikko": "Trước ván chơi đầu tiên",
+   "ennen": [
+    "Chuẩn bị hộp: dán các miếng keo tròn hai mặt vào những vị trí đã đánh dấu bên trong hộp và đóng chặt hộp.",
+    "Dán các nhãn 1–10 lên các quả cân màu trắng.",
+    "Dán các nhãn nhân lên các quân nhân theo màu.",
+    "Lưu ý: trò chơi có kèm một quân trắng dự phòng. Hãy dán nhãn trắng lên quân đó."
+   ],
+   "ennen_video": "Các video hướng dẫn cách làm (mã QR ở trên).",
+   "valmistelut_otsikko": "Chuẩn bị chơi",
+   "valmistelut": [
+    "Xếp các quân cùng màu thành tháp, đặt vào chỗ của chúng trong kho.",
+    "Mỗi người lấy một hộp và đổ hết ra. Gom tất cả các miếng thành một đống ở chỗ dễ lấy.",
+    "Xáo thẻ pizza và đặt 4 thẻ lên bàn chơi, mặt hình ngửa lên. Các thẻ còn lại làm chồng thẻ trên bàn.",
+    "Xáo thẻ khỉ và đặt chúng thành chồng thẻ trên bàn."
+   ],
+   "vuoro_otsikko": "Diễn biến một lượt",
+   "vuoro": "Người chơi ăn pizza gần đây nhất bắt đầu bằng cách gieo xúc xắc. Trong lượt của mình, bạn làm các bước 1–3 theo thứ tự, sau đó đến lượt người khác. Lượt chơi chuyển theo chiều kim đồng hồ.",
+   "vaiheet": [
+    "Gieo xúc xắc và di chuyển quân",
+    "Làm pizza",
+    "Rút thẻ khỉ"
+   ],
+   "perusmuoto": "Đây là luật của trò chơi cơ bản. Những chú khỉ đói và Pizza bí mật chỉ thay đổi một vài luật (trang 4).",
+   "siirto_otsikko": "1. Gieo xúc xắc và di chuyển quân",
+   "siirto": "Gieo xúc xắc. <b>Xúc xắc quyết định giá trị của các nhân trên dây chuyền tăng thêm bao nhiêu trong nước đi.</b> Các nhân được di chuyển giữa kho và dây chuyền, luôn cả một tháp mỗi lần. Có ba cách để thực hiện nước đi. Trong các ví dụ, xúc xắc ra số ba.",
+   "tavat": [
+    {
+     "kirjain": "A",
+     "otsikko": "Nước đi cơ bản – “bằng”",
+     "html": "Đưa lên dây chuyền loại nhân có giá trị bằng số trên xúc xắc.",
+     "kuvat": [
+      "deplacement-a"
+     ],
+     "kuvateksti": [
+      "Dứa (3) lên dây chuyền: 3 = 3."
+     ]
+    },
+    {
+     "kirjain": "B",
+     "otsikko": "Nước đi cộng – “cộng các nhân nhỏ”",
+     "html": "Lấy từ kho các nhân có giá trị nhỏ hơn số trên xúc xắc, cho đến khi đĩa cân bên phải có đúng số nhân.",
+     "kuvat": [
+      "deplacement-b"
+     ],
+     "kuvateksti": [
+      "Ô liu (1) và cà chua (2) lên dây chuyền: 3 = 1 + 2."
+     ]
+    },
+    {
+     "kirjain": "C",
+     "otsikko": "Nước đi trừ – “bớt nhân”",
+     "html": "Lấy từ kho nhân có giá trị lớn hơn số trên xúc xắc, rồi bớt khỏi dây chuyền một nhân có giá trị bằng hiệu số.",
+     "kuvat": [
+      "deplacement-c1",
+      "deplacement-c2",
+      "deplacement-c3"
+     ],
+     "kuvateksti": [
+      "Tôm (5) là quá nhiều: 3 < 5.",
+      "Cà chua (2) trên dây chuyền đặt lên các quả cân: 3 + 2 = 5.",
+      "Tôm lên dây chuyền, cà chua về kho: 3 = 5 − 2."
+     ]
+    }
+   ],
+   "huomautukset_otsikko": "Lưu ý",
+   "huomautukset": [
+    "Nước đi cơ bản (A) <b>không thể kết hợp</b> với các cách đi khác.",
+    "Trong nước đi trừ (C), bạn chỉ được bớt <b>một</b> nhân khỏi dây chuyền.",
+    "Có thể kết hợp nước đi cộng (B) và nước đi trừ (C). Ví dụ, khi xúc xắc ra 3: cà chua (2) và rau rocket (7) lên dây chuyền, cà tím (6) về kho. 3 = (2 + 7) − 6"
+   ],
+   "vinkki_otsikko": "Mẹo",
+   "vinkki": "Khi bạn bớt một nhân có giá trị lớn khỏi dây chuyền, bạn có thể lấy nhiều nhân nhỏ hơn từ kho.",
+   "ei_siirtoa_otsikko": "Không có nước đi?",
+   "ei_siirtoa": "Nếu bạn không tìm được nước đi, những người khác có thể giúp. Nếu ai đó tìm được, nước đi đó được thực hiện. Nếu không ai tìm được, lượt của bạn kết thúc: không có nước đi thì không làm pizza.",
+   "vaaka_otsikko": "Cân khỉ",
+   "vaaka": "Cân cho thấy nước đi bằng quả cân và các tháp. Cân giúp trẻ hiểu nước đi.",
+   "vaaka_valmistelu": "Trước khi chơi: xếp các quả cân theo thứ tự số (1, 2, 3…) ở bên trái cân khỉ.",
+   "kirjaset": {
+    "singes": {
+     "title": "Những chú khỉ đói – Trò chơi bàn cờ Pizza Love® – luật chơi",
+     "h1": "Những chú khỉ đói",
+     "alaotsikko": "Trò chơi bàn cờ Pizza Love® · trò chơi hợp tác",
+     "ingressi": "Hãy chơi cùng nhau và làm đầy một hộp chung với 10 miếng khác nhau: đây là cách dễ nhất để bắt đầu chơi Pizza Love!",
+     "tiedot": [
+      "1–4 người chơi",
+      "từ 4 tuổi cùng người lớn",
+      "trò chơi hợp tác",
+      "khoảng 10 phút"
+     ],
+     "tarina": "Từ xưa đến nay, các hộp pizza luôn có một nỗi buồn tan nát cõi lòng: chúng yêu pizza, nhưng không tự làm được pizza! Những chú khỉ thông minh nghe về vấn đề này và đề xuất một giải pháp đơn giản: một nhà máy pizza, nơi một máy hút vận chuyển nhân, chạy bằng cách bơm ống thổi. Với một điều kiện nhỏ: các hộp phải chia những miếng pizza nóng hổi, thơm ngon với các chú khỉ. Nhiệm vụ của các bạn là làm những chiếc pizza mà các hộp pizza yêu thích và giành được miếng cho hộp chung. Nhưng chờ đợi khi đói thật khó: các bạn ăn hết các miếng ngay khi không có miếng mới xuất hiện trong hộp. Bụng các bạn sẽ no hay vẫn đói? Điều đó phụ thuộc vào cách các bạn chơi…",
+     "osat": [
+      {
+       "otsikko": "Một hộp chung",
+       "kuva": "boite-pleine",
+       "html": "Khi bắt đầu, người chơi có một hộp trống chung để thu thập miếng. Các bạn thu thập miếng bằng cách làm pizza. Các bạn thắng khi làm đầy hộp với 10 miếng khác nhau."
+      },
+      {
+       "otsikko": "Nhân",
+       "kuva": "tours",
+       "html": "Trò chơi có 55 quân nhân nhiều màu, tạo thành 10 loại nhân khác nhau. Các nhân cùng màu luôn được xử lý cùng nhau, <b>vì vậy số lượng của chúng tạo nên giá trị của loại nhân đó.</b> Vì thế bạn không thể chỉ lấy một quân nấm màu nâu, mà phải di chuyển tất cả các quân nấm cùng một lúc."
+      },
+      {
+       "otsikko": "Kho và dây chuyền",
+       "kuva": null,
+       "html": "Các nhân luôn ở đúng chỗ của mình, hoặc trong kho hoặc trên dây chuyền. Chỉ các nhân trên dây chuyền mới dùng được để làm pizza. Các con số được in ở chỗ của nhân trong kho và trên các miếng trong hộp."
+      },
+      {
+       "otsikko": "Thẻ pizza",
+       "kuva": null,
+       "html": "Trò chơi dùng 10 thẻ pizza một nhân. Giá trị của pizza là giá trị của nhân trên đó: 1–10."
+      },
+      {
+       "otsikko": "Thẻ khỉ",
+       "kuva": null,
+       "html": "Không dùng thẻ khỉ trong cách chơi Những chú khỉ đói."
+      },
+      {
+       "otsikko": "Cân khỉ và quả cân",
+       "kuva": null,
+       "html": "Cân khỉ ở giữa bàn chơi và 10 quân quả cân màu trắng giúp bạn di chuyển nhân giữa kho và dây chuyền. <b>Không bắt buộc phải dùng chúng.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Đặt các nhân vào chỗ của chúng trong kho trên bàn chơi.",
+      "Người chơi lấy hộp chung và đổ hết các miếng ra. Đặt các miếng ở một chỗ dễ lấy khi chơi.",
+      "Những chú khỉ đói được chơi với pizza một nhân. Hãy tìm 10 thẻ pizza một nhân và xáo chúng. Đặt bốn thẻ lên bàn chơi, mặt pizza ngửa lên; các thẻ còn lại làm chồng thẻ.",
+      "Không dùng thẻ khỉ."
+     ],
+     "vuoro": "Người chơi ăn pizza gần đây nhất bắt đầu bằng cách gieo xúc xắc. Người chơi lần lượt gieo xúc xắc và cùng nhau làm pizza. Sau đó người gieo xúc xắc thay đổi. Lượt gieo chuyển theo chiều kim đồng hồ.",
+     "vaiheet": [
+      "Gieo xúc xắc và di chuyển quân",
+      "Làm pizza"
+     ],
+     "perusmuoto": "",
+     "ei_siirtoa": "Nếu bạn không tìm được nước đi, những người khác có thể giúp. Nếu ai đó tìm được, nước đi đó được thực hiện. Nếu không ai tìm được, lượt kết thúc.",
+     "pizza_otsikko": "2. Làm pizza",
+     "pizza_vaiheet": [
+      "<b>Dùng nhân</b>: đặt nhân lên pizza.",
+      "<b>Nhận miếng</b>: đặt miếng ứng với nhân vào hộp chung của các bạn.",
+      "<b>Trả nhân đã dùng về kho</b> ngay lập tức.",
+      "<b>Rút một pizza mới từ chồng thẻ</b>: pizza đã làm được bỏ ra khỏi trò chơi và một pizza mới được đặt vào chỗ đó. Các bạn có thể làm nó ngay nếu trên dây chuyền có nhân phù hợp."
+     ],
+     "pizza_saannot": [
+      "Các bạn có thể làm nhiều pizza trong một lượt, nếu trên dây chuyền có đủ nhân.",
+      "Trong một lượt, mỗi nhân chỉ được dùng cho <b>một pizza</b>."
+     ],
+     "sydan_otsikko": "Pizza cá (10)",
+     "sydan": "Pizza cá có giá trị 10: nó cho thêm một miếng tùy chọn. Bạn nhận ra nó nhờ biểu tượng này.",
+     "esimerkki": "Trên dây chuyền có giăm bông và ô liu: các bạn có thể làm pizza giăm bông.",
+     "esimerkki_palat": [
+      [
+       9
+      ]
+     ],
+     "ei_pizzaa": "Trò chơi kết thúc khi hộp đầy hoặc khi các bạn không làm được pizza nào trong một lượt."
+    },
+    "secretes": {
+     "title": "Pizza bí mật – Trò chơi bàn cờ Pizza Love® – luật chơi",
+     "h1": "Pizza bí mật",
+     "alaotsikko": "Trò chơi bàn cờ Pizza Love® · hồi hộp và chiến thuật",
+     "ingressi": "Pizza bí mật là cách chơi Pizza Love hồi hộp và đầy chiến thuật, vì những người khác không biết bạn định làm pizza nào. Hãy là người đầu tiên làm đầy hộp của mình với 10 miếng khác nhau để thắng!",
+     "tiedot": [
+      "2–4 người chơi",
+      "8+",
+      "hồi hộp và chiến thuật",
+      "20 phút hoặc hơn"
+     ],
+     "osat": [
+      {
+       "otsikko": "Hộp và miếng",
+       "kuva": "boite-pleine",
+       "html": "Khi bắt đầu, mỗi người chơi có một hộp trống để thu thập miếng. Bạn thu thập miếng bằng cách làm pizza. Người đầu tiên làm đầy hộp với 10 miếng khác nhau sẽ thắng."
+      },
+      {
+       "otsikko": "Nhân",
+       "kuva": "tours",
+       "html": "Trò chơi có 55 quân nhân nhiều màu, tạo thành 10 loại nhân khác nhau. Các nhân cùng màu luôn được xử lý cùng nhau, <b>vì vậy số lượng của chúng tạo nên giá trị của loại nhân đó.</b> Vì thế bạn không thể chỉ lấy một quân nấm màu nâu, mà phải di chuyển tất cả các quân nấm cùng một lúc."
+      },
+      {
+       "otsikko": "Kho và dây chuyền",
+       "kuva": null,
+       "html": "Các nhân luôn ở đúng chỗ của mình, hoặc trong kho hoặc trên dây chuyền. Chỉ các nhân trên dây chuyền mới dùng được để làm pizza. Các con số được in ở chỗ của nhân trong kho và trên các miếng trong hộp."
+      },
+      {
+       "otsikko": "Thẻ pizza",
+       "kuva": null,
+       "html": "Trò chơi có 42 thẻ pizza khác nhau. Mỗi pizza có một, hai, ba hoặc bốn nhân. Giá trị của mỗi chiếc pizza là từ 1–10. Ngoài ra, mỗi người có hai pizza bí mật trên tay."
+      },
+      {
+       "otsikko": "Thẻ khỉ",
+       "kuva": null,
+       "html": "Thẻ khỉ mang đến cho trò chơi sự ngẫu nhiên, những câu chuyện và cảm xúc nóng hổi. Các thẻ cũng giúp người chơi phát triển tư duy toán học. Bạn rút một thẻ khỉ nếu đã làm ít nhất một pizza vào đầu lượt."
+      },
+      {
+       "otsikko": "Cân khỉ và quả cân",
+       "kuva": null,
+       "html": "Cân khỉ ở giữa bàn chơi và 10 quân quả cân màu trắng giúp bạn di chuyển nhân giữa kho và dây chuyền. <b>Không bắt buộc phải dùng chúng.</b>"
+      }
+     ],
+     "valmistelut": [
+      "Đặt các nhân vào chỗ của chúng trong kho trên bàn chơi.",
+      "Mỗi người chơi lấy hộp của mình và đổ hết các miếng ra. Đặt các miếng ở một chỗ dễ lấy khi chơi.",
+      "Xáo tất cả thẻ pizza. Đặt bốn thẻ lên bàn chơi, mặt pizza ngửa lên, và chia cho mỗi người chơi hai pizza bí mật. Bạn được xem pizza bí mật của mình, nhưng tốt nhất đừng cho người khác xem. Các thẻ còn lại để thành chồng thẻ trên bàn.",
+      "Xáo thẻ khỉ và đặt thành chồng thẻ trên bàn."
+     ],
+     "vuoro": "Người chơi ăn pizza gần đây nhất bắt đầu bằng cách gieo xúc xắc. Trong lượt của mình, bạn làm các bước 1–3 theo thứ tự, sau đó đến lượt người khác. Lượt chơi chuyển theo chiều kim đồng hồ.",
+     "vaiheet": [
+      "Làm pizza",
+      "Rút thẻ khỉ",
+      "Gieo xúc xắc và di chuyển quân"
+     ],
+     "perusmuoto": "Trong Pizza bí mật, pizza được làm ngay đầu lượt.",
+     "pizza_otsikko": "1. Làm pizza",
+     "pizza": "Vào đầu lượt, hãy làm pizza bằng các nhân trên dây chuyền: pizza trên bàn chơi hoặc các pizza bí mật của bạn.",
+     "pizza_vaiheet": [
+      "<b>Dùng nhân</b>: đặt các nhân cần thiết lên pizza.",
+      "<b>Nhận miếng vào hộp</b>: bạn nhận vào hộp của mình các miếng ứng với nhân của pizza bạn đã làm. Nếu trong hộp bạn đã có sẵn miếng của một hoặc nhiều nhân của pizza, bạn không nhận những miếng đó.",
+      "<b>Trả các nhân đã dùng về kho</b> ngay lập tức.",
+      "<b>Rút một pizza mới từ chồng thẻ</b>: bỏ các pizza đã làm ra khỏi trò chơi và rút pizza mới, lên bàn chơi hoặc lên tay. Bạn có thể làm chúng ngay nếu trên dây chuyền có đúng các nhân."
+     ],
+     "ei_pizzaa": "Nếu bạn không làm pizza nào vào đầu lượt, hãy gieo xúc xắc và di chuyển nhân lên dây chuyền. Sau đó lượt chuyển sang người tiếp theo.",
+     "apina_otsikko": "2. Rút thẻ khỉ",
+     "apina": "Nếu bạn đã làm được ít nhất một pizza, hãy rút một thẻ khỉ và làm theo thẻ. Sau khi rút thẻ khỉ, bạn không được làm pizza mới trong cùng lượt đó. Các thẻ được giải thích ở trang 5.",
+     "siirto_otsikko": "3. Gieo xúc xắc và di chuyển quân",
+     "siirto": "Kết thúc lượt bằng cách gieo xúc xắc. <b>Giá trị của dây chuyền tăng thêm đúng bằng số trên xúc xắc.</b> Để làm vậy, hãy di chuyển nhân giữa kho và dây chuyền, luôn cả một tháp mỗi lần. Có ba cách thực hiện nước đi. Trong các ví dụ, xúc xắc ra 3.",
+     "kaikille": "Bạn có thể chơi dễ hơn bằng cách bỏ thẻ khỉ. Các bạn thậm chí có thể tự nghĩ ra luật riêng.",
+     "kortit_ingressi": "Nếu bạn đã làm ít nhất một pizza vào đầu lượt, hãy rút một thẻ khỉ. Tìm số của thẻ và làm theo.",
+     "kortit_yleista": "Thẻ được giữ lại thuộc về người chơi đã rút nó."
+    }
+   },
+   "vaaka_vaiheet": [
+    "Xúc xắc quyết định giá trị của dây chuyền tăng thêm bao nhiêu.",
+    "Để lại bên trái cân khỉ số quả cân bằng số trên xúc xắc. Đặt các quả cân còn lại sang một bên cho đến hết lượt của bạn.",
+    "Tạo hai tháp cao bằng nhau bằng cách đưa nhân lên cân (A, B hoặc C). Chỉ đưa nhân lên bên trái trong nước đi trừ (C).",
+    "Đưa các nhân bên phải lên dây chuyền và các nhân bên trái về kho.",
+    "Đặt các quả cân về chỗ cũ."
+   ],
+   "pizza_otsikko": "2. Làm pizza",
+   "pizza": "Pizza luôn được làm bằng các nhân trên dây chuyền.",
+   "pizza_vaiheet": [
+    "<b>Dùng nhân</b>: đặt các nhân cần thiết lên pizza.",
+    "<b>Nhận miếng vào hộp</b>: bạn nhận vào hộp của mình các miếng ứng với nhân của pizza bạn đã làm. Nếu trong hộp bạn đã có sẵn miếng của một hoặc nhiều nhân của pizza, bạn không nhận những miếng đó.",
+    "<b>Trả các nhân đã dùng về kho</b> ngay lập tức.",
+    "<b>Rút một pizza mới từ chồng thẻ</b>: pizza đã làm được bỏ ra khỏi trò chơi và một pizza mới được đặt vào chỗ đó. Bạn có thể làm nó ngay nếu trên dây chuyền có đúng các nhân."
+   ],
+   "pizza_saannot": [
+    "Bạn có thể làm nhiều pizza, nếu trên dây chuyền có đủ nhân cho tất cả.",
+    "Trong một lượt, mỗi nhân chỉ được dùng để làm <b>một pizza</b>."
+   ],
+   "esimerkki_otsikko": "Ví dụ",
+   "esimerkki": "Trong ví dụ này, với các nhân trên dây chuyền bạn có thể làm hai pizza: giăm bông, và ô liu–dứa–tôm.",
+   "sydan_otsikko": "Pizza trái tim",
+   "sydan": "Tổng giá trị các nhân của pizza trái tim là 10. Khi làm một pizza như vậy, bạn được thêm một miếng tùy chọn vào hộp! Bạn nhận ra pizza trái tim nhờ biểu tượng này:",
+   "ei_pizzaa": "Nếu bạn không làm được pizza nào trong lượt, lượt kết thúc và chuyển sang người tiếp theo. Khi đó không rút thẻ khỉ.",
+   "apina_otsikko": "3. Rút thẻ khỉ",
+   "apina": "Nếu bạn làm được một hoặc nhiều pizza, hãy rút một thẻ khỉ vào cuối lượt và làm theo hướng dẫn trên thẻ. Các thẻ và hướng dẫn tương ứng được đánh số: phần giải thích ở trang 5.",
+   "erityis_otsikko": "Tình huống đặc biệt trên dây chuyền",
+   "erityis": "Không khí căng thẳng hơn khi dây chuyền gần đầy. Lúc đó bạn có nguy cơ gây lãng phí thực phẩm — hoặc, may mắn nhất, tổ chức một bữa tiệc pizza!",
+   "havikki_otsikko": "Lãng phí thực phẩm – bớt nhân khỏi dây chuyền",
+   "havikki": "Lãng phí thực phẩm xảy ra khi bạn gieo được số lớn hơn tổng giá trị các nhân trong kho. Khi đó, không thêm nhân nào lên dây chuyền, mà phải đưa nhân từ dây chuyền về kho theo số trên xúc xắc.",
+   "havikki_lista": [
+    "Nhân được bớt đi bằng các nước đi A, B và C.",
+    "Bạn mất các miếng trong hộp ứng với các nhân bạn đã bớt khỏi dây chuyền.",
+    "Nếu trong hộp bạn không có những miếng đó, bạn không mất gì."
+   ],
+   "juhla_otsikko": "Tiệc pizza – bạn được thêm một lượt",
+   "juhla": "Nếu lần gieo của bạn làm đầy dây chuyền, sẽ có tiệc pizza! Người tổ chức tiệc pizza, tức là người gieo xúc xắc, được chơi thêm một lượt ngay sau lượt của mình.",
+   "valinnaiset_otsikko": "Luật tùy chọn",
+   "kaikille_otsikko": "Pizza Love dành cho mọi người",
+   "kaikille": "Khi chỉ chơi với pizza một và hai nhân, Pizza Love phù hợp để chơi cùng trẻ từ 4–5 tuổi. Bạn cũng có thể chơi đơn giản hơn bằng cách bỏ thẻ khỉ. Cách chơi cũng cho phép bạn tự nghĩ ra luật riêng.",
+   "hoyry_otsikko": "Thêm lửa – đổi miếng",
+   "hoyry": "Thêm chiến thuật và tốc độ cho trò chơi. Đầu lượt, trước khi gieo xúc xắc, bạn có thể đổi các miếng trong hộp lấy những miếng bạn còn thiếu: cộng giá trị các miếng lại, bạn có thể đổi các miếng có tổng giá trị bằng nhau. Các miếng bạn đổi đi được đặt cạnh các miếng khác. Các bạn hãy dùng luật thêm lửa khi đã quen trò chơi cơ bản.",
+   "hoyry_esimerkit": [
+    {
+     "lasku": "1 + 9 = 10",
+     "teksti": "Ô liu và giăm bông đổi lấy cá."
+    },
+    {
+     "lasku": "9 = 4 + 5",
+     "teksti": "Giăm bông đổi lấy phô mai xanh và tôm."
+    }
+   ],
+   "muodot_otsikko": "Hai cách chơi khác",
+   "muodot_ingressi": "Gieo xúc xắc, di chuyển nhân và làm pizza giống như trò chơi cơ bản. Dưới đây là những gì thay đổi.",
+   "apinat": {
+    "nimi": "Những chú khỉ đói",
+    "kuvaus": "Trò chơi hợp tác · từ 4 tuổi cùng người lớn · khoảng 10 phút · có thể chơi một mình",
+    "ingressi": "Cách dễ nhất để bắt đầu. Các bạn chơi cùng nhau và làm đầy một hộp chung. Nhưng những chú khỉ đói rất khó chờ đợi: nếu không có miếng mới, chúng ăn hết!",
+    "osat": [
+     {
+      "otsikko": "Chuẩn bị chơi",
+      "html": "<ul class=\"lista\"><li>Một hộp chung cho mọi người.</li><li>Lấy 10 thẻ pizza một nhân, xáo và đặt 4 thẻ lên bàn chơi. Các thẻ còn lại là chồng thẻ.</li><li>Không dùng thẻ khỉ.</li></ul>"
+     },
+     {
+      "otsikko": "Lượt chơi",
+      "html": "<p>Một người chơi gieo xúc xắc và di chuyển nhân. Các bạn cùng nhau làm pizza và đặt các miếng vào hộp chung. Pizza cá (10) cho thêm một miếng tùy chọn. Sau đó xúc xắc chuyển cho người tiếp theo theo chiều kim đồng hồ.</p>"
+     },
+     {
+      "otsikko": "Kết thúc trò chơi",
+      "html": "<p>Trò chơi kết thúc khi hộp đầy hoặc khi các bạn không làm được pizza nào trong một lượt. Lúc đó hãy đếm các miếng trong hộp:</p>"
+     }
+    ],
+    "pisteet": [
+     [
+      "1–3 miếng",
+      "AARGH! Bụng rỗng."
+     ],
+     [
+      "4–6 miếng",
+      "Ơ… Vậy giờ ăn gì đây?"
+     ],
+     [
+      "7–9 miếng",
+      "Ngon. Thêm vài miếng nữa thì tuyệt."
+     ],
+     [
+      "10 miếng",
+      "Đúng rồi – Pizza yêu thích của khỉ!"
+     ]
+    ],
+    "huom": "Đôi khi sau lần gieo đầu tiên không làm được pizza nào. Khi đó các bạn có thể tiếp tục: gieo lại và di chuyển nhân mới."
+   },
+   "salatut": {
+    "nimi": "Pizza bí mật",
+    "kuvaus": "Hồi hộp và chiến thuật · 8+ · 20 phút hoặc hơn",
+    "ingressi": "Mỗi người có hai pizza bí mật: không ai biết bạn định làm pizza nào. Ai làm đầy hộp mình với 10 miếng khác nhau đầu tiên sẽ thắng.",
+    "osat": [
+     {
+      "otsikko": "Chuẩn bị chơi",
+      "html": "<p>Xáo thẻ pizza, đặt 4 thẻ lên bàn chơi và chia cho mỗi người 2 pizza bí mật. Bạn được xem pizza của mình, nhưng tốt nhất đừng cho người khác xem. Các thẻ còn lại là chồng thẻ.</p>"
+     },
+     {
+      "otsikko": "Lượt chơi – theo thứ tự khác!",
+      "html": "<ol class=\"lista\"><li><b>Làm pizza</b> vào đầu lượt bằng các nhân trên dây chuyền: một pizza trên bàn chơi hoặc một trong các pizza bí mật của bạn. Thay pizza đã làm bằng một thẻ từ chồng thẻ, trên bàn chơi hoặc trên tay.</li><li><b>Rút thẻ khỉ</b>, nếu bạn đã làm ít nhất một pizza. Sau thẻ khỉ, bạn không làm thêm pizza trong lượt đó.</li><li><b>Gieo xúc xắc và di chuyển quân.</b> Sau đó lượt chuyển sang người tiếp theo.</li></ol><p>Nếu bạn không làm pizza nào vào đầu lượt, hãy gieo xúc xắc và di chuyển nhân, sau đó lượt chuyển sang người tiếp theo.</p>"
+     },
+     {
+      "otsikko": "Đổi pizza bí mật",
+      "html": "<p>Trong lượt của mình, bạn có thể đổi một trong hai pizza bí mật. Việc này tốn một miếng tùy chọn trong hộp của bạn (miễn phí nếu hộp của bạn trống).</p><ol class=\"lista\"><li>Đặt pizza bạn bỏ đi xuống dưới cùng chồng thẻ.</li><li>Rút hai thẻ trên cùng của chồng thẻ và chọn một thẻ.</li><li>Đặt thẻ còn lại xuống dưới cùng chồng thẻ.</li></ol>"
+     },
+     {
+      "otsikko": "Biến thể",
+      "html": "<p>Chia cho mỗi người 7 pizza bí mật. Ai làm xong tất cả pizza bí mật của mình đầu tiên sẽ thắng.</p>"
+     }
+    ]
+   },
+   "kortit_otsikko": "Thẻ khỉ 01–33",
+   "kortit_huom": "Tìm thẻ của bạn theo số.",
+   "kortit_verkossa": "Tất cả các thẻ cũng có trên mạng, kèm hoạt hình:",
+   "guide": {
+    "lisez": "HÃY ĐỌC",
+    "nimi": "HƯỚNG DẪN NHANH",
+    "voitto_otsikko": "CÁCH THẮNG",
+    "voitto": [
+     "Thắng bằng cách là người đầu tiên thu thập <b>10 miếng khác nhau</b> vào hộp (A).",
+     "Làm pizza trên bàn chơi (B) để nhận miếng ứng với nhân vào hộp (C).",
+     "Pizza trái tim (D) cho bạn thêm một miếng tùy chọn."
+    ],
+    "valmistelut_otsikko": "CHUẨN BỊ CHƠI",
+    "valmistelut": [
+     "Trước ván đầu tiên: dán nhãn lên quân và chuẩn bị hộp (xem hướng dẫn).",
+     "Xếp các tháp nhân nhiều màu (E) vào kho (F).",
+     "Xáo và đặt 4 thẻ pizza lên bàn chơi (B). Các thẻ pizza còn lại làm chồng thẻ trên bàn.",
+     "Xáo và đặt thẻ khỉ (G) thành chồng thẻ trên bàn.",
+     "Phát cho mỗi người chơi một hộp trống (A)."
+    ],
+    "vaiheet": [
+     {
+      "otsikko": "1. GIEO XÚC XẮC VÀ DI CHUYỂN QUÂN",
+      "kohdat": [
+       "Người ăn pizza gần đây nhất gieo xúc xắc trước.",
+       "Xúc xắc quyết định di chuyển bao nhiêu quân (E).",
+       "Quân được di chuyển giữa kho (F) và dây chuyền (H).",
+       "Quân cùng màu luôn đi cùng nhau thành một tháp.",
+       "Có ba cách thực hiện nước đi (xem hướng dẫn).",
+       "Cân khỉ và quả cân (I) giúp trẻ hình dung nước đi. <b>Không bắt buộc phải dùng chúng.</b>",
+       "Nếu không đi được, lượt của bạn kết thúc."
+      ]
+     },
+     {
+      "otsikko": "2. LÀM PIZZA",
+      "kohdat": [
+       "Trên dây chuyền (H) phải có các nhân (E) mà pizza (B) cần.",
+       "Bạn có thể làm nhiều pizza trong một lượt.",
+       "Mỗi nhân chỉ dùng cho một pizza mỗi lượt.",
+       "Trả các nhân đã dùng về kho (F).",
+       "Thu các miếng vào hộp (C).",
+       "Rút thẻ pizza mới từ chồng thẻ lên bàn chơi."
+      ]
+     },
+     {
+      "otsikko": "3. RÚT THẺ KHỈ",
+      "kohdat": [
+       "Nếu bạn đã làm ít nhất một pizza (B), cuối lượt hãy rút một thẻ khỉ (G) và làm theo thẻ.",
+       "Lượt chơi chuyển theo chiều kim đồng hồ."
+      ]
+     }
+    ]
+   },
+   "vaaka_peli_otsikko": "Học cách chơi!",
+   "vaaka_peli": "Quét mã và chơi trên điện thoại.",
+   "linjasto_nimi": "Dây chuyền",
+   "vaaka_kuvateksti": "Nước đi cộng: 3 = 1 + 2",
+   "linjasto_teksti": "Khi dùng một nhân, cả tháp cùng di chuyển.",
+   "varasto_nimi": "Kho",
+   "lahde": "Konekaannos suomesta ja englannista (tyokalut/kaannalauta.py).",
+   "osoite": "https://pizzalove.fi/vi/board-game.html",
+   "kortit_osoite": "https://pizzalove.fi/vi/monkey-cards",
+   "vaaka_peli_osoite": "https://pizzalove.fi/play/apinavaaka.html?kieli=vi&tila=harjoitus"
+  },
+  "kortit": {
+   "title": "Trò chơi bàn cờ Pizza Love®: thẻ khỉ 01–33",
+   "kuvaus": "Tất cả 33 thẻ khỉ của trò chơi bàn cờ Pizza Love® và cách làm theo từng thẻ. Tìm thẻ theo số.",
+   "h1": "Thẻ khỉ",
+   "ingressi": "Nếu trong lượt của mình bạn đã làm ít nhất một chiếc pizza, hãy rút một thẻ khỉ vào cuối lượt. Tìm số của thẻ và làm theo hướng dẫn.",
+   "kaytto": "Thẻ khỉ được dùng trong trò chơi cơ bản và trong Pizza bí mật, không dùng trong Những chú khỉ đói. Muốn trò chơi dễ hơn, hãy bỏ thẻ khỉ ra.",
+   "takaisin": "Trò chơi bàn cờ",
+   "linkki": "Thẻ khỉ 01–33",
+   "hae": "Số thẻ",
+   "huom": "LƯU Ý!",
+   "tarkennus": "Giải thích thêm",
+   "yleista": "Lượt của bạn kết thúc khi bạn rút thẻ khỉ. Người chơi tiếp theo tung xúc xắc và di chuyển topping trước khi làm pizza. Thẻ được giữ lại thuộc về người đã rút nó.",
+   "kortit": [
+    {
+     "n": 1,
+     "nimi": "Ôi, đế pizza mới mỏng và giòn làm sao!",
+     "ohje": "Tung xúc xắc và chơi thêm một lượt."
+    },
+    {
+     "n": 2,
+     "nimi": "Ống bễ đang rảnh!",
+     "ohje": "Đưa một topping từ kho lên dây chuyền. Nếu muốn, bạn lấy một topping ra khỏi dây chuyền."
+    },
+    {
+     "n": 3,
+     "nimi": "Có gì đó lạ lạ với topping.",
+     "ohje": "Cộng thêm một vào số trên xúc xắc.",
+     "huom": "Thẻ này có thể giữ lại và chơi trong lượt của bất kỳ ai.",
+     "tarkennus": "Chơi thẻ ngay sau khi tung xúc xắc."
+    },
+    {
+     "n": 4,
+     "nimi": "Có gì đó lạ lạ với topping.",
+     "ohje": "Trừ đi một từ số trên xúc xắc.",
+     "huom": "Thẻ này có thể giữ lại và chơi trong lượt của bất kỳ ai.",
+     "tarkennus": "Chơi thẻ ngay sau khi tung xúc xắc. Số có thể thành 0, khi đó không di chuyển topping nào."
+    },
+    {
+     "n": 5,
+     "nimi": "Dây chuyền cần thêm topping!",
+     "ohje": "Tung xúc xắc hai lần – cả hai lần đều thêm topping lên dây chuyền. Chỉ làm pizza sau khi tung xong cả hai lần.",
+     "huom": "Thẻ này có thể giữ lại và chơi trong lượt của bất kỳ ai.",
+     "tarkennus": "Người chơi đang đến lượt tung xúc xắc lại."
+    },
+    {
+     "n": 6,
+     "nimi": "Kiểm tra hộp!",
+     "ohje": "Người chơi được thêm hoặc mất miếng: Nếu bạn dẫn đầu, bạn mất một miếng. Nếu bạn ở giữa, bạn được một miếng. Nếu bạn đứng cuối, bạn được hai miếng.",
+     "huom": "Thẻ có tác dụng ngay với tất cả người chơi. Người chơi được tự chọn miếng.",
+     "tarkennus": "Nhiều miếng nhất: bạn dẫn đầu. Ít nhất: bạn đứng cuối. Nếu ai cũng có số miếng bằng nhau, mỗi người được một miếng."
+    },
+    {
+     "n": 7,
+     "nimi": "Nếm thử xem ngon chưa!",
+     "ohje": "Cho một người chơi khác một miếng từ hộp của bạn.",
+     "huom": "Miếng đó phải là miếng mới với người nhận.",
+     "tarkennus": "Cho một miếng mà người nhận chưa có."
+    },
+    {
+     "n": 8,
+     "nimi": "Bơm ống bễ mệt quá.",
+     "ohje": "Nghỉ một vòng tung xúc xắc.",
+     "tarkennus": "Bạn bỏ qua lượt tung xúc xắc tiếp theo của mình."
+    },
+    {
+     "n": 9,
+     "nimi": "Xáo trộn hộp!",
+     "ohje": "Hộp của người chơi đổi chủ theo chiều kim đồng hồ."
+    },
+    {
+     "n": 10,
+     "nimi": "Xáo trộn hộp!",
+     "ohje": "Hộp của người chơi đổi chủ ngược chiều kim đồng hồ."
+    },
+    {
+     "n": 11,
+     "nimi": "Đổi gió cho vui.",
+     "ohje": "Chiều chơi đổi ngược lại.",
+     "huom": "Khi chơi hai người, bạn được thêm một lượt ngay."
+    },
+    {
+     "n": 12,
+     "nimi": "Đổi hộp nào!",
+     "ohje": "Đổi hộp của bạn với một người chơi bạn chọn."
+    },
+    {
+     "n": 13,
+     "nimi": "Giờ ăn trưa! Khỉ ăn miếng của mình.",
+     "ohje": "Tất cả người chơi mất miếng theo số ghi trên thẻ.",
+     "huom": "Nếu người chơi chỉ có một miếng, miếng đó không bị lấy đi.",
+     "tarkennus": "2–3 miếng: mất 1. 4–5 miếng: mất 2. 6–7 miếng: mất 3. 8–9 miếng: mất 4."
+    },
+    {
+     "n": 14,
+     "nimi": "Có người quên bảo dưỡng máy hút, và nó bị kẹt.",
+     "ohje": "Tất cả topping trên dây chuyền chuyển về kho."
+    },
+    {
+     "n": 15,
+     "nimi": "Tiệc pizza!",
+     "ohje": "Tất cả topping chuyển lên dây chuyền.",
+     "huom": "Bạn được tiếp tục lượt bằng cách làm pizza. Làm xong, bạn rút một thẻ khỉ mới.",
+     "tarkennus": "Nếu bạn làm pizza, cuối cùng hãy rút một thẻ khỉ mới."
+    },
+    {
+     "n": 16,
+     "nimi": "Ống bễ giở chứng.",
+     "ohje": "Các topping nhỏ nhất chuyển về kho. Lấy topping ra khỏi dây chuyền, bắt đầu từ cái nhỏ nhất, số lượng bằng số người chơi.",
+     "tarkennus": "Ví dụ, khi chơi ba người, ba topping nhỏ nhất về kho."
+    },
+    {
+     "n": 17,
+     "nimi": "Ống bễ trục trặc.",
+     "ohje": "Các topping lớn nhất chuyển về kho. Lấy topping ra khỏi dây chuyền, bắt đầu từ cái lớn nhất, số lượng bằng số người chơi.",
+     "tarkennus": "Ví dụ, khi chơi ba người, ba topping lớn nhất về kho."
+    },
+    {
+     "n": 18,
+     "nimi": "Đến lúc bơm rồi!",
+     "ohje": "Giá trị của dây chuyền tăng thêm một. Di chuyển các topping bạn chọn giữa dây chuyền và kho.",
+     "tarkennus": "Tổng các topping trên dây chuyền tăng thêm một. Ví dụ: dứa (3) + cà chua (2) = 5. Đưa ô liu (1) lên dây chuyền, tổng là 6."
+    },
+    {
+     "n": 19,
+     "nimi": "Lại đến lúc bơm rồi!",
+     "ohje": "Giá trị của dây chuyền giảm đi một. Di chuyển các topping bạn chọn giữa dây chuyền và kho.",
+     "tarkennus": "Tổng các topping trên dây chuyền giảm đi một. Ví dụ: dứa (3) + cà chua (2) = 5. Đổi cà chua lấy ô liu (1), tổng là 4."
+    },
+    {
+     "n": 20,
+     "nimi": "Bạn ho một cái, tay ấn luôn ống bễ.",
+     "ohje": "Tất cả topping lẻ đổi chỗ giữa dây chuyền và kho.",
+     "tarkennus": "Số lẻ: 1, 3, 5, 7 và 9."
+    },
+    {
+     "n": 21,
+     "nimi": "Bạn hắt xì, chân giẫm luôn ống bễ.",
+     "ohje": "Tất cả topping chẵn đổi chỗ giữa dây chuyền và kho.",
+     "tarkennus": "Số chẵn: 2, 4, 6, 8 và 10."
+    },
+    {
+     "n": 22,
+     "nimi": "Bạn cười phá lên và lăn lên ống bễ.",
+     "ohje": "Tất cả topping chia hết cho ba đổi chỗ giữa dây chuyền và kho.",
+     "tarkennus": "Chia hết cho ba: 3, 6 và 9."
+    },
+    {
+     "n": 23,
+     "nimi": "Bạn lỡ xì một tiếng nhỏ, làm thay đổi cả áp suất của máy hút.",
+     "ohje": "Tất cả topping chia hết cho năm đổi chỗ giữa dây chuyền và kho.",
+     "tarkennus": "Chia hết cho năm: 5 và 10."
+    },
+    {
+     "n": 24,
+     "nimi": "Bạn đặc biệt thích topping nhỏ.",
+     "ohje": "Các topping nhỏ đổi chỗ giữa dây chuyền và kho.",
+     "tarkennus": "Nhỏ: 1–5."
+    },
+    {
+     "n": 25,
+     "nimi": "Ôi, bạn mê topping lớn biết bao.",
+     "ohje": "Các topping lớn đổi chỗ giữa dây chuyền và kho.",
+     "tarkennus": "Lớn: 6–10."
+    },
+    {
+     "n": 26,
+     "nimi": "Bạn không tài nào ngừng bơm được!",
+     "ohje": "Tất cả topping đổi chỗ giữa dây chuyền và kho.",
+     "tarkennus": "Nếu dây chuyền trống, sẽ có tiệc pizza: tiếp tục lượt như ở thẻ 15."
+    },
+    {
+     "n": 27,
+     "nimi": "Bạn có ý chí thép!",
+     "ohje": "Bạn có thể hủy tác dụng của một thẻ khỉ.",
+     "huom": "Thẻ này có thể giữ lại và chơi trong lượt của bất kỳ ai.",
+     "tarkennus": "Chơi ngay khi có người rút thẻ khỉ. Tác dụng của thẻ đó bị hủy."
+    },
+    {
+     "n": 28,
+     "nimi": "Những hộp pizza biết ơn bạn.",
+     "ohje": "Bạn được thêm một miếng tùy chọn!"
+    },
+    {
+     "n": 29,
+     "nimi": "Bạn mê pizza đến phát cuồng!",
+     "ohje": "Topping trên dây chuyền đổi theo các hình trên thẻ.",
+     "huom": "Nếu cả hai topping đều ở trên dây chuyền, không có gì xảy ra.",
+     "tarkennus": "Các cặp: ô liu–giăm bông, cà chua–nấm, dứa–rau rocket, phô mai xanh–cà tím, tôm–cá. Một cặp đổi chỗ nếu một cái ở trên dây chuyền và cái kia ở trong kho."
+    },
+    {
+     "n": 30,
+     "nimi": "Với bạn, pizza là quan trọng nhất.",
+     "ohje": "Làm pizza trước hoặc sau khi tung xúc xắc.",
+     "huom": "Thẻ này có thể giữ lại và chơi sau.",
+     "tarkennus": "Bạn được làm pizza cả trước và sau khi tung xúc xắc."
+    },
+    {
+     "n": 31,
+     "nimi": "Trông ngon quá đi!",
+     "ohje": "Người chơi được chọn một miếng từ người chơi trước mình.",
+     "huom": "Người chơi vừa đến lượt bắt đầu trước. Miếng phải là miếng mới. Nếu không có miếng mới, người chơi đó không được gì. Nhưng người chơi đó vẫn phải cho người tiếp theo một miếng của mình.",
+     "tarkennus": "Lấy từ người chơi trước bạn một miếng mà bạn chưa có. Chỉ cho miếng vào hộp khi mọi người đã chọn xong."
+    },
+    {
+     "n": 32,
+     "nimi": "Bạn là huyền thoại của những hộp pizza!",
+     "ohje": "Bạn được thêm hai miếng!"
+    },
+    {
+     "n": 33,
+     "nimi": "Ối! Thợ làm pizza bỗng đói bụng.",
+     "ohje": "Bạn mất hết các miếng của mình."
+    }
+   ]
+  },
+  "tiedostot": {
+   "regles": "pizza-love-board-game-rules-vi.pdf",
+   "guide": "pizza-love-board-game-getting-started-vi.pdf",
+   "singes": "pizza-love-board-game-hungry-monkeys-vi.pdf",
+   "secretes": "pizza-love-board-game-secret-pizzas-vi.pdf"
+  },
+  "malli": "claude-opus-5-5",
+  "luotu": "2026-12-17T09:52:55Z"
  }
 }
