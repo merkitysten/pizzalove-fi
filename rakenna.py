@@ -338,15 +338,18 @@ PAAVIDEO_AIHEET = {
 # ottaa vain englannin avaimet), `korttipeli`-osioon lisätty avain kaataisi kumman tahansa.
 # Pois jätetyt (PL03 ääneen ajattelu, PL04/PL07 kokoomien osia, lautapeli ennen kuin Marko on
 # tarkastanut sen tekstityksen) ks. PizzaLove_video/reports/youtube_tekstit_v1.md.
+# 17.12.2026 Markon katselumuistiinpanojen jälkeen («Tee muutokset»): PP07 («ei oikein pelistä
+# mitään») ja PL05 («ei kauheasti kerro pelistä mitään») pois sääntösivulta ja ohjesoittolistalta,
+# mutta ne jäävät kanavalle. PL02 vaihdettu uuteen leikkaukseen (KG4NST82rd4, «Kymppipizza: anna
+# pizza kaverille!»); vanha 562bY0RseSM on piilotettu. Marko: «Otsikko on huono, koska tässä
+# pelissä halutaan antaa pizzoja kaverille, koska tavoite on saada oma pizzapino tyhjäksi.»
 LYHYET_KIELI = 'fi'
 KORTTI_LYHYET = {
     'party': [('7YyLDavhRDI', 'pp01'), ('a9gAZOQ6dRM', 'pp02'), ('bIgovmz74os', 'pp03'),
-              ('A7dvlccVLgg', 'pp04'), ('hRlVbVEAy7Y', 'pp05'), ('MvnFuufEk-Q', 'pp06'),
-              ('gxL9SGs9QKc', 'pp07')],
+              ('A7dvlccVLgg', 'pp04'), ('hRlVbVEAy7Y', 'pp05'), ('MvnFuufEk-Q', 'pp06')],
     'basso': [('IKuqtL2nycE', 'pb01'), ('DNY_-i35I5o', 'pb02'), ('XVeNG4P_kQY', 'pb03'),
               ('vVDN-VWR62c', 'pb04')],
-    'love':  [('wCtB2XR5BhQ', 'pl01'), ('562bY0RseSM', 'pl02'), ('iGEyI7lnQGk', 'pl05'),
-              ('pmkKok7WSh8', 'pl06')],
+    'love':  [('wCtB2XR5BhQ', 'pl01'), ('KG4NST82rd4', 'pl02'), ('pmkKok7WSh8', 'pl06')],
 }
 # Kolmen pelimuodon esittely (ES01) «Kolme peliä» -otsikon alle.
 KORTTI_ESITTELY = ('Bny0vyTMxhw', 'es01')
