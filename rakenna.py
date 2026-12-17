@@ -348,6 +348,11 @@ PAAVIDEO_AIHEET = {
 # ja «Julkaise PP08 ja korvaa PP03 PP09:llä». PP08 (M1-2AwkPJRA) on se kohta; PP09 (bzXJOXv5cs8)
 # on PP03:n pidempi versio, jossa ensimmäinen nopea selitys ja Ukon «Selvemmin» ovat mukana.
 # Vanha PP03 (bIgovmz74os) on piilotettu.
+# PL06:n otsikko «Kun lapsi voittaa pelin kehittäjän» → «Rottamainen pelityyli vei voiton» (YouTube ja
+# sivu), koska se oli liian lähellä PP08:aa. Marko: «Jos otsikot ovat liian samanlaiset, niin sitten
+# kannattaa toista vähän muuttaa.» Uusi otsikko tulee Markon repliikistä «Sä oot kyl keksinyt rottamaisen
+# pelityylin!». Videoon poltettu
+# alun otsikko (0–3 s) on edelleen vanha.
 LYHYET_KIELI = 'fi'
 KORTTI_LYHYET = {
     'party': [('7YyLDavhRDI', 'pp01'), ('a9gAZOQ6dRM', 'pp02'), ('M1-2AwkPJRA', 'pp08'),
