@@ -48,7 +48,7 @@
     {
       "otsikko": "Affenwaage und Gewichte",
       "kuva": null,
-      "html": "Die Affenwaage in der Mitte des Spielbretts und die 10 weißen Gewichte helfen dabei, die Beläge zwischen Lager und Band zu bewegen. <b>Sie müssen nicht verwendet werden.</b>"
+      "html": "Die Affenwaage in der Mitte des Spielbretts und die 10 weißen Gewichte helfen dabei, die Beläge zwischen Lager und Band zu bewegen. <b>Man muss sie nicht nutzen.</b>"
     }
   ],
   "taytteet_otsikko": "Die 10 Beläge und ihre Werte",
@@ -69,8 +69,8 @@
   "ennen_otsikko": "Vor dem ersten Spiel",
   "ennen": [
     "Klebe auf den obersten Spielstein jedes Turms einen Belag-Sticker. Die anderen Spielsteine brauchen keinen Sticker.",
-    "Baue die Boxen zusammen: Klebe die kleinen runden, doppelseitigen Sticker auf die markierten Stellen in den Ecken der Box und drücke die Teile fest zusammen.",
-    "Später, wenn ihr wollt: die übrigen Belag-Sticker, die Sticker 1–10 auf die weißen Gewichte (für die Affenwaage) und den weißen Sticker auf den Ersatzstein."
+    "Baue die Boxen zusammen: Klebe die runden Sticker auf die markierten Ecken und drücke die Teile fest zusammen.",
+    "Später, wenn ihr wollt: die übrigen Belag-Sticker, die Sticker 1–10 auf die Gewichte und den weißen Sticker auf den Ersatzstein."
   ],
   "ennen_video": "Videos zeigen, wie es geht (QR-Code oben).",
   "valmistelut_otsikko": "Spielvorbereitung",
@@ -360,7 +360,7 @@
         {
           "otsikko": "Affenwaage und Gewichte",
           "kuva": null,
-          "html": "Die Affenwaage in der Mitte des Spielbretts und die 10 weißen Gewichte helfen dabei, die Beläge zwischen Lager und Band zu bewegen. <b>Sie müssen nicht verwendet werden.</b>"
+          "html": "Die Affenwaage in der Mitte des Spielbretts und die 10 weißen Gewichte helfen dabei, die Beläge zwischen Lager und Band zu bewegen. <b>Man muss sie nicht nutzen.</b>"
         }
       ],
       "valmistelut": [
@@ -437,7 +437,7 @@
         {
           "otsikko": "Affenwaage und Gewichte",
           "kuva": null,
-          "html": "Die Affenwaage in der Mitte des Spielbretts und die 10 weißen Gewichte helfen dabei, die Beläge zwischen Lager und Band zu bewegen. <b>Sie müssen nicht verwendet werden.</b>"
+          "html": "Die Affenwaage in der Mitte des Spielbretts und die 10 weißen Gewichte helfen dabei, die Beläge zwischen Lager und Band zu bewegen. <b>Man muss sie nicht nutzen.</b>"
         }
       ],
       "valmistelut": [
