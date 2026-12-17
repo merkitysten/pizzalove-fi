@@ -343,10 +343,16 @@ PAAVIDEO_AIHEET = {
 # mutta ne jäävät kanavalle. PL02 vaihdettu uuteen leikkaukseen (KG4NST82rd4, «Kymppipizza: anna
 # pizza kaverille!»); vanha 562bY0RseSM on piilotettu. Marko: «Otsikko on huono, koska tässä
 # pelissä halutaan antaa pizzoja kaverille, koska tavoite on saada oma pizzapino tyhjäksi.»
+# 17.12.2026 illalla kaksi uutta leikettä Pizza Partyn kohdasta 2:16–3:41. Marko: «hauska ja
+# intensiivinen kohta, kun Ukko nöyrää iskää … Uskoisin tämän videon olevan hauska myös muille»
+# ja «Julkaise PP08 ja korvaa PP03 PP09:llä». PP08 (M1-2AwkPJRA) on se kohta; PP09 (bzXJOXv5cs8)
+# on PP03:n pidempi versio, jossa ensimmäinen nopea selitys ja Ukon «Selvemmin» ovat mukana.
+# Vanha PP03 (bIgovmz74os) on piilotettu.
 LYHYET_KIELI = 'fi'
 KORTTI_LYHYET = {
-    'party': [('7YyLDavhRDI', 'pp01'), ('a9gAZOQ6dRM', 'pp02'), ('bIgovmz74os', 'pp03'),
-              ('A7dvlccVLgg', 'pp04'), ('hRlVbVEAy7Y', 'pp05'), ('MvnFuufEk-Q', 'pp06')],
+    'party': [('7YyLDavhRDI', 'pp01'), ('a9gAZOQ6dRM', 'pp02'), ('M1-2AwkPJRA', 'pp08'),
+              ('bzXJOXv5cs8', 'pp09'), ('A7dvlccVLgg', 'pp04'), ('hRlVbVEAy7Y', 'pp05'),
+              ('MvnFuufEk-Q', 'pp06')],
     'basso': [('IKuqtL2nycE', 'pb01'), ('DNY_-i35I5o', 'pb02'), ('XVeNG4P_kQY', 'pb03'),
               ('vVDN-VWR62c', 'pb04')],
     'love':  [('wCtB2XR5BhQ', 'pl01'), ('KG4NST82rd4', 'pl02'), ('pmkKok7WSh8', 'pl06')],
