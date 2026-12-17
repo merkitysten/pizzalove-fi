@@ -133,5 +133,8 @@ Leima «LUKU» = luku, jonka näet tornin korkeudesta, ei lukumäärä: de **ZAH
 
 `lautasaannot.py` kaataa ajon, jos jokin näistä on kielen `lautasaannot-xx.json`:ssa (sanan alku, isot ja pienet samat).
 
-- **sk:** škatuľ, základný ťah, súčtový ťah, rozdielový ťah
+- **sk:** škatuľ, základný ťah, súčtový ťah, rozdielový ťah, cimbal
 - **de:** Zutat, Linie, Spielfigur, Belagkarte
+
+sk «cimbal» on cimbalo-soitin, ei symbaali: apinavaa'an symbaali on slovakiksi **činel** (mon. činely), kuten
+lautapelivideon slovakinkielisessä tekstityksessä (Marko 17.12.2026: «Korjaa säännöt»).
