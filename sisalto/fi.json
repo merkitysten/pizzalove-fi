@@ -180,7 +180,10 @@
       "Pizza Love on jo tuhansissa kodeissa."
     ],
     "yhteys_otsikko": "Ota yhteyttä",
-    "yhteys": "Kysymykset, tilaukset ja yhteistyö:"
+    "yhteys": "Kysymykset, tilaukset ja yhteistyö:",
+    "arviot_otsikko": "Mitä muut sanovat",
+    "arviot_linkki": "Lue koko arvostelu",
+    "arviot": {"lautapeliopas-korttipeli": {"aihe": "arvostelu Pizza Love -korttipelistä 3.3.2026"}}
   },
   "korttipeli": {
     "title": "Pizza Love® -korttipeli – ohjeet, säännöt ja videot",

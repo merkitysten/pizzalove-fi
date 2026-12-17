@@ -127,6 +127,21 @@ SAHKOPOSTI = 'info@merkitysten.fi'
 # «Sitä on tuhansissa»). Sitaatteja ei keksitä (ks. varainhankinnan IHMISET-kommentit).
 TEKIJAT_SIVU = {'fi': 'tekijat', 'sv': 'skaparna', 'en': 'makers', 'de': 'macher',
                 'nl': 'makers', 'fr': 'createurs', 'es': 'creadores', 'sk': 'tvorcovia'}
+# 🔵 ARVOSTELUT Tekijät-sivun «Mitä muut sanovat» -kohdassa (Marko 17.12.2026 «Tee ne», kun Claude
+# ehdotti Lautapeliopas.fi:n korttipeliarvostelua kauppaan ja tänne). Vain julkaistuja, ulkopuolisten
+# kirjoittamia arvosteluja kirjoittajan nimellä ja linkillä. ⛔ Lainaus on SANATARKKA yhtenäinen ote
+# alkuperäisestä (tarkistettu sivulta 17.12.2026): ei koota eri kohdista, ei siistitä eikä lyhennetä
+# merkitsemättä. Muilla kielillä lainaus on käännös (kielitiedoston tekijat.arviot.<avain>.lainaus),
+# ja sivu sanoo sen (arviot_kaannos). Kirjoittajan kuvia ei käytetä: ne ovat hänen.
+# ⚠️ Arvostelussa on pelimuodon vanha nimi Pizza Bruno: älä valitse lainausta, jossa se on.
+# Saman sivuston lautapeliarvostelu on tulossa → uusi rivi tähän ja käännökset kielitiedostoihin.
+ARVOSTELUT = [
+    {'avain': 'lautapeliopas-korttipeli', 'kieli': 'fi',
+     'url': 'https://www.lautapeliopas.fi/peliarvostelut/pizza-love-korttipeli/',
+     'kirjoittaja': 'Juho Ljokkoi', 'julkaisu': 'Lautapeliopas.fi', 'pvm': '2026-03-03',
+     'lainaus': 'Pizza Lovesta huokuu Blomqvistin rakkaus matematiikkaan! Tätä pelatessa jako- ja '
+                'kertolaskut tuoksuvat ja suussa maistuu plus- ja miinuslaskut – siis hyvällä tavalla.'},
+]
 YOUTUBE_KANAVA = 'https://www.youtube.com/channel/UC6hKTw_YZyR9EnbFCahuHVg'
 INSTAGRAM = 'https://www.instagram.com/pizzalove_game/'
 MARKON_SIVU = 'https://www.markoblomqvist.fi'
@@ -1124,6 +1139,23 @@ def etusivu(t, kaikki):
     return kehys(t, kaikki, 'etusivu', s['title'], s['kuvaus'], runko)
 
 
+def arviot(t):
+    """Tekijät-sivun «Mitä muut sanovat» (ARVOSTELUT). Arvostelun kielellä lainaus on alkuperäinen,
+    muilla kielillä käännös, joka merkitään käännökseksi."""
+    s = t['tekijat']
+    osat = []
+    for a in ARVOSTELUT:
+        k = s['arviot'][a['avain']]
+        alkuperainen = t['lang'] == a['kieli']
+        osat.append('''<figure class="arvio">
+    <blockquote cite="%s"><p>%s</p></blockquote>
+    <figcaption><b>%s</b>, %s · %s<br><a href="%s" hreflang="%s">%s</a>%s</figcaption>
+  </figure>''' % (e(a['url']), e(a['lainaus'] if alkuperainen else k['lainaus']),
+                  e(a['kirjoittaja']), e(a['julkaisu']), e(k['aihe']), e(a['url']), a['kieli'],
+                  e(s['arviot_linkki']), '' if alkuperainen else ' <span class="arvio__kaannos">%s</span>' % e(s['arviot_kaannos'])))
+    return '<h2>%s</h2>\n  %s\n' % (e(s['arviot_otsikko']), '\n  '.join(osat))
+
+
 def tekijat(t, kaikki):
     """Tekijät-sivu (TEKIJAT_SIVU). Kuka pelit tekee, mistä ne tulevat ja kehen saa yhteyden."""
     s = t['tekijat']
@@ -1144,6 +1176,7 @@ def tekijat(t, kaikki):
   <h2>%s</h2>
   %s<div class="napit"><a class="nappi" href="korttipeli.html">%s</a><a class="nappi nappi--toinen" href="lautapeli.html">%s</a></div>
 
+  %s
   <h2>%s</h2>
   %s<ul class="tekijat__linkit">%s<li><a href="%s">%s</a></li></ul>
 
@@ -1157,6 +1190,7 @@ def tekijat(t, kaikki):
 ''' % (e(s['h1']), e(s['ingressi']), e(s['kuva_alt']),
        e(s['marko_otsikko']), e(s['marko_rooli']), kappaleet(s['marko']), MARKON_SIVU,
        e(s['lapset_otsikko']), kappaleet(s['lapset']), e(t['ui']['nav_korttipeli']), e(t['ui']['nav_lautapeli']),
+       arviot(t),
        e(s['yritys_otsikko']), kappaleet(s['yritys']), ryhmat, e(kauppa(t, 'korttipeli', 'tekijat')), e(t['ui']['kauppaan']),
        e(s['yhteys_otsikko']), e(s['yhteys']), SAHKOPOSTI, SAHKOPOSTI, YOUTUBE_KANAVA, INSTAGRAM)
     marko = dict(ORGANISAATIO['founder'], jobTitle=s['marko_rooli'], worksFor={'@id': ORGANISAATIO['@id']},

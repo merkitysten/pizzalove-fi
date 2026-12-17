@@ -152,7 +152,11 @@
       "Pizza Love je už v tisíckach domácností."
     ],
     "yhteys_otsikko": "Kontakt",
-    "yhteys": "Otázky, objednávky a spolupráca:"
+    "yhteys": "Otázky, objednávky a spolupráca:",
+    "arviot_otsikko": "Čo hovoria iní",
+    "arviot_linkki": "Prečítajte si celú recenziu (po fínsky)",
+    "arviot_kaannos": "Citát je preložený z fínčiny.",
+    "arviot": {"lautapeliopas-korttipeli": {"aihe": "recenzia kartovej hry Pizza Love, 3. 3. 2026", "lainaus": "Z Pizza Love vyžaruje Blomqvistova láska k matematike! Pri hraní cítiť vôňu delenia a násobenia a v ústach chuť sčítania a odčítania – v dobrom slova zmysle."}}
   },
   "korttipeli": {
     "title": "Kartová hra Pizza Love® – pravidlá a videá",

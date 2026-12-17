@@ -1104,3 +1104,13 @@ html[data-suunta="rtl"][lang] :is(
 .tekijat__kuva{display:block;width:100%;max-width:760px;height:auto;border-radius:var(--radius);margin:24px 0 0}
 .tekijat__rooli{font-weight:700;color:var(--soft);margin:-4px 0 10px}
 .tekijat__linkit{padding-left:1.2em;line-height:1.9}
+
+/* Tekijät-sivun «Mitä muut sanovat» (17.12.2026, rakenna.py ARVOSTELUT). Loogiset reunat, jotta
+   oikealta vasemmalle -kielillä viiva on lainauksen alkureunassa. */
+.arvio{max-width:680px;margin:14px 0 26px}
+.arvio blockquote{margin:0;padding:16px 22px;background:var(--warm);border:1px solid var(--line);
+  border-inline-start:5px solid var(--brandi);border-radius:var(--radius);font-size:18px;line-height:1.55}
+.arvio blockquote p{margin:0}
+.arvio figcaption{margin-top:8px;font-size:14.5px;color:var(--soft);line-height:1.6}
+.arvio figcaption b{color:var(--ink)}
+.arvio__kaannos{display:block;font-size:13.5px}

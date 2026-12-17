@@ -152,7 +152,11 @@
       "Pizza Love est déjà présent dans des milliers de foyers."
     ],
     "yhteys_otsikko": "Contact",
-    "yhteys": "Questions, commandes et partenariats :"
+    "yhteys": "Questions, commandes et partenariats :",
+    "arviot_otsikko": "Ce que d’autres en disent",
+    "arviot_linkki": "Lire la critique complète (en finnois)",
+    "arviot_kaannos": "Citation traduite du finnois.",
+    "arviot": {"lautapeliopas-korttipeli": {"aihe": "critique du jeu de cartes Pizza Love, 3 mars 2026", "lainaus": "Pizza Love respire l’amour de Blomqvist pour les mathématiques ! En jouant, on sent les divisions et les multiplications, et on goûte les additions et les soustractions – dans le bon sens du terme."}}
   },
   "korttipeli": {
     "title": "Jeu de cartes Pizza Love® – règles et vidéos",
