@@ -351,6 +351,8 @@ PAAVIDEO_AIHEET = {
 # PP08 vaihdettu pidempään leikkaukseen (zC3LeLK5dR8; vanha M1-2AwkPJRA piilotettu). Marko 17.12.:
 # «Lapsi on nopeampi -video loppuu vähän liian aikaisin, koska ukko sanoo siinä lopussa, että "Sä oot
 # säkki." … jos video olisi n. sekunnin pidempi, niin se kuuluisi kokonaan.»
+# Otsikoksi «Pelin kehittäjä on säkki» (Marko 17.12.: «Otsikko voisi olla jopa, että Iskä on säkki tai
+# pelin kehittäjä on säkki.»). Videoon poltettu alun otsikko on edelleen «Lapsi on nopeampi kuin pelin kehittäjä».
 # PL06:n otsikko «Kun lapsi voittaa pelin kehittäjän» → «Rottamainen pelityyli vei voiton» (YouTube ja
 # sivu), koska se oli liian lähellä PP08:aa. Marko: «Jos otsikot ovat liian samanlaiset, niin sitten
 # kannattaa toista vähän muuttaa.» Uusi otsikko tulee Markon repliikistä «Sä oot kyl keksinyt rottamaisen
