@@ -152,7 +152,11 @@ KAYTA_OMAA_DOMAINIA = True
 KAUPPA = {
     'korttipeli': 'https://merkitysten.fi/tuote/pizza-love-korttipeli/',
     'lautapeli': 'https://merkitysten.fi/tuote/pizza-love-lautapeli/',
-    'molemmat': 'https://merkitysten.fi/tuote/pizza-love-bundle/',
+    # Bundle-tuote piilotettiin 26.11.2026 (korttipelin kantta ei voinut valita), ja 17.12.2026 sen
+    # sivu ohjataan kauppaan (301). «Molemmat pelit» vie siksi kaupan listaukseen, jossa asiakas
+    # valitsee kannen ja kori laskee toisesta pelistä −20 % (snippet 17). Marko 17.12.: «Suora
+    # pakettituote (bundle) poistettiin, koska siinä ei valintaa voinut tehdä.»
+    'molemmat': 'https://merkitysten.fi/shop/',
 }
 # Kielikohtaiset tuotesivut merkitysten.fi:ssä (Polylang for WooCommerce, 17.10.2026).
 # DE:llä ei ole omaa kauppaa, joten se käyttää EN-tuotesivuja.
@@ -160,10 +164,10 @@ KAUPPA_KIELI = {
     'fi': KAUPPA,
     'sv': {'korttipeli': 'https://merkitysten.fi/sv/tuote/pizza-love-familjeutgava-kortspel/',
            'lautapeli': 'https://merkitysten.fi/sv/tuote/pizza-love-bradspel/',
-           'molemmat': 'https://merkitysten.fi/sv/tuote/pizza-love-paket/'},
+           'molemmat': 'https://merkitysten.fi/sv/butik/'},
     'en': {'korttipeli': 'https://merkitysten.fi/en/tuote/pizza-love-card-game/',
            'lautapeli': 'https://merkitysten.fi/en/tuote/pizza-love-board-game/',
-           'molemmat': 'https://merkitysten.fi/en/tuote/pizza-love-both-games/'},
+           'molemmat': 'https://merkitysten.fi/en/shop/'},
 }
 # DE/NL/FR/ES: ei omaa kauppaa → EN-tuotesivut.
 for _k in ('de', 'nl', 'fr', 'es', 'sk'):
