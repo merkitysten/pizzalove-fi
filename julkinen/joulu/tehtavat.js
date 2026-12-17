@@ -6769,6 +6769,330 @@ TEHTAVAT.paristot = function (paikka, o, luukku, valmis, apu) {
   soitaLuukunOhje(luukku, apu);
 };
 
+/* ------------------------------ 18 · pizzanleikkuu robotin leikkurilla
+
+   P131 (17.12.2026): pizza ylhäältä puulaudalla, laudan reunassa 12
+   kultaista nastaa kuin kellotaulussa. Lapsi napauttaa nastaa, ja robotin
+   leikkuri leikkaa pizzan KESKIPISTEESTÄ nastan kohdalle. Uusi napautus
+   samaan nastaan poistaa leikkauksen. Kolme kierrosta, joka kierroksella
+   uusi pizza ja uusi apinaporukka: 2, 4 ja 3 apinaa.
+
+   ⚠️ TASAN = TASAVÄLEIN. N apinalle kelpaa N leikkausta, joiden välit ovat
+   kaikki 12 / N nastaa. Kolmella apinalla puolittaminen ei auta (P131):
+   12 ja 6 ja mikä tahansa kolmas antaa puolikkaan ja kaksi pienempää.
+
+   ⚠️ VÄÄRÄ JAKO EI SANO «VÄÄRIN» (P77 kohta 2). Apinat riitelevät
+   (`tehtava-18-riita`), ja pizzan ympärillä sakenee hetkeksi violetti savu.
+   Leikkaukset jäävät, ja lapsi poistaa itse sen, jonka haluaa.
+   ⚠️ Robotin sydäntä tehtävän kuvassa ei ole, joten sen välkähdystä ei
+   näytetä: Code ei piirrä robottia (P47).
+
+   ⚠️ PALAT OVAT PIZZAKUVAN RAJAUKSIA, EIVÄT PIIRROKSIA (P131, P47). Pala on
+   sama kuva leikattuna `clipPath`illa keskipisteestä pizzan mitattua
+   reunaa pitkin (`geometria.reuna`, 5 asteen välein), joten lauta ei tule
+   palan mukana. Leikkausviiva on lapsen työkalu kuten luukun 8 viiva, ei
+   kuvitusta.
+   📐 Mitattu 17.12. kuvasta `luukku-18-pizza.webp` (900 x 896): nastojen
+   keskipiste (448,3 · 445,1) on myös pizzan keskipiste, ja kuoren tumma
+   ääriviiva on 364–380 px:n päässä siitä. Nastojen kulmat poikkeavat 30
+   asteen kerrannaisista enintään 2,1 astetta. ⚠️ Ensimmäinen mittaus luki
+   kuoren VAALEUDESTA ja sai keskipisteeksi (440,6 · 432,0): varjon puolella
+   kuori on tumma, ja reunaviiva leikkasi kuoren läpi oikealla ja alhaalla.
+   Tumma ääriviiva on kuvan oma reuna joka puolella.
+
+   ⚠️ VALMIIT PIZZAT JÄÄVÄT RIVIIN (P131): kaksikon, nelikon ja kolmikon
+   palat samassa mittakaavassa vierekkäin, jotta b-osan «Teillä on isommat
+   palat!» näkyy lapselle: puolikas, neljännes ja kolmannes rinnakkain. */
+/* Rajausten tunnukset koko sivulle: valmis vuoro jää kuittaukseen
+   (`sailyta`), joten uusi avaus ei saa käyttää samoja tunnuksia. */
+var leikkaaTunnus = 0;
+TEHTAVAT.leikkaa = function (paikka, o, luukku, valmis, apu) {
+  var G = o.geometria || {};
+  var KL = G.leveys || 900, KK = G.korkeus || 896;
+  var KX = G.keski ? G.keski[0] : KL / 2, KY = G.keski ? G.keski[1] : KK / 2;
+  var NASTAT = G.nastat || [];
+  var N = NASTAT.length;
+  var REUNA = G.reuna || [];
+  var NK = G.nastaKoko || 130;
+  var KIERROKSET = o.kierrokset || [];
+  var V = o.vastaukset || {};
+  var S = o.sanat || {};
+  var KUVA = 'kuvat/' + (/\.webp$/.test(o.pizzakuva || '') ? o.pizzakuva : 'luukku-18-pizza.webp');
+  var PITO = 1500;            // 📐 sama pito kuin luukun 17 kierroksilla
+  var SAVU = 900;
+  var RAKO = 24;              // palojen väli lautasella, kuvapikseleinä
+
+  var leikattu = [];          // nastojen numerot (0 = kello 12) napautusjärjestyksessä
+  var kierros = 0;
+  var lukko = false;          // kierroksen vaihto kesken: napautukset odottavat
+  var ohi = false;
+  var palaute;
+
+  function pros(x, koko) { return (100 * x / koko) + '%'; }
+  function piste(aste, r) {
+    var a = aste * Math.PI / 180;
+    return [KX + r * Math.sin(a), KY - r * Math.cos(a)];
+  }
+  /* Nastan kulma keskipisteestä: 0 = ylös, myötäpäivään, asteina. */
+  function kulma(i) {
+    var p = NASTAT[i];
+    var a = Math.atan2(p[0] - KX, -(p[1] - KY)) * 180 / Math.PI;
+    return a < 0 ? a + 360 : a;
+  }
+  function sade(aste) {
+    if (!REUNA.length) return Math.min(KL, KK) * 0.42;
+    var askel = 360 / REUNA.length;
+    var a = ((aste % 360) + 360) % 360;
+    var i = Math.floor(a / askel), f = (a - i * askel) / askel;
+    return REUNA[i % REUNA.length] * (1 - f) + REUNA[(i + 1) % REUNA.length] * f;
+  }
+  /* Pala keskipisteestä kulmasta a1 kulmaan a2 (a2 > a1) pizzan omaa
+     reunaa pitkin. */
+  function palanPolku(a1, a2) {
+    var d = 'M' + KX + ' ' + KY;
+    var askelia = Math.max(2, Math.ceil((a2 - a1) / 2.5));
+    for (var k = 0; k <= askelia; k++) {
+      var a = a1 + (a2 - a1) * k / askelia;
+      var p = piste(a, sade(a));
+      d += ' L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    }
+    return d + ' Z';
+  }
+  function pizzakuva() {
+    var kuva = svg('image', { x: 0, y: 0, width: KL, height: KK });
+    kuva.setAttribute('href', KUVA);
+    kuva.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', KUVA);
+    return kuva;
+  }
+  function jarjestyksessa() {
+    return leikattu.slice().sort(function (a, b) { return a - b; });
+  }
+
+  /* ---- näyttö: apinaporukka. Valmiit rivit jäävät pieninä (P77). ---- */
+  var naytto = e('div', 'leikkuunaytto sailyta');
+  naytto.setAttribute('aria-live', 'polite');
+  paikka.appendChild(naytto);
+  function piirraNaytto() {
+    naytto.textContent = '';
+    KIERROKSET.forEach(function (k, i) {
+      if (i > kierros) return;
+      var jaettu = i < kierros || (i === kierros && ohi);
+      naytto.appendChild(e('div', 'leikkuunaytto__rivi'
+        + (jaettu ? ' leikkuunaytto__rivi--valmis' : ''), k.rivi || ''));
+    });
+  }
+
+  /* ---- lauta: pizzakuva, leikkausviivat ja nastat nappeina ----
+     Nastat ovat läpinäkyviä nappeja kuvan nastojen päällä, prosentteina
+     kuvan koosta, joten ne pysyvät nastojen kohdalla joka leveydellä. */
+  var lauta = e('div', 'leikkuulauta sailyta');
+  lauta.style.aspectRatio = KL + ' / ' + KK;
+  lauta.setAttribute('role', 'group');
+  lauta.setAttribute('aria-label', S.lauta || '');
+  var lava = svg('svg', { viewBox: '0 0 ' + KL + ' ' + KK, class: 'leikkuulauta__kuva',
+                          'aria-hidden': 'true', focusable: 'false' });
+  lava.appendChild(pizzakuva());
+  var viivat = svg('g', { class: 'leikkuulauta__viivat' });
+  lava.appendChild(viivat);
+  lauta.appendChild(lava);
+  /* Uuden pizzan tulo soi kerran: valmis vuoro siirtyy kuittaukseen
+     (`sailyta`), ja siirto käynnistäisi jääneen animaation uudelleen. */
+  lauta.addEventListener('animationend', function () {
+    lauta.classList.remove('leikkuulauta--uusi');
+  });
+  var napit = NASTAT.map(function (p, i) {
+    var n = e('button', 'leikkuulauta__nasta');
+    n.type = 'button';
+    n.setAttribute('data-nasta', String(i));
+    /* ⚠️ Reunanastan kosketusala pysyy kuvan sisällä (P76 kohta 1):
+       kello 3:n ja 9:n nastat ovat 40 px:n päässä kuvan reunasta, ja
+       keskitetty 130 px:n ala ylitti kortin 360 px:n ruudulla. */
+    n.style.left = pros(Math.max(0, Math.min(KL - NK, p[0] - NK / 2)), KL);
+    n.style.top = pros(Math.max(0, Math.min(KK - NK, p[1] - NK / 2)), KK);
+    n.style.width = pros(NK, KL);
+    n.style.height = pros(NK, KK);
+    n.addEventListener('click', function () { napauta(i); });
+    lauta.appendChild(n);
+    return n;
+  });
+  paikka.appendChild(lauta);
+
+  /* ---- valmiit pizzat lautasilla ---- */
+  var tehdyt = e('div', 'leikkuutehdyt sailyta');
+  tehdyt.setAttribute('aria-label', S.tehdyt || '');
+  paikka.appendChild(tehdyt);
+
+  palaute = palauteKentta(paikka);
+
+  function piirra() {
+    viivat.textContent = '';
+    leikattu.forEach(function (i) {
+      var p = NASTAT[i];
+      /* Tumma alle ja vaalea päälle: viiva erottuu sekä juustosta että
+         kuoresta. */
+      viivat.appendChild(svg('line', { x1: KX, y1: KY, x2: p[0], y2: p[1],
+                                       class: 'leikkuulauta__varjo' }));
+      viivat.appendChild(svg('line', { x1: KX, y1: KY, x2: p[0], y2: p[1],
+                                       class: 'leikkuulauta__viiva', 'data-nasta': String(i) }));
+    });
+    napit.forEach(function (n, i) {
+      var on = leikattu.indexOf(i) >= 0;
+      n.classList.toggle('leikkuulauta__nasta--leikattu', on);
+      n.setAttribute('aria-pressed', on ? 'true' : 'false');
+      n.setAttribute('aria-label', (S.nasta || '{K}').replace('{K}', String(i === 0 ? 12 : i))
+        + (on ? ', ' + (S.leikattu || '') : ''));
+    });
+  }
+
+  /* Tasavälein: jokainen väli on 12 / n nastaa. */
+  function tasan(n) {
+    if (leikattu.length !== n || !n || N % n) return false;
+    var s = jarjestyksessa(), vali = N / n;
+    for (var k = 0; k < s.length; k++) {
+      var seuraava = k + 1 < s.length ? s[k + 1] : s[0] + N;
+      if (seuraava - s[k] !== vali) return false;
+    }
+    return true;
+  }
+
+  function napauta(i) {
+    if (ohi || lukko) return;
+    var j = leikattu.indexOf(i);
+    if (j >= 0) leikattu.splice(j, 1);
+    else leikattu.push(i);
+    piirra();
+    arvioi();
+  }
+
+  /* ⚠️ VÄHEMMÄN LEIKKAUKSIA KUIN APINOITA EI ARVIOIDA. Lapsi leikkaa neljän
+     apinan pizzaa nasta kerrallaan, ja «paloja on liian vähän» jokaisen
+     välivaiheen jälkeen laskisi hänen puolestaan (sääntö 2). */
+  function arvioi() {
+    var k = KIERROKSET[kierros];
+    if (!k) return;
+    var n = k.apinoita;
+    if (leikattu.length < n) { kerro(palaute, V.alku || ''); return; }
+    if (leikattu.length > n) { kerro(palaute, V.liikaa || ''); return; }
+    if (tasan(n)) { kierrosValmis(); return; }
+    riita();
+  }
+
+  function riita() {
+    kerro(palaute, V.riita || '');
+    lauta.classList.remove('leikkuulauta--riita');
+    void lauta.offsetWidth;
+    lauta.classList.add('leikkuulauta--riita');
+    setTimeout(function () { lauta.classList.remove('leikkuulauta--riita'); }, SAVU);
+    soitaRiita();
+  }
+  /* ⚠️ RIITA EI OLE OHJE: `soitaSanat` eikä `soitaOhje`, jotta «Kuuntele
+     uudelleen» soittaa yhä ohjeen eikä apinoiden riitaa (sama syy kuin
+     luukun 11 robotin sanoissa). Puuttuva tiedosto on hiljaisuus (P36). */
+  function soitaRiita() {
+    if (!apu || !apu.soitaSanat || !luukku || !luukku.paiva) return;
+    var nro = Number(luukku.paiva);
+    apu.soitaSanat(['tehtava-' + (nro < 10 ? '0' : '') + nro + '-riita']);
+  }
+
+  /* Valmis pizza lautaselle: palat samasta kuvasta, raot väleissä. Jokainen
+     lautanen näyttää koko pizzan samassa mittakaavassa, joten puolikas,
+     neljännes ja kolmannes ovat verrattavissa. */
+  function lautanen(k) {
+    var s = jarjestyksessa().map(kulma);
+    var R = REUNA.length ? Math.max.apply(null, REUNA) : Math.min(KL, KK) * 0.42;
+    var M = R + RAKO + 6;
+    var l = e('div', 'leikkuutehdyt__lautanen');
+    l.setAttribute('data-paloja', String(s.length));
+    l.setAttribute('role', 'img');
+    l.setAttribute('aria-label', (S.lautanen || '{NIMI}').replace('{NIMI}', k.nimi || ''));
+    var piirros = svg('svg', { viewBox: (KX - M) + ' ' + (KY - M) + ' ' + (2 * M) + ' ' + (2 * M),
+                               'aria-hidden': 'true', focusable: 'false' });
+    s.forEach(function (a1, j) {
+      var a2 = j + 1 < s.length ? s[j + 1] : s[0] + 360;
+      var keski = (a1 + a2) / 2 * Math.PI / 180;
+      var tunnus = 'pl-leikkaa-' + (++leikkaaTunnus);
+      var defs = svg('defs', {});
+      var leikkuri = svg('clipPath', { id: tunnus });
+      leikkuri.appendChild(svg('path', { d: palanPolku(a1, a2) }));
+      defs.appendChild(leikkuri);
+      var g = svg('g', { class: 'leikkuutehdyt__pala',
+        transform: 'translate(' + (RAKO * Math.sin(keski)).toFixed(1) + ' '
+                   + (-RAKO * Math.cos(keski)).toFixed(1) + ')' });
+      g.appendChild(defs);
+      var kuva = pizzakuva();
+      kuva.setAttribute('clip-path', 'url(#' + tunnus + ')');
+      g.appendChild(kuva);
+      piirros.appendChild(g);
+    });
+    l.appendChild(piirros);
+    l.appendChild(e('span', 'leikkuutehdyt__nimi', k.nimi || ''));
+    return l;
+  }
+
+  function kierrosValmis() {
+    var k = KIERROKSET[kierros];
+    lukko = true;
+    tehdyt.appendChild(lautanen(k));
+    lauta.classList.add('leikkuulauta--valmis');
+    if (kierros >= KIERROKSET.length - 1) {
+      /* ⚠️ Ei tekstiä: b-osa sanoo heti perään, että jokainen porukka sai
+         pizzansa reilusti jaettuna (sama kuin luukussa 8). */
+      ohi = true;
+      piirraNaytto();
+      napit.forEach(function (n) { n.disabled = true; });
+      kerro(palaute, '', true);
+      lopeta(paikka, valmis);
+      return;
+    }
+    /* ⚠️ PITO ENNEN UUTTA PIZZAA, JA SEN AIKANA KOSKETUS ODOTTAA (sama kuin
+       luukussa 17). Lapsi näkee leikkauksensa ja lautasen ennen kuin
+       leikkaukset lähtevät. Kierrosääni soi heti: se kertoo seuraavan
+       porukan, ja uusi pizza tulee sen aikana. */
+    /* ⚠️ KIERROKSEN TEKSTI ON OHJE, EI REPLIIKKI: se kertoo seuraavan
+       porukan, ja sama ääni jää «Kuuntele uudelleen» -napin ohjeeksi.
+       Onnistumisen näyttävät vihreä rivi ja lautanen. (Iloisena se olisi
+       hahmon vastaus, jonka on jäätävä kuittaukseen, ja se katoaisi.) */
+    naytto.classList.add('leikkuunaytto--valmis');
+    kerro(palaute, (KIERROKSET[kierros + 1] || {}).teksti || '');
+    soitaKierros(kierros + 1);
+    setTimeout(uusiPizza, PITO);
+  }
+  /* ⚠️ Ajastin kutsuu NIMETTYÄ funktiota: P57:n lähdekoe lukee kutsun
+     jälkeiset 160 merkkiä, ja luokan nimi `--valmis` näyttäisi siltä kuin
+     ajastin päättäisi vuoron. */
+  function uusiPizza() {
+    if (ohi) return;
+    kierros += 1;
+    leikattu = [];
+    lukko = false;
+    naytto.classList.remove('leikkuunaytto--valmis');
+    lauta.classList.remove('leikkuulauta--valmis');
+    lauta.classList.remove('leikkuulauta--uusi');
+    void lauta.offsetWidth;
+    lauta.classList.add('leikkuulauta--uusi');
+    piirra();
+    piirraNaytto();
+  }
+
+  /* Kierrosääni `tehtava-18-kierros-N` soi, kun N:s kierros on valmis
+     (P131: ohje `tehtava-18-1` kertoo ensimmäisen, kierros-1 neljä apinaa
+     ja kierros-2 kolme). Se jää «Kuuntele uudelleen» -napin ohjeeksi.
+     ⛔ EI ILMOITETA OHJEEKSI NIMEÄ, JOTA EI OLE ÄÄNITETTY (sama sääntö kuin
+     luukuissa 11 ja 17). */
+  function soitaKierros(n) {
+    if (!apu || !apu.soitaOhje || !luukku || !luukku.paiva) return;
+    var nro = Number(luukku.paiva);
+    var nimi = 'tehtava-' + (nro < 10 ? '0' : '') + nro + '-kierros-' + n;
+    if (!apu.onkoAani) { apu.soitaOhje(nimi); return; }
+    apu.onkoAani(nimi).then(function (on) { if (on && !ohi) apu.soitaOhje(nimi); });
+  }
+
+  piirra();
+  piirraNaytto();
+  soitaLuukunOhje(luukku, apu);
+  kerro(palaute, V.alku || '');
+};
+
 /* ----------------------------------- 16 · revennyt resepti
 
    ⚠️ ODOTTAA LUUKKUA (P126, 16.12.2026): luukku 17 on nyt «Sammunut robotti»

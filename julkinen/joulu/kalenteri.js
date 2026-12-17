@@ -4059,7 +4059,14 @@ function koeAjo() {
           + 'katosiko lopputulos ajastimella ennen kuin lapsi ehti katsoa? '
           + '(P57 kohta 2)');
     vaite(vaakaMitattu, 'luukun 11 vaakaa ei mitattu kertaakaan');
-    vaite(avausMitattu, 'luukun 18 avaamista ei mitattu kertaakaan');
+    /* ⚠️ AVAUS ODOTTAA LUUKKUA (P131): luukku 18 on nyt pizzanleikkuu.
+       Vartija KÄÄNNETTIIN eikä poistettu, kuten reseptillä (P126). */
+    vaite(!kalenterissa('avaa') || avausMitattu,
+          'avaamista ei mitattu kertaakaan, vaikka se on kalenterissa');
+    vaite(kalenterissa('avaa') || !!window.TEHTAVAT.avaa,
+          'avaa-tehtävä hävisi sekä kalenterista että koodista');
+    vaite(!kalenterissa('leikkaa') || leikkaaMitattu,
+          'luukun 18 pizzanleikkuuta ei mitattu kertaakaan');
     vaite(uuniMitattu, 'luukun 12 venttiileitä ja uunia ei mitattu kertaakaan');
     vaite(ohjelmointiMitattu,
           'luukun 13 robotin ohjelmointia ei mitattu kertaakaan');
@@ -4960,6 +4967,7 @@ function koeAjo() {
   var valokuvaMitattu = false;
   var reseptiMitattu = false;
   var paristotMitattu = false;
+  var leikkaaMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -7774,6 +7782,205 @@ function koeAjo() {
         vaite(!!kortti17.querySelector('.nappi--lopeta'),
               'luukku ' + paiva + ': täysi virta ei tuonut lopetusnappia');
         nyky.paristoVaihe = 5;
+        tehty = true;
+      }
+      else { tehty = true; }
+    }
+    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .leikkuulauta')) {
+      /* ⚠️ LUUKKU 18 (P131): PIZZANLEIKKUU NASTOJEN KOHDALTA. Kävelijä tekee
+         sen, mitä lapsi tekee väärin: epätasaisen jaon, liikaa leikkauksia,
+         ja kolmella apinalla puolittamisen (12 ja 6 ja kolmas). Juuri niissä
+         sääntö «tasan = tasavälein» joko pitää tai ei.
+         ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN (2, 4 ja 3 apinaa), EIKÄ LUETTU
+         datasta: sama oppi kuin avaustehtävän ODOTUS-taulukossa. */
+      var data18 = null;
+      nyky.luukku.osat.forEach(function (x) { if (x.tehtava === 'leikkaa') data18 = x; });
+      var K18 = (data18 && data18.kierrokset) || [];
+      var V18 = (data18 && data18.vastaukset) || {};
+      var kortti18 = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+      var lauta18 = kortti18.querySelector('.leikkuulauta');
+      var nastat18 = Array.prototype.slice.call(lauta18.querySelectorAll('.leikkuulauta__nasta'));
+      var vaihe18 = nyky.leikkaaVaihe || 0;
+      var klik18 = function (i) {
+        nastat18[i].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      };
+      var viivat18 = function () {
+        return Array.prototype.slice.call(lauta18.querySelectorAll('.leikkuulauta__viiva'))
+          .map(function (v) { return v.getAttribute('data-nasta'); }).sort().join(',');
+      };
+      var lautaset18 = function () {
+        return Array.prototype.slice.call(kortti18.querySelectorAll('.leikkuutehdyt__lautanen'));
+      };
+      var rivit18 = function () {
+        return Array.prototype.slice.call(kortti18.querySelectorAll('.leikkuunaytto__rivi'));
+      };
+      var pal18 = function () { return (kortti18.querySelector('.palaute') || {}).textContent || ''; };
+      var eiVaarin18 = function (hetki) {
+        vaite(pal18().length > 3, 'luukku ' + paiva + ': ' + hetki + ' ei sano mitään');
+        vaite(!/väärin/i.test(pal18()),
+              'luukku ' + paiva + ': ' + hetki + ' sanoo «väärin»: ' + pal18());
+      };
+      /* Riitaääni on `soitaSanat`in jono eikä ohje (ks. tehtavat.js), joten se
+         mitataan sieppaamalla jono teon ajaksi, kuten luukun 9 kertoja. */
+      var riitaAanet18 = function (teko) {
+        var nimet = [], aOli = tila.aani, jOli = NorsuAani.jono;
+        tila.aani = true;
+        NorsuAani.jono = function (ns) { nimet = nimet.concat(ns || []); return Promise.resolve(true); };
+        try { teko(); }
+        finally { NorsuAani.jono = jOli; tila.aani = aOli; }
+        return nimet;
+      };
+      var aani18 = function (odotettu, hetki) {
+        if (!(ruudut && ruudut.osiot && ruudut.osiot.tehtava)) return;
+        vaite(ruudut.osiot.tehtava.ohjeNimi === odotettu,
+              'luukku ' + paiva + ': ' + hetki + ' ei soinut ('
+              + ruudut.osiot.tehtava.ohjeNimi + ', odotettiin ' + odotettu + ')');
+      };
+      var odotaKierros18 = function (seuraava) {
+        nyky.leikkaaVaihe = seuraava;
+        /* 🔴 OMA AJASTIN kuten luukussa 17: pito on 1,5 s. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 1800);
+      };
+
+      if (vaihe18 === 0) {
+        leikkaaMitattu = true;
+        vaite(nastat18.length === 12,
+              'luukku ' + paiva + ': nastoja ei ole kaksitoista (' + nastat18.length + ', P131)');
+        vaite(K18.map(function (k) { return k.apinoita; }).join(',') === '2,4,3',
+              'luukku ' + paiva + ': apinaporukat eivät ole 2, 4 ja 3 ('
+              + K18.map(function (k) { return k.apinoita; }).join(',') + ', P131)');
+        var r0_18 = rivit18();
+        vaite(r0_18.length === 1 && K18[0] && r0_18[0].textContent === K18[0].rivi,
+              'luukku ' + paiva + ': näyttö ei kerro ensimmäistä porukkaa ('
+              + r0_18.map(function (r) { return r.textContent; }).join(' | ') + ')');
+        vaite(viivat18() === '' && lautaset18().length === 0,
+              'luukku ' + paiva + ': pizza on leikattu ennen yhtään napautusta');
+        /* P76: lauta kortin sisällä. P62 kohta 9: nastan kosketusala. */
+        var lr18 = lauta18.getBoundingClientRect(), kr18 = kortti18.getBoundingClientRect();
+        vaite(lr18.left >= kr18.left - 1 && lr18.right <= kr18.right + 1 && lr18.width > 200,
+              'luukku ' + paiva + ': lauta ei mahdu korttiin (' + Math.round(lr18.left) + '–'
+              + Math.round(lr18.right) + ' vs. ' + Math.round(kr18.left) + '–' + Math.round(kr18.right) + ')');
+        var kapein18 = Math.min.apply(null, nastat18.map(function (n) {
+          var r = n.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+        vaite(kapein18 >= 36,
+              'luukku ' + paiva + ': nastan kosketusala on vain ' + Math.round(kapein18) + ' px');
+        /* Nasta kello 12 on ylhäällä ja kello 6 alhaalla: napit ovat kuvan
+           nastojen kohdalla eivätkä esimerkiksi peilikuvana. */
+        var n0 = nastat18[0].getBoundingClientRect(), n6 = nastat18[6].getBoundingClientRect();
+        var n3 = nastat18[3].getBoundingClientRect();
+        vaite(n0.bottom < lr18.top + lr18.height * 0.25 && n6.top > lr18.top + lr18.height * 0.75
+              && n3.left > lr18.left + lr18.width * 0.75,
+              'luukku ' + paiva + ': nastat eivät ole kellotaulun paikoilla');
+        /* Napautus leikkaa, uusi napautus samaan nastaan poistaa (P131). */
+        klik18(0);
+        vaite(viivat18() === '0' && nastat18[0].getAttribute('aria-pressed') === 'true',
+              'luukku ' + paiva + ': napautus ei leikannut (' + viivat18() + ')');
+        klik18(0);
+        vaite(viivat18() === '',
+              'luukku ' + paiva + ': uusi napautus ei poistanut leikkausta (' + viivat18() + ')');
+        /* EPÄTASAINEN JAKO: kello 12 ja 5. Apinat riitelevät, eikä kierros
+           valmistu. */
+        klik18(0);
+        var riita18 = riitaAanet18(function () { klik18(5); });
+        vaite(lautaset18().length === 0 && rivit18().length === 1,
+              'luukku ' + paiva + ': epätasainen jako (12 ja 5) kelpasi (P131)');
+        vaite(lauta18.classList.contains('leikkuulauta--riita'),
+              'luukku ' + paiva + ': epätasainen jako ei sakeuta savua (P131)');
+        vaite(V18.riita && pal18() === V18.riita,
+              'luukku ' + paiva + ': apinat eivät riitele epätasaisesta jaosta (' + pal18() + ')');
+        vaite(riita18.indexOf('tehtava-' + nro(paiva) + '-riita') >= 0,
+              'luukku ' + paiva + ': riitaääni ei soinut (' + riita18.join(',') + ', P131)');
+        eiVaarin18('epätasainen jako');
+        /* LIIKAA: kolmas leikkaus kahdelle apinalle. */
+        klik18(7);
+        vaite(lautaset18().length === 0 && V18.liikaa && pal18() === V18.liikaa,
+              'luukku ' + paiva + ': kolme leikkausta kahdelle apinalle ei kertonut, '
+              + 'että paloja on liikaa (' + pal18() + ')');
+        klik18(7);
+        klik18(5);
+        vaite(viivat18() === '0',
+              'luukku ' + paiva + ': leikkaukset eivät lähteneet pois (' + viivat18() + ')');
+        nyky.leikkaaVaihe = 1;
+        tehty = true;
+      }
+      else if (vaihe18 === 1) {
+        aani18('tehtava-' + nro(paiva) + '-1', 'tehtävän ohjeääni');
+        klik18(6);                         // 12 ja 6: puolikkaat
+        var l1_18 = lautaset18();
+        vaite(l1_18.length === 1 && l1_18[0].getAttribute('data-paloja') === '2',
+              'luukku ' + paiva + ': 12 ja 6 ei jakanut pizzaa kahdelle (P131)');
+        vaite(!!kortti18.querySelector('.leikkuunaytto--valmis')
+              && K18[1] && pal18() === K18[1].teksti,
+              'luukku ' + paiva + ': ensimmäinen kierros ei valmistunut tai seuraavaa '
+              + 'porukkaa ei kerrottu (' + pal18() + ')');
+        /* Pidon aikana kosketus odottaa. */
+        klik18(1);
+        vaite(viivat18() === '0,6',
+              'luukku ' + paiva + ': nasta leikkasi kierroksen vaihdon aikana (' + viivat18() + ')');
+        odotaKierros18(2);
+        return;
+      }
+      else if (vaihe18 === 2) {
+        aani18('tehtava-' + nro(paiva) + '-kierros-1', 'ensimmäisen kierroksen ääni');
+        var r2_18 = rivit18();
+        vaite(r2_18.length === 2 && r2_18[0].classList.contains('leikkuunaytto__rivi--valmis')
+              && K18[1] && r2_18[1].textContent === K18[1].rivi,
+              'luukku ' + paiva + ': näyttö ei siirtynyt toiseen porukkaan ('
+              + r2_18.map(function (r) { return r.textContent; }).join(' | ') + ')');
+        vaite(viivat18() === '',
+              'luukku ' + paiva + ': uuteen pizzaan jäi edellisen leikkauksia (' + viivat18() + ')');
+        vaite(lautaset18().length === 1,
+              'luukku ' + paiva + ': ensimmäinen pizza katosi lautaselta (P77, P131)');
+        /* Neljä apinaa: kolme leikkausta ei vielä arvioi mitään (sääntö 2). */
+        klik18(0); klik18(3); klik18(6);
+        vaite(lautaset18().length === 1 && !lauta18.classList.contains('leikkuulauta--riita'),
+              'luukku ' + paiva + ': kolme leikkausta neljälle apinalle arvioitiin');
+        klik18(9);
+        var l2_18 = lautaset18();
+        vaite(l2_18.length === 2 && l2_18[1].getAttribute('data-paloja') === '4',
+              'luukku ' + paiva + ': 12, 3, 6 ja 9 ei jakanut pizzaa neljälle (P131)');
+        odotaKierros18(3);
+        return;
+      }
+      else if (vaihe18 === 3) {
+        aani18('tehtava-' + nro(paiva) + '-kierros-2', 'toisen kierroksen ääni');
+        /* KOLME APINAA: puolittaminen ei auta (P131). */
+        klik18(0); klik18(6); klik18(3);
+        vaite(lautaset18().length === 2 && pal18() === V18.riita,
+              'luukku ' + paiva + ': kolmelle apinalle kelpasi 12, 3 ja 6 (P131)');
+        klik18(3); klik18(6);
+        klik18(4); klik18(8);
+        var l3_18 = lautaset18();
+        vaite(l3_18.length === 3 && l3_18.map(function (l) {
+                return l.getAttribute('data-paloja'); }).join(',') === '2,4,3',
+              'luukku ' + paiva + ': valmiit pizzat eivät ole rinnakkain (2, 4 ja 3 palaa, P131)');
+        /* RINNAKKAIN = SAMALLA RIVILLÄ: puolikas, neljännes ja kolmannes
+           vierekkäin. 📐 375 px:n ruudulla kolmas putosi omalle rivilleen. */
+        var ylat18 = l3_18.map(function (l) { return Math.round(l.getBoundingClientRect().top); });
+        vaite(ylat18.length === 3 && ylat18[0] === ylat18[1] && ylat18[1] === ylat18[2],
+              'luukku ' + paiva + ': valmiit pizzat eivät ole samalla rivillä (' + ylat18.join(', ') + ', P131)');
+        /* ⚠️ PALAT OVAT KUVAN RAJAUKSIA (P47, P131): lautasella on vain
+           pizzakuvia, jokainen rajattuna omalla polullaan. */
+        var palat18 = Array.prototype.slice.call(kortti18.querySelectorAll('.leikkuutehdyt__pala'));
+        var kuvina18 = palat18.filter(function (g) {
+          var im = g.querySelector('image');
+          return im && /luukku-18-pizza\.webp$/.test(im.getAttribute('href') || '')
+            && /^url\(#/.test(im.getAttribute('clip-path') || '');
+        });
+        vaite(palat18.length === 9 && kuvina18.length === 9,
+              'luukku ' + paiva + ': lautasten palat eivät ole pizzakuvan rajauksia ('
+              + kuvina18.length + '/' + palat18.length + ')');
+        vaite(!kortti18.querySelector('.leikkuutehdyt path:not(clipPath path), .leikkuutehdyt circle'),
+              'luukku ' + paiva + ': lautasella on koodilla piirrettyä grafiikkaa (P47)');
+        var r3_18 = rivit18();
+        vaite(r3_18.length === 3 && r3_18.every(function (r) {
+                return r.classList.contains('leikkuunaytto__rivi--valmis'); }),
+              'luukku ' + paiva + ': näytöllä ei ole kolmea valmista riviä (P77)');
+        vaite(nastat18.every(function (n) { return n.disabled; }),
+              'luukku ' + paiva + ': nastat jäivät painettaviksi valmiin työn jälkeen');
+        vaite(!!kortti18.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': kolmas pizza ei tuonut lopetusnappia');
+        nyky.leikkaaVaihe = 4;
         tehty = true;
       }
       else { tehty = true; }

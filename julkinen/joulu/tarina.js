@@ -1490,53 +1490,198 @@ window.TARINA = {
   },
   {
    "paiva": 18,
-   "otsikko": "Kuka sanoi, että joulu on peruttu?",
+   "otsikko": "Violetti sydän",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-18.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-18-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Basso oli valvonut puoleen yöhön laskemassa toivepizzoja. Kahden täytteen pizzoja oli neljäkymmentäviisi erilaista, ja se oli vasta alkua.</p><p>Kun Basso, Poksi ja Pahvi palasivat tehtaan suureen saliin, kaikki hiljenivät.</p><p>– PAHVI! joku huusi.</p><p>Eräs apina piiloutui jauhosäkkiin, josta pilkisti enää häntä.</p><p>Toinen veti pizzalaatikon päähänsä.</p><p>Basso nousi pöydälle ja kertoi, mitä he olivat saaneet selville.</p><p>Pahvi ei ollutkaan tehtaan vihollinen.</p><p>Se oli yksi tehtaan perustajista.</p><p>Tehtaan kokki nosti arasti kätensä.</p><p>– Minä kirjoitin sen kyltin. Olen tehnyt joulupizzan joka vuosi reseptin mukaan. Kun resepti katosi, en tiennyt, miten joulupizza tehdään ilman sitä.</p><p>– Mutta kuka sanoi, että koko joulu on peruttu? Basso kysyi.</p><p>Kaikki katsoivat toisiaan.</p><p>– Minä kuulin sen Lootalta, sanoi yksi apina.</p><p>– Minä kuulin sen Kanneltä, sanoi Loota.</p><p>Kaikki katsoivat Kantta.</p><p>– Minä vain kysyin, Kansi sanoi pienellä äänellä.</p><p>Poksi vilkaisi Bassoa.</p><p>– Huhuista ei voi laskea kummituksia. Eikä jouluja.</p><p>Pahvi ojensi kokille joulupizzan reseptin.</p><p>Kokki luki sen kahteen kertaan.</p><p>– Tässä ei lue yhtäkään täytettä.</p><p>– Ei luekaan, Pahvi sanoi. – Täytteet saat tietää, kun kysyt.</p><p>Kokki mietti hetken. Sitten hän nosti hattuaan.</p><p>– Toiveen mukaan! hän sanoi ja lähti kyselemään.</p><p>– Meidän täytyy saada yhteinen pizzalinjasto jälleen toimimaan, Basso sanoi.</p><p>Ensimmäiseksi piti avata täytevarastot.</p><p>Kymmenestä täytesäkistä kolme oli jo avattu. Kaksi apinaa suostui avaamaan omat säkkinsä.</p><p>Kuinka monta säkkiä oli vielä lukossa?</p>"
+     "html": "<p>Aamulla P1-ZZ4 kipitti Basson ja Poksin perässä tehdashalliin. Sen sydänvalo hehkui, ja viikset sojottivat ylpeinä.</p><p>Hallissa oli kylmää ja hämärää. Apinat istuivat pöytien ääressä ja tuijottivat tyhjiä lautasiaan. Violetti savu kiemurteli lattian rajassa.</p><p>Kokkiapina huomasi robotin ensimmäisenä.</p><p>– Robotti! Se toimii taas!</p><p>Apinat kerääntyivät ympärille.</p><p>– Robotti osaa jakaa pizzat. Jaa minulle ensin!</p><p>– Ei kun minulle! Ja isompi pala!</p><p>– JAKAMINEN… KÄYNNISTYY.</p><p>Robotin kädestä kääntyi esiin pieni pyörivä pizzaleikkuri. Liukuhihnalta liukui ensimmäinen pizza, ja sen luokse juoksi kaksi apinaa.</p><p>– MONEENKO OSAAN?</p><p>– Kahdelle apinalle, Poksi mietti. – Mutta niin, että kumpikin saa yhtä paljon.</p>"
     },
     {
-     "tyyli": "sakki",
-     "ohje": "Avaa loput lukot.",
-     "montaKaikki": 10,
-     "tarve": 10,
-     "aukiAlussa": [
-      0,
-      3,
-      6
+     "ohje": "Leikkaa pizza niin, että jokainen apina saa yhtä ison palan.",
+     "pizzakuva": "luukku-18-pizza.webp",
+     "geometria": {
+      "leveys": 900,
+      "korkeus": 896,
+      "keski": [
+       448.3,
+       445.1
+      ],
+      "nastaKoko": 130,
+      "nastat": [
+       [
+        449.7,
+        40.4
+       ],
+       [
+        657.7,
+        102.5
+       ],
+       [
+        800.3,
+        254.1
+       ],
+       [
+        854.1,
+        445.7
+       ],
+       [
+        801.7,
+        635.3
+       ],
+       [
+        655.4,
+        789.2
+       ],
+       [
+        449.4,
+        846.9
+       ],
+       [
+        240.7,
+        789.4
+       ],
+       [
+        92.7,
+        635.1
+       ],
+       [
+        40.4,
+        446.1
+       ],
+       [
+        96.3,
+        254.1
+       ],
+       [
+        241.7,
+        102.5
+       ]
+      ],
+      "reuna": [
+       378,
+       378,
+       376,
+       376,
+       372,
+       372,
+       371,
+       370,
+       370,
+       369,
+       369,
+       370,
+       370,
+       370,
+       368,
+       369,
+       370,
+       372,
+       374,
+       375,
+       376,
+       376,
+       376,
+       374,
+       374,
+       374,
+       375,
+       375,
+       374,
+       374,
+       375,
+       376,
+       378,
+       378,
+       378,
+       378,
+       380,
+       380,
+       381,
+       382,
+       382,
+       381,
+       380,
+       381,
+       382,
+       380,
+       379,
+       377,
+       378,
+       378,
+       380,
+       382,
+       380,
+       380,
+       381,
+       382,
+       380,
+       380,
+       376,
+       376,
+       374,
+       374,
+       374,
+       374,
+       376,
+       376,
+       374,
+       373,
+       375,
+       376,
+       376,
+       378
+      ]
+     },
+     "kierrokset": [
+      {
+       "apinoita": 2,
+       "nimi": "Kaksikko",
+       "rivi": "Kaksi apinaa"
+      },
+      {
+       "apinoita": 4,
+       "nimi": "Nelikko",
+       "rivi": "Neljä apinaa",
+       "teksti": "Nyt tulee uusi pizza ja neljä nälkäistä apinaa."
+      },
+      {
+       "apinoita": 3,
+       "nimi": "Kolmikko",
+       "rivi": "Kolme apinaa",
+       "teksti": "Ja vielä yksi pizza. Nälkäisiä apinoita on kolme."
+      }
      ],
-     "itsestaan": [
-      1,
-      8
-     ],
-     "itseViive": 900,
-     "itseVali": 800,
-     "runkokuva": "door_18_sakki",
-     "aukikuva": "door_18_sakki_auki",
      "sanat": {
-      "kiinni": "Täytesäkki, lukossa",
-      "auki": "Täytesäkki, auki"
+      "lauta": "Pizza laudalla, reunassa nastat kuin kellotaulussa",
+      "nasta": "Nasta kello {K}",
+      "leikattu": "leikattu",
+      "tehdyt": "Jaetut pizzat",
+      "lautanen": "{NIMI}: pizza leikattuna",
+      "tulossa": "kuva tulossa"
      },
      "vastaukset": {
-      "alku": "Napauta lukkoa, niin säkki avautuu.",
-      "kesken": "",
-      "valmis": ""
+      "alku": "Napauta nastaa, niin robotti leikkaa pizzan keskeltä nastaan asti. Uusi napautus samaan nastaan poistaa leikkauksen.",
+      "riita": "Apina: «Siis ei käy! Mun pala on pienempi!»",
+      "liikaa": "Nyt paloja on enemmän kuin apinoita."
      },
-     "kuittaus": "Avasit täytesäkit.",
-     "kuittausApu": "Apinat avasivat täytesäkit.",
-     "tehtava": "avaa",
+     "kuittaus": "Leikkasit jokaiselle porukalle yhtä isot palat.",
+     "kuittausApu": "Robotti leikkasi palat.",
+     "tehtava": "leikkaa",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Vähitellen myös muut suostuivat luopumaan lukoistaan.</p><p>NAKS!</p><p>NAKS!</p><p>NAKS!</p><p>NAKS!</p><p>Yksi apina yritti vielä piilottaa avaimensa.</p><p>Mutta huomattuaan muiden valmistavan yhdessä herkullista pizzaa se muutti mielensä.</p><p>Viimeinenkin lukko aukesi.</p><p>Tehtaan putkissa kulki kultainen valonvälähdys.</p><p>P1-ZZ4 tarkasteli mittareitaan.</p><p>– VAROITUS. EPÄTAVALLISTA LÄMPÖTILAN NOUSUA.</p><p>– Ei se ole varoitus, Poksi nauroi.</p><p>– Se on hyvä uutinen!</p>"
+     "html": "<p>Hetken kaikki olivat tyytyväisiä. Jokainen porukka oli saanut oman pizzansa reilusti jaettuna.</p><p>Sitten nelikon pöydästä yksi apina kurkisti viereiseen pöytään.</p><p>– Hei! Teillä on isommat palat!</p><p>– No meitä on vain kaksi. Tietysti meillä on isommat!</p><p>– Entä me? Onko meidän pala isompi vai pienempi kuin teidän?</p><p>Kokkiapina nosti oman palansa valoa vasten ja mittaili sitä silmällä.</p><p>– Robotti, laske, kuka sai eniten!</p><p>– JOKAINEN… SAI… OMASTA PIZZASTAAN… YHTÄ…</p><p>Mutta apinat eivät kuunnelleet. Joka huudolla robotin sydänvalo välkkyi, ja savu kiemurteli korkeammalle.</p><p>– RRRT… YLIKUORMA… RRRT…</p><p>– Lopettakaa! Te rikotte sen! Basso huusi.</p><p>P1-ZZ4 nytkähti, ja sen sydämestä välähti kuva: jotain vihreää ja korkeaa, täynnä pieniä valoja. Sitten kuva katosi.</p><p>– Näitkö sinäkin? Poksi kuiskasi.</p><p>Basso nyökkäsi.</p><p>Silloin P1-ZZ4:n sydän leimahti violetiksi. Sen sisällä kiemurteli savua, aivan kuin hallin lattialla, ja hetken jopa robotin silmätkin hehkuivat violetteina.</p><p>Ylhäältä kuului NARSK ja sitten raapaisu, kuin joku olisi vetänyt seinään uuden viivan.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Rikkooko apinat robotin?</p><p>Menikö jako tasan?</p><p>Muuttuuko kaikki violetiksi?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

@@ -50,7 +50,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 10 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
-| `14px` | 6 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
+| `14px` | 7 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
 | `15px` | 13 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
@@ -70,7 +70,8 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `clamp(22px,7vw,30px)` | 1 | `.imurit__lasku` |
 | `clamp(29px, 9vw, 39px)` | 1 | `.vaakanaytto` |
 | `clamp(26px, 8vw, 36px)` | 1 | `.paristonaytto__rivi` |
-| `clamp(15px, 4.4vw, 19px)` | 1 | `.paristonaytto__rivi--valmis` |
+| `clamp(15px, 4.4vw, 19px)` | 2 | `.paristonaytto__rivi--valmis`, `.leikkuunaytto__rivi--valmis` |
+| `clamp(22px, 7vw, 32px)` | 1 | `.leikkuunaytto__rivi` |
 
 ## 3 · Napit ja kytkimet
 

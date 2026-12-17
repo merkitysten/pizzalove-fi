@@ -993,35 +993,176 @@
     ],
     "18": [
       {
-        "laji": "avaa",
-        "tyyli": "sakki",
-        "ohje": "Avaa loput lukot.",
-        "montaKaikki": 10,
-        "tarve": 10,
-        "aukiAlussa": [
-          0,
-          3,
-          6
+        "laji": "leikkaa",
+        "ohje": "Leikkaa pizza niin, että jokainen apina saa yhtä ison palan.",
+        "pizzakuva": "luukku-18-pizza.webp",
+        "geometria": {
+          "leveys": 900,
+          "korkeus": 896,
+          "keski": [
+            448.3,
+            445.1
+          ],
+          "nastaKoko": 130,
+          "nastat": [
+            [
+              449.7,
+              40.4
+            ],
+            [
+              657.7,
+              102.5
+            ],
+            [
+              800.3,
+              254.1
+            ],
+            [
+              854.1,
+              445.7
+            ],
+            [
+              801.7,
+              635.3
+            ],
+            [
+              655.4,
+              789.2
+            ],
+            [
+              449.4,
+              846.9
+            ],
+            [
+              240.7,
+              789.4
+            ],
+            [
+              92.7,
+              635.1
+            ],
+            [
+              40.4,
+              446.1
+            ],
+            [
+              96.3,
+              254.1
+            ],
+            [
+              241.7,
+              102.5
+            ]
+          ],
+          "reuna": [
+            378,
+            378,
+            376,
+            376,
+            372,
+            372,
+            371,
+            370,
+            370,
+            369,
+            369,
+            370,
+            370,
+            370,
+            368,
+            369,
+            370,
+            372,
+            374,
+            375,
+            376,
+            376,
+            376,
+            374,
+            374,
+            374,
+            375,
+            375,
+            374,
+            374,
+            375,
+            376,
+            378,
+            378,
+            378,
+            378,
+            380,
+            380,
+            381,
+            382,
+            382,
+            381,
+            380,
+            381,
+            382,
+            380,
+            379,
+            377,
+            378,
+            378,
+            380,
+            382,
+            380,
+            380,
+            381,
+            382,
+            380,
+            380,
+            376,
+            376,
+            374,
+            374,
+            374,
+            374,
+            376,
+            376,
+            374,
+            373,
+            375,
+            376,
+            376,
+            378
+          ]
+        },
+        "kierrokset": [
+          {
+            "apinoita": 2,
+            "nimi": "Kaksikko",
+            "rivi": "Kaksi apinaa"
+          },
+          {
+            "apinoita": 4,
+            "nimi": "Nelikko",
+            "rivi": "Neljä apinaa",
+            "teksti": "Nyt tulee uusi pizza ja neljä nälkäistä apinaa."
+          },
+          {
+            "apinoita": 3,
+            "nimi": "Kolmikko",
+            "rivi": "Kolme apinaa",
+            "teksti": "Ja vielä yksi pizza. Nälkäisiä apinoita on kolme."
+          }
         ],
-        "itsestaan": [
-          1,
-          8
-        ],
-        "itseViive": 900,
-        "itseVali": 800,
-        "runkokuva": "door_18_sakki",
-        "aukikuva": "door_18_sakki_auki",
         "sanat": {
-          "kiinni": "Täytesäkki, lukossa",
-          "auki": "Täytesäkki, auki"
+          "lauta": "Pizza laudalla, reunassa nastat kuin kellotaulussa",
+          "nasta": "Nasta kello {K}",
+          "leikattu": "leikattu",
+          "tehdyt": "Jaetut pizzat",
+          "lautanen": "{NIMI}: pizza leikattuna",
+          "tulossa": "kuva tulossa"
         },
         "vastaukset": {
-          "alku": "Napauta lukkoa, niin säkki avautuu.",
-          "kesken": "",
-          "valmis": ""
+          "alku": "Napauta nastaa, niin robotti leikkaa pizzan keskeltä nastaan asti. Uusi napautus samaan nastaan poistaa leikkauksen.",
+          "riita": "Apina: «Siis ei käy! Mun pala on pienempi!»",
+          "liikaa": "Nyt paloja on enemmän kuin apinoita."
         },
-        "kuittaus": "Avasit täytesäkit.",
-        "kuittausApu": "Apinat avasivat täytesäkit."
+        "kuittaus": "Leikkasit jokaiselle porukalle yhtä isot palat.",
+        "kuittausApu": "Robotti leikkasi palat."
       }
     ],
     "19": [

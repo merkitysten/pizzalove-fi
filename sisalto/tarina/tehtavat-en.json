@@ -1025,35 +1025,83 @@
    "en": ""
   },
   "luukut.18.0.ohje": {
-   "fi": "Avaa loput lukot.",
+   "fi": "Leikkaa pizza niin, että jokainen apina saa yhtä ison palan.",
    "en": ""
   },
-  "luukut.18.0.sanat.kiinni": {
-   "fi": "Täytesäkki, lukossa",
+  "luukut.18.0.kierrokset.0.nimi": {
+   "fi": "Kaksikko",
    "en": ""
   },
-  "luukut.18.0.sanat.auki": {
-   "fi": "Täytesäkki, auki",
+  "luukut.18.0.kierrokset.0.rivi": {
+   "fi": "Kaksi apinaa",
+   "en": ""
+  },
+  "luukut.18.0.kierrokset.1.nimi": {
+   "fi": "Nelikko",
+   "en": ""
+  },
+  "luukut.18.0.kierrokset.1.rivi": {
+   "fi": "Neljä apinaa",
+   "en": ""
+  },
+  "luukut.18.0.kierrokset.1.teksti": {
+   "fi": "Nyt tulee uusi pizza ja neljä nälkäistä apinaa.",
+   "en": ""
+  },
+  "luukut.18.0.kierrokset.2.nimi": {
+   "fi": "Kolmikko",
+   "en": ""
+  },
+  "luukut.18.0.kierrokset.2.rivi": {
+   "fi": "Kolme apinaa",
+   "en": ""
+  },
+  "luukut.18.0.kierrokset.2.teksti": {
+   "fi": "Ja vielä yksi pizza. Nälkäisiä apinoita on kolme.",
+   "en": ""
+  },
+  "luukut.18.0.sanat.lauta": {
+   "fi": "Pizza laudalla, reunassa nastat kuin kellotaulussa",
+   "en": ""
+  },
+  "luukut.18.0.sanat.nasta": {
+   "fi": "Nasta kello {K}",
+   "en": ""
+  },
+  "luukut.18.0.sanat.leikattu": {
+   "fi": "leikattu",
+   "en": ""
+  },
+  "luukut.18.0.sanat.tehdyt": {
+   "fi": "Jaetut pizzat",
+   "en": ""
+  },
+  "luukut.18.0.sanat.lautanen": {
+   "fi": "{NIMI}: pizza leikattuna",
+   "en": ""
+  },
+  "luukut.18.0.sanat.tulossa": {
+   "fi": "kuva tulossa",
    "en": ""
   },
   "luukut.18.0.vastaukset.alku": {
-   "fi": "Napauta lukkoa, niin säkki avautuu.",
+   "fi": "Napauta nastaa, niin robotti leikkaa pizzan keskeltä nastaan asti. Uusi napautus samaan nastaan poistaa leikkauksen.",
    "en": ""
   },
-  "luukut.18.0.vastaukset.kesken": {
-   "fi": "",
+  "luukut.18.0.vastaukset.riita": {
+   "fi": "Apina: «Siis ei käy! Mun pala on pienempi!»",
    "en": ""
   },
-  "luukut.18.0.vastaukset.valmis": {
-   "fi": "",
+  "luukut.18.0.vastaukset.liikaa": {
+   "fi": "Nyt paloja on enemmän kuin apinoita.",
    "en": ""
   },
   "luukut.18.0.kuittaus": {
-   "fi": "Avasit täytesäkit.",
+   "fi": "Leikkasit jokaiselle porukalle yhtä isot palat.",
    "en": ""
   },
   "luukut.18.0.kuittausApu": {
-   "fi": "Apinat avasivat täytesäkit.",
+   "fi": "Robotti leikkasi palat.",
    "en": ""
   },
   "luukut.19.0.ohje": {

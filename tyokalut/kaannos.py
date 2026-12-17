@@ -82,6 +82,10 @@ TEKSTI = {
     # Luukku 12 (P95): Poksin apu kolmannen epaonnistuneen yrityksen
     # jalkeen. Nakyy ruudulla hahmon repliikkina ja kuuluu aanena.
     'apuTeksti',
+    # Luukku 18 (P131): pizzanleikkuun nayton rivi «Kaksi apinaa».
+    # Tarkistettu kalenterista 17.12.: nakyy isona tekstina laudan
+    # ylapuolella, ja valmiit rivit jaavat pienina.
+    'rivi',
 }
 
 EI = {

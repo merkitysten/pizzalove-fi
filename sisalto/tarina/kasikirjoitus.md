@@ -1156,91 +1156,73 @@ Miksi aina jossain lähellä narahtaa?
 
 *Tunnetila: helpotus, rohkeus, yhteenkuuluvuus ja kasvava ilo.*
 
-## 18. joulukuuta – Kuka sanoi, että joulu on peruttu?
+## 18. joulukuuta – Violetti sydän
 
-Basso oli valvonut puoleen yöhön laskemassa toivepizzoja. Kahden täytteen pizzoja oli neljäkymmentäviisi erilaista, ja se oli vasta alkua.
+Aamulla P1-ZZ4 kipitti Basson ja Poksin perässä tehdashalliin. Sen sydänvalo hehkui, ja viikset sojottivat ylpeinä.
 
-Kun Basso, Poksi ja Pahvi palasivat tehtaan suureen saliin, kaikki hiljenivät.
+Hallissa oli kylmää ja hämärää. Apinat istuivat pöytien ääressä ja tuijottivat tyhjiä lautasiaan. Violetti savu kiemurteli lattian rajassa.
 
-– PAHVI! joku huusi.
+Kokkiapina huomasi robotin ensimmäisenä.
 
-Eräs apina piiloutui jauhosäkkiin, josta pilkisti enää häntä.
+– Robotti! Se toimii taas!
 
-Toinen veti pizzalaatikon päähänsä.
+Apinat kerääntyivät ympärille.
 
-Basso nousi pöydälle ja kertoi, mitä he olivat saaneet selville.
+– Robotti osaa jakaa pizzat. Jaa minulle ensin!
 
-Pahvi ei ollutkaan tehtaan vihollinen.
+– Ei kun minulle! Ja isompi pala!
 
-Se oli yksi tehtaan perustajista.
+– JAKAMINEN… KÄYNNISTYY.
 
-Tehtaan kokki nosti arasti kätensä.
+Robotin kädestä kääntyi esiin pieni pyörivä pizzaleikkuri. Liukuhihnalta liukui ensimmäinen pizza, ja sen luokse juoksi kaksi apinaa.
 
-– Minä kirjoitin sen kyltin. Olen tehnyt joulupizzan joka vuosi reseptin mukaan. Kun resepti katosi, en tiennyt, miten joulupizza tehdään ilman sitä.
+– MONEENKO OSAAN?
 
-– Mutta kuka sanoi, että koko joulu on peruttu? Basso kysyi.
+– Kahdelle apinalle, Poksi mietti. – Mutta niin, että kumpikin saa yhtä paljon.
 
-Kaikki katsoivat toisiaan.
+[[LAPSEN VUORO: Lapsi leikkaa pizzat robotin leikkurilla. Pizzan reunassa on 12 nastaa kuin kellotaulussa, ja napautus leikkaa pizzan keskeltä nastan kohdalle. Kolme kierrosta, joka kierroksella uusi pizza ja uusi apinaporukka: 2, 4 ja 3 apinaa. Palat ovat yhtä suuret, kun leikkaukset ovat tasavälein (P131).]]
 
-– Minä kuulin sen Lootalta, sanoi yksi apina.
+Hetken kaikki olivat tyytyväisiä. Jokainen porukka oli saanut oman pizzansa reilusti jaettuna.
 
-– Minä kuulin sen Kanneltä, sanoi Loota.
+Sitten nelikon pöydästä yksi apina kurkisti viereiseen pöytään.
 
-Kaikki katsoivat Kantta.
+– Hei! Teillä on isommat palat!
 
-– Minä vain kysyin, Kansi sanoi pienellä äänellä.
+– No meitä on vain kaksi. Tietysti meillä on isommat!
 
-Poksi vilkaisi Bassoa.
+– Entä me? Onko meidän pala isompi vai pienempi kuin teidän?
 
-– Huhuista ei voi laskea kummituksia. Eikä jouluja.
+Kokkiapina nosti oman palansa valoa vasten ja mittaili sitä silmällä.
 
-Pahvi ojensi kokille joulupizzan reseptin.
+– Robotti, laske, kuka sai eniten!
 
-Kokki luki sen kahteen kertaan.
+– JOKAINEN… SAI… OMASTA PIZZASTAAN… YHTÄ…
 
-– Tässä ei lue yhtäkään täytettä.
+Mutta apinat eivät kuunnelleet. Joka huudolla robotin sydänvalo välkkyi, ja savu kiemurteli korkeammalle.
 
-– Ei luekaan, Pahvi sanoi. – Täytteet saat tietää, kun kysyt.
+– RRRT… YLIKUORMA… RRRT…
 
-Kokki mietti hetken. Sitten hän nosti hattuaan.
+– Lopettakaa! Te rikotte sen! Basso huusi.
 
-– Toiveen mukaan! hän sanoi ja lähti kyselemään.
+P1-ZZ4 nytkähti, ja sen sydämestä välähti kuva: jotain vihreää ja korkeaa, täynnä pieniä valoja. Sitten kuva katosi.
 
-– Meidän täytyy saada yhteinen pizzalinjasto jälleen toimimaan, Basso sanoi.
+– Näitkö sinäkin? Poksi kuiskasi.
 
-Ensimmäiseksi piti avata täytevarastot.
+Basso nyökkäsi.
 
-Kymmenestä täytesäkistä kolme oli jo avattu. Kaksi apinaa suostui avaamaan omat säkkinsä.
+Silloin P1-ZZ4:n sydän leimahti violetiksi. Sen sisällä kiemurteli savua, aivan kuin hallin lattialla, ja hetken jopa robotin silmätkin hehkuivat violetteina.
 
-Kuinka monta säkkiä oli vielä lukossa?
+Ylhäältä kuului NARSK ja sitten raapaisu, kuin joku olisi vetänyt seinään uuden viivan.
 
-[[LAPSEN VUORO: Lapsi päättelee, montako säkkiä on vielä lukossa, ja avaa lukot yksi kerrallaan.]]
+[[KOUKKU]]
 
-Vähitellen myös muut suostuivat luopumaan lukoistaan.
+Rikkooko apinat robotin?
 
-NAKS!
+Menikö jako tasan?
 
-NAKS!
+Muuttuuko kaikki violetiksi?
 
-NAKS!
-
-NAKS!
-
-Yksi apina yritti vielä piilottaa avaimensa.
-
-Mutta huomattuaan muiden valmistavan yhdessä herkullista pizzaa se muutti mielensä.
-
-Viimeinenkin lukko aukesi.
-
-Tehtaan putkissa kulki kultainen valonvälähdys.
-
-P1-ZZ4 tarkasteli mittareitaan.
-
-– VAROITUS. EPÄTAVALLISTA LÄMPÖTILAN NOUSUA.
-
-– Ei se ole varoitus, Poksi nauroi.
-
-– Se on hyvä uutinen!
+*Avaa huominen luukku.*
 
 ## 19. joulukuuta – Pahvin toive
 

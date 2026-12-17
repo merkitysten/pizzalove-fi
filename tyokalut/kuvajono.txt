@@ -21,6 +21,6 @@
 # ⚠️ P126 (16.12.2026): resepti lahti luukusta 17 odottamaan luukkua
 #    (muistio 70). Sen `reseptikuva`-rivi palaa tanne, kun resepti saa
 #    uuden luukun eika kuvaa viela ole.
-18 tehtava.aukikuva      # koordinaattori, ChatGPT
-18 tehtava.runkokuva     # koordinaattori, ChatGPT
+# ⚠️ P131 (17.12.2026): luukun 18 sakkirivit (runkokuva, aukikuva) lahtivat:
+#    luukku 18 on nyt pizzanleikkuu, ja sen kuvat ovat Markon (valmiina).
 19 tehtava.pohjakuva     # koordinaattori itse (P67:n yhteydessa: tyhja ja paistettu)

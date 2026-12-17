@@ -1946,6 +1946,115 @@ MUTAATIOT = [
      ".paneeli17 { position: relative; width: 100%;",
      ".paneeli17 { position: relative; width: 130%;"),
 
+    # ---- P131: luukku 18 «Violetti sydan», pizzanleikkuu nastoista ----
+    # Saanto «tasan = tasavalein», napautus leikkaa ja uusi poistaa,
+    # kierrokset 2 / 4 / 3 apinaa, valmiit pizzat jaavat lautasille (P77),
+    # ja palat ovat pizzakuvan rajauksia (P47). Jokainen kaataa vaitteen
+    # kavelyssa (`kalenteri.js`, haara `.leikkuulauta`).
+    ('P131: luukun 18 haara ei osu (vartija)',
+     'kalenteri.js',
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .leikkuulauta')) {",
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .leikkuulauta-ei')) {"),
+    ('P131: epatasainen jako kelpaa',
+     'tehtavat.js',
+     "    if (tasan(n)) { kierrosValmis(); return; }\n    riita();",
+     "    kierrosValmis(); return;\n    riita();"),
+    ('P131: «tasan» on suunnilleen tasan (kolmelle kelpaa 12, 3 ja 6)',
+     'tehtavat.js',
+     "      if (seuraava - s[k] !== vali) return false;",
+     "      if (seuraava - s[k] > vali * 2) return false;"),
+    ('P131: uusi napautus ei poista leikkausta',
+     'tehtavat.js',
+     "    if (j >= 0) leikattu.splice(j, 1);\n    else leikattu.push(i);",
+     "    if (j < 0) leikattu.push(i);"),
+    ('P131: liikoja leikkauksia ei kerrota',
+     'tehtavat.js',
+     "    if (leikattu.length > n) { kerro(palaute, V.liikaa || ''); return; }\n",
+     ""),
+    ('P131: vajaa leikkaus arvioidaan (laskee lapsen puolesta)',
+     'tehtavat.js',
+     "    if (leikattu.length < n) { kerro(palaute, V.alku || ''); return; }\n",
+     ""),
+    ('P131: riitaaani ei soi',
+     'tehtavat.js',
+     "    soitaRiita();\n  }",
+     "  }"),
+    ('P131: riita ei sakeuta savua',
+     'tehtavat.js',
+     "    lauta.classList.add('leikkuulauta--riita');\n",
+     ""),
+    ('P131: riita sanoo «vaarin»',
+     'tarina.js',
+     '"riita": "Apina: «Siis ei käy! Mun pala on pienempi!»",',
+     '"riita": "Väärin! Apina: «Siis ei käy! Mun pala on pienempi!»",'),
+    ('P131: kierroksen vaihdon aikana nasta leikkaa',
+     'tehtavat.js',
+     "    lukko = true;\n    tehdyt.appendChild(lautanen(k));",
+     "    lukko = false;\n    tehdyt.appendChild(lautanen(k));"),
+    ('P131: uuteen pizzaan jaa edellisen leikkaukset',
+     'tehtavat.js',
+     "    kierros += 1;\n    leikattu = [];\n    lukko = false;",
+     "    kierros += 1;\n    lukko = false;"),
+    ('P131: valmiit pizzat katoavat lautaselta (P77)',
+     'tehtavat.js',
+     "    kierros += 1;\n    leikattu = [];",
+     "    kierros += 1;\n    tehdyt.textContent = '';\n    leikattu = [];"),
+    ('P131: naytolla vain nykyinen porukka (P77)',
+     'tehtavat.js',
+     "      if (i > kierros) return;\n      var jaettu",
+     "      if (i !== kierros) return;\n      var jaettu"),
+    ('P131: lautasen pala on piirretty eika kuvan rajaus (P47)',
+     'tehtavat.js',
+     "      var kuva = pizzakuva();\n      kuva.setAttribute('clip-path', 'url(#' + tunnus + ')');\n"
+     "      g.appendChild(kuva);",
+     "      g.appendChild(svg('path', { d: palanPolku(a1, a2), fill: '#e8a33c' }));"),
+    ('P131: nastat jaavat painettaviksi valmiin tyon jalkeen',
+     'tehtavat.js',
+     "      napit.forEach(function (n) { n.disabled = true; });\n",
+     ""),
+    ('P131: nastan kosketusala puolittuu (P62 kohta 9)',
+     'tehtavat.js',
+     "    n.style.width = pros(NK, KL);",
+     "    n.style.width = pros(NK / 2, KL);"),
+    ('P131: kello 12:n nasta on alhaalla (napit peilikuvana)',
+     'tehtavat.js',
+     "    n.style.top = pros(Math.max(0, Math.min(KK - NK, p[1] - NK / 2)), KK);",
+     "    n.style.top = pros(Math.max(0, Math.min(KK - NK, KK - p[1] - NK / 2)), KK);"),
+    ('P131: lauta vuotaa kortin yli (P76)',
+     'kalenteri.css',
+     ".leikkuulauta { position: relative; width: min(440px, 100%);",
+     ".leikkuulauta { position: relative; width: 130%;"),
+    ('P131: kierroksen ohje iloisena (katoaa tiivistykseen)',
+     'tehtavat.js',
+     "    kerro(palaute, (KIERROKSET[kierros + 1] || {}).teksti || '');",
+     "    kerro(palaute, (KIERROKSET[kierros + 1] || {}).teksti || '', true);"),
+    ('P131: uusi pizza liukuu kortin reunan yli (P76)',
+     'kalenteri.css',
+     "@keyframes leikkuuUusi { from { transform: scale(.92); opacity: 0; }",
+     "@keyframes leikkuuUusi { from { transform: translateX(-18%); opacity: 0; }",
+     'PUHELIN'),
+    ('P131: kolmas lautanen putoaa omalle rivilleen',
+     'kalenteri.css',
+     ".leikkuutehdyt { display: flex; flex-wrap: nowrap;",
+     ".leikkuutehdyt { display: flex; flex-wrap: wrap;",
+     'PUHELIN'),
+    # ---- P131: luukun 18 ohje- ja kierrosaanet (nauha 99) ----
+    ('P131: luukun 18 ohjeaani ei soi',
+     'tehtavat.js',
+     "  soitaLuukunOhje(luukku, apu);\n  kerro(palaute, V.alku || '');\n};",
+     "  kerro(palaute, V.alku || '');\n};",
+     'PUHELIN'),
+    ('P131: luukun 18 kierrosaani ei soi',
+     'tehtavat.js',
+     "    soitaKierros(kierros + 1);\n",
+     "",
+     'PUHELIN'),
+    ('P131: luukun 18 kierrosaanen numero yhden pielessa',
+     'tehtavat.js',
+     "    soitaKierros(kierros + 1);\n",
+     "    soitaKierros(kierros);\n",
+     'PUHELIN'),
+
     # ---- P129: vaihekuvien aloitusluukut uuden tarinan mukaan ----
     # Savu pahenee luukuissa 18-21, kaanne tulee luukussa 22. Vanhat rajat
     # (18 ja 21) kaatavat itsetestin kohdan 4 (`kalenteri.js`).
@@ -3496,14 +3605,18 @@ MUTAATIOT = [
      '.lisakortti__kuva{flex:0 0 auto;height:clamp(72px,22vw,96px);',
      '.lisakortti__kuva{flex:0 0 auto;height:clamp(8px,1vw,10px);'),
 
-    # ⚠️ AJASTIMEN PALUUTA EI MUTATOIDA TAALLA, vaikka se on P57:n ydin:
-    # osan 1 lahdekoe nappaa sen sekunnissa ilman Chromea, ja se on siella
-    # todistettu kolmella mutaatiolla. Tama mutaatio mittaa sen, mita
-    # lahdekoe EI nae: lopputulos katoaa ruudulta vaikka nappi jaa.
-    ('avatut sakit eivat jaa nakyviin «Jatka»-napin ajaksi',
-     'tehtavat.js',
-     "    ruudukko.classList.add('avaus--valmis');",
-     "    ruudukko.classList.add('avaus--valmis-ei');"),
+    # ⛔ P131: AVAUS ODOTTAA LUUKKUA (17.12.2026). Luukku 18 on nyt
+    # pizzanleikkuu, eika yksikaan luukku kayta `TEHTAVAT.avaa`a, joten
+    # kavelija ei mittaa sita, ja tama jaisi hengiin. Palauta se, kun
+    # avaus saa luukun.
+    # # ⚠️ AJASTIMEN PALUUTA EI MUTATOIDA TAALLA, vaikka se on P57:n ydin:
+    # # osan 1 lahdekoe nappaa sen sekunnissa ilman Chromea, ja se on siella
+    # # todistettu kolmella mutaatiolla. Tama mutaatio mittaa sen, mita
+    # # lahdekoe EI nae: lopputulos katoaa ruudulta vaikka nappi jaa.
+    # ('avatut sakit eivat jaa nakyviin «Jatka»-napin ajaksi',
+    #  'tehtavat.js',
+    #  "    ruudukko.classList.add('avaus--valmis');",
+    #  "    ruudukko.classList.add('avaus--valmis-ei');"),
 ]
 
 

@@ -2776,6 +2776,62 @@ button,input,select,textarea{font-family:inherit}
   .paneeli17__paristo--ei { animation: none; }
 }
 
+/* ------------------------------- luukku 18 · pizzanleikkuu (P131) */
+/* Näyttö on TEKSTIÄ kuten luukussa 17 (P47). Valmiit porukat jäävät
+   pieninä vihreinä (P77). */
+.leikkuunaytto { margin: 2px 0 6px; text-align: center; line-height: 1.2;
+  font-weight: 800; color: var(--ruskea, #3a2204); }
+.leikkuunaytto__rivi { font-size: clamp(22px, 7vw, 32px); white-space: nowrap; }
+.leikkuunaytto__rivi--valmis { font-size: clamp(15px, 4.4vw, 19px); color: #17893f; }
+.leikkuunaytto--valmis .leikkuunaytto__rivi:last-child { color: #17893f; }
+/* ⚠️ KUVA JA VIIVAT OVAT SVG:TÄ, NASTAT LÄPINÄKYVIÄ NAPPEJA sen päällä
+   prosentteina kuvan koosta (`tehtavat.json` → `geometria`). ⛔ Lautaa ei
+   levennetä kortin reunojen yli (P76 kohta 1). */
+.leikkuulauta { position: relative; width: min(440px, 100%); margin: 0 auto 8px; }
+.leikkuulauta__kuva { display: block; width: 100%; height: 100%;
+  -webkit-user-select: none; user-select: none; }
+/* Leikkausviiva on lapsen työkalu kuten luukun 8 viiva: tumma alla ja
+   vaalea päällä, jotta se erottuu sekä juustosta että kuoresta. */
+.leikkuulauta__varjo { stroke: rgba(60, 25, 5, .55); stroke-width: 15; stroke-linecap: round; }
+.leikkuulauta__viiva { stroke: #fff; stroke-width: 8; stroke-linecap: round; }
+.leikkuulauta--valmis .leikkuulauta__viiva { stroke: #ffe9a8; }
+.leikkuulauta__nasta { position: absolute; padding: 0; border: 0; background: none;
+  border-radius: 50%; cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; }
+.leikkuulauta__nasta:disabled { cursor: default; }
+.leikkuulauta__nasta:focus-visible { outline: 3px solid var(--kulta); outline-offset: -8px; }
+/* Riita: violetti savu sakenee hetkeksi pizzan ympärillä (P131). Se on
+   vaikutus kuvaan eikä piirros (P47), sama tapa kuin `.pizza--valmis`in
+   kultahehku. */
+.leikkuulauta--riita .leikkuulauta__kuva { animation: leikkuuSavu .9s ease; }
+@keyframes leikkuuSavu {
+  0%, 100% { filter: none; }
+  20%, 60% { filter: drop-shadow(0 0 10px rgba(128, 60, 190, .95))
+                     drop-shadow(0 0 26px rgba(128, 60, 190, .7)); }
+  40% { filter: drop-shadow(0 0 4px rgba(128, 60, 190, .6)); } }
+/* Uusi pizza tulee esiin. ⚠️ Ei sivuttaisliukua: siirtymän alussa kuva
+   oli 72 px kortin reunan yli (P76 kohta 1, 📐 17.12. 500 px:n ruudulla). */
+.leikkuulauta--uusi .leikkuulauta__kuva { animation: leikkuuUusi .45s ease-out; }
+@keyframes leikkuuUusi { from { transform: scale(.92); opacity: 0; }
+  to { transform: none; opacity: 1; } }
+/* Valmiit pizzat lautasilla, kaikki samassa mittakaavassa ja SAMALLA
+   RIVILLÄ (P131: puolikas, neljännes ja kolmannes rinnakkain). ⚠️ Ei
+   rivitystä: 375 px:n ruudulla kolmas lautanen putosi omalle rivilleen
+   (📐 17.12.), joten lautaset kutistuvat mieluummin. */
+.leikkuutehdyt { display: flex; flex-wrap: nowrap; gap: 10px; justify-content: center;
+  margin: 2px 0 6px; }
+.leikkuutehdyt:empty { display: none; }
+.leikkuutehdyt__lautanen { display: flex; flex-direction: column; align-items: center;
+  gap: 2px; flex: 0 1 96px; min-width: 0; }
+.leikkuutehdyt__lautanen svg { display: block; width: 92%; height: auto; aspect-ratio: 1;
+  border-radius: 50%; background: #fffaf2; border: 2px solid #e6ded2; }
+.leikkuutehdyt__nimi { font-size: 14px; font-weight: 700; color: #17893f; }
+@media (prefers-reduced-motion: reduce) {
+  .leikkuulauta--riita .leikkuulauta__kuva { animation: none;
+    filter: drop-shadow(0 0 10px rgba(128, 60, 190, .8)); }
+  .leikkuulauta--uusi .leikkuulauta__kuva { animation: none; }
+}
+
 /* ----------------------------------------------- luukku 19 · sydänpizza */
 /* ⚠️ Pohjan MUOTO tulee kuvasta, ei CSS:stä: taikinasta muotoiltu sydän ei
    ole pyöreä pizza. */
