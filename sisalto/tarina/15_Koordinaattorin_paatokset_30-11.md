@@ -1630,6 +1630,20 @@ Marko hyväksyi 16.12. Kalenterin viisi vaihekuvaa on kuvitettu vanhan tarinan m
 
 Aja `tyokalut/tarina.py` ja nosta leima P119:n mukaan.
 
+## P130 (17.12.) Tarinan runko luukuille 18–24 (Marko hyväksyi suunnan)
+
+Täydentää P127:ää. Jännite kasvaa luukkuun 22, Pahvi pysyy julkisesti pahana luukkuun 22 asti.
+
+- **Ahneuden savu menee robottiin:** robotin sydän muuttuu vähitellen violetiksi, kuin sydämessä leimahtelisi violettia savua; myös silmät hehkuvat violetteina. 18: ensimmäinen leimahdus, reunaan jää ohut violetti kiemura. 19: kiemura kasvaa. 20: sydän melkein kokonaan violetti, robotti toistaa apinoiden sanoja. 21: kokonaan violetti, sitten robotti sammuu. 22: Pahvi puhdistaa sydämen, se muuttuu taas kultaiseksi. Kuvat tilataan tämän mukaan.
+- **18 Isompi pala** (kirjoitettu 17.12.): apinat käyttävät robottia pizzojen jakamiseen; tehtävä puolikkaat, neljännekset, kahdeksasosat.
+- **19:** hologrammi näyttää Pahvin lukitsevan P1-ZZ4:n häkkivaraston perimmäiseen häkkiin (harhautus, lapsi luulee Pahvia pahaksi).
+- **20:** Basso näkee huurteisen ikkunan läpi pihalla valtavan, pimeän, lumen peittämän kuusen ja tunnistaa sen hologrammista. KUUSI ei ollut luku.
+- **Joulukuusi** (Marko 17.12.): elävä kuusi tehtaan pihalla. Ensimmäisessä joulussa se oli pieni taimi. Se on kaikki yhteen tuova paikka, jonka äärellä on jaettu jouluiloa ja yhdessäoloa. Sitä ei ole koristeltu vuosiin. Lopussa se koristellaan niin, että jokainen tuo siihen jotain omastaan, itselle tärkeän asian, jolla yhteistä iloa jaetaan (vrt. reseptin «Anna jotakin omastasi»). Kuivunutta kuusta ei käytetä.
+- **21:** savu täyttää tehtaan, robotti sammuu, vain lyhty valaisee.
+- **22:** Pahvi tulee alas, puhdistaa robotin sydämen antamalla siihen jotain omastaan; hologrammi aukeaa kokonaan kaikkien nähden: ensimmäinen joulu pienen kuusen alla ja häkkikohtaus kokonaisena (Pahvi suojeli ystäväänsä).
+- **23:** resepti ja salapoliisitehtävä (kuka on tehtaan joulupukki).
+- **24:** kuusi koristellaan yhdessä, ja se syttyy.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
