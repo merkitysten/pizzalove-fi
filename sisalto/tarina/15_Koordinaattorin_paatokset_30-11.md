@@ -1679,10 +1679,10 @@ Kaikki ratkaisut, joiden summa on 15, kelpaavat. Pohjana nykyiset `pizzapohja.we
 
 ## P133 (18.12.) Robotin sydän on säiliö, joka täyttyy violetilla (Marko)
 
-Täsmentää P130:n violetin sydämen. Sydän on kuin säiliö: violetti laava täyttyy alhaalta ylös ja kuplii kuin laavalampussa, yläosa on kultainen. Kuvat tilataan tämän mukaan.
+Täsmentää P130:n violetin sydämen. Sydän on kuin säiliö: violetti laava täyttyy alhaalta ylös ja kuplii kuin laavalampussa, yläosa on kultainen. Tekstissä ei puhuta «kultaisista kaarista» (McDonald's-mielleyhtymä), vaan kultaisesta yläreunasta tai hehkusta. Kuvat tilataan tämän mukaan.
 - 18: sydän leimahtaa hetkeksi kokonaan violetiksi (jälkeen-kuva), pohjalle jää ohut violetti kerros.
 - 19: laava täyttää sydämen noin puoliväliin ja kuplii, yläosa kultainen.
-- 20: laava kiehuu ja on noussut melkein ylös; vain kaksi yläkaarta hehkuu kultaisina.
+- 20: laava kiehuu ja on noussut melkein ylös; vain yläreuna hehkuu kultaisena.
 - 21: sydän täyttyy kokonaan, kiehuu yli ja sammuu.
 - 22: Pahvi sytyttää sydämen uudelleen, kulta valtaa sen takaisin.
 
@@ -1692,13 +1692,13 @@ Teksti on lukukäsikirjoituksessa (18.12.). Synkkaa `kasikirjoitus.md` äänitte
 
 **Tehtävä:** nykyinen `luukut.20` (laji `parit`) pysyy. Lapsi valitsee kaksi eri täytettä, syntyy pizza; samaa paria ei hyväksytä toista kertaa. Uusi ohjeääni `tehtava-20-1`: «Kokeile, montako erilaista kahden täytteen pizzaa saat. Samaa paria ei saa tehdä kahdesti.» Tarkista, että tehtävän ohje- ja kuittaustekstit sopivat uuteen tarinaan (apinat haluavat kaikki yhdistelmät, Basso ja Poksi tekevät parit ennen robottia).
 
-**Kuvat:** koordinaattori tekee uudet `luukku-20.webp` (päiväkuva: apinat vaativat pizzoja, robotin sydän melkein täynnä violettia, vain kaksi yläkaarta kultaisina, P133) ja `luukku-20-jalkeen.webp` (Basso ja Poksi huurteisen ikkunan kurkistusaukolla, pihalla valtava pimeä lumen peittämä kuusi). Siihen asti nykyiset kuvat saavat olla.
+**Kuvat:** koordinaattori tekee uudet `luukku-20.webp` (päiväkuva: apinat vaativat pizzoja, robotin sydän melkein täynnä violettia, vain yläreuna kultaisena, P133) ja `luukku-20-jalkeen.webp` (Basso ja Poksi huurteisen ikkunan kurkistusaukolla, pihalla valtava pimeä lumen peittämä kuusi). Siihen asti nykyiset kuvat saavat olla.
 
 ## P135 (18.12.) Luukku 21 «Pimein päivä»: lämpömittaritehtävä
 
 Teksti on lukukäsikirjoituksessa (18.12.). Synkkaa `kasikirjoitus.md` äänitteen mukaan otsikolla «Pimein päivä», aja `tyokalut/tarina.py` ja nosta leima (P119). Vanha luukun 21 teksti («Missä joulupukki viipyy?») jää dokissa säästöön; vanha `luukut.21` (laji `hyllyt`) korvataan. `hyllyt`-koodia ei poisteta.
 
-Tarina: savu jäädyttää tehtaan, robotti sammuu luukun lopussa (sydän täyttyy, P133). Sankarit eivät aiheuta sammumista. Basson lyhdyn valo pitää ylimmän kultaisen kaaren hehkumassa. Pahvi tulee portaat alas: «Mitä te olette tehneet?!»
+Tarina: savu jäädyttää tehtaan, robotti sammuu luukun lopussa (sydän täyttyy, P133). Sankarit eivät aiheuta sammumista. Basson lyhdyn valo pitää sydämen kultaisen yläreunan hehkumassa. Pahvi tulee portaat alas: «Mitä te olette tehneet?!»
 
 **Tehtävä, uusi laji `lampomittari`:** iso lämpömittari, asteikko +5 … −10, punainen viiva alkaa nollasta. Kortit tulevat yksi kerrallaan tekstikortteina (ei kortti­kuvia, ei emojeja, P110). Lapsi siirtää viivaa ylös tai alas aste kerrallaan (nuolinapit tai viivan raahaus) ja painaa valmis. Väärästä lukemasta Poksi: «Lue kortti uudestaan. Lisääntyykö lämpö vai pakkanen?» Viiva palaa edelliseen oikeaan lukemaan.
 
@@ -1716,7 +1716,7 @@ Pedagoginen ydin: «pakkanen lisääntyy» ja «lämpö vähenee» laskevat luke
 
 Grafiikka: mittarin runko kuvana koordinaattorilta (ChatGPT, `luukku-21-mittari.webp`). Code piirtää vain asteikon viivat, luvut ja liikkuvan punaisen viivan käyttöliittymänä. Kunnes kuva tulee, käytä yksinkertaista paikkamerkkiä.
 
-**Kuvat:** koordinaattori tekee `luukku-21.webp` (jäätyvä halli, violetti savu lattialla, iso lämpömittari seinällä, robotin sydämessä enää ohut kultainen kaistale) ja `luukku-21-jalkeen.webp` (sammunut robotti polvillaan, Basso painaa lyhtyä sydäntä vasten, yksi kultainen kaari hehkuu; portaiden yläpäässä Pahvin varjo).
+**Kuvat:** koordinaattori tekee `luukku-21.webp` (jäätyvä halli, violetti savu lattialla, iso lämpömittari seinällä, robotin sydämessä enää ohut kultainen kaistale) ja `luukku-21-jalkeen.webp` (sammunut robotti polvillaan, Basso painaa lyhtyä sydäntä vasten, ohut kultainen yläreuna hehkuu; portaiden yläpäässä Pahvin varjo).
 
 **Kannutehtävä** (3 dl ja 5 dl kannuilla 4 dl) siirtyy luukun 23 reseptiin, päätetään erikseen.
 
