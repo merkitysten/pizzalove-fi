@@ -1712,7 +1712,7 @@ Tarina: savu jäädyttää tehtaan, robotti sammuu luukun lopussa (sydän täytt
 
 Pedagoginen ydin: «pakkanen lisääntyy» ja «lämpö vähenee» laskevat lukemaa, «pakkanen vähenee» ja «lämpö lisääntyy» nostavat. Älä näytä nuolia tai merkkejä (+/−) korteissa, lapsi päättelee suunnan sanoista. Asteikon luvut näkyvät mittarissa.
 
-Äänet: `tehtava-21-1` (ohje: «Lue kortti ja siirrä lämpömittarin lukemaa. Muista: kun pakkanen lisääntyy, lämpö vähenee.»), `tehtava-21-k1` … `tehtava-21-k5` (korttien tekstit). Kuittaus «Seurasit, miten pakkanen kiristyi.», apukuittaus «Poksi seurasi lämpömittaria.»
+Äänet: `tehtava-21-1` (ohje: «Lue kortti ja siirrä lämpömittarin lukemaa. Muista: kun pakkanen lisääntyy, lämpö vähenee.»), `tehtava-21-k1` … `tehtava-21-k5` (korttien tekstit, luvut sanoina: «kolme astetta»), `tehtava-21-vaara` (Poksin «Lue kortti uudestaan. Lisääntyykö lämpö vai pakkanen?»). Kortin teksti näkyy kortissa ja sen ääni soi, kun kortti tulee esiin. Kuittaus «Seurasit, miten pakkanen kiristyi.», apukuittaus «Poksi seurasi lämpömittaria.»
 
 Grafiikka: mittarin runko kuvana koordinaattorilta (ChatGPT, `luukku-21-mittari.webp`). Code piirtää vain asteikon viivat, luvut ja liikkuvan punaisen viivan käyttöliittymänä. Kunnes kuva tulee, käytä yksinkertaista paikkamerkkiä.
 
