@@ -1714,7 +1714,7 @@ Pedagoginen ydin: «pakkanen lisääntyy» ja «lämpö vähenee» laskevat luke
 
 Äänet: `tehtava-21-1` (ohje: «Lue kortti ja siirrä lämpömittarin lukemaa. Muista: kun pakkanen lisääntyy, lämpö vähenee.»), `tehtava-21-k1` … `tehtava-21-k5` (korttien tekstit, luvut sanoina: «kolme astetta»), `tehtava-21-vaara` (Poksin «Lue kortti uudestaan. Lisääntyykö lämpö vai pakkanen?»). Kortin teksti näkyy kortissa ja sen ääni soi, kun kortti tulee esiin. Kuittaus «Seurasit, miten pakkanen kiristyi.», apukuittaus «Poksi seurasi lämpömittaria.»
 
-Grafiikka: mittarin runko kuvana koordinaattorilta (ChatGPT, `luukku-21-mittari.webp`). Code piirtää vain asteikon viivat, luvut ja liikkuvan punaisen viivan käyttöliittymänä. Kunnes kuva tulee, käytä yksinkertaista paikkamerkkiä.
+Grafiikka: mittarin runko on valmis: `julkinen/joulu/kuvat/luukku-21-mittari.webp` (342×1200, läpinäkyvä tausta, tyhjä lasiputki keskellä, punainen säiliöpallo alhaalla; pallon yläreuna noin 77 % korkeudesta, putken yläpää noin 12 %; kalibroi tarkat kohdat silmämääräisesti). Code piirtää vain asteikon viivat, luvut ja liikkuvan punaisen viivan käyttöliittymänä. Kunnes kuva tulee, käytä yksinkertaista paikkamerkkiä.
 
 **Kuvat:** koordinaattori tekee `luukku-21.webp` (jäätyvä halli, violetti savu lattialla, iso lämpömittari seinällä, robotin sydämessä enää ohut kultainen kaistale) ja `luukku-21-jalkeen.webp` (sammunut robotti polvillaan, Basso painaa lyhtyä sydäntä vasten, ohut kultainen yläreuna hehkuu; portaiden yläpäässä Pahvin varjo).
 
