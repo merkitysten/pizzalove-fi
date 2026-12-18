@@ -1686,6 +1686,40 @@ Täsmentää P130:n violetin sydämen. Sydän on kuin säiliö: violetti laava t
 - 21: sydän täyttyy kokonaan, kiehuu yli ja sammuu.
 - 22: Pahvi sytyttää sydämen uudelleen, kulta valtaa sen takaisin.
 
+## P134 (18.12.) Luukku 20 «Huurteinen ikkuna»: teksti, ääni ja paritehtävä
+
+Teksti on lukukäsikirjoituksessa (18.12.). Synkkaa `kasikirjoitus.md` äänitteen mukaan otsikolla «Huurteinen ikkuna», aja `tyokalut/tarina.py` ja nosta leima (P119). Vanha luukun 20 teksti («P1-ZZ4 oppii kuuntelemaan») jää dokissa säästöön.
+
+**Tehtävä:** nykyinen `luukut.20` (laji `parit`) pysyy. Lapsi valitsee kaksi eri täytettä, syntyy pizza; samaa paria ei hyväksytä toista kertaa. Uusi ohjeääni `tehtava-20-1`: «Kokeile, montako erilaista kahden täytteen pizzaa saat. Samaa paria ei saa tehdä kahdesti.» Tarkista, että tehtävän ohje- ja kuittaustekstit sopivat uuteen tarinaan (apinat haluavat kaikki yhdistelmät, Basso ja Poksi tekevät parit ennen robottia).
+
+**Kuvat:** koordinaattori tekee uudet `luukku-20.webp` (päiväkuva: apinat vaativat pizzoja, robotin sydän melkein täynnä violettia, vain kaksi yläkaarta kultaisina, P133) ja `luukku-20-jalkeen.webp` (Basso ja Poksi huurteisen ikkunan kurkistusaukolla, pihalla valtava pimeä lumen peittämä kuusi). Siihen asti nykyiset kuvat saavat olla.
+
+## P135 (18.12.) Luukku 21 «Pimein päivä»: lämpömittaritehtävä
+
+Teksti on lukukäsikirjoituksessa (18.12.). Synkkaa `kasikirjoitus.md` äänitteen mukaan otsikolla «Pimein päivä», aja `tyokalut/tarina.py` ja nosta leima (P119). Vanha luukun 21 teksti («Missä joulupukki viipyy?») jää dokissa säästöön; vanha `luukut.21` (laji `hyllyt`) korvataan. `hyllyt`-koodia ei poisteta.
+
+Tarina: savu jäädyttää tehtaan, robotti sammuu luukun lopussa (sydän täyttyy, P133). Sankarit eivät aiheuta sammumista. Basson lyhdyn valo pitää ylimmän kultaisen kaaren hehkumassa. Pahvi tulee portaat alas: «Mitä te olette tehneet?!»
+
+**Tehtävä, uusi laji `lampomittari`:** iso lämpömittari, asteikko +5 … −10, punainen viiva alkaa nollasta. Kortit tulevat yksi kerrallaan tekstikortteina (ei kortti­kuvia, ei emojeja, P110). Lapsi siirtää viivaa ylös tai alas aste kerrallaan (nuolinapit tai viivan raahaus) ja painaa valmis. Väärästä lukemasta Poksi: «Lue kortti uudestaan. Lisääntyykö lämpö vai pakkanen?» Viiva palaa edelliseen oikeaan lukemaan.
+
+| # | Kortin teksti | Oikea lukema |
+|---|---|---|
+| 1 | Apinat huutavat «Lisää!». Pakkanen lisääntyy 3 astetta. | −3 |
+| 2 | Basso nostaa lyhdyn korkealle. Lämpö lisääntyy 1 asteen. | −2 |
+| 3 | Savu valuu portaita alas. Lämpö vähenee 4 astetta. | −6 |
+| 4 | Poksi työntää uuniin halon, ja tuli leimahtaa. Pakkanen vähenee 2 astetta. | −4 |
+| 5 | Kaikki apinat huutavat yhteen ääneen «LISÄÄ!». Pakkanen lisääntyy 6 astetta. | −10 |
+
+Pedagoginen ydin: «pakkanen lisääntyy» ja «lämpö vähenee» laskevat lukemaa, «pakkanen vähenee» ja «lämpö lisääntyy» nostavat. Älä näytä nuolia tai merkkejä (+/−) korteissa, lapsi päättelee suunnan sanoista. Asteikon luvut näkyvät mittarissa.
+
+Äänet: `tehtava-21-1` (ohje: «Lue kortti ja siirrä lämpömittarin lukemaa. Muista: kun pakkanen lisääntyy, lämpö vähenee.»), `tehtava-21-k1` … `tehtava-21-k5` (korttien tekstit). Kuittaus «Seurasit, miten pakkanen kiristyi.», apukuittaus «Poksi seurasi lämpömittaria.»
+
+Grafiikka: mittarin runko kuvana koordinaattorilta (ChatGPT, `luukku-21-mittari.webp`). Code piirtää vain asteikon viivat, luvut ja liikkuvan punaisen viivan käyttöliittymänä. Kunnes kuva tulee, käytä yksinkertaista paikkamerkkiä.
+
+**Kuvat:** koordinaattori tekee `luukku-21.webp` (jäätyvä halli, violetti savu lattialla, iso lämpömittari seinällä, robotin sydämessä enää ohut kultainen kaistale) ja `luukku-21-jalkeen.webp` (sammunut robotti polvillaan, Basso painaa lyhtyä sydäntä vasten, yksi kultainen kaari hehkuu; portaiden yläpäässä Pahvin varjo).
+
+**Kannutehtävä** (3 dl ja 5 dl kannuilla 4 dl) siirtyy luukun 23 reseptiin, päätetään erikseen.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
