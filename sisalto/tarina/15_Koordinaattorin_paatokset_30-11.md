@@ -1677,6 +1677,15 @@ Kaikki ratkaisut, joiden summa on 15, kelpaavat. Pohjana nykyiset `pizzapohja.we
 
 **Kuvat:** `luukku-19.webp` (kokkiapina tuo kolme pizzaa, robotin sydän kuin violetti laavalamppu, jonka pohjalta nousee kuplia, jauhoissa kolme ympyrää), `luukku-19-jalkeen.webp` = robotin muisto hologrammina robotin silmin: häkin kalterit, nuori Pahvi (ehjä, kirkkaan punainen sydän) lukitsee oven eikä katso robottia, robotin käsi kurottaa. Jälkeen-kuva näytetään tehtävän jälkeen ennen loppuosaa kuten aiemmin.
 
+## P133 (18.12.) Robotin sydän on säiliö, joka täyttyy violetilla (Marko)
+
+Täsmentää P130:n violetin sydämen. Sydän on kuin säiliö: violetti laava täyttyy alhaalta ylös ja kuplii kuin laavalampussa, yläosa on kultainen. Kuvat tilataan tämän mukaan.
+- 18: sydän leimahtaa hetkeksi kokonaan violetiksi (jälkeen-kuva), pohjalle jää ohut violetti kerros.
+- 19: laava täyttää sydämen noin puoliväliin ja kuplii, yläosa kultainen.
+- 20: laava kiehuu ja on noussut melkein ylös; vain kaksi yläkaarta hehkuu kultaisina.
+- 21: sydän täyttyy kokonaan, kiehuu yli ja sammuu.
+- 22: Pahvi sytyttää sydämen uudelleen, kulta valtaa sen takaisin.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
