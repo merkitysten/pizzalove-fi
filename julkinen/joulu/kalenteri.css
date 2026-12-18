@@ -2787,7 +2787,12 @@ button,input,select,textarea{font-family:inherit}
 /* ⚠️ KUVA JA VIIVAT OVAT SVG:TÄ, NASTAT LÄPINÄKYVIÄ NAPPEJA sen päällä
    prosentteina kuvan koosta (`tehtavat.json` → `geometria`). ⛔ Lautaa ei
    levennetä kortin reunojen yli (P76 kohta 1). */
-.leikkuulauta { position: relative; width: min(440px, 100%); margin: 0 auto 8px; }
+.leikkuulauta { position: relative; width: min(440px, 100%); margin: 0 auto 8px;
+  touch-action: none; -webkit-user-select: none; user-select: none; }
+/* ⚠️ `touch-action: none` LAUDALLE (Marko 18.12.2026: veto leikkaa). Ilman
+   sitä pystysuora veto, eli juuri puolitus, vierittäisi sivua eikä
+   `pointermove` tulisi lainkaan. Sivua vieritetään laudan ulkopuolelta
+   (sama kuin P75 kohta 1). */
 .leikkuulauta__kuva { display: block; width: 100%; height: 100%;
   -webkit-user-select: none; user-select: none; }
 /* Leikkausviiva on lapsen työkalu kuten luukun 8 viiva: tumma alla ja
@@ -2800,6 +2805,32 @@ button,input,select,textarea{font-family:inherit}
   -webkit-tap-highlight-color: transparent; }
 .leikkuulauta__nasta:disabled { cursor: default; }
 .leikkuulauta__nasta:focus-visible { outline: 3px solid var(--kulta); outline-offset: -8px; }
+/* Sormen jälki ja leikkaus, joka syntyy kun sormi nousee. */
+.leikkuulauta__veto { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 12;
+  stroke-linecap: round; stroke-linejoin: round; }
+.leikkuulauta__tuleva { stroke: #fff; stroke-width: 8; stroke-linecap: round;
+  stroke-dasharray: 20 16; }
+/* ⚠️ NASTAT VILKKUVAT, KUNNES ENSIMMÄINEN LEIKKAUS ON TEHTY (Marko
+   18.12.2026: «mikään ei kuvassa viittaa siihen, että niitä voisi painaa.
+   Ne pitäisi jotenkin vilkkua tai säikyä»). Valo kiertää kellotaulun
+   ympäri nasta kerrallaan, kaikki nastat samanlaisina: se ei vihjaa,
+   mitkä nastat jakavat tasan (luukun 8 sääntö «ei vihjettä ennen
+   leikkausta»). Valo on napin korostus kuten kohdistusrengas, ei piirros
+   kuvaan (P47). Ohi keskustan mennyt veto sytyttää sen uudelleen hetkeksi
+   (`--muistuta`). */
+.leikkuulauta__nasta::before { content: ''; position: absolute; pointer-events: none;
+  left: var(--nx, 50%); top: var(--ny, 50%); width: 40%; height: 40%; border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .95), 0 0 14px 6px rgba(255, 200, 40, .95);
+  opacity: 0; transform: translate(-50%, -50%);
+  animation: leikkuuVihje 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 150ms); }
+@keyframes leikkuuVihje {
+  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.75); }
+  12% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  40% { opacity: 0; transform: translate(-50%, -50%) scale(1.35); } }
+.leikkuulauta--osattu:not(.leikkuulauta--muistuta) .leikkuulauta__nasta::before,
+.leikkuulauta--valmis .leikkuulauta__nasta::before,
+.leikkuulauta__nasta:disabled::before { animation: none; opacity: 0; }
 /* Riita: violetti savu sakenee hetkeksi pizzan ympärillä (P131). Se on
    vaikutus kuvaan eikä piirros (P47), sama tapa kuin `.pizza--valmis`in
    kultahehku. */
@@ -2830,6 +2861,8 @@ button,input,select,textarea{font-family:inherit}
   .leikkuulauta--riita .leikkuulauta__kuva { animation: none;
     filter: drop-shadow(0 0 10px rgba(128, 60, 190, .8)); }
   .leikkuulauta--uusi .leikkuulauta__kuva { animation: none; }
+  /* Liikkeettä valo palaa paikallaan, kunnes ensimmäinen leikkaus on tehty. */
+  .leikkuulauta__nasta::before { animation: none; opacity: .9; }
 }
 
 /* ----------------------------------------------- luukku 19 · sydänpizza */

@@ -1666,7 +1666,7 @@ window.TARINA = {
       "tulossa": "kuva tulossa"
      },
      "vastaukset": {
-      "alku": "Napauta nastaa, niin robotti leikkaa pizzan keskeltä nastaan asti. Uusi napautus samaan nastaan poistaa leikkauksen.",
+      "alku": "Napauta nastaa tai vedä sormella pizzan yli, niin robotti leikkaa pizzan keskeltä nastaan asti. Uusi napautus samaan nastaan poistaa leikkauksen.",
       "riita": "Apina: «Siis ei käy! Mun pala on pienempi!»",
       "liikaa": "Nyt paloja on enemmän kuin apinoita."
      },

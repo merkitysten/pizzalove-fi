@@ -7836,6 +7836,39 @@ function koeAjo() {
               'luukku ' + paiva + ': ' + hetki + ' ei soinut ('
               + ruudut.osiot.tehtava.ohjeNimi + ', odotettiin ' + odotettu + ')');
       };
+      /* VETO SORMELLA (Marko 18.12.2026). Pisteet ovat [kulma, osuus pizzan
+         säteestä] kuvan keskipisteestä, ja jokaisen välissä on kuusi
+         `pointermove`a kuten sormen liikkeessä. `pointerType: 'touch'`
+         kuten P75:n kohdassa 4: hiirellä veto alkoi aina. */
+      var G18 = (data18 && data18.geometria) || {};
+      var veda18 = function (pisteet) {
+        var r = lauta18.getBoundingClientRect();
+        var R = Math.max.apply(null, G18.reuna || [380]);
+        var xy = pisteet.map(function (p) {
+          var a = p[0] * Math.PI / 180;
+          return [r.left + (G18.keski[0] + p[1] * R * Math.sin(a)) / G18.leveys * r.width,
+                  r.top + (G18.keski[1] - p[1] * R * Math.cos(a)) / G18.korkeus * r.height];
+        });
+        var tee = function (tyyppi, p, kohde) {
+          (kohde || lauta18).dispatchEvent(new PointerEvent(tyyppi, { bubbles: true, cancelable: true,
+            pointerId: 18, pointerType: 'touch', isPrimary: true, clientX: p[0], clientY: p[1] }));
+        };
+        var alku = document.elementFromPoint(xy[0][0], xy[0][1]);
+        tee('pointerdown', xy[0], alku && lauta18.contains(alku) ? alku : lauta18);
+        for (var k = 1; k < xy.length; k++) {
+          for (var t = 1; t <= 6; t++) {
+            tee('pointermove', [xy[k - 1][0] + (xy[k][0] - xy[k - 1][0]) * t / 6,
+                                xy[k - 1][1] + (xy[k][1] - xy[k - 1][1]) * t / 6]);
+          }
+        }
+        tee('pointerup', xy[xy.length - 1]);
+      };
+      /* Nastan vihjevalo: liikkeessä animaatio, liikkeettä (reduced
+         motion) paikallaan palava valo. */
+      var valo18 = function (i) {
+        var t = getComputedStyle(nastat18[i], '::before');
+        return t.content !== 'none' && (t.animationName !== 'none' || parseFloat(t.opacity) > 0.5);
+      };
       var odotaKierros18 = function (seuraava) {
         nyky.leikkaaVaihe = seuraava;
         /* 🔴 OMA AJASTIN kuten luukussa 17: pito on 1,5 s. */
@@ -7871,6 +7904,23 @@ function koeAjo() {
         vaite(n0.bottom < lr18.top + lr18.height * 0.25 && n6.top > lr18.top + lr18.height * 0.75
               && n3.left > lr18.left + lr18.width * 0.75,
               'luukku ' + paiva + ': nastat eivät ole kellotaulun paikoilla');
+        /* NASTAT VILKKUVAT ennen ensimmäistä leikkausta (Marko 18.12.2026:
+           «mikään ei kuvassa viittaa siihen, että niitä voisi painaa»), ja
+           valo on kuvan nastan kohdalla myös reunanastassa, jonka nappi ei
+           ole nastan kohdalla keskitetty. */
+        vaite(nastat18.every(function (n, i) { return valo18(i); }),
+              'luukku ' + paiva + ': nastat eivät vilku ennen ensimmäistä leikkausta (Marko 18.12.)');
+        if (G18.nastat) {
+          var t3_18 = getComputedStyle(nastat18[3], '::before');
+          var valoX18 = nastat18[3].getBoundingClientRect().left + parseFloat(t3_18.left);
+          var nastaX18 = lr18.left + G18.nastat[3][0] / G18.leveys * lr18.width;
+          vaite(Math.abs(valoX18 - nastaX18) < 2.5,
+                'luukku ' + paiva + ': kello 3:n vihjevalo ei ole nastan kohdalla ('
+                + Math.round(valoX18) + ' vs. ' + Math.round(nastaX18) + ' px)');
+        }
+        vaite(getComputedStyle(lauta18).touchAction === 'none',
+              'luukku ' + paiva + ': lauta vierittää sivua eikä ota vetoa vastaan (touch-action '
+              + getComputedStyle(lauta18).touchAction + ')');
         /* Napautus leikkaa, uusi napautus samaan nastaan poistaa (P131). */
         klik18(0);
         vaite(viivat18() === '0' && nastat18[0].getAttribute('aria-pressed') === 'true',
@@ -7900,12 +7950,37 @@ function koeAjo() {
         klik18(5);
         vaite(viivat18() === '0',
               'luukku ' + paiva + ': leikkaukset eivät lähteneet pois (' + viivat18() + ')');
+        vaite(!valo18(0) && !valo18(6),
+              'luukku ' + paiva + ': nastat vilkkuvat yhä ensimmäisen leikkauksen jälkeen');
+        /* REUNAN SIIVU: veto ei käy keskellä, joten se ei leikkaa (robotin
+           leikkuri lähtee keskipisteestä), ja nastat vilkkuvat muistutukseksi. */
+        veda18([[300, 0.8], [60, 0.8]]);
+        vaite(viivat18() === '0',
+              'luukku ' + paiva + ': ohi keskustan mennyt veto leikkasi (' + viivat18() + ')');
+        vaite(lauta18.classList.contains('leikkuulauta--muistuta') && valo18(0),
+              'luukku ' + paiva + ': ohi keskustan mennyt veto ei sytyttänyt nastoja');
+        klik18(0);
+        /* KESKELTÄ REUNALLE: yksi leikkaus lähimpään nastaan (118° → kello 4). */
+        veda18([[0, 0.05], [118, 0.95]]);
+        vaite(viivat18() === '4',
+              'luukku ' + paiva + ': veto keskeltä kohti kello 4:ää ei leikannut nastaan 4 ('
+              + viivat18() + ')');
+        klik18(4);
+        vaite(viivat18() === '',
+              'luukku ' + paiva + ': vedon leikkaus ei lähtenyt napautuksella (' + viivat18() + ')');
         nyky.leikkaaVaihe = 1;
         tehty = true;
       }
       else if (vaihe18 === 1) {
         aani18('tehtava-' + nro(paiva) + '-1', 'tehtävän ohjeääni');
-        klik18(6);                         // 12 ja 6: puolikkaat
+        /* PUOLITUS VETÄMÄLLÄ (Marko 18.12.2026: «Koitin sormella sitä ensin
+           puolittaa mutta se ei hyväksynyt sitä»). Veto 5°:sta 200°:een
+           käy keskipisteen ohi 12 %:n päästä: päät osuisivat nastoihin 12
+           ja 7, mutta lähes suora veto suoristuu vastakkaisiksi 12:ksi ja
+           6:ksi. ⚠️ Ei 195°: se on nastojen 6 ja 7 puolivälissä, ja
+           pyöristys osui 6:een ilman suoristustakin (mutaatio jäi
+           huomaamatta 18.12.). */
+        veda18([[5, 0.9], [200, 0.9]]);
         var l1_18 = lautaset18();
         vaite(l1_18.length === 1 && l1_18[0].getAttribute('data-paloja') === '2',
               'luukku ' + paiva + ': 12 ja 6 ei jakanut pizzaa kahdelle (P131)');
@@ -7917,6 +7992,9 @@ function koeAjo() {
         klik18(1);
         vaite(viivat18() === '0,6',
               'luukku ' + paiva + ': nasta leikkasi kierroksen vaihdon aikana (' + viivat18() + ')');
+        veda18([[90, 0.9], [270, 0.9]]);
+        vaite(viivat18() === '0,6',
+              'luukku ' + paiva + ': veto leikkasi kierroksen vaihdon aikana (' + viivat18() + ')');
         odotaKierros18(2);
         return;
       }

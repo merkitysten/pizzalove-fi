@@ -6776,6 +6776,8 @@ TEHTAVAT.paristot = function (paikka, o, luukku, valmis, apu) {
    leikkuri leikkaa pizzan KESKIPISTEESTÄ nastan kohdalle. Uusi napautus
    samaan nastaan poistaa leikkauksen. Kolme kierrosta, joka kierroksella
    uusi pizza ja uusi apinaporukka: 2, 4 ja 3 apinaa.
+   Lisäksi sormella voi vetää (Marko 18.12.2026), ks. «veto» alempana, ja
+   nastat vilkkuvat, kunnes ensimmäinen leikkaus on tehty.
 
    ⚠️ TASAN = TASAVÄLEIN. N apinalle kelpaa N leikkausta, joiden välit ovat
    kaikki 12 / N nastaa. Kolmella apinalla puolittaminen ei auta (P131):
@@ -6900,6 +6902,8 @@ TEHTAVAT.leikkaa = function (paikka, o, luukku, valmis, apu) {
   lauta.addEventListener('animationend', function () {
     lauta.classList.remove('leikkuulauta--uusi');
   });
+  var vetokerros = svg('g', { class: 'leikkuulauta__vetokerros' });
+  lava.appendChild(vetokerros);
   var napit = NASTAT.map(function (p, i) {
     var n = e('button', 'leikkuulauta__nasta');
     n.type = 'button';
@@ -6907,15 +6911,137 @@ TEHTAVAT.leikkaa = function (paikka, o, luukku, valmis, apu) {
     /* ⚠️ Reunanastan kosketusala pysyy kuvan sisällä (P76 kohta 1):
        kello 3:n ja 9:n nastat ovat 40 px:n päässä kuvan reunasta, ja
        keskitetty 130 px:n ala ylitti kortin 360 px:n ruudulla. */
-    n.style.left = pros(Math.max(0, Math.min(KL - NK, p[0] - NK / 2)), KL);
-    n.style.top = pros(Math.max(0, Math.min(KK - NK, p[1] - NK / 2)), KK);
+    var vasen = Math.max(0, Math.min(KL - NK, p[0] - NK / 2));
+    var yla = Math.max(0, Math.min(KK - NK, p[1] - NK / 2));
+    n.style.left = pros(vasen, KL);
+    n.style.top = pros(yla, KK);
     n.style.width = pros(NK, KL);
     n.style.height = pros(NK, KK);
+    /* Vihjevalo kuvan nastan keskelle: reunanastan nappi ei ole nastan
+       kohdalla keskitetty (yllä), joten valon paikka annetaan erikseen.
+       `--i` porrastaa valon kiertämään kellotaulun ympäri. */
+    n.style.setProperty('--nx', pros(p[0] - vasen, NK));
+    n.style.setProperty('--ny', pros(p[1] - yla, NK));
+    n.style.setProperty('--i', String(i));
     n.addEventListener('click', function () { napauta(i); });
     lauta.appendChild(n);
     return n;
   });
   paikka.appendChild(lauta);
+
+  /* ---- veto: sormella leikkaaminen ----
+     ⚠️ RAAHAUS JA NAPAUTUS MOLEMMAT (Marko 30.11.2026: «Eli molempi
+     parempi. Tämä koskee kaikkia pelejä.»), ja luukussa 8 pala leikataan
+     vetämällä. Marko 18.12.2026: «Koitin sormella sitä ensin puolittaa
+     mutta se ei hyväksynyt sitä.» Leikkuri leikkaa yhä KESKIPISTEESTÄ
+     nastalle (P131), joten veto napsahtaa nastoihin:
+       · reunasta reunaan keskikohdan kautta: halkaisija. Lähes suora veto
+         suoristuu kahdeksi VASTAKKAISEKSI nastaksi, koska lapsen sormi ei
+         osu keskipisteeseen tarkalleen.
+       · keskeltä reunalle tai reunalta kohti keskustaa: yksi nasta.
+       · veto, joka ei käy lähellä keskustaa (reunan siivu, suikaleet), ei
+         leikkaa: sellaista leikkausta robotin leikkuri ei tee. Nastat
+         vilkkuvat muistutukseksi, eikä teksti muutu (ei «väärin», P77).
+     Veto vain LISÄÄ leikkauksia. Poisto on yhä nastan napautus.
+     ⚠️ Kaappaus vasta liikkeestä: jos se otettaisiin jo painalluksessa,
+     napautuksen `click` osuisi laudalle eikä nastaan, ja napautus lakkaisi
+     toimimasta. */
+  var KESKUS = 0.3 * (REUNA.length ? Math.max.apply(null, REUNA) : Math.min(KL, KK) * 0.42);
+  var VETO_MIN = 12;          // px ruudulla: lyhyempi liike on napautus (P75: 6 < 12 < 24)
+  var veto = null;
+  function kuvaPiste(ev) {
+    var r = lauta.getBoundingClientRect();
+    return [(ev.clientX - r.left) / r.width * KL, (ev.clientY - r.top) / r.height * KK];
+  }
+  function etaisyys(p) { return Math.sqrt((p[0] - KX) * (p[0] - KX) + (p[1] - KY) * (p[1] - KY)); }
+  function pisteenKulma(p) {
+    var a = Math.atan2(p[0] - KX, -(p[1] - KY)) * 180 / Math.PI;
+    return a < 0 ? a + 360 : a;
+  }
+  function kulmaero(a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+  function lahinNasta(aste) { return Math.round(aste / (360 / N)) % N; }
+  /* Vedon reitin lähin kohta keskipisteeseen, myös näytteiden välissä:
+     nopea veto antaa vain muutaman `pointermove`n. */
+  function lahinKeskusta(polku) {
+    var min = etaisyys(polku[0]);
+    for (var k = 1; k < polku.length; k++) {
+      var a = polku[k - 1], b = polku[k];
+      var dx = b[0] - a[0], dy = b[1] - a[1], pit = dx * dx + dy * dy;
+      var t = pit ? Math.max(0, Math.min(1, ((KX - a[0]) * dx + (KY - a[1]) * dy) / pit)) : 0;
+      min = Math.min(min, etaisyys([a[0] + t * dx, a[1] + t * dy]));
+    }
+    return min;
+  }
+  /* Vedon nastat, tai null jos veto ei leikkaa (ks. yllä). */
+  function vetoNastat(polku) {
+    var a = polku[0], b = polku[polku.length - 1];
+    var ra = etaisyys(a), rb = etaisyys(b), ka = pisteenKulma(a), kb = pisteenKulma(b);
+    if (ra < KESKUS && rb < KESKUS) return null;
+    if (ra < KESKUS) return [lahinNasta(kb)];
+    if (rb < KESKUS) return [lahinNasta(ka)];
+    if (kulmaero(ka, kb) <= 25) return [lahinNasta(ra >= rb ? ka : kb)];
+    if (lahinKeskusta(polku) > KESKUS) return null;
+    if (kulmaero(ka, kb) >= 140) {
+      var j = lahinNasta(pisteenKulma([KX + b[0] - a[0], KY + b[1] - a[1]]));
+      return [(j + N / 2) % N, j];
+    }
+    return [lahinNasta(ka), lahinNasta(kb)];
+  }
+  /* Sormen jälki ja tulevat leikkaukset vedon aikana: lapsi näkee, mihin
+     nastaan veto napsahtaa, ennen kuin nostaa sormen. */
+  function piirraVeto() {
+    vetokerros.textContent = '';
+    vetokerros.appendChild(svg('polyline', { class: 'leikkuulauta__veto',
+      points: veto.polku.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') }));
+    (vetoNastat(veto.polku) || []).forEach(function (i) {
+      if (leikattu.indexOf(i) >= 0) return;
+      vetokerros.appendChild(svg('line', { x1: KX, y1: KY, x2: NASTAT[i][0], y2: NASTAT[i][1],
+                                           class: 'leikkuulauta__tuleva', 'data-nasta': String(i) }));
+    });
+  }
+  function muistuta() {
+    lauta.classList.remove('leikkuulauta--muistuta');
+    void lauta.offsetWidth;
+    lauta.classList.add('leikkuulauta--muistuta');
+    setTimeout(function () { lauta.classList.remove('leikkuulauta--muistuta'); }, 3600);
+  }
+  /* ⚠️ Pidon aikana (`lukko`) veto ei ala lainkaan, ja se riittää: veto
+     päättyy vain samaan sormeen, joten kierros ei voi valmistua kesken
+     vedon. */
+  lauta.addEventListener('pointerdown', function (ev) {
+    if (ohi || lukko || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    veto = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, polku: [kuvaPiste(ev)], liikkui: false };
+  });
+  lauta.addEventListener('pointermove', function (ev) {
+    if (!veto || ev.pointerId !== veto.id) return;
+    if (!veto.liikkui) {
+      if (Math.abs(ev.clientX - veto.x) + Math.abs(ev.clientY - veto.y) < VETO_MIN) return;
+      veto.liikkui = true;
+      if (lauta.setPointerCapture) { try { lauta.setPointerCapture(ev.pointerId); } catch (x) {} }
+    }
+    veto.polku.push(kuvaPiste(ev));
+    piirraVeto();
+    ev.preventDefault();
+  });
+  function lopetaVeto(ev, leikkaa) {
+    if (!veto || ev.pointerId !== veto.id) return;
+    var v = veto;
+    veto = null;
+    vetokerros.textContent = '';
+    if (!v.liikkui || !leikkaa) return;
+    v.polku.push(kuvaPiste(ev));
+    var uudet = vetoNastat(v.polku);
+    if (!uudet) { muistuta(); return; }
+    var lisatty = false;
+    uudet.forEach(function (i) {
+      if (leikattu.indexOf(i) < 0) { leikattu.push(i); lisatty = true; }
+    });
+    if (!lisatty) return;
+    piirra();
+    arvioi();
+  }
+  lauta.addEventListener('pointerup', function (ev) { lopetaVeto(ev, true); });
+  lauta.addEventListener('pointercancel', function (ev) { lopetaVeto(ev, false); });
 
   /* ---- valmiit pizzat lautasilla ---- */
   var tehdyt = e('div', 'leikkuutehdyt sailyta');
@@ -6935,6 +7061,9 @@ TEHTAVAT.leikkaa = function (paikka, o, luukku, valmis, apu) {
       viivat.appendChild(svg('line', { x1: KX, y1: KY, x2: p[0], y2: p[1],
                                        class: 'leikkuulauta__viiva', 'data-nasta': String(i) }));
     });
+    /* Vihjevalo sammuu ensimmäisestä leikkauksesta eikä palaa uusiin
+       pizzoihin: lapsi on jo löytänyt nastat. */
+    if (leikattu.length) lauta.classList.add('leikkuulauta--osattu');
     napit.forEach(function (n, i) {
       var on = leikattu.indexOf(i) >= 0;
       n.classList.toggle('leikkuulauta__nasta--leikattu', on);

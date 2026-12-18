@@ -1085,7 +1085,7 @@
    "en": ""
   },
   "luukut.18.0.vastaukset.alku": {
-   "fi": "Napauta nastaa, niin robotti leikkaa pizzan keskeltä nastaan asti. Uusi napautus samaan nastaan poistaa leikkauksen.",
+   "fi": "Napauta nastaa tai vedä sormella pizzan yli, niin robotti leikkaa pizzan keskeltä nastaan asti. Uusi napautus samaan nastaan poistaa leikkauksen.",
    "en": ""
   },
   "luukut.18.0.vastaukset.riita": {
