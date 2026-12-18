@@ -36,6 +36,21 @@
     "paavideo_otsikko": "Katso, miten peliä pelataan",
     "paavideo_kuvaus": "Säännöt selitetään oikean pelin lomassa.",
     "aiheet_otsikko": "Hyppää kohtaan:",
+    "aloitusvideo": {
+      "otsikko": "Aloita tästä: laatikon avaus ja ensimmäinen peli",
+      "kuvaus": "Hilla pyytää iskää näyttämään, miten peli aloitetaan, ja ensimmäinen pizza on valmis seitsemässä minuutissa.",
+      "aiheet": {
+        "avaus": "Laatikon avaus",
+        "boksit": "Boksien kokoaminen",
+        "tarrat": "Nopea aloitus: yksi tarra per väri",
+        "vaaka": "Punnukset ja apinavaaka voi jättää laatikkoon",
+        "kortit": "Pizzakortit pöytään",
+        "vuoro": "Ensimmäinen vuoro",
+        "pizza": "Ensimmäinen pizza",
+        "apinakortti": "Apinakortti: Pizza Party!",
+        "lisahoyry": "Lisähöyry-lisäsääntö"
+      }
+    },
     "aiheet": {
       "valmistus": "Miten pizza valmistetaan?",
       "kolme_tapaa": "Kolme erilaista pelimuotoa",

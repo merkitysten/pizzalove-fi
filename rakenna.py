@@ -934,6 +934,55 @@ def paavideo(avain, nimi, t):
                 e(ui['paavideo_otsikko']), merkki, e(ui['paavideo_kuvaus']), aiheet(avain, ui)) + paavideo_ld(avain, nimi, t)
 
 
+# 🔵 ALOITUSVIDEO LAUTAPELISIVUN YLIMMÄKSI (Marko 18.12.2026: «Meillä on nyt tehtynä hyviä videoita sekä
+# lauta- että korttipeliin liittyen, niin ne pitäisi olla nyt hyvin näkyvillä ainakin verkkosivuilla. … Tänään on
+# julkaistu video lautapelin avaamisesta ja pelin valmistelusta ensimmäistä pelikertaa varten.» → valinta
+# «Ensimmäiseksi "Aloita tästä"»). Video tulee hyppylinkkien alle ennen lukua «Ennen ensimmäistä peliä».
+# Kattava peliohje (PAAVIDEOT['lauta']) jää «Näin peli toimii» -luvun alkuun.
+# ⚠️ VAIN SUOMEKSI: videolla on 18.12. vain suomenkielinen tekstitys. Siksi tekstit ovat vain fi.json:n
+# `ui.aloitusvideo`:ssa (sama syy kuin LYHYET: `ui` ei kaada konekielten sivuja eikä avainvertailua).
+# Video on PYSTY (1080×1920, ffprobe 18.12.) ja kansi VAAKA, joten käytetään .paavideo-tyyliä.
+# (tunnus, kieli, kesto s, julkaisupäivä). Aiheet = YouTube-kuvauksen «Videon sisältö» -kappaleet
+# (Videotuotanto/YouTube_julkaisu_lautapelin_avaus_ja_ensimmainen_peli.md). Pois «Näytä, iskä…» (alku),
+# «Pizzanpalat ja kortit», «Noppa ja täytetornit», «Miksi nappulat…», «Miksi paloissa on numerot?»,
+# «Hilla opettaa somevideon» ja määräaikainen «Videolla avattu peli 30 €:lla».
+ALOITUSVIDEO = ('AgkI28W_hNo', 'fi', 697, '2026-12-18')
+ALOITUSVIDEO_AIHEET = [(30, 'avaus'), (45, 'boksit'), (216, 'tarrat'), (334, 'vaaka'), (359, 'kortit'),
+                       (393, 'vuoro'), (420, 'pizza'), (466, 'apinakortti'), (519, 'lisahoyry')]
+
+
+def aloitusvideo(t):
+    """Lautapelisivun «Aloita tästä» -video (ALOITUSVIDEO). Tyhjä muilla kielillä kuin videon omalla."""
+    tunnus, kieli, kesto, julkaistu = ALOITUSVIDEO
+    ui = t['ui']
+    a = ui.get('aloitusvideo')
+    if t['lang'] != kieli or not a:
+        return ''
+    napit = ''.join('<li><button class="aihe" type="button" data-t="%d"><span class="aihe__aika">%d:%02d</span>'
+                    '%s</button></li>' % (sek, sek // 60, sek % 60, e(a['aiheet'][k]))
+                    for sek, k in ALOITUSVIDEO_AIHEET)
+    html = '''<figure class="video-kortti paavideo" id="aloita">
+  <button class="video" type="button" data-id="%s" aria-label="%s: %s">
+    <img src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+    <span class="video__kesto">%d:%02d</span>
+  </button>
+  <figcaption><strong>%s</strong><span class="paavideo__kuvaus">%s</span></figcaption>
+  <div class="aiheet"><p class="aiheet__otsikko">%s</p><ul>%s</ul></div>
+</figure>''' % (tunnus, e(ui['katso_video']), e(a['otsikko']), tunnus, kesto // 60, kesto % 60,
+                  e(a['otsikko']), e(a['kuvaus']), e(ui['aiheet_otsikko']), napit)
+    data = {'@type': 'VideoObject', 'name': a['otsikko'], 'description': a['kuvaus'],
+            'thumbnailUrl': 'https://i.ytimg.com/vi/%s/maxresdefault.jpg' % tunnus,
+            'uploadDate': julkaistu, 'duration': 'PT%dM%dS' % (kesto // 60, kesto % 60),
+            'embedUrl': 'https://www.youtube-nocookie.com/embed/%s' % tunnus,
+            'url': 'https://www.youtube.com/watch?v=%s' % tunnus, 'inLanguage': kieli,
+            'publisher': {'@id': ORGANISAATIO['@id']},
+            'hasPart': [{'@type': 'Clip', 'name': a['aiheet'][k], 'startOffset': sek,
+                         'endOffset': ALOITUSVIDEO_AIHEET[i + 1][0] if i + 1 < len(ALOITUSVIDEO_AIHEET) else kesto,
+                         'url': 'https://www.youtube.com/watch?v=%s&t=%d' % (tunnus, sek)}
+                        for i, (sek, k) in enumerate(ALOITUSVIDEO_AIHEET)]}
+    return html + rakennetieto(data)
+
+
 def rakennetieto(data):
     """schema.org-tieto <script type="application/ld+json">-lohkona. eristatunnisteet()
     ohittaa skriptit, joten ®-merkit ja luvut säilyvät JSONissa ehjinä."""
@@ -1876,6 +1925,7 @@ def lautapeli(t, kaikki):
 <p class="ingressi">%s</p>
 <ul class="pelin-tiedot">%s</ul>
 %s<nav class="hyppylinkit">%s</nav>
+%s
 
 <h2 id="kokoaminen">%s</h2>
 <p>%s</p>
@@ -1937,7 +1987,7 @@ def lautapeli(t, kaikki):
 <p>%s</p>
 %s
 %s
-''' % (e(s['h1']), e(s['ingressi']), tiedot, opasnappi(s), hyppy,
+''' % (e(s['h1']), e(s['ingressi']), tiedot, opasnappi(s), hyppy, aloitusvideo(t),
        e(s['kokoaminen_otsikko']), e(s['kokoaminen']), pikaohje(s), kok,
        e(s['peli_otsikko']), paavideo('lauta', s['h1'], t), e(s.get('lauta_otsikko', '')), lautakartta(s, t),
        e(s['voittaminen_otsikko']), opasmountti('voitto', t), s['voittaminen'],
