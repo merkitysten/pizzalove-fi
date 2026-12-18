@@ -156,7 +156,7 @@
     "arviot_otsikko": "Ce que d’autres en disent",
     "arviot_linkki": "Lire la critique complète (en finnois)",
     "arviot_kaannos": "Citation traduite du finnois.",
-    "arviot": {"lautapeliopas-korttipeli": {"aihe": "critique du jeu de cartes Pizza Love, 3 mars 2026", "lainaus": "Pizza Love respire l’amour de Blomqvist pour les mathématiques ! En jouant, on sent les divisions et les multiplications, et on goûte les additions et les soustractions – dans le bon sens du terme."}}
+    "arviot": {"lautapeliopas-korttipeli": {"aihe": "critique du jeu de cartes Pizza Love, 3 mars 2026", "lainaus": "Pizza Love respire l’amour de Blomqvist pour les mathématiques ! En jouant, on sent les divisions et les multiplications, et on goûte les additions et les soustractions – dans le bon sens du terme."}, "forsbom-opettaja": {"rooli": "professeur des écoles", "aihe": "4e année de primaire", "lainaus": "Les élèves ont été vraiment enthousiasmés par le jeu. L’un d’eux en particulier, qui a des difficultés avec les exercices scolaires « ordinaires », a pu montrer ses compétences grâce au jeu. Nous avons joué aux trois versions du jeu de cartes Pizza Love, et cet élève ne se lasse pas du jeu : il trouve toujours de nouvelles façons d’y jouer."}}
   },
   "korttipeli": {
     "title": "Jeu de cartes Pizza Love® – règles et vidéos",

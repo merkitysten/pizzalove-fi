@@ -156,7 +156,7 @@
     "arviot_otsikko": "What others say",
     "arviot_linkki": "Read the full review (in Finnish)",
     "arviot_kaannos": "Quote translated from Finnish.",
-    "arviot": {"lautapeliopas-korttipeli": {"aihe": "review of the Pizza Love card game, 3 March 2026", "lainaus": "Pizza Love radiates Blomqvist’s love of maths! Playing it, you can smell division and multiplication, and taste addition and subtraction in your mouth – in a good way."}}
+    "arviot": {"lautapeliopas-korttipeli": {"aihe": "review of the Pizza Love card game, 3 March 2026", "lainaus": "Pizza Love radiates Blomqvist’s love of maths! Playing it, you can smell division and multiplication, and taste addition and subtraction in your mouth – in a good way."}, "forsbom-opettaja": {"rooli": "class teacher", "aihe": "4th grade", "lainaus": "The pupils have been really enthusiastic about the game. In particular, one pupil who struggles with “ordinary” school tasks has been able to show their skills through the game. We have played all three versions of the Pizza Love card game, and this pupil never gets tired of the game but always finds new ways to play it."}}
   },
   "korttipeli": {
     "title": "Pizza Love® card game – rules and videos",

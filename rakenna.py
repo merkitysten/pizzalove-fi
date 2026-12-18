@@ -135,12 +135,24 @@ TEKIJAT_SIVU = {'fi': 'tekijat', 'sv': 'skaparna', 'en': 'makers', 'de': 'macher
 # ja sivu sanoo sen (arviot_kaannos). Kirjoittajan kuvia ei käytetä: ne ovat hänen.
 # ⚠️ Arvostelussa on pelimuodon vanha nimi Pizza Bruno: älä valitse lainausta, jossa se on.
 # Saman sivuston lautapeliarvostelu on tulossa → uusi rivi tähän ja käännökset kielitiedostoihin.
+# 🔵 Marko 18.12.2026 (Rosa Forsbomin palaute, «Lupa on», «suomeksi kirjoitti»): mukana voi olla myös
+# käyttäjän palaute, kun siihen on julkaisulupa nimellä (palautekäytäntö A, PAATOSLOKI 9.10.2026).
+# Silloin ei ole url:ia eikä julkaisua: nimen perään tulee kielitiedoston rooli ja aihe, eikä linkkiä.
+# ⚠️ Palautteen «kolmea versiota» on käännöksissä «versions» eikä pelimuoto: kirjoittaja ei sano,
+# tarkoittaako hän pelimuotoja vai Family/Friends/Winter-painoksia, joten käännös ei tulkitse.
 ARVOSTELUT = [
     {'avain': 'lautapeliopas-korttipeli', 'kieli': 'fi',
      'url': 'https://www.lautapeliopas.fi/peliarvostelut/pizza-love-korttipeli/',
      'kirjoittaja': 'Juho Ljokkoi', 'julkaisu': 'Lautapeliopas.fi', 'pvm': '2026-03-03',
      'lainaus': 'Pizza Lovesta huokuu Blomqvistin rakkaus matematiikkaan! Tätä pelatessa jako- ja '
                 'kertolaskut tuoksuvat ja suussa maistuu plus- ja miinuslaskut – siis hyvällä tavalla.'},
+    # Rosan kirjallinen palaute Markolle. Ote on kolme peräkkäistä virkettä sellaisinaan,
+    # myös puuttuva pilkku «kanssa on» ja lainausmerkit: sitaattia ei siistitä.
+    {'avain': 'forsbom-opettaja', 'kieli': 'fi', 'kirjoittaja': 'Rosa Forsbom',
+     'lainaus': 'Oppilaat ovat olleet todella innostuneita pelistä. Erityisesti eräs oppilaista, jolla on '
+                'vaikeuksia “tavallisten” koulutehtävien kanssa on voinut osoittaa taitojaan pelin avulla. '
+                'Olemme pelanneet Pizza Love -korttipelejä kaikkia kolmea versiota, eikä kyseinen oppilas '
+                'kyllästy peliin vaan löytää aina uusia tapoja pelata peliä.'},
 ]
 YOUTUBE_KANAVA = 'https://www.youtube.com/channel/UC6hKTw_YZyR9EnbFCahuHVg'
 INSTAGRAM = 'https://www.instagram.com/pizzalove_game/'
@@ -1209,18 +1221,26 @@ def etusivu(t, kaikki):
 
 def arviot(t):
     """Tekijät-sivun «Mitä muut sanovat» (ARVOSTELUT). Arvostelun kielellä lainaus on alkuperäinen,
-    muilla kielillä käännös, joka merkitään käännökseksi."""
+    muilla kielillä käännös, joka merkitään käännökseksi. Julkaistulla arvostelulla on julkaisu ja
+    linkki; palautteella (ei url:ia) nimen perään tulee rooli eikä linkkiä."""
     s = t['tekijat']
     osat = []
     for a in ARVOSTELUT:
         k = s['arviot'][a['avain']]
         alkuperainen = t['lang'] == a['kieli']
+        kaannos = '' if alkuperainen else ' <span class="arvio__kaannos">%s</span>' % e(s['arviot_kaannos'])
+        if a.get('url'):
+            cite = ' cite="%s"' % e(a['url'])
+            kuka = '<b>%s</b>, %s · %s<br><a href="%s" hreflang="%s">%s</a>%s' % (
+                e(a['kirjoittaja']), e(a['julkaisu']), e(k['aihe']), e(a['url']), a['kieli'],
+                e(s['arviot_linkki']), kaannos)
+        else:
+            cite = ''
+            kuka = '<b>%s</b>, %s · %s%s' % (e(a['kirjoittaja']), e(k['rooli']), e(k['aihe']), kaannos)
         osat.append('''<figure class="arvio">
-    <blockquote cite="%s"><p>%s</p></blockquote>
-    <figcaption><b>%s</b>, %s · %s<br><a href="%s" hreflang="%s">%s</a>%s</figcaption>
-  </figure>''' % (e(a['url']), e(a['lainaus'] if alkuperainen else k['lainaus']),
-                  e(a['kirjoittaja']), e(a['julkaisu']), e(k['aihe']), e(a['url']), a['kieli'],
-                  e(s['arviot_linkki']), '' if alkuperainen else ' <span class="arvio__kaannos">%s</span>' % e(s['arviot_kaannos'])))
+    <blockquote%s><p>%s</p></blockquote>
+    <figcaption>%s</figcaption>
+  </figure>''' % (cite, e(a['lainaus'] if alkuperainen else k['lainaus']), kuka))
     return '<h2>%s</h2>\n  %s\n' % (e(s['arviot_otsikko']), '\n  '.join(osat))
 
 

@@ -197,7 +197,7 @@
     "yhteys": "Kysymykset, tilaukset ja yhteistyö:",
     "arviot_otsikko": "Mitä muut sanovat",
     "arviot_linkki": "Lue koko arvostelu",
-    "arviot": {"lautapeliopas-korttipeli": {"aihe": "arvostelu Pizza Love -korttipelistä 3.3.2026"}}
+    "arviot": {"lautapeliopas-korttipeli": {"aihe": "arvostelu Pizza Love -korttipelistä 3.3.2026"}, "forsbom-opettaja": {"rooli": "luokanopettaja", "aihe": "4. luokka"}}
   },
   "korttipeli": {
     "title": "Pizza Love® -korttipeli – ohjeet, säännöt ja videot",
