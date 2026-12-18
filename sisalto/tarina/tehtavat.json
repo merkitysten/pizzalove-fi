@@ -1221,23 +1221,45 @@
     ],
     "21": [
       {
-        "laji": "hyllyt",
-        "ohje": "Täytä reen hyllyjä.",
-        "hyllyja": 8,
-        "paikkoja": 3,
-        "tayte": 2,
-        "jatko": "Jatka tarinaa",
+        "laji": "lampomittari",
+        "ohje": "Lue kortti ja siirrä lämpömittarin lukemaa. Muista: kun pakkanen lisääntyy, lämpö vähenee.",
+        "alku": 0,
+        "ylin": 5,
+        "alin": -10,
+        "kortit": [
+          {
+            "teksti": "Apinat huutavat «Lisää!». Pakkanen lisääntyy 3 astetta.",
+            "lukema": -3
+          },
+          {
+            "teksti": "Basso nostaa lyhdyn korkealle. Lämpö lisääntyy 1 asteen.",
+            "lukema": -2
+          },
+          {
+            "teksti": "Savu valuu portaita alas. Lämpö vähenee 4 astetta.",
+            "lukema": -6
+          },
+          {
+            "teksti": "Poksi avaa uunin lämpöventtiilin, ja tuli leimahtaa. Pakkanen vähenee 2 astetta.",
+            "lukema": -4
+          },
+          {
+            "teksti": "Kaikki apinat huutavat yhteen ääneen «LISÄÄ!». Pakkanen lisääntyy 6 astetta.",
+            "lukema": -10
+          }
+        ],
         "sanat": {
-          "tyhja": "Tyhjä paikka hyllyllä",
-          "pizza": "Pizzalaatikko hyllyllä"
+          "mittari": "Lämpömittari",
+          "ylos": "Viiva ylös",
+          "alas": "Viiva alas",
+          "valmis": "Valmis"
         },
         "vastaukset": {
-          "alku": "Napauta hyllypaikkaa, niin siihen tulee pizza.",
-          "kesken": "",
-          "hyllyTaysi": ""
+          "alku": "Siirrä punaista viivaa nuolilla tai vetämällä, ja paina Valmis.",
+          "vaara": "Kuuntele kortti uudestaan. Lisääntyykö lämpö vai pakkanen?"
         },
-        "kuittaus": "Tutkit, montako pizzaa rekeen mahtuu.",
-        "kuittausApu": "Poksi tutki, montako pizzaa rekeen mahtuu."
+        "kuittaus": "Seurasit, miten pakkanen kiristyi.",
+        "kuittausApu": "Poksi seurasi lämpömittaria."
       }
     ],
     "22": [

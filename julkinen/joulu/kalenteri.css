@@ -2919,6 +2919,77 @@ button,input,select,textarea{font-family:inherit}
   .tayte10--palaa { animation: none; box-shadow: 0 0 0 4px var(--oranssi); }
 }
 
+/* -------------------------------------- luukku 21 · lämpömittari (P135) */
+/* Mittari vasemmalla, kortti ja ohjaimet oikealla. ⚠️ RINNAKKAIN MYÖS
+   360 PX:N RUUDULLA (P90 A.2): nappi ja viiva, jota se liikuttaa, ovat
+   samassa näkymässä. Mittarin mitat ovat kuvan (342 × 1200), ja kaikki
+   sen sisällä on prosentteja kuvasta — ks. `TEHTAVAT.lampomittari`. */
+.lampo { display: flex; gap: 12px; align-items: flex-start; justify-content: center;
+  margin: 4px 0 2px; }
+.lampo__kehys { flex: 0 0 auto; }
+.lampo__mittari { position: relative; width: clamp(100px, 27vw, 124px);
+  aspect-ratio: 342 / 1200; touch-action: none; user-select: none;
+  -webkit-user-select: none; cursor: ns-resize; border-radius: 40px; }
+.lampo__mittari:focus-visible { outline: 3px solid #f6c862; outline-offset: 2px; }
+.lampo__kuva { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  pointer-events: none; }
+.lampo__asteikko { position: absolute; inset: 0; pointer-events: none; }
+/* Asteikko putken vasemmalla puolella: viiva kiinni putkessa (x 148 =
+   43,3 %), luku viivan vasemmalla puolella kerman värisellä paneelilla
+   (x 54 = 15,8 %). */
+.lampo__viiva { position: absolute; left: 36.5%; width: 6.3%; height: 2px;
+  margin-top: -1px; background: #6b4521; border-radius: 1px; }
+.lampo__viiva--nolla { left: 33%; width: 9.8%; height: 3px; margin-top: -1.5px;
+  background: #3a2410; }
+.lampo__luku { position: absolute; right: 64.5%; transform: translateY(-50%);
+  font-size: 10.5px; font-weight: 800; line-height: 1; color: #4a2e12;
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lampo__luku--nolla { font-size: 12px; color: #2a1a08; }
+/* Punainen viiva: putken keskellä (x 176 = 51,6 %), alkaa pallon sisältä. */
+.lampo__punainen { position: absolute; left: 49%; width: 5.2%;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #a80200, #ee1407 40%, #ff6a55 58%, #d80c00);
+  transition: top .35s ease; }
+.lampo__mittari--veto .lampo__punainen { transition: none; }
+.lampo__mittari--oikein .lampo__punainen { box-shadow: 0 0 10px 2px rgba(255, 197, 61, .95); }
+.lampo__mittari--torju { animation: torju .4s ease; }
+.lampo__puoli { flex: 1 1 0; min-width: 0; max-width: 260px; display: flex;
+  flex-direction: column; gap: 10px; padding-top: 6px; }
+.lampo__puoli .ohjerivi, .lampo__puoli .palaute { margin-top: 0; }
+/* Väärän lukeman repliikki vieritetään näkyviin (`nearest`). ⚠️ Ruututilan
+   alapalkki (`.kehysala`, 📐 92 px) on vierityslaatikon SISÄLLÄ, joten
+   ilman tätä marginaalia selain pitää palkin alle jäänyttä riviä jo
+   näkyvänä eikä vieritä lainkaan (mitattu 360 × 640, 19.12.2026). */
+.arkki--ruudut .lampo__puoli .palaute { scroll-margin-bottom: 100px; }
+/* Kortti on tekstikortti (P135: ei korttikuvia eikä emojeja, P110). */
+.lampo__kortti { margin: 0; padding: 10px 11px; border-radius: 10px;
+  background: #fffaf0; color: #2a1a08; border: 2px solid #c9a06a;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .22); font-size: 15px; line-height: 1.36;
+  font-weight: 700; }
+.lampo__kortti--uusi { animation: lampoKortti .4s ease-out; }
+.lampo__kortti--tehty { border-color: #e0a92c; box-shadow: 0 0 0 3px rgba(255, 197, 61, .55); }
+@keyframes lampoKortti { from { transform: translateY(-8px); opacity: 0; }
+  to { transform: none; opacity: 1; } }
+.lampo__ohjaimet { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+/* Nuolet vierekkäin: allekkain oikea sarake kasvoi mittaria pidemmäksi. */
+.lampo__nuolet { display: flex; gap: 16px; justify-content: center; }
+.lampo__nuoli { width: 52px; height: 52px; }
+.lampo__nuoli::before { width: 46px; height: 46px; }
+.lampo__nuoli svg { width: 24px; height: 24px; }
+.lampo__nuoli--ylos svg { transform: rotate(180deg); }
+.lampo__nuoli:disabled { cursor: default; opacity: .38; }
+.lampo__valmis { margin-top: 2px; }
+.lampo__valmis:disabled { opacity: .5; cursor: default; }
+/* Kuittauksessa mittari on pienempi: se on lapsen tuotos, ei työkalu. */
+.vuoro__tuotos .lampo__kehys { display: flex; justify-content: center; }
+.vuoro__tuotos .lampo__mittari { width: 76px; cursor: default; }
+.vuoro__tuotos .lampo__luku { font-size: 8px; }
+.vuoro__tuotos .lampo__luku--nolla { font-size: 9px; }
+@media (prefers-reduced-motion: reduce) {
+  .lampo__punainen { transition: none; }
+  .lampo__mittari--torju, .lampo__kortti--uusi { animation: none; }
+}
+
 /* ----------------------------------------------- luukku 19 · sydänpizza */
 /* ⚠️ Pohjan MUOTO tulee kuvasta, ei CSS:stä: taikinasta muotoiltu sydän ei
    ole pyöreä pizza. */

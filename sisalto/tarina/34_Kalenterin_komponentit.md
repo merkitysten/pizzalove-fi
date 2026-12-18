@@ -43,16 +43,18 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.78rem` | 1 | `.todisteet__teksti` |
 | `1em` | 1 | `.kyltti__rivi--painettu` |
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
-| `10.5px` | 1 | `.kympit .valmispizza__lasku` |
+| `8px` | 1 | `.vuoro__tuotos .lampo__luku` |
+| `9px` | 1 | `.vuoro__tuotos .lampo__luku--nolla` |
+| `10.5px` | 2 | `.kympit .valmispizza__lasku`, `.lampo__luku` |
 | `11px` | 2 | `.vuoro__tuotos .valmispizza__lasku`, `.arvopaikka .valmispizza__lasku` |
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
-| `12px` | 4 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
+| `12px` | 5 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 10 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
 | `14px` | 7 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
-| `15px` | 13 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
+| `15px` | 14 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
 | `16px` | 7 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
 | `17px` | 2 | `.tarina h3`, `.arvopizza__arvo` |

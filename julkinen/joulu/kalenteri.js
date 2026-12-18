@@ -4080,7 +4080,14 @@ function koeAjo() {
           'sydän-tehtävä hävisi sekä kalenterista että koodista');
     vaite(!kalenterissa('arvopizzat') || arvopizzatMitattu,
           'luukun 19 yhtä arvokkaita pizzoja ei mitattu kertaakaan');
-    vaite(hyllyMitattu, 'luukun 21 hyllyjä ei mitattu kertaakaan');
+    /* ⚠️ HYLLYT ODOTTAVAT LUUKKUA (P135): luukku 21 on nyt lämpömittari.
+       Vartija KÄÄNNETTIIN eikä poistettu, kuten sydänpizzalla (P132). */
+    vaite(!kalenterissa('hyllyt') || hyllyMitattu,
+          'luukun 21 hyllyjä ei mitattu kertaakaan');
+    vaite(kalenterissa('hyllyt') || !!window.TEHTAVAT.hyllyt,
+          'hylly-tehtävä hävisi sekä kalenterista että koodista');
+    vaite(!kalenterissa('lampomittari') || lampoMitattu,
+          'luukun 21 lämpömittaria ei mitattu kertaakaan');
     vaite(todisteMitattu, 'luukun 23 todisteita ei mitattu kertaakaan');
     vaite(valokuvaMitattu, 'luukun 14 valokuvia ei mitattu kertaakaan');
     /* ⚠️ RESEPTI ODOTTAA LUUKKUA (P126, muistio 70): luukku 17 on nyt
@@ -4977,6 +4984,7 @@ function koeAjo() {
   var paristotMitattu = false;
   var leikkaaMitattu = false;
   var arvopizzatMitattu = false;
+  var lampoMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -5411,7 +5419,10 @@ function koeAjo() {
       /* P132: luukun 19 tuotos on kolmen valmiin pizzan rivi laskuineen
          («9 + 1 + 5 = 15»). Ennen sita tassa oli `.pohja--sydan`
          (Pahvin toive, odottaa nyt luukkua). */
-      19: '.arvopizzat'     // kolme yhta arvokasta pizzaa
+      19: '.arvopizzat',    // kolme yhta arvokasta pizzaa
+      /* P135: luukun 21 tuotos on mittari, jonka viivan lapsi siirsi
+         miinus kymmeneen. b-osa alkaa juuri siita. */
+      21: '.lampo__mittari' // lapsen lukema mittarissa
     };
     if (P77_TULOS[paiva]) {
       var k7 = sisus.querySelector('.vuoro--tehty:not([data-koe-p77])');
@@ -7545,6 +7556,308 @@ function koeAjo() {
         vaite(!!a19Kortti.querySelector('.nappi--lopeta'),
               'luukku ' + paiva + ': kolmas pizza ei tuonut lopetusnappia');
         nyky.arvoVaihe = 4;
+        tehty = true;
+      }
+      else { tehty = true; }
+    }
+    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .lampo__mittari')) {
+      /* P135: luukun 21 lämpömittari. Kävelijä tekee sen, minkä lapsi tekee
+         matkalla: siirtää ensin väärään suuntaan (kolme ylös, kun pakkanen
+         lisääntyy), kokeilee asteikon päät, raahaa viivaa ja tekee kortit.
+         ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN (0 → −3 → −2 → −6 → −4 → −10)
+         EIKÄ LUETTU datasta: sama oppi kuin luukkujen 18 ja 19 haaroissa.
+         ⚠️ Nimet alkavat `l21`: hyllyjen haara käyttää nimiä `…21`. */
+      var l21Data = null;
+      nyky.luukku.osat.forEach(function (x) { if (x.tehtava === 'lampomittari') l21Data = x; });
+      var l21Kortit = (l21Data && l21Data.kortit) || [];
+      var l21Kortti = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+      var l21Mittari = l21Kortti.querySelector('.lampo__mittari');
+      var l21Vaihe = nyky.lampoVaihe || 0;
+      var l21Lukema = function () {
+        var v = l21Mittari.getAttribute('aria-valuenow');
+        return v === null ? null : parseInt(v, 10);
+      };
+      var l21Ylos = function () { return l21Kortti.querySelector('.lampo__nuoli--ylos'); };
+      var l21Alas = function () { return l21Kortti.querySelector('.lampo__nuoli--alas'); };
+      var l21Valmis = function () { return l21Kortti.querySelector('.lampo__valmis'); };
+      var l21Klik = function (n, kertaa) {
+        vaite(!!n, 'luukku ' + paiva + ': mittarin ohjainta ei ole');
+        for (var i = 0; n && i < (kertaa || 1); i++) {
+          n.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }
+      };
+      var l21Teksti = function () {
+        return (l21Kortti.querySelector('.lampo__kortti') || {}).textContent || '';
+      };
+      var l21Pal = function () { return (l21Kortti.querySelector('.palaute') || {}).textContent || ''; };
+      var l21Nimi = function (n) { return 'tehtava-' + nro(paiva) + '-' + n; };
+      var l21Luku = function (v) { return v < 0 ? '\u2212' + (-v) : String(v); };
+      /* Asteikon luvun keskikohta ja viivan yläpää ruudulla. ⚠️ SIIRTYMÄ
+         POIS MITTAUKSEN AJAKSI (sama kuin luukun 19 saapuvat pizzat):
+         mitataan viivan paikkaa, ei siirtymän hetkeä. */
+      var l21LukuY = function (v) {
+        var l = l21Mittari.querySelector('.lampo__luku[data-lukema="' + v + '"]');
+        if (!l) return null;
+        var r = l.getBoundingClientRect();
+        return r.top + r.height / 2;
+      };
+      var l21ViivaY = function () {
+        var p = l21Mittari.querySelector('.lampo__punainen');
+        if (!p) return null;
+        var s = p.style.transition;
+        p.style.transition = 'none';
+        var y = p.getBoundingClientRect().top;
+        p.style.transition = s;
+        return y;
+      };
+      /* Viiva osuu asteikkoon: kalibrointi kuvaan näkyy tästä (P135). */
+      var l21Kohdalla = function (v, hetki) {
+        var a = l21LukuY(v), b = l21ViivaY();
+        vaite(l21Lukema() === v && a !== null && b !== null && Math.abs(a - b) <= 2,
+              'luukku ' + paiva + ': ' + hetki + ': lukema ei ole ' + v + ' tai viiva ei ole luvun '
+              + l21Luku(v) + ' kohdalla (lukema ' + l21Lukema() + ', luku ' + Math.round(a)
+              + ' px, viiva ' + Math.round(b) + ' px, P135)');
+      };
+      /* Raahaus sormella: osoitin asteikon luvun kohdalle. */
+      var l21Veda = function (tyyppi, v) {
+        var r = l21Mittari.getBoundingClientRect();
+        var ev = null;
+        try {
+          ev = new PointerEvent(tyyppi, { bubbles: true, cancelable: true, pointerId: 7,
+            pointerType: 'touch', isPrimary: true, clientX: r.left + r.width / 2,
+            clientY: l21LukuY(v) });
+        } catch (x) { ev = null; }
+        vaite(!!ev, 'luukku ' + paiva + ': osoitintapahtumaa ei voi luoda (' + tyyppi + ')');
+        if (ev) l21Mittari.dispatchEvent(ev);
+      };
+      /* Poksin repliikki on `soitaSanat`in jono eikä ohje (ks. tehtavat.js),
+         joten se mitataan sieppaamalla jono teon ajaksi, kuten luukussa 18. */
+      var l21Jono = function (teko) {
+        var nimet = [], aOli = tila.aani, jOli = NorsuAani.jono;
+        tila.aani = true;
+        NorsuAani.jono = function (ns) { nimet = nimet.concat(ns || []); return Promise.resolve(true); };
+        try { teko(); }
+        finally { NorsuAani.jono = jOli; tila.aani = aOli; }
+        return nimet;
+      };
+      /* KAKSIPUOLINEN ÄÄNIVÄITE kuten luukussa 19: äänitetty kortti jää
+         «Kuuntele uudelleen» -napin ohjeeksi, ja äänittämätöntä nimeä ei
+         ilmoiteta koskaan. Ruututilassa, jossa ohje jää osioon. */
+      var l21Aani = function (nimi, hetki) {
+        vaite(nimi in (nyky.aani21 || {}),
+              'luukku ' + paiva + ': äänen ' + nimi + ' olemassaoloa ei saatu selville');
+        if (!(ruudut && ruudut.osiot && ruudut.osiot.tehtava)) return;
+        var on = !!(nyky.aani21 || {})[nimi];
+        var ilm = ruudut.osiot.tehtava.ohjeNimi;
+        vaite(on ? ilm === nimi : ilm !== nimi,
+              'luukku ' + paiva + ': ' + hetki + (on ? ' ei soinut (' + ilm + ', odotettiin ' + nimi + ')'
+              : ' ilmoitettiin ohjeeksi, vaikka sitä ei ole äänitetty (' + ilm + ', P93 A.2)'));
+      };
+      /* Uusi kortti: teksti datasta, viiva yhä edellisessä oikeassa
+         lukemassa, ohjaimet auki ja kortin ääni ohjeena. */
+      var l21Uusi = function (i, edellinen) {
+        l21Aani(l21Nimi('k' + (i + 1)), (i + 1) + '. kortin ääni');
+        vaite(l21Kortit[i] && l21Teksti() === l21Kortit[i].teksti,
+              'luukku ' + paiva + ': ' + (i + 1) + '. kortti ei tullut esiin («' + l21Teksti() + '», P135)');
+        vaite(l21Lukema() === edellinen && !l21Mittari.classList.contains('lampo__mittari--oikein')
+              && l21Ylos() && !l21Ylos().disabled && !l21Valmis().disabled,
+              'luukku ' + paiva + ': ' + (i + 1) + '. kortti ei alkanut edellisestä lukemasta '
+              + l21Luku(edellinen) + ' tai ohjaimet ovat kiinni (lukema ' + l21Lukema() + ')');
+        vaite(!/väärin/i.test(l21Pal()),
+              'luukku ' + paiva + ': uusi kortti sanoo «väärin»: ' + l21Pal());
+      };
+      /* Oikea lukema: kortti ja viiva hehkuvat, ohjaimet odottavat pidon. */
+      var l21Oikein = function (v) {
+        l21Klik(l21Valmis());
+        vaite(l21Mittari.classList.contains('lampo__mittari--oikein')
+              && !!l21Kortti.querySelector('.lampo__kortti--tehty') && l21Lukema() === v,
+              'luukku ' + paiva + ': oikea lukema ' + l21Luku(v) + ' ei kelvannut (lukema '
+              + l21Lukema() + ', palaute «' + l21Pal() + '», P135)');
+        vaite(!/väärin|oikein/i.test(l21Pal()),
+              'luukku ' + paiva + ': oikea lukema arvioidaan sanoin: ' + l21Pal());
+      };
+      var l21Odota = function (seuraava) {
+        nyky.lampoVaihe = seuraava;
+        /* 🔴 OMA AJASTIN kuten luukuissa 17–19: pito on 1,5 s. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 1800);
+      };
+
+      if (l21Vaihe === 0) {
+        lampoMitattu = true;
+        var l21Odotus = l21Kortit.map(function (k) { return k.lukema; }).join(' | ');
+        vaite(l21Data && l21Odotus === '-3 | -2 | -6 | -4 | -10' && l21Data.alku === 0
+              && l21Data.ylin === 5 && l21Data.alin === -10,
+              'luukku ' + paiva + ': lukemat eivät ole 0 → −3 → −2 → −6 → −4 → −10 tai asteikko '
+              + 'ei ole +5 … −10 (' + l21Odotus + ', P135)');
+        /* SUUNTA TULEE SANOISTA (P135): kortissa ei nuolia eikä merkkejä. */
+        var l21Merkit = l21Kortit.filter(function (k) {
+          return /[+\u2212\u2191\u2193\u2190\u2192]|-\s*\d/.test(k.teksti || '');
+        });
+        vaite(!l21Merkit.length,
+              'luukku ' + paiva + ': kortissa on nuoli tai merkki («'
+              + l21Merkit.map(function (k) { return k.teksti; }).join(' | ') + '», P135)');
+        var l21Odotetut = [];
+        for (var l21v = 5; l21v >= -10; l21v--) l21Odotetut.push(l21Luku(l21v));
+        var l21Luvut = Array.prototype.map.call(l21Mittari.querySelectorAll('.lampo__luku'),
+          function (l) { return l.textContent; });
+        vaite(l21Luvut.join(' ') === l21Odotetut.join(' '),
+              'luukku ' + paiva + ': asteikon luvut eivät ole 5 … −10 (' + l21Luvut.join(' ') + ', P135)');
+        var l21Kuva = l21Mittari.querySelector('img.lampo__kuva');
+        vaite(!!l21Kuva && /luukku-21-mittari\.webp/.test(l21Kuva.getAttribute('src') || '')
+              && !l21Mittari.querySelector('svg, canvas'),
+              'luukku ' + paiva + ': mittari ei ole Markon kuva tai siinä on piirrettyä grafiikkaa (P47, P135)');
+        vaite(l21Teksti() === (l21Kortit[0] || {}).teksti,
+              'luukku ' + paiva + ': ensimmäinen kortti ei ole esillä («' + l21Teksti() + '»)');
+        l21Kohdalla(0, 'alussa');
+        /* RINNAKKAIN JA KORTIN SISÄLLÄ myös puhelimella (P90 A.2, P76):
+           nuoli on mittarin vieressä, ei sen alla. */
+        var l21Kr = l21Kortti.getBoundingClientRect();
+        var l21Mr = l21Mittari.getBoundingClientRect();
+        var l21Yr = l21Ylos().getBoundingClientRect();
+        var l21Vr = l21Valmis().getBoundingClientRect();
+        vaite(l21Mr.left >= l21Kr.left - 1 && l21Vr.right <= l21Kr.right + 1
+              && l21Yr.left >= l21Mr.right && l21Yr.top < l21Mr.bottom && l21Vr.top < l21Mr.bottom,
+              'luukku ' + paiva + ': mittari ja ohjaimet eivät ole rinnakkain kortin sisällä (P90 A.2, P76)');
+        /* PALAUTE MITTARIN VIERESSÄ, EI SEN ALLA (📐 390 × 664: alla Poksin
+           repliikki ja «Kuuntele uudelleen» jäivät näkymän alapuolelle). */
+        var l21Pr = (l21Kortti.querySelector('.palaute') || l21Kortti).getBoundingClientRect();
+        vaite(l21Pr.top < l21Mr.bottom && l21Pr.left >= l21Mr.right,
+              'luukku ' + paiva + ': palaute on mittarin alla eikä sen vieressä ('
+              + Math.round(l21Pr.top) + ' px, mittari päättyy ' + Math.round(l21Mr.bottom) + ' px)');
+        [l21Ylos(), l21Alas(), l21Valmis()].forEach(function (n) {
+          var r = n.getBoundingClientRect();
+          vaite(r.width >= 44 && r.height >= 44,
+                'luukku ' + paiva + ': mittarin nappi on ' + Math.round(r.width) + ' x '
+                + Math.round(r.height) + ' px, alle 44 px');
+        });
+        vaite(!l21Kortti.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': lopetusnappi näkyy ennen ensimmäistäkään korttia');
+        /* VÄÄRÄ SUUNTA: «Pakkanen lisääntyy 3 astetta», ja viiva nousee. */
+        l21Klik(l21Ylos(), 3);
+        l21Kohdalla(3, 'kolme nuolta ylös');
+        var l21J = l21Jono(function () { l21Klik(l21Valmis()); });
+        vaite(l21Lukema() === 0 && l21Teksti() === (l21Kortit[0] || {}).teksti
+              && !l21Kortti.querySelector('.lampo__kortti--tehty'),
+              'luukku ' + paiva + ': väärä lukema ei palannut edelliseen oikeaan (lukema '
+              + l21Lukema() + ', P135)');
+        vaite(l21Pal() === ((l21Data || {}).vastaukset || {}).vaara && !/väärin/i.test(l21Pal()),
+              'luukku ' + paiva + ': väärästä lukemasta ei kuulu Poksin repliikkiä («' + l21Pal() + '», P135)');
+        vaite(l21Mittari.classList.contains('lampo__mittari--torju'),
+              'luukku ' + paiva + ': mittari ei heilahtanut väärästä lukemasta (P91 kohta 5)');
+        vaite(l21J.indexOf(l21Nimi('vaara')) >= 0,
+              'luukku ' + paiva + ': Poksin repliikin ääntä ei soitettu (' + l21J.join(',') + ', P135)');
+        /* ASTEIKON PÄÄT: viiva pysähtyy, ja nuoli menee kiinni. */
+        l21Klik(l21Ylos(), 8);
+        vaite(l21Lukema() === 5 && l21Ylos().disabled && !l21Alas().disabled,
+              'luukku ' + paiva + ': viiva ei pysähtynyt +5:een (lukema ' + l21Lukema() + ')');
+        l21Klik(l21Alas(), 20);
+        vaite(l21Lukema() === -10 && l21Alas().disabled && !l21Ylos().disabled,
+              'luukku ' + paiva + ': viiva ei pysähtynyt −10:een (lukema ' + l21Lukema() + ')');
+        /* RAAHAUS (P135): sormi luvun −5 kohdalle ja siitä −3:een. */
+        l21Veda('pointerdown', -5);
+        vaite(l21Lukema() === -5,
+              'luukku ' + paiva + ': kosketus mittarissa ei siirtänyt viivaa (lukema ' + l21Lukema() + ')');
+        l21Veda('pointermove', -3);
+        l21Veda('pointerup', -3);
+        l21Kohdalla(-3, 'raahauksen jälkeen');
+        vaite(!l21Mittari.classList.contains('lampo__mittari--veto'),
+              'luukku ' + paiva + ': raahaus jäi päälle sormen noustua');
+        /* Äänten olemassaolo samasta lähteestä, josta tehtävä sen kysyy. */
+        nyky.aani21 = {};
+        ['1', 'k1', 'k2', 'k3', 'k4', 'k5', 'vaara'].forEach(function (n) {
+          NorsuAani.onko(l21Nimi(n)).then(function (on) { nyky.aani21[l21Nimi(n)] = !!on; });
+        });
+        nyky.lampoVaihe = 1;
+        /* 🔴 OMA AJASTIN: heilahdus ja viivan siirtymä ovat ohi. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 700);
+        return;
+      }
+      else if (l21Vaihe === 1) {
+        /* Kortti on ohje myös ohjeäänen jälkeen (ketju), ja väärän lukeman
+           repliikki ei vienyt sitä napilta. ⚠️ `tehtava-21-1`:tä ei mitata
+           tässä: äänitettynä se soi ENSIN ja kortti korvaa sen, joten
+           lopputila on sama äänitettynä ja äänittämättä. */
+        l21Aani(l21Nimi('k1'), 'ensimmäisen kortin ääni');
+        l21Oikein(-3);
+        vaite(!/\S/.test(l21Pal()),
+              'luukku ' + paiva + ': Poksin repliikki jäi oikean lukeman jälkeen («' + l21Pal() + '»)');
+        /* Pidon aikana kosketus odottaa. */
+        l21Klik(l21Ylos());
+        l21Veda('pointerdown', 0);
+        l21Veda('pointerup', 0);
+        vaite(l21Lukema() === -3 && l21Ylos().disabled,
+              'luukku ' + paiva + ': viiva liikkui kortin vaihdon aikana (lukema ' + l21Lukema() + ')');
+        vaite(!l21Kortti.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': ensimmäinen kortti toi lopetusnapin');
+        l21Odota(2);
+        return;
+      }
+      else if (l21Vaihe === 2) {
+        l21Uusi(1, -3);
+        l21Klik(l21Ylos());
+        l21Oikein(-2);
+        l21Odota(3);
+        return;
+      }
+      else if (l21Vaihe === 3) {
+        l21Uusi(2, -2);
+        l21Klik(l21Alas(), 4);
+        l21Oikein(-6);
+        l21Odota(4);
+        return;
+      }
+      else if (l21Vaihe === 4) {
+        l21Uusi(3, -6);
+        /* Toinen väärä suunta: «Pakkanen vähenee 2 astetta», ja viiva laskee. */
+        l21Klik(l21Alas(), 2);
+        var l21J4 = l21Jono(function () { l21Klik(l21Valmis()); });
+        vaite(l21Lukema() === -6 && l21J4.indexOf(l21Nimi('vaara')) >= 0,
+              'luukku ' + paiva + ': toinen väärä lukema ei palannut −6:een tai Poksi ei puhunut (lukema '
+              + l21Lukema() + ', P135)');
+        nyky.lampoVaihe = 45;
+        /* 🔴 OMA AJASTIN: repliikki vieritetään näkyviin pehmeästi. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 900);
+        return;
+      }
+      else if (l21Vaihe === 45) {
+        /* PITKÄN KORTIN (4) REPLIIKKI NÄKYY KOKONAAN myös 360 × 640:ssa.
+           ⚠️ Ruututilan alapalkki on vierityslaatikon sisällä, joten
+           «näkyy» on palkin yläreunaan asti eikä ruudun alareunaan. */
+        var l21Ala = sisus.ownerDocument.querySelector('.arkki--ruudut .kehysala');
+        if (ruudut && l21Ala && l21Ala.getBoundingClientRect().height) {
+          var l21Pb = (l21Kortti.querySelector('.palaute') || l21Kortti).getBoundingClientRect().bottom;
+          var l21At = l21Ala.getBoundingClientRect().top;
+          vaite(l21Pb <= l21At + 1,
+                'luukku ' + paiva + ': Poksin repliikki jäi alapalkin alle (' + Math.round(l21Pb)
+                + ' px, palkki alkaa ' + Math.round(l21At) + ' px)');
+        }
+        l21Aani(l21Nimi('k4'), 'neljännen kortin ääni Poksin repliikin jälkeen');
+        l21Veda('pointerdown', -4);
+        l21Veda('pointerup', -4);
+        l21Oikein(-4);
+        l21Odota(5);
+        return;
+      }
+      else if (l21Vaihe === 5) {
+        l21Uusi(4, -4);
+        l21Klik(l21Alas(), 6);
+        l21Kohdalla(-10, 'viimeinen kortti');
+        l21Klik(l21Valmis());
+        vaite(!l21Kortti.querySelector('.lampo__ohjaimet, .lampo__nuoli, .lampo__valmis'),
+              'luukku ' + paiva + ': mittarin ohjaimet jäivät näkyviin valmiin työn jälkeen');
+        var l21Lop = l21Kortti.querySelector('.nappi--lopeta');
+        vaite(!!l21Lop, 'luukku ' + paiva + ': viimeinen kortti ei tuonut lopetusnappia');
+        /* «Jatka» ohjainten paikalle mittarin viereen (📐 alla se jäi
+           näkymän alapuolelle 390 × 664 -ruudulla). */
+        if (l21Lop) {
+          var l21Lr = l21Lop.getBoundingClientRect(), l21Mr5 = l21Mittari.getBoundingClientRect();
+          vaite(l21Lr.top < l21Mr5.bottom && l21Lr.left >= l21Mr5.right,
+                'luukku ' + paiva + ': «Jatka» on mittarin alla eikä sen vieressä');
+        }
+        vaite(!!l21Kortti.querySelector('.lampo__kehys.sailyta') && !l21Mittari.hasAttribute('tabindex')
+              && l21Mittari.getAttribute('role') === 'img',
+              'luukku ' + paiva + ': valmis mittari ei jää kuittaukseen kuvana (P77)');
+        nyky.lampoVaihe = 6;
         tehty = true;
       }
       else { tehty = true; }

@@ -673,6 +673,17 @@ OHJELMOINTI_AANET = ['tehtava-13-1', 'tehtava-13-liukas',
 ARVOPIZZA_AANET = ['tehtava-19-1', 'tehtava-19-kierros-1',
                    'tehtava-19-kierros-2']
 
+# 🎤 LUUKUN 21 TEHTAVAAANET (P135): viisi korttia ja Poksin repliikki,
+#    nauhalta 102 (19.12.2026, kalenterikansion `aanet/tee_jaot21.py`).
+#    ⚠️ OHJE `tehtava-21-1` ON OMA SARJANSA: se puuttuu nauhalta 102
+#    (Marko 19.12.: «Se täytyy nauhottaa myöhemmin»). Kortit ja repliikki
+#    ovat yksi kokonaisuus — puuttuva kortti olisi hiljainen kortti — mutta
+#    puuttuva ohje on vain hiljaisuus ennen ensimmäistä korttia, joka soi
+#    silloin heti. Yhtenä sarjana tunnettu puute punertaisi koko kokeen.
+LAMPOMITTARI_AANET = ['tehtava-21-k1', 'tehtava-21-k2', 'tehtava-21-k3',
+                      'tehtava-21-k4', 'tehtava-21-k5', 'tehtava-21-vaara']
+LAMPOMITTARI_OHJE = ['tehtava-21-1']
+
 
 # ⚠️ AVATTU LUUKKU ILMAN KERTOJAN AANTA ON HILJAINEN PUUTE, JA SE LOYTYI
 #    VASTA KIERTOTIETA (12.12.2026). Luukulta 13 puuttui `luukku-13-a`,
@@ -1084,6 +1095,19 @@ def osa1():
             print('   🟡 P132: luukun 19 aanet (%d kpl: %s) odottavat '
                   'aanitysta — tehtava toimii ilman niita'
                   % (_odottaa19[0], ', '.join(ARVOPIZZA_AANET)))
+        _odottaa21 = []
+        virheet.extend(aanisarja_tuomio(LAMPOMITTARI_AANET, _levylla,
+                                        'luukun 21 kortit ja Poksin repliikki',
+                                        _odottaa21))
+        if _odottaa21:
+            print('   🟡 P135: luukun 21 kortit (%d kpl) odottavat aanitysta'
+                  % _odottaa21[0])
+        _odottaa21o = []
+        virheet.extend(aanisarja_tuomio(LAMPOMITTARI_OHJE, _levylla,
+                                        'luukun 21 ohje', _odottaa21o))
+        if _odottaa21o:
+            print('   🟡 P135: luukun 21 ohje (tehtava-21-1) odottaa '
+                  'aanitysta — ensimmainen kortti soi heti')
     virheet.extend(uunitarina_tuomio())
     virheet.extend(orpokuvat_tuomio())
     virheet.extend(kuvajono_itsetesti())
@@ -2239,6 +2263,129 @@ MUTAATIOT = [
      'tarina.js',
      '"valmiina": [\n        9\n       ]',
      '"valmiina": [\n        9,\n        1\n       ]'),
+
+    # ---- P135: luukku 21 «Pimein päivä», lämpömittari ----
+    # Viisi korttia, lukemat 0 -> -3 -> -2 -> -6 -> -4 -> -10. Lapsi siirtää
+    # viivaa nuolilla tai vetämällä ja painaa Valmis; väärästä lukemasta
+    # Poksin repliikki, mittari heilahtaa ja viiva palaa edelliseen oikeaan.
+    # Jokainen kaataa väitteen kävelyssä (`kalenteri.js`, haara
+    # `.lampo__mittari`).
+    ('P135: luukun 21 haara ei osu (vartija)',
+     'kalenteri.js',
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .lampo__mittari')) {",
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .lampo__mittari-ei')) {"),
+    ('P135: hylly-tehtava katoaa seka kalenterista etta koodista',
+     'tehtavat.js',
+     "TEHTAVAT.hyllyt = function (paikka, o, luukku, valmis, apu) {",
+     "TEHTAVAT.hyllytEi = function (paikka, o, luukku, valmis, apu) {"),
+    ('P135: vaara lukema kelpaa',
+     'tehtavat.js',
+     "    if (lukema === k.lukema) { oikein(); return; }",
+     "    if (true) { oikein(); return; }"),
+    ('P135: vaara lukema ei palaa edelliseen oikeaan',
+     'tehtavat.js',
+     "    aseta(oikea);\n    soitaVaara();",
+     "    soitaVaara();"),
+    ('P135: vaara lukema palaa alkuun eika edelliseen oikeaan',
+     'tehtavat.js',
+     "    oikea = lukema;\n    lukko = true;",
+     "    lukko = true;"),
+    ('P135: Poksin repliikki ei soi',
+     'tehtavat.js',
+     "    aseta(oikea);\n    soitaVaara();",
+     "    aseta(oikea);"),
+    ('P135: Poksin repliikki soi ohjeena (vie kortin napilta)',
+     'tehtavat.js',
+     "    apu.soitaSanat([aaniNimi('vaara')]);",
+     "    apu.soitaOhje(aaniNimi('vaara'));",
+     'PUHELIN'),
+    ('P135: vaara lukema sanoo «vaarin»',
+     'tehtavat.js',
+     "    kerro(palaute, VAST.vaara || '');",
+     "    kerro(palaute, 'Väärin!');"),
+    ('P135: mittari ei heilahda vaarasta lukemasta',
+     'tehtavat.js',
+     "    mittari.classList.add('lampo__mittari--torju');\n",
+     ""),
+    ('P135: uusi kortti ei tule esiin',
+     'tehtavat.js',
+     "    naytaKortti();\n    korttiAani(kierros);",
+     "    korttiAani(kierros);"),
+    ('P135: kortin aanta ei soiteta',
+     'tehtavat.js',
+     "    naytaKortti();\n    korttiAani(kierros);",
+     "    naytaKortti();",
+     'PUHELIN'),
+    ('P135: kortin aani yhden pielessa',
+     'tehtavat.js',
+     "    var nimi = aaniNimi('k' + (n + 1));",
+     "    var nimi = aaniNimi('k' + n);",
+     'PUHELIN'),
+    ('P135: viiva ei pysahdy asteikon paihin',
+     'tehtavat.js',
+     "  function rajaa(v) { return Math.max(ALIN, Math.min(YLIN, v)); }",
+     "  function rajaa(v) { return v; }"),
+    ('P135: viiva ei osu asteikkoon',
+     'tehtavat.js',
+     "    punainen.style.top = korkeus(lukema) + '%';",
+     "    punainen.style.top = (korkeus(lukema) + 3) + '%';"),
+    ('P135: raahaus ei siirra viivaa',
+     'tehtavat.js',
+     "    aseta(lukemaKohdasta(ev.clientY));\n    ev.preventDefault();",
+     "    ev.preventDefault();"),
+    ('P135: raahaus jaa paalle sormen noustua',
+     'tehtavat.js',
+     "    veto = null;\n    mittari.classList.remove('lampo__mittari--veto');",
+     "    veto = null;"),
+    ('P135: viiva liikkuu kortin vaihdon aikana',
+     'tehtavat.js',
+     "    if (ohi || lukko) return;\n    aseta(lukema + askel);",
+     "    if (ohi) return;\n    aseta(lukema + askel);"),
+    ('P135: viimeinen kortti tulee liian aikaisin',
+     'tehtavat.js',
+     "    if (kierros >= KORTIT.length - 1) {\n      /* ⚠️ Ei tekstiä: b-osa sanoo heti perään «Lämpömittarin",
+     "    if (kierros >= KORTIT.length - 2) {\n      /* ⚠️ Ei tekstiä: b-osa sanoo heti perään «Lämpömittarin"),
+    ('P135: ohjaimet jaavat valmiin tyon jalkeen',
+     'tehtavat.js',
+     "      ohi = true;\n      ohjaimet.remove();\n",
+     "      ohi = true;\n"),
+    ('P135: valmis mittari ei jaa kuittaukseen (P77)',
+     'tehtavat.js',
+     "      kehys.classList.add('sailyta');\n",
+     ""),
+    ('P135: palaute mittarin alle (jaa nakyman alapuolelle)',
+     'tehtavat.js',
+     "  var palaute = palauteKentta(puoli);",
+     "  var palaute = palauteKentta(paikka);",
+     'PUHELIN'),
+    ('P135: Jatka mittarin alle (jaa nakyman alapuolelle)',
+     'tehtavat.js',
+     "      lopeta(puoli, valmis);",
+     "      lopeta(paikka, valmis);",
+     'PUHELIN'),
+    ('P135: repliikkia ei vieriteta nakyviin',
+     'tehtavat.js',
+     "    try { palaute.scrollIntoView({ block: 'nearest' }); } catch (x) {}\n",
+     "",
+     'PUHELIN'),
+    ('P135: vieritys ei huomioi ruututilan alapalkkia',
+     'kalenteri.css',
+     ".arkki--ruudut .lampo__puoli .palaute { scroll-margin-bottom: 100px; }",
+     ".arkki--ruudut .lampo__puoli .palaute { scroll-margin-bottom: 0; }",
+     'PUHELIN'),
+    ('P135: mittari ja ohjaimet allekkain puhelimella (P90 A.2)',
+     'kalenteri.css',
+     ".lampo { display: flex; gap: 12px;",
+     ".lampo { display: flex; flex-direction: column; gap: 12px;",
+     'PUHELIN'),
+    ('P135: kortissa on merkki (suunta ei tule sanoista)',
+     'tarina.js',
+     "Pakkanen lisääntyy 3 astetta.\",",
+     "Pakkanen lisääntyy 3 astetta (−3).\","),
+    ('P135: ensimmainen lukema on -4 eika -3',
+     'tarina.js',
+     "Pakkanen lisääntyy 3 astetta.\",\n       \"lukema\": -3",
+     "Pakkanen lisääntyy 3 astetta.\",\n       \"lukema\": -4"),
 
     # ---- P129: vaihekuvien aloitusluukut uuden tarinan mukaan ----
     # Savu pahenee luukuissa 18-21, kaanne tulee luukussa 22. Vanhat rajat

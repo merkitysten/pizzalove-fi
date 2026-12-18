@@ -1800,23 +1800,45 @@ window.TARINA = {
      "html": "<p>Oli vuoden pimein päivä. Aurinko ei noussut ollenkaan, ja tehtaan valot himmenivät yksi kerrallaan.</p><p>Violetti savu peitti tehtaan lattiat jo kokonaan. Putkista roikkui jääpuikkoja, ja uunin tuli oli hiipunut vain pieneksi liekiksi.</p><p>Apinat eivät huomanneet mitään. Ne riitelivät viimeisistä pizzoista.</p><p>– Robotti! Lisää pizzaa! Isompia pizzoja!</p><p>– LISÄÄ… LISÄÄ…</p><p>Laava robotin sydämessä kiehui. Se oli noussut niin ylös, että kultaista oli jäljellä enää ohut kaistale.</p><p>– Se täyttyy, Poksi sanoi. – Basso, se täyttyy kokonaan!</p><p>Basso katsoi jääpuikkoja ja sitten P1-ZZ4:n sydäntä.</p><p>– Mitä kylmemmäksi tehdas muuttuu, sitä täydempi robotin sydän on. Savu tuo pakkasen mukanaan.</p><p>Hallin seinällä oli iso vanha lämpömittari. Sen punainen viiva oli juuri nollan kohdalla.</p><p>– SISÄLÄMPÖTILA: NOLLA ASTETTA.</p><p>– Jos lämpö katoaa, P1-ZZ4:n sydän täyttyy kokonaan, Poksi sanoi.</p><p>– Sitten me tuomme lämpöä, Basso sanoi ja nosti lyhtynsä. – Seuraa mittaria, Poksi. Kerro, mitä tapahtuu.</p>"
     },
     {
-     "ohje": "Täytä reen hyllyjä.",
-     "hyllyja": 8,
-     "paikkoja": 3,
-     "tayte": 2,
-     "jatko": "Jatka tarinaa",
+     "ohje": "Lue kortti ja siirrä lämpömittarin lukemaa. Muista: kun pakkanen lisääntyy, lämpö vähenee.",
+     "alku": 0,
+     "ylin": 5,
+     "alin": -10,
+     "kortit": [
+      {
+       "teksti": "Apinat huutavat «Lisää!». Pakkanen lisääntyy 3 astetta.",
+       "lukema": -3
+      },
+      {
+       "teksti": "Basso nostaa lyhdyn korkealle. Lämpö lisääntyy 1 asteen.",
+       "lukema": -2
+      },
+      {
+       "teksti": "Savu valuu portaita alas. Lämpö vähenee 4 astetta.",
+       "lukema": -6
+      },
+      {
+       "teksti": "Poksi avaa uunin lämpöventtiilin, ja tuli leimahtaa. Pakkanen vähenee 2 astetta.",
+       "lukema": -4
+      },
+      {
+       "teksti": "Kaikki apinat huutavat yhteen ääneen «LISÄÄ!». Pakkanen lisääntyy 6 astetta.",
+       "lukema": -10
+      }
+     ],
      "sanat": {
-      "tyhja": "Tyhjä paikka hyllyllä",
-      "pizza": "Pizzalaatikko hyllyllä"
+      "mittari": "Lämpömittari",
+      "ylos": "Viiva ylös",
+      "alas": "Viiva alas",
+      "valmis": "Valmis"
      },
      "vastaukset": {
-      "alku": "Napauta hyllypaikkaa, niin siihen tulee pizza.",
-      "kesken": "",
-      "hyllyTaysi": ""
+      "alku": "Siirrä punaista viivaa nuolilla tai vetämällä, ja paina Valmis.",
+      "vaara": "Kuuntele kortti uudestaan. Lisääntyykö lämpö vai pakkanen?"
      },
-     "kuittaus": "Tutkit, montako pizzaa rekeen mahtuu.",
-     "kuittausApu": "Poksi tutki, montako pizzaa rekeen mahtuu.",
-     "tehtava": "hyllyt",
+     "kuittaus": "Seurasit, miten pakkanen kiristyi.",
+     "kuittausApu": "Poksi seurasi lämpömittaria.",
+     "tehtava": "lampomittari",
      "laji": "vuoro"
     },
     {

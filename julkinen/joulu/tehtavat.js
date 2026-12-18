@@ -5856,6 +5856,20 @@ TEHTAVAT.sydan = function (paikka, o, luukku, valmis, apu) {
 
 /* ----------------------------------------------- 21 · reen hyllyt
 
+   ⚠️ ODOTTAA LUUKKUA (P135, 19.12.2026): luukku 21 on nyt «Pimein päivä»
+   (`TEHTAVAT.lampomittari`). P135: «`hyllyt`-koodia ei poisteta.» Koodi
+   jää koskematta, ja yksi rivi `tehtavat.json`:iin palauttaa sen:
+     { "laji": "hyllyt", "ohje": "Täytä reen hyllyjä.", "hyllyja": 8,
+       "paikkoja": 3, "tayte": 2, "jatko": "Jatka tarinaa",
+       "sanat": { "tyhja": "Tyhjä paikka hyllyllä",
+                  "pizza": "Pizzalaatikko hyllyllä" },
+       "vastaukset": { "alku": "Napauta hyllypaikkaa, niin siihen tulee pizza.",
+                       "kesken": "", "hyllyTaysi": "" },
+       "kuittaus": "Tutkit, montako pizzaa rekeen mahtuu.",
+       "kuittausApu": "Poksi tutki, montako pizzaa rekeen mahtuu." }
+   Kävelijän vartija on käännetty kuten sydänpizzalla (P132).
+   ⛔ Älä poista tätä funktiota.
+
    ⚠️ SAMA SOPIMUS KUIN LUUKUSSA 17: vastausta ei paljasteta täällä.
    Tarinan oma vastaus («Rekeen mahtui kaksikymmentäneljä pizzaa») tulee
    luukun 22 alussa, joten tästä vuorosta puuttuu kolme asiaa tarkoituksella:
@@ -7514,6 +7528,308 @@ TEHTAVAT.arvopizzat = function (paikka, o, luukku, valmis, apu) {
   piirra();
   kerro(palaute, VAST.alku || '');
   soitaLuukunOhje(luukku, apu);
+};
+
+/* ------------------------------------------- 21 · lämpömittari (P135)
+
+   «Pimein päivä»: savu jäädyttää tehtaan. Kortit tulevat yksi kerrallaan,
+   ja lapsi siirtää punaista viivaa aste kerrallaan ylös tai alas.
+   Lukemat 0 → −3 → −2 → −6 → −4 → −10.
+
+   ⚠️ SUUNTA TULEE SANOISTA, EI MERKEISTÄ (P135: «Älä näytä nuolia tai
+   merkkejä (+/−) korteissa, lapsi päättelee suunnan sanoista»). «Pakkanen
+   lisääntyy» ja «lämpö vähenee» laskevat lukemaa, «pakkanen vähenee» ja
+   «lämpö lisääntyy» nostavat. ⛔ Ei lukemaa tekstinä mittarin vieressä:
+   mittarin lukeminen on se taito. Asteikon luvut näkyvät mittarissa, ja
+   ruudunlukija saa lukeman liukusäätimen arvona.
+
+   ⚠️ ASTE KERRALLAAN TAI VETÄMÄLLÄ (P135): nuolinapit (sama kahden viivan
+   kuvake kuin luukun 4 lukossa, P42 ja P110) tai viivan raahaus
+   mittarissa. Lukema pysähtyy asteikon päihin (+5 ja −10).
+
+   ⚠️ VÄÄRÄ LUKEMA EI OLE «VÄÄRIN» (P135, P91 kohta 5): Poksi sanoo
+   repliikkinsä, mittari heilahtaa ja viiva palaa edelliseen oikeaan
+   lukemaan. Repliikki on äänitteen sanamuodossa («Kuuntele kortti
+   uudestaan…», nauha 102), koska teksti seuraa äänitettä.
+
+   ⚠️ ÄÄNET (P135): ohje `tehtava-21-1` alussa, ja kortin ääni
+   `tehtava-21-kN` kun kortti tulee esiin. Kortin ääni on OHJE: «Kuuntele
+   uudelleen» soittaa sen kortin, joka on nyt esillä. Poksin
+   `tehtava-21-vaara` EI ole ohje (`soitaSanat`, sama syy kuin luukun 18
+   riidassa): sen jälkeenkin nappi soittaa kortin, jota repliikki käskee
+   kuuntelemaan. ⛔ Äänittämätöntä nimeä ei ilmoiteta ohjeeksi (P93 A.2):
+   `tehtava-21-1` puuttuu nauhalta 102, ja silloin kortti soi heti.
+
+   ⚠️ MITTARI ON KUVA (P47, P135): `luukku-21-mittari.webp` on Markon
+   runko. Koodi piirtää vain asteikon viivat, luvut ja punaisen viivan
+   käyttöliittymänä — ei SVG:tä. Valmis mittari jää kuittaukseen (P77):
+   b-osa alkaa «Lämpömittarin punainen viiva laski miinus kymmeneen». */
+TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
+  var KORTIT = o.kortit || [];
+  var VAST = o.vastaukset || {};
+  var SANAT = o.sanat || {};
+  var YLIN = typeof o.ylin === 'number' ? o.ylin : 5;
+  var ALIN = typeof o.alin === 'number' ? o.alin : -10;
+  var PITO = 1500;            // 📐 sama pito kuin luukkujen 17–19 kierroksilla
+  /* 📐 KUVAN KOHDAT PIKSELEISTÄ (342 × 1200, mitattu 19.12.2026): putken
+     keskikohta x = 176 (51,6 %), lasiputken yläpää y = 144 (12 %) ja
+     säiliöpallon yläreuna y = 926 (77,2 %). Asteikko asetetaan putken
+     sisään: +5 kohtaan y = 190 ja −10 kohtaan y = 890, ja punainen viiva
+     alkaa pallon sisältä (y = 940), jotta se jatkuu pallosta saumatta.
+     Prosentit ovat kuvan korkeudesta, joten ne pätevät joka koossa. */
+  var YLA = 15.83, ALA = 74.17, POHJA = 78.33;
+
+  var kierros = 0;
+  var lukema = typeof o.alku === 'number' ? o.alku : 0;
+  var oikea = lukema;         // edellinen oikea lukema: väärä palaa tähän
+  var lukko = false;          // oikea lukema: seuraava kortti odottaa
+  var ohi = false;
+  var veto = null;            // raahaavan sormen tunnus
+
+  function nyt() { return KORTIT[kierros] || null; }
+  function rajaa(v) { return Math.max(ALIN, Math.min(YLIN, v)); }
+  /* Miinusmerkki on U+2212 eikä tavuviiva: tavuviiva on luvun edessä
+     lyhyt ja ohut, ja «−3» luetaan helposti «3»:ksi. */
+  function luku(v) { return v < 0 ? '\u2212' + (-v) : String(v); }
+  function korkeus(v) { return YLA + (YLIN - v) * (ALA - YLA) / (YLIN - ALIN); }
+  function aaniNimi(loppu) {
+    var nro = Number((luukku && luukku.paiva) || 21);
+    return 'tehtava-' + (nro < 10 ? '0' : '') + nro + '-' + loppu;
+  }
+
+  /* ---- vasemmalla mittari, oikealla kortti ja ohjaimet ----
+     ⚠️ RINNAKKAIN EIKÄ ALLEKKAIN (P90 A.2): mittari on korkea, ja
+     allekkain painettu nappi olisi puhelimella eri näkymässä kuin viiva,
+     jota se liikuttaa. */
+  var lampo = e('div', 'lampo');
+  var kehys = e('div', 'lampo__kehys');
+  var mittari = e('div', 'lampo__mittari');
+  mittari.setAttribute('role', 'slider');
+  mittari.setAttribute('tabindex', '0');
+  mittari.setAttribute('aria-label', SANAT.mittari || 'Lämpömittari');
+  mittari.setAttribute('aria-valuemin', String(ALIN));
+  mittari.setAttribute('aria-valuemax', String(YLIN));
+  mittari.setAttribute('aria-orientation', 'vertical');
+  var kuva = e('img', 'lampo__kuva');
+  kuva.src = 'kuvat/luukku-21-mittari.webp';
+  kuva.alt = '';
+  kuva.draggable = false;
+  mittari.appendChild(kuva);
+  var asteikko = e('div', 'lampo__asteikko');
+  asteikko.setAttribute('aria-hidden', 'true');
+  for (var v = YLIN; v >= ALIN; v--) {
+    var nolla = v === 0 ? ' lampo__viiva--nolla' : '';
+    var viiva = e('span', 'lampo__viiva' + nolla);
+    viiva.style.top = korkeus(v) + '%';
+    asteikko.appendChild(viiva);
+    var lk = e('span', 'lampo__luku' + (v === 0 ? ' lampo__luku--nolla' : ''), luku(v));
+    lk.style.top = korkeus(v) + '%';
+    lk.setAttribute('data-lukema', String(v));
+    asteikko.appendChild(lk);
+  }
+  mittari.appendChild(asteikko);
+  var punainen = e('div', 'lampo__punainen');
+  punainen.style.bottom = (100 - POHJA) + '%';
+  mittari.appendChild(punainen);
+  kehys.appendChild(mittari);
+  lampo.appendChild(kehys);
+
+  var puoli = e('div', 'lampo__puoli');
+  var kortti = e('p', 'lampo__kortti');
+  kortti.setAttribute('aria-live', 'polite');
+  puoli.appendChild(kortti);
+
+  /* Nuolinappi on tyylisääntöjen tyyppi 4 (luukun 4 lukon `saadin`):
+     pyöreä kuvakenappi, teksti vain aria-labelissa. ⚠️ Nimi kertoo viivan
+     suunnan eikä lämmön: «lämpimämpää» olisi juuri se päättely, jonka
+     lapsi tekee kortin sanoista. */
+  function nuoliNappi(d, nimi, askel) {
+    var n = e('button', 'saadin lampo__nuoli lampo__nuoli--' + d);
+    n.type = 'button';
+    n.setAttribute('aria-label', nimi);
+    n.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"'
+      + ' aria-hidden="true" focusable="false">'
+      + '<path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor"'
+      + ' stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '</svg>';
+    n.addEventListener('click', function () { siirra(askel); });
+    return n;
+  }
+  var ohjaimet = e('div', 'lampo__ohjaimet');
+  var nuolet = e('div', 'lampo__nuolet');
+  var ylos = nuoliNappi('ylos', SANAT.ylos || 'Viiva ylös', 1);
+  var alas = nuoliNappi('alas', SANAT.alas || 'Viiva alas', -1);
+  nuolet.appendChild(ylos);
+  nuolet.appendChild(alas);
+  ohjaimet.appendChild(nuolet);
+  var tarkistus = e('button', 'nappi lampo__valmis', SANAT.valmis || 'Valmis');
+  tarkistus.type = 'button';
+  tarkistus.addEventListener('click', tarkista);
+  ohjaimet.appendChild(tarkistus);
+  puoli.appendChild(ohjaimet);
+  lampo.appendChild(puoli);
+  paikka.appendChild(lampo);
+  /* ⚠️ PALAUTE OIKEAAN SARAKKEESEEN, EI MITTARIN ALLE. 📐 Mitattu 390 ×
+     664 -ruudulta 19.12.2026: mittarin alla Poksin repliikki ja «Kuuntele
+     uudelleen» -nappi (ruututilassa palautteen rivillä) jäivät näkymän
+     alapuolelle — lapsi ei olisi nähnyt kumpaakaan painaessaan Valmis.
+     Sarakkeen LOPPUUN, jotta repliikki ei siirrä nappeja sormen alta. */
+  var palaute = palauteKentta(puoli);
+
+  /* ---- lukema ---- */
+  function aseta(arvo) {
+    lukema = rajaa(arvo);
+    punainen.style.top = korkeus(lukema) + '%';
+    mittari.setAttribute('aria-valuenow', String(lukema));
+    mittari.setAttribute('aria-valuetext', luku(lukema) + ' °C');
+    ylos.disabled = ohi || lukko || lukema >= YLIN;
+    alas.disabled = ohi || lukko || lukema <= ALIN;
+    tarkistus.disabled = ohi || lukko;
+  }
+  function siirra(askel) {
+    if (ohi || lukko) return;
+    aseta(lukema + askel);
+  }
+
+  /* ---- raahaus: sormen korkeus asteikolla, pyöristettynä asteeseen ----
+     ⚠️ `touch-action: none` (CSS) pitää sivun paikallaan vedon aikana, ja
+     siirtymä on pois vedon ajan, jotta viiva pysyy sormen alla. */
+  function lukemaKohdasta(y) {
+    var r = mittari.getBoundingClientRect();
+    if (!r.height) return lukema;
+    var f = (y - r.top) / r.height * 100;
+    return rajaa(Math.round(YLIN - (f - YLA) * (YLIN - ALIN) / (ALA - YLA)));
+  }
+  mittari.addEventListener('pointerdown', function (ev) {
+    if (ohi || lukko) return;
+    veto = ev.pointerId;
+    try { mittari.setPointerCapture(ev.pointerId); } catch (x) {}
+    mittari.classList.add('lampo__mittari--veto');
+    aseta(lukemaKohdasta(ev.clientY));
+    ev.preventDefault();
+  });
+  mittari.addEventListener('pointermove', function (ev) {
+    if (veto === null || ev.pointerId !== veto || ohi || lukko) return;
+    aseta(lukemaKohdasta(ev.clientY));
+  });
+  function irti(ev) {
+    if (veto === null || ev.pointerId !== veto) return;
+    veto = null;
+    mittari.classList.remove('lampo__mittari--veto');
+  }
+  mittari.addEventListener('pointerup', irti);
+  mittari.addEventListener('pointercancel', irti);
+  mittari.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowRight') { siirra(1); ev.preventDefault(); }
+    else if (ev.key === 'ArrowDown' || ev.key === 'ArrowLeft') { siirra(-1); ev.preventDefault(); }
+  });
+
+  /* ---- valmis: oikea lukema vai Poksin repliikki ---- */
+  function tarkista() {
+    var k = nyt();
+    if (ohi || lukko || !k) return;
+    if (lukema === k.lukema) { oikein(); return; }
+    vaara();
+  }
+  /* ⚠️ Luokka poistetaan ennen uutta lisäystä: muuten toinen peräkkäinen
+     väärä lukema ei heilauttaisi mittaria (sama kuin luukussa 19). */
+  function vaara() {
+    kerro(palaute, VAST.vaara || '');
+    mittari.classList.remove('lampo__mittari--torju');
+    void mittari.offsetWidth;
+    mittari.classList.add('lampo__mittari--torju');
+    aseta(oikea);
+    soitaVaara();
+    /* 📐 360 × 640 -ruudulla pitkän kortin (4) alla repliikistä näkyi vain
+       ensimmäinen rivi. `nearest` ei liikuta mitään, jos se jo näkyy.
+       ⚠️ HETI EIKÄ PEHMEÄSTI (ei `vieritaNakyviin`): 📐 kokeen selaimessa
+       pehmeä vieritys ei edennyt lainkaan, ja repliikki jäi alapalkin alle
+       (602 px vs. 516 px) — väite ei olisi voinut todistaa vieritystä. */
+    try { palaute.scrollIntoView({ block: 'nearest' }); } catch (x) {}
+  }
+  function oikein() {
+    oikea = lukema;
+    lukko = true;
+    mittari.classList.add('lampo__mittari--oikein');
+    kortti.classList.add('lampo__kortti--tehty');
+    if (kierros >= KORTIT.length - 1) {
+      /* ⚠️ Ei tekstiä: b-osa sanoo heti perään «Lämpömittarin punainen
+         viiva laski miinus kymmeneen» (sama kuin luukuissa 18 ja 19). */
+      ohi = true;
+      ohjaimet.remove();
+      mittari.removeAttribute('tabindex');
+      mittari.setAttribute('role', 'img');
+      mittari.setAttribute('aria-label', (SANAT.mittari || 'Lämpömittari')
+        + ': ' + luku(lukema) + ' °C');
+      /* Nyt mittarissa on lapsen lukema: se jää kuittaukseen (P77). */
+      kehys.classList.add('sailyta');
+      kerro(palaute, '', true);
+      /* ⚠️ «Jatka» OIKEAAN SARAKKEESEEN ohjainten paikalle. 📐 Mitattu
+         390 × 664 -ruudulta: mittarin alla se jäi näkymän alapuolelle, ja
+         ruudulla näkyi vain valmis mittari ilman seuraavaa tekoa. */
+      lopeta(puoli, valmis);
+      return;
+    }
+    kerro(palaute, '');
+    aseta(lukema);
+    setTimeout(seuraavaKortti, PITO);
+  }
+  /* ⚠️ Ajastin kutsuu NIMETTYÄ funktiota: P57:n lähdekoe lukee kutsun
+     jälkeiset 160 merkkiä. */
+  function seuraavaKortti() {
+    if (ohi) return;
+    kierros += 1;
+    lukko = false;
+    mittari.classList.remove('lampo__mittari--oikein');
+    naytaKortti();
+    korttiAani(kierros);
+  }
+  function naytaKortti() {
+    var k = nyt();
+    kortti.textContent = k ? (k.teksti || '') : '';
+    kortti.classList.remove('lampo__kortti--tehty');
+    kortti.classList.remove('lampo__kortti--uusi');
+    void kortti.offsetWidth;
+    kortti.classList.add('lampo__kortti--uusi');
+    aseta(lukema);
+  }
+
+  /* ---- äänet ----
+     Kortin ääni `tehtava-21-kN` soi, kun kortti tulee esiin, ja jää
+     «Kuuntele uudelleen» -napin ohjeeksi. ⚠️ `n === kierros`: ohjeen
+     jälkeen ketjutettu kortti ei saa soida, jos lapsi on jo seuraavassa. */
+  function korttiAani(n) {
+    if (!apu || !apu.soitaOhje) return;
+    var nimi = aaniNimi('k' + (n + 1));
+    if (!apu.onkoAani) { apu.soitaOhje(nimi); return; }
+    apu.onkoAani(nimi).then(function (on) {
+      if (on && !ohi && n === kierros) apu.soitaOhje(nimi);
+    });
+  }
+  /* Järjestys alussa: ohje `tehtava-21-1`, sitten ensimmäinen kortti.
+     ⚠️ KETJUTETTU EIKÄ RINNAN (sama kuin luukun 11 toive): `soita`
+     pysäyttää edellisen raidan, joten rinnakkain ohje jäisi kesken. */
+  function alkuAanet() {
+    if (!apu || !apu.soitaOhje || !apu.onkoAani) { korttiAani(0); return; }
+    var ohje = aaniNimi('1');
+    apu.onkoAani(ohje).then(function (on) {
+      if (!on) { korttiAani(0); return; }
+      var p = apu.soitaOhje(ohje);
+      if (p && p.then) p.then(function () { korttiAani(0); });
+      else korttiAani(0);
+    });
+  }
+  /* ⚠️ POKSIN REPLIIKKI EI OLE OHJE: `soitaSanat` eikä `soitaOhje`, jotta
+     «Kuuntele uudelleen» soittaa yhä kortin (sama syy kuin luukun 18
+     riidassa). Puuttuva tiedosto on hiljaisuus (P36). */
+  function soitaVaara() {
+    if (!apu || !apu.soitaSanat) return;
+    apu.soitaSanat([aaniNimi('vaara')]);
+  }
+
+  naytaKortti();
+  kerro(palaute, VAST.alku || '');
+  alkuAanet();
 };
 
 /* ----------------------------------- 16 · revennyt resepti
