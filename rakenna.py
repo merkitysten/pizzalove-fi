@@ -134,7 +134,8 @@ TEKIJAT_SIVU = {'fi': 'tekijat', 'sv': 'skaparna', 'en': 'makers', 'de': 'macher
 # merkitsemättä. Muilla kielillä lainaus on käännös (kielitiedoston tekijat.arviot.<avain>.lainaus),
 # ja sivu sanoo sen (arviot_kaannos). Kirjoittajan kuvia ei käytetä: ne ovat hänen.
 # ⚠️ Arvostelussa on pelimuodon vanha nimi Pizza Bruno: älä valitse lainausta, jossa se on.
-# Saman sivuston lautapeliarvostelu on tulossa → uusi rivi tähän ja käännökset kielitiedostoihin.
+# Saman sivuston lautapeliarvostelu on luvattu, mutta sitä on odotettu lähes vuosi (Marko 19.12.2026):
+# jos se tulee, uusi rivi tähän ja käännökset kielitiedostoihin.
 # 🔵 Marko 18.12.2026 (Rosa Forsbomin palaute, «Lupa on», «suomeksi kirjoitti»): mukana voi olla myös
 # käyttäjän palaute, kun siihen on julkaisulupa nimellä (palautekäytäntö A, PAATOSLOKI 9.10.2026).
 # Silloin ei ole url:ia eikä julkaisua: nimen perään tulee kielitiedoston rooli ja aihe, eikä linkkiä.
