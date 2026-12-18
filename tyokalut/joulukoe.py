@@ -667,8 +667,9 @@ OHJELMOINTI_AANET = ['tehtava-13-1', 'tehtava-13-liukas',
                      'tehtava-13-tormays', 'tehtava-13-kesken',
                      'tehtava-13-apu']
 
-# 🎤 LUUKUN 19 TEHTAVAAANET (P132): ohje ja kaksi kierrosaanta. Aanitys
-#    tulee myohemmin (Marko 18.12.2026), joten sarja on keltainen siihen asti.
+# 🎤 LUUKUN 19 TEHTAVAAANET (P132): ohje ja kaksi kierrosaanta. Aanitetty
+#    nauhalle 100 (18.12.2026, kalenterikansion `aanet/tee_jaot19.py`).
+#    Ennen sita sarja oli keltainen; puolikas sarja on punainen.
 ARVOPIZZA_AANET = ['tehtava-19-1', 'tehtava-19-kierros-1',
                    'tehtava-19-kierros-2']
 

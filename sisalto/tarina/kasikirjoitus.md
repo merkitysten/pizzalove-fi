@@ -1270,9 +1270,9 @@ Huuto alkoi uudestaan, ja kovempaa kuin eilen.
 
 P1-ZZ4:n sydämestä nousi violetinkirjava valo, ja hallin keskelle ilmestyi hologrammi. Kaikki hiljenivät.
 
-Kuva oli kuin robotin omista silmistä. Häkkivaraston perimmäisen häkin nurkka, kylmä lattia ja kalterit. Yläviistossa, kaltereiden takana, seisoi iso, kulmikas laatikko, jonka kyljessä hehkui kirkkaan punainen sydän.
+Kuva oli kuin P1-ZZ4:n omista silmistä. Häkkivaraston perimmäisen häkin nurkka, kylmä lattia ja kalterit. Yläviistossa, kaltereiden takana, seisoi iso, kulmikas laatikko, jonka kyljessä hehkui kirkkaan punainen sydän.
 
-Pieni metallikäsi kurotti kohti oven rakoa, mutta laatikko ei katsonut sitä.
+Pieni metallikäsi kurotti kohti oven rakoa, mutta laatikko ei katsonut sitä päinkään.
 
 – Täältä sinua ei löydä kukaan. Ei kukaan. Ikinä.
 
@@ -1290,13 +1290,13 @@ Sitten kuva sammui.
 
 Basso ja Poksi katsoivat toisiaan. Häkkivaraston perimmäinen häkki. Juuri sieltä he olivat löytäneet P1-ZZ4:n.
 
-Robotti seisoi hiljaa. Sen sydän kupli levottomasti.
+P1-ZZ4 seisoi hiljaa paikallaan. Sen sydän kupli levottomasti.
 
 Koko tehtaan täytti syvä hiljaisuus, edes yläkerrasta ei kuulunut yhtään mitään.
 
 [[KOUKKU]]
 
-Miksi Pahvi lukitsi robotin häkkiin?
+Miksi Pahvi lukitsi P1-ZZ4:n häkkiin?
 
 Mitä apinat aikovat nyt tehdä?
 
