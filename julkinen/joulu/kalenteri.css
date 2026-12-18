@@ -2736,6 +2736,22 @@ button,input,select,textarea{font-family:inherit}
 .paneeli17__paristo.paristo17--valittu { transform: translateY(-12%);
   filter: drop-shadow(0 0 3px rgba(246, 200, 98, 1)) drop-shadow(0 0 6px rgba(246, 200, 98, .9)); }
 .paneeli17__paristo--ei { animation: paristo17Ei .45s ease; }
+/* Ylimääräinen paristo vilkkuu ja hehkuu (Marko 18.12.: «vilkkua tai
+   hehkua»): vajaan lokeron paristo, kun valot jo riittävät. Hehku on
+   oranssi eikä kultainen, jotta se ei näytä valitulta paristolta.
+   ⚠️ Vain näkyvä paristo: tyhjän reiän piilotettu paristo ei saa
+   vilkkuessaan tulla näkyviin. */
+.paneeli17__paristo--nakyy.paneeli17__paristo--ylimaara {
+  animation: paristo17Ylimaara 1s ease-in-out infinite; }
+/* 📐 Katsottu 18.12. 375 px:n ruudulla: 3 + 7 px:n hehku jäi kahdeksikon
+   pienten paristojen ympärillä tuskin näkyväksi. Hehku on nyt leveämpi, ja
+   paristo sykkii hieman (`scale`, ei `transform`: valittu paristo nousee
+   `transform`illa, eikä vilkunta saa viedä sitä alas). */
+@keyframes paristo17Ylimaara {
+  0%, 100% { opacity: 1; scale: 1.08;
+    filter: drop-shadow(0 0 4px rgba(255, 120, 40, 1)) drop-shadow(0 0 12px rgba(255, 80, 20, 1)); }
+  50% { opacity: .25; scale: 1;
+    filter: drop-shadow(0 0 1px rgba(255, 120, 40, .5)) drop-shadow(0 0 4px rgba(255, 80, 20, .4)); } }
 @keyframes paristo17Ei { 0%, 100% { translate: 0 0; } 25% { translate: -6% 0; } 75% { translate: 6% 0; } }
 /* Lokero on läpinäkyvä nappi koko lokeron päällä: kohde on lokero, ei reikä.
    ⚠️ `touch-action: none` vain kun lokerossa on paristo (veto alkaa siitä);
@@ -2774,6 +2790,8 @@ button,input,select,textarea{font-family:inherit}
   .paristot17 .paristo17--valittu, .paneeli17__paristo.paristo17--valittu { transform: none; }
   .paneeli17__lamppu--valkahtaa { animation: none; opacity: .45; }
   .paneeli17__paristo--ei { animation: none; }
+  .paneeli17__paristo--nakyy.paneeli17__paristo--ylimaara { animation: none;
+    filter: drop-shadow(0 0 4px rgba(255, 120, 40, 1)) drop-shadow(0 0 12px rgba(255, 80, 20, 1)); }
 }
 
 /* ------------------------------- luukku 18 · pizzanleikkuu (P131) */

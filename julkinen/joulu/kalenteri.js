@@ -7543,6 +7543,18 @@ function koeAjo() {
         return Array.prototype.slice.call(kortti17.querySelectorAll('.paristonaytto__rivi'));
       };
       var pal17 = function () { return kortti17.querySelector('.palaute'); };
+      /* Vilkkuvat (ylimääräiset) paristot lokeroittain, esim. '0010'. */
+      var ylimaara17 = function () {
+        return lok17.map(function (n, i) {
+          var omat = kortti17.querySelectorAll('.paneeli17__paristo--nakyy.paneeli17__paristo--ylimaara');
+          var nro17 = 0;
+          Array.prototype.forEach.call(omat, function (p) {
+            var r = p.getBoundingClientRect(), b = n.getBoundingClientRect();
+            if (r.left + r.width / 2 >= b.left && r.left + r.width / 2 <= b.right) nro17 += 1;
+          });
+          return nro17;
+        }).join('');
+      };
       var eiVaarin17 = function (hetki) {
         var p = pal17();
         vaite(p && p.textContent.length > 3,
@@ -7648,6 +7660,11 @@ function koeAjo() {
               'luukku ' + paiva + ': vajaan lokeron valo palaa (' + valot17() + ', P126)');
         vaite(!!kortti17.querySelector('.paneeli17__lamppu--valkahtaa'),
               'luukku ' + paiva + ': vajaan lokeron valo ei välkähdä (P126)');
+        /* Tavallinen täyttäminen ei vilku: valot eivät vielä riitä, joten
+           vajaan lokeron paristo ei ole ylimääräinen (Marko 18.12.). */
+        vaite(ylimaara17() === '0000',
+              'luukku ' + paiva + ': paristo vilkkuu, vaikka valot eivät vielä riitä ('
+              + ylimaara17() + ')');
         /* Valinta pysyy: seuraava napautus lokeroon tuo seuraavan pariston. */
         vaite(!!laat17.querySelector('.paristo17--valittu'),
               'luukku ' + paiva + ': valinta ei pysynyt laatikossa — kahdeksikko vaatisi '
@@ -7684,6 +7701,15 @@ function koeAjo() {
               + (pal17() || {}).textContent + ')');
         vaite(!laat17.querySelector('.paristo17--valittu'),
               'luukku ' + paiva + ': laatikon paristo jäi valituksi, vaikka vain vajaa lokero estää');
+        /* YLIMÄÄRÄINEN PARISTO VILKKUU (Marko 18.12.: «vilkkua tai hehkua»):
+           vain vajaan kakkosen paristo, ei täysien lokeroiden. Luokka yksin
+           ei todista mitään, joten myös hehku mitataan tyylistä. */
+        vaite(ylimaara17() === '0010',
+              'luukku ' + paiva + ': ylimääräinen paristo ei vilku tai väärä vilkkuu ('
+              + ylimaara17() + ', odotettiin 0010)');
+        var ylip17 = kortti17.querySelector('.paneeli17__paristo--nakyy.paneeli17__paristo--ylimaara');
+        vaite(!!ylip17 && /drop-shadow/.test(getComputedStyle(ylip17).filter || ''),
+              'luukku ' + paiva + ': ylimääräisen pariston hehku ei näy (luokka on, tyyli ei)');
         klik17(lok17[2]);
         vaite(tila17() === '0,4,1,1'
               && !!kortti17.querySelector('.paneeli17__paristo.paristo17--valittu'),
@@ -7693,6 +7719,9 @@ function koeAjo() {
         /* Liikaa: kakkonen täyteen → 4 + 2 + 1 = 7. */
         valitseLaatikko17();
         klik17(lok17[2]);
+        vaite(ylimaara17() === '0000',
+              'luukku ' + paiva + ': vilkunta jäi, vaikka vajaata lokeroa ei enää ole ('
+              + ylimaara17() + ')');
         vaite(valot17() === '0111' && rivit17().length === 1
               && !kortti17.querySelector('.paristonaytto--valmis'),
               'luukku ' + paiva + ': liika virta kelpasi (' + valot17() + ')');

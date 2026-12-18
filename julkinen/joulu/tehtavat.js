@@ -6656,11 +6656,23 @@ TEHTAVAT.paristot = function (paikka, o, luukku, valmis, apu) {
     laatikko.setAttribute('aria-label', jaljella ? (S.laatikko || '') : (S.laatikkoTyhja || ''));
     laatikko.classList.toggle('paristot17--kohde', valittu !== null && valittu !== -1);
 
+    /* 🔴 YLIMAARAINEN PARISTO VILKKUU (Marko 18.12.2026: «ilmoittaa siita
+       ylimaaraisesta paristosta jotenkin. Se ylimaarainen paristokin voi
+       alkaa vaikka vilkkua tai hehkua»). Ylimaarainen = vajaan lokeron
+       paristo silloin, kun palavat valot ovat jo juuri oikea maara: se on
+       ainoa este (ks. `arvioi`). Vilkunta kestaa niin kauan kuin este, eli
+       katoaa heti kun paristot on otettu pois.
+       ⛔ Ei vilkuntaa tavallisen tayttamisen aikana: kahdeksikkoa
+       taytettaessa sen paristot ovat vajaita, mutta eivat ylimaaraisia. */
+    var kk = KIERROKSET[kierros];
+    var este = !ohi && !!kk && virta() === kk.maara;
     LOKEROT.forEach(function (l, nro) {
       paristoKuvat[nro].forEach(function (p, k) {
         p.classList.toggle('paneeli17__paristo--nakyy', k < lokerossa[nro]);
         p.classList.toggle('paristo17--valittu',
                            valittu === nro && k === lokerossa[nro] - 1);
+        p.classList.toggle('paneeli17__paristo--ylimaara',
+                           este && vajaa(nro) && k < lokerossa[nro]);
       });
       lamput[nro].classList.toggle('paneeli17__lamppu--palaa', taynna(nro));
       /* ⚠️ TAYSI LOKERO KATKAISEE VALKAHDYKSEN. 📐 Mitattu 16.12.: kun
