@@ -1664,9 +1664,9 @@ Teksti on lukukäsikirjoituksessa (Markon muokkaama ja äänittämä 17.12.). Sy
 
 **Violetti sydän (P130):** luukun 18 lopussa robotin sydän leimahtaa violetiksi ja reunaan jää ohut violetti kiemura. Jatkossa kuvissa violetti kasvaa.
 
-## P132 (18.12.) Luukku 19 «Häkkivaraston muisto»: arvotehtävä ja kuvat
+## P132 (18.12.) Luukku 19 «Paluu häkkivarastoon»: arvotehtävä ja kuvat
 
-Teksti on lukukäsikirjoituksessa (18.12.). Synkkaa `kasikirjoitus.md` äänitteen mukaan otsikolla «Häkkivaraston muisto», aja `tyokalut/tarina.py` ja nosta leima (P119). Vanha luukun 19 teksti («Pahvin toive») jää dokissa säästöön; vanha `tehtavat.json`-rivi `luukut.19` (laji `sydan`, Pahvin toive) korvataan.
+Teksti on lukukäsikirjoituksessa (18.12.). Synkkaa `kasikirjoitus.md` äänitteen mukaan otsikolla «Paluu häkkivarastoon» (Markon otsikko), aja `tyokalut/tarina.py` ja nosta leima (P119). Vanha luukun 19 teksti («Pahvin toive») jää dokissa säästöön; vanha `tehtavat.json`-rivi `luukut.19` (laji `sydan`, Pahvin toive) korvataan.
 
 **Tehtävä (laskuluukku, täytteiden arvot näkyvät napeissa, P-päätös 30.11.):** «Tee pizzoista yhtä arvokkaat.» Kolme pizzaa vuorotellen, jokaisessa valmiiksi täytteitä; lapsi lisää täytteitä, kunnes pizzan arvo on täsmälleen 15. Summa näkyy. Täytteen voi napauttaa pois; yli 15 ei hyväksytä (täyte välähtää ja palaa). Täytearvot: oliivi 1, tomaatti 2, ananas 3, sinihomejuusto 4, katkarapu 5, munakoiso 6, rucola 7, herkkusieni 8, kinkku 9, kala 10.
 1. Valmiina kinkku (9) → puuttuu 6
@@ -1675,7 +1675,7 @@ Teksti on lukukäsikirjoituksessa (18.12.). Synkkaa `kasikirjoitus.md` äänitte
 Kaikki ratkaisut, joiden summa on 15, kelpaavat. Pohjana nykyiset `pizzapohja.webp` ja `tayte-NN.webp` (ei uutta piirrettyä grafiikkaa).
 Äänet: `tehtava-19-1` (ohje), `tehtava-19-kierros-1` («Yksi pizza valmis. Seuraava!»), `tehtava-19-kierros-2` («Enää yksi pizza.»). Kuittaus esim. «Teit kaikista pizzoista yhtä arvokkaat.», apukuittaus «Poksi teki pizzoista yhtä arvokkaat.»
 
-**Kuvat:** `luukku-19.webp` (kokkiapina tuo kolme pizzaa, robotin kultaisessa sydämessä violetti juova, jauhoissa kolme ympyrää), `luukku-19-jalkeen.webp` = robotin muisto hologrammina robotin silmin: häkin kalterit, nuori Pahvi (ehjä, kirkkaan punainen sydän) lukitsee oven eikä katso robottia, robotin käsi kurottaa. Jälkeen-kuva näytetään tehtävän jälkeen ennen loppuosaa kuten aiemmin.
+**Kuvat:** `luukku-19.webp` (kokkiapina tuo kolme pizzaa, robotin sydän kuin violetti laavalamppu, jonka pohjalta nousee kuplia, jauhoissa kolme ympyrää), `luukku-19-jalkeen.webp` = robotin muisto hologrammina robotin silmin: häkin kalterit, nuori Pahvi (ehjä, kirkkaan punainen sydän) lukitsee oven eikä katso robottia, robotin käsi kurottaa. Jälkeen-kuva näytetään tehtävän jälkeen ennen loppuosaa kuten aiemmin.
 
 ## Odottaa Markon päätöstä
 
