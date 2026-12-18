@@ -1355,49 +1355,68 @@ Ja aikooko Basso ja Poksi kurkottaa kuuseen?
 *Avaa huominen luukku.*
 
 
-## 21. joulukuuta – Missä joulupukki viipyy?
+## 21. joulukuuta – Pimein päivä
 
-Tehtaan suuret uunit olivat jälleen lämpimiä.
+Oli vuoden pimein päivä. Aurinko ei noussut ollenkaan, ja tehtaan valot himmenivät yksi kerrallaan.
 
-Pizzat kulkivat hihnoilla ja apinat hyräilivät joululauluja.
+Violetti savu peitti tehtaan lattiat jo kokonaan. Putkista roikkui jääpuikkoja, ja uunin tuli oli hiipunut vain pieneksi liekiksi.
 
-Mutta Basso oli huolissaan.
+Apinat eivät huomanneet mitään. Ne riitelivät viimeisistä pizzoista.
 
-– Joulu on kohta täällä. Missä joulupukki oikein on?
+– Robotti! Lisää pizzaa! Isompia!
 
-Pahvi johdatti Basson ja Poksin vanhalle varasto-ovelle.
+– LISÄÄ… LISÄÄ…
 
-Oven takana seisoi suuri, punainen, hieman pölyinen pizzareki.
+Laava robotin sydämessä kiehui. Se oli noussut niin ylös, että kultaista oli jäljellä enää ohut kaistale.
 
-– Tällä on jaettu joulupizzoja niin kauan kuin muistan, Pahvi kertoi.
+– Se täyttyy, Poksi sanoi. – Basso, se täyttyy kokonaan!
 
-Reessä oli kahdeksan hyllyä. Jokaiselle hyllylle mahtui kolme pizzalaatikkoa.
+Basso katsoi jääpuikkoja ja sitten P1-ZZ4:n sydäntä.
 
-Kuinka monta pizzaa rekeen mahtuisi?
+– Mitä kylmemmäksi tehdas muuttuu, sitä täydempi robotin sydän on. Savu tuo pakkasen mukanaan.
 
-[[LAPSEN VUORO: Lapsi tutkii, montako pizzaa reen hyllyille mahtuu. Vastausta ei paljasteta tässä luukussa. Tarinan oma vastaus tulee luukun 22 alussa.]]
+Hallin seinällä oli iso vanha lämpömittari. Sen punainen viiva oli juuri nollan kohdalla.
 
-Basso ei malttanut odottaa. Hän hyppäsi reen kyytiin ja tarttui ohjaksiin.
+– SISÄLÄMPÖTILA: NOLLA ASTETTA.
 
-– Missä porot ovat?
+– Jos lämpö katoaa, P1-ZZ4:n sydän täyttyy kokonaan, Poksi sanoi.
 
-Pahvi osoitti vanhaa tehdaspiirustusta.
+– Sitten me tuomme lämpöä, Basso sanoi ja nosti lyhtynsä. – Seuraa mittaria, Poksi. Kerro, mitä tapahtuu.
 
-Reessä oli palkeilla toimiva lentokoneisto.
+[[LAPSEN VUORO: Lapsi seuraa lämpömittaria. Kortit tulevat yksi kerrallaan, ja lapsi siirtää punaista viivaa aste kerrallaan ylös tai alas sen mukaan, lisääntyykö vai väheneekö lämpö tai pakkanen. Lukemat 0 → −3 → −2 → −6 → −4 → −10 (P135).]]
 
-Basso haukkoi henkeään.
+Lämpömittarin punainen viiva laski miinus kymmeneen.
 
-– Siis lentävä pizzareki?!
+– SISÄLÄMPÖTILA: MIINUS KYMMENEN. LISÄÄ… LIS…
 
-Poksi vilkaisi piirustusta.
+Laava P1-ZZ4:n sydämessä nousi ja nousi. Se kiehui ja kuohui jo yli.
 
-– Jos se toimii.
+Basso painoi lyhtynsä robotin sydäntä vasten. Lyhdyn värikivet hehkuivat, ja niiden lämmin valo levisi sydämen ylimpiin osiin.
 
-Basso veti ensimmäisestä vivusta.
+Sitten kaikki loppui.
 
-P1-ZZ4 lensi varaston poikki ja putosi lahjapakettikasaan.
+P1-ZZ4:n silmät sammuivat. Sydämen violetti hehku pimeni. Robotti lysähti polvilleen keskelle lattiaa.
 
-– LENTOKOE: OSITTAIN ONNISTUNUT.
+Halliin laskeutui hiljaisuus. Apinatkin vaikenivat.
+
+Basso kurkisti P1-ZZ4:n sydämeen. Se oli pimeä. Mutta lyhdyn valossa, aivan ylhäällä, tuikki yhä pieni hehku, kuin 100 valovuoden päässä säihkyvä hentoinen tähti.
+
+Juuri silloin portaista kuului raskaita askelia.
+
+Pahvi seisoi portaiden alapäässä. Se katsoi robottia. Sitten Bassoa ja Poksia. Sen keltaiset kädet tärisivät.
+
+– Mitä te olette tehneet?!
+
+[[KOUKKU]]
+
+Sammuiko P1-ZZ4 lopullisesti?
+
+Onko 100 valovuotta paljon vai vähän?
+
+Ja mitä Pahvi aikoo nyt tehdä?
+
+*Avaa huominen luukku.*
+
 
 ## 22. joulukuuta – Viimeinen pizzapala
 

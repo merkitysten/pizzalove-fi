@@ -1787,7 +1787,7 @@ window.TARINA = {
   },
   {
    "paiva": 21,
-   "otsikko": "Missä joulupukki viipyy?",
+   "otsikko": "Pimein päivä",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-21.webp",
    "kuvaJalkeen": "luukku-21-jalkeen.webp",
@@ -1797,7 +1797,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Tehtaan suuret uunit olivat jälleen lämpimiä.</p><p>Pizzat kulkivat hihnoilla ja apinat hyräilivät joululauluja.</p><p>Mutta Basso oli huolissaan.</p><p>– Joulu on kohta täällä. Missä joulupukki oikein on?</p><p>Pahvi johdatti Basson ja Poksin vanhalle varasto-ovelle.</p><p>Oven takana seisoi suuri, punainen, hieman pölyinen pizzareki.</p><p>– Tällä on jaettu joulupizzoja niin kauan kuin muistan, Pahvi kertoi.</p><p>Reessä oli kahdeksan hyllyä. Jokaiselle hyllylle mahtui kolme pizzalaatikkoa.</p><p>Kuinka monta pizzaa rekeen mahtuisi?</p>"
+     "html": "<p>Oli vuoden pimein päivä. Aurinko ei noussut ollenkaan, ja tehtaan valot himmenivät yksi kerrallaan.</p><p>Violetti savu peitti tehtaan lattiat jo kokonaan. Putkista roikkui jääpuikkoja, ja uunin tuli oli hiipunut vain pieneksi liekiksi.</p><p>Apinat eivät huomanneet mitään. Ne riitelivät viimeisistä pizzoista.</p><p>– Robotti! Lisää pizzaa! Isompia!</p><p>– LISÄÄ… LISÄÄ…</p><p>Laava robotin sydämessä kiehui. Se oli noussut niin ylös, että kultaista oli jäljellä enää ohut kaistale.</p><p>– Se täyttyy, Poksi sanoi. – Basso, se täyttyy kokonaan!</p><p>Basso katsoi jääpuikkoja ja sitten P1-ZZ4:n sydäntä.</p><p>– Mitä kylmemmäksi tehdas muuttuu, sitä täydempi robotin sydän on. Savu tuo pakkasen mukanaan.</p><p>Hallin seinällä oli iso vanha lämpömittari. Sen punainen viiva oli juuri nollan kohdalla.</p><p>– SISÄLÄMPÖTILA: NOLLA ASTETTA.</p><p>– Jos lämpö katoaa, P1-ZZ4:n sydän täyttyy kokonaan, Poksi sanoi.</p><p>– Sitten me tuomme lämpöä, Basso sanoi ja nosti lyhtynsä. – Seuraa mittaria, Poksi. Kerro, mitä tapahtuu.</p>"
     },
     {
      "ohje": "Täytä reen hyllyjä.",
@@ -1821,7 +1821,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Basso ei malttanut odottaa. Hän hyppäsi reen kyytiin ja tarttui ohjaksiin.</p><p>– Missä porot ovat?</p><p>Pahvi osoitti vanhaa tehdaspiirustusta.</p><p>Reessä oli palkeilla toimiva lentokoneisto.</p><p>Basso haukkoi henkeään.</p><p>– Siis lentävä pizzareki?!</p><p>Poksi vilkaisi piirustusta.</p><p>– Jos se toimii.</p><p>Basso veti ensimmäisestä vivusta.</p><p>P1-ZZ4 lensi varaston poikki ja putosi lahjapakettikasaan.</p><p>– LENTOKOE: OSITTAIN ONNISTUNUT.</p>"
+     "html": "<p>Lämpömittarin punainen viiva laski miinus kymmeneen.</p><p>– SISÄLÄMPÖTILA: MIINUS KYMMENEN. LISÄÄ… LIS…</p><p>Laava P1-ZZ4:n sydämessä nousi ja nousi. Se kiehui ja kuohui jo yli.</p><p>Basso painoi lyhtynsä robotin sydäntä vasten. Lyhdyn värikivet hehkuivat, ja niiden lämmin valo levisi sydämen ylimpiin osiin.</p><p>Sitten kaikki loppui.</p><p>P1-ZZ4:n silmät sammuivat. Sydämen violetti hehku pimeni. Robotti lysähti polvilleen keskelle lattiaa.</p><p>Halliin laskeutui hiljaisuus. Apinatkin vaikenivat.</p><p>Basso kurkisti P1-ZZ4:n sydämeen. Se oli pimeä. Mutta lyhdyn valossa, aivan ylhäällä, tuikki yhä pieni hehku, kuin 100 valovuoden päässä säihkyvä hentoinen tähti.</p><p>Juuri silloin portaista kuului raskaita askelia.</p><p>Pahvi seisoi portaiden alapäässä. Se katsoi robottia. Sitten Bassoa ja Poksia. Sen keltaiset kädet tärisivät.</p><p>– Mitä te olette tehneet?!</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Sammuiko P1-ZZ4 lopullisesti?</p><p>Onko 100 valovuotta paljon vai vähän?</p><p>Ja mitä Pahvi aikoo nyt tehdä?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },
