@@ -1330,7 +1330,7 @@ Pizzoja tuli pöydälle rivi toisensa perään. Apinat ahmivat niitä kilpaa, ei
 
 – LISÄÄ… LISÄÄ… MINULLE…
 
-Violetti laava P1-ZZ4:n sydämessä kiehui ja oli noussut melkein ylös asti. Vain sydämen yläreuna hehkui vielä kultaisena.
+Violetti laava P1-ZZ4:n sydämessä kiehui ja oli noussut melkein ylös asti. Vain sydämen kaksi yläkaarta hehkuivat vielä kultaisina.
 
 Basso ei voinut katsoa tätä menoa ja meininkiä. Hän meni hallin päätyyn jäätyneen ikkunan ääreen, hengitti lasiin ja pyyhki huurteeseen pienen kurkistusaukon.
 

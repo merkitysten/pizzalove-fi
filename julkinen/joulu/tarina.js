@@ -1777,7 +1777,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Pizzoja tuli pöydälle rivi toisensa perään. Apinat ahmivat niitä kilpaa, eikä kukaan sanonut kiitos.</p><p>– LISÄÄ… LISÄÄ… MINULLE…</p><p>Violetti laava P1-ZZ4:n sydämessä kiehui ja oli noussut melkein ylös asti. Vain sydämen yläreuna hehkui vielä kultaisena.</p><p>Basso ei voinut katsoa tätä menoa ja meininkiä. Hän meni hallin päätyyn jäätyneen ikkunan ääreen, hengitti lasiin ja pyyhki huurteeseen pienen kurkistusaukon.</p><p>Pihalla, lumen keskellä, seisoi valtava kuusi. Se oli niin korkea, että sen latva katosi pimeään talvitaivaaseen ja sen oksat notkuivat lumesta raskaina.</p><p>– Poksi… tule katsomaan.</p><p>Poksi kipitti ikkunalle.</p><p>– Vihreä ja korkea. Muistatko, mitä robotin sydämestä ensimmäisellä kerralla näkyi?</p><p>– Kuusi, Poksi kuiskasi. – Robotti ei laskenut mitään. Se muisti kuusen.</p>"
+     "html": "<p>Pizzoja tuli pöydälle rivi toisensa perään. Apinat ahmivat niitä kilpaa, eikä kukaan sanonut kiitos.</p><p>– LISÄÄ… LISÄÄ… MINULLE…</p><p>Violetti laava P1-ZZ4:n sydämessä kiehui ja oli noussut melkein ylös asti. Vain sydämen kaksi yläkaarta hehkuivat vielä kultaisina.</p><p>Basso ei voinut katsoa tätä menoa ja meininkiä. Hän meni hallin päätyyn jäätyneen ikkunan ääreen, hengitti lasiin ja pyyhki huurteeseen pienen kurkistusaukon.</p><p>Pihalla, lumen keskellä, seisoi valtava kuusi. Se oli niin korkea, että sen latva katosi pimeään talvitaivaaseen ja sen oksat notkuivat lumesta raskaina.</p><p>– Poksi… tule katsomaan.</p><p>Poksi kipitti ikkunalle.</p><p>– Vihreä ja korkea. Muistatko, mitä robotin sydämestä ensimmäisellä kerralla näkyi?</p><p>– Kuusi, Poksi kuiskasi. – Robotti ei laskenut mitään. Se muisti kuusen.</p>"
     },
     {
      "laji": "koukku",
@@ -2033,7 +2033,7 @@ window.TARINA = {
   "esikatselu-17.webp": "37ff6853",
   "esikatselu-18.webp": "853e1196",
   "esikatselu-19.webp": "5465f324",
-  "esikatselu-20.webp": "c7a920b6",
+  "esikatselu-20.webp": "639a2a40",
   "esikatselu-21.webp": "14cb95ba",
   "esikatselu-22.webp": "e3253911",
   "esikatselu-23.webp": "90887839",
@@ -2057,7 +2057,7 @@ window.TARINA = {
   "iso-17.webp": "bc03c640",
   "iso-18.webp": "8912c66a",
   "iso-19.webp": "3fa4f57d",
-  "iso-20.webp": "6e2004dc",
+  "iso-20.webp": "0c3ecdff",
   "iso-21.webp": "c5683b87",
   "iso-22.webp": "0933e69b",
   "iso-23.webp": "e4041bb9",
@@ -2081,7 +2081,7 @@ window.TARINA = {
   "luukku-17.pdf": "c2e66230",
   "luukku-18.pdf": "622a5d73",
   "luukku-19.pdf": "633f9ebc",
-  "luukku-20.pdf": "dbe3541c",
+  "luukku-20.pdf": "0f3dc5b7",
   "luukku-21.pdf": "bf4fd2cc",
   "luukku-22.pdf": "e80c44bf",
   "luukku-23.pdf": "0dc7d265",
