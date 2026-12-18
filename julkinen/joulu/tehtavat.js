@@ -6698,6 +6698,25 @@ TEHTAVAT.paristot = function (paikka, o, luukku, valmis, apu) {
     var vajaita = LOKEROT.some(function (l, i) { return vajaa(i); });
     var v = virta();
     if (!vajaita && v === k.maara) { kierrosValmis(); return; }
+    /* 🔴 VALOT RIITTAVAT, MUTTA VAJAA LOKERO ESTAA (palaute 17.12.2026).
+       Mutari: «piti ohittaa tehtava, vaikka oli suorittanut sen» ja
+       «menikohan seuraavaan ennen kuin edellinen oli taytetty». 📐 Toistettu
+       18.12. 375 px:n ruudulla: yksi paristo kahdeksikkoon, nelonen ja
+       ykkonen tayteen → valot 4 + 1 = 5 palavat, naytto pyytaa SILMA 5,
+       ja ainoa palaute oli «Valo syttyy vasta, kun lokero on taynna».
+       Kahdeksikon yksi paristo on kuvan reunassa eika sita huomaa. Lisaksi
+       laatikon paristo pysyi valittuna, joten vajaan lokeron napautus
+       LISASI pariston, vaikka aikuinenkin yritti ottaa sen pois.
+       Siksi juuri tassa tilassa: kaikki vajaat valot valkahtavat, palaute
+       sanoo mika estaa, ja laatikon valinta purkautuu, jolloin vajaan
+       lokeron napautus nostaa sen pariston. ⛔ Lokeron valinta jaa: lapsi
+       voi olla juuri tyhjentamassa vajaata lokeroa (valinta pysyy). */
+    if (vajaita && v === k.maara) {
+      LOKEROT.forEach(function (l, i) { if (vajaa(i)) valkahda(i); });
+      if (valittu === -1) { valittu = null; piirra(); }
+      kerro(palaute, V.vajaaEste || V.kesken || '');
+      return;
+    }
     if (vajaita) { kerro(palaute, V.kesken || ''); return; }
     if (v === 0) { kerro(palaute, apuNaytetty ? (V.apu || '') : (V.alku || '')); return; }
     if (v < k.maara) { kerro(palaute, apuNaytetty ? (V.apu || '') : (V.vahan || '')); return; }

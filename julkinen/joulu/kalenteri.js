@@ -7661,6 +7661,10 @@ function koeAjo() {
            palaa, eikä kierros silti saa valmistua. */
         valitseLaatikko17();
         for (var a17 = 0; a17 < 4; a17++) klik17(lok17[1]);
+        /* Kakkosen välkähdys vaihe 0:sta pois, jotta seuraava väite mittaa
+           juuri ykkösen siirron jälkeistä välkähdystä. */
+        var lamput17 = kortti17.querySelectorAll('.paneeli17__lamppu');
+        lamput17[2].classList.remove('paneeli17__lamppu--valkahtaa');
         klik17(lok17[3]);
         vaite(tila17() === '0,4,1,1' && valot17() === '0101',
               'luukku ' + paiva + ': nelonen ja ykkönen eivät täyttyneet (' + tila17()
@@ -7668,7 +7672,26 @@ function koeAjo() {
         vaite(rivit17().length === 1
               && !kortti17.querySelector('.paristonaytto--valmis'),
               'luukku ' + paiva + ': kierros valmistui, vaikka yksi lokero on vajaa (P126)');
+        /* 🔴 VALOT RIITTÄVÄT, MUTTA VAJAA LOKERO ESTÄÄ (palaute 17.12.2026,
+           ks. `arvioi` tehtavat.js:ssä). Lapsi luulee olevansa valmis:
+           vajaa valo välkähtää, palaute sanoo esteen, ja laatikon valinta
+           purkautuu, jotta vajaan lokeron napautus ottaa eikä lisää. */
+        vaite(lamput17[2].classList.contains('paneeli17__lamppu--valkahtaa'),
+              'luukku ' + paiva + ': valot riittävät, mutta vajaan lokeron valo ei välkähtänyt');
+        vaite(pal17() && data17 && data17.vastaukset
+              && pal17().textContent === data17.vastaukset.vajaaEste,
+              'luukku ' + paiva + ': valot riittävät, mutta palaute ei kerro vajaasta lokerosta ('
+              + (pal17() || {}).textContent + ')');
+        vaite(!laat17.querySelector('.paristo17--valittu'),
+              'luukku ' + paiva + ': laatikon paristo jäi valituksi, vaikka vain vajaa lokero estää');
+        klik17(lok17[2]);
+        vaite(tila17() === '0,4,1,1'
+              && !!kortti17.querySelector('.paneeli17__paristo.paristo17--valittu'),
+              'luukku ' + paiva + ': vajaan lokeron napautus ei nostanut sen paristoa ('
+              + tila17() + ')');
+        klik17(lok17[2]);                 // sama lokero uudelleen: valinta pois
         /* Liikaa: kakkonen täyteen → 4 + 2 + 1 = 7. */
+        valitseLaatikko17();
         klik17(lok17[2]);
         vaite(valot17() === '0111' && rivit17().length === 1
               && !kortti17.querySelector('.paristonaytto--valmis'),

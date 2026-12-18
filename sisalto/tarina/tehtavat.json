@@ -982,6 +982,7 @@
           "alku": "Napauta paristoa ja sitten lokeroa. Voit myös vetää pariston sormella.",
           "ensinParisto": "Napauta ensin paristoa.",
           "kesken": "Valo syttyy vasta, kun lokero on täynnä.",
+      "vajaaEste": "Valoja palaa jo tarpeeksi. Ota paristot pois vajaasta lokerosta.",
           "taynna": "Tämä lokero on jo täynnä.",
           "vahan": "Valot palavat, mutta virtaa tarvitaan lisää.",
           "liikaa": "Nyt virtaa on liikaa.",
