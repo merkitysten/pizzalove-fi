@@ -1,0 +1,272 @@
+{
+ "kieli": "cs",
+ "tagi": "cs",
+ "nimi": "čeština",
+ "nimi_en": "Czech",
+ "kirjoitus": "Latn",
+ "alue": "CZ",
+ "konekaannos": true,
+ "suunta": "ltr",
+ "tarkastettu": false,
+ "malli": "claude-opus-5-5",
+ "luotu": "2026-12-18T08:17:25Z",
+ "lataa_kielella": "česky",
+ "ilmoita_virhe": "Nahlásit chybu v překladu",
+ "ui": {
+  "nav_etusivu": "Úvod",
+  "nav_korttipeli": "Karetní hra",
+  "nav_lautapeli": "Desková hra",
+  "nav_pelaa": "Hrát online",
+  "nav_tekijat": "Autoři",
+  "kielivalinta": "Jazyk",
+  "pyynto_avaa": "Požádat o váš jazyk",
+  "pyynto_otsikko": "Všechny jazyky",
+  "pyynto_haku": "Hledat jazyk",
+  "pyynto_pyyda": "Požádat",
+  "pyynto_ei_tuettu": "Zatím nepodporováno",
+  "pyynto_tekeilla_lyhyt": "Připravuje se",
+  "pyynto_omat": "Vyberte, které jazyky se zobrazí ve vaší jazykové nabídce.",
+  "pyynto_valikossa": "Zobrazit v jazykové nabídce",
+  "konekaannos_ryhma": "Strojový překlad · karetní a desková hra",
+  "pyynto_sulje": "Zavřít",
+  "pyynto_kysymys": "Chcete pravidla karetní a deskové hry Pizza Love v jazyce %s? Připravíme je hned – strojově přeložená a zdarma.",
+  "pyynto_kylla": "Ano, prosím",
+  "pyynto_sposti": "E-mail (nepovinné)",
+  "pyynto_sposti_selite": "Pošleme vám odkaz, až budou pravidla hotová.",
+  "pyynto_markkinointi": "Chci dostávat novinky o Pizza Love e-mailem.",
+  "pyynto_tekeilla": "Děkujeme! Pravidla karetní hry v jazyce %s budou hotová asi za tři minuty, pravidla deskové hry krátce poté. Pak se objeví v jazykové nabídce.",
+  "pyynto_valmis": "Váš jazyk je hotový!",
+  "pyynto_avaa_saannot": "Otevřít pravidla v jazyce %s",
+  "pyynto_konekaannos": "(strojový překlad – opravy jsou vítány)",
+  "pyynto_ei_onnistunut": "Nepodařilo se. Zkuste to později znovu nebo napište na info@merkitysten.fi.",
+  "kauppaan": "Obchod",
+  "osta_peli": "Koupit hru",
+  "katso_video": "Pustit video",
+  "paavideo_otsikko": "Podívejte se, jak se hra hraje",
+  "paavideo_kuvaus": "Pravidla se vysvětlují během skutečné hry.",
+  "aiheet_otsikko": "Přejít na:",
+  "aiheet": {
+   "valmistus": "Jak se připravuje pizza?",
+   "kolme_tapaa": "Tři různé herní režimy",
+   "party_saannot": "Pravidla Pizza Party a začátek hry",
+   "haaste": "Přidáváme matematickou výzvu",
+   "monta_ratkaisua": "Jedna pizza, mnoho různých řešení",
+   "nelja_korttia": "Tři přísady, ale čtyři karty!",
+   "paattyminen": "Kdy hra končí?",
+   "pisteet_sydan": "Počítání bodů a srdíčkové pizzy",
+   "valmistelu": "Před hrou",
+   "tavoite_vuoro": "Cíl hry a průběh tahu",
+   "yksi_tayte": "Dvě karty, ale jen jedna přísada",
+   "laskut": "Jaké výpočty se smějí používat?",
+   "luova_ratkaisu": "Tvořivé matematické řešení",
+   "kierros_pisteet": "Konec kola a počítání bodů",
+   "fair_play": "Alternativní bodování fair play",
+   "pinkat": "Příprava hry a hromádky pizz hráčů",
+   "vaihtopizza": "Výměnná pizza a budování skladu",
+   "kaverin_kortit": "Jak využít karty spoluhráče",
+   "sydanpizza": "Co umí srdíčková pizza",
+   "vuoro_paattyy": "Jak končí tah?",
+   "lukitseminen": "Zamykání karet",
+   "vastustajan_kortti": "Jak získat kartu soupeře?",
+   "ratkaisu": "Jak se hra rozhodne",
+   "laatikko": "Co je v krabici?",
+   "tavoite": "Jaký je cíl hry?",
+   "palat": "Jak se sbírají dílky pizzy?",
+   "tehdas": "Jak funguje továrna na pizzu?",
+   "noppa": "Hod kostkou a přesouvání přísad",
+   "vaaka": "Opičí váha a matematické myšlení",
+   "apinakortit": "Opičí karty a co dělají",
+   "pelatyin": "Nejobávanější opičí karta",
+   "vuoro": "Jak probíhá celý tah?"
+  },
+  "apinakortti_nayta": "Zobrazit",
+  "apinakortti_piilota": "Skrýt",
+  "video_kieli": {
+   "fi": "finsky",
+   "en": "anglicky"
+  },
+  "tekstitys_kieli": {
+   "en": "anglické titulky"
+  },
+  "lataa": "Stáhnout",
+  "edellinen": "Předchozí",
+  "seuraava": "Další",
+  "alaosa_teksti": "Pizza Love® je hra společnosti Merkitysten Oy. Hry jsou navrženy ve Finsku a ve Finsku se také kompletují a balí.",
+  "alaosa_yhteys": "Máte otázky? Napište nám:",
+  "alaosa_tavaramerkki": "Pizza Love® a Merkitysten® jsou registrované ochranné známky společnosti Merkitysten Oy.",
+  "alaosa_yritys": "Merkitysten Oy",
+  "alaosa_varainhankinta": "Sbírky",
+  "ohita": "Přejít na obsah",
+  "kauppa_korttipeli": "Karetní hra v obchodě",
+  "kauppa_lautapeli": "Desková hra v obchodě",
+  "kauppa_molemmat": "Obě hry",
+  "keittio_otsikko": "Zkuste to: jakým výpočtem pizzu připravíte?",
+  "keittio_vaihda": "Změnit kartu přísady",
+  "keittio_merkki": "Změnit výpočet",
+  "keittio_valmis": "Pizza je připravená",
+  "keittio_ei": "Pizza není připravená",
+  "keittio_eikorttia": "Žádná karta",
+  "keittio_tee": "Teď vy.",
+  "keittio_taytteet": "To nejsou přísady této pizzy.",
+  "keittio_maara": "Výpočet sedí, ale počet přísad je špatný.",
+  "keittio_hienoa": "Výborně!",
+  "keittio_peli": "Zbytek vás naučí hra"
+ },
+ "koko": {
+  "mb": "MB",
+  "kb": "kB",
+  "desimaalierotin": ","
+ },
+ "kielet": {
+  "alaotsikko": "Tři hry s jedním balíčkem",
+  "iskulause": "KAŽDÁ PIZZA SE POČÍTÁ",
+  "bruno_huomio": "*V pravidlech z roku 2025: Pizza Bruno.",
+  "hyva_tietaa": "Dobré vědět",
+  "kaavio": [
+   "Hráč A",
+   "Hráč B",
+   "Hromádka pizz",
+   "Sklad",
+   "Dobírací balíček",
+   "Výměnná pizza"
+  ],
+  "vaihto_luku": "Výměna karet ve skladu",
+  "vaihto_otsikko": "Příklad výměny",
+  "vaihto": "Hráč B vymění svou 4 za 6 a 2 hráče A, protože 4 = 6 – 2. Teď může B připravit svou pizzu.",
+  "qr_teksti": "Pravidla a<br>videa online",
+  "videot": "Více informací a videa na",
+  "oikeudet": "Pizza Love® a Merkitysten® jsou registrované ochranné známky společnosti Merkitysten Oy. Všechna práva vyhrazena.",
+  "tiedosto": "pizza-love-card-game-rules-cs.pdf",
+  "osoite": "https://pizzalove.fi/cs/card-game",
+  "konekaannos_merkinta": "Strojový překlad – zatím nezkontrolovaný rodilým mluvčím."
+ },
+ "korttipeli": {
+  "title": "Karetní hra Pizza Love® – pravidla a videa",
+  "kuvaus": "Pravidla a návodná videa ke karetní hře Pizza Love®: Pizza Party, Pizza Basso a Pizza Love.",
+  "h1": "Karetní hra Pizza Love®",
+  "ingressi": "Tři hry s jedním balíčkem. Začněte hrou Pizza Party – naučíte se ji nejrychleji.",
+  "tiedot": [
+   "2–5 hráčů",
+   "6+",
+   "42 karet pizzy",
+   "58 karet přísad",
+   "5–15 min"
+  ],
+  "hyppy": {
+   "perusteet": "Jak připravit pizzu",
+   "muodot": "Tři způsoby hry",
+   "lataa": "Pravidla k tisku"
+  },
+  "perusteet_otsikko": "Jak připravit pizzu",
+  "perusteet_ingressi": "Všechny tři hry používají stejné základní pravidlo. Naučte se ho jako první.",
+  "pizzakortit_otsikko": "Karty pizzy",
+  "pizzakortit": "Na kartě pizzy je pizza s jednou až čtyřmi různými přísadami. V rozích karty je hodnota pizzy (1–10). Ve hře je 10 srdíčkových pizz s hodnotou 10.",
+  "taytekortit_otsikko": "Karty přísad",
+  "taytekortit": "Na kartě přísady je jedna přísada. V rozích karty je hodnota přísady (1–10). Každá ze 3 fantazijních přísad (X) může být jakoukoli přísadou.",
+  "perussaanto_otsikko": "Základní pravidlo",
+  "perussaanto": "Karty pizzy leží vždy na stole. Připravují se kartami přísad z ruky.",
+  "arvo_otsikko": "Hodnota pizzy",
+  "arvo": "Připravte pizzu ze svých karet přísad a nahlas řekněte výpočet, jehož výsledkem je hodnota pizzy. Všechny výpočty jsou povolené a lze je kombinovat, pokud je výsledek roven hodnotě pizzy. Například <b>5 = 10 : 2</b>.",
+  "laskut": {
+   "otsikko": "Platí všechny výpočty",
+   "html": "Kromě sčítání, odčítání, násobení a dělení můžete použít i mocniny, logaritmy nebo faktoriál, například <b>5 = 2² + 1</b> nebo <b>5 = 3! – 1</b>. Každý počítá na své úrovni.",
+   "paperi": "<p>Každý počítá na své úrovni, například takto:</p><ul class=\"laskulista\"><li>5 = 2 + 3</li><li>5 = 7 – 2</li><li>5 = 5 · 1</li><li>5 = 10 : 2</li><li>5 = 2² + 1</li><li>5 = √9 + 2</li><li>5 = log₂ 8 + 2</li><li>5 = 3! – 1</li></ul><p class=\"konstit\"><b>Šikovné triky:</b> násobte jedničkou, nebo vydělte číslo sebou samým a dostanete jedničku (2 : 2 = 1).</p>"
+  },
+  "esimerkki_otsikko": "Příklad: pizza s rajčetem a ananasem",
+  "esimerkki_alt": "Karta pizzy s hodnotou 5 a karty přísad 10 a 2: 10 : 2 = 5",
+  "esimerkki": "Hodnota pizzy je 5. Můžete ji připravit z jakýchkoli karet přísad, pokud výpočet dá 5: například 4 + 1, 6 – 1, 2 + 3 nebo 10 : 2.",
+  "tavat_otsikko": "Dva způsoby přípravy pizzy",
+  "helpompi_otsikko": "Snadnější způsob",
+  "helpompi": "Pizzu lze připravit z libovolného počtu karet přísad, i z jediné. Použijte ho, když hrajete Pizza Party poprvé nebo s malým dítětem.",
+  "basso_tapa_otsikko": "Způsob opice Basso",
+  "basso_tapa": "Použijte tolik <b>různých přísad</b>, kolik přísad má pizza. Karet smí být víc: pizzu s rajčetem a ananasem (hodnota 5) můžete připravit třeba ze dvou rajčat a jedné olivy, 2 + 2 + 1 = 5, protože jsou to dva různé druhy přísad. Použijte ho v Pizza Basso nebo jako výzvu navíc v Pizza Party.<br><span class=\"pieni\">V tištěných pravidlech je ještě „tolik karet přísad, kolik přísad má pizza“. Nový způsob dává hře více možností.</span>",
+  "huomio_bruno": "<b>Bruno, nebo Basso?</b> Opice ve hře se teď jmenuje Basso. Ve starších pravidlech a videích se jmenuje Bruno a druhý herní režim se jmenuje Pizza Bruno. Pravidla jsou stejná.",
+  "portaat_otsikko": "Tři způsoby přípravy pizzy",
+  "portaat_ingressi": "Způsoby se liší tím, jaké karty přísad smíte použít. Ve všech příkladech je stejná pizza: s rajčetem a ananasem, hodnota 5.",
+  "portaat": [
+   {
+    "otsikko": "1. Jakékoli přísady",
+    "pelit": "#1 Pizza Party",
+    "html": "<p>Použijte jakékoli karty přísad, kolik chcete – <b>klidně jen jednu</b>. Záleží jen na hodnotě.</p>",
+    "esimerkit": [
+     "5 = 5",
+     "5 = 4 + 1",
+     "5 = 7 + 6 - 8"
+    ]
+   },
+   {
+    "otsikko": "2. Způsob opice Basso",
+    "pelit": "#1 Pizza Party (výzva navíc) · #2 Pizza Basso",
+    "html": "<p>Použijte tolik <b>různých</b> přísad, kolik jich má pizza. Nemusí to být přísady té pizzy. Karet smí být víc, například dvě stejné.</p><p>Vyzkoušejte to i v <b>#1 Pizza Party</b>: hra bude zábavnější, i když trochu těžší.</p><p>Pizza s rajčetem a ananasem má dvě přísady, takže jedna karta nestačí.</p>",
+    "esimerkit": [
+     "5 = 10 : 2",
+     "5 = 2 + 2 + 1"
+    ]
+   },
+   {
+    "otsikko": "3. Správné přísady",
+    "pelit": "#3 Pizza Love",
+    "html": "<p>Připravte pizzu <b>přesně z jejích vlastních přísad</b>.</p><p>Na pizzu s rajčetem a ananasem potřebujete rajče a ananas.</p>",
+    "esimerkit": [
+     "5 = 2 + 3"
+    ]
+   }
+  ],
+  "tieto": "<b>Bruno, nebo Basso?</b> V pravidlech vytištěných v roce 2025 a ve videích se opice jmenuje Bruno (a druhá hra Pizza Bruno). Způsob opice Basso teď mluví o přísadách místo o kartách přísad, což dává hře mnohem více možností.",
+  "muodot_otsikko": "Tři způsoby hry",
+  "muodot_ingressi": "Otevřete herní režim a uvidíte jeho pravidla a videa.",
+  "videot_otsikko": "Videa",
+  "videot": {
+   "party_en": "Pizza Party – jak se hraje",
+   "party_fi": "Pizza Party – jak se hraje",
+   "party_helpompi": "Snadnější způsob hry",
+   "party_helpottaminen": "Jak si hru usnadnit",
+   "party_ei_valmistu": "Když nikdo nemůže pizzu připravit",
+   "party_basso_tapa": "Způsob opice Basso",
+   "basso_fi": "Pizza Basso – jak se hraje"
+  },
+  "muodot": [
+   {
+    "avain": "party",
+    "numero": "#1",
+    "nimi": "Pizza Party",
+    "kuvaus": "Nejsnadnější začátek, rychlá a živá · asi 5 min",
+    "html": "<h3>Cíl</h3><p>Hráči soutěží v přípravě pizz. Vítězem je ten, kdo připraví nejvíc pizz, než dojdou karty pizzy nebo karty přísad.</p><h3>Před hrou</h3><ol class=\"lista\"><li>Zamíchejte karty pizzy a položte je na hromádku tak, aby na ni všichni dosáhli.</li><li>Zamíchejte karty přísad a rozdejte každému hráči 5 karet. Zbylé karty tvoří dobírací balíček. Hráči se smějí dívat do svých karet.</li></ol><h3>Začátek hry</h3><p>Otočte první kartu pizzy lícem nahoru vedle hromádky. Všichni hned zkoušejí tuto pizzu připravit ze svých karet přísad.</p><h3>Průběh hry</h3><ul class=\"lista\"><li>Hraje se bez tahů: všichni se snaží připravovat pizzy současně.</li><li>Pizzu připravíte tak, že plácnete své karty přísad na pizzu na stole a nahlas řeknete výpočet. Nejrychlejší hráč získá kartu pizzy a položí si ji před sebe.</li><li>Pokud plácne více hráčů současně, pizzu získá ten, jehož karty jsou nejníž.</li><li>Použité karty přísad jdou ze hry. Doberte si nové karty, dokud nemáte v ruce zase 5 karet.</li><li>Hned otočte novou kartu pizzy lícem nahoru. Pokračujte, dokud nedojdou karty pizzy nebo karty přísad a nikdo už nemůže připravit pizzu.</li></ul><h3>Když pizzu nelze připravit</h3><p>Pokud nikdo nemůže nebo nechce připravit pizzu na stole, otočte na ni novou kartu pizzy. Kdo připraví další pizzu, získá všechny pizzy na stole.</p><h3>Body a vítězství</h3><p>Pizza má tolik bodů, kolik má přísad. Srdíčková pizza dává jeden bod navíc. Například pizza s rajčetem a ananasem = 2 body.</p><p>Kolo vyhrává hráč s nejvíce body. Domluvte se, kolik kol budete hrát – například celou hru vyhraje ten, kdo první vyhraje 3 nebo 5 kol.</p><h3>Klidnější Pizza Party</h3><p>Můžete hrát i na tahy, aby měl každý na svém tahu čas v klidu přemýšlet.</p><h3>Volitelná pravidla</h3><p>Můžete omezit výpočty, například:</p><ul class=\"lista\"><li>hrajete jen se sčítáním a odčítáním</li><li>v každé pizze musí být násobení nebo dělení.</li></ul>",
+    "kotisaanto": {
+     "otsikko": "Volitelná pravidla",
+     "html": "<p><b>Body:</b> pokud budete body počítat jinak, domluvte se před hrou.</p><ul class=\"lista\"><li><b>Snadnější:</b> každá pizza = 1 bod, +1 za srdíčkovou pizzu.</li><li><b>Těžší:</b> pizza = její hodnota (1–10), +1 za srdíčkovou pizzu.</li></ul>",
+     "siirra": "Volitelná pravidla",
+     "siirra_alku": "<p><b>Výpočty:</b> můžete je omezit, například:</p>"
+    }
+   },
+   {
+    "avain": "basso",
+    "numero": "#2",
+    "nimi": "Pizza Basso",
+    "kuvaus": "Klidná a napínavá · asi 7 min",
+    "html": "<h3>Cíl</h3><p>Hráči se snaží vyprázdnit ruku – zbavit se všech karet přísad v ruce. Kdo to dokáže první, vyhrává kolo.</p><p><b>Pozor:</b> Pizzy se připravují způsobem opice Basso.</p><h3>Před hrou</h3><ol class=\"lista\"><li>Zamíchejte karty pizzy a položte je na hromádku tak, aby na ni všichni dosáhli.</li><li>Zamíchejte karty přísad a rozdejte každému hráči 7 karet. Zbylé karty tvoří dobírací balíček. Hráči se smějí dívat do svých karet.</li></ol><h3>Začátek hry</h3><p>Otočte první kartu pizzy lícem nahoru vedle hromádky. Začíná hráč, který naposledy jedl pizzu.</p><h3>Průběh hry</h3><p>Hráči se ve svém tahu snaží připravit pizzu na stole ze svých karet přísad.</p><p><b>A) Když se vám to podaří:</b> dejte použité karty přísad ze hry a otočte z hromádky novou kartu pizzy na tu předchozí. Tah přechází na dalšího hráče.</p><p><b>B) Když pizzu připravit nemůžete nebo nechcete:</b> doberte si jednu kartu přísady. Tah přechází na dalšího hráče.</p><p><b>C) Poslední karta v ruce:</b> když vám zbude jen jedna karta přísady, předveďte hladovou opici Basso a zakřičte: „PIZZÁÁÁ!“</p><h3>Když dojdou karty přísad</h3><p>Zamíchejte odložené karty přísad do nového dobíracího balíčku a pokračujte.</p><h3>Body a vítězství</h3><p>Kolo vyhrává ten, kdo se jako první zbaví všech svých karet přísad. Sečtěte hodnoty karet, které zbyly v rukou ostatních hráčů – součet jsou body vítěze. Běžná přísada má svou hodnotu (1–10), fantazijní přísada 20.</p><p>Kdo první získá 100 bodů, vyhrává a získává titul <b>Pizza Basso – skutečná pizzová opice</b>.</p><h3>Kratší hra</h3><p>Můžete se domluvit, že hra skončí například při 30 nebo 50 bodech, nebo že celou hru vyhraje ten, kdo první vyhraje 3 nebo 5 kol.</p>",
+    "kotisaanto": {
+     "otsikko": "Volitelná pravidla",
+     "html": "<p><b>Body získává každý:</b> každý si nechá pizzy, které připravil, a na konci kola si spočítá své body: pizza = její hodnota (1–10), +1 za srdíčkovou pizzu. Hodí se pro hru s malými dětmi.</p>",
+     "siirra": "Kratší hra",
+     "siirra_alku": "<p><b>Kratší hra:</b> můžete se domluvit, že hra skončí například při 30 nebo 50 bodech, nebo že celou hru vyhraje ten, kdo první vyhraje 3 nebo 5 kol.</p>"
+    }
+   },
+   {
+    "avain": "love",
+    "numero": "#3",
+    "nimi": "Pizza Love",
+    "kuvaus": "Nejtaktičtější a nejnáročnější, 8+ · asi 15 min",
+    "html": "<h3>Cíl</h3><p>Hráči se snaží připravit všechny své pizzy dřív než ostatní. Kdo to dokáže první, vyhrává.</p><p><b>Pozor:</b> Teď rozhodují přísady: pizzu lze připravit jen ze správných přísad.</p><h3>Před hrou</h3><ol class=\"lista\"><li>Zamíchejte karty pizzy a rozdejte každému hráči 8 karet. Hráči si je položí rubem nahoru na hromádku před sebe a vrchní kartu otočí lícem nahoru.</li><li>Položte jednu kartu pizzy lícem nahoru doprostřed stolu. To je výměnná pizza. Zbylé karty pizzy jdou ze hry.</li><li>Zamíchejte karty přísad a položte je na stůl jako dobírací balíček.</li></ol><h3>Sklad</h3><p>Každý hráč má před sebou 4 místa ve skladu. Karty přísad ve skladu leží lícem nahoru. Můžete je použít na své pizzy stejně jako karty v ruce a ostatní hráči je mohou použít k výměnám.</p><h3>Začátek hry</h3><p>Začíná hráč, který naposledy jedl pizzu, a dobere si do ruky 5 karet přísad.</p><h3>Průběh hry</h3><ol class=\"lista\"><li>Doberte si karty přísad, dokud nemáte v ruce 5 karet.</li><li>Zkuste připravit vrchní pizzu své hromádky z karet v ruce a ve skladu.</li><li>Pomocí výpočtů můžete vyměnit karty ze svého skladu za karty ve skladu jiného hráče.</li><li>Jednou za tah můžete prohodit vrchní pizzu své hromádky s výměnnou pizzou: vaše pizza zůstane uprostřed jako nová výměnná pizza a výměnná pizza přijde navrch vaší hromádky. Získanou pizzu můžete hned připravit.</li><li>Na konci tahu položte jednu kartu přísady z ruky lícem nahoru do svého skladu.</li></ol><p><b>Pozor:</b> Pokud vyprázdníte ruku dřív, než položíte kartu do skladu, doberte si 5 nových karet a pokračujte v tahu.</p><h3>Příprava pizzy</h3><p>Když máte potřebné přísady v ruce a/nebo ve skladu, připravte pizzu. Karta pizzy a použité karty přísad jdou ze hry. Otočte další kartu pizzy ze své hromádky lícem nahoru – pokud na ni máte přísady, můžete ji hned připravit také.</p><h3>Srdíčková pizza</h3><p>Když připravíte srdíčkovou pizzu, dejte svou další kartu pizzy (bez dívání) jinému hráči. Ten si ji dá dospod své hromádky.</p><h3>Výměna karet ve skladu</h3><p>Získejte chybějící přísady výměnou karet ze svého skladu za karty ve skladu jiného hráče.</p><ul class=\"lista\"><li>Z karet, které dáváte, a z karet, které dostáváte, musí jít vypočítat stejné číslo. Platí všechny výpočty.</li><li>Výměnu nelze odmítnout.</li><li>Karty, které dostanete, položte do svého skladu.</li><li>Ve svém tahu můžete udělat více výměn. Každá výměna se dělá vždy s jedním jiným hráčem.</li><li>Vyměnit lze jen vrchní karty.</li></ul><h3>Plnění skladu</h3><ul class=\"lista\"><li>Místa ve skladu můžete plnit v libovolném pořadí.</li><li>Karty lze skládat na sebe. Použít nebo vyměnit lze jen vrchní kartu, takže skládáním můžete kartu chránit před výměnou. Pak je zamčená i pro vás.</li><li>Karty ve skladu se nesmí přesouvat.</li></ul><h3>Vítězství</h3><p>Hra končí, když některý hráč připraví všechny pizzy ze své hromádky.</p>"
+   }
+  ],
+  "lataa_otsikko": "Pravidla k tisku",
+  "lataa_teksti": "Všechny tři herní režimy česky – jeden oboustranný list, který se po složení vejde do krabičky hry.",
+  "lataa_tiedosto": "Pravidla karetní hry (česky)",
+  "pelaa_otsikko": "Pizza Party a Pizza Basso",
+  "pelaa_teksti": "Obě hry fungují i v prohlížeči. Vyzkoušejte si je před první hrou, nebo hrajte s kamarády na vlastních telefonech.",
+  "ristiin_otsikko": "Dále: desková hra Pizza Love®",
+  "ristiin_teksti": "Stejný svět pizzy na herním plánu: připravujte oblíbené pizzy krabic na pizzu a jako první posbírejte 10 různých dílků. Tři způsoby hry, včetně kooperativní hry.",
+  "ristiin_saannot": "Pravidla deskové hry"
+ }
+}
