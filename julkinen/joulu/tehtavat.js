@@ -7497,9 +7497,10 @@ TEHTAVAT.arvopizzat = function (paikka, o, luukku, valmis, apu) {
     piirra();
   }
 
-  /* Kierrosääni `tehtava-19-kierros-N` soi, kun N:s pizza on valmis (P132:
-     kierros-1 «Yksi pizza valmis. Seuraava!», kierros-2 «Enää yksi
-     pizza.»). ⛔ EI ILMOITETA OHJEEKSI NIMEÄ, JOTA EI OLE ÄÄNITETTY. */
+  /* Kierrosääni `tehtava-19-kierros-N` soi, kun N:s pizza on valmis:
+     kierros-1 «Pizza valmistui. Seuraava!» (äänitteen mukaan, Marko 18.12.;
+     P132:ssa «Yksi pizza valmis. Seuraava!»), kierros-2 «Enää yksi pizza.».
+     ⛔ EI ILMOITETA OHJEEKSI NIMEÄ, JOTA EI OLE ÄÄNITETTY. */
   function kierrosAani(n) {
     if (!apu || !apu.soitaOhje || !luukku || !luukku.paiva) return;
     var nro = Number(luukku.paiva);

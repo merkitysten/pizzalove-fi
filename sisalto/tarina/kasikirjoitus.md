@@ -1242,7 +1242,7 @@ Silloin hallin ovet paukahtivat auki. Kokkiapina marssi sisään kolmen pizzan k
 
 – Minun pizzassani on kinkkua! Se on arvokkain!
 
-– Eikä ole! Minun pizzassani on kaksi täytettä!
+– Ei varmaan ole! Minun pizzassani on kaksi täytettä!
 
 – Laske, robotti! Kenen pizza on arvokkain?
 
@@ -1284,7 +1284,7 @@ Sitten kuva sammui.
 
 – Tuo oli Pahvi!
 
-– Pahvi lukitsi robotin häkkiin!
+– Näittekö te? Pahvi lukitsi robotin häkkiin!
 
 – Pahvi on paha. Sen me tiesimme koko ajan.
 

@@ -1698,7 +1698,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Seuraavana aamuna Basso istui P1-ZZ4:n vieressä ja piirsi jauhoihin kolme ympyrää.</p><p>– Katso, Poksi. Kaksikon pizza jaettiin kahteen osaan, nelikon neljään ja kolmikon kolmeen. Mitä useampaan osaan pizza jaetaan, sitä pienempiä paloja tulee.</p><p>– Eli jako meni tasan, Poksi sanoi. – Jokainen sai oman porukkansa pizzasta yhtä paljon kuin muut siinä porukassa.</p><p>– Niin. Apinat vain katsoivat kateellisina mitä muilla on, eikä sitä mitä itsellä on.</p><p>P1-ZZ4:n sydän oli kuin säiliö. Sen alaosassa kupli violetti laava, kuin laavalampussa, mutta yläosa hehkui vielä kultaisena.</p><p>Silloin hallin ovet paukahtivat auki. Kokkiapina marssi sisään kolmen pizzan kanssa, ja apinat tulivat perässä.</p><p>– Robotti! Palat eivät ratkaise mitään. Täytteet ratkaisevat. Kinkku on arvokkaampi kuin oliivi!</p><p>– Minun pizzassani on kinkkua! Se on arvokkain!</p><p>– Eikä ole! Minun pizzassani on kaksi täytettä!</p><p>– Laske, robotti! Kenen pizza on arvokkain?</p><p>– LASKETAAN… RRRT…</p><p>Laava robotin sydämessä alkoi kuplia vinhemmin.</p><p>– Jos ne riitelevät taas, P1-ZZ4:n sydän alkaa kiehua, Poksi kuiskasi. – Tehdään pizzoista yhtä arvokkaat. Silloin ei ole mitään riideltävää.</p><p>– Viisitoista, Basso päätti. – Jokaisen pizzan arvoksi tulee viisitoista.</p>"
+     "html": "<p>Seuraavana aamuna Basso istui P1-ZZ4:n vieressä ja piirsi jauhoihin kolme ympyrää.</p><p>– Katso, Poksi. Kaksikon pizza jaettiin kahteen osaan, nelikon neljään ja kolmikon kolmeen. Mitä useampaan osaan pizza jaetaan, sitä pienempiä paloja tulee.</p><p>– Eli jako meni tasan, Poksi sanoi. – Jokainen sai oman porukkansa pizzasta yhtä paljon kuin muut siinä porukassa.</p><p>– Niin. Apinat vain katsoivat kateellisina mitä muilla on, eikä sitä mitä itsellä on.</p><p>P1-ZZ4:n sydän oli kuin säiliö. Sen alaosassa kupli violetti laava, kuin laavalampussa, mutta yläosa hehkui vielä kultaisena.</p><p>Silloin hallin ovet paukahtivat auki. Kokkiapina marssi sisään kolmen pizzan kanssa, ja apinat tulivat perässä.</p><p>– Robotti! Palat eivät ratkaise mitään. Täytteet ratkaisevat. Kinkku on arvokkaampi kuin oliivi!</p><p>– Minun pizzassani on kinkkua! Se on arvokkain!</p><p>– Ei varmaan ole! Minun pizzassani on kaksi täytettä!</p><p>– Laske, robotti! Kenen pizza on arvokkain?</p><p>– LASKETAAN… RRRT…</p><p>Laava robotin sydämessä alkoi kuplia vinhemmin.</p><p>– Jos ne riitelevät taas, P1-ZZ4:n sydän alkaa kiehua, Poksi kuiskasi. – Tehdään pizzoista yhtä arvokkaat. Silloin ei ole mitään riideltävää.</p><p>– Viisitoista, Basso päätti. – Jokaisen pizzan arvoksi tulee viisitoista.</p>"
     },
     {
      "ohje": "Lisää täytteitä niin, että jokaisen pizzan arvo on viisitoista.",
@@ -1714,7 +1714,7 @@ window.TARINA = {
         2,
         3
        ],
-       "teksti": "Yksi pizza valmis. Seuraava!"
+       "teksti": "Pizza valmistui. Seuraava!"
       },
       {
        "valmiina": [
@@ -1741,7 +1741,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Kolme pizzaa, kolme kertaa viisitoista. Hetken hallissa oli hiljaista.</p><p>Sitten kokkiapina kurtisti kulmiaan.</p><p>– Mutta minun pizzassani on kinkkua. Se on silti parempi.</p><p>– Ei tasan ole! Etkö näe, että minun pizzassani on eniten täytteitä!</p><p>Huuto alkoi uudestaan, ja kovempaa kuin eilen.</p><p>– YLIKUORMA… YLIKUORMA… TIEDOSTO… AUKEAA…</p><p>P1-ZZ4:n sydämestä nousi violetinkirjava valo, ja hallin keskelle ilmestyi hologrammi. Kaikki hiljenivät.</p><p>Kuva oli kuin P1-ZZ4:n omista silmistä. Häkkivaraston perimmäisen häkin nurkka, kylmä lattia ja kalterit. Yläviistossa, kaltereiden takana, seisoi iso, kulmikas laatikko, jonka kyljessä hehkui kirkkaan punainen sydän.</p><p>Pieni metallikäsi kurotti kohti oven rakoa, mutta laatikko ei katsonut sitä päinkään.</p><p>– Täältä sinua ei löydä kukaan. Ei kukaan. Ikinä.</p><p>Laatikko painoi oven kiinni ja käänsi avainta lukossa.</p><p>NAKS.</p><p>Sitten kuva sammui.</p><p>– Tuo oli Pahvi!</p><p>– Pahvi lukitsi robotin häkkiin!</p><p>– Pahvi on paha. Sen me tiesimme koko ajan.</p><p>Basso ja Poksi katsoivat toisiaan. Häkkivaraston perimmäinen häkki. Juuri sieltä he olivat löytäneet P1-ZZ4:n.</p><p>P1-ZZ4 seisoi hiljaa paikallaan. Sen sydän kupli levottomasti.</p><p>Koko tehtaan täytti syvä hiljaisuus, edes yläkerrasta ei kuulunut yhtään mitään.</p>"
+     "html": "<p>Kolme pizzaa, kolme kertaa viisitoista. Hetken hallissa oli hiljaista.</p><p>Sitten kokkiapina kurtisti kulmiaan.</p><p>– Mutta minun pizzassani on kinkkua. Se on silti parempi.</p><p>– Ei tasan ole! Etkö näe, että minun pizzassani on eniten täytteitä!</p><p>Huuto alkoi uudestaan, ja kovempaa kuin eilen.</p><p>– YLIKUORMA… YLIKUORMA… TIEDOSTO… AUKEAA…</p><p>P1-ZZ4:n sydämestä nousi violetinkirjava valo, ja hallin keskelle ilmestyi hologrammi. Kaikki hiljenivät.</p><p>Kuva oli kuin P1-ZZ4:n omista silmistä. Häkkivaraston perimmäisen häkin nurkka, kylmä lattia ja kalterit. Yläviistossa, kaltereiden takana, seisoi iso, kulmikas laatikko, jonka kyljessä hehkui kirkkaan punainen sydän.</p><p>Pieni metallikäsi kurotti kohti oven rakoa, mutta laatikko ei katsonut sitä päinkään.</p><p>– Täältä sinua ei löydä kukaan. Ei kukaan. Ikinä.</p><p>Laatikko painoi oven kiinni ja käänsi avainta lukossa.</p><p>NAKS.</p><p>Sitten kuva sammui.</p><p>– Tuo oli Pahvi!</p><p>– Näittekö te? Pahvi lukitsi robotin häkkiin!</p><p>– Pahvi on paha. Sen me tiesimme koko ajan.</p><p>Basso ja Poksi katsoivat toisiaan. Häkkivaraston perimmäinen häkki. Juuri sieltä he olivat löytäneet P1-ZZ4:n.</p><p>P1-ZZ4 seisoi hiljaa paikallaan. Sen sydän kupli levottomasti.</p><p>Koko tehtaan täytti syvä hiljaisuus, edes yläkerrasta ei kuulunut yhtään mitään.</p>"
     },
     {
      "laji": "koukku",
@@ -1754,7 +1754,7 @@ window.TARINA = {
    "otsikko": "P1-ZZ4 oppii kuuntelemaan",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-20.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-20-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
@@ -1786,7 +1786,7 @@ window.TARINA = {
    "otsikko": "Missä joulupukki viipyy?",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-21.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-21-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
@@ -2028,9 +2028,9 @@ window.TARINA = {
   "esikatselu-16.webp": "23ba2207",
   "esikatselu-17.webp": "37ff6853",
   "esikatselu-18.webp": "853e1196",
-  "esikatselu-19.webp": "c118e753",
-  "esikatselu-20.webp": "48ad751b",
-  "esikatselu-21.webp": "8a404dd2",
+  "esikatselu-19.webp": "5465f324",
+  "esikatselu-20.webp": "c7a920b6",
+  "esikatselu-21.webp": "14cb95ba",
   "esikatselu-22.webp": "e3253911",
   "esikatselu-23.webp": "90887839",
   "esikatselu-24.webp": "2a5108d3",
@@ -2052,9 +2052,9 @@ window.TARINA = {
   "iso-16.webp": "2890071a",
   "iso-17.webp": "bc03c640",
   "iso-18.webp": "8912c66a",
-  "iso-19.webp": "ec0f55c2",
-  "iso-20.webp": "de52ec61",
-  "iso-21.webp": "1c0d29f6",
+  "iso-19.webp": "3fa4f57d",
+  "iso-20.webp": "6e2004dc",
+  "iso-21.webp": "c5683b87",
   "iso-22.webp": "0933e69b",
   "iso-23.webp": "e4041bb9",
   "iso-24.webp": "db315c1e",
@@ -2076,9 +2076,9 @@ window.TARINA = {
   "luukku-16.pdf": "18a985f3",
   "luukku-17.pdf": "c2e66230",
   "luukku-18.pdf": "622a5d73",
-  "luukku-19.pdf": "b642f0cd",
-  "luukku-20.pdf": "219fbdf9",
-  "luukku-21.pdf": "5f9f72c0",
+  "luukku-19.pdf": "633f9ebc",
+  "luukku-20.pdf": "dbe3541c",
+  "luukku-21.pdf": "bf4fd2cc",
   "luukku-22.pdf": "e80c44bf",
   "luukku-23.pdf": "0dc7d265",
   "luukku-24.pdf": "36fd1cfe"
