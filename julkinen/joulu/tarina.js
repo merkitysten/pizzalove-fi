@@ -1751,7 +1751,7 @@ window.TARINA = {
   },
   {
    "paiva": 20,
-   "otsikko": "P1-ZZ4 oppii kuuntelemaan",
+   "otsikko": "Huurteinen ikkuna",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-20.webp",
    "kuvaJalkeen": "luukku-20-jalkeen.webp",
@@ -1761,10 +1761,10 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>P1-ZZ4 oli edelleen sitä mieltä, että kaikkien pitäisi saada samanlainen pizza.</p><p>– YKSI RESEPTI. YKSI PIZZA. YKSI TÄYDELLINEN LOPPUTULOS.</p><p>Basso asetti robotin eteen kolme pizzatilausta.</p><p>Poksi halusi arvoltaan kymmenen olevan pizzan, jossa oli ananasta.</p><p>Loota halusi arvoltaan kymmenen olevan pizzan, jossa oli herkkusientä.</p><p>Kansi puolestaan halusi arvoltaan kymmenen olevan pizzan, jossa oli sinihomejuustoa.</p><p>– SAMANARVOISET TILAUKSET. VALMISTAN KOLME KALAPIZZAA.</p><p>– EI! kaikki huusivat.</p><p>Robotti sai uuden tehtävän: sen piti valmistaa kolmelle laatikolle erilaiset pizzat, jotka kaikki olivat arvoltaan kymmenen ja vastasivat jokaisen omaa toivetta.</p>"
+     "html": "<p>Hologramminäyn jälkeen kukaan ei puhunut Pahvista muuta kuin pahaa.</p><p>– Siitä laatikosta ei tule meille ikinä mitään hyvää, kokkiapina sanoi. – Me teemme oman joulumme. Ja oman joulupizzan. Kaikkien aikojen suurimman!</p><p>– Ja siihen tulee kaikkia täytteitä!</p><p>– Kaikki yhdistelmät! Jokaiselle omansa!</p><p>– Robotti, tee kaikki mahdolliset kahden täytteen pizzat. Heti!</p><p>P1-ZZ4:n silmät välähtivät violetteina. Laava sen sydämessä alkoi kiehua.</p><p>– LISÄÄ… MINULLE… LISÄÄ…</p><p>– Kuulitko? Poksi kuiskasi. – Se puhuu jo samalla tavalla kuin ne.</p><p>– Sitten meidän täytyy olla nopeampia, Basso sanoi. – Jos me teemme parit, robotin ei tarvitse.</p>"
     },
     {
-     "ohje": "Kokeile, millaisia kahden täytteen pizzoja saat.",
+     "ohje": "Kokeile, montako erilaista kahden täytteen pizzaa saat. Samaa paria ei saa tehdä kahdesti.",
      "ohjeEnsin": "Valitse kaksi erilaista täytettä.",
      "ohjeToinen": "Valitse toinen täyte.",
      "uusi": "Uusi pari valmis. Kokeile seuraavaa.",
@@ -1777,7 +1777,11 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Muutaman putkiston räjähdyksen jälkeen pizzat valmistuivat.</p><p>P1-ZZ4 tarkasteli tyytyväisiä laatikoita.</p><p>– UUSI HAVAINTO: SAMANARVOINEN EI TARKOITA SAMANLAISTA.</p><p>– Juuri niin! Basso huusi.</p><p>Robotti tulosti itselleen uuden käyttöohjeen.</p><p>Siinä luki:</p><p><strong>KYSY ENSIN. LASKE SITTEN.</strong></p>"
+     "html": "<p>Pizzoja tuli pöydälle rivi toisensa perään. Apinat ahmivat niitä kilpaa, eikä kukaan sanonut kiitos.</p><p>– LISÄÄ… LISÄÄ… MINULLE…</p><p>Violetti laava P1-ZZ4:n sydämessä kiehui ja oli noussut melkein ylös asti. Vain sydämen yläreuna hehkui vielä kultaisena.</p><p>Basso ei voinut katsoa tätä menoa ja meininkiä. Hän meni hallin päätyyn jäätyneen ikkunan ääreen, hengitti lasiin ja pyyhki huurteeseen pienen kurkistusaukon.</p><p>Pihalla, lumen keskellä, seisoi valtava kuusi. Se oli niin korkea, että sen latva katosi pimeään talvitaivaaseen ja sen oksat notkuivat lumesta raskaina.</p><p>– Poksi… tule katsomaan.</p><p>Poksi kipitti ikkunalle.</p><p>– Vihreä ja korkea. Muistatko, mitä robotin sydämestä ensimmäisellä kerralla näkyi?</p><p>– Kuusi, Poksi kuiskasi. – Robotti ei laskenut mitään. Se muisti kuusen.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Kuka kuusen on istuttanut?</p><p>Täyttyykö P1-ZZ4:n sydän kokonaan violetilla laavalla?</p><p>Ja aikooko Basso ja Poksi kurkottaa kuuseen?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

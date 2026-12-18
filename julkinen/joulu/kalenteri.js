@@ -7055,6 +7055,13 @@ function koeAjo() {
           .toLowerCase();
         vaite(teksti17.indexOf('45') < 0 && teksti17.indexOf('neljäkymmentäviisi') < 0,
               'luukku ' + paiva + ': vuoro kertoo vastauksen, joka kuuluu luukkuun 18');
+        /* P134: luukun oma ohjeääni (nauha 101). Ruututilassa soitettu ohje
+           jää osion `ohjeNimi`-kenttään, kuten luukussa 15 (P124). */
+        if (ruudut && ruudut.osiot && ruudut.osiot.tehtava) {
+          vaite(ruudut.osiot.tehtava.ohjeNimi === 'tehtava-' + nro(paiva) + '-1',
+                'luukku ' + paiva + ': parien ohjeääni ei soinut ('
+                + ruudut.osiot.tehtava.ohjeNimi + ', P134)');
+        }
         if (jatka17) jatka17.click();
         tehty = true;
       }

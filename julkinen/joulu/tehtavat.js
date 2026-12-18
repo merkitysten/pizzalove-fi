@@ -6107,6 +6107,8 @@ TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
     jatka.style.display = '';
   }
   paivita();
+  /* P134: luukun 20 oma ohjeääni `tehtava-20-1` (nauha 101, Marko 18.12.). */
+  soitaLuukunOhje(luukku, apu);
 };
 
 /* ------------------------------- 20 · kolme tilausta, sama arvo */

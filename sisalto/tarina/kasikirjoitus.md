@@ -1304,41 +1304,56 @@ Ja miksi yläkerrasta ei kuulunut mitään?
 
 *Avaa huominen luukku.*
 
-## 20. joulukuuta – P1-ZZ4 oppii kuuntelemaan
+## 20. joulukuuta – Huurteinen ikkuna
 
-P1-ZZ4 oli edelleen sitä mieltä, että kaikkien pitäisi saada samanlainen pizza.
+Hologramminäyn jälkeen kukaan ei puhunut Pahvista muuta kuin pahaa.
 
-– YKSI RESEPTI. YKSI PIZZA. YKSI TÄYDELLINEN LOPPUTULOS.
+– Siitä laatikosta ei tule meille ikinä mitään hyvää, kokkiapina sanoi. – Me teemme oman joulumme. Ja oman joulupizzan. Kaikkien aikojen suurimman!
 
-Basso asetti robotin eteen kolme pizzatilausta.
+– Ja siihen tulee kaikkia täytteitä!
 
-Poksi halusi arvoltaan kymmenen olevan pizzan, jossa oli ananasta.
+– Kaikki yhdistelmät! Jokaiselle omansa!
 
-Loota halusi arvoltaan kymmenen olevan pizzan, jossa oli herkkusientä.
+– Robotti, tee kaikki mahdolliset kahden täytteen pizzat. Heti!
 
-Kansi puolestaan halusi arvoltaan kymmenen olevan pizzan, jossa oli sinihomejuustoa.
+P1-ZZ4:n silmät välähtivät violetteina. Laava sen sydämessä alkoi kiehua.
 
-– SAMANARVOISET TILAUKSET. VALMISTAN KOLME KALAPIZZAA.
+– LISÄÄ… MINULLE… LISÄÄ…
 
-– EI! kaikki huusivat.
+– Kuulitko? Poksi kuiskasi. – Se puhuu jo samalla tavalla kuin ne.
 
-Robotti sai uuden tehtävän: sen piti valmistaa kolmelle laatikolle erilaiset pizzat, jotka kaikki olivat arvoltaan kymmenen ja vastasivat jokaisen omaa toivetta.
+– Sitten meidän täytyy olla nopeampia, Basso sanoi. – Jos me teemme parit, robotin ei tarvitse.
 
-[[LAPSEN VUORO: Lapsi valmistaa kolme erilaista pizzaa, joiden arvo on kymmenen ja jotka vastaavat jokaisen toivetta: Poksille ananasta, Lootalle herkkusientä ja Kannelle sinihomejuustoa.]]
+[[LAPSEN VUORO: Lapsi kokeilee, montako erilaista kahden täytteen pizzaa saa. Lapsi valitsee kaksi eri täytettä, ja niistä syntyy pizza; samaa paria ei hyväksytä toista kertaa (P134).]]
 
-Muutaman putkiston räjähdyksen jälkeen pizzat valmistuivat.
+Pizzoja tuli pöydälle rivi toisensa perään. Apinat ahmivat niitä kilpaa, eikä kukaan sanonut kiitos.
 
-P1-ZZ4 tarkasteli tyytyväisiä laatikoita.
+– LISÄÄ… LISÄÄ… MINULLE…
 
-– UUSI HAVAINTO: SAMANARVOINEN EI TARKOITA SAMANLAISTA.
+Violetti laava P1-ZZ4:n sydämessä kiehui ja oli noussut melkein ylös asti. Vain sydämen yläreuna hehkui vielä kultaisena.
 
-– Juuri niin! Basso huusi.
+Basso ei voinut katsoa tätä menoa ja meininkiä. Hän meni hallin päätyyn jäätyneen ikkunan ääreen, hengitti lasiin ja pyyhki huurteeseen pienen kurkistusaukon.
 
-Robotti tulosti itselleen uuden käyttöohjeen.
+Pihalla, lumen keskellä, seisoi valtava kuusi. Se oli niin korkea, että sen latva katosi pimeään talvitaivaaseen ja sen oksat notkuivat lumesta raskaina.
 
-Siinä luki:
+– Poksi… tule katsomaan.
 
-**KYSY ENSIN. LASKE SITTEN.**
+Poksi kipitti ikkunalle.
+
+– Vihreä ja korkea. Muistatko, mitä robotin sydämestä ensimmäisellä kerralla näkyi?
+
+– Kuusi, Poksi kuiskasi. – Robotti ei laskenut mitään. Se muisti kuusen.
+
+[[KOUKKU]]
+
+Kuka kuusen on istuttanut?
+
+Täyttyykö P1-ZZ4:n sydän kokonaan violetilla laavalla?
+
+Ja aikooko Basso ja Poksi kurkottaa kuuseen?
+
+*Avaa huominen luukku.*
+
 
 ## 21. joulukuuta – Missä joulupukki viipyy?
 
