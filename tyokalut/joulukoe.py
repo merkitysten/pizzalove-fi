@@ -667,6 +667,11 @@ OHJELMOINTI_AANET = ['tehtava-13-1', 'tehtava-13-liukas',
                      'tehtava-13-tormays', 'tehtava-13-kesken',
                      'tehtava-13-apu']
 
+# 🎤 LUUKUN 19 TEHTAVAAANET (P132): ohje ja kaksi kierrosaanta. Aanitys
+#    tulee myohemmin (Marko 18.12.2026), joten sarja on keltainen siihen asti.
+ARVOPIZZA_AANET = ['tehtava-19-1', 'tehtava-19-kierros-1',
+                   'tehtava-19-kierros-2']
+
 
 # ⚠️ AVATTU LUUKKU ILMAN KERTOJAN AANTA ON HILJAINEN PUUTE, JA SE LOYTYI
 #    VASTA KIERTOTIETA (12.12.2026). Luukulta 13 puuttui `luukku-13-a`,
@@ -1070,6 +1075,14 @@ def osa1():
         if _odottaa12:
             print('   🟡 P95 kohta 7: luukun 12 aanet (%d kpl: %s) odottavat '
                   'aanitysta' % (_odottaa12[0], ', '.join(UUNI_AANET)))
+        _odottaa19 = []
+        virheet.extend(aanisarja_tuomio(ARVOPIZZA_AANET, _levylla,
+                                        'luukun 19 ohje ja kierrosaanet',
+                                        _odottaa19))
+        if _odottaa19:
+            print('   🟡 P132: luukun 19 aanet (%d kpl: %s) odottavat '
+                  'aanitysta — tehtava toimii ilman niita'
+                  % (_odottaa19[0], ', '.join(ARVOPIZZA_AANET)))
     virheet.extend(uunitarina_tuomio())
     virheet.extend(orpokuvat_tuomio())
     virheet.extend(kuvajono_itsetesti())
@@ -2126,6 +2139,100 @@ MUTAATIOT = [
      "    soitaKierros(kierros + 1);\n",
      "    soitaKierros(kierros);\n",
      'PUHELIN'),
+
+    # ---- P132: luukku 19 «Paluu hakkivarastoon», yhta arvokkaat pizzat ----
+    # Kolme pizzaa, joissa on kokkiapinan taytteet valmiina (9 | 2 + 3 |
+    # 8 + 1). Lapsi lisaa, kunnes arvo on tasan 15; jokainen summa 15
+    # kelpaa, yli ei mene (taytettä valahtaa ja palaa), ja valmiit pizzat
+    # jaavat riviin laskuineen (P77). Jokainen kaataa vaitteen kavelyssa
+    # (`kalenteri.js`, haara `.arvopizza`).
+    ('P132: luukun 19 haara ei osu (vartija)',
+     'kalenteri.js',
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .arvopizza')) {",
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .arvopizza-ei')) {"),
+    ('P132: kokkiapinan tayte lahtee pizzalta',
+     'tehtavat.js',
+     "    if (kokin().indexOf(arvo) >= 0) return;\n",
+     ""),
+    ('P132: yli viidentoista kelpaa',
+     'tehtavat.js',
+     "    if (summa(pizzalla()) + arvo > TAVOITE) { valahda(arvo); return; }\n",
+     ""),
+    ('P132: ylitys ei valahda',
+     'tehtavat.js',
+     "    pohja.classList.add('arvopizza--yli');\n",
+     ""),
+    ('P132: yli vieva tayte ei palaa nappiinsa',
+     'tehtavat.js',
+     "    valahdys = setTimeout(palautaTayte, VALAHDYS);",
+     "    valahdys = setTimeout(function () {}, VALAHDYS);"),
+    ('P132: ylitys kirjoittaa palautteen',
+     'tehtavat.js',
+     "    arvoRivi.classList.add('arvopizza__arvo--yli');\n",
+     "    arvoRivi.classList.add('arvopizza__arvo--yli');\n"
+     "    kerro(palaute, 'Liikaa!');\n"),
+    ('P132: uusi napautus ei ota taytetta pois',
+     'tehtavat.js',
+     "    var i = lisatyt.indexOf(arvo);\n    if (i >= 0) {",
+     "    var i = lisatyt.indexOf(arvo);\n    if (false) {"),
+    ('P132: pizza valmistuu ennen viittatoista',
+     'tehtavat.js',
+     "    if (summa(pizzalla()) === TAVOITE) { pizzaTehty(); return; }",
+     "    if (summa(pizzalla()) >= TAVOITE - 5) { pizzaTehty(); return; }"),
+    ('P132: edellisen pizzan taytteet jaavat uudelle',
+     'tehtavat.js',
+     "    kierros += 1;\n    lisatyt = [];\n",
+     "    kierros += 1;\n"),
+    ('P132: pizzan vaihdon aikana tayte menee pizzalle',
+     'tehtavat.js',
+     "    if (ohi || lukko || !nyt()) return;\n    /* ⛔ KOKKIAPINAN",
+     "    if (ohi || !nyt()) return;\n    /* ⛔ KOKKIAPINAN"),
+    ('P132: valmis pizza ei asetu riviin laskuineen (P77)',
+     'tehtavat.js',
+     "      p.appendChild(e('span', 'valmispizza__lasku', lasku));\n      p.setAttribute('aria-label', lasku);",
+     "      p.setAttribute('aria-label', lasku);"),
+    ('P132: laskusta puuttuvat kokkiapinan taytteet',
+     'tehtavat.js',
+     "      var lasku = arvot.join(' + ') + ' = ' + TAVOITE;",
+     "      var lasku = lisatyt.join(' + ') + ' = ' + TAVOITE;"),
+    ('P132: valmiiden pizzojen rivi ei jaa kuittaukseen (P77)',
+     'tehtavat.js',
+     "    tehdyt.classList.add('sailyta');   // nyt rivissä on lapsen omaa\n",
+     ""),
+    ('P132: kierroksen ohje iloisena (katoaa tiivistykseen)',
+     'tehtavat.js',
+     "    kerro(palaute, (PIZZAT[kierros + 1] || {}).teksti || '');",
+     "    kerro(palaute, (PIZZAT[kierros + 1] || {}).teksti || '', true);"),
+    ('P132: taytenapit jaavat valmiin tyon jalkeen',
+     'tehtavat.js',
+     "      ohi = true;\n      taytteet.remove();\n",
+     "      ohi = true;\n"),
+    ('P132: kokkiapinan tayte ei nay valittuna',
+     'tehtavat.js',
+     "      var paalla = kokinOma || lisatyt.indexOf(t.arvo) >= 0;",
+     "      var paalla = lisatyt.indexOf(t.arvo) >= 0;"),
+    ('P132: luukun 19 kierrosaanta ei kysyta',
+     'tehtavat.js',
+     "    kierrosAani(kierros + 1);\n",
+     ""),
+    ('P132: luukun 19 kierrosaanen numero yhden pielessa',
+     'tehtavat.js',
+     "    kierrosAani(kierros + 1);\n",
+     "    kierrosAani(kierros);\n"),
+    ('P132: valmiiden pizzojen rivi rivittyy puhelimella',
+     'kalenteri.css',
+     ".arvopizzat { display: flex; flex-wrap: nowrap;",
+     ".arvopizzat { display: flex; flex-wrap: wrap;",
+     'PUHELIN'),
+    ('P132: valmiiden pizzojen rivi vuotaa kortin yli (P76)',
+     'kalenteri.css',
+     "  flex: 0 1 92px; min-width: 0; text-align: center; }",
+     "  flex: 0 0 160px; min-width: 0; text-align: center; }",
+     'PUHELIN'),
+    ('P132: kokkiapinan ensimmainen pizza on 9 + 1',
+     'tarina.js',
+     '"valmiina": [\n        9\n       ]',
+     '"valmiina": [\n        9,\n        1\n       ]'),
 
     # ---- P129: vaihekuvien aloitusluukut uuden tarinan mukaan ----
     # Savu pahenee luukuissa 18-21, kaanne tulee luukussa 22. Vanhat rajat
@@ -3691,6 +3798,30 @@ MUTAATIOT = [
     #  "    ruudukko.classList.add('avaus--valmis-ei');"),
 ]
 
+# ⚠️ ÄÄNITTÄMÄTÖN NIMI EI SAA OLLA «KUUNTELE UUDELLEEN» -NAPIN OHJE (P93 A.2),
+#    ja luukun 19 kavelija vaittaa sen kaksipuolisesti. Mutta saanto on
+#    mitattavissa VAIN NIIN KAUAN KUIN AANTA EI OLE: aanitetylla aanella
+#    «ilmoita aina» on sama kuin oikea koodi. Siksi nama kaksi mutaatiota
+#    ovat sarjassa vain silloin, kun luukun 19 aani puuttuu levylta (P132:
+#    aanite tulee myohemmin). ⛔ Ala siirra niita listaan ehdottomina: ne
+#    olisivat aikapommi, joka punertaa sinä paivana kun Marko aanittaa.
+if not os.path.exists(os.path.join(SIVU, 'aanet', 'tehtava-19-1.m4a')):
+    MUTAATIOT.append(
+        ('P132: aanittamaton ohje ilmoitetaan ohjeeksi',
+         'tehtavat.js',
+         "  apu.onkoAani(nimi).then(function (on) { if (on) apu.soitaOhje(nimi); });",
+         "  apu.onkoAani(nimi).then(function () { apu.soitaOhje(nimi); });",
+         'PUHELIN'))
+if not os.path.exists(os.path.join(SIVU, 'aanet', 'tehtava-19-kierros-1.m4a')):
+    MUTAATIOT.append(
+        ('P132: aanittamaton kierrosaani ilmoitetaan ohjeeksi',
+         'tehtavat.js',
+         "    apu.onkoAani(nimi).then(function (on) { if (on && !ohi) apu.soitaOhje(nimi); });\n"
+         "  }\n\n  piirra();\n  kerro(palaute, VAST.alku || '');",
+         "    apu.onkoAani(nimi).then(function () { if (!ohi) apu.soitaOhje(nimi); });\n"
+         "  }\n\n  piirra();\n  kerro(palaute, VAST.alku || '');",
+         'PUHELIN'))
+
 
 # 🔴 MUTAATIOAJON AIKABUDJETTI ON SAMA KUIN OSASSA 2, EIKA `aja_sivu`n
 #    OLETUS. 📐 Mitattu 11.12.2026: luukun 12 uusi tehtava (P95) pidensi
@@ -4181,8 +4312,14 @@ def osa5():
         with open(os.path.join(kohde, 'koe-puhelin.html'), 'w',
                   encoding='utf-8') as f:
             f.write(PUHELINSIVU)
-        # Viisi lapikavelya samassa ajossa: budjetti sen mukaan.
-        t = aja_sivu(kohde, 'x=1', sivu='koe-puhelin.html', budjetti=750000)
+        # Nelja lapikavelya samassa ajossa: budjetti sen mukaan.
+        # 📐 MITATTU 18.12.2026 (P132): kehysten virtuaaliaika oli 726 s
+        #    ennen luukun 19 uutta tehtavaa ja 756 s sen jalkeen, eli 750 s:n
+        #    budjetti loppui kesken neljannen kavelyn. Kehyssivu jai
+        #    «kesken», ja osa 5 luki sen tyhjiksi leveyksiksi, vaikka
+        #    jokainen kehys oli vihrea. Nyt 4 x 250 s, sama mittakaava kuin
+        #    osan 2 yhden kavelyn 260 s.
+        t = aja_sivu(kohde, 'x=1', sivu='koe-puhelin.html', budjetti=1000000)
     finally:
         shutil.rmtree(kansio, ignore_errors=True)
     if t is AIKAKATKAISU:

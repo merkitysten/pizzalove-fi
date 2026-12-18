@@ -4071,7 +4071,15 @@ function koeAjo() {
     vaite(ohjelmointiMitattu,
           'luukun 13 robotin ohjelmointia ei mitattu kertaakaan');
     vaite(lautasMitattu, 'luukun 15 lautasia ei mitattu kertaakaan');
-    vaite(sydanMitattu, 'luukun 19 sydänpizzaa ei mitattu kertaakaan');
+    /* ⚠️ SYDÄN ODOTTAA LUUKKUA (P132): luukku 19 on nyt yhtä arvokkaat
+       pizzat. Vartija KÄÄNNETTIIN eikä poistettu, kuten reseptillä (P126)
+       ja avaamisella (P131). */
+    vaite(!kalenterissa('sydan') || sydanMitattu,
+          'sydänpizzaa ei mitattu kertaakaan, vaikka se on kalenterissa');
+    vaite(kalenterissa('sydan') || !!window.TEHTAVAT.sydan,
+          'sydän-tehtävä hävisi sekä kalenterista että koodista');
+    vaite(!kalenterissa('arvopizzat') || arvopizzatMitattu,
+          'luukun 19 yhtä arvokkaita pizzoja ei mitattu kertaakaan');
     vaite(hyllyMitattu, 'luukun 21 hyllyjä ei mitattu kertaakaan');
     vaite(todisteMitattu, 'luukun 23 todisteita ei mitattu kertaakaan');
     vaite(valokuvaMitattu, 'luukun 14 valokuvia ei mitattu kertaakaan');
@@ -4968,6 +4976,7 @@ function koeAjo() {
   var reseptiMitattu = false;
   var paristotMitattu = false;
   var leikkaaMitattu = false;
+  var arvopizzatMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -5399,7 +5408,10 @@ function koeAjo() {
          palauta `.vaaka`a: tehtava ei merkitse sita `sailyta`lla, joten
          vartija olisi pysyvasti punainen oikeasta koodista. */
       11: '.vaakanaytto',  // lapsen kolme yhtaloa
-      19: '.pohja--sydan'   // koristeltu sydanpizza
+      /* P132: luukun 19 tuotos on kolmen valmiin pizzan rivi laskuineen
+         («9 + 1 + 5 = 15»). Ennen sita tassa oli `.pohja--sydan`
+         (Pahvin toive, odottaa nyt luukkua). */
+      19: '.arvopizzat'     // kolme yhta arvokasta pizzaa
     };
     if (P77_TULOS[paiva]) {
       var k7 = sisus.querySelector('.vuoro--tehty:not([data-koe-p77])');
@@ -7298,9 +7310,243 @@ function koeAjo() {
         tehty = true;
       }
     }
+    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .arvopizza')) {
+      /* ⚠️ LUUKKU 19 (P132): YHTÄ ARVOKKAAT PIZZAT. Kävelijä tekee sen, mitä
+         lapsi tekee matkalla: yrittää ottaa kokkiapinan täytteen pois, menee
+         yli viidentoista, ottaa oman täytteensä pois ja tekee pizzat eri
+         reittejä (9 + 1 + 5, 2 + 3 + 10, 8 + 1 + 2 + 4). Jokainen summa 15
+         kelpaa, joten nämä reitit eivät ole datassa.
+         ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN (9 | 2 + 3 | 8 + 1), EIKÄ LUETTU
+         datasta: sama oppi kuin luukun 18 apinaporukoissa.
+         ⚠️ Nimet alkavat `a19`: sydänpizzan haara alla käyttää samassa
+         funktiossa nimiä `pal19` ja `vaihe19`. */
+      var a19Data = null;
+      nyky.luukku.osat.forEach(function (x) { if (x.tehtava === 'arvopizzat') a19Data = x; });
+      var a19Pizzat = (a19Data && a19Data.pizzat) || [];
+      var a19Kortti = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+      var a19Pizza = a19Kortti.querySelector('.arvopizza');
+      var a19Vaihe = nyky.arvoVaihe || 0;
+      var a19Nappi = function (arvo) {
+        var loyty = null;
+        Array.prototype.forEach.call(a19Kortti.querySelectorAll('.tayte10'), function (b) {
+          var a = b.querySelector('.tayte10__arvo');
+          if (a && a.textContent === String(arvo)) loyty = b;
+        });
+        return loyty;
+      };
+      var a19Klik = function (arvo) {
+        var n = a19Nappi(arvo);
+        vaite(!!n, 'luukku ' + paiva + ': täytettä, jonka arvo on ' + arvo + ', ei ole napeissa');
+        if (n) n.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      };
+      var a19ArvoTeksti = function () {
+        return (a19Kortti.querySelector('.arvopizza__arvo') || {}).textContent || '';
+      };
+      var a19Luku = function () {
+        var m = a19ArvoTeksti().match(/(\d+)\s*$/);
+        return m ? parseInt(m[1], 10) : null;
+      };
+      var a19Palat = function () { return a19Pizza.querySelectorAll('.pohja__tayte').length; };
+      var a19Painettu = function (arvo) {
+        var n = a19Nappi(arvo);
+        return !!n && n.getAttribute('aria-pressed') === 'true';
+      };
+      var a19Paikat = function () {
+        return Array.prototype.slice.call(a19Kortti.querySelectorAll('.arvopaikka'));
+      };
+      var a19Laskut = function () {
+        return Array.prototype.slice.call(a19Kortti.querySelectorAll('.arvopaikka .valmispizza__lasku'))
+          .map(function (l) { return l.textContent; }).join(' | ');
+      };
+      var a19Palaute = function () { return a19Kortti.querySelector('.palaute'); };
+      var a19PalTeksti = function () { return (a19Palaute() || {}).textContent || ''; };
+      var a19Nimi = function (n) { return 'tehtava-' + nro(paiva) + '-' + n; };
+      /* Kierrosääni ilmoitetaan vain, jos tiedosto on (P93 A.2). Siksi
+         kävelijä sieppaa teon ajaksi nimet, joita tehtävä kysyy
+         `NorsuAani.onko`lta: väärä tai puuttuva kierrosääni näkyy silloinkin,
+         kun luukun 19 ääniä ei vielä ole (P132: äänite tulee myöhemmin). */
+      var a19Kysytyt = function (teko) {
+        var nimet = [], oli = NorsuAani.onko;
+        NorsuAani.onko = function (n) { nimet.push(n); return oli.apply(NorsuAani, arguments); };
+        try { teko(); }
+        finally { NorsuAani.onko = oli; }
+        return nimet;
+      };
+      /* KAKSIPUOLINEN ÄÄNIVÄITE: äänitetty ohje jää «Kuuntele uudelleen»
+         -napin ohjeeksi, ja äänittämätöntä nimeä ei ilmoiteta koskaan.
+         `nyky.aani19` täytettiin vaiheessa 0 samasta `NorsuAani.onko`sta,
+         jota tehtävä kysyy. Ruututilassa, kuten luukuissa 17 ja 18. */
+      var a19Aani = function (nimi, hetki) {
+        vaite(nimi in (nyky.aani19 || {}),
+              'luukku ' + paiva + ': äänen ' + nimi + ' olemassaoloa ei saatu selville');
+        if (!(ruudut && ruudut.osiot && ruudut.osiot.tehtava)) return;
+        var on = !!(nyky.aani19 || {})[nimi];
+        var ilm = ruudut.osiot.tehtava.ohjeNimi;
+        vaite(on ? ilm === nimi : ilm !== nimi,
+              'luukku ' + paiva + ': ' + hetki + (on ? ' ei soinut (' + ilm + ', odotettiin ' + nimi + ')'
+              : ' ilmoitettiin ohjeeksi, vaikka sitä ei ole äänitetty (' + ilm + ', P93 A.2)'));
+      };
+      var a19Odota = function (seuraava) {
+        nyky.arvoVaihe = seuraava;
+        /* 🔴 OMA AJASTIN kuten luukuissa 17 ja 18: pito on 1,5 s. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 1800);
+      };
+
+      if (a19Vaihe === 0) {
+        arvopizzatMitattu = true;
+        var a19Valmiina = a19Pizzat.map(function (p) { return (p.valmiina || []).join(' + '); }).join(' | ');
+        vaite(a19Valmiina === '9 | 2 + 3 | 8 + 1' && a19Data.tavoite === 15,
+              'luukku ' + paiva + ': kokkiapinan pizzat eivät ole 9, 2 + 3 ja 8 + 1 tai tavoite ei ole 15 ('
+              + a19Valmiina + ', ' + (a19Data || {}).tavoite + ', P132)');
+        var a19P0 = a19Paikat();
+        vaite(a19P0.length === 3 && a19P0.every(function (p) {
+                return p.classList.contains('arvopaikka--tyhja'); }),
+              'luukku ' + paiva + ': rivissä ei ole kolmea tyhjää paikkaa (' + a19P0.length + ', P132)');
+        vaite(a19Kortti.querySelectorAll('.tayte10 .tayte10__arvo').length === 10,
+              'luukku ' + paiva + ': täytenappeja arvoineen ei ole kymmentä (P132)');
+        vaite(a19Luku() === 9 && a19Palat() === 9 && a19Painettu(9),
+              'luukku ' + paiva + ': ensimmäisellä pizzalla ei ole kokkiapinan kinkkua ('
+              + a19ArvoTeksti() + ', ' + a19Palat() + ' palaa, P132)');
+        vaite(a19Kortti.querySelectorAll('.arvopizza.pohja').length === 1
+              && !a19Kortti.querySelector('.arvopizza path, .arvopizza circle, .arvopizzat path, .arvopizzat circle'),
+              'luukku ' + paiva + ': pizzassa on koodilla piirrettyä grafiikkaa (P47)');
+        var a19Alku = a19PalTeksti();
+        /* Kokkiapinan täyte ei lähde: mitään ei tapahdu (P93 C.2:n tapa). */
+        a19Klik(9);
+        vaite(a19Luku() === 9 && a19Painettu(9) && a19Palat() === 9,
+              'luukku ' + paiva + ': kokkiapinan kinkku lähti pizzalta (' + a19ArvoTeksti() + ', P132)');
+        /* YLI VIIDENTOISTA: kala (10) veisi 19:ään. Täyte käy pizzalla, arvo
+           näyttää ylityksen, pizza heilahtaa — eikä teksti muutu (P132). */
+        a19Klik(10);
+        vaite(a19Luku() === 19 && a19Palat() === 19,
+              'luukku ' + paiva + ': yli vievä täyte ei käynyt pizzalla ('
+              + a19ArvoTeksti() + ', ' + a19Palat() + ' palaa, P132)');
+        vaite(a19Pizza.classList.contains('arvopizza--yli')
+              && a19Nappi(10).classList.contains('tayte10--palaa'),
+              'luukku ' + paiva + ': yli vievä täyte ei välähtänyt (P132)');
+        vaite(!a19Painettu(10) && !a19Kortti.querySelector('.arvopaikka:not(.arvopaikka--tyhja)'),
+              'luukku ' + paiva + ': yli vievä täyte jäi pizzalle tai pizza valmistui (P132)');
+        vaite(a19PalTeksti() === a19Alku && !/väärin/i.test(a19PalTeksti()),
+              'luukku ' + paiva + ': ylitys muutti palautetta («' + a19PalTeksti()
+              + '»): maailma reagoi, teksti ei (P132)');
+        /* Äänten olemassaolo samasta lähteestä, josta tehtävä sen kysyy. */
+        nyky.aani19 = {};
+        ['1', 'kierros-1', 'kierros-2'].forEach(function (n) {
+          NorsuAani.onko(a19Nimi(n)).then(function (on) { nyky.aani19[a19Nimi(n)] = !!on; });
+        });
+        nyky.arvoVaihe = 1;
+        /* 🔴 OMA AJASTIN: välähdys kestää 0,7 s, ja täytteen on palattava
+           itsestään ennen seuraavaa askelta. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 1000);
+        return;
+      }
+      else if (a19Vaihe === 1) {
+        a19Aani(a19Nimi('1'), 'tehtävän ohjeääni');
+        vaite(a19Luku() === 9 && a19Palat() === 9 && !a19Pizza.classList.contains('arvopizza--yli')
+              && !a19Nappi(10).classList.contains('tayte10--palaa'),
+              'luukku ' + paiva + ': yli vievä täyte ei palannut nappiinsa ('
+              + a19ArvoTeksti() + ', ' + a19Palat() + ' palaa, P132)');
+        /* Lisäys ja poisto samalla napautuksella. */
+        a19Klik(1);
+        vaite(a19Luku() === 10 && a19Painettu(1)
+              && !a19Kortti.querySelector('.arvopaikka:not(.arvopaikka--tyhja)'),
+              'luukku ' + paiva + ': oliivi ei lisännyt arvoa, tai pizza valmistui kesken ('
+              + a19ArvoTeksti() + ')');
+        vaite(a19PalTeksti().length > 3 && !/väärin/i.test(a19PalTeksti()),
+              'luukku ' + paiva + ': kesken jäänyt pizza ei sano mitään tai sanoo «väärin» ('
+              + a19PalTeksti() + ')');
+        a19Klik(1);
+        vaite(a19Luku() === 9 && !a19Painettu(1),
+              'luukku ' + paiva + ': uusi napautus ei ottanut oliivia pois (' + a19ArvoTeksti() + ')');
+        a19Klik(1);
+        var a19K1 = a19Kysytyt(function () { a19Klik(5); });
+        vaite(a19Laskut() === '9 + 1 + 5 = 15',
+              'luukku ' + paiva + ': ensimmäinen pizza ei asettunut riviin laskuineen ('
+              + a19Laskut() + ', P132)');
+        vaite(a19Paikat()[0].querySelectorAll('.pohja__tayte').length === 15,
+              'luukku ' + paiva + ': valmiissa pizzassa ei ole viittätoista palaa ('
+              + a19Paikat()[0].querySelectorAll('.pohja__tayte').length + ')');
+        vaite(a19Pizzat[1] && a19PalTeksti() === a19Pizzat[1].teksti
+              && a19Palaute().classList.contains('palaute--ohje'),
+              'luukku ' + paiva + ': seuraavaa pizzaa ei kerrottu ohjeena (' + a19PalTeksti() + ', P132)');
+        vaite(a19K1.indexOf(a19Nimi('kierros-1')) >= 0,
+              'luukku ' + paiva + ': ensimmäisen pizzan jälkeen ei kysytty kierrosääntä ('
+              + a19K1.join(',') + ', P132)');
+        vaite(!!a19Kortti.querySelector('.arvopizzat.sailyta'),
+              'luukku ' + paiva + ': valmiiden pizzojen rivi ei jää kuittaukseen (P77)');
+        /* Pidon aikana kosketus odottaa. */
+        a19Klik(2);
+        vaite(a19Luku() === 15 && !a19Painettu(2),
+              'luukku ' + paiva + ': täyte meni pizzalle pizzan vaihdon aikana (' + a19ArvoTeksti() + ')');
+        a19Odota(2);
+        return;
+      }
+      else if (a19Vaihe === 2) {
+        a19Aani(a19Nimi('kierros-1'), 'ensimmäisen pizzan kierrosääni');
+        vaite(a19Luku() === 5 && a19Painettu(2) && a19Painettu(3) && !a19Painettu(1)
+              && !a19Painettu(5) && !a19Painettu(9) && a19Palat() === 5,
+              'luukku ' + paiva + ': toisella pizzalla ei ole tomaattia ja ananasta, tai edellisen '
+              + 'täytteitä jäi valituiksi (' + a19ArvoTeksti() + ', ' + a19Palat() + ' palaa, P132)');
+        vaite(a19Laskut() === '9 + 1 + 5 = 15',
+              'luukku ' + paiva + ': ensimmäinen pizza katosi rivistä (' + a19Laskut() + ', P77)');
+        a19Klik(2);
+        vaite(a19Luku() === 5 && a19Painettu(2),
+              'luukku ' + paiva + ': kokkiapinan tomaatti lähti pizzalta (' + a19ArvoTeksti() + ')');
+        var a19K2 = a19Kysytyt(function () { a19Klik(10); });
+        vaite(a19Laskut() === '9 + 1 + 5 = 15 | 2 + 3 + 10 = 15',
+              'luukku ' + paiva + ': toinen pizza ei asettunut riviin (' + a19Laskut() + ', P132)');
+        vaite(a19Pizzat[2] && a19PalTeksti() === a19Pizzat[2].teksti
+              && a19Palaute().classList.contains('palaute--ohje'),
+              'luukku ' + paiva + ': viimeistä pizzaa ei kerrottu ohjeena (' + a19PalTeksti() + ', P132)');
+        vaite(a19K2.indexOf(a19Nimi('kierros-2')) >= 0,
+              'luukku ' + paiva + ': toisen pizzan jälkeen ei kysytty kierrosääntä ('
+              + a19K2.join(',') + ', P132)');
+        a19Odota(3);
+        return;
+      }
+      else if (a19Vaihe === 3) {
+        a19Aani(a19Nimi('kierros-2'), 'toisen pizzan kierrosääni');
+        vaite(a19Luku() === 9 && a19Painettu(8) && a19Painettu(1) && !a19Painettu(10),
+              'luukku ' + paiva + ': kolmannella pizzalla ei ole herkkusientä ja oliivia ('
+              + a19ArvoTeksti() + ', P132)');
+        a19Klik(2);
+        a19Klik(4);
+        vaite(a19Laskut() === '9 + 1 + 5 = 15 | 2 + 3 + 10 = 15 | 8 + 1 + 2 + 4 = 15',
+              'luukku ' + paiva + ': kolmas pizza ei asettunut riviin (' + a19Laskut() + ', P132)');
+        /* RINNAKKAIN: kolme pizzaa samalla rivillä ja kortin sisällä myös
+           puhelimella (P76, sama kuin luukun 18 lautaset). */
+        /* ⚠️ SAAPUMISANIMAATIO POIS MITTAUKSEN AJAKSI (sama kuin luukun 17
+           häivytyksessä). 📐 Mitattu 18.12.: kokeen selaimessa animaatio ei
+           etene, ja juuri tullut kolmas pizza mitattiin `scale(.4)`:nä 28 px
+           muita alempana. Mitataan asettelua, ei animaation hetkeä. */
+        var a19Kr = a19Kortti.getBoundingClientRect();
+        var a19Rivi = a19Paikat().map(function (p) {
+          var s = p.style.animation;
+          p.style.animation = 'none';
+          var r = p.getBoundingClientRect();
+          p.style.animation = s;
+          return r;
+        });
+        vaite(a19Rivi.length === 3 && Math.round(a19Rivi[0].top) === Math.round(a19Rivi[1].top)
+              && Math.round(a19Rivi[1].top) === Math.round(a19Rivi[2].top),
+              'luukku ' + paiva + ': valmiit pizzat eivät ole samalla rivillä ('
+              + a19Rivi.map(function (r) { return Math.round(r.top); }).join(', ') + ', P132)');
+        vaite(a19Rivi.every(function (r) { return r.left >= a19Kr.left - 1 && r.right <= a19Kr.right + 1; }),
+              'luukku ' + paiva + ': valmiiden pizzojen rivi ei mahdu korttiin (P76)');
+        vaite(!a19Kortti.querySelector('.tayte10'),
+              'luukku ' + paiva + ': täytenapit jäivät näkyviin valmiin työn jälkeen');
+        vaite(!!a19Kortti.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': kolmas pizza ei tuonut lopetusnappia');
+        nyky.arvoVaihe = 4;
+        tehty = true;
+      }
+      else { tehty = true; }
+    }
     else if (sisus.querySelector('.pohja--sydan')) {
-      /* Luukku 19: Pahvin toive. Arvot NÄKYVÄT, koska oivallus on arvon
-         pienuus — ja ylimääräinen täyte ei ole virhe vaan toiveen vastainen. */
+      /* Pahvin toive (sydänpizza). Arvot NÄKYVÄT, koska oivallus on arvon
+         pienuus — ja ylimääräinen täyte ei ole virhe vaan toiveen vastainen.
+         ⚠️ ODOTTAA LUUKKUA (P132): luukku 19 on nyt yhtä arvokkaat pizzat.
+         Haara jää, jotta tehtävä mitataan heti kun jokin luukku ottaa sen. */
       var pal19 = sisus.querySelector('.palaute');
       var summa19 = sisus.querySelector('.summa');
       var vaihe19 = nyky.sydanVaihe || 0;

@@ -1688,40 +1688,64 @@ window.TARINA = {
   },
   {
    "paiva": 19,
-   "otsikko": "Pahvin toive",
+   "otsikko": "Paluu häkkivarastoon",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-19.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-19-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Basso oli saanut loistavan ajatuksen.</p><p>Hän valmistaisi Pahville maailman hienoimman pizzan.</p><p>Hän keräsi valtavan kasan täytteitä.</p><p>Kalaa! Kinkkua! Sinihomejuustoa! Katkarapuja! Herkkusieniä!</p><p>Poksi pysäytti hänet.</p><p>– Tiedätkö sinä, mistä pizzasta Pahvi pitää?</p><p>Basso tuijotti täytekasaansa.</p><p>– No... en.</p><p>Basso juoksi Pahvin luokse.</p><p>– Millaisen pizzan sinä haluaisit?</p><p>Pahvi näytti yllättyneeltä.</p><p>Kukaan ei ollut kysynyt siltä sitä vuosiin.</p><p>– Minun lempipizzassani on tomaattia ja oliivia. Sellainen oli myös ensimmäinen pizzani.</p><p>Basso vilkaisi täytteiden arvoja. Tomaatti ja oliivi, eikä mitään muuta?</p><p>– Siinäkö kaikki? Basso kysyi.</p><p>– Siinä kaikki.</p><p>Basso muotoili taikinasta sydämen.</p>"
+     "html": "<p>Seuraavana aamuna Basso istui P1-ZZ4:n vieressä ja piirsi jauhoihin kolme ympyrää.</p><p>– Katso, Poksi. Kaksikon pizza jaettiin kahteen osaan, nelikon neljään ja kolmikon kolmeen. Mitä useampaan osaan pizza jaetaan, sitä pienempiä paloja tulee.</p><p>– Eli jako meni tasan, Poksi sanoi. – Jokainen sai oman porukkansa pizzasta yhtä paljon kuin muut siinä porukassa.</p><p>– Niin. Apinat vain katsoivat kateellisina mitä muilla on, eikä sitä mitä itsellä on.</p><p>P1-ZZ4:n sydän oli kuin säiliö. Sen alaosassa kupli violetti laava, kuin laavalampussa, mutta yläosa hehkui vielä kultaisena.</p><p>Silloin hallin ovet paukahtivat auki. Kokkiapina marssi sisään kolmen pizzan kanssa, ja apinat tulivat perässä.</p><p>– Robotti! Palat eivät ratkaise mitään. Täytteet ratkaisevat. Kinkku on arvokkaampi kuin oliivi!</p><p>– Minun pizzassani on kinkkua! Se on arvokkain!</p><p>– Eikä ole! Minun pizzassani on kaksi täytettä!</p><p>– Laske, robotti! Kenen pizza on arvokkain?</p><p>– LASKETAAN… RRRT…</p><p>Laava robotin sydämessä alkoi kuplia vinhemmin.</p><p>– Jos ne riitelevät taas, P1-ZZ4:n sydän alkaa kiehua, Poksi kuiskasi. – Tehdään pizzoista yhtä arvokkaat. Silloin ei ole mitään riideltävää.</p><p>– Viisitoista, Basso päätti. – Jokaisen pizzan arvoksi tulee viisitoista.</p>"
     },
     {
-     "ohje": "Tee Pahville se pizza, jota se toivoi.",
-     "toivotut": [
-      1,
-      2
+     "ohje": "Lisää täytteitä niin, että jokaisen pizzan arvo on viisitoista.",
+     "tavoite": 15,
+     "pizzat": [
+      {
+       "valmiina": [
+        9
+       ]
+      },
+      {
+       "valmiina": [
+        2,
+        3
+       ],
+       "teksti": "Yksi pizza valmis. Seuraava!"
+      },
+      {
+       "valmiina": [
+        8,
+        1
+       ],
+       "teksti": "Enää yksi pizza."
+      }
      ],
-     "pohjakuva": "door_19_sydanpohja",
-     "summaSana": "Summa",
-     "vastaukset": {
-      "alku": "Napauta täytteitä sydämelle.",
-      "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
-      "muuTayte": "Pahvi toivoi vain kahta täytettä.",
-      "valmis": ""
+     "sanat": {
+      "arvo": "Arvo",
+      "kokin": "kokkiapina laittoi sen jo",
+      "tehdyt": "Yhtä arvokkaat pizzat",
+      "tulossa": "Pizza tulossa"
      },
-     "kuittaus": "Teit Pahvin toivoman pizzan.",
-     "kuittausApu": "Basso teki Pahvin toivoman pizzan.",
-     "tehtava": "sydan",
+     "vastaukset": {
+      "alku": "Napauta täytteitä pizzalle.",
+      "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois."
+     },
+     "kuittaus": "Teit kaikista pizzoista yhtä arvokkaat.",
+     "kuittausApu": "Poksi teki pizzoista yhtä arvokkaat.",
+     "tehtava": "arvopizzat",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Kun Pahvi avasi kantensa, sen silmät kostuivat.</p><p>– Mistä sinä tiesit?</p><p>– En tiennytkään, Basso vastasi. – Siksi tulin kysymään.</p><p>Pahvi leikkasi sydänpizzasta palan ja ojensi sen Bassolle.</p><p>– Jaetaan tämä.</p><p>Pizzan reunasta levisi pieni kultainen kipinä.</p>"
+     "html": "<p>Kolme pizzaa, kolme kertaa viisitoista. Hetken hallissa oli hiljaista.</p><p>Sitten kokkiapina kurtisti kulmiaan.</p><p>– Mutta minun pizzassani on kinkkua. Se on silti parempi.</p><p>– Ei tasan ole! Etkö näe, että minun pizzassani on eniten täytteitä!</p><p>Huuto alkoi uudestaan, ja kovempaa kuin eilen.</p><p>– YLIKUORMA… YLIKUORMA… TIEDOSTO… AUKEAA…</p><p>P1-ZZ4:n sydämestä nousi violetinkirjava valo, ja hallin keskelle ilmestyi hologrammi. Kaikki hiljenivät.</p><p>Kuva oli kuin robotin omista silmistä. Häkkivaraston perimmäisen häkin nurkka, kylmä lattia ja kalterit. Yläviistossa, kaltereiden takana, seisoi iso, kulmikas laatikko, jonka kyljessä hehkui kirkkaan punainen sydän.</p><p>Pieni metallikäsi kurotti kohti oven rakoa, mutta laatikko ei katsonut sitä.</p><p>– Täältä sinua ei löydä kukaan. Ei kukaan. Ikinä.</p><p>Laatikko painoi oven kiinni ja käänsi avainta lukossa.</p><p>NAKS.</p><p>Sitten kuva sammui.</p><p>– Tuo oli Pahvi!</p><p>– Pahvi lukitsi robotin häkkiin!</p><p>– Pahvi on paha. Sen me tiesimme koko ajan.</p><p>Basso ja Poksi katsoivat toisiaan. Häkkivaraston perimmäinen häkki. Juuri sieltä he olivat löytäneet P1-ZZ4:n.</p><p>Robotti seisoi hiljaa. Sen sydän kupli levottomasti.</p><p>Koko tehtaan täytti syvä hiljaisuus, edes yläkerrasta ei kuulunut yhtään mitään.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Miksi Pahvi lukitsi robotin häkkiin?</p><p>Mitä apinat aikovat nyt tehdä?</p><p>Ja miksi yläkerrasta ei kuulunut mitään?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

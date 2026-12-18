@@ -5772,6 +5772,21 @@ TEHTAVAT.lautaset = function (paikka, o, luukku, valmis, apu) {
 
 /* ------------------------------------------- 19 · Pahvin toivepizza
 
+   ⚠️ ODOTTAA LUUKKUA (P132, 18.12.2026): luukku 19 on nyt «Paluu
+   häkkivarastoon» (`TEHTAVAT.arvopizzat`), ja vanha teksti «Pahvin toive»
+   on lukukäsikirjoituksen säästössä myöhempiä luukkuja varten. Koodi jää
+   koskematta, ja yksi rivi `tehtavat.json`:iin palauttaa sen:
+     { "laji": "sydan", "ohje": "Tee Pahville se pizza, jota se toivoi.",
+       "toivotut": [1, 2], "pohjakuva": "door_19_sydanpohja",
+       "summaSana": "Summa",
+       "vastaukset": { "alku": "Napauta täytteitä sydämelle.",
+         "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
+         "muuTayte": "Pahvi toivoi vain kahta täytettä.", "valmis": "" },
+       "kuittaus": "Teit Pahvin toivoman pizzan.",
+       "kuittausApu": "Basso teki Pahvin toivoman pizzan." }
+   Kävelijän vartija on käännetty kuten reseptillä (P126) ja avauksella
+   (P131). ⛔ Älä poista tätä funktiota.
+
    ⚠️ ARVOT NÄKYVÄT (P2: 19 on laskuluukku), ja juuri siksi: luukun koko
    oivallus on se, että toivottu pizza on ARVOLTAAN pieni. Jos arvot
    piilotettaisiin, lapsi ei voisi huomata sitä.
@@ -7251,6 +7266,251 @@ TEHTAVAT.leikkaa = function (paikka, o, luukku, valmis, apu) {
   piirraNaytto();
   soitaLuukunOhje(luukku, apu);
   kerro(palaute, V.alku || '');
+};
+
+/* ------------------------------- 19 · yhtä arvokkaat pizzat (P132)
+
+   P132 (18.12.2026): kokkiapina tuo kolme pizzaa vuorotellen, ja jokaisessa
+   on valmiina täytteitä. Lapsi lisää täytteitä, kunnes pizzan arvo on
+   täsmälleen viisitoista («Tee pizzoista yhtä arvokkaat»):
+     1. kinkku (9)                      → puuttuu 6
+     2. tomaatti ja ananas (2 + 3 = 5)  → puuttuu 10
+     3. herkkusieni ja oliivi (8 + 1)   → puuttuu 6
+
+   ⚠️ KAIKKI RATKAISUT, JOIDEN SUMMA ON 15, KELPAAVAT (P132). Siksi dataan
+   ei kirjoiteta «oikeita» täytteitä, vaan ehto on pelkkä summa — sama oppi
+   kuin luukun 11 vaa'assa: lista tekisi toisesta ratkaisusta väärän.
+
+   ⚠️ ARVOT NÄKYVÄT NAPEISSA JA PIZZAN ARVO NÄKYY (P2, P132). ⛔ Ei «puuttuu
+   vielä 6»: se on vastaus (tämän tiedoston sääntö 2). Arvo kertoo, mitä
+   pizzalla on, ja loput lapsi laskee itse.
+
+   ⚠️ KOKKIAPINAN TÄYTTEET EIVÄT LÄHDE (sama kuin laatikon oma toive
+   luukussa 11, P93 C.2). Niiden napit ovat valittuina alusta asti, ja
+   napautus ei tee mitään: täyte ei ole virhe vaan asia, joka on jo
+   pizzalla. Lapsen lisäämän täytteen saa pois samalla napautuksella.
+   ⚠️ SAMAA TÄYTETTÄ EI VOI OLLA KAHDESTI, koska toinen napautus ottaa sen
+   pois (sama sääntö kuin luukuissa 5 ja 11).
+
+   ⛔ YLI VIIDENTOISTA EI MENE, EIKÄ KUKAAN SANO «VÄÄRIN» (P132: «täyte
+   välähtää ja palaa»). Täyte käy hetken pizzalla, arvo näyttää ylityksen,
+   pizza heilahtaa ja täyte palaa nappiinsa. Palautekenttä ei muutu:
+   maailma reagoi (P91 kohta 5).
+
+   ⚠️ VALMIIT PIZZAT JÄÄVÄT RIVIIN (P77): kolme paikkaa ylhäällä, ja valmis
+   pizza laskuineen («9 + 1 + 5 = 15») asettuu omaansa. Se on lapsen tuotos
+   ja jää kuittaukseen, jotta b-osan «Kolme pizzaa, kolme kertaa
+   viisitoista» näkyy. ⚠️ `sailyta` vasta ensimmäisestä valmiista pizzasta
+   (sama syy kuin vaa'an näytössä): heti ohitettuna kuittaukseen jäisi
+   kolme tyhjää pohjaa lapsen tuotoksena.
+
+   ⚠️ ÄÄNET (P132): ohje `tehtava-19-1` alussa, `tehtava-19-kierros-1` ja
+   `-2` kun pizza on valmis. Puuttuva tiedosto on hiljaisuus (P36), ja
+   kierrosääni ilmoitetaan ohjeeksi vain, jos se on olemassa (sama sääntö
+   kuin luukuissa 11, 17 ja 18). Luukun 19 äänitys tulee myöhemmin.
+
+   ⛔ EI PIIRRETTYÄ GRAFIIKKAA (P47, P132): pizza on `pizzapohja.webp` ja
+   täytteet `tayte-NN.webp`, palojen määrä on täytteen arvo, joten pizzan
+   arvon voi myös laskea kuvasta. */
+TEHTAVAT.arvopizzat = function (paikka, o, luukku, valmis, apu) {
+  var PIZZAT = o.pizzat || [];
+  var TAVOITE = o.tavoite || 15;
+  var VAST = o.vastaukset || {};
+  var SANAT = o.sanat || {};
+  var PITO = 1500;            // 📐 sama pito kuin luukkujen 17 ja 18 kierroksilla
+  var VALAHDYS = 700;         // yli vievä täyte näkyy pizzalla näin kauan
+
+  var kierros = 0;
+  var lisatyt = [];           // lapsen lisäämät arvot napautusjärjestyksessä
+  var lukko = false;          // pizza tehty: seuraava odottaa, napautukset eivät mene
+  var ohi = false;
+  var valahdys = null;        // yli vievän täytteen ajastin
+
+  function nyt() { return PIZZAT[kierros] || null; }
+  function kokin() { return ((nyt() || {}).valmiina || []).slice(); }
+  function pizzalla() { return kokin().concat(lisatyt); }
+  function summa(arvot) {
+    return arvot.reduce(function (a, b) { return a + b; }, 0);
+  }
+  function siemen() { return 19 + kierros * 7; }
+
+  /* ---- kolme paikkaa: tyhjä pohja odottaa, valmis pizza laskuineen ---- */
+  var tehdyt = e('div', 'arvopizzat');
+  tehdyt.setAttribute('role', 'list');
+  tehdyt.setAttribute('aria-label', SANAT.tehdyt || '');
+  var paikat = PIZZAT.map(function () {
+    var p = e('div', 'arvopaikka arvopaikka--tyhja');
+    p.setAttribute('role', 'listitem');
+    p.appendChild(pizzaPohja('pohja--mini'));
+    p.setAttribute('aria-label', SANAT.tulossa || '');
+    tehdyt.appendChild(p);
+    return p;
+  });
+  paikka.appendChild(tehdyt);
+
+  /* ---- työpizza ja sen arvo ---- */
+  var pohja = pizzaPohja('pohja--pieni arvopizza');
+  paikka.appendChild(pohja);
+  var arvoRivi = e('p', 'arvopizza__arvo');
+  arvoRivi.setAttribute('aria-live', 'polite');
+  paikka.appendChild(arvoRivi);
+  var palaute = palauteKentta(paikka);
+
+  /* ---- täytenapit ----
+     ⚠️ TIIVIIT NAPIT (`tayte10`), kuten luukuissa 10 ja 11: kymmenen
+     nimellistä nappia veisi puhelimella noin 700 px, ja pizza ja sen arvo
+     olisivat eri näkymässä kuin painettu nappi (P90 A.2). */
+  var taytteet = e('div', 'taytteet taytteet10');
+  var napit = {};
+  apu.taytteet.forEach(function (t) {
+    var n = e('button', 'tayte10');
+    n.type = 'button';
+    n.appendChild(tayteKuva(t, 30));
+    /* ARVOT NÄKYVÄT TÄYTENAPEISSA (P2): 19 on laskuluukku. */
+    n.appendChild(e('span', 'tayte10__arvo', String(t.arvo)));
+    n.addEventListener('click', function () { napauta(t.arvo); });
+    napit[t.arvo] = n;
+    taytteet.appendChild(n);
+  });
+  paikka.appendChild(taytteet);
+
+  function piirraNapit() {
+    var k = kokin();
+    apu.taytteet.forEach(function (t) {
+      var n = napit[t.arvo];
+      var kokinOma = k.indexOf(t.arvo) >= 0;
+      var paalla = kokinOma || lisatyt.indexOf(t.arvo) >= 0;
+      n.classList.toggle('tayte10--valittu', paalla);
+      n.setAttribute('aria-pressed', paalla ? 'true' : 'false');
+      /* ⚠️ NIMI EI KATOA RUUDUNLUKIJALTA vaikka se katoaa ruudulta. */
+      n.setAttribute('aria-label', t.nimi + ', arvo ' + t.arvo
+        + (kokinOma && SANAT.kokin ? ', ' + SANAT.kokin : ''));
+    });
+  }
+
+  function naytaArvo(arvot) {
+    arvoRivi.textContent = (SANAT.arvo || 'Arvo') + ': ' + summa(arvot);
+  }
+
+  function piirra() {
+    piirraNapit();
+    levitaPohjalle(pohja, apu.taytteet, pizzalla(), siemen());
+    naytaArvo(pizzalla());
+    pohja.classList.remove('arvopizza--yli');
+    arvoRivi.classList.remove('arvopizza__arvo--yli');
+  }
+
+  function napauta(arvo) {
+    if (ohi || lukko || !nyt()) return;
+    /* ⛔ KOKKIAPINAN TÄYTE EI LÄHDE: mitään ei tapahdu (P93 C.2:n tapa). */
+    if (kokin().indexOf(arvo) >= 0) return;
+    palautaTayte();
+    var i = lisatyt.indexOf(arvo);
+    if (i >= 0) {                       // sama täyte uudelleen: ota pois
+      lisatyt.splice(i, 1);
+      piirra();
+      kerro(palaute, lisatyt.length ? (VAST.kesken || '') : (VAST.alku || ''));
+      return;
+    }
+    if (summa(pizzalla()) + arvo > TAVOITE) { valahda(arvo); return; }
+    lisatyt.push(arvo);
+    piirra();
+    if (summa(pizzalla()) === TAVOITE) { pizzaTehty(); return; }
+    kerro(palaute, VAST.kesken || '');
+  }
+
+  /* ---- yli viidentoista: täyte välähtää pizzalla ja palaa (P132) ----
+     ⚠️ Luokat poistetaan ennen uutta lisäystä: muuten toinen peräkkäinen
+     ylitys ei näyttäisi miltään, koska sama animaatio ei käynnisty
+     uudelleen. */
+  function valahda(arvo) {
+    var arvot = pizzalla().concat([arvo]);
+    levitaPohjalle(pohja, apu.taytteet, arvot, siemen());
+    naytaArvo(arvot);
+    pohja.classList.remove('arvopizza--yli');
+    napit[arvo].classList.remove('tayte10--palaa');
+    void pohja.offsetWidth;
+    pohja.classList.add('arvopizza--yli');
+    napit[arvo].classList.add('tayte10--palaa');
+    arvoRivi.classList.add('arvopizza__arvo--yli');
+    valahdys = setTimeout(palautaTayte, VALAHDYS);
+  }
+  /* Täyte palaa nappiinsa. Kutsutaan myös ennen jokaista uutta napautusta,
+     jotta kesken jäänyt välähdys ei jää pizzalle seuraavan päälle. */
+  function palautaTayte() {
+    if (valahdys === null) return;
+    clearTimeout(valahdys);
+    valahdys = null;
+    apu.taytteet.forEach(function (t) { napit[t.arvo].classList.remove('tayte10--palaa'); });
+    piirra();
+  }
+
+  /* ---- pizza on viisitoista: se asettuu riviin laskuineen ---- */
+  function pizzaTehty() {
+    var arvot = pizzalla();
+    var p = paikat[kierros];
+    lukko = true;
+    pohja.classList.add('arvopizza--tehty');
+    arvoRivi.classList.add('arvopizza__arvo--tehty');
+    if (p) {
+      p.textContent = '';
+      var mini = pizzaPohja('pohja--mini');
+      levitaPohjalle(mini, apu.taytteet, arvot, siemen());
+      p.appendChild(mini);
+      var lasku = arvot.join(' + ') + ' = ' + TAVOITE;
+      p.appendChild(e('span', 'valmispizza__lasku', lasku));
+      p.setAttribute('aria-label', lasku);
+      p.classList.remove('arvopaikka--tyhja');
+      p.classList.add('arvopaikka--uusi');
+    }
+    tehdyt.classList.add('sailyta');   // nyt rivissä on lapsen omaa
+    if (kierros >= PIZZAT.length - 1) {
+      /* ⚠️ Ei tekstiä: b-osa sanoo heti perään «Kolme pizzaa, kolme kertaa
+         viisitoista» (sama kuin luukussa 18). */
+      ohi = true;
+      taytteet.remove();
+      kerro(palaute, '', true);
+      lopeta(paikka, valmis);
+      return;
+    }
+    /* ⚠️ PITO ENNEN UUTTA PIZZAA, JA SEN AIKANA KOSKETUS ODOTTAA (sama kuin
+       luukuissa 17 ja 18). Kierroksen teksti on OHJE eikä iloinen repliikki:
+       sama ääni jää «Kuuntele uudelleen» -napin ohjeeksi, ja iloisena se
+       katoaisi tiivistykseen (P131:n havainto). */
+    kerro(palaute, (PIZZAT[kierros + 1] || {}).teksti || '');
+    kierrosAani(kierros + 1);
+    setTimeout(seuraavaPizza, PITO);
+  }
+  /* ⚠️ Ajastin kutsuu NIMETTYÄ funktiota: P57:n lähdekoe lukee kutsun
+     jälkeiset 160 merkkiä. */
+  function seuraavaPizza() {
+    if (ohi) return;
+    kierros += 1;
+    lisatyt = [];
+    lukko = false;
+    pohja.classList.remove('arvopizza--tehty');
+    arvoRivi.classList.remove('arvopizza__arvo--tehty');
+    paikat.forEach(function (x) { x.classList.remove('arvopaikka--uusi'); });
+    pohja.classList.remove('arvopizza--uusi');
+    void pohja.offsetWidth;
+    pohja.classList.add('arvopizza--uusi');
+    piirra();
+  }
+
+  /* Kierrosääni `tehtava-19-kierros-N` soi, kun N:s pizza on valmis (P132:
+     kierros-1 «Yksi pizza valmis. Seuraava!», kierros-2 «Enää yksi
+     pizza.»). ⛔ EI ILMOITETA OHJEEKSI NIMEÄ, JOTA EI OLE ÄÄNITETTY. */
+  function kierrosAani(n) {
+    if (!apu || !apu.soitaOhje || !luukku || !luukku.paiva) return;
+    var nro = Number(luukku.paiva);
+    var nimi = 'tehtava-' + (nro < 10 ? '0' : '') + nro + '-kierros-' + n;
+    if (!apu.onkoAani) { apu.soitaOhje(nimi); return; }
+    apu.onkoAani(nimi).then(function (on) { if (on && !ohi) apu.soitaOhje(nimi); });
+  }
+
+  piirra();
+  kerro(palaute, VAST.alku || '');
+  soitaLuukunOhje(luukku, apu);
 };
 
 /* ----------------------------------- 16 · revennyt resepti

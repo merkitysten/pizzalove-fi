@@ -44,7 +44,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `1em` | 1 | `.kyltti__rivi--painettu` |
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
 | `10.5px` | 1 | `.kympit .valmispizza__lasku` |
-| `11px` | 1 | `.vuoro__tuotos .valmispizza__lasku` |
+| `11px` | 2 | `.vuoro__tuotos .valmispizza__lasku`, `.arvopaikka .valmispizza__lasku` |
 | `11.5px` | 2 | `.osamerkki`, `.tekijanoikeus` |
 | `12px` | 4 | `.tayte__arvo`, `.valmispizza__lasku`, `.vaaka__toive` |
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
@@ -55,7 +55,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `15px` | 13 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
 | `16px` | 7 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
-| `17px` | 1 | `.tarina h3` |
+| `17px` | 2 | `.tarina h3`, `.arvopizza__arvo` |
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |

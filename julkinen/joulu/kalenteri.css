@@ -2883,6 +2883,42 @@ button,input,select,textarea{font-family:inherit}
   .leikkuulauta__nasta::before { animation: none; opacity: .9; }
 }
 
+/* ------------------------------ luukku 19 · yhtä arvokkaat pizzat (P132) */
+/* Kolme paikkaa ylhäällä: tyhjä pohja odottaa, ja valmis pizza laskuineen
+   asettuu omaansa (P77). ⚠️ SAMALLA RIVILLÄ MYÖS 360 PX:N RUUDULLA: paikat
+   kapenevat eivätkä rivity (sama kuin luukun 18 lautaset), ja pitkä lasku
+   («2 + 3 + 1 + 4 + 5 = 15») rivittyy paikan sisällä. */
+.arvopizzat { display: flex; flex-wrap: nowrap; gap: 8px; justify-content: center;
+  align-items: flex-start; margin: 2px 0 4px; }
+.arvopaikka { display: flex; flex-direction: column; align-items: center; gap: 3px;
+  flex: 0 1 92px; min-width: 0; text-align: center; }
+.arvopaikka .pohja--mini { width: min(64px, 100%); }
+.arvopaikka .valmispizza__lasku { font-size: 11px; line-height: 1.25; }
+/* Tyhjä paikka on kuva tyhjästä pohjasta (7b), vaimennettuna kuten luukun 5
+   odottava kymppi. Kuittauksessa vain lapsen tekemät pizzat jäävät. */
+.arvopaikka--tyhja .pohja { opacity: .42; box-shadow: none; }
+.vuoro--tehty .arvopaikka--tyhja { display: none; }
+.arvopaikka--uusi { animation: kymppiTulee .45s ease; }
+.arvopizza.pohja--pieni { margin-top: 8px; }
+/* Yli viidentoista: pizza heilahtaa ja täytenappi välähtää, kun täyte
+   palaa (P132). ⛔ Ei tekstiä, ei «väärin». */
+.arvopizza--yli { animation: torju .4s ease; }
+.arvopizza--tehty { filter: drop-shadow(0 0 9px rgba(255, 197, 61, .9)); }
+.arvopizza--uusi { animation: arvoUusi .45s ease-out; }
+@keyframes arvoUusi { from { transform: scale(.92); opacity: 0; }
+  to { transform: none; opacity: 1; } }
+.arvopizza__arvo { text-align: center; margin: 8px 0 0; font-weight: 800; font-size: 17px; }
+.arvopizza__arvo--yli { color: var(--oranssi); }
+.arvopizza__arvo--tehty { color: #17893f; }
+.tayte10--palaa { animation: arvoPalaa .7s ease; }
+@keyframes arvoPalaa {
+  0%, 100% { box-shadow: none; }
+  25%, 65% { box-shadow: 0 0 0 4px var(--oranssi); } }
+@media (prefers-reduced-motion: reduce) {
+  .arvopaikka--uusi, .arvopizza--yli, .arvopizza--uusi { animation: none; }
+  .tayte10--palaa { animation: none; box-shadow: 0 0 0 4px var(--oranssi); }
+}
+
 /* ----------------------------------------------- luukku 19 · sydänpizza */
 /* ⚠️ Pohjan MUOTO tulee kuvasta, ei CSS:stä: taikinasta muotoiltu sydän ei
    ole pyöreä pizza. */

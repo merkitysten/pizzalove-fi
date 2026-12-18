@@ -1224,55 +1224,85 @@ Muuttuuko kaikki violetiksi?
 
 *Avaa huominen luukku.*
 
-## 19. joulukuuta – Pahvin toive
+## 19. joulukuuta – Paluu häkkivarastoon
 
-Basso oli saanut loistavan ajatuksen.
+Seuraavana aamuna Basso istui P1-ZZ4:n vieressä ja piirsi jauhoihin kolme ympyrää.
 
-Hän valmistaisi Pahville maailman hienoimman pizzan.
+– Katso, Poksi. Kaksikon pizza jaettiin kahteen osaan, nelikon neljään ja kolmikon kolmeen. Mitä useampaan osaan pizza jaetaan, sitä pienempiä paloja tulee.
 
-Hän keräsi valtavan kasan täytteitä.
+– Eli jako meni tasan, Poksi sanoi. – Jokainen sai oman porukkansa pizzasta yhtä paljon kuin muut siinä porukassa.
 
-Kalaa! Kinkkua! Sinihomejuustoa! Katkarapuja! Herkkusieniä!
+– Niin. Apinat vain katsoivat kateellisina mitä muilla on, eikä sitä mitä itsellä on.
 
-Poksi pysäytti hänet.
+P1-ZZ4:n sydän oli kuin säiliö. Sen alaosassa kupli violetti laava, kuin laavalampussa, mutta yläosa hehkui vielä kultaisena.
 
-– Tiedätkö sinä, mistä pizzasta Pahvi pitää?
+Silloin hallin ovet paukahtivat auki. Kokkiapina marssi sisään kolmen pizzan kanssa, ja apinat tulivat perässä.
 
-Basso tuijotti täytekasaansa.
+– Robotti! Palat eivät ratkaise mitään. Täytteet ratkaisevat. Kinkku on arvokkaampi kuin oliivi!
 
-– No... en.
+– Minun pizzassani on kinkkua! Se on arvokkain!
 
-Basso juoksi Pahvin luokse.
+– Eikä ole! Minun pizzassani on kaksi täytettä!
 
-– Millaisen pizzan sinä haluaisit?
+– Laske, robotti! Kenen pizza on arvokkain?
 
-Pahvi näytti yllättyneeltä.
+– LASKETAAN… RRRT…
 
-Kukaan ei ollut kysynyt siltä sitä vuosiin.
+Laava robotin sydämessä alkoi kuplia vinhemmin.
 
-– Minun lempipizzassani on tomaattia ja oliivia. Sellainen oli myös ensimmäinen pizzani.
+– Jos ne riitelevät taas, P1-ZZ4:n sydän alkaa kiehua, Poksi kuiskasi. – Tehdään pizzoista yhtä arvokkaat. Silloin ei ole mitään riideltävää.
 
-Basso vilkaisi täytteiden arvoja. Tomaatti ja oliivi, eikä mitään muuta?
+– Viisitoista, Basso päätti. – Jokaisen pizzan arvoksi tulee viisitoista.
 
-– Siinäkö kaikki? Basso kysyi.
+[[LAPSEN VUORO: Lapsi tekee kokkiapinan kolmesta pizzasta yhtä arvokkaat. Pizzat tulevat vuorotellen, ja jokaisessa on valmiina täytteitä: kinkku (9), tomaatti ja ananas (5), herkkusieni ja oliivi (9). Lapsi lisää täytteitä, kunnes pizzan arvo on tasan viisitoista. Täytteiden arvot näkyvät napeissa ja pizzan arvo näkyy. Lisätyn täytteen voi napauttaa pois, ja yli viidentoista vievä täyte välähtää ja palaa (P132).]]
 
-– Siinä kaikki.
+Kolme pizzaa, kolme kertaa viisitoista. Hetken hallissa oli hiljaista.
 
-Basso muotoili taikinasta sydämen.
+Sitten kokkiapina kurtisti kulmiaan.
 
-[[LAPSEN VUORO: Lapsi valmistaa Pahvin toivoman pizzan sydämenmuotoiselle pohjalle. Täytteiden arvot näkyvät pizzassa, ja lapsi huomaa, että arvo on pieni.]]
+– Mutta minun pizzassani on kinkkua. Se on silti parempi.
 
-Kun Pahvi avasi kantensa, sen silmät kostuivat.
+– Ei tasan ole! Etkö näe, että minun pizzassani on eniten täytteitä!
 
-– Mistä sinä tiesit?
+Huuto alkoi uudestaan, ja kovempaa kuin eilen.
 
-– En tiennytkään, Basso vastasi. – Siksi tulin kysymään.
+– YLIKUORMA… YLIKUORMA… TIEDOSTO… AUKEAA…
 
-Pahvi leikkasi sydänpizzasta palan ja ojensi sen Bassolle.
+P1-ZZ4:n sydämestä nousi violetinkirjava valo, ja hallin keskelle ilmestyi hologrammi. Kaikki hiljenivät.
 
-– Jaetaan tämä.
+Kuva oli kuin robotin omista silmistä. Häkkivaraston perimmäisen häkin nurkka, kylmä lattia ja kalterit. Yläviistossa, kaltereiden takana, seisoi iso, kulmikas laatikko, jonka kyljessä hehkui kirkkaan punainen sydän.
 
-Pizzan reunasta levisi pieni kultainen kipinä.
+Pieni metallikäsi kurotti kohti oven rakoa, mutta laatikko ei katsonut sitä.
+
+– Täältä sinua ei löydä kukaan. Ei kukaan. Ikinä.
+
+Laatikko painoi oven kiinni ja käänsi avainta lukossa.
+
+NAKS.
+
+Sitten kuva sammui.
+
+– Tuo oli Pahvi!
+
+– Pahvi lukitsi robotin häkkiin!
+
+– Pahvi on paha. Sen me tiesimme koko ajan.
+
+Basso ja Poksi katsoivat toisiaan. Häkkivaraston perimmäinen häkki. Juuri sieltä he olivat löytäneet P1-ZZ4:n.
+
+Robotti seisoi hiljaa. Sen sydän kupli levottomasti.
+
+Koko tehtaan täytti syvä hiljaisuus, edes yläkerrasta ei kuulunut yhtään mitään.
+
+[[KOUKKU]]
+
+Miksi Pahvi lukitsi robotin häkkiin?
+
+Mitä apinat aikovat nyt tehdä?
+
+Ja miksi yläkerrasta ei kuulunut mitään?
+
+*Avaa huominen luukku.*
 
 ## 20. joulukuuta – P1-ZZ4 oppii kuuntelemaan
 

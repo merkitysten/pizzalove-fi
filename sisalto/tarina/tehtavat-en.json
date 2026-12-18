@@ -1109,31 +1109,47 @@
    "en": ""
   },
   "luukut.19.0.ohje": {
-   "fi": "Tee Pahville se pizza, jota se toivoi.",
+   "fi": "Lisää täytteitä niin, että jokaisen pizzan arvo on viisitoista.",
+   "en": ""
+  },
+  "luukut.19.0.pizzat.1.teksti": {
+   "fi": "Yksi pizza valmis. Seuraava!",
+   "en": ""
+  },
+  "luukut.19.0.pizzat.2.teksti": {
+   "fi": "Enää yksi pizza.",
+   "en": ""
+  },
+  "luukut.19.0.sanat.arvo": {
+   "fi": "Arvo",
+   "en": ""
+  },
+  "luukut.19.0.sanat.kokin": {
+   "fi": "kokkiapina laittoi sen jo",
+   "en": ""
+  },
+  "luukut.19.0.sanat.tehdyt": {
+   "fi": "Yhtä arvokkaat pizzat",
+   "en": ""
+  },
+  "luukut.19.0.sanat.tulossa": {
+   "fi": "Pizza tulossa",
    "en": ""
   },
   "luukut.19.0.vastaukset.alku": {
-   "fi": "Napauta täytteitä sydämelle.",
+   "fi": "Napauta täytteitä pizzalle.",
    "en": ""
   },
   "luukut.19.0.vastaukset.kesken": {
    "fi": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
    "en": ""
   },
-  "luukut.19.0.vastaukset.muuTayte": {
-   "fi": "Pahvi toivoi vain kahta täytettä.",
-   "en": ""
-  },
-  "luukut.19.0.vastaukset.valmis": {
-   "fi": "",
-   "en": ""
-  },
   "luukut.19.0.kuittaus": {
-   "fi": "Teit Pahvin toivoman pizzan.",
+   "fi": "Teit kaikista pizzoista yhtä arvokkaat.",
    "en": ""
   },
   "luukut.19.0.kuittausApu": {
-   "fi": "Basso teki Pahvin toivoman pizzan.",
+   "fi": "Poksi teki pizzoista yhtä arvokkaat.",
    "en": ""
   },
   "luukut.20.0.ohje": {

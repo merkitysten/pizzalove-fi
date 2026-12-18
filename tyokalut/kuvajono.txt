@@ -23,4 +23,7 @@
 #    uuden luukun eika kuvaa viela ole.
 # ⚠️ P131 (17.12.2026): luukun 18 sakkirivit (runkokuva, aukikuva) lahtivat:
 #    luukku 18 on nyt pizzanleikkuu, ja sen kuvat ovat Markon (valmiina).
-19 tehtava.pohjakuva     # koordinaattori itse (P67:n yhteydessa: tyhja ja paistettu)
+# ⚠️ P132 (18.12.2026): luukun 19 sydanpohjan rivi lahti: luukku 19 on nyt
+#    «Paluu hakkivarastoon» (arvopizzat, pizzapohja.webp ja taytekuvat).
+#    Sydanpohja palaa tanne, kun Pahvin toive saa uuden luukun eika kuvaa
+#    viela ole.

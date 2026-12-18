@@ -1168,22 +1168,42 @@
     ],
     "19": [
       {
-        "laji": "sydan",
-        "ohje": "Tee Pahville se pizza, jota se toivoi.",
-        "toivotut": [
-          1,
-          2
+        "laji": "arvopizzat",
+        "ohje": "Lisää täytteitä niin, että jokaisen pizzan arvo on viisitoista.",
+        "tavoite": 15,
+        "pizzat": [
+          {
+            "valmiina": [
+              9
+            ]
+          },
+          {
+            "valmiina": [
+              2,
+              3
+            ],
+            "teksti": "Yksi pizza valmis. Seuraava!"
+          },
+          {
+            "valmiina": [
+              8,
+              1
+            ],
+            "teksti": "Enää yksi pizza."
+          }
         ],
-        "pohjakuva": "door_19_sydanpohja",
-        "summaSana": "Summa",
-        "vastaukset": {
-          "alku": "Napauta täytteitä sydämelle.",
-          "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois.",
-          "muuTayte": "Pahvi toivoi vain kahta täytettä.",
-          "valmis": ""
+        "sanat": {
+          "arvo": "Arvo",
+          "kokin": "kokkiapina laittoi sen jo",
+          "tehdyt": "Yhtä arvokkaat pizzat",
+          "tulossa": "Pizza tulossa"
         },
-        "kuittaus": "Teit Pahvin toivoman pizzan.",
-        "kuittausApu": "Basso teki Pahvin toivoman pizzan."
+        "vastaukset": {
+          "alku": "Napauta täytteitä pizzalle.",
+          "kesken": "Napauta täytettä uudelleen, jos haluat ottaa sen pois."
+        },
+        "kuittaus": "Teit kaikista pizzoista yhtä arvokkaat.",
+        "kuittausApu": "Poksi teki pizzoista yhtä arvokkaat."
       }
     ],
     "20": [
