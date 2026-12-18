@@ -1363,7 +1363,7 @@ Violetti savu peitti tehtaan lattiat jo kokonaan. Putkista roikkui jääpuikkoja
 
 Apinat eivät huomanneet mitään. Ne riitelivät viimeisistä pizzoista.
 
-– Robotti! Lisää pizzaa! Isompia!
+– Robotti! Lisää pizzaa! Isompia pizzoja!
 
 – LISÄÄ… LISÄÄ…
 
@@ -1397,15 +1397,15 @@ Sitten kaikki loppui.
 
 P1-ZZ4:n silmät sammuivat. Sydämen violetti hehku pimeni. Robotti lysähti polvilleen keskelle lattiaa.
 
-Halliin laskeutui hiljaisuus. Apinatkin vaikenivat.
+Halliin laskeutui hiljaisuus. Jopa apinat vaikenivat.
 
 Basso kurkisti P1-ZZ4:n sydämeen. Se oli pimeä. Mutta lyhdyn valossa, aivan ylhäällä, tuikki yhä pieni hehku, kuin 100 valovuoden päässä säihkyvä hentoinen tähti.
 
 Juuri silloin portaista kuului raskaita askelia.
 
-Pahvi seisoi portaiden alapäässä. Se katsoi robottia. Sitten Bassoa ja Poksia. Sen keltaiset kädet tärisivät.
+Pahvi seisoi portaiden alapäässä. Se katsoi P1-ZZ4:sta. Sitten Bassoa ja Poksia. Sen keltaiset kädet tärisivät.
 
-– Mitä te olette tehneet?!
+– Mitä te olette menneet tekemään?!
 
 [[KOUKKU]]
 
