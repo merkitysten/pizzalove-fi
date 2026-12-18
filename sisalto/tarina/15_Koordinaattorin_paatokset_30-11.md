@@ -1707,7 +1707,7 @@ Tarina: savu jäädyttää tehtaan, robotti sammuu luukun lopussa (sydän täytt
 | 1 | Apinat huutavat «Lisää!». Pakkanen lisääntyy 3 astetta. | −3 |
 | 2 | Basso nostaa lyhdyn korkealle. Lämpö lisääntyy 1 asteen. | −2 |
 | 3 | Savu valuu portaita alas. Lämpö vähenee 4 astetta. | −6 |
-| 4 | Poksi työntää uuniin halon, ja tuli leimahtaa. Pakkanen vähenee 2 astetta. | −4 |
+| 4 | Poksi avaa uunin lämpöventtiilin, ja tuli leimahtaa. Pakkanen vähenee 2 astetta. | −4 |
 | 5 | Kaikki apinat huutavat yhteen ääneen «LISÄÄ!». Pakkanen lisääntyy 6 astetta. | −10 |
 
 Pedagoginen ydin: «pakkanen lisääntyy» ja «lämpö vähenee» laskevat lukemaa, «pakkanen vähenee» ja «lämpö lisääntyy» nostavat. Älä näytä nuolia tai merkkejä (+/−) korteissa, lapsi päättelee suunnan sanoista. Asteikon luvut näkyvät mittarissa.
