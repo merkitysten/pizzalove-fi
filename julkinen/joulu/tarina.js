@@ -1761,7 +1761,7 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Hologramminäyn jälkeen kukaan ei puhunut Pahvista muuta kuin pahaa.</p><p>– Siitä laatikosta ei tule meille ikinä mitään hyvää, kokkiapina sanoi. – Me teemme oman joulumme. Ja oman joulupizzan. Kaikkien aikojen suurimman!</p><p>– Ja siihen tulee kaikkia täytteitä!</p><p>– Kaikki yhdistelmät! Jokaiselle omansa!</p><p>– Robotti, tee kaikki mahdolliset kahden täytteen pizzat. Heti!</p><p>P1-ZZ4:n silmät välähtivät violetteina. Laava sen sydämessä alkoi kiehua.</p><p>– LISÄÄ… MINULLE… LISÄÄ…</p><p>– Kuulitko? Poksi kuiskasi. – Se puhuu jo samalla tavalla kuin ne.</p><p>– Sitten meidän täytyy olla nopeampia, Basso sanoi. – Jos me teemme parit, robotin ei tarvitse.</p>"
+     "html": "<p>Hologramminäyn jälkeen kukaan ei puhunut Pahvista mitään muuta kuin pahaa.</p><p>– Siitä laatikosta ei tule meille ikinä mitään hyvää, kokkiapina sanoi. – Me teemme oman joulumme. Ja oman joulupizzan. Kaikkien aikojen suurimman!</p><p>– Ja siihen tulee kaikkia täytteitä!</p><p>– Kaikki yhdistelmät! Jokaiselle omansa!</p><p>– Robotti, tee kaikki mahdolliset kahden täytteen pizzat. Heti!</p><p>P1-ZZ4:n silmät välähtivät violetteina. Laava sen sydämessä alkoi kiehua.</p><p>– LISÄÄ… MINULLE… LISÄÄ…</p><p>– Kuulitko? Poksi kuiskasi. – Se puhuu jo samalla tavalla kuin ne.</p><p>– Sitten meidän täytyy olla nopeampia, Basso sanoi. – Jos me teemme parit, robotin ei tarvitse.</p>"
     },
     {
      "ohje": "Kokeile, montako erilaista kahden täytteen pizzaa saat. Samaa paria ei saa tehdä kahdesti.",
@@ -1777,7 +1777,7 @@ window.TARINA = {
     },
     {
      "laji": "tarina",
-     "html": "<p>Pizzoja tuli pöydälle rivi toisensa perään. Apinat ahmivat niitä kilpaa, eikä kukaan sanonut kiitos.</p><p>– LISÄÄ… LISÄÄ… MINULLE…</p><p>Violetti laava P1-ZZ4:n sydämessä kiehui ja oli noussut melkein ylös asti. Vain sydämen kaksi yläkaarta hehkuivat vielä kultaisina.</p><p>Basso ei voinut katsoa tätä menoa ja meininkiä. Hän meni hallin päätyyn jäätyneen ikkunan ääreen, hengitti lasiin ja pyyhki huurteeseen pienen kurkistusaukon.</p><p>Pihalla, lumen keskellä, seisoi valtava kuusi. Se oli niin korkea, että sen latva katosi pimeään talvitaivaaseen ja sen oksat notkuivat lumesta raskaina.</p><p>– Poksi… tule katsomaan.</p><p>Poksi kipitti ikkunalle.</p><p>– Vihreä ja korkea. Muistatko, mitä robotin sydämestä ensimmäisellä kerralla näkyi?</p><p>– Kuusi, Poksi kuiskasi. – Robotti ei laskenut mitään. Se muisti kuusen.</p>"
+     "html": "<p>Pizzoja tuli pöydälle rivi toisensa perään. Apinat ahmivat niitä kilpaa, eikä kukaan sanonut kiitos.</p><p>– LISÄÄ… LISÄÄ… MINULLE… HETI…</p><p>Violetti laava P1-ZZ4:n sydämessä kiehui ja oli noussut melkein ylös asti. Vain sydämen kaksi yläkaarta hehkuivat vielä kultaisina.</p><p>Basso ei voinut katsoa tätä menoa ja meininkiä. Hän meni hallin päätyyn jäätyneen ikkunan ääreen, hengitti lasiin ja pyyhki huurteeseen pienen kurkistusaukon.</p><p>Pihalla, lumen keskellä, seisoi valtava kuusi. Se oli niin korkea, että sen latva katosi pimeään talvitaivaaseen ja sen oksat notkuivat lumesta raskaina.</p><p>– Poksi… tule katsomaan.</p><p>Poksi kipitti ikkunalle.</p><p>– Vihreä ja korkea. Muistatko, mitä robotin sydämestä ensimmäisellä kerralla näkyi?</p><p>– Kuusi, Poksi kuiskasi. – Robotti ei laskenut mitään. Se muisti kuusen.</p>"
     },
     {
      "laji": "koukku",

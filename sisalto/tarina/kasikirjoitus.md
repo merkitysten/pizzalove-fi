@@ -1306,7 +1306,7 @@ Ja miksi yläkerrasta ei kuulunut mitään?
 
 ## 20. joulukuuta – Huurteinen ikkuna
 
-Hologramminäyn jälkeen kukaan ei puhunut Pahvista muuta kuin pahaa.
+Hologramminäyn jälkeen kukaan ei puhunut Pahvista mitään muuta kuin pahaa.
 
 – Siitä laatikosta ei tule meille ikinä mitään hyvää, kokkiapina sanoi. – Me teemme oman joulumme. Ja oman joulupizzan. Kaikkien aikojen suurimman!
 
@@ -1328,7 +1328,7 @@ P1-ZZ4:n silmät välähtivät violetteina. Laava sen sydämessä alkoi kiehua.
 
 Pizzoja tuli pöydälle rivi toisensa perään. Apinat ahmivat niitä kilpaa, eikä kukaan sanonut kiitos.
 
-– LISÄÄ… LISÄÄ… MINULLE…
+– LISÄÄ… LISÄÄ… MINULLE… HETI…
 
 Violetti laava P1-ZZ4:n sydämessä kiehui ja oli noussut melkein ylös asti. Vain sydämen kaksi yläkaarta hehkuivat vielä kultaisina.
 
