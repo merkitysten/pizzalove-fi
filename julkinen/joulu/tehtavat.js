@@ -6124,14 +6124,20 @@ TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
 
   /* ---- pinot ----
      ⚠️ PARIT: pino i ja pino N−2−i. Niiden pizzamäärät ovat N−1−i ja
-     1+i, eli yhteensä N. Keskimmäinen jää viimeisen (aina tyhjän) pinon
-     pariksi: 5 | 0. */
+     1+i, eli yhteensä N. Keskimmäinen jää yksin: 5.
+     ⛔ VIIMEISEN TÄYTTEEN PINOA EI PIIRRETÄ (Marko 20.12.: «Pitäiskö tuo
+     kala ottaa kokonaan pois hämäämästä tuosta rivistä, koska siihen ei
+     tule mitään. Tällöin myös tilaa tulisi hieman enemmän leveyssuunnassa,
+     jolloin pizzat voi olla hiukan isompia.») Jokainen kalapizza on jo
+     toisen täytteen pinossa, joten kalan pino olisi aina tyhjä — ja tyhjä
+     laatikko näyttää paikalta, joka pitää täyttää. */
   function ryhmat() {
     var r = [];
     for (var i = 0; i < (N - 2) / 2; i++) r.push([i, N - 2 - i]);
-    r.push(N % 2 === 0 ? [(N - 2) / 2, N - 1] : [N - 1]);
+    if (N % 2 === 0) r.push([(N - 2) / 2]);
     return r;
   }
+  var RYHMAT = ryhmat();
   var tuotos = e('div', 'parit sailyta');
   var laskuri = e('p', 'parit__laskuri');
   tuotos.appendChild(laskuri);
@@ -6142,8 +6148,14 @@ TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
     pinot[i].pino.setAttribute('aria-label', String(S.torni || '{TAYTE}: {N}')
       .replace('{TAYTE}', T[i].nimi).replace('{N}', String(pinot[i].n)));
   }
-  ryhmat().forEach(function (ryhma) {
+  /* ⚠️ LEVEYS PINOJEN MUKAAN, EI RYHMIEN: yksinäinen pino saa puolet
+     parin leveydestä, ja säästetty tila menee pizzojen kokoon. */
+  tornirivi.style.gridTemplateColumns = RYHMAT.map(function (g) {
+    return 'minmax(0,' + g.length + 'fr)';
+  }).join(' ');
+  RYHMAT.forEach(function (ryhma) {
     var r = e('div', 'parit__ryhma');
+    r.style.gridTemplateColumns = 'repeat(' + ryhma.length + ',minmax(0,1fr))';
     ryhma.forEach(function (i) {
       var sarake = e('div', 'parit__sarake');
       var pino = e('div', 'parit__torni');

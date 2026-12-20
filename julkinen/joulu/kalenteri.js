@@ -7045,9 +7045,11 @@ function koeAjo() {
               'luukku ' + paiva + ': «Jatka tarinaa» näkyy ennen yhtäkään paria');
         vaite(pareja() === 0,
               'luukku ' + paiva + ': pareja on ruudulla ennen kuin lapsi teki yhtäkään');
+        /* ⛔ Ei pinoa viimeiselle täytteelle (Marko 20.12.: «Pitäiskö tuo
+           kala ottaa kokonaan pois hämäämästä…»): se jäisi aina tyhjäksi. */
         vaite(v20.querySelectorAll('.parit__ryhma').length === 5
-              && v20.querySelectorAll('.parit__torni').length === t20.length,
-              'luukku ' + paiva + ': pinoja ei ole täytettä kohden viidessä parissa ('
+              && v20.querySelectorAll('.parit__torni').length === t20.length - 1,
+              'luukku ' + paiva + ': pinoja ei ole yhtä vähemmän kuin täytteitä viidessä ryhmässä ('
               + v20.querySelectorAll('.parit__torni').length + ' pinoa, '
               + v20.querySelectorAll('.parit__ryhma').length + ' paria)');
         /* ⛔ Marko 20.12.: ei täytteen nimiä pinojen alle eikä parin summaa
@@ -7060,6 +7062,18 @@ function koeAjo() {
               'luukku ' + paiva + ': kokonaismäärä ei näy alussa nollana');
         vaite(!!syote20 && !!vastaa20 && !!v20.querySelector('.parit__lause'),
               'luukku ' + paiva + ': kysymys «Montako erilaista…» vastauskenttineen puuttuu');
+        var viim20 = window.TARINA.taytteet[window.TARINA.taytteet.length - 1].kuva;
+        vaite(!Array.prototype.some.call(v20.querySelectorAll('.parit__merkki'), function (x) {
+                return (x.getAttribute('src') || '').indexOf(viim20) >= 0;
+              }),
+              'luukku ' + paiva + ': viimeisellä täytteellä on yhä oma, aina tyhjä pino (Marko 20.12.)');
+        /* Yksinäinen pino ei vie parin leveyttä: tila menee pizzoille. */
+        var ryh20 = v20.querySelectorAll('.parit__ryhma');
+        var lev20 = [ryh20[0].getBoundingClientRect().width,
+                     ryh20[ryh20.length - 1].getBoundingClientRect().width];
+        vaite(lev20[1] < 0.7 * lev20[0],
+              'luukku ' + paiva + ': yksinäinen pino vie parin leveyden ('
+              + Math.round(lev20[1]) + ' px vs. ' + Math.round(lev20[0]) + ' px)');
         /* Pinon korkeus on varattu alusta asti: kysymys ei hypi alaspäin. */
         var pr20 = v20.querySelector('.parit__torni').getBoundingClientRect();
         vaite(pr20.height >= 3.5 * pr20.width,
@@ -7092,7 +7106,7 @@ function koeAjo() {
               k20[i20].click();
             }
           }
-          vaite(luvut20(koe20) === '9 1 8 2 7 3 6 4 5 0',
+          vaite(luvut20(koe20) === '9 1 8 2 7 3 6 4 5',
                 'luukku ' + paiva + ': kaikkien 45 pizzan pinot ovat väärin pareittain: ' + luvut20(koe20));
           vaite(((koe20.querySelector('.parit__laskuri') || {}).textContent || '').indexOf('45') >= 0,
                 'luukku ' + paiva + ': kokonaismäärä ei näytä 45:tä kaikkien pizzojen jälkeen');
@@ -7155,7 +7169,7 @@ function koeAjo() {
       else if (vaihe20 === 1) {
         vaite(pareja() === 1,
               'luukku ' + paiva + ': ensimmäinen pari ei ilmestynyt (' + pareja() + ')');
-        vaite(luvut20() === '1 0 0 0 0 0 0 0 0 0',
+        vaite(luvut20() === '1 0 0 0 0 0 0 0 0',
               'luukku ' + paiva + ': oliivi–tomaatti ei mennyt oliivipinoon: ' + luvut20());
         vaite(!!jatka20(),
               'luukku ' + paiva + ': «Jatka tarinaa» ei ilmesty ensimmäisen parin jälkeen');
@@ -7241,7 +7255,7 @@ function koeAjo() {
       else if (vaihe20 === 3) {
         vaite(pareja() === 2,
               'luukku ' + paiva + ': toinen pari ei ilmestynyt (' + pareja() + ')');
-        vaite(luvut20() === '1 1 0 0 0 0 0 0 0 0',
+        vaite(luvut20() === '1 1 0 0 0 0 0 0 0',
               'luukku ' + paiva + ': kala–kinkku ei mennyt kinkkupinoon oliivin viereen: ' + luvut20());
         /* Parit vierekkäin: oliivin pinon vieressä on kinkun pino. */
         var r20 = v20.querySelector('.parit__ryhma');

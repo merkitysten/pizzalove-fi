@@ -1373,6 +1373,8 @@ body{
 .parit{margin-top:10px;position:relative}
 .parit__laskuri{margin:0 0 6px;text-align:center;font-weight:800;font-size:15px;
   color:var(--musta)}
+/* Sarakkeet tulevat JS:sta pinojen määrän mukaan (2fr parille, 1fr
+   yksinäiselle); nämä ovat varalla. */
 .parit__tornit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .parit__ryhma{display:grid;grid-template-columns:1fr 1fr;gap:1px;
   background:#f7efe2;border-radius:10px;padding:6px 1px 5px}

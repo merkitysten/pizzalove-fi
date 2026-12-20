@@ -2523,6 +2523,16 @@ MUTAATIOT = [
      'tehtavat.js',
      "    for (var i = 0; i < (N - 2) / 2; i++) r.push([i, N - 2 - i]);",
      "    for (var i = 0; i < (N - 2) / 2; i++) r.push([N - 2 - i, i]);"),
+    # Marko 20.12.: «Pitäiskö tuo kala ottaa kokonaan pois hämäämästä tuosta
+    # rivistä, koska siihen ei tule mitään.»
+    ('PINOT20: aina tyhja kalapino palaa',
+     'tehtavat.js',
+     "    if (N % 2 === 0) r.push([(N - 2) / 2]);",
+     "    if (N % 2 === 0) r.push([(N - 2) / 2, N - 1]);"),
+    ('PINOT20: yksinainen pino vie parin leveyden',
+     'tehtavat.js',
+     "    return 'minmax(0,' + g.length + 'fr)';",
+     "    return 'minmax(0,2fr)';"),
     ('PINOT20: taytteen nimi pinon alle',
      'tehtavat.js',
      "      sarake.appendChild(luku);\n",
