@@ -1365,12 +1365,55 @@ body{
 .odottaja:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
 .odottajat .odottaja .pohja--mini{width:58px}
 
-/* ---------- luukku 17: kahden tayteen parit ---------- */
-/* ⚠️ Vain tehdyt parit, ei tyhjiä paikkoja: tyhjät paikat kertoisivat
-   luvun, jonka luukku 18 paljastaa. */
-.parit{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:10px}
-.parit .pohja--mini{width:52px}
-.parit:empty{margin:0}
+/* ---------- luukku 20: kahden tayteen parit, pinoissa ---------- */
+/* Marko 20.12.2026: pizza menee sen täytteen pinoon, joka on rivissä
+   ensin, ja parit ovat vierekkäin (9 | 1, 8 | 2 …). ⚠️ Vain tehdyt
+   pizzat, ei tyhjiä paikkoja: tyhjät paikat kertoisivat vastauksen.
+   ⛔ Ei täytteen nimeä eikä parin summaa (Marko 20.12.). */
+.parit{margin-top:10px}
+.parit__laskuri{margin:0 0 6px;text-align:center;font-weight:800;font-size:15px;
+  color:var(--musta)}
+.parit__tornit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.parit__ryhma{display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  background:#f7efe2;border-radius:10px;padding:6px 2px 5px}
+.parit__sarake{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+/* ⚠️ PINON KORKEUS ON VARATTU YHDEKSÄLLE PIZZALLE alusta asti, jotta
+   kysymys ja Jatka eivät hypi alaspäin jokaisen pizzan myötä. Varaus ei
+   kerro mitään: se on yhtä korkea jokaisessa pinossa. Kerroin
+   1 + 8 × 0,38 = 4,04, kun pizzasta näkyy 38 % seuraavan alta. */
+.parit__torni{width:100%;max-width:34px;aspect-ratio:1/4.04;
+  display:flex;flex-direction:column-reverse;align-items:center}
+.parit .parit__torni .pohja--mini{width:100%;flex:0 0 auto;
+  box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.parit .parit__torni .pohja--mini:not(:first-child){margin-bottom:-62%}
+.parit .parit__merkki{width:20px;height:20px;margin-top:3px}
+.parit__luku{font-weight:800;font-size:15px;line-height:1.1;color:var(--musta)}
+.pohja--uusi{animation:pariUusi .45s ease-out}
+.pohja--loytyi{animation:pariLoytyi .9s ease-out}
+/* ⚠️ EI SUURENNOSTA: pino on kapea, ja suurennettu pizza ylitti kortin
+   reunan (📐 P76-väite, 390 px). Rengas on varjo, joka ei vie tilaa. */
+@keyframes pariUusi{from{transform:translateY(-14px);opacity:.2}}
+@keyframes pariLoytyi{30%{box-shadow:0 0 0 3px var(--oranssi)}}
+@media (prefers-reduced-motion: reduce){
+  .pohja--uusi,.pohja--loytyi{animation:none}
+}
+.parit__kysymys{margin-top:12px;text-align:center}
+.parit__lause{display:block;font-weight:700;font-size:15px;line-height:1.35;
+  margin-bottom:8px}
+.parit__vastausrivi{display:flex;gap:8px;justify-content:center;align-items:center}
+/* 16 px: pienempi fontti saa iPhonen zoomaamaan sivua kenttään. */
+.parit__syote{width:4.2em;min-height:46px;font:inherit;font-size:20px;font-weight:800;
+  text-align:center;border:2px solid #e6ded2;border-radius:11px;background:#fff;
+  color:var(--musta)}
+.parit__syote:focus-visible{outline:3px solid var(--oranssi);outline-offset:2px}
+.parit__syote:disabled{background:#f7efe2;opacity:1}
+.parit__vastaa{min-height:46px}
+/* Repliikki vieritetään näkyviin; ruututilan alapalkki (92 px) on samassa
+   vierityslaatikossa (vrt. luukku 21). */
+.arkki--ruudut .parit__kysymys + .palaute,
+.arkki--ruudut .parit + .palaute,
+.arkki--ruudut .parit ~ .vuoro__apu{scroll-margin-bottom:100px}
+.vuoro__tuotos .parit__torni{max-width:26px}
 
 /* ---------- luukku 20: kolme tilausta ---------- */
 .tilaus__kuka,.laatikko10__toive{margin:0 0 9px;font-weight:800;font-size:15.5px;line-height:1.4}

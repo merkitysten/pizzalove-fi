@@ -1156,6 +1156,74 @@
    "fi": "Kokeile, montako erilaista kahden täytteen pizzaa saat. Samaa paria ei saa tehdä kahdesti.",
    "en": ""
   },
+  "luukut.20.0.sanat.tehty": {
+   "fi": "Pizzoja tehty: {N}",
+   "en": ""
+  },
+  "luukut.20.0.sanat.torni": {
+   "fi": "{TAYTE}pizzoja: {N}",
+   "en": ""
+  },
+  "luukut.20.0.sanat.kysymys": {
+   "fi": "Montako erilaista kahden täytteen pizzaa voi tehdä?",
+   "en": ""
+  },
+  "luukut.20.0.sanat.vastaa": {
+   "fi": "Vastaa",
+   "en": ""
+  },
+  "luukut.20.0.sanat.jatka": {
+   "fi": "Jatka tarinaa",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.ensin": {
+   "fi": "Valitse kaksi erilaista täytettä.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.toinen": {
+   "fi": "Valitse toinen täyte.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.uusi": {
+   "fi": "Uusi pari valmis. Kokeile seuraavaa.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.jo": {
+   "fi": "Tämä pari on jo tehty. Kokeile toista.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.tyhja": {
+   "fi": "Kirjoita vastaukseksi luku.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.vahan": {
+   "fi": "Olet jo tehnyt {N} erilaista pizzaa.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.toisin": {
+   "fi": "Poksi sai eri luvun. Tee lisää pizzoja ja katso, miten pinot kasvavat.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.oikein": {
+   "fi": "Poksi laski saman: erilaisia pizzoja on {N}.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.kaikki": {
+   "fi": "Uusia pareja ei enää löydy. Erilaisia pizzoja on {N}.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.teko": {
+   "fi": "Kokeilit erilaisia pareja.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.tekoLaskettu": {
+   "fi": "Selvitit, että erilaisia kahden täytteen pizzoja on 45.",
+   "en": ""
+  },
+  "luukut.20.0.vastaukset.tekoKaikki": {
+   "fi": "Teit kaikki 45 erilaista kahden täytteen pizzaa.",
+   "en": ""
+  },
   "luukut.20.0.kuittaus": {
    "fi": "Kokeilit, millaisia kahden täytteen pizzoja syntyy.",
    "en": ""

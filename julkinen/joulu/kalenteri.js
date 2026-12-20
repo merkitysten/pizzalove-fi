@@ -5420,6 +5420,9 @@ function koeAjo() {
          («9 + 1 + 5 = 15»). Ennen sita tassa oli `.pohja--sydan`
          (Pahvin toive, odottaa nyt luukkua). */
       19: '.arvopizzat',    // kolme yhta arvokasta pizzaa
+      /* Marko 20.12.: luukun 20 tuotos on pinot, joista lapsi luki
+         (tai laski) erilaisten pizzojen maaran. */
+      20: '.parit__tornit', // pizzat taytteittain pinoissa
       /* P135: luukun 21 tuotos on mittari, jonka viivan lapsi siirsi
          miinus kymmeneen. b-osa alkaa juuri siita. */
       21: '.lampo__mittari' // lapsen lukema mittarissa
@@ -7002,50 +7005,142 @@ function koeAjo() {
         tehty = false;
       }
     }
-    else if (sisus.querySelector('.parit')) {
-      /* Luukku 17: kaksi täytettä, monta pizzaa.
+    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .parit__tornit')) {
+      /* Luukku 20: kaksi täytettä, monta pizzaa — pinoissa (Marko 20.12.2026).
 
          ⚠️ OMA HAARA ENNEN TÄYTEHAAROJA. Täällä on `.tayte`-nappeja
          muttei pohjaa, jolle niitä napautetaan — yleinen toivepizzahaara
          napauttaisi oliivia eikä mikään kaatuisi.
-         ⚠️ TÄMÄN LUUKUN VÄITE ON SE, MITÄ RUUDULLA EI OLE: vastaus (45)
-         tulee vasta luukussa 18, joten vuoro ei saa kertoa lukua eikä
-         pitää laskuria. */
-      var paritLaatikko = sisus.querySelector('.parit');
-      var pareja = function () { return paritLaatikko.querySelectorAll('.pohja').length; };
-      var jatka17 = uudet('.vuoro button').filter(function (b) {
-        return b.textContent.indexOf('Jatka tarinaa') >= 0;
-      })[0];
-      var vaihe17 = nyky.paritVaihe || 0;
+         ⚠️ `:not(.vuoro--tehty)`: pinot jäävät kuittaukseen (P77), joten
+         pelkkä `.parit` osuisi vielä kuittauksessakin.
+         ⚠️ KAKSI MAALIA: oikea vastaus kysymykseen TAI kaikki 45 pizzaa.
+         Kävely vie vuoron vastauksella; kaikkien pizzojen tie ajetaan
+         heti alussa omaan, näkymättömään paikkaansa, jotta molemmat tulevat
+         mitatuiksi jokaisella kävelyllä. */
+      var v20 = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+      var paritLaatikko = v20.querySelector('.parit');
+      var pareja = function () { return paritLaatikko.querySelectorAll('.parit__torni .pohja').length; };
+      var t20 = Array.prototype.slice.call(v20.querySelectorAll('.taytteet .tayte'));
+      var jatka20 = function () {
+        return Array.prototype.slice.call(v20.querySelectorAll('.vuoro__apu button')).filter(function (b) {
+          return b.textContent.indexOf('Jatka tarinaa') >= 0 && b.offsetParent !== null;
+        })[0];
+      };
+      var pal20 = function () { return v20.querySelector('.palaute'); };
+      var syote20 = v20.querySelector('.parit__syote');
+      var vastaa20 = v20.querySelector('.parit__vastaa');
+      var luvut20 = function (x) {
+        return Array.prototype.slice.call((x || v20).querySelectorAll('.parit__luku'))
+          .map(function (l) { return l.textContent; }).join(' ');
+      };
+      var vaihe20 = nyky.paritVaihe || 0;
 
-      if (vaihe17 === 0) {
+      if (vaihe20 === 0) {
         paritMitattu = true;
-        /* ⚠️ ARVO EI SAA NÄKYÄ (P2): luukku 17 ei ole laskuluukku, ja
-           täällä täytteet ovat erilaisia eivätkä eriarvoisia. */
-        vaite(sisus.querySelectorAll('.tayte .tayte__arvo').length === 0,
+        /* ⚠️ ARVO EI SAA NÄKYÄ (P2): täytteet ovat täällä erilaisia eivätkä
+           eriarvoisia. */
+        vaite(v20.querySelectorAll('.tayte .tayte__arvo').length === 0,
               'luukku ' + paiva + ': täytteissä näkyy arvo, vaikka tämä ei ole laskuluukku');
-        vaite(!jatka17,
+        vaite(!jatka20(),
               'luukku ' + paiva + ': «Jatka tarinaa» näkyy ennen yhtäkään paria');
         vaite(pareja() === 0,
               'luukku ' + paiva + ': pareja on ruudulla ennen kuin lapsi teki yhtäkään');
+        vaite(v20.querySelectorAll('.parit__ryhma').length === 5
+              && v20.querySelectorAll('.parit__torni').length === t20.length,
+              'luukku ' + paiva + ': pinoja ei ole täytettä kohden viidessä parissa ('
+              + v20.querySelectorAll('.parit__torni').length + ' pinoa, '
+              + v20.querySelectorAll('.parit__ryhma').length + ' paria)');
+        /* ⛔ Marko 20.12.: ei täytteen nimiä pinojen alle eikä parin summaa
+           («sen lapsi saa itse oivaltaa»). Pinojen tekstissä on vain lukuja. */
+        var tornit20 = v20.querySelector('.parit__tornit').innerText || '';
+        vaite(!/[a-zåäö=+]/i.test(tornit20),
+              'luukku ' + paiva + ': pinojen alla on muuta kuin lukuja: «'
+              + tornit20.replace(/\s+/g, ' ') + '» (Marko 20.12.)');
+        vaite(/\b0\b/.test((v20.querySelector('.parit__laskuri') || {}).textContent || ''),
+              'luukku ' + paiva + ': kokonaismäärä ei näy alussa nollana');
+        vaite(!!syote20 && !!vastaa20 && !!v20.querySelector('.parit__lause'),
+              'luukku ' + paiva + ': kysymys «Montako erilaista…» vastauskenttineen puuttuu');
+        /* Pinon korkeus on varattu alusta asti: kysymys ei hypi alaspäin. */
+        var pr20 = v20.querySelector('.parit__torni').getBoundingClientRect();
+        vaite(pr20.height >= 3.5 * pr20.width,
+              'luukku ' + paiva + ': pinolle ei ole varattu korkeutta ('
+              + Math.round(pr20.width) + ' × ' + Math.round(pr20.height) + ' px)');
+
+        /* KAIKKIEN PIZZOJEN TIE, omassa paikassaan. */
+        var o20 = null;
+        ((window.TARINA && window.TARINA.luukut) || []).forEach(function (l) {
+          ((l && l.osat) || []).forEach(function (x) {
+            if (x && (x.tehtava === 'parit' || x.laji === 'parit')) o20 = x;
+          });
+        });
+        vaite(!!o20, 'luukku ' + paiva + ': pari-tehtävän dataa ei löydy tarinasta');
+        if (o20) {
+          var koe20 = document.createElement('div');
+          /* ⚠️ KIINTEÄ JA PIILOSSA: tehtävä vierittää valmiin Jatkan
+             näkyviin, ja tavallisessa virrassa se vierittäisi koko sivun. */
+          koe20.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:10px;'
+            + 'overflow:hidden;opacity:0;pointer-events:none';
+          sisus.ownerDocument.body.appendChild(koe20);
+          var valmis20 = null;
+          window.TEHTAVAT.parit(koe20, o20, { paiva: 'koe' },
+                                function (t) { valmis20 = t; },
+                                { taytteet: window.TARINA.taytteet });
+          var k20 = Array.prototype.slice.call(koe20.querySelectorAll('.taytteet .tayte'));
+          for (var i20 = 0; i20 < k20.length; i20++) {
+            for (var j20 = i20 + 1; j20 < k20.length; j20++) {
+              k20[j20].click();
+              k20[i20].click();
+            }
+          }
+          vaite(luvut20(koe20) === '9 1 8 2 7 3 6 4 5 0',
+                'luukku ' + paiva + ': kaikkien 45 pizzan pinot ovat väärin pareittain: ' + luvut20(koe20));
+          vaite(((koe20.querySelector('.parit__laskuri') || {}).textContent || '').indexOf('45') >= 0,
+                'luukku ' + paiva + ': kokonaismäärä ei näytä 45:tä kaikkien pizzojen jälkeen');
+          var kp20 = koe20.querySelector('.palaute');
+          vaite(!!kp20 && kp20.classList.contains('palaute--iloinen') && kp20.textContent.indexOf('45') >= 0,
+                'luukku ' + paiva + ': kaikkien pizzojen jälkeen ei sanota, että niitä on 45: «'
+                + (kp20 || {}).textContent + '»');
+          vaite(!koe20.querySelector('.parit__kysymys'),
+                'luukku ' + paiva + ': kysymys jäi, vaikka kaikki 45 pizzaa on tehty');
+          vaite(k20.every(function (n) { return n.disabled; }),
+                'luukku ' + paiva + ': täytteitä voi yhä valita, kun kaikki pizzat on tehty');
+          /* 🔴 KEVEYS (Marko 20.12.: «kaatui, kun niitä pizzoja tein tosi
+             paljon»): 📐 ennen 32 täytepalaa pizzaa kohden, 1 440 kaikkiaan. */
+          var palat20 = koe20.querySelectorAll('.parit__torni .pohja__tayte').length;
+          vaite(palat20 <= 45 * 6,
+                'luukku ' + paiva + ': pinojen pizzoissa on ' + palat20
+                + ' täytepalaa (enintään 270)');
+          var kj20 = Array.prototype.slice.call(koe20.querySelectorAll('.vuoro__apu button'))
+            .filter(function (b) { return b.style.display !== 'none'; })[0];
+          if (kj20) kj20.click();
+          vaite(!!kj20 && valmis20 === (o20.vastaukset || {}).tekoKaikki,
+                'luukku ' + paiva + ': kaikkien pizzojen jälkeen Jatka ei vie maaliin oikealla kuittauksella ('
+                + valmis20 + ')');
+          koe20.remove();
+        }
+
         nyky.paritVaihe = 1;
-        taytteet[0].click();
-        taytteet[1].click();
+        t20[0].click();
+        t20[1].click();
         tehty = true;
       }
-      else if (vaihe17 === 1) {
+      else if (vaihe20 === 1) {
         vaite(pareja() === 1,
               'luukku ' + paiva + ': ensimmäinen pari ei ilmestynyt (' + pareja() + ')');
-        vaite(!!jatka17,
+        vaite(luvut20() === '1 0 0 0 0 0 0 0 0 0',
+              'luukku ' + paiva + ': oliivi–tomaatti ei mennyt oliivipinoon: ' + luvut20());
+        vaite(!!jatka20(),
               'luukku ' + paiva + ': «Jatka tarinaa» ei ilmesty ensimmäisen parin jälkeen');
+        vaite(/\b1\b/.test(v20.querySelector('.parit__laskuri').textContent),
+              'luukku ' + paiva + ': kokonaismäärä ei kasvanut ensimmäisestä pizzasta');
         nyky.paritVaihe = 2;
-        /* Sama pari uudelleen: toisto on havainto, ei virhe. */
-        taytteet[0].click();
-        taytteet[1].click();
+        /* Sama pari toisin päin: toisto on havainto, ei virhe. */
+        t20[1].click();
+        t20[0].click();
         tehty = true;
       }
-      else if (vaihe17 === 2) {
-        var palP = sisus.querySelector('.palaute');
+      else if (vaihe20 === 2) {
+        var palP = pal20();
         vaite(pareja() === 1,
               'luukku ' + paiva + ': sama pari kelpasi toiseen kertaan (' + pareja() + ')');
         vaite(palP && palP.textContent.length > 3,
@@ -7053,19 +7148,83 @@ function koeAjo() {
         vaite(!palP || palP.textContent.toLowerCase().indexOf('väärin') < 0,
               'luukku ' + paiva + ': jo tehdystä parista sanotaan «väärin»: '
               + (palP || {}).textContent);
+        vaite(!!paritLaatikko.querySelector('.parit__torni .pohja--loytyi'),
+              'luukku ' + paiva + ': jo tehty pizza ei näytä, missä se on');
+        vaite(!!palP && !!palP.previousElementSibling
+              && palP.previousElementSibling.classList.contains('taytteet'),
+              'luukku ' + paiva + ': palaute ei ole täytteiden alla, kun lapsi tekee pizzoja');
         nyky.paritVaihe = 3;
-        taytteet[0].click();
-        taytteet[2].click();
+        /* Kala ensin: pizza menee silti kinkkupinoon, koska kinkku on
+           rivissä ennen kalaa. */
+        t20[9].click();
+        t20[8].click();
         tehty = true;
       }
-      else {
+      else if (vaihe20 === 3) {
         vaite(pareja() === 2,
               'luukku ' + paiva + ': toinen pari ei ilmestynyt (' + pareja() + ')');
-        /* ⚠️ Vastaus on luukussa 18, ei täällä. */
-        var teksti17 = ((sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '')
-          .toLowerCase();
-        vaite(teksti17.indexOf('45') < 0 && teksti17.indexOf('neljäkymmentäviisi') < 0,
-              'luukku ' + paiva + ': vuoro kertoo vastauksen, joka kuuluu luukkuun 18');
+        vaite(luvut20() === '1 1 0 0 0 0 0 0 0 0',
+              'luukku ' + paiva + ': kala–kinkku ei mennyt kinkkupinoon oliivin viereen: ' + luvut20());
+        /* Parit vierekkäin: oliivin pinon vieressä on kinkun pino. */
+        var r20 = v20.querySelector('.parit__ryhma');
+        var kuvat20 = Array.prototype.slice.call(r20.querySelectorAll('.parit__merkki'))
+          .map(function (x) { return x.getAttribute('src') || ''; });
+        vaite(kuvat20.length === 2
+              && kuvat20[0].indexOf(window.TARINA.taytteet[0].kuva) >= 0
+              && kuvat20[1].indexOf(window.TARINA.taytteet[8].kuva) >= 0,
+              'luukku ' + paiva + ': ensimmäisessä parissa eivät ole oliivi ja kinkku: ' + kuvat20.join(', '));
+        /* ⚠️ Vastausta ei näy ennen kuin lapsi selvittää sen. */
+        var teksti20 = (v20.innerText || '').toLowerCase();
+        vaite(teksti20.indexOf('45') < 0 && teksti20.indexOf('neljäkymmentäviisi') < 0,
+              'luukku ' + paiva + ': vuoro kertoo vastauksen ennen kuin lapsi selvitti sen');
+
+        /* Vastaukset, joista yksikään ei sano «väärin». */
+        syote20.value = '';
+        vastaa20.click();
+        var tyhja20 = pal20().textContent;
+        syote20.value = '1';
+        vastaa20.click();
+        var vahan20 = pal20().textContent;
+        syote20.value = '40';
+        vastaa20.click();
+        var toisin20 = pal20().textContent;
+        [tyhja20, vahan20, toisin20].forEach(function (x) {
+          vaite(x.length > 3 && x.toLowerCase().indexOf('väärin') < 0 && x.indexOf('45') < 0,
+                'luukku ' + paiva + ': vastaukseen ei sanota mitään, sanotaan «väärin» tai kerrotaan 45: «' + x + '»');
+        });
+        vaite(vahan20.indexOf('2') >= 0,
+              'luukku ' + paiva + ': liian pieneen lukuun ei kerrota, montako pizzaa lapsi on jo tehnyt: «'
+              + vahan20 + '»');
+        vaite(tyhja20 !== vahan20 && vahan20 !== toisin20,
+              'luukku ' + paiva + ': eri vastauksiin sanotaan sama lause');
+        vaite(pal20().previousElementSibling
+              && pal20().previousElementSibling.classList.contains('parit__kysymys'),
+              'luukku ' + paiva + ': Poksin vastaus ei ole kysymyksen alla');
+        vaite(!syote20.disabled && t20.every(function (n) { return !n.disabled; }),
+              'luukku ' + paiva + ': väärä luku lukitsi tehtävän');
+
+        /* Oikea vastaus Enterillä. */
+        syote20.value = '45';
+        syote20.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        var ok20 = pal20();
+        vaite(ok20.classList.contains('palaute--iloinen') && ok20.textContent.indexOf('45') >= 0,
+              'luukku ' + paiva + ': oikeaan vastaukseen ei sanota, että pizzoja on 45: «'
+              + ok20.textContent + '»');
+        vaite(syote20.disabled && vastaa20.disabled && t20.every(function (n) { return n.disabled; }),
+              'luukku ' + paiva + ': oikean vastauksen jälkeen tehtävää voi yhä muuttaa');
+        vaite(!!jatka20(),
+              'luukku ' + paiva + ': oikean vastauksen jälkeen ei ole Jatkaa');
+        var ala20 = sisus.ownerDocument.querySelector('.arkki--ruudut .kehysala');
+        if (ruudut && ala20 && ala20.getBoundingClientRect().height) {
+          var at20 = ala20.getBoundingClientRect().top;
+          [['Poksin vastaus', ok20], ['Jatka', jatka20()]].forEach(function (x) {
+            var b20 = x[1].getBoundingClientRect();
+            vaite(b20.bottom <= at20 + 1 && b20.top >= 0,
+                  'luukku ' + paiva + ': ' + x[0] + ' jäi piiloon oikean vastauksen jälkeen ('
+                  + Math.round(b20.top) + '–' + Math.round(b20.bottom) + ' px, palkki alkaa '
+                  + Math.round(at20) + ' px)');
+          });
+        }
         /* P134: luukun oma ohjeääni (nauha 101). Ruututilassa soitettu ohje
            jää osion `ohjeNimi`-kenttään, kuten luukussa 15 (P124). */
         if (ruudut && ruudut.osiot && ruudut.osiot.tehtava) {
@@ -7073,7 +7232,13 @@ function koeAjo() {
                 'luukku ' + paiva + ': parien ohjeääni ei soinut ('
                 + ruudut.osiot.tehtava.ohjeNimi + ', P134)');
         }
-        if (jatka17) jatka17.click();
+        nyky.paritVaihe = 4;
+        tehty = true;
+      }
+      else {
+        var j20 = jatka20();
+        vaite(!!j20, 'luukku ' + paiva + ': Jatka katosi ennen kuin sitä painettiin');
+        if (j20) j20.click();
         tehty = true;
       }
     }

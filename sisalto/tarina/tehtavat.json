@@ -1210,11 +1210,27 @@
       {
         "laji": "parit",
         "ohje": "Kokeile, montako erilaista kahden täytteen pizzaa saat. Samaa paria ei saa tehdä kahdesti.",
-        "ohjeEnsin": "Valitse kaksi erilaista täytettä.",
-        "ohjeToinen": "Valitse toinen täyte.",
-        "uusi": "Uusi pari valmis. Kokeile seuraavaa.",
-        "jo": "Tämä pari on jo tehty. Kokeile toista.",
-        "teko": "Kokeilit erilaisia pareja.",
+        "sanat": {
+          "tehty": "Pizzoja tehty: {N}",
+          "torni": "{TAYTE}pizzoja: {N}",
+          "kysymys": "Montako erilaista kahden täytteen pizzaa voi tehdä?",
+          "vastaa": "Vastaa",
+          "jatka": "Jatka tarinaa"
+        },
+        "vastaukset": {
+          "ensin": "Valitse kaksi erilaista täytettä.",
+          "toinen": "Valitse toinen täyte.",
+          "uusi": "Uusi pari valmis. Kokeile seuraavaa.",
+          "jo": "Tämä pari on jo tehty. Kokeile toista.",
+          "tyhja": "Kirjoita vastaukseksi luku.",
+          "vahan": "Olet jo tehnyt {N} erilaista pizzaa.",
+          "toisin": "Poksi sai eri luvun. Tee lisää pizzoja ja katso, miten pinot kasvavat.",
+          "oikein": "Poksi laski saman: erilaisia pizzoja on {N}.",
+          "kaikki": "Uusia pareja ei enää löydy. Erilaisia pizzoja on {N}.",
+          "teko": "Kokeilit erilaisia pareja.",
+          "tekoLaskettu": "Selvitit, että erilaisia kahden täytteen pizzoja on 45.",
+          "tekoKaikki": "Teit kaikki 45 erilaista kahden täytteen pizzaa."
+        },
         "kuittaus": "Kokeilit, millaisia kahden täytteen pizzoja syntyy.",
         "kuittausApu": "Poksi kokeili pareja."
       }

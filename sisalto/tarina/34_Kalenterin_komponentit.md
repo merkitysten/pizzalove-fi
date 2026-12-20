@@ -54,14 +54,14 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
 | `14px` | 7 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
-| `15px` | 14 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
+| `15px` | 17 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
 | `16px` | 7 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
 | `17px` | 2 | `.tarina h3`, `.arvopizza__arvo` |
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |
-| `20px` | 1 | `.ohjelmointi__poista` |
+| `20px` | 2 | `.parit__syote`, `.ohjelmointi__poista` |
 | `22px` | 1 | `.opastus h2` |
 | `24px` | 2 | `.lasku10__rivi`, `.luku10` |
 | `26px` | 1 | `.tulostusnakyma__sulje` |
