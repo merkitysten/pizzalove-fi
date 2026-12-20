@@ -1001,8 +1001,28 @@ def osa1():
     # ja 1.12.2026 kolme Markon korjausta oli jaanyt VAIN siihen: kuka
     # tahansa, joka ajaa generaattorin, olisi kumonnut ne — ja generaattori
     # olisi kertonut onnistuneensa. Kumottu ei nay missaan.
+    # ⚠️ VERTAILU EI SAA KOSKEA KUVIIN (Marko 20.12.2026: «Korjaa se»).
+    # Ennen tätä jokainen koeajo pakkasi uudelleen kuvat, joiden lähde-PNG
+    # oli uudempi kuin webp, ja ne näkyivät gitissä muuttuneina, vaikka kuva
+    # oli sama. Kuvakansion koko ja aika ennen ja jälkeen.
+    def _kuvatila():
+        kk = os.path.join(SIVU, 'kuvat')
+        t = {}
+        for n in os.listdir(kk):
+            st = os.stat(os.path.join(kk, n))
+            t[n] = (st.st_size, st.st_mtime_ns)
+        return t
+    _ennen = _kuvatila()
     vert = subprocess.run([sys.executable, os.path.join(TANNE, 'tarina.py'),
                            '--vertaa'], capture_output=True, text=True)
+    _jalkeen = _kuvatila()
+    _muuttui = sorted(n for n in set(_ennen) | set(_jalkeen) if _ennen.get(n) != _jalkeen.get(n))
+    if _muuttui:
+        virheet.append('tarina.py --vertaa kirjoitti kuvia, vaikka vertailu ei saa koskea '
+                       'niihin (Marko 20.12.2026): ' + ', '.join(_muuttui))
+    for _r in vert.stdout.splitlines():
+        if _r.startswith('🟡'):
+            print('   ' + _r)
     # ⚠️ PALUUARVO 1 TARKOITTI KAHTA ERI ASIAA (korjattu 4.12.2026).
     # `tarina.py --vertaa` palauttaa 1 myos puuttuvista kuvista, joten
     # yhdeksan P47-kuvan puute raportoitiin vaarana syyna: «tarina.js ja

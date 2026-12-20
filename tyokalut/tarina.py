@@ -29,6 +29,7 @@ Ajo:
     python3 tyokalut/tarina.py                 tarkista + rakenna
     python3 tyokalut/tarina.py --vain-tarkista ei kirjoita mitaan
     python3 tyokalut/tarina.py --vertaa        vastaako tarina.js kasikirjoitusta
+                                               (ei kirjoita mitään, ei kuviakaan)
     python3 tyokalut/tarina.py --itsetesti      kuvan_tila, 8 vaitetta
     python3 tyokalut/tarina.py --pakota        muunna kuvat uudelleen
 """
@@ -306,6 +307,30 @@ def kuvan_tila(sisaan, ulos, pakota):
     return 'muunna'
 
 
+# ⚠️ VERTAILU EI KIRJOITA KUVIA (Marko 20.12.2026: «Korjaa se»).
+#    `joulukoe.py` ajaa `--vertaa`n joka ajolla, ja ennen tätä se muunsi
+#    kuvat ennen vertailua aina, kun lähde-PNG oli uudempi kuin repon
+#    webp. 📐 20.12.2026: `door_19_jalkeen.png` ja `door_21.png`
+#    tallentuivat klo 10.01, kaksi tuntia kuvasession commitin jälkeen,
+#    joten JOKAINEN koeajo pakkasi ne uudelleen — sama kuva, eri tavut —
+#    ja ne näkyivät gitissä muuttuneina. Toinen sessio commitoi yhden
+#    turhan uudelleenpakkauksen (042ca46). Vertailussa kuva vain kirjataan
+#    odottavaksi; muunnos kuuluu varsinaiselle ajolle.
+#    ⛔ ÄLÄ KUTSU cwebp:tä SUORAAN: `cwebp()` on ainoa kirjoituspaikka, ja
+#    itsetesti laskee sen lähdekoodista.
+KUIVA = False
+ODOTTAA = []
+
+
+def cwebp(aja):
+    """Ainoa paikka, jossa kuva kirjoitetaan. Vertailussa (`KUIVA`) vain
+    kirjataan, mikä kuva muunnettaisiin."""
+    if KUIVA:
+        ODOTTAA.append(os.path.basename(aja[aja.index('-o') + 1]))
+        return
+    subprocess.run(aja, check=True)
+
+
 def muunna(sisaan, ulos, leveys, pakota):
     """Palauttaa True jos muunnettiin, False jos oli jo ajan tasalla."""
     if os.path.isfile(ulos) and not pakota:
@@ -313,7 +338,7 @@ def muunna(sisaan, ulos, leveys, pakota):
             return False
     aja = ['cwebp', '-quiet', '-q', str(LAATU),
            '-resize', str(leveys), '0', sisaan, '-o', ulos]
-    subprocess.run(aja, check=True)
+    cwebp(aja)
     return True
 
 
@@ -354,7 +379,7 @@ def taytekuvat(tehtavat, lahde, pakota):
         aja = ['cwebp', '-quiet', '-q', '90', '-exact',
                '-resize', str(asetus['leveys']), '0', sisaan, '-o', ulos]
         try:
-            subprocess.run(aja, check=True)
+            cwebp(aja)
             kuvat[t['arvo']] = nimi
         except (OSError, subprocess.CalledProcessError) as e:
             virheet.append('tayte %d: cwebp epaonnistui: %s' % (t['arvo'], e))
@@ -396,7 +421,7 @@ def pohjakuvat(tehtavat, lahde, pakota):
         aja = ['cwebp', '-quiet', '-q', '90', '-exact',
                '-resize', str(asetus['leveys']), '0', sisaan, '-o', ulos]
         try:
-            subprocess.run(aja, check=True)
+            cwebp(aja)
             kuvat[nimi] = kohde
         except (OSError, subprocess.CalledProcessError) as e:
             virheet.append('pohjakuva %s: cwebp epaonnistui: %s' % (nimi, e))
@@ -453,7 +478,7 @@ def lisakuvat(tehtavat, lahde, pakota):
             aja = ['cwebp', '-quiet', '-q', '90', '-exact',
                    '-resize', str(oma), '0', sisaan, '-o', ulos]
             try:
-                subprocess.run(aja, check=True)
+                cwebp(aja)
                 lohko[avain] = nimi
                 kuvat.append(nimi)
             except (OSError, subprocess.CalledProcessError) as e:
@@ -700,6 +725,39 @@ def itsetesti():
                        kuvan_tila(lahde, valmis, True) == 'muunna'))
         kokeet.append(('--pakota EI keksi lahdetta tyhjasta -> valmis',
                        kuvan_tila(None, valmis, True) == 'valmis'))
+    # Vertailu ei kirjoita kuvia (Marko 20.12.2026): vanhempi webp jää
+    # koskematta ja kirjataan odottavaksi. ⚠️ Lähde on tahallaan rikki:
+    # jos cwebp ajettaisiin, se kaatuisi, ja kaatuminen on hylkäys.
+    global KUIVA
+    with tempfile.TemporaryDirectory() as d:
+        lahde = os.path.join(d, 'door_99.png')
+        ulos = os.path.join(d, 'luukku-99.webp')
+        with open(lahde, 'wb') as f:
+            f.write(b'ei kuva')
+        with open(ulos, 'wb') as f:
+            f.write(b'vanha')
+        os.utime(ulos, (0, 0))
+        oli, KUIVA = KUIVA, True
+        del ODOTTAA[:]
+        try:
+            muunna(lahde, ulos, 100, False)
+            kaatui = False
+        except Exception:
+            kaatui = True
+        finally:
+            KUIVA = oli
+        with open(ulos, 'rb') as f:
+            ennallaan = f.read() == b'vanha' and os.path.getmtime(ulos) == 0
+        kokeet.append(('vertailu ei kirjoita kuvaa', not kaatui and ennallaan))
+        kokeet.append(('vertailu kirjaa odottavan kuvan', ODOTTAA == ['luukku-99.webp']))
+        del ODOTTAA[:]
+    with open(os.path.abspath(__file__), encoding='utf-8') as f:
+        oma = f.read()
+    kokeet.append(('kuva kirjoitetaan vain cwebp()-funktiossa',
+                   oma.count('subprocess' + '.run(') == 1))
+    _k = oma.find('KUIVA = ' + 'vain_vertaa')
+    kokeet.append(('--vertaa kytkee kuivan tilan ennen kuvia',
+                   _k != -1 and _k < oma.find('kuvat_kuntoon(paivat, tehtavat, ' + 'lahdekansio')))
     # Kyltin rivit: kokonaisuus ja jarjestys, ei pala kerrallaan.
     lause = '<p><strong>JOULUPIZZAA EI VOIDA VALMISTAA.</strong></p>'
     def R(*osat):
@@ -748,6 +806,8 @@ def main():
     if vain:
         return 0
 
+    global KUIVA
+    KUIVA = vain_vertaa
     lahdekansio = kuvahakemisto()
     if lahdekansio is None:
         print('⚠️  Kuvakansiota ei loytynyt. Etsitty:')
@@ -766,9 +826,14 @@ def main():
         print('🔴 ' + x)
     puuttuu = [p['paiva'] for p in paivat if p['paiva'] not in paivakuvat]
     print('Kuvat: %d vaihetta, %d paivakuvaa (+%d jalkeen-kuvaa), %d taytetta, '
-          '%d pizzapohjaa · %d muunnettu, %d ennallaan'
+          '%d pizzapohjaa · %d %s, %d ennallaan'
           % (len(vaihekuvat), len(paivakuvat), len(jalkeenkuvat), len(tkuvat),
-             len(pkuvat), tehty, ohi))
+             len(pkuvat), len(ODOTTAA) if KUIVA else tehty,
+             'odottaa muunnosta' if KUIVA else 'muunnettu', ohi))
+    if ODOTTAA:
+        print('🟡 Muunnosta odottaa (lähde uudempi kuin webp): %s — '
+              'vertailu ei kirjoita kuvia, varsinainen `tarina.py`-ajo muuntaa ne'
+              % ', '.join(ODOTTAA))
     if lkuvat:
         print('       lisatehtavien kuvat: %s' % ', '.join(lkuvat))
     if tvalmiina or pvalmiina:
