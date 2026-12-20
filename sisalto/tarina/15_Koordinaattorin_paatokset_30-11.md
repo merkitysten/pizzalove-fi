@@ -1720,6 +1720,10 @@ Grafiikka: mittarin runko on valmis: `julkinen/joulu/kuvat/luukku-21-mittari.web
 
 **Kannutehtävä** (3 dl ja 5 dl kannuilla 4 dl) siirtyy luukun 23 reseptiin, päätetään erikseen.
 
+## P136 (20.12.) Basson lyhdyn virallinen malli kuvissa (Marko)
+
+Kuvissa Basson lyhty piirretään aina kuten `julkinen/joulu/kuvat/lyhty-tehtava/lyhty-tehtava-palava.webp`: kultainen pyöreä lyhty, keskellä liekki, kehällä kymmenen kiveä myötäpäivään ylhäältä: musta, punainen, keltainen, sininen, oranssi, violetti, vihreä, ruskea, pinkki, turkoosi (täytteiden värit 1–10, luukku 1). Musta kivi on aidosti musta. Kuvia tilattaessa liitetään tämä lyhty mallikuvaksi. Pizzapöydissä jokaisessa pizzassa on eri täytepari.
+
 ## Odottaa Markon päätöstä
 
 - **Luukun 22 luvut** (ei kiireellinen).
