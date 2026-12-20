@@ -1722,7 +1722,7 @@ Grafiikka: mittarin runko on valmis: `julkinen/joulu/kuvat/luukku-21-mittari.web
 
 ## P136 (20.12.) Basson lyhdyn virallinen malli kuvissa (Marko)
 
-Kuvissa Basson lyhty piirretään aina kuten `julkinen/joulu/kuvat/lyhty-tehtava/lyhty-tehtava-palava.webp`: kultainen pyöreä lyhty, keskellä liekki, kehällä kymmenen kiveä myötäpäivään ylhäältä: musta, punainen, keltainen, sininen, oranssi, violetti, vihreä, ruskea, pinkki, turkoosi (täytteiden värit 1–10, luukku 1). Musta kivi on aidosti musta. Kuvia tilattaessa liitetään tämä lyhty mallikuvaksi. Pizzapöydissä jokaisessa pizzassa on eri täytepari.
+Kuvissa Basson lyhty piirretään aina kuten `julkinen/joulu/kuvat/lyhty-tehtava/lyhty-tehtava-palava.webp`: kultainen pyöreä lyhty, keskellä liekki, kehällä kymmenen kiveä myötäpäivään ylhäältä: musta, punainen, keltainen, sininen, oranssi, violetti, vihreä, ruskea, pinkki, turkoosi (täytteiden värit 1–10, luukku 1). Musta kivi on aidosti musta. Kuvia tilattaessa liitetään tämä lyhty mallikuvaksi. Pizzapöydissä jokaisessa pizzassa on eri täytepari. Poksin virallinen malli on `_tyotiedostot/referenssit/poksi_referenssisarja_v2.png` kalenterikansiossa: pystyssä seisova, lähes neliön muotoinen ja syvyyssuunnassa ohut pizzalaatikko (ei syvä kuutio eikä muuttolaatikko); takaa katsottuna pelkkä litteä neliö. Kuvien piirtotyyli pysyy kalenterin yksityiskohtaisena sarjakuvatyylinä (ei siistiä «pelityyliä», Marko 20.12.).
 
 ## Odottaa Markon päätöstä
 
