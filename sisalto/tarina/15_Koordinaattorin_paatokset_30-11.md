@@ -1726,6 +1726,8 @@ Kuvissa Basson lyhty piirretään aina kuten `julkinen/joulu/kuvat/lyhty-tehtava
 
 ## Odottaa Markon päätöstä
 
+- **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Ei vielä päätetty; älä toteuta ennen Markon päätöstä.
+
 - **Luukun 22 luvut** (ei kiireellinen).
 - Tietokonenäkymä (kuva pieni keskellä, reunat tyhjinä): ei kiireellinen, joulukuun aikana.
 
