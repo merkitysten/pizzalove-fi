@@ -201,14 +201,6 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
      jonka sieniä ei voi laskea — ja juuri se laskeminen on luukun tehtävä.
      Koon kaava on `luku`-tilan, koska määrä on täällä nimenomaan väite. */
   var kappale = tapa === 'kappale';
-  /* ⚠️ NELJÄS TAPA `'harva'`: KOLME PALAA PER TÄYTE — pieni pizza, jonka
-     täytteet pitää TUNNISTAA mutta ei laskea (luukku 20: 45 pizzaa
-     torneissa). `'tiheys'` piirsi 32 palaa jokaiseen, ja 📐 mitattu
-     20.12.2026: 45 pizzaa = 1 440 täytekuvaa, ja kuittaus kopioi ne
-     toiseen kertaan (2 880). Marko 20.12.: «20 luukun tehtävä ainakin
-     minulla kaatui, kun niitä pizzoja tein tosi paljon.» Koon kaava on
-     `luku`-tilan, koska paloja on vähän ja niiden on näyttävä. */
-  var harva = tapa === 'harva';
   /* ⚠️ TIHEYSTILASSA PIZZAN ON TÄYTYTTÄVÄ, KUN TÄYTTEITÄ LISÄTÄÄN (Marko
      1.12.2026: «saisi tulla vielä runsaamman näköiseksi … ei sotkuinen,
      mutta täydempi»).
@@ -232,7 +224,7 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
   arvot.forEach(function (arvo) {
     var t = taytteet.filter(function (x) { return x.arvo === arvo; })[0];
     if (!t) return;
-    var maara = kappale ? 1 : harva ? 3 : (luku ? t.arvo : perTayte);
+    var maara = kappale ? 1 : (luku ? t.arvo : perTayte);
     for (var i = 0; i < maara; i++) palat.push(t);
   });
   if (!palat.length) return;
@@ -6076,6 +6068,19 @@ TEHTAVAT.todisteet = function (paikka, o, luukku, valmis, apu) {
      kumpikin vie maaliin. «Jatka tarinaa» pysyy silti auki ensimmäisestä
      pizzasta lähtien: avoimuus on Markon mukaan «plussaa».
 
+   ⚠️ EI SELITYSTÄ SANOIN, VAAN LIIKE (Marko 20.12., käyttäjäpalautteen
+   jälkeen: «Ei selitetä liikaa sanoin. Mieluummin ei ollenkaan. Jokin
+   animaatio pitäisi olla, jonka ehtii näkemään. Pizza voisi vaikka
+   suurentua ja mennä animaatiolla pinoon ja sitten pienentyä sinne
+   kokoon.»). Testaaja luuli, että pizzalle pitää itse osoittaa laatikko,
+   ja piti pinon alla olevaa täytekuvaa ohjeena. Siksi uusi pizza näkyy
+   ensin isona pinojen päällä ja lentää sitten omaan pinoonsa.
+   ⚠️ PINON PIZZASSA KAKSI ISOA TÄYTEKUVAA, EI SIROTELTUJA PALOJA. Marko
+   20.12.: «Sen näkee kyllä, että niissä on eri täytteitä, mutta mitä, niin
+   sitä ei erota.» 📐 Ripoteltu pala oli 25 px:n pizzassa noin 4 px.
+   Pinon oma täyte on ylhäällä ja pari alhaalla, koska pinossa jokaisesta
+   pizzasta näkyy vain alaosa — ja juuri pari erottaa saman pinon pizzat.
+
    ⚠️ YKSI PALAUTE, JOKA SIIRTYY SINNE MISSÄ LAPSI TOIMII: täytteiden
    alle, kun hän tekee pizzoja, ja kysymyksen alle, kun hän vastaa.
    Puhelimessa täytteet, pinot ja kysymys eivät mahdu yhtä aikaa
@@ -6092,6 +6097,9 @@ TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
   var maara = 0;
   var ohi = false;
   var teko = V.teko || 'Kokeilit erilaisia pareja.';
+  var lennot = [];           // [pinon pizza, lentävä kopio]
+  var LENTO = 1500;          // ms: kasvu, pysähdys isona, lento pinoon
+  var ISO = 104;             // px: lentävän pizzan koko isoimmillaan
 
   function avain(a, b) { return Math.min(a, b) + '-' + Math.max(a, b); }
   function korvaa(s, n) { return String(s || '').replace('{N}', String(n)); }
@@ -6180,7 +6188,12 @@ TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
   var jatka = e('button', 'nappi nappi--keskella', S.jatka || 'Jatka tarinaa');
   jatka.type = 'button';
   jatka.style.display = 'none';
-  jatka.addEventListener('click', function () { valmis(teko); });
+  jatka.addEventListener('click', function () {
+    /* ⚠️ Kesken olevat lennot perille ennen kuittausta: pinot kopioidaan
+       kuittaukseen (P77), ja piilossa odottava pizza jäisi sinne piiloon. */
+    lennot.forEach(function (x) { laskeudu(x[0], x[1]); });
+    valmis(teko);
+  });
   var rivi = e('div', 'vuoro__apu');
   rivi.appendChild(jatka);
   paikka.appendChild(rivi);
@@ -6239,11 +6252,72 @@ TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
     teePizza(a, b);
   }
 
+  /* Pinon pizza: pinon oma täyte ylhäällä, pari alhaalla näkyvässä
+     osassa. Prosentit ovat pizzan leveydestä, joten sama pizza kelpaa
+     sekä pinoon että isona lentoon. */
+  function pinoPizza(i, k) {
+    var pp = pizzaPohja('pohja--mini pohja--paistettu parit__pizza');
+    /* ⚠️ KUVAT PYSYVÄT JUUSTOLLA: kuori alkaa 81 %:sta säteestä
+       (kävelijän väite), joten keskipisteen etäisyys + puolikas koko on
+       enintään 40 % pizzan leveydestä. Pari alhaalla: 16 + 24. */
+    [[T[i], 28, 36], [T[k], 66, 48]].forEach(function (x) {
+      var kuva = tayteKuva(x[0], 0);
+      kuva.classList.add('pohja__tayte');
+      kuva.style.left = '50%';
+      kuva.style.top = x[1] + '%';
+      kuva.style.width = x[2] + '%';
+      kuva.style.height = x[2] + '%';
+      kuva.style.transform = 'translate(-50%,-50%)';
+      pp.appendChild(kuva);
+    });
+    pp.setAttribute('aria-label', T[i].nimi + ' ja ' + T[k].nimi);
+    return pp;
+  }
+
+  /* Iso pizza lentää pinoon: kasvaa pinojen keskelle, pysähtyy hetkeksi
+     ja kutistuu lentäessään paikalleen. Pinon oikea pizza odottaa
+     piilossa, kunnes lento laskeutuu sen kohdalle.
+     ⚠️ ISO KOPIO KUTISTUU, PIENI EI SUURENNU: suurennettu 25 px:n kuva
+     olisi lennon ajan sumea. */
+  function lenna(pp) {
+    if (!pp.animate || (apu.rauhallinen && apu.rauhallinen())) return;
+    var lento = pp.cloneNode(true);
+    lento.classList.add('parit__lento');
+    lento.removeAttribute('role');
+    lento.removeAttribute('aria-label');
+    lento.setAttribute('aria-hidden', 'true');
+    lento.style.width = ISO + 'px';
+    var a = tuotos.getBoundingClientRect();
+    var r = tornirivi.getBoundingClientRect();
+    var p = pp.getBoundingClientRect();
+    var cx = (a.width - ISO) / 2;
+    var cy = (r.top - a.top) + Math.max(0, (r.height - ISO) / 2);
+    var tx = p.left - a.left, ty = p.top - a.top;
+    var keski = 'translate(' + cx + 'px,' + cy + 'px) ';
+    pp.classList.add('parit__odottaa');
+    tuotos.appendChild(lento);
+    var anim = lento.animate([
+      { transform: keski + 'scale(.25)', opacity: 0, easing: 'ease-out' },
+      { transform: keski + 'scale(1)', opacity: 1, offset: 0.2 },
+      { transform: keski + 'scale(1)', opacity: 1, offset: 0.55, easing: 'ease-in-out' },
+      { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(' + (p.width / ISO) + ')', opacity: 1 }
+    ], { duration: LENTO, fill: 'forwards' });
+    lennot.push([pp, lento]);
+    /* ⚠️ LASKEUTUMINEN AJASTIMELLA EIKÄ `onfinish`illa, kuten luukun 1
+       kivissä: kokeen selain kelaa ajastimia (`--virtual-time-budget`),
+       mutta animaatio ei siellä etene — ja 📐 mitattu: `onfinish`illa
+       pizza jäi kokeessa piiloon pysyvästi. */
+    setTimeout(function () { laskeudu(pp, lento); }, LENTO);
+    void anim;
+  }
+  function laskeudu(pp, lento) {
+    pp.classList.remove('parit__odottaa');
+    if (lento.parentNode) lento.parentNode.removeChild(lento);
+  }
+
   function teePizza(a, b) {
-    var pp = pizzaPohja('pohja--mini');
-    levitaPohjalle(pp, T, [T[a].arvo, T[b].arvo], T[a].arvo * 11 + T[b].arvo, 'harva');
-    pp.setAttribute('aria-label', T[a].nimi + ' ja ' + T[b].nimi);
     var i = Math.min(a, b);
+    var pp = pinoPizza(i, Math.max(a, b));
     tehdyt[avain(a, b)] = pp;
     pinot[i].pino.appendChild(pp);
     pinot[i].n += 1;
@@ -6251,7 +6325,7 @@ TEHTAVAT.parit = function (paikka, o, luukku, valmis, apu) {
     nimeaPino(i);
     maara += 1;
     laskuri.textContent = korvaa(S.tehty || 'Pizzoja tehty: {N}', maara);
-    valahda(pp, 'pohja--uusi');
+    lenna(pp);
     jatka.style.display = '';
     if (maara >= KAIKKI) {
       /* Kaikki tehty: vastaus on laskurissa, joten kysymys väistyy. */

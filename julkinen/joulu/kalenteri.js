@@ -7107,12 +7107,40 @@ function koeAjo() {
           /* 🔴 KEVEYS (Marko 20.12.: «kaatui, kun niitä pizzoja tein tosi
              paljon»): 📐 ennen 32 täytepalaa pizzaa kohden, 1 440 kaikkiaan. */
           var palat20 = koe20.querySelectorAll('.parit__torni .pohja__tayte').length;
-          vaite(palat20 <= 45 * 6,
+          vaite(palat20 <= 45 * 2,
                 'luukku ' + paiva + ': pinojen pizzoissa on ' + palat20
-                + ' täytepalaa (enintään 270)');
+                + ' täytekuvaa (enintään 90)');
+          /* 🔴 PARIN KUVA EROTTUU PINOSSA (Marko 20.12.: «Sen näkee kyllä,
+             että niissä on eri täytteitä, mutta mitä, niin sitä ei erota.»)
+             Oliivipinon jokaisesta pizzasta näkyy vain alaosa, ja siinä on
+             oltava juuri sen parin kuva — riittävän isona. */
+          var oliivit20 = Array.prototype.slice.call(
+            koe20.querySelector('.parit__torni').querySelectorAll('.pohja'));
+          oliivit20.forEach(function (pz, n) {
+            var kuva = pz.querySelectorAll('.pohja__tayte')[1];
+            var odotus = window.TARINA.taytteet[n + 1].kuva;
+            vaite(!!kuva && (kuva.getAttribute('src') || '').indexOf(odotus) >= 0,
+                  'luukku ' + paiva + ': oliivipinon ' + (n + 1) + '. pizzan alaosassa ei ole sen paria ('
+                  + odotus + ')');
+            if (!kuva) return;
+            var kr = kuva.getBoundingClientRect(), pr = pz.getBoundingClientRect();
+            vaite(kr.height >= 0.45 * pr.width,
+                  'luukku ' + paiva + ': parin kuva on liian pieni erottuakseen ('
+                  + kr.height.toFixed(1) + ' px, pizza ' + pr.width.toFixed(1) + ' px)');
+            var seur = oliivit20[n + 1];
+            if (seur) {
+              vaite(kr.top + kr.height / 2 >= seur.getBoundingClientRect().bottom - 0.5,
+                    'luukku ' + paiva + ': parin kuva jää pinossa seuraavan pizzan alle ('
+                    + (n + 1) + '. pizza)');
+            }
+          });
           var kj20 = Array.prototype.slice.call(koe20.querySelectorAll('.vuoro__apu button'))
             .filter(function (b) { return b.style.display !== 'none'; })[0];
           if (kj20) kj20.click();
+          /* Jatka kesken lentojen: kuittaukseen ei jää piilossa odottavaa
+             pizzaa eikä lentävää kopiota. */
+          vaite(!koe20.querySelector('.parit__odottaa, .parit__lento'),
+                'luukku ' + paiva + ': Jatka kesken lennon jätti pizzan piiloon tai ilmaan');
           vaite(!!kj20 && valmis20 === (o20.vastaukset || {}).tekoKaikki,
                 'luukku ' + paiva + ': kaikkien pizzojen jälkeen Jatka ei vie maaliin oikealla kuittauksella ('
                 + valmis20 + ')');
@@ -7133,6 +7161,56 @@ function koeAjo() {
               'luukku ' + paiva + ': «Jatka tarinaa» ei ilmesty ensimmäisen parin jälkeen');
         vaite(/\b1\b/.test(v20.querySelector('.parit__laskuri').textContent),
               'luukku ' + paiva + ': kokonaismäärä ei kasvanut ensimmäisestä pizzasta');
+        /* 🔴 ISO PIZZA LENTÄÄ PINOON (Marko 20.12.: «Pizza voisi vaikka
+           suurentua ja mennä animaatiolla pinoon ja sitten pienentyä sinne
+           kokoon.») Tarkistetaan lennon aikana: iso kopio on ilmassa,
+           pysähtyy isona, laskeutuu pinon pizzan kohdalle sen kokoisena,
+           ja pinon pizza odottaa piilossa. */
+        var rauha20 = !!(window.matchMedia
+          && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var uusi20 = paritLaatikko.querySelector('.parit__torni .pohja');
+        var lento20 = paritLaatikko.querySelector('.parit__lento');
+        if (!rauha20) {
+          vaite(!!lento20, 'luukku ' + paiva + ': uusi pizza ei lennä pinoon (Marko 20.12.)');
+          vaite(!!uusi20 && getComputedStyle(uusi20).visibility === 'hidden',
+                'luukku ' + paiva + ': pinon pizza näkyy jo ennen kuin lento laskeutuu');
+        }
+        if (lento20 && uusi20 && lento20.getAnimations) {
+          var an20 = lento20.getAnimations()[0];
+          var kf20 = an20 ? an20.effect.getKeyframes() : [];
+          var aika20 = an20 ? an20.effect.getComputedTiming().duration : 0;
+          vaite(aika20 >= 1200,
+                'luukku ' + paiva + ': lento on liian nopea nähdä (' + aika20 + ' ms)');
+          vaite(lento20.offsetWidth >= 3 * uusi20.offsetWidth,
+                'luukku ' + paiva + ': lentävä pizza ei ole iso (' + lento20.offsetWidth
+                + ' px, pinossa ' + uusi20.offsetWidth + ' px)');
+          /* Pysähdys isona: sama asento vähintään 0,4 s. */
+          var isot20 = kf20.filter(function (k) { return /scale\(1\)/.test(k.transform); });
+          var pito20 = isot20.length >= 2
+            ? (isot20[isot20.length - 1].computedOffset - isot20[0].computedOffset) * aika20 : 0;
+          vaite(pito20 >= 400,
+                'luukku ' + paiva + ': iso pizza ei pysähdy näkyviin (' + Math.round(pito20) + ' ms)');
+          var m20 = /translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)\s*scale\(([-\d.e]+)\)/
+            .exec((kf20[kf20.length - 1] || {}).transform || '');
+          var a20 = paritLaatikko.getBoundingClientRect(), p20 = uusi20.getBoundingClientRect();
+          vaite(!!m20 && Math.abs(+m20[1] - (p20.left - a20.left)) <= 2
+                && Math.abs(+m20[2] - (p20.top - a20.top)) <= 2
+                && Math.abs(+m20[3] * lento20.offsetWidth - p20.width) <= 2,
+                'luukku ' + paiva + ': lento ei laskeudu pinon pizzan kohdalle ('
+                + ((kf20[kf20.length - 1] || {}).transform) + ' vs. '
+                + Math.round(p20.left - a20.left) + ',' + Math.round(p20.top - a20.top) + ')');
+        }
+        nyky.paritVaihe = 15;
+        /* 🔴 OMA AJASTIN: lento kestää 1,5 s. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 1800);
+        return;
+      }
+      else if (vaihe20 === 15) {
+        var perilla20 = paritLaatikko.querySelector('.parit__torni .pohja');
+        vaite(!paritLaatikko.querySelector('.parit__lento'),
+              'luukku ' + paiva + ': lentävä pizza jäi ilmaan');
+        vaite(!!perilla20 && getComputedStyle(perilla20).visibility !== 'hidden',
+              'luukku ' + paiva + ': pinon pizza ei tullut näkyviin lennon jälkeen');
         nyky.paritVaihe = 2;
         /* Sama pari toisin päin: toisto on havainto, ei virhe. */
         t20[1].click();
