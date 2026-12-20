@@ -1724,9 +1724,17 @@ Grafiikka: mittarin runko on valmis: `julkinen/joulu/kuvat/luukku-21-mittari.web
 
 Kuvissa Basson lyhty piirretään aina kuten `julkinen/joulu/kuvat/lyhty-tehtava/lyhty-tehtava-palava.webp`: kultainen pyöreä lyhty, keskellä liekki, kehällä kymmenen kiveä myötäpäivään ylhäältä: musta, punainen, keltainen, sininen, oranssi, violetti, vihreä, ruskea, pinkki, turkoosi (täytteiden värit 1–10, luukku 1). Musta kivi on aidosti musta. Kuvia tilattaessa liitetään tämä lyhty mallikuvaksi. Pizzapöydissä jokaisessa pizzassa on eri täytepari. Poksin virallinen malli on `_tyotiedostot/referenssit/poksi_referenssisarja_v2.png` kalenterikansiossa: pystyssä seisova, lähes neliön muotoinen ja syvyyssuunnassa ohut pizzalaatikko (ei syvä kuutio eikä muuttolaatikko); takaa katsottuna pelkkä litteä neliö. Kuvien piirtotyyli pysyy kalenterin yksityiskohtaisena sarjakuvatyylinä (ei siistiä «pelityyliä», Marko 20.12.). Basson paidan keltainen nuolisymboli on vain paidan etupuolella; takaa katsottuna paita on tasaisen punainen. Paidassa ei ole keltaisia reunuksia hihansuissa, kaula-aukossa eikä helmassa (malli: luukun 12 jälkeen-kuva).
 
+## P137 (20.12.) Luukut 22–24 luonnoksena dokissa (Marko lukee 21.12., älä toteuta vielä)
+
+Suunta hyväksytty 20.12. («Joo»), tekstit odottavat Markon lukua. Code ei toteuta ennen erillistä P-päätöstä.
+- 22 «Viimeinen pizzapala»: Pahvi palauttaa luukussa 12 tulostetun ja luukussa 15 nappaamansa valokuvan robotin vatsan postiluukkuun («MUISTO… VASTAANOTETTU»). Tehtävä `kultasydan`: kulta tuplaantuu jokaisesta jakamisesta 1, 2, 4 → lapsi 8 ja 16. Hologrammi: pihan kuusen istutus ensimmäisenä jouluna ja häkkikohtaus kokonaan (Pahvi suojeli robottia LISÄÄ-huudoilta). Savu vetäytyy nurkkiin.
+- 23 «Joulupizzan salaisuus»: Pahvi tuo reseptin ja myöntää jauhojäljet (luukku 2). Tehtävä 1 `kannut` (4 dl taikinaan). Apinat tuovat säästämänsä täytteet; nuorin apina ahnehtii, toinen jakaa; Pahvi nauraa ja sen sydän punertuu. Tehtävä 2 `todisteet` uusin kortein → joulupukki on Pahvi.
+- 24 «Maailman mahdottomin laskutoimitus»: pihan kuusi, jokainen tuo jotain omastaan, lyhdyn valo sytyttää latvan, viimeinen savu haihtuu. Tehtävä `reki`. Robotin «mahdoton laskutoimitus»: jaettu ilo kasvaa. Pahvi joulupukkina, P1-ZZ4 vierellä; reen päällimmäinen pizza on lapsen toivepizza ({TOIVEPIZZA}), viedään ensimmäisenä lyhdyn kantajalle.
+- Savu: 21 huippu, 22 nurkissa, 23 pienenee jakamisista, 24 katoaa.
+
 ## Odottaa Markon päätöstä
 
-- **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Ei vielä päätetty; älä toteuta ennen Markon päätöstä.
+- **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
 
 - **Luukun 22 luvut** (ei kiireellinen).
 - Tietokonenäkymä (kuva pieni keskellä, reunat tyhjinä): ei kiireellinen, joulukuun aikana.
