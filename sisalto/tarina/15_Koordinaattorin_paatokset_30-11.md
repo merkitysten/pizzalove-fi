@@ -1732,6 +1732,12 @@ Suunta hyväksytty 20.12. («Joo»), tekstit odottavat Markon lukua. Code ei tot
 - 24 «Maailman mahdottomin laskutoimitus»: pihan kuusi, jokainen tuo jotain omastaan, lyhdyn valo sytyttää latvan, viimeinen savu haihtuu. Tehtävä `reki`. Robotin «mahdoton laskutoimitus»: jaettu ilo kasvaa. Pahvi joulupukkina, P1-ZZ4 vierellä; reen päällimmäinen pizza on lapsen toivepizza ({TOIVEPIZZA}), viedään ensimmäisenä lyhdyn kantajalle.
 - Savu: 21 huippu, 22 nurkissa, 23 pienenee jakamisista, 24 katoaa.
 
+## P138 (20.12.) Luukkujen 22–24 kuvat ja värityskuvat valmiina; Basson ulkonäkö tarkennettu
+
+- Uudet kuvat repossa: `julkinen/joulu/kuvat/luukku-22.webp`, `luukku-22-jalkeen.webp`, `luukku-23.webp`, `luukku-23-jalkeen.webp`, `luukku-24.webp`, `luukku-24-jalkeen.webp` (P137:n tarinan mukaan). Jälkeen-kuvat ovat uusia tiedostoja; Code kytkee ne luukkuihin samalla tavalla kuin 19–21 kun P137 hyväksytään.
+- Värityskuvat 22–24 uusittu (`julkinen/joulu/varityskuvat/luukku-NN.pdf`, `iso-NN.webp`, `esikatselu-NN.webp`). Otsikot: 22 «Viimeinen pizzapala», 23 «Joulupizzan salaisuus», 24 «Maailman mahdottomin laskutoimitus».
+- Basson ulkonäkö (lisäys P136:een, Marko 20.12. «ole tarkkana basson paidan ja ulkonäön suhteen»): turkki ja tukka vaalean persikanbeige, ei oranssi. Paidan symboli on keltainen «<=>» (kulmanuoli, kaksi vaakapalkkia, kulmanuoli), ei yhtenäinen kaksipäinen nuoli. Malli: `luukku-12-jalkeen.webp` ja `luukku-21.webp`. Muut apinat eivät käytä punaista paitaa eivätkä raidallisia housuja.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
