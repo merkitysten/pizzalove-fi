@@ -1268,10 +1268,11 @@
           "mittari": "Lämpömittari",
           "ylos": "Viiva ylös",
           "alas": "Viiva alas",
-          "valmis": "Valmis"
+          "valmis": "Jatka",
+          "jatka": "Jatka tarinaa"
         },
         "vastaukset": {
-          "alku": "Siirrä punaista viivaa nuolilla tai vetämällä, ja paina Valmis.",
+          "alku": "Siirrä punaista viivaa nuolilla tai vetämällä, ja paina Jatka.",
           "vaara": "Kuuntele kortti uudestaan. Lisääntyykö lämpö vai pakkanen?"
         },
         "kuittaus": "Seurasit, miten pakkanen kiristyi.",

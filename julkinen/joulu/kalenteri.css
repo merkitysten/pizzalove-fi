@@ -3002,6 +3002,25 @@ button,input,select,textarea{font-family:inherit}
   background: linear-gradient(90deg, #a80200, #ee1407 40%, #ff6a55 58%, #d80c00);
   transition: top .35s ease; }
 .lampo__mittari--veto .lampo__punainen { transition: none; }
+/* Lähtömerkki ja matkan palat putken oikealla puolella kermanvärisellä
+   paneelilla (x 59–84 % kuvasta). Marko 20.12.: «tietäisi mistä
+   lähdettiin liikkeelle». Alas sininen (kylmempää), ylös oranssi. */
+.lampo__lahto { position: absolute; left: 56%; width: 27%; height: 3px; margin-top: -1.5px;
+  background: #2a1a08; border-radius: 2px; pointer-events: none; }
+.lampo__lahto::after { content: ''; position: absolute; right: -2px; top: 50%; width: 8px;
+  height: 8px; margin-top: -4px; border-radius: 50%; background: #2a1a08; }
+.lampo__matka { position: absolute; top: 0; bottom: 0; left: 61%; width: 16%;
+  pointer-events: none; }
+.lampo__askel { position: absolute; left: 22%; width: 56%; border-radius: 2px;
+  background: currentColor; }
+.lampo__matka--alas { color: #1f6fc0; }
+.lampo__matka--ylos { color: #e2531b; }
+.lampo__askel--karki { left: 0; width: 100%; border-radius: 0; }
+.lampo__matka--alas .lampo__askel--karki {
+  clip-path: polygon(22% 0, 78% 0, 78% 38%, 100% 38%, 50% 100%, 0 38%, 22% 38%); }
+.lampo__matka--ylos .lampo__askel--karki {
+  clip-path: polygon(50% 0, 100% 62%, 78% 62%, 78% 100%, 22% 100%, 22% 62%, 0 62%); }
+.lampo__mittari--oikein .lampo__matka { filter: drop-shadow(0 0 3px rgba(255, 197, 61, .95)); }
 .lampo__mittari--oikein .lampo__punainen { box-shadow: 0 0 10px 2px rgba(255, 197, 61, .95); }
 .lampo__mittari--torju { animation: torju .4s ease; }
 .lampo__puoli { flex: 1 1 0; min-width: 0; max-width: 260px; display: flex;
@@ -3017,6 +3036,11 @@ button,input,select,textarea{font-family:inherit}
   background: #fffaf0; color: #2a1a08; border: 2px solid #c9a06a;
   box-shadow: 0 3px 10px rgba(0, 0, 0, .22); font-size: 15px; line-height: 1.36;
   font-weight: 700; }
+/* Tarinalause haaleampi, muutoslause omalla rivillään (Marko 20.12.: «se
+   lisää-huuto sekoittuu sen lämmön tai pakkasen lisäämiseen»). */
+.lampo__tarina { font-weight: 500; color: #6b4a28; }
+.lampo__muutos { display: block; margin-top: 6px; font-size: 16px; font-weight: 800;
+  color: #2a1a08; }
 .lampo__kortti--uusi { animation: lampoKortti .4s ease-out; }
 .lampo__kortti--tehty { border-color: #e0a92c; box-shadow: 0 0 0 3px rgba(255, 197, 61, .55); }
 @keyframes lampoKortti { from { transform: translateY(-8px); opacity: 0; }

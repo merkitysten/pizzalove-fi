@@ -7821,7 +7821,31 @@ TEHTAVAT.arvopizzat = function (paikka, o, luukku, valmis, apu) {
    ⚠️ MITTARI ON KUVA (P47, P135): `luukku-21-mittari.webp` on Markon
    runko. Koodi piirtää vain asteikon viivat, luvut ja punaisen viivan
    käyttöliittymänä — ei SVG:tä. Valmis mittari jää kuittaukseen (P77):
-   b-osa alkaa «Lämpömittarin punainen viiva laski miinus kymmeneen». */
+   b-osa alkaa «Lämpömittarin punainen viiva laski miinus kymmeneen».
+
+   ⚠️ LÄHTÖKOHTA JA MATKA NÄKYVÄT MITTARISSA (Marko 20.12.: «Olisi hyvä,
+   että siinä lämpömittarissa näkyisi se suunta jotenkin konkreettisesti,
+   että kun lähtee jonnekin suuntaan siirtymään, niin tietäisi mistä
+   lähdettiin liikkeelle. Nyt se pitää muistaa tai sitten ottaa uusiksi.»)
+   Tumma merkki jää kortin alkulukeman kohdalle, ja jokainen siirretty
+   aste on putken oikealla puolella oma palansa: viimeinen pala on
+   nuolenkärki liikkeen suuntaan. Alas sininen, ylös oranssi. Palat voi
+   laskea («3 astetta» = kolme palaa). Tämä EI riko P135:n kieltoa: nuolia
+   ei ole korteissa, ja mittari näyttää vain sen, mitä lapsi jo teki —
+   ei sitä, mihin suuntaan pitäisi mennä.
+
+   ⚠️ KORTIN MUUTOSLAUSE OMALLE RIVILLEEN (Marko 20.12.: «Se on epäselvä jo
+   pelkästään, kun apinat huutavat "lisää", ja sitten sanotaan, että
+   pakkanen lisääntyy, niin se lisää-huuto sekoittuu sen lämmön tai
+   pakkasen lisäämiseen.») Tarinalause on haaleampi ja viimeinen lause,
+   jonka mukaan viivaa siirretään, lihava omalla rivillään. Sanat ja
+   äänitteet pysyvät ennallaan; jako tehdään viimeisestä lauseesta, joten
+   se toimii myös käännöksissä.
+
+   ⚠️ NAPPI ON «JATKA», EI «VALMIS» (Marko 20.12.: «Ehkä "valmis" on väärä
+   sana tarkastusnapille. Olisiko "Jatka" parempi?»). «Valmis» kuulosti
+   koko tehtävän lopulta. Viimeisen kortin jälkeen tuleva nappi on
+   «Jatka tarinaa», jotta samaan kohtaan ei ilmesty toista «Jatka»-nappia. */
 TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
   var KORTIT = o.kortit || [];
   var VAST = o.vastaukset || {};
@@ -7840,6 +7864,7 @@ TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
   var kierros = 0;
   var lukema = typeof o.alku === 'number' ? o.alku : 0;
   var oikea = lukema;         // edellinen oikea lukema: väärä palaa tähän
+  var lahto = lukema;         // kortin alkulukema: merkki ja matka tästä
   var lukko = false;          // oikea lukema: seuraava kortti odottaa
   var ohi = false;
   var veto = null;            // raahaavan sormen tunnus
@@ -7889,6 +7914,14 @@ TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
   var punainen = e('div', 'lampo__punainen');
   punainen.style.bottom = (100 - POHJA) + '%';
   mittari.appendChild(punainen);
+  /* Lähtömerkki ja matkan palat (ks. otsikko). Pelkkää käyttöliittymää
+     kuten punainen viiva: ruudunlukija saa lukeman säätimen arvona. */
+  var lahtoMerkki = e('span', 'lampo__lahto');
+  lahtoMerkki.setAttribute('aria-hidden', 'true');
+  mittari.appendChild(lahtoMerkki);
+  var matka = e('div', 'lampo__matka');
+  matka.setAttribute('aria-hidden', 'true');
+  mittari.appendChild(matka);
   kehys.appendChild(mittari);
   lampo.appendChild(kehys);
 
@@ -7920,7 +7953,7 @@ TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
   nuolet.appendChild(ylos);
   nuolet.appendChild(alas);
   ohjaimet.appendChild(nuolet);
-  var tarkistus = e('button', 'nappi lampo__valmis', SANAT.valmis || 'Valmis');
+  var tarkistus = e('button', 'nappi lampo__valmis', SANAT.valmis || 'Jatka');
   tarkistus.type = 'button';
   tarkistus.addEventListener('click', tarkista);
   ohjaimet.appendChild(tarkistus);
@@ -7935,8 +7968,25 @@ TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(puoli);
 
   /* ---- lukema ---- */
+  /* Yksi pala astetta kohden lähtökohdasta nykyiseen lukemaan. Pala
+     ulottuu asteikon viivalta seuraavalle, joten kärki osuu täsmälleen
+     nykyisen lukeman kohdalle. */
+  function piirraMatka() {
+    lahtoMerkki.style.top = korkeus(lahto) + '%';
+    matka.textContent = '';
+    var suunta = lukema < lahto ? -1 : 1;
+    matka.className = 'lampo__matka lampo__matka--' + (suunta < 0 ? 'alas' : 'ylos');
+    for (var v = lahto; v !== lukema; v += suunta) {
+      var yla = Math.max(v, v + suunta), ala = Math.min(v, v + suunta);
+      var pala = e('span', 'lampo__askel' + (v + suunta === lukema ? ' lampo__askel--karki' : ''));
+      pala.style.top = 'calc(' + korkeus(yla) + '% + 1px)';
+      pala.style.height = 'calc(' + (korkeus(ala) - korkeus(yla)) + '% - 2px)';
+      matka.appendChild(pala);
+    }
+  }
   function aseta(arvo) {
     lukema = rajaa(arvo);
+    piirraMatka();
     punainen.style.top = korkeus(lukema) + '%';
     mittari.setAttribute('aria-valuenow', String(lukema));
     mittari.setAttribute('aria-valuetext', luku(lukema) + ' °C');
@@ -8015,6 +8065,9 @@ TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
          viiva laski miinus kymmeneen» (sama kuin luukuissa 18 ja 19). */
       ohi = true;
       ohjaimet.remove();
+      /* Kuittaukseen jää lapsen lukema, ei viimeisen kortin matka. */
+      lahtoMerkki.remove();
+      matka.remove();
       mittari.removeAttribute('tabindex');
       mittari.setAttribute('role', 'img');
       mittari.setAttribute('aria-label', (SANAT.mittari || 'Lämpömittari')
@@ -8025,7 +8078,7 @@ TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
       /* ⚠️ «Jatka» OIKEAAN SARAKKEESEEN ohjainten paikalle. 📐 Mitattu
          390 × 664 -ruudulta: mittarin alla se jäi näkymän alapuolelle, ja
          ruudulla näkyi vain valmis mittari ilman seuraavaa tekoa. */
-      lopeta(puoli, valmis);
+      lopeta(puoli, valmis, SANAT.jatka || 'Jatka tarinaa');
       return;
     }
     kerro(palaute, '');
@@ -8042,9 +8095,21 @@ TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
     naytaKortti();
     korttiAani(kierros);
   }
+  /* Tarinalause ja muutoslause erikseen: viimeinen lause on se, jonka
+     mukaan viivaa siirretään. ⚠️ Välilyönti säilyy omana tekstinään,
+     joten kortin `textContent` on yhä sama kuin datan teksti. */
+  function korttiTeksti(t) {
+    kortti.textContent = '';
+    var m = /^([\s\S]*[.!?\u00bb])(\s+)([^.!?\u00bb]+[.!?])$/.exec(t);
+    if (!m) { kortti.textContent = t; return; }
+    kortti.appendChild(e('span', 'lampo__tarina', m[1]));
+    kortti.appendChild(document.createTextNode(m[2]));
+    kortti.appendChild(e('span', 'lampo__muutos', m[3]));
+  }
   function naytaKortti() {
     var k = nyt();
-    kortti.textContent = k ? (k.teksti || '') : '';
+    korttiTeksti(k ? (k.teksti || '') : '');
+    lahto = lukema;
     kortti.classList.remove('lampo__kortti--tehty');
     kortti.classList.remove('lampo__kortti--uusi');
     void kortti.offsetWidth;

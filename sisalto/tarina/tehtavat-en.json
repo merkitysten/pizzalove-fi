@@ -1269,11 +1269,15 @@
    "en": ""
   },
   "luukut.21.0.sanat.valmis": {
-   "fi": "Valmis",
+   "fi": "Jatka",
+   "en": ""
+  },
+  "luukut.21.0.sanat.jatka": {
+   "fi": "Jatka tarinaa",
    "en": ""
   },
   "luukut.21.0.vastaukset.alku": {
-   "fi": "Siirrä punaista viivaa nuolilla tai vetämällä, ja paina Valmis.",
+   "fi": "Siirrä punaista viivaa nuolilla tai vetämällä, ja paina Jatka.",
    "en": ""
   },
   "luukut.21.0.vastaukset.vaara": {

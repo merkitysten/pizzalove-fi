@@ -7875,6 +7875,44 @@ function koeAjo() {
               + l21Luku(v) + ' kohdalla (lukema ' + l21Lukema() + ', luku ' + Math.round(a)
               + ' px, viiva ' + Math.round(b) + ' px, P135)');
       };
+      /* LÄHTÖKOHTA JA MATKA (Marko 20.12.: «tietäisi mistä lähdettiin
+         liikkeelle. Nyt se pitää muistaa tai sitten ottaa uusiksi.»)
+         Merkki kortin alkulukeman kohdalla, pala jokaista siirrettyä
+         astetta kohden, kärki nykyisen lukeman kohdalla, alas sininen ja
+         ylös oranssi. */
+      var l21Matka = function (alku, nyt, hetki) {
+        var m = l21Mittari.querySelector('.lampo__lahto');
+        var my = m ? m.getBoundingClientRect() : null;
+        var ay = l21LukuY(alku);
+        vaite(!!my && my.height > 0 && ay !== null && Math.abs(my.top + my.height / 2 - ay) <= 2,
+              'luukku ' + paiva + ': ' + hetki + ': lähtömerkki ei ole lukeman ' + l21Luku(alku)
+              + ' kohdalla (Marko 20.12.)');
+        var palat = l21Mittari.querySelectorAll('.lampo__askel');
+        vaite(palat.length === Math.abs(nyt - alku),
+              'luukku ' + paiva + ': ' + hetki + ': matkassa on ' + palat.length + ' palaa, odotettiin '
+              + Math.abs(nyt - alku) + ' (' + l21Luku(alku) + ' → ' + l21Luku(nyt) + ')');
+        if (!palat.length || palat.length !== Math.abs(nyt - alku)) return;
+        var matka = l21Mittari.querySelector('.lampo__matka');
+        var alas = nyt < alku;
+        var rgb = (getComputedStyle(matka).color.match(/\d+/g) || []).map(Number);
+        vaite(matka.classList.contains(alas ? 'lampo__matka--alas' : 'lampo__matka--ylos')
+              && rgb.length >= 3 && (alas ? rgb[2] > rgb[0] + 60 : rgb[0] > rgb[2] + 60),
+              'luukku ' + paiva + ': ' + hetki + ': matka ei näytä suuntaa ' + (alas ? 'alas (sininen)' : 'ylös (oranssi)')
+              + ' (' + matka.className + ', ' + getComputedStyle(matka).color + ')');
+        var karki = l21Mittari.querySelectorAll('.lampo__askel--karki');
+        var kr = karki.length ? karki[0].getBoundingClientRect() : null;
+        var ny = l21LukuY(nyt);
+        vaite(karki.length === 1 && karki[0] === palat[palat.length - 1] && kr
+              && Math.abs((alas ? kr.bottom : kr.top) - ny) <= 3,
+              'luukku ' + paiva + ': ' + hetki + ': matkan kärki ei ole lukeman ' + l21Luku(nyt) + ' kohdalla');
+        var aste = Math.abs(l21LukuY(5) - l21LukuY(-10)) / 15;
+        var huono = Array.prototype.filter.call(palat, function (p) {
+          var h = p.getBoundingClientRect().height;
+          return h < 0.6 * aste || h > aste;
+        });
+        vaite(!huono.length,
+              'luukku ' + paiva + ': ' + hetki + ': matkan pala ei ole yhden asteen korkuinen');
+      };
       /* Raahaus sormella: osoitin asteikon luvun kohdalle. */
       var l21Veda = function (tyyppi, v) {
         var r = l21Mittari.getBoundingClientRect();
@@ -7916,12 +7954,28 @@ function koeAjo() {
         l21Aani(l21Nimi('k' + (i + 1)), (i + 1) + '. kortin ääni');
         vaite(l21Kortit[i] && l21Teksti() === l21Kortit[i].teksti,
               'luukku ' + paiva + ': ' + (i + 1) + '. kortti ei tullut esiin («' + l21Teksti() + '», P135)');
+        l21Lauseet(i);
+        l21Matka(edellinen, edellinen, (i + 1) + '. kortin alussa');
         vaite(l21Lukema() === edellinen && !l21Mittari.classList.contains('lampo__mittari--oikein')
               && l21Ylos() && !l21Ylos().disabled && !l21Valmis().disabled,
               'luukku ' + paiva + ': ' + (i + 1) + '. kortti ei alkanut edellisestä lukemasta '
               + l21Luku(edellinen) + ' tai ohjaimet ovat kiinni (lukema ' + l21Lukema() + ')');
         vaite(!/väärin/i.test(l21Pal()),
               'luukku ' + paiva + ': uusi kortti sanoo «väärin»: ' + l21Pal());
+      };
+      /* MUUTOSLAUSE OMALLA RIVILLÄÄN (Marko 20.12.: «se lisää-huuto
+         sekoittuu sen lämmön tai pakkasen lisäämiseen»): viimeinen lause
+         lihavana tarinalauseen alla, ja vain siinä on muutos. */
+      var l21Paino = function (x) { return parseInt(getComputedStyle(x).fontWeight, 10) || 400; };
+      var l21Lauseet = function (i) {
+        var tar = l21Kortti.querySelector('.lampo__kortti .lampo__tarina');
+        var muu = l21Kortti.querySelector('.lampo__kortti .lampo__muutos');
+        vaite(!!tar && !!muu && /(lisääntyy|vähenee)/.test(muu.textContent)
+              && !/(lisääntyy|vähenee)/.test(tar.textContent)
+              && muu.getBoundingClientRect().top >= tar.getBoundingClientRect().bottom - 1
+              && l21Paino(muu) >= 700 && l21Paino(muu) > l21Paino(tar),
+              'luukku ' + paiva + ': ' + (i + 1) + '. kortin muutoslause ei ole lihavana omalla rivillään'
+              + ' tarinalauseen alla (Marko 20.12.)');
       };
       /* Oikea lukema: kortti ja viiva hehkuvat, ohjaimet odottavat pidon. */
       var l21Oikein = function (v) {
@@ -7965,7 +8019,14 @@ function koeAjo() {
               'luukku ' + paiva + ': mittari ei ole Markon kuva tai siinä on piirrettyä grafiikkaa (P47, P135)');
         vaite(l21Teksti() === (l21Kortit[0] || {}).teksti,
               'luukku ' + paiva + ': ensimmäinen kortti ei ole esillä («' + l21Teksti() + '»)');
+        l21Lauseet(0);
         l21Kohdalla(0, 'alussa');
+        l21Matka(0, 0, 'alussa');
+        /* NAPPI ON «JATKA» (Marko 20.12.: «Ehkä "valmis" on väärä sana
+           tarkastusnapille. Olisiko "Jatka" parempi?»). */
+        vaite(l21Valmis().textContent.trim() === 'Jatka',
+              'luukku ' + paiva + ': tarkistusnappi on «' + l21Valmis().textContent.trim()
+              + '» eikä «Jatka» (Marko 20.12.)');
         /* RINNAKKAIN JA KORTIN SISÄLLÄ myös puhelimella (P90 A.2, P76):
            nuoli on mittarin vieressä, ei sen alla. */
         var l21Kr = l21Kortti.getBoundingClientRect();
@@ -7992,7 +8053,9 @@ function koeAjo() {
         /* VÄÄRÄ SUUNTA: «Pakkanen lisääntyy 3 astetta», ja viiva nousee. */
         l21Klik(l21Ylos(), 3);
         l21Kohdalla(3, 'kolme nuolta ylös');
+        l21Matka(0, 3, 'kolme nuolta ylös');
         var l21J = l21Jono(function () { l21Klik(l21Valmis()); });
+        l21Matka(0, 0, 'väärän lukeman jälkeen');
         vaite(l21Lukema() === 0 && l21Teksti() === (l21Kortit[0] || {}).teksti
               && !l21Kortti.querySelector('.lampo__kortti--tehty'),
               'luukku ' + paiva + ': väärä lukema ei palannut edelliseen oikeaan (lukema '
@@ -8010,6 +8073,7 @@ function koeAjo() {
         l21Klik(l21Alas(), 20);
         vaite(l21Lukema() === -10 && l21Alas().disabled && !l21Ylos().disabled,
               'luukku ' + paiva + ': viiva ei pysähtynyt −10:een (lukema ' + l21Lukema() + ')');
+        l21Matka(0, -10, 'asteikon alapäässä');
         /* RAAHAUS (P135): sormi luvun −5 kohdalle ja siitä −3:een. */
         l21Veda('pointerdown', -5);
         vaite(l21Lukema() === -5,
@@ -8017,6 +8081,7 @@ function koeAjo() {
         l21Veda('pointermove', -3);
         l21Veda('pointerup', -3);
         l21Kohdalla(-3, 'raahauksen jälkeen');
+        l21Matka(0, -3, 'raahauksen jälkeen');
         vaite(!l21Mittari.classList.contains('lampo__mittari--veto'),
               'luukku ' + paiva + ': raahaus jäi päälle sormen noustua');
         /* Äänten olemassaolo samasta lähteestä, josta tehtävä sen kysyy. */
@@ -8099,11 +8164,20 @@ function koeAjo() {
         l21Uusi(4, -4);
         l21Klik(l21Alas(), 6);
         l21Kohdalla(-10, 'viimeinen kortti');
+        l21Matka(-4, -10, 'viimeinen kortti');
+        var l21Tark = l21Valmis().textContent.trim();
         l21Klik(l21Valmis());
+        vaite(!l21Mittari.querySelector('.lampo__askel, .lampo__lahto'),
+              'luukku ' + paiva + ': viimeisen kortin matka jäi kuittauksen mittariin');
         vaite(!l21Kortti.querySelector('.lampo__ohjaimet, .lampo__nuoli, .lampo__valmis'),
               'luukku ' + paiva + ': mittarin ohjaimet jäivät näkyviin valmiin työn jälkeen');
         var l21Lop = l21Kortti.querySelector('.nappi--lopeta');
         vaite(!!l21Lop, 'luukku ' + paiva + ': viimeinen kortti ei tuonut lopetusnappia');
+        /* Samaan kohtaan ei ilmesty toista samannimistä nappia. */
+        vaite(!!l21Lop && l21Lop.textContent.trim() === 'Jatka tarinaa'
+              && l21Lop.textContent.trim() !== l21Tark,
+              'luukku ' + paiva + ': lopetusnappi on «' + (l21Lop ? l21Lop.textContent.trim() : '')
+              + '» eikä «Jatka tarinaa» (Marko 20.12.)');
         /* «Jatka» ohjainten paikalle mittarin viereen (📐 alla se jäi
            näkymän alapuolelle 390 × 664 -ruudulla). */
         if (l21Lop) {
