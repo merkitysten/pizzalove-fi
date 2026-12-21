@@ -8201,8 +8201,12 @@ TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
 
    ⚠️ NAPPI ON «JATKA», EI «VALMIS» (Marko 20.12. luukussa 21: «Ehkä
    "valmis" on väärä sana tarkastusnapille. Olisiko "Jatka" parempi?»).
-   Viimeisen kortin jälkeen tulee «Jatka tarinaa», jotta samaan kohtaan
-   ei ilmesty toista «Jatka»-nappia. */
+   ⚠️ VIIMEINEN OIKEA «JATKA» VIE SUORAAN TARINAAN, ILMAN «JATKA TARINAA»
+   -NAPPIA (Marko 21.12.: «Sydäntehtävässä sen viimeisen jatkan jälkeen
+   voisi jatkua suoraan tarina, koska nyt tulee vain kaksi painallusta
+   eikä mikään muutu välissä»). P57:n periaate pysyy: lapsi päättää itse
+   painamalla, ajastinta ei ole, ja kultainen sydän jää kuittaukseen
+   (P77). ⛔ Älä palauta `lopeta()`a tähän. */
 TEHTAVAT.kultasydan = function (paikka, o, luukku, valmis, apu) {
   var KORTIT = o.kortit || [];
   var VAST = o.vastaukset || {};
@@ -8330,17 +8334,17 @@ TEHTAVAT.kultasydan = function (paikka, o, luukku, valmis, apu) {
     sydan.classList.add('kulta__sydan--oikein');
     kortti.classList.add('kulta__kortti--tehty');
     if (kierros >= KORTIT.length - 1) {
-      /* ⚠️ Ei tekstiä: b-osa alkaa heti «Viimeinenkin pala syttyi». */
+      /* ⚠️ Ei tekstiä: b-osa alkaa heti «Viimeinenkin pala syttyi».
+         Sydän kuvaksi ennen kuittausta: kehys kopioi `sailyta`-osan
+         sellaisenaan (P77). */
       ohi = true;
       piirra();
-      ohjaimet.remove();
       napit.forEach(function (n) { n.tabIndex = -1; });
       sydan.setAttribute('role', 'img');
       sydan.setAttribute('aria-label', SANAT.taysi || SANAT.sydan || 'Robotin sydän');
-      /* Kultainen sydän jää kuittaukseen (P77). */
       sydanKehys.classList.add('sailyta');
-      kerro(viesti, '', true);
-      lopeta(ala, valmis, SANAT.jatka || 'Jatka tarinaa');
+      /* Suoraan tarinaan (Marko 21.12., ks. otsikko). */
+      valmis();
       return;
     }
     kerro(viesti, '');

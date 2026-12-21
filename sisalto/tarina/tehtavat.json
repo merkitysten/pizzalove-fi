@@ -1444,8 +1444,7 @@
           "sydan": "Robotin sydän",
           "pala": "Pala {N}",
           "taysi": "Robotin sydän hehkuu kokonaan kultaisena",
-          "tarkista": "Jatka",
-          "jatka": "Jatka tarinaa"
+          "tarkista": "Jatka"
         },
         "vastaukset": {
           "alku": "Napauta paloja kultaisiksi ja paina Jatka.",

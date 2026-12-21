@@ -4244,9 +4244,10 @@ function koeAjo() {
           'luukun 22 kultaista sydäntä ei mitattu kertaakaan');
     /* ---- P142 · kuvanvaihto kesken b-osan (luukku 22) ----
        Data: vain luukulla 22, toinen hologrammikuva, b-osan ääni, ja
-       vaihtohetki b-osan sisällä. 📐 `luukku-22-b.m4a` on 100,6 s
-       (ffprobe 21.12.2026). Jos osa leikataan uudelleen, tämä kaatuu —
-       ja niin pitääkin, koska vaihtohetki on silloin mitattava uudelleen. */
+       vaihtohetki b-osan sisällä. 📐 `luukku-22-b.m4a` on 98,8 s
+       (ffprobe 21.12.2026, toinen leikkaus: keskeytynyt «Tehtaassa oli…»
+       pois kohdasta 1:06; «Sitten kuva vaihtui» yhä 35,36–36,70 s). Jos
+       osa leikataan uudelleen, mittaa vaihtohetki ja tämä raja uudelleen. */
     var vaihdot142 = T.luukut.filter(function (l) { return l.kuvanvaihto; });
     vaite(vaihdot142.length === 1 && vaihdot142[0].paiva === 22,
           'P142: kuvanvaihto on luukuilla [' + vaihdot142.map(function (l) { return l.paiva; })
@@ -4255,8 +4256,8 @@ function koeAjo() {
     vaite(v142.kuva === 'luukku-22-jalkeen-2.webp' && v142.aani === 'luukku-22-b',
           'P142: luukun 22 kuvanvaihto on «' + v142.kuva + '» / «' + v142.aani
           + '», odotus luukku-22-jalkeen-2.webp / luukku-22-b');
-    vaite(typeof v142.sekunti === 'number' && v142.sekunti > 0 && v142.sekunti < 100.6,
-          'P142: vaihtohetki ' + v142.sekunti + ' s ei ole b-osan sisällä (0–100,6 s)');
+    vaite(typeof v142.sekunti === 'number' && v142.sekunti > 0 && v142.sekunti < 98.8,
+          'P142: vaihtohetki ' + v142.sekunti + ' s ei ole b-osan sisällä (0–98,8 s)');
     vaite(kuvanvaihtoMitattu, 'P142: luukun 22 tehtävän jälkeistä kuvaa ei mitattu kertaakaan');
     var t142 = koeP142tulos;
     vaite(t142.ajettu, 'P142: kuvanvaihdon simulaatio ei ajautunut (osa löytyi: ' + t142.osa + ')');
@@ -8800,21 +8801,32 @@ function koeAjo() {
         k22Uusi(3, 8);
         k22Sytyta(8);
         k22Maara(16, 'viimeinen kortti');
-        var k22Tark = k22Valmis().textContent.trim();
+        k22EiLukua('viimeisellä kortilla');
         k22Klik(k22Valmis());
+        /* SUORAAN TARINAAN (Marko 21.12.: «nyt tulee vain kaksi painallusta
+           eikä mikään muutu välissä»). Viimeinen oikea Jatka kuittaa
+           vuoron samalla painalluksella: ei «Jatka tarinaa» -nappia. */
+        vaite(k22Kortti.classList.contains('vuoro--tehty') && !k22Kortti.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': viimeinen Jatka ei vienyt suoraan tarinaan '
+              + '(kuittaus ' + k22Kortti.classList.contains('vuoro--tehty') + ', lopetusnappi '
+              + !!k22Kortti.querySelector('.nappi--lopeta') + ', Marko 21.12.)');
         vaite(!k22Kortti.querySelector('.kulta__ohjaimet, .kulta__valmis'),
               'luukku ' + paiva + ': Jatka jäi näkyviin valmiin työn jälkeen');
-        var k22Lop = k22Kortti.querySelector('.nappi--lopeta');
-        vaite(!!k22Lop, 'luukku ' + paiva + ': viimeinen kortti ei tuonut lopetusnappia');
-        vaite(!!k22Lop && k22Lop.textContent.trim() === 'Jatka tarinaa'
-              && k22Lop.textContent.trim() !== k22Tark,
-              'luukku ' + paiva + ': lopetusnappi on «' + (k22Lop ? k22Lop.textContent.trim() : '')
-              + '» eikä «Jatka tarinaa» (Marko 20.12.)');
-        vaite(k22Palat().every(function (n) { return n.disabled && n.getAttribute('aria-pressed') === 'true'; }),
-              'luukku ' + paiva + ': valmiin sydämen palat eivät ole kaikki kultaisia ja kiinni');
-        vaite(!!k22Kortti.querySelector('.kulta__kehys.sailyta') && k22Sydan.getAttribute('role') === 'img',
+        /* Kuittauksessa koko sydän kultaisena kuvana (P77). */
+        var k22Tuotos = k22Kortti.querySelector('.vuoro__tuotos .kulta__kehys .kulta__sydan')
+          || k22Kortti.querySelector('.kulta__kehys .kulta__sydan');
+        var k22Valmiit = k22Tuotos ? Array.prototype.slice.call(k22Tuotos.querySelectorAll('.kulta__pala')) : [];
+        vaite(!!k22Tuotos && k22Tuotos.getAttribute('role') === 'img',
               'luukku ' + paiva + ': kultainen sydän ei jää kuittaukseen kuvana (P77)');
-        k22EiLukua('valmiina');
+        vaite(k22Valmiit.length === 16 && k22Valmiit.every(function (n) {
+                /* Kehys kopioi napit kuittaukseen `span`-elementteinä
+                   (`vuoro__inertti`), joten `disabled` ei kerro mitään:
+                   kiinni = ei painettavaa nappia. */
+                var painettava = n.tagName === 'BUTTON' && !n.disabled;
+                return !painettava && n.classList.contains('kulta__pala--kulta')
+                  && !n.classList.contains('kulta__pala--uusi');
+              }),
+              'luukku ' + paiva + ': kuittauksen sydämen palat eivät ole kaikki kultaisia ja kiinni');
         nyky.kultaVaihe = 5;
         tehty = true;
       }

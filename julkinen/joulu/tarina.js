@@ -2053,8 +2053,7 @@ window.TARINA = {
       "sydan": "Robotin sydän",
       "pala": "Pala {N}",
       "taysi": "Robotin sydän hehkuu kokonaan kultaisena",
-      "tarkista": "Jatka",
-      "jatka": "Jatka tarinaa"
+      "tarkista": "Jatka"
      },
      "vastaukset": {
       "alku": "Napauta paloja kultaisiksi ja paina Jatka.",
@@ -2262,7 +2261,7 @@ window.TARINA = {
   "esikatselu-19.webp": "7f33b2de",
   "esikatselu-20.webp": "7c2660b8",
   "esikatselu-21.webp": "e0150aef",
-  "esikatselu-22.webp": "5af9180a",
+  "esikatselu-22.webp": "0fffd513",
   "esikatselu-23.webp": "19f9f249",
   "esikatselu-24.webp": "6f50a5f1",
   "iso-01.webp": "502fbb6a",
@@ -2286,7 +2285,7 @@ window.TARINA = {
   "iso-19.webp": "bb00edaa",
   "iso-20.webp": "f3aeb145",
   "iso-21.webp": "b2c04a49",
-  "iso-22.webp": "4b5d1a3e",
+  "iso-22.webp": "a7338ba3",
   "iso-23.webp": "33936860",
   "iso-24.webp": "a8d4fb0e",
   "luukku-01.pdf": "927245b0",
@@ -2310,7 +2309,7 @@ window.TARINA = {
   "luukku-19.pdf": "6548508b",
   "luukku-20.pdf": "263b9d59",
   "luukku-21.pdf": "2474d6f0",
-  "luukku-22.pdf": "53416e95",
+  "luukku-22.pdf": "7985dad7",
   "luukku-23.pdf": "fb70ff0a",
   "luukku-24.pdf": "1449fe36"
  }
