@@ -2459,17 +2459,18 @@ MUTAATIOT = [
      "lopeta(puoli, valmis, SANAT.jatka || 'Jatka tarinaa');",
      "lopeta(puoli, valmis);"),
 
-    # ---- P129: vaihekuvien aloitusluukut uuden tarinan mukaan ----
-    # Savu pahenee luukuissa 18-21, kaanne tulee luukussa 22. Vanhat rajat
-    # (18 ja 21) kaatavat itsetestin kohdan 4 (`kalenteri.js`).
-    ('P129: Pahvin sydan alkaa taas luukusta 18',
-     'tarina.js',
-     '   "alkaen": 22,',
-     '   "alkaen": 18,'),
-    ('P129: Sydan heraa alkaa taas luukusta 21',
+    # ---- P139 (21.12., korjaa P129:n): vaihekuva vaihtuu vasta kaanteen jalkeen ----
+    # Vaihe nakyy, kun luukku `alkaen - 1` on koettu. P129:n rajat (22 ja 23)
+    # vaihtoivat taustan jo pimeimman paivan (luukku 21) jalkeen. Ne
+    # kaatavat itsetestin kohdan 4 (`kalenteri.js`).
+    ('P139: Pahvin sydan alkaa taas luukusta 22 (P129)',
      'tarina.js',
      '   "alkaen": 23,',
-     '   "alkaen": 21,'),
+     '   "alkaen": 22,'),
+    ('P139: Sydan heraa alkaa taas luukusta 23 (P129)',
+     'tarina.js',
+     '   "alkaen": 24,',
+     '   "alkaen": 23,'),
 
     # ---- Luukku 15: valitse, sitten kohde — tai veda (Marko 15.12.2026) ----
     # 📐 Vanhassa saannossa palan napautus poisti sen, ja 2–3 palaa peitti

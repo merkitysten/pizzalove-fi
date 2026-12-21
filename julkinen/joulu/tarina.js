@@ -125,13 +125,13 @@ window.TARINA = {
   {
    "nro": 3,
    "nimi": "Pahvin sydän",
-   "alkaen": 22,
+   "alkaen": 23,
    "kuva": "vaihe-3.webp"
   },
   {
    "nro": 4,
    "nimi": "Sydän herää",
-   "alkaen": 23,
+   "alkaen": 24,
    "kuva": "vaihe-4.webp"
   },
   {
@@ -1873,7 +1873,7 @@ window.TARINA = {
    "otsikko": "Viimeinen pizzapala",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-22.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-22-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
@@ -1898,7 +1898,7 @@ window.TARINA = {
    "otsikko": "Kuka on joulupukki?",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-23.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-23-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": false,
@@ -1980,7 +1980,7 @@ window.TARINA = {
    "otsikko": "Maailman mahdottomin laskutoimitus",
    "osa": "OSA V – JOULUN IHME",
    "kuva": "luukku-24.webp",
-   "kuvaJalkeen": null,
+   "kuvaJalkeen": "luukku-24-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
    "varapolku": true,
@@ -2078,9 +2078,9 @@ window.TARINA = {
   "esikatselu-19.webp": "7f33b2de",
   "esikatselu-20.webp": "7c2660b8",
   "esikatselu-21.webp": "e0150aef",
-  "esikatselu-22.webp": "e3253911",
-  "esikatselu-23.webp": "90887839",
-  "esikatselu-24.webp": "2a5108d3",
+  "esikatselu-22.webp": "5af9180a",
+  "esikatselu-23.webp": "19f9f249",
+  "esikatselu-24.webp": "6f50a5f1",
   "iso-01.webp": "502fbb6a",
   "iso-02.webp": "1fcb2331",
   "iso-03.webp": "d6887e31",
@@ -2102,9 +2102,9 @@ window.TARINA = {
   "iso-19.webp": "bb00edaa",
   "iso-20.webp": "f3aeb145",
   "iso-21.webp": "b2c04a49",
-  "iso-22.webp": "0933e69b",
-  "iso-23.webp": "e4041bb9",
-  "iso-24.webp": "db315c1e",
+  "iso-22.webp": "4b5d1a3e",
+  "iso-23.webp": "33936860",
+  "iso-24.webp": "a8d4fb0e",
   "luukku-01.pdf": "927245b0",
   "luukku-02.pdf": "ef1b971f",
   "luukku-03.pdf": "58b96429",
@@ -2126,8 +2126,8 @@ window.TARINA = {
   "luukku-19.pdf": "6548508b",
   "luukku-20.pdf": "263b9d59",
   "luukku-21.pdf": "2474d6f0",
-  "luukku-22.pdf": "e80c44bf",
-  "luukku-23.pdf": "0dc7d265",
-  "luukku-24.pdf": "36fd1cfe"
+  "luukku-22.pdf": "53416e95",
+  "luukku-23.pdf": "fb70ff0a",
+  "luukku-24.pdf": "1449fe36"
  }
 };
