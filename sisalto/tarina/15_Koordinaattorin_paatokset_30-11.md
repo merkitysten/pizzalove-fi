@@ -1601,6 +1601,8 @@ Valorivi luetaan kuin binääriluku, mutta ykkösiä ja nollia ei näytetä laps
 
 ## P127 (16.12.) HARKINNASSA: tarinan suunta luukuista 18–24
 
+**Tila 21.12. (Code):** ratkaistu. Marko hyväksyi suunnan P130:ssa (17.12.), ja luukut 18–21 toteutettiin P131–P135:n mukaan.
+
 Markon ajatus, ei vielä päätetty:
 - Robotin sydämestä hohtaa hologrammi, joka näyttää muistoja.
 - Noin luukussa 19 nähdään ensimmäinen näky: Pahvi lukitsee P1-ZZ4:n häkkivarastoon «ikiajoiksi». Annetaan luulla, että se tehtiin pahuuttaan.
@@ -1629,6 +1631,8 @@ Marko hyväksyi 16.12. Kalenterin viisi vaihekuvaa on kuvitettu vanhan tarinan m
 - vaihe 5 Joulun ihme: 25 (ennallaan)
 
 Aja `tyokalut/tarina.py` ja nosta leima P119:n mukaan.
+
+**Tila 21.12. (Code):** toteutettu `01e4ab7` (16.12.), ⚠️ **korvattu P139:llä:** vaihe 3 alkaa nyt luukusta 23 ja vaihe 4 luukusta 24 (`387df05`). Älä palauta näitä rajoja.
 
 ## P130 (17.12.) Tarinan runko luukuille 18–24 (Marko hyväksyi suunnan)
 
@@ -1734,7 +1738,7 @@ Suunta hyväksytty 20.12. («Joo»), tekstit odottavat Markon lukua. Code ei tot
 
 ## P138 (20.12.) Luukkujen 22–24 kuvat ja värityskuvat valmiina; Basson ulkonäkö tarkennettu
 
-- Uudet kuvat repossa: `julkinen/joulu/kuvat/luukku-22.webp`, `luukku-22-jalkeen.webp`, `luukku-23.webp`, `luukku-23-jalkeen.webp`, `luukku-24.webp`, `luukku-24-jalkeen.webp` (P137:n tarinan mukaan). Jälkeen-kuvat ovat uusia tiedostoja; Code kytkee ne luukkuihin samalla tavalla kuin 19–21 kun P137 hyväksytään.
+- Uudet kuvat repossa: `julkinen/joulu/kuvat/luukku-22.webp`, `luukku-22-jalkeen.webp`, `luukku-23.webp`, `luukku-23-jalkeen.webp`, `luukku-24.webp`, `luukku-24-jalkeen.webp` (P137:n tarinan mukaan). Jälkeen-kuvat ovat uusia tiedostoja; Code kytkee ne luukkuihin samalla tavalla kuin 19–21 kun P137 hyväksytään. **Tila 21.12. (Code):** kytketty jo P139:n `tarina.py`-ajossa (`387df05`, Marko 21.12. «Mukaan nyt»), joten luukut 22–24 näyttävät jälkeen-kuvan jo ennen P137:ää. Samassa ajossa päivittyivät värityskuvien 22–24 välimuistitiivisteet.
 - Värityskuvat 22–24 uusittu (`julkinen/joulu/varityskuvat/luukku-NN.pdf`, `iso-NN.webp`, `esikatselu-NN.webp`). Otsikot: 22 «Viimeinen pizzapala», 23 «Joulupizzan salaisuus», 24 «Maailman mahdottomin laskutoimitus».
 - Basson ulkonäkö (lisäys P136:een, Marko 20.12. «ole tarkkana basson paidan ja ulkonäön suhteen»): turkki ja tukka vaalean persikanbeige, ei oranssi. Paidan symboli on keltainen «<=>» (kulmanuoli, kaksi vaakapalkkia, kulmanuoli), ei yhtenäinen kaksipäinen nuoli. Malli: `luukku-12-jalkeen.webp` ja `luukku-21.webp`. Muut apinat eivät käytä punaista paitaa eivätkä raidallisia housuja.
 
@@ -1753,6 +1757,8 @@ Päivitä `kalenteri.js`:n itsetestin kohta 4 (rivit noin 3286–3297, «vaihe s
 
 Huom: luukun 21 jo kokeneilla tausta palaa vaiheeseen 2, kunnes luukku 22 on koettu. Tämä on hyväksytty (luukku 21 on tarinan pimein päivä). Vaihekuvat 3–5 ovat yhä vanhan tarinan kuvia; niiden uusiminen on erillinen työ.
 
+**Tila 21.12. (Code):** toteutettu `387df05`. Vaihekuvat 3–5 uusittiin P140:ssä.
+
 ## P140 (21.12.) Vaihekuvat 3–5 uusittu uuden tarinan mukaan
 
 Marko pyysi 21.12. Sommitelma ennallaan, muutettu vain hahmot ja tarinan esineet: Basso P138:n mukaan ja 10-kiven lyhty kädessä, Poksi ohut pizzalaatikko, robotti P1-ZZ4 mukana kaikissa kolmessa.
@@ -1769,8 +1775,118 @@ Tarkennus 21.12. (Marko): tehtaassa on vain YKSI kokkiapina (kokin hattu ja takk
 
 - **Luukun 22 luvut** (ei kiireellinen).
 - Tietokonenäkymä (kuva pieni keskellä, reunat tyhjinä): ei kiireellinen, joulukuun aikana.
+- **Muut avoimet Markon päätökset** (Coden tarkistus 21.12.): ks. alla «Tilakatsaus 21.12.2026», kohta B.
+
+## Tilakatsaus 21.12.2026 (Code tarkisti koko lokin repoa vasten)
+
+Marko 21.12.: «Tarkasta koko P-lista, että se olisi ajantasalla.» Kohdat P1–P140 verrattiin repoon: git-historiaan, koodiin, `tehtavat.json`:iin, `kasikirjoitus.md`:hen sekä kuva- ja äänikansioihin. Kaikki alla mainitut commitit on tarkistettu olemassa oleviksi. Vanhoja kohtia ei kirjoitettu uudelleen. Tämä osio kertoo, mikä on yhä auki, mikä on korvautunut ja mikä on tehty ilman tilamerkintää.
+
+### A. Yhä tekemättä
+
+1. **Luukku 22 (aukeaa 22.12.), P98:n «Korjattava ristiriita»:** pizzamiljonäärin repliikki «Muistin koodin heti, kun lakkasin laskemasta paloja. Se oli kolme.» on yhä luukussa 22 (`kasikirjoitus.md` noin rivi 1457, livenä `tarina.js`:ssä). Se poistuu P137:n mukana. Jos P137 ei ehdi, koordinaattori poistaa rivin käsikirjoituksesta ennen avautumista.
+2. **Luukut 22 ja 23, koukku (P30):** käsikirjoituksessa ei ole `[[KOUKKU]]`-osaa, vaikka luukuissa 1–21 on. Koukut tulevat P137:n mukana.
+3. **P80 (c)–(d), uusi Poksi vanhoihin kuviin:** aloitusoppaan kuva (`opastus-basso-poksi.webp`), vaihekuvat 1–2 sekä luukkujen 1–7 päivä-, jälkeen- ja värityskuvat ovat yhä 30.11.–4.12. versioita. Kansiota `vanhat_versiot/poksi_vanha/` ei ole. Vaihekuvassa 2, joka näkyy luukun 22 kokemiseen asti (P139), Bassolla on vanha messinkilyhty (P81). Myös varmistuskortin `poksi-kysyy.webp` (P52) on vanha Poksi (`77cf86b`, 3.12.).
+4. **P46, ruututekstien ajatusviivat (Codelle):** `tehtavat.js` noin rivit 625 ja 697 «En löydä — näytä mistä etsiä» ja noin rivi 1033 «Vedä pala pizzaan — tai napauta palaa ja sitten pizzaa.» Tekstit korjataan P46:n muotoon. Samalla päivitetään `kalenteri.js`:n vartija (noin rivi 11198), joka vertaa vanhaan merkkijonoon ja jäisi muuten aina todeksi.
+5. **P22, Tekijät:** rivi «Kertoja: Marko Blomqvist» puuttuu. `index.html` (noin rivi 344) sisältää yhä vain kommentin «kun äänitteet tulevat», vaikka äänet tulivat 1.12.
+6. **P10, «Lue tarina» -kuvakirja:** ei rakennettu (piti olla valmis 6.12.), eikä mikään myöhempi kohta peru sitä.
+7. **P35 kohta 1, kirjekortti:** korttia ei ole, vaan Basson kirje näkyy tavallisena kursiivina (`.tarina em`). Kohta 2 (itsetesti) on tehty.
+8. **P36, täyteäänet luukussa 24:** täytteiden nimet soivat vain luukussa 2 (`aani.js`), joten luukun 24 {TOIVEPIZZA} jää ilman niitä. Tehdään luukun 24 äänitteiden mukana.
+9. **P30, koukkujen pohjamusiikki:** valitsematta, eikä paikkaa `aanet/pohja-koukku.m4a` ole koodissa.
+10. **Äänittämättä:** `tehtava-11-kierros-1…3` (P93 A.2) ja `tehtava-21-1` (P135). Koodi on valmis, ja joulukoe näyttää molemmat 🟡-rivinä. Kalenterikansion äänityslista `aanet/00_Aanitettavat_korjaukset.md` on päivitetty viimeksi 9.12., eikä siinä ole kumpaakaan.
+11. **P91 kohta 1 ja P93 D.2:** luukun 11 omia laatikko- ja pizzakuvia ei tehty, vaan tehtävä käyttää luukun 10 laatikkokuvia. Luukku on mennyt, joten kohdan voi sulkea.
+
+### B. Markon päätettävät (kysytty, vastausta ei ole lokissa)
+
+- **P10:** tehdäänkö «Lue tarina» -kuvakirja, vai poistuuko kohta?
+- **P80 (c)–(d):** uusitaanko Poksi luukkujen 1–7 kuviin, aloitusoppaan kuvaan ja vaihekuviin 1–2, vai jätetäänkö ennalleen?
+- **P72 (b)–(d):** ruututila on yhä esikatselu (`?ruudut=1`). Jääkö se esikatseluksi joulun yli?
+- **P75, jäännös:** luukun 4 palarivin suora ylösliu'utus vierittää yhä. Vaihtoehdot ovat vaakakaruselli, JS-vieritys tai ennallaan; luukku on mennyt.
+- **P76:** luukun 5 pizza jää 390×664-ruudulla taitteen alle. Vieritetäänkö lapsen puolesta?
+- **P40:** otsikoita ei ole luettu ääneen (käytäntö luukuissa 15–21). Vahvistetaanko käytäntö?
+- **P57:** reki on luukun 24 päätehtävä eikä lisätehtävä. Tehdäänkö luukulle 24 erillinen lisätehtävä?
+- **P94:** luukun 24 loppuosa oli noin 3:20. Pituus tarkistetaan P137:n tekstistä 2 minuutin sääntöä vasten ennen äänitystä.
+- **P68 kohta 3, P69, P70 kohta 3 ja soittimen kolmas tila:** iPhone-kuittaus puuttuu. Kohdat ovat todennäköisesti kunnossa, koska P89–P93:n puhelintesteissä ei näkynyt vikaa.
+- **Mutaatiosarjan rinnakkaistaminen:** ks. 8.12. merkintä tämän tiedoston lopussa.
+
+### C. Korvautuneet kohdat: lue myöhempi kohta ennen vanhaa
+
+- **P2:** luukku 20 ei ole enää laskuluukku (parit, P114/P134). Laskuluukut ovat 5, 10, 11 ja 19.
+- **P3:** luukussa 19 pizzan arvo näkyy tehtävän aikana (P132).
+- **P5:** luukku 23 toteutettiin supistettuna (`98b7413`: 4 vaihtoehtoa, 6 korttia). Korvautuu P137:llä.
+- **P7:** luukun 7 kuittaus korvautui P64/P74:llä.
+- **P8:** luukku 12 korvautui P95:llä ja luukku 21 P135:llä.
+- **P11:** äänten käsittely tarkentui P37:ssä, P69:ssä ja P128:ssa. ⚠️ Alun hiljaisuutta ei leikata (P69). Kuuntelunapit korvautuivat soitinpalkilla (P72, P73).
+- **P13:** luukun 2 kysyjä on Poksi (`8f359b0`). Luukun 18 kohdat raukesivat, koska luukku kirjoitettiin uudelleen (P130, P131).
+- **P18:** luukun 11 äänijako korvautui P91/P92:lla (`luukku-11-c`:tä ei ole).
+- **P20 kohta 4 ja P21 kohta 3:** tausta näkyy myös puhelimella, ja asennettuna on yksi sumennus (Marko 1.–2.12., `0f0a2bb`, `7931ed1`).
+- **P26:** `tarina.py` toimii ilman kuvalähteitä (`7bebd92`), joten käsin korjausta ei tarvita.
+- **P27:** nimiehdotukset ratkesivat (Marko 1.12.; luukku 11 P56/P92, luukku 18 P131).
+- **P34:** luukun 16 kohta raukesi, koska luukku kirjoitettiin uudelleen. Sääntö tarkentui P81:ssä ja P88:ssa.
+- **P37:** Code leikkaa ja käsittelee äänet P128:n ohjeen mukaan.
+- **P44:** osoitinta ei tehty, ja luukku 4 on mennyt. Kohta on suljettu.
+- **P46:** «vaihekuva» tarkoittaa tässä luukun päiväkuvaa (`luukku-NN.webp`), ei P129–P140:n taustakuvaa `vaihe-N.webp`. Värityskuvien jakelu on toteutettu (`4626d43`, `c307ad3`). Kuulijan korvan läpiluku ratkesi äänityksissä.
+- **P46, P47 B ja P54, luukkujen 14–21 kuvat ja paikat:** vanhentuneita, koska tehtävät tehtiin uudelleen (P98–P135). Kiilakuva, reseptin aukko ja katkoviivapaikat on poistettu, ja `tyokalut/kuvajono.txt` on tyhjä.
+- **P56:** luukun 11 nimi on «Voiko kaikkea punnita?» (P92).
+- **P65:** luukkujen 16 ja 18 rivit poistuivat uudelleenkirjoituksessa. Periaate on voimassa.
+- **P72 kohta 4:** tehtäväosion omaa Jatka-nappia ei ole, vaan tehtävän Jatka vie suoraan eteenpäin (Marko 9.12., `c07f73c`).
+- **P75, mittaus «vetoja kuusi»:** vanhentunut. Vetoja on nyt myös luukuissa 9, 15, 17, 18 ja 21.
+- **P76 ja P77, numero käytetty kahdesti:** rivin noin 841 P76 koskee hiljaisia repliikkejä ja rivin noin 846 P77 luukkua 8. Viittaus ilman tarkennusta tarkoittaa ensimmäisiä P76:ta (ruututila) ja P77:ää (luukun 7 kuittaus).
+- **P77 (luukku 7), tulosvartijat:** luukun 11 tulos on kolme yhtälöä (P91) ja luukun 19 arvopizzarivi (P132). Molemmat mitataan mutaatioin.
+- **P78:** luukun 9 tarina ja kuvat korvautuivat P83:lla, kysymys P85:llä ja jakaminen kahdeksi vaiheeksi P86:lla. `tehtava-09-2` ei ole käytössä.
+- **«Hahmojen tuntomerkit kuvissa» (P52:n yhteydessä, Marko 3.12.):** Poksin kuvaus korvautui P79:llä, P80:llä ja P136:lla (litteä, lähes neliön muotoinen pizzalaatikko, referenssisarja v2).
+- **P95:** ⛔ «luukku 18 ei saa muuttua» ei ole enää voimassa. Luukku 18 on `leikkaa` (P131).
+- **P98, kaari 14–24:** korvautui P109:llä, P126:lla, P127/P130–P135:llä ja luonnoksella P137. Voimassa on vain periaate «Pahvi pysyy pahana luukkuun 22 asti».
+- **P101 kohta 5 ja P110 kohta 2 («Ohita» tekstilinkiksi):** kumottu P117 kohdassa 2. Nappi pysyy kultareunaisena.
+- **P102 kohdat 2–3:** numerot siirtyivät. Jakotehtävä on luukussa 15 ja valokuvat luukussa 16 (P109, P117).
+- **P103:** toteutui osin (luukut 14 ja 19). Motiivi korvautui P130:ssa: Pahvi suojeli robottia.
+- **P104, P107 ja P108:** ehdotukset eivät toteutuneet sellaisinaan, vaan korvautuivat P109:llä, P126:lla, P130–P135:llä ja P137:llä. Luukun 20 parit toteutuivat P114:ssä.
+- **P109:** hyväksyttiin P111:ssä. Otsikot korvautuivat P121:llä ja P126:lla, ja kierroksia on neljä (P118).
+- **P111:** toteutettu `3daba70`. Myöhemmin muuttuivat kierrokset (P118), Jatka-nappi (P113), resepti (odottaa luukkua, `70_resepti_odottaa_luukkua.md`) ja otsikot (P121, P126).
+- **P117 kohta 3, kuvajono:** vanhentunut, koska luukkujen 17–19 tehtävät vaihtuivat (P126, P131, P132).
+- **P121:** luukku 18 ei ole «Viimeinen lukko» vaan «Violetti sydän» (P131).
+- **P122:** kulmapisteet poistettiin (P125).
+- **P130:** luukun 18 «Isompi pala» ja kahdeksasosat korvautuivat P131:llä (2, 4 ja 3 apinaa), sydän P133:lla ja luukut 22–24 luonnoksella P137.
+- **`docs/`-ohjeet (P20 kohta 11, P45–P82 useissa kohdissa):** historiaa. `docs/` ei ole gitissä 8.12. jälkeen (`4b0b0cb`), vaan julkaisu rakentuu GitHub Actionsissa.
+
+### D. Tehty, mutta kohdassa ei ole tilamerkintää
+
+- **P1–P44:**
+  - E1–E6 `f89d9fc`, `4443181`
+  - P9 `4443181`, P12 `171a64f`, P14 `ad75464`
+  - P15–P16 `e0a7b99`, P17 `a7dd705`, P18 `b259a90`
+  - P19 `794bb61`, P20 `39fabc2`, P21 `65b9bac`
+  - P22 `b3c5ff6` (paitsi kertojarivi, kohta A5), P23 `e65dcc3`
+  - P31 `0adab18`, P32 `ffc4944`
+  - P36 `3793eb7` (luukku 2), P38 ja P41 `d8f4fda`
+  - P39 `ad96802`, P40 `97fd90f`
+  - P41 myös `cff2a27`, P41b `7ef12e1`, P43 `02f36ed`
+- **P45–P79:**
+  - P45 `b8ed085`, P47 `af98ef1` ja `c8ec21e`
+  - P48–P49 `961b4c4`, P50 `bb28a93`
+  - P51–P52 `be552e0`, P53 `a551651`, P54 `df76c5c`, P55 `1a4b878`
+  - P57 `379f3a0`, P60 `657cb71`, P61 `7235088`
+  - P62 `3219756`, P64 `2f4fe32`
+  - P77 (luukku 8) kohta 4 `c7788af`
+- **P80–P115:**
+  - P83 kohta 6 `1f1c813`, P85–P86 äänet `e72bfcf`
+  - P86 `0c04884` ja `fbfbfe3`, P87 `06d004b`…`13656ca`
+  - P89 `eab3818`, P91 `1071992`, P92 `95cb6cd`, P93 `1469a30`
+  - P95 `7e60352`, P96–P97 `6f5e266`
+  - P100 `a4bf534`, P101 `7c63271`, P110 `622b21f`
+  - P111–P113 `3daba70` ja `b1a6972`
+  - P114 `c19bf7e`, P115 `41be30e`
+- **P116–P140:**
+  - P116 kohta 2 `7934b36` (muissa tehtävissä ei ollut kaksoispäätettä)
+  - P117, P118 ja P120 «Codelle» `b15b394`
+  - P122–P124 `08784d6`
+  - P126 `1d87e7f` ja `b4b8376`, P128 `b4b8376`
+  - P131 `988c3e6`, P132 `f1ba591`
+  - P134 `a20aaf3` (tehtävä muuttui Markon pyynnöstä 20.12.: `ef1e6be`, `a1391d2`)
+  - P135 `30c1365` ja `4abe6f6`
 
 ## Coden ehdotuksista: mitä voi aloittaa heti
+
+**Tila 21.12. (Code):** historiaa. Kaikki tämän osion kohdat tehtiin 30.11.–10.12. Luukkujen 15, 19 ja 20 tehtävät vaihtuivat myöhemmin (P117, P132, P134), eikä luukun 19 sydänpohjaa enää tarvita.
 
 - **Ensin** testipalautteen 3 A-kohdat (A1, A2, A4 ja A5; A3 korvautuu E5:llä) ja etusivun kohdat E1–E6. Ne tehdään ennen 1.12. klo 00, ja luukun 2 kyltti (E6) ennen 2.12.
 - **Sen jälkeen luukku 8** (leikkaus), Coden ehdotuksen mukaan. Se ei odota mitään päätöstä.
