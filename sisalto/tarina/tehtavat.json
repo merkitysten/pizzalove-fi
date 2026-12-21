@@ -197,6 +197,24 @@
     ],
     "2": "zoom"
   },
+  "kuvanvaihto": {
+    "_lue": [
+      "P142 (Marko 21.12.2026): jalkeen-kuva vaihtuu toiseen kesken tarinaosan.",
+      "`aani` = tarinaosan aanitiedosto, jonka aikana vaihto tapahtuu.",
+      "`sekunti` = vaihtohetki SEKUNTEINA aanitteen alusta: TAMA ON SE",
+      "YKSI SAADETTAVA VAKIO. Kuva ristihaivytetaan (0,8 s) tassa kohdassa.",
+      "Lukija (ei aanta), ohitus, keskeytys ja kelaus ohi = toinen kuva heti.",
+      "Luukku 22: lause «Sitten kuva vaihtui.» alkaa 35,36 s ja paattyy",
+      "36,70 s (luukku-22-b.m4a, ffmpeg silencedetect -45 dB, mitattu",
+      "21.12.2026). P142:n alkuarvo 36 % kestosta olisi 36,2 s.",
+      "Marko antaa tarkan sekunnin myohemmin."
+    ],
+    "22": {
+      "kuva": "luukku-22-jalkeen-2.webp",
+      "aani": "luukku-22-b",
+      "sekunti": 35.4
+    }
+  },
   "paikkamerkit": {
     "_lue": [
       "Kasikirjoituksessa on kaksi paikkamerkkia, jotka selain korvaa.",

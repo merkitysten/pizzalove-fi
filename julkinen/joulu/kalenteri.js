@@ -2006,6 +2006,20 @@ function lisaaTarina(html) {
      jokainen osa soittaisi raidan a. Vieritettävässä näkymässä luku on
      sama kummin päin, koska kaikki osat ovat silloin yhdessä säiliössä. */
   var jarjestys = sisus.querySelectorAll('.tarina').length - 1;
+  /* P142: osa, jonka aikana kuva vaihtuu. Toinen kuva ladataan heti, jotta
+     häivytys alkaa ajallaan, ja lukija saa sen heti (ks. `kuvanvaihtoVahti`).
+     Vahti kysytään myös osan loputtua: rikkinäinen tiedosto päättää raidan
+     ilman soittimen ilmoitusta. */
+  var vaihtoOsa = kuvanvaihtoPala(jarjestys);
+  if (vaihtoOsa) {
+    nyky.vaihto.pala = true;
+    new Image().src = 'kuvat/' + nyky.luukku.kuvanvaihto.kuva;
+    kuvanvaihtoVahti();
+  }
+  function vaihtoLopuksi(arvo) {
+    if (vaihtoOsa) kuvanvaihtoVahti();
+    return arvo;
+  }
   /* ⚠️ LUPAUS PALAUTETAAN, JOTTA SEURAAVA OSA VOI ODOTTAA TÄMÄN LOPPUUN.
      📐 Mitattu 2.12.2026 luukusta 2: `jatka()` lisäsi tarinaosan ja koukun
      SAMALLA KIERROKSELLA, ja koukun ääni katkaisi osan c:n heti alkuunsa.
@@ -2014,9 +2028,9 @@ function lisaaTarina(html) {
   if (ruudut) ruutuToistoKirjaa(function () { return soitaPala(jarjestys); });
   if (ruudut) {
     return osioAani(ruudut.kohde, function () { return soitaPala(jarjestys); })
-      .then(naytaVuoroKuuntelussa);
+      .then(vaihtoLopuksi).then(naytaVuoroKuuntelussa);
   }
-  return soitaPala(jarjestys).then(naytaVuoroKuuntelussa);
+  return soitaPala(jarjestys).then(vaihtoLopuksi).then(naytaVuoroKuuntelussa);
 }
 
 /* Kuunnellaanko juuri nyt? Ääni päällä JA tällä luukulla on äänitys. */
@@ -2593,6 +2607,120 @@ function naytaJalkeen(sitten) {
   };
   jalkeen.src = 'kuvat/' + l.kuvaJalkeen;
   arkki.appendChild(hetki);
+}
+
+/* ===================================================== P142 · KUVANVAIHTO
+   Marko 21.12.2026 (P142): luukun 22 b-osassa hologrammi näyttää kaksi
+   muistoa. Jälkeen-kuva vaihtuu toiseen kohdassa «Sitten kuva vaihtui.»
+   pehmeällä ristihäivytyksellä (0,8 s), ja toinen kuva jää näkyviin osan
+   loppuun ja tehtävän jälkeiseen näkymään.
+
+   ⚠️ VAIHTOHETKI ON DATAA, EI KOODIA: `luukku.kuvanvaihto.sekunti`
+   (lähde `tehtavat.json`/`kuvanvaihto`). Marko antaa tarkan sekunnin, ja
+   sen vaihtaminen ei saa vaatia koodimuutosta.
+
+   Yksi vahti, kolme ehtoa:
+     1. osan ääni on ladattuna (myös tauolla) → vaihto, kun kohta ≥
+        sekunti. Kelaus vaihtohetken ohi on sama asia.
+     2. osan ääni loppui, katkesi tai estettiin → vaihto heti
+        (lapsi ohitti tai keskeytti äänen)
+     3. osan teksti on ruudulla eikä kuunnella → vaihto heti (lukija)
+   ⚠️ TAUKO EI OLE KESKEYTYS: kertoja jatkaa samasta kohdasta, ja kuva
+   vaihtuu silloin kun lause kuuluu.
+   ⚠️ YKSISUUNTAINEN. Kelaus taaksepäin tai osan uusinta ei palauta
+   ensimmäistä kuvaa: P142 sanoo «toinen kuva jää näkyviin».
+   ⛔ Älä tee tästä luukun 22 ehtoa (`paiva === 22`): vaihto kuuluu dataan,
+   ja muilla luukuilla `kuvanvaihto` on null. */
+var KUVANVAIHTO_HAIVYTYS = 800;   // ms; sama kuin `.kuvanvaihto` kalenteri.css:ssä
+
+function kuvanvaihto() {
+  var v = nyky && nyky.luukku && nyky.luukku.kuvanvaihto;
+  if (!v) return null;
+  if (!nyky.vaihto) nyky.vaihto = { pala: false, soi: false, tehty: false };
+  return v;
+}
+
+/* Kantaako luukun tarinaosa (järjestysluku luukussa) vaihdon äänen? */
+function kuvanvaihtoPala(jarjestys) {
+  var v = kuvanvaihto();
+  return !!v && NorsuAani.palanAanet(nyky.luukku.paiva, jarjestys, null)
+    .indexOf(v.aani) >= 0;
+}
+
+function kuvanvaihtoVahti() {
+  var v = kuvanvaihto();
+  if (!v || nyky.vaihto.tehty) return;
+  if (NorsuAani.nimi() === v.aani) {
+    nyky.vaihto.soi = true;
+    var k = NorsuAani.kohta();
+    if (k && k.sijainti >= v.sekunti) vaihdaKuva();
+    return;
+  }
+  if (nyky.vaihto.soi) { vaihdaKuva(); return; }
+  if (nyky.vaihto.pala && !kuunnellaan()) vaihdaKuva();
+}
+
+/* Kaikki tarinan kuvat vaihtuvat: päiväkuva ja ruututilan jatkokuva. */
+function vaihdaKuva() {
+  var v = kuvanvaihto();
+  if (!v || nyky.vaihto.tehty) return;
+  nyky.vaihto.tehty = true;
+  var pehmea = !(window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  Array.prototype.forEach.call(sisus.querySelectorAll('#paivakuva, .jatkokuva'),
+    function (kuva) { ristihaivyta(kuva, 'kuvat/' + v.kuva, pehmea); });
+}
+
+/* ⚠️ UUSI KUVA HETI OIKEAAN ELEMENTTIIN, VANHAN KOPIO PÄÄLLE HÄIPYMÄÄN.
+   Näin näkymän tila on oikea samalla hetkellä kuin vaihto päätetään,
+   vaikka häivytys kestää 0,8 s. Kopio peittää kuvan, kunnes uusi on
+   ladattu, ja häipyy vasta sitten: hitaalla yhteydellä lapsi ei näe
+   tyhjää kehystä.
+   ⚠️ KOPIO ON VIRRASSA NEGATIIVISELLA MARGINAALILLA, EI `position:absolute`.
+   Päiväkuvan vanhempi ei ole asemoitu (`.kuvakaari` vain kyltin kanssa),
+   ja asemointi siirtäisi kaikki sen absoluuttiset lapset. Ylämarginaali on
+   −(kuvan korkeus + kuvan oma alamarginaali) ja alamarginaali palauttaa
+   sen, joten kopio osuu kuvan päälle ja viereinen sisältö ei liiku: sama
+   tulos tavallisessa lohkossa (marginaalit yhdistyvät) ja flex-sarakkeessa
+   (eivät yhdisty). */
+function ristihaivyta(kuva, uusi, pehmea) {
+  var vanha = kuva.getAttribute('src');
+  var lev = kuva.offsetWidth, kork = kuva.offsetHeight;
+  if (!pehmea || !vanha || vanha === uusi || !lev || !kork || !kuva.parentNode) {
+    kuva.src = uusi;
+    return;
+  }
+  var st = getComputedStyle(kuva);
+  var ala = parseFloat(st.marginBottom) || 0;
+  var paalle = document.createElement('img');
+  paalle.className = 'kuvanvaihto';
+  paalle.alt = '';
+  paalle.setAttribute('aria-hidden', 'true');
+  paalle.src = vanha;
+  paalle.style.width = lev + 'px';
+  paalle.style.height = kork + 'px';
+  paalle.style.marginTop = -(kork + ala) + 'px';
+  paalle.style.marginBottom = ala + 'px';
+  paalle.style.borderRadius = st.borderRadius;
+  paalle.style.objectFit = st.objectFit;
+  kuva.parentNode.insertBefore(paalle, kuva.nextSibling);
+  var alkanut = false;
+  function haivyta() {
+    if (alkanut) return;
+    alkanut = true;
+    /* Tyylin luku ennen luokkaa: siirtymä alkaa peittävästä tilasta.
+       ⛔ Ei `requestAnimationFrame`: se ei laukea taustavälilehdessä, ja
+       kopio jäisi silloin peittämään uutta kuvaa. */
+    void getComputedStyle(paalle).opacity;
+    paalle.classList.add('kuvanvaihto--pois');
+    setTimeout(function () {
+      if (paalle.parentNode) paalle.parentNode.removeChild(paalle);
+    }, KUVANVAIHTO_HAIVYTYS + 150);
+  }
+  kuva.addEventListener('load', haivyta, { once: true });
+  kuva.addEventListener('error', haivyta, { once: true });
+  kuva.src = uusi;
+  setTimeout(haivyta, 4000);    // varaverkko: lataus ei saa jumittaa kopiota
 }
 
 function paata() {
@@ -4114,6 +4242,76 @@ function koeAjo() {
           'luukun 21 lämpömittaria ei mitattu kertaakaan');
     vaite(!kalenterissa('kultasydan') || kultaMitattu,
           'luukun 22 kultaista sydäntä ei mitattu kertaakaan');
+    /* ---- P142 · kuvanvaihto kesken b-osan (luukku 22) ----
+       Data: vain luukulla 22, toinen hologrammikuva, b-osan ääni, ja
+       vaihtohetki b-osan sisällä. 📐 `luukku-22-b.m4a` on 100,6 s
+       (ffprobe 21.12.2026). Jos osa leikataan uudelleen, tämä kaatuu —
+       ja niin pitääkin, koska vaihtohetki on silloin mitattava uudelleen. */
+    var vaihdot142 = T.luukut.filter(function (l) { return l.kuvanvaihto; });
+    vaite(vaihdot142.length === 1 && vaihdot142[0].paiva === 22,
+          'P142: kuvanvaihto on luukuilla [' + vaihdot142.map(function (l) { return l.paiva; })
+          + '], odotus vain luukku 22');
+    var v142 = (vaihdot142[0] || {}).kuvanvaihto || {};
+    vaite(v142.kuva === 'luukku-22-jalkeen-2.webp' && v142.aani === 'luukku-22-b',
+          'P142: luukun 22 kuvanvaihto on «' + v142.kuva + '» / «' + v142.aani
+          + '», odotus luukku-22-jalkeen-2.webp / luukku-22-b');
+    vaite(typeof v142.sekunti === 'number' && v142.sekunti > 0 && v142.sekunti < 100.6,
+          'P142: vaihtohetki ' + v142.sekunti + ' s ei ole b-osan sisällä (0–100,6 s)');
+    vaite(kuvanvaihtoMitattu, 'P142: luukun 22 tehtävän jälkeistä kuvaa ei mitattu kertaakaan');
+    var t142 = koeP142tulos;
+    vaite(t142.ajettu, 'P142: kuvanvaihdon simulaatio ei ajautunut (osa löytyi: ' + t142.osa + ')');
+    if (t142.ajettu) {
+      var e142 = ' (odotus ' + t142.ensin + ')', j142 = ' (odotus ' + t142.toinen + ')';
+      vaite(t142.nimi === v142.aani,
+            'P142: b-osa ei alkanut soida lisaaTarinasta (soi: ' + t142.nimi + ')');
+      vaite(t142.alussa === t142.ensin,
+            'P142: kuva vaihtui heti b-osan alussa: ' + t142.alussa + e142);
+      vaite(t142.tauolla === t142.ensin,
+            'P142: tauko vaihtoi kuvan (tauko ei ole keskeytys): ' + t142.tauolla + e142);
+      vaite(t142.ennen === t142.ensin,
+            'P142: kuva vaihtui ennen «Sitten kuva vaihtui.» (0,3 s ennen): ' + t142.ennen + e142);
+      vaite(t142.jalkeen === t142.toinen,
+            'P142: kuva ei vaihtunut vaihtohetkellä: ' + t142.jalkeen + j142);
+      vaite(t142.paalle === t142.ensin,
+            'P142: vaihto ilman ristihäivytystä — ensimmäinen kuva ei jäänyt häipymään '
+            + 'uuden päälle (' + t142.paalle + ')');
+      vaite(t142.kesto === '0.8s',
+            'P142: häivytys kestää ' + t142.kesto + ', odotus 0.8s');
+      vaite(t142.ero <= 1.5,
+            'P142: häipyvä kuva ei ole päiväkuvan päällä (ero ' + t142.ero + ' px)');
+      vaite(t142.siirtyma <= 1,
+            'P142: häivytys siirsi kuvan alla olevaa sisältöä ' + t142.siirtyma + ' px');
+      vaite(t142.takaisin === t142.toinen,
+            'P142: kelaus taaksepäin palautti ensimmäisen kuvan: ' + t142.takaisin + j142);
+      vaite(t142.lopussa === t142.toinen && t142.ladattu,
+            'P142: toinen kuva ei jäänyt näkyviin häivytyksen jälkeen: ' + t142.lopussa
+            + ' (ladattu ' + t142.ladattu + ')');
+      vaite(t142.haipyy,
+            'P142: ensimmäinen kuva ei häipynyt (kopio peitti uutta kuvaa ilman häivytystä)');
+      vaite(!t142.paalleJai, 'P142: häipynyt kuva jäi ruudulle häivytyksen jälkeen');
+      vaite(t142.rikkiEnnen === t142.ensin && t142.rikki === t142.toinen,
+            'P142: rikkinäinen äänitiedosto jätti ensimmäisen kuvan: ' + t142.rikkiEnnen
+            + ' → ' + t142.rikki + j142);
+      vaite(t142.katkeaaEnnen === t142.ensin && t142.katkeaa === t142.toinen,
+            'P142: katkennut ääni ei näyttänyt toista kuvaa: ' + t142.katkeaaEnnen
+            + ' → ' + t142.katkeaa + j142);
+      vaite(t142.aaniPois === t142.toinen,
+            'P142: äänen sammutus kesken ei näyttänyt toista kuvaa: ' + t142.aaniPois + j142);
+      vaite(t142.kelausEnnen === t142.ensin && t142.kelaus === t142.toinen,
+            'P142: kelaus vaihtohetken ohi ei vaihtanut kuvaa: ' + t142.kelausEnnen
+            + ' → ' + t142.kelaus + j142);
+      vaite(t142.lukija === t142.toinen,
+            'P142: lukija (ei ääntä) ei saanut toista kuvaa: ' + t142.lukija + j142);
+      /* Ruututilan jatko-osiossa on oma kopio jälkeen-kuvasta (P89
+         kohta 5), ja lapsi katsoo juuri sitä b-osan aikana. */
+      if (t142.ruudut) {
+        vaite(t142.jatkoAlussa === t142.ensin && t142.jatkoJalkeen === t142.toinen,
+              'P142: ruututilan jatkokuva ei vaihtunut: ' + t142.jatkoAlussa + ' → '
+              + t142.jatkoJalkeen + j142);
+        vaite(t142.jatkoLukija === t142.toinen,
+              'P142: ruututilan jatkokuva lukijalle: ' + t142.jatkoLukija + j142);
+      }
+    }
     vaite(todisteMitattu, 'luukun 23 todisteita ei mitattu kertaakaan');
     vaite(valokuvaMitattu, 'luukun 14 valokuvia ei mitattu kertaakaan');
     /* ⚠️ RESEPTI ODOTTAA LUUKKUA (P126, muistio 70): luukku 17 on nyt
@@ -4326,6 +4524,17 @@ function koeAjo() {
         + 'napautuksin (jäljellä: ' + (jaljella || 'ei nappeja') + '; palaute: '
         + ((sisus.querySelector('.palaute') || {}).textContent || '—').slice(0, 60) + ')');
       vaite(koettu(paiva), 'luukku ' + paiva + ': luukku ei merkitty koetuksi');
+      /* P142 · TEHTÄVÄN JÄLKEINEN NÄKYMÄ NÄYTTÄÄ TOISEN KUVAN. Kävely on
+         lukutila (ei ääntä), joten kuva on vaihtunut jo osan tullessa
+         ruudulle, eikä mikään luukun lopussa saa palauttaa ensimmäistä. */
+      if (nyky.luukku.kuvanvaihto) {
+        kuvanvaihtoMitattu = true;
+        var pk142 = sisus.querySelector('#paivakuva');
+        vaite(!!pk142 && pk142.getAttribute('src') === 'kuvat/' + nyky.luukku.kuvanvaihto.kuva,
+              'luukku ' + paiva + ': luukun lopussa päiväkuva on «'
+              + (pk142 ? pk142.getAttribute('src') : 'ei kuvaa') + '», odotus toinen kuva '
+              + nyky.luukku.kuvanvaihto.kuva + ' (P142)');
+      }
       /* P46 · värityskuva. ⚠️ Väite on KUVAN OSOITTEESTA: väärä numero
          näyttäisi toisen luukun kuvan, ja ruudulla se näyttäisi täysin
          oikealta. ⚠️ Nappia «Avaa värityskuva» ei enää ole (Marko
@@ -5038,6 +5247,7 @@ function koeAjo() {
   var arvopizzatMitattu = false;
   var lampoMitattu = false;
   var kultaMitattu = false;
+  var kuvanvaihtoMitattu = false;   // P142: tehtavan jalkeinen kuva kavelyssa
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -12384,7 +12594,7 @@ var koeP68 = { ajettu: false, estetty: null };
    palasi. Siksi kavely kaynnistyy VASTA takaisinkutsusta. */
 function koeP68Aja(jatka) {
   if (!window.NorsuAani || !window.HTMLMediaElement) { jatka(); return; }
-  koeP70(function () { koeP68Esto(jatka); });
+  koeP70(function () { koeP68Esto(function () { koeP142(jatka); }); });
 }
 
 /* ---------------------------------------------------------------- P70
@@ -12552,6 +12762,217 @@ function koeP68Esto(jatka) {
   });
 }
 
+/* ---------------------------------------------------------------- P142
+   ⚠️ KUVANVAIHTO AJETAAN OIKEALLA REITILLÄ: `lisaaTarina` → `soitaPala` →
+   `jono` → `soita` → soittimen ilmoitus → `kuvanvaihtoVahti`. Päätön
+   selain ei pura m4a:ta, joten `play` sijaistetaan lupaukseksi joka ei
+   ratkea (raita pysyy «soimassa»), ja soittimen kohta luetaan sijaistetusta
+   `currentTime`sta. `timeupdate` lähetetään soittimelle itselleen, joten
+   ilmoitus kulkee saman kuuntelijan kautta kuin oikealla äänellä.
+   Kuusi tilannetta: kuuntelu vaihtohetken läpi (myös tauko ja kelaus
+   taaksepäin) · raita katkeaa ennen vaihtohetkeä · rikkinäinen tiedosto ·
+   ääni pois kesken · kelaus vaihtohetken ohi · lukija ilman ääntä.
+   ⛔ Ei omaa jäljitelmää vahdista: jos rekisteröinti (`NorsuAani.katso`)
+   tai `lisaaTarina`n kytkentä puuttuu, tämän on kaaduttava. */
+var koeP142tulos = { ajettu: false };
+function koeP142(jatka) {
+  var t = koeP142tulos;
+  var lv = null;
+  ((window.TARINA && window.TARINA.luukut) || []).forEach(function (l) {
+    if (!lv && l.kuvanvaihto) lv = l;
+  });
+  if (!lv || !window.NorsuAani || !window.HTMLMediaElement) { jatka(); return; }
+  var v = lv.kuvanvaihto;
+  var ensin = 'kuvat/' + lv.kuvaJalkeen, toinen = 'kuvat/' + v.kuva;
+  t.ensin = ensin; t.toinen = toinen;
+  var vaihtoHtml = null;
+  lv.osat.filter(function (o) { return o.laji === 'tarina'; }).forEach(function (o, i) {
+    if (NorsuAani.palanAanet(lv.paiva, i, null).indexOf(v.aani) >= 0) vaihtoHtml = o.html;
+  });
+  t.osa = !!vaihtoHtml;
+  if (!vaihtoHtml) { jatka(); return; }
+
+  var alkupPlay = HTMLMediaElement.prototype.play;
+  var alkupOnko = NorsuAani.onko;
+  var aaniOli = tila.aani;
+  var haku = par.get;
+  var soitin = null, aika = 0;
+  HTMLMediaElement.prototype.play = function () {
+    if (!soitin) {
+      soitin = this;
+      Object.defineProperty(soitin, 'currentTime', { configurable: true,
+        get: function () { return aika; }, set: function (x) { aika = x; } });
+      Object.defineProperty(soitin, 'duration', { configurable: true,
+        get: function () { return v.sekunti * 3; } });
+    }
+    return new Promise(function () {});
+  };
+  NorsuAani.onko = function () { return Promise.resolve(true); };
+
+  function src() {
+    var k = document.getElementById('paivakuva');
+    return k ? k.getAttribute('src') : null;
+  }
+  /* Ruututilassa lapsi katsoo jatko-osion kuvaa, ei alku-osion
+     päiväkuvaa: häivytys mitataan siitä kuvasta, joka on näkyvissä. */
+  function nakyva() {
+    return (ruudut && sisus.querySelector('.jatkokuva'))
+      || document.getElementById('paivakuva');
+  }
+  function jatkoSrc() {
+    var k = sisus.querySelector('.jatkokuva');
+    return k ? k.getAttribute('src') : null;
+  }
+  function kohdassa(s) {
+    aika = s;
+    if (soitin) soitin.dispatchEvent(new Event('timeupdate'));
+  }
+  /* Luukku auki tehtävän jälkeiseen tilaan: päiväkuvana ensimmäinen
+     jälkeen-kuva (kuten `naytaJalkeen` jättää sen), ja sitten vaihdon osa
+     ruudulle oikealla funktiolla. */
+  function avaa(kuuntele, valmis) {
+    kertojaKatkaise(true);
+    tila.aani = false;      // `kysyAani` ei saa aloittaa omaa raitaansa
+    par.get = function (k) { return k === 'kaikki' ? '1' : haku.call(par, k); };
+    avaaLuukku(lv.paiva);
+    par.get = haku;
+    var kuva = document.getElementById('paivakuva');
+    var kaynyt = false;
+    function osa() {
+      if (kaynyt) return;
+      kaynyt = true;
+      if (kuuntele) { tila.aani = true; aaniKaytossa = true; }
+      /* Ruututilassa lapsi painoi tehtävän «Jatka»: jatko-osio tulee
+         näkyviin, ja sen ääni alkaa heti (P72 kohta 4). */
+      if (ruudut) ruudut.lapsiPainoi = true;
+      lisaaTarina(vaihtoHtml);
+      setTimeout(valmis, 40);   // `jono` → `soita` ovat mikrotaskeja
+    }
+    if (!kuva) { osa(); return; }
+    kuva.addEventListener('load', osa, { once: true });
+    kuva.addEventListener('error', osa, { once: true });
+    kuva.src = ensin;
+    setTimeout(osa, 1500);
+  }
+
+  // 1 · kuuntelu vaihtohetken läpi
+  function kuuntelu(seuraava) {
+    avaa(true, function () {
+      t.nimi = NorsuAani.nimi();
+      t.soitin = !!soitin;
+      t.ruudut = !!ruudut;
+      kohdassa(1);
+      t.alussa = src();
+      t.jatkoAlussa = jatkoSrc();
+      NorsuAani.tauko();
+      t.tauolla = src();
+      NorsuAani.jatka();
+      kohdassa(v.sekunti - 0.3);
+      t.ennen = src();
+      var kuva = nakyva();
+      var alla = kuva && kuva.nextElementSibling;
+      var allaEnnen = alla ? alla.getBoundingClientRect().top : NaN;
+      kohdassa(v.sekunti + 0.05);
+      t.jalkeen = src();
+      t.jatkoJalkeen = jatkoSrc();
+      var paalle = kuva && kuva.nextElementSibling;
+      if (paalle && paalle.classList.contains('kuvanvaihto')) {
+        t.paalle = paalle.getAttribute('src');
+        t.kesto = getComputedStyle(paalle).transitionDuration;
+        var a = kuva.getBoundingClientRect(), b = paalle.getBoundingClientRect();
+        t.ero = Math.max(Math.abs(a.left - b.left), Math.abs(a.top - b.top),
+                         Math.abs(a.width - b.width), Math.abs(a.height - b.height));
+        t.siirtyma = alla ? Math.abs(alla.getBoundingClientRect().top - allaEnnen) : NaN;
+      }
+      kohdassa(3);
+      t.takaisin = src();
+      setTimeout(function () {
+        /* Kesken häivytyksen: kopio on yhä paikallaan ja häipymässä. */
+        t.haipyy = !!paalle && paalle.isConnected
+          && paalle.classList.contains('kuvanvaihto--pois');
+      }, 300);
+      setTimeout(function () {
+        t.lopussa = src();
+        t.paalleJai = !!sisus.querySelector('.kuvanvaihto');
+        t.ladattu = !!kuva && kuva.complete && kuva.naturalWidth > 0;
+        seuraava();
+      }, KUVANVAIHTO_HAIVYTYS + 700);
+    });
+  }
+  // 2 · raita katkeaa ennen vaihtohetkeä, ääni yhä päällä
+  function katkeaa(seuraava) {
+    avaa(true, function () {
+      kohdassa(5);
+      t.katkeaaEnnen = src();
+      kertojaKatkaise(false);
+      t.katkeaa = src();
+      seuraava();
+    });
+  }
+  /* 2b · rikkinäinen tiedosto: soitin päättää raidan ilmoittamatta
+     (`error` → `paata`), joten vaihdon on tultava osan lupauksesta. */
+  function rikki(seuraava) {
+    avaa(true, function () {
+      kohdassa(5);
+      t.rikkiEnnen = src();
+      if (soitin) soitin.dispatchEvent(new Event('error'));
+      setTimeout(function () {
+        t.rikki = src();
+        seuraava();
+      }, 30);
+    });
+  }
+  // 3 · lapsi sammuttaa äänen kesken (sama järjestys kuin Ääni-napissa)
+  function aaniPois(seuraava) {
+    avaa(true, function () {
+      kohdassa(5);
+      tila.aani = false;
+      kertojaKatkaise(true);
+      t.aaniPois = src();
+      seuraava();
+    });
+  }
+  // 4 · kelaus vaihtohetken ohi
+  function kelaus(seuraava) {
+    avaa(true, function () {
+      kohdassa(2);
+      if (soitin) soitin.dispatchEvent(new Event('loadedmetadata'));
+      t.kelausEnnen = src();
+      NorsuAani.kelaa((v.sekunti + 1) / (v.sekunti * 3));
+      t.kelaus = src();
+      seuraava();
+    });
+  }
+  // 5 · lukija: ääni pois, osa tulee ruudulle
+  function lukija(seuraava) {
+    avaa(false, function () {
+      t.lukija = src();
+      t.jatkoLukija = jatkoSrc();
+      seuraava();
+    });
+  }
+  kuuntelu(function () {
+    katkeaa(function () {
+      rikki(function () {
+      aaniPois(function () {
+        kelaus(function () {
+          lukija(function () {
+            HTMLMediaElement.prototype.play = alkupPlay;
+            NorsuAani.onko = alkupOnko;
+            if (soitin) { delete soitin.currentTime; delete soitin.duration; }
+            tila.aani = aaniOli;
+            kertojaKatkaise(true);
+            NorsuAani.nollaaKelaus();
+            t.ajettu = true;
+            jatka();
+          });
+        });
+      });
+      });
+    });
+  });
+}
+
 if (par.get('koe') === '1') {
   /* ⚠️ SIMULAATIO ENSIN, LAPIKAVELY VASTA 60 ms:N PAASTA. P68:n
      simulaatio mutatoi aanimoduulin tilan (jono kay, soitinrivi
@@ -12574,6 +12995,8 @@ if (par.get('avaa')) {
    rekisteröinti koko sivun ajaksi — soitinrivi luodaan jokaiselle
    luukulle uudestaan, mutta `paivitaSoitin` etsii sen joka kerta. */
 NorsuAani.katso(paivitaSoitin);
+/* P142: kuvanvaihto seuraa samaa ilmoitusta (kohta, tauko, kelaus, loppu). */
+NorsuAani.katso(kuvanvaihtoVahti);
 /* ⚠️ SOITIN AVATAAN ENSIMMAISESTA NAPAUTUKSESTA (P68 kohta 1). iOS Safari
    sallii `play()`:n vain oliolle, joka on kerran avattu kayttajan eleesta,
    ja ensimmainen napautus on varmin hetki: se tapahtuu ennen «Aloita»a,

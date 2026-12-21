@@ -87,13 +87,23 @@ def _tiiviste(polku):
         return None
 
 
+def kirjan_kuvat(t):
+    """Luukkujen kuvakehysten kuvat kirjan järjestyksessä: päiväkuva,
+    jälkeen-kuva ja P142:n toinen jälkeen-kuva (luukku 22). ⚠️ Yksi lista
+    kahdelle käyttäjälle: puuttuva JPEG-kopio olisi PDF:ssä tyhjä kehys."""
+    kuvat = []
+    for l in t['luukut']:
+        vaihto = l.get('kuvanvaihto') or {}
+        kuvat += [k for k in (l.get('kuva'), l.get('kuvaJalkeen'), vaihto.get('kuva')) if k]
+    return kuvat
+
+
 def lahdeleima(sivu=SIVU):
     """Minkä sisällön PDF kertoo: tarina, paikkamerkkien oletukset ja kirjan
     kuvat. Sama funktio laskee leiman PDF:ää tehdessä ja joulukokeessa."""
     t = tarina(sivu)
     kuvat = {}
-    for nimi in ['otsikko.webp', 'vaihe-1.webp'] + [
-            k for l in t['luukut'] for k in (l.get('kuva'), l.get('kuvaJalkeen')) if k]:
+    for nimi in ['otsikko.webp', 'vaihe-1.webp'] + kirjan_kuvat(t):
         kuvat[nimi] = _tiiviste(os.path.join(sivu, 'kuvat', nimi))
     sisalto = {
         'luukut': t['luukut'],
@@ -170,8 +180,7 @@ def palvelujuuri(t):
         os.symlink(os.path.join(SIVU, nimi), os.path.join(joulu, nimi))
     kuvat = os.path.join(joulu, 'pdfkuvat')
     os.mkdir(kuvat)
-    tyot = [('vaihe-1.webp', 1100)] + [
-        (k, JPG_LEVEYS) for l in t['luukut'] for k in (l.get('kuva'), l.get('kuvaJalkeen')) if k]
+    tyot = [('vaihe-1.webp', 1100)] + [(k, JPG_LEVEYS) for k in kirjan_kuvat(t)]
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda x: _jpg(os.path.join(SIVU, 'kuvat', x[0]),
                                      os.path.join(kuvat, x[0][:-5] + '.jpg'), x[1]), tyot))

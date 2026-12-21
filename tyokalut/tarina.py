@@ -266,6 +266,31 @@ def tarkista(paivat, tehtavat):
                 v.append('luukut %s ja %s ovat paallekkain (etaisyys %.3f)'
                          % (a['paiva'], b['paiva'], d))
 
+    # P142: kuvanvaihto kesken tarinaosan. ⚠️ Rikkinainen merkinta ei kaada
+    # selainta: vaarasta kuvasta tulee tyhja ruutu ja vaarasta aanesta
+    # vaihto, jota ei tapahdu koskaan. Siksi se tarkistetaan tassa.
+    for avain, vaihto in tehtavat.get('kuvanvaihto', {}).items():
+        if avain.startswith('_'):
+            continue
+        paiva = int(avain) if avain.isdigit() else 0
+        if paiva not in numerot:
+            v.append('kuvanvaihto %s: luukkua ei ole' % avain)
+            continue
+        kuva = vaihto.get('kuva') or ''
+        if not os.path.isfile(os.path.join(KUVAKOHDE, kuva)):
+            v.append('kuvanvaihto %s: kuvaa %r ei ole kuvat-kansiossa' % (avain, kuva))
+        aani = vaihto.get('aani') or ''
+        if not aani.startswith('luukku-%02d-' % paiva):
+            v.append('kuvanvaihto %s: aani %r ei ole taman luukun tarinaosa'
+                     % (avain, aani))
+        elif not os.path.isfile(os.path.join(SIVU, 'aanet', aani + '.m4a')):
+            v.append('kuvanvaihto %s: aanta %s.m4a ei ole' % (avain, aani))
+        sekunti = vaihto.get('sekunti')
+        if isinstance(sekunti, bool) or not isinstance(sekunti, (int, float)) \
+                or sekunti <= 0:
+            v.append('kuvanvaihto %s: `sekunti` ei ole positiivinen luku (%r)'
+                     % (avain, sekunti))
+
     vaiheet = tehtavat.get('vaiheet', [])
     if [x['nro'] for x in vaiheet] != [1, 2, 3, 4, 5]:
         v.append('vaiheita ei ole viitta')
@@ -575,6 +600,9 @@ def rakenna(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
             'kyltti': tehtavat.get('kyltit', {}).get(str(p['paiva'])),
             # E5: 'haivytys' (oletus) tai 'zoom'. Ks. tehtavat.json/muutoshetki.
             'muutos': tehtavat.get('muutoshetki', {}).get(str(p['paiva']), 'haivytys'),
+            # P142: jalkeen-kuva vaihtuu toiseen kesken tarinaosan (tai None).
+            # Ks. tehtavat.json/kuvanvaihto; vaihtohetki on `sekunti`.
+            'kuvanvaihto': tehtavat.get('kuvanvaihto', {}).get(str(p['paiva'])),
             'varapolku': p['varapolku'],
             'osat': osat,
         })

@@ -791,6 +791,16 @@ a.valikko__lapsinappi{text-decoration:none}
    kaytannossa kaytosta poissa. */
 .paivakuva--rajaus{width:100%;aspect-ratio:4/3;object-fit:cover;
   object-position:center 30%}
+/* P142: jälkeen-kuva vaihtuu toiseen kesken tarinaosan (luukku 22).
+   Vanhan kuvan kopio on uuden päällä ja häipyy 0,8 s:ssa; koko ja paikka
+   tulevat koodista (`ristihaivyta`). `pointer-events:none`: napautus
+   kuuluu kuvalle itselleen (suurennus). ⛔ Kesto on sama luku kuin
+   `KUVANVAIHTO_HAIVYTYS` kalenteri.js:ssä. */
+.kuvanvaihto{display:block;position:relative;max-width:none;
+  margin-left:auto;margin-right:auto;background:transparent;
+  pointer-events:none;opacity:1;transition:opacity .8s ease}
+.kuvanvaihto--pois{opacity:0}
+@media (prefers-reduced-motion: reduce){ .kuvanvaihto{transition:none} }
 .kuvapari{position:relative}
 .kuvapari img{transition:opacity .9s ease}
 .kuvapari img.piilossa{position:absolute;inset:0;opacity:0}

@@ -249,6 +249,14 @@ var KIRJA = (function () {
           var j = kuvaKaari(kuvaOsoite(l.kuvaJalkeen), l.otsikko, null);
           j.classList.add('kirjasivu__jalkeen');
           s.appendChild(j);
+          /* P142: kalenterissa kuva vaihtuu kesken tarinaosan (luukku 22,
+             hologrammin kaksi muistoa). Kirjassa ja tulosteessa molemmat
+             kuvat ovat peräkkäin, ensimmäinen ensin. */
+          if (l.kuvanvaihto) {
+            var j2 = kuvaKaari(kuvaOsoite(l.kuvanvaihto.kuva), l.otsikko, null);
+            j2.classList.add('kirjasivu__jalkeen');
+            s.appendChild(j2);
+          }
         }
       } else if (o.laji === 'koukku') {
         // P18: koukku luukun lopussa myös kirjassa.
@@ -551,7 +559,7 @@ function kirjanItsetesti(K) {
     }
 
     /* 4 · jokainen luukkusivu */
-    var tyhjia = 0, jalkeenMitattu = 0, koukkuMitattu = 0;
+    var tyhjia = 0, jalkeenMitattu = 0, koukkuMitattu = 0, vaihtoMitattu = 0;
     luukut.forEach(function (l) {
       var s = document.getElementById('luukku-' + l.paiva);
       vaite(!!s, 'luukun ' + l.paiva + ' sivu puuttuu');
@@ -584,11 +592,23 @@ function kirjanItsetesti(K) {
         if (o.laji === 'vuoro' && o.kuittaus === J.TYHJA_KUITTAUS && !o.kuittausApu) tyhjia++;
       });
 
-      // Jälkeen-kuva: täsmälleen yksi, viimeisen vuoron jälkeen.
+      // Jälkeen-kuva: täsmälleen yksi, viimeisen vuoron jälkeen — ja P142:n
+      // kuvanvaihdossa toinen heti sen perässä.
       var jalk = s.querySelectorAll('.kirjasivu__jalkeen');
-      vaite(jalk.length === (l.kuvaJalkeen ? 1 : 0),
-            'luukku ' + l.paiva + ': jälkeen-kuvia ' + jalk.length);
-      if (l.kuvaJalkeen && jalk.length === 1) {
+      var jalkOdotus = l.kuvaJalkeen ? (l.kuvanvaihto ? 2 : 1) : 0;
+      vaite(jalk.length === jalkOdotus,
+            'luukku ' + l.paiva + ': jälkeen-kuvia ' + jalk.length + ', odotus ' + jalkOdotus);
+      if (l.kuvaJalkeen && l.kuvanvaihto && jalk.length === 2) {
+        vaihtoMitattu++;
+        var src0 = jalk[0].querySelector('img').getAttribute('src');
+        var src1 = jalk[1].querySelector('img').getAttribute('src');
+        vaite(src0 === 'kuvat/' + l.kuvaJalkeen && src1 === 'kuvat/' + l.kuvanvaihto.kuva,
+              'luukku ' + l.paiva + ': hologrammin kuvat «' + src0 + '», «' + src1
+              + '», odotus ensin ' + l.kuvaJalkeen + ' ja sitten ' + l.kuvanvaihto.kuva + ' (P142)');
+        vaite(jalk[0].nextElementSibling === jalk[1],
+              'luukku ' + l.paiva + ': toinen hologrammikuva ei tule heti ensimmäisen perässä (P142)');
+      }
+      if (l.kuvaJalkeen && jalk.length >= 1) {
         jalkeenMitattu++;
         var viim = -1;
         l.osat.forEach(function (o, i) { if (o.laji === 'vuoro') viim = i; });
@@ -621,6 +641,7 @@ function kirjanItsetesti(K) {
     });
     vaite(tyhjia > 0, '«Tarina jatkuu.» -kuittausta ei mitattu kertaakaan');
     vaite(jalkeenMitattu > 0, 'jälkeen-kuvan paikkaa ei mitattu kertaakaan');
+    vaite(vaihtoMitattu > 0, 'hologrammin kahta kuvaa ei mitattu kertaakaan (P142)');
     vaite(koukkuMitattu > 0, 'koukkua ei mitattu kertaakaan');
 
     /* 5 · koettu luukku näyttää lapsen oman kuittauksen */
@@ -788,7 +809,10 @@ function kirjanItsetesti(K) {
   K.valmisteleTuloste().then(function () {
     var kaaret = Array.prototype.slice.call(sivutEl.querySelectorAll('.kirjasivu__kuvakaari img'));
     var odotus = 1;                   // kansi
-    K.aukiLuukut().forEach(function (l) { odotus += (l.kuva ? 1 : 0) + (l.kuvaJalkeen ? 1 : 0); });
+    K.aukiLuukut().forEach(function (l) {
+      odotus += (l.kuva ? 1 : 0) + (l.kuvaJalkeen ? 1 : 0)
+        + (l.kuvaJalkeen && l.kuvanvaihto ? 1 : 0);   // P142: toinen jälkeen-kuva
+    });
     vaite(kaaret.length === odotus, 'kuvakehyksiä ' + kaaret.length + ', odotus ' + odotus
           + ' (kansi sekä luukkujen kuvat ja jälkeen-kuvat)');
     var webp = kaaret.filter(function (k) { return !/^blob:/.test(k.src); });

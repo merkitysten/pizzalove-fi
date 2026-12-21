@@ -123,7 +123,10 @@ SANAKIRJA_TEKSTI = {'vastaukset', 'paikkamerkit', 'sanat'}
 # `robottiAanet` (luukku 11): sana -> AANITIEDOSTON NIMI. ⛔ Ei kaanneta:
 # arvo on tiedostonimi, ja kaannetty nimi osoittaisi tiedostoon jota ei ole
 # — eika puuttuva aani kaada mitaan, se on hiljaisuutta (P36).
-SANAKIRJA_EI = {'muutoshetki', 'taytekuva', 'pohjakuva', 'robottiAanet'}
+# `kuvanvaihto` (P142, luukku 22): kuvan ja aanen tiedostonimet seka
+# vaihtohetki sekunteina. Mikaan niista ei nay lapselle.
+SANAKIRJA_EI = {'muutoshetki', 'taytekuva', 'pohjakuva', 'robottiAanet',
+                'kuvanvaihto'}
 OHITA = {'_lue'}                              # kommentit meille
 
 

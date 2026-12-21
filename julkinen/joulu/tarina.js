@@ -296,6 +296,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-01-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -451,6 +452,7 @@ window.TARINA = {
     ]
    },
    "muutos": "zoom",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -509,6 +511,7 @@ window.TARINA = {
    "kuvaJalkeen": null,
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -569,6 +572,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-04-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -636,6 +640,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-05-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -674,6 +679,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-06-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -723,6 +729,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-07-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -781,6 +788,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-08-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -814,6 +822,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-09-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -873,6 +882,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-10-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -933,6 +943,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-11-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1017,6 +1028,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-12-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1067,6 +1079,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-13-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1136,6 +1149,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-14-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1226,6 +1240,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-15-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1288,6 +1303,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-16-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1355,6 +1371,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-17-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1497,6 +1514,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-18-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1694,6 +1712,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-19-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1757,6 +1776,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-20-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1809,6 +1829,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-21-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -1876,6 +1897,11 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-22-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": {
+    "kuva": "luukku-22-jalkeen-2.webp",
+    "aani": "luukku-22-b",
+    "sekunti": 35.4
+   },
    "varapolku": false,
    "osat": [
     {
@@ -2057,6 +2083,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-23-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": false,
    "osat": [
     {
@@ -2139,6 +2166,7 @@ window.TARINA = {
    "kuvaJalkeen": "luukku-24-jalkeen.webp",
    "kyltti": null,
    "muutos": "haivytys",
+   "kuvanvaihto": null,
    "varapolku": true,
    "osat": [
     {
