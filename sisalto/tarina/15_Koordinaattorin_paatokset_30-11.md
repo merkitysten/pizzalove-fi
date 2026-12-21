@@ -1761,6 +1761,8 @@ Marko pyysi 21.12. Sommitelma ennallaan, muutettu vain hahmot ja tarinan esineet
 - `vaihe-5.webp` (luukun 24 jälkeen): Pahvi joulupukin lakissa parvekkeella robotin kanssa, sisäkuusi poistettu, pihan kuusi tähtineen näkyy ikkunasta, ei savua.
 Lähdekuvat `kuvitukset/03_pahvin_sydan.png`, `04_sydan_heraa.png`, `05_joulun_ihme.png` on vaihdettu samoihin kuviin (vanhat `kuvitukset/vanhat_versiot/*_vanha_211226.*`), joten `tarina.py` ei palauta vanhoja. Coden ei tarvitse tehdä muuta kuin P139.
 
+Tarkennus 21.12. (Marko): tehtaassa on vain YKSI kokkiapina (kokin hattu ja takki vain juustoa suppiloon kaatavalla apinalla). Muut apinat neulepuseroissa, korkeintaan pipo tai tonttulakki. Jokaisella apinalla yksi häntä. Vaiheen 4 täytekaapeissa ei ole ovia (avohyllyt kuten vaiheessa 3). Vaihekuvat 3–5 korjattu näin; edelliset versiot `kuvitukset/vanhat_versiot/*_v1_211226.png`. Sääntö koskee kaikkia tulevia kuvia.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
