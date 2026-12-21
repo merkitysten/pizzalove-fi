@@ -1785,6 +1785,29 @@ Lähdekuvat `kuvitukset/03_pahvin_sydan.png`, `04_sydan_heraa.png`, `05_joulun_i
 
 Tarkennus 21.12. (Marko): tehtaassa on vain YKSI kokkiapina (kokin hattu ja takki vain juustoa suppiloon kaatavalla apinalla). Muut apinat neulepuseroissa, korkeintaan pipo tai tonttulakki. Jokaisella apinalla yksi häntä. Vaiheen 4 täytekaapeissa ei ole ovia (avohyllyt kuten vaiheessa 3). Vaihekuvat 3–5 korjattu näin; edelliset versiot `kuvitukset/vanhat_versiot/*_v1_211226.png`. Sääntö koskee kaikkia tulevia kuvia.
 
+## P141 (21.12.) Luukku 22 «Kultainen sydän»: kultasydäntehtävä (korvaa P137:n luukun 22 osan)
+
+Marko hyväksyi ja äänitti luukun 22 21.12. Teksti on lukukäsikirjoituksessa. Synkkaa `kasikirjoitus.md` äänitteen mukaan otsikolla «Kultainen sydän», aja `tyokalut/tarina.py` ja nosta leima (P119). Vanha luukun 22 teksti (reki ja jakaminen) jää dokissa säästöön; vanha `luukut.22`-tehtävä korvataan, vanhaa koodia ei poisteta.
+
+Tarina lyhyesti: robotti on sammunut, kaikki luulevat joulun olevan pilalla. Pahvi antaa robotille valokuvan (yksi pala syttyy). Apinat tunnistavat oman LISÄÄ-huutonsa, kokki tunnustaa piilottaneensa viimeisen palan. Pahvi kertoo säännön: «Aina kun joku jakaa omistaan, kulta tuplaantuu.» Lapsi tekee tehtävän. Lopuksi robotti herää, hologrammi näyttää ensimmäisen joulun ja häkkikohtauksen, savu jää nurkkiin.
+
+**Tehtävä, uusi laji `kultasydan`:** robotin sydän, 16 yhtä suurta palaa (rivit ylhäältä 4, 6, 4, 2). Alussa pala 1 on kultainen. Neljä tekstikorttia tulee yksi kerrallaan (ei korttikuvia, ei emojeja, P110). Lapsi napauttaa sammuneita paloja kultaisiksi (napautus kultaiseen palaan sammuttaa sen takaisin, jos se on tällä kortilla lisätty; alun ja aiempien korttien kultaiset palat pysyvät) ja painaa valmis.
+
+| # | Kortti | Kultaisia yhteensä |
+|---|---|---|
+| k1 | Basso kaivaa taskustaan pizzapalan, jonka hän oli säästänyt itselleen jouluaattoa varten. Hän katsoo sitä hetken. Sitten hän laskee sen P1-ZZ4:n käteen. | 2 |
+| k2 | Poksi halaa P1-ZZ4:sta niin lämpimästi kuin vain pizzalaatikko osaa. | 4 |
+| k3 | Kokkiapina laittaa viimeisen lämpimän pizzapalan robotin käteen. | 8 |
+| k4 | Kaikki apinat tarttuvat toisiaan käsistä P1-ZZ4:n ympärillä. | 16 |
+
+Väärästä määrästä soi `tehtava-22-vaara` ja palat palaavat edellisen kortin oikeaan tilaan. Tuplausta ei näytetä numeroina tai merkkeinä; lapsi laskee itse. Kultaisten palojen määrää ei näytetä luvulla.
+
+Äänet: `tehtava-22-1` (ohje), `tehtava-22-k1` … `tehtava-22-k4` (korttien tekstit), `tehtava-22-vaara`. Tekstit dokissa. Kuittaus «Sait robotin sydämen täyteen kultaa.», apukuittaus «Poksi auttoi laskemaan kullan.»
+
+**Grafiikka valmiina** (`julkinen/joulu/kuvat/`): `luukku-22-sydan-sammunut.webp` ja `luukku-22-sydan-kulta.webp` (900×686, läpinäkyvä tausta, sama sommitelma pikselilleen). `luukku-22-sydan-palat.json` antaa jokaisen palan suorakulmion (x, y, w, h osuuksina kuvan leveydestä ja korkeudesta), pala 1 vasemmassa yläkulmassa, järjestys riveittäin vasemmalta oikealle. Kultainen pala = kultakuvan rajaus palan suorakulmiolla sammuneen kuvan päällä. Älä piirrä sydäntä koodilla.
+
+Kuvat `luukku-22.webp` (Pahvi asettaa kuvan postiluukkuun) ja `luukku-22-jalkeen.webp` (hologrammi) ovat jo repossa (P138), samoin värityskuva 22.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
