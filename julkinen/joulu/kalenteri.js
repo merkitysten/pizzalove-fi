@@ -1582,6 +1582,26 @@ function paivitaSaatimet() {
   paivitaSoitin();
 }
 
+/* ⚠️ KUN ÄÄNI PIILOTTAA TEKSTIN, AUKI OLEVA TEHTÄVÄ EI SAA PUTOTA
+   YLÄREUNASTAAN RUUDUN YLÄPUOLELLE. Tarinateksti katoaa tehtävän
+   yläpuolelta, arkin sisältö lyhenee ja selain leikkaa vierityskohdan
+   sisällön loppuun. Lyhyt tehtävä näkyy silloin kokonaan, mutta ruutua
+   korkeampi ei. 📐 Mitattu 21.12.2026 (luukku 22, ruutu 701 px): kortti
+   oli kuuntelutilassa 733 px ja näkyvä ala 631 px, vieritys leikkautui
+   1906 → 655 px, ja ohjerivi jäi 75 px ruudun yläpuolelle; lapsi näki
+   vain sydämen alaosan ja Jatkan. Kertoja aloittaa raidan alusta, ja
+   `naytaVuoroKuuntelussa` vierittää tehtävän esiin vasta sen jälkeen.
+   ⚠️ Heti eikä pehmeästi: tämä korjaa asettelun, joka juuri hyppäsi, ei
+   vie katsetta uuteen paikkaan. Ei mitään, jos yläreuna on jo näkyvissä,
+   joten lyhyiden tehtävien näkymä ei liiku pikseliäkään. */
+function pidaVuoroNakyvissa() {
+  if (ruudut || !nyky || !arkki || !arkki.open) return;
+  var v = virta().querySelector('.vuoro:not(.vuoro--tehty)');
+  if (!v || !v.scrollIntoView) return;
+  if (v.getBoundingClientRect().top >= arkki.getBoundingClientRect().top) return;
+  try { v.scrollIntoView({ block: 'start' }); } catch (x) { v.scrollIntoView(true); }
+}
+
 function saatimetOsa() {
   var rivi = document.createElement('div');
   rivi.className = 'saatimet';
@@ -1600,6 +1620,7 @@ function saatimetOsa() {
     talleta('-teksti', tila.teksti);
     if (tila.aani) soitaNykyinen(); else kertojaKatkaise(true);
     paivitaSaatimet();
+    if (tila.aani && !tila.teksti) pidaVuoroNakyvissa();
   });
 
   var t = saadinNappi('teksti', kuvakeTeksti(), 'Teksti');
@@ -4091,6 +4112,8 @@ function koeAjo() {
           'hylly-tehtävä hävisi sekä kalenterista että koodista');
     vaite(!kalenterissa('lampomittari') || lampoMitattu,
           'luukun 21 lämpömittaria ei mitattu kertaakaan');
+    vaite(!kalenterissa('kultasydan') || kultaMitattu,
+          'luukun 22 kultaista sydäntä ei mitattu kertaakaan');
     vaite(todisteMitattu, 'luukun 23 todisteita ei mitattu kertaakaan');
     vaite(valokuvaMitattu, 'luukun 14 valokuvia ei mitattu kertaakaan');
     /* ⚠️ RESEPTI ODOTTAA LUUKKUA (P126, muistio 70): luukku 17 on nyt
@@ -5014,6 +5037,7 @@ function koeAjo() {
   var leikkaaMitattu = false;
   var arvopizzatMitattu = false;
   var lampoMitattu = false;
+  var kultaMitattu = false;
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
      samaan aikaan `scrollLeft`ia, kuva pomppii eikä kiveen osu. Vika näkyi
@@ -5454,7 +5478,10 @@ function koeAjo() {
       20: '.parit__tornit', // pizzat taytteittain pinoissa
       /* P135: luukun 21 tuotos on mittari, jonka viivan lapsi siirsi
          miinus kymmeneen. b-osa alkaa juuri siita. */
-      21: '.lampo__mittari' // lapsen lukema mittarissa
+      21: '.lampo__mittari', // lapsen lukema mittarissa
+      /* P141: luukun 22 tuotos on täysin kultainen sydän. b-osa alkaa
+         «Viimeinenkin pala syttyi». */
+      22: '.kulta__sydan'   // lapsen kultaama sydän
     };
     if (P77_TULOS[paiva]) {
       var k7 = sisus.querySelector('.vuoro--tehty:not([data-koe-p77])');
@@ -8236,6 +8263,349 @@ function koeAjo() {
               && l21Mittari.getAttribute('role') === 'img',
               'luukku ' + paiva + ': valmis mittari ei jää kuittaukseen kuvana (P77)');
         nyky.lampoVaihe = 6;
+        tehty = true;
+      }
+      else { tehty = true; }
+    }
+    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .kulta__sydan')) {
+      /* P141: luukun 22 kultainen sydän. Kävelijä tekee sen, minkä lapsi
+         tekee matkalla: sytyttää ja sammuttaa palan, yrittää liikaa (väärä
+         määrä), napauttaa lukittua palaa ja tekee kortit 1 → 2 → 4 → 8 → 16.
+         ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN EIKÄ LUETTU datasta (sama oppi
+         kuin luukuissa 18–21). */
+      var k22Data = null;
+      nyky.luukku.osat.forEach(function (x) { if (x.tehtava === 'kultasydan') k22Data = x; });
+      var k22Kortit = (k22Data && k22Data.kortit) || [];
+      var k22Kortti = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+      var k22Sydan = k22Kortti.querySelector('.kulta__sydan');
+      var k22Vaihe = nyky.kultaVaihe || 0;
+      var k22Palat = function () { return Array.prototype.slice.call(k22Sydan.querySelectorAll('.kulta__pala')); };
+      var k22Kulta = function () {
+        return k22Palat().filter(function (n) { return n.getAttribute('aria-pressed') === 'true'; });
+      };
+      var k22Pimeat = function () {
+        return k22Palat().filter(function (n) { return n.getAttribute('aria-pressed') !== 'true'; });
+      };
+      var k22Valmis = function () { return k22Kortti.querySelector('.kulta__valmis'); };
+      var k22Klik = function (n) {
+        vaite(!!n, 'luukku ' + paiva + ': sydämen nappia ei ole');
+        if (n) n.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      };
+      var k22Sytyta = function (kpl) {
+        var p = k22Pimeat();
+        vaite(p.length >= kpl, 'luukku ' + paiva + ': sammuneita paloja on ' + p.length + ', tarvittiin ' + kpl);
+        p.slice(0, kpl).forEach(function (n) { k22Klik(n); });
+      };
+      var k22Teksti = function () { return (k22Kortti.querySelector('.kulta__kortti') || {}).textContent || ''; };
+      var k22Pal = function () { return (k22Kortti.querySelector('.palaute') || {}).textContent || ''; };
+      var k22Nimi = function (n) { return 'tehtava-' + nro(paiva) + '-' + n; };
+      var k22Jono = function (teko) {
+        var nimet = [], aOli = tila.aani, jOli = NorsuAani.jono;
+        tila.aani = true;
+        NorsuAani.jono = function (ns) { nimet = nimet.concat(ns || []); return Promise.resolve(true); };
+        try { teko(); }
+        finally { NorsuAani.jono = jOli; tila.aani = aOli; }
+        return nimet;
+      };
+      /* KAKSIPUOLINEN ÄÄNIVÄITE kuten luukussa 21: äänitetty kortti jää
+         «Kuuntele uudelleen» -napin ohjeeksi, ja äänittämätöntä nimeä ei
+         ilmoiteta koskaan. Ruututilassa, jossa ohje jää osioon. */
+      var k22Aani = function (nimi, hetki) {
+        vaite(nimi in (nyky.aani22 || {}),
+              'luukku ' + paiva + ': äänen ' + nimi + ' olemassaoloa ei saatu selville');
+        if (!(ruudut && ruudut.osiot && ruudut.osiot.tehtava)) return;
+        var on = !!(nyky.aani22 || {})[nimi];
+        var ilm = ruudut.osiot.tehtava.ohjeNimi;
+        vaite(on ? ilm === nimi : ilm !== nimi,
+              'luukku ' + paiva + ': ' + hetki + (on ? ' ei soinut (' + ilm + ', odotettiin ' + nimi + ')'
+              : ' ilmoitettiin ohjeeksi, vaikka sitä ei ole äänitetty (' + ilm + ', P93 A.2)'));
+      };
+      /* LAPSI LASKEE ITSE (P141): «Kultaisten palojen määrää ei näytetä
+         luvulla.» Kortin teksti saa sisältää numeron (P1-ZZ4), muu
+         tehtävän teksti ei. */
+      var k22EiLukua = function (hetki) {
+        var muu = Array.prototype.slice.call(k22Kortti.querySelectorAll('.kulta, .kulta *'))
+          .filter(function (x) { return !x.closest('.kulta__kortti') && !x.children.length; })
+          .map(function (x) { return x.textContent; }).join(' ');
+        vaite(!/\d/.test(muu),
+              'luukku ' + paiva + ': ' + hetki + ': tehtävässä näkyy luku («' + muu.trim().slice(0, 80) + '», P141)');
+      };
+      var k22Maara = function (v, hetki) {
+        vaite(k22Kulta().length === v,
+              'luukku ' + paiva + ': ' + hetki + ': kultaisia paloja ' + k22Kulta().length + ', odotettiin ' + v + ' (P141)');
+      };
+      /* Oikea määrä: kortti ja sydän hehkuvat, palat odottavat pidon. */
+      var k22Oikein = function (v) {
+        k22Klik(k22Valmis());
+        vaite(k22Sydan.classList.contains('kulta__sydan--oikein')
+              && !!k22Kortti.querySelector('.kulta__kortti--tehty') && k22Kulta().length === v,
+              'luukku ' + paiva + ': oikea määrä ' + v + ' ei kelvannut (kultaisia ' + k22Kulta().length
+              + ', palaute «' + k22Pal() + '», P141)');
+        vaite(!/väärin|oikein/i.test(k22Pal()),
+              'luukku ' + paiva + ': oikea määrä arvioidaan sanoin: ' + k22Pal());
+        vaite(!k22Sydan.querySelector('.kulta__pala--uusi'),
+              'luukku ' + paiva + ': oikean määrän jälkeen palat näkyvät yhä juuri sytytettyinä');
+      };
+      /* Uusi kortti: teksti datasta, edellisen kortin kulta lukittuna. */
+      var k22Uusi = function (i, edellinen) {
+        k22Aani(k22Nimi('k' + (i + 1)), (i + 1) + '. kortin ääni');
+        vaite(k22Kortit[i] && k22Teksti() === k22Kortit[i].teksti,
+              'luukku ' + paiva + ': ' + (i + 1) + '. kortti ei tullut esiin («' + k22Teksti() + '», P141)');
+        k22Maara(edellinen, (i + 1) + '. kortin alussa');
+        vaite(!k22Sydan.classList.contains('kulta__sydan--oikein') && !k22Valmis().disabled
+              && k22Pimeat().every(function (n) { return !n.disabled; }),
+              'luukku ' + paiva + ': ' + (i + 1) + '. kortin palat tai Jatka ovat kiinni');
+        /* Aiempien korttien kulta pysyy (P141): napautus ei sammuta. */
+        var lukittu = k22Kulta()[k22Kulta().length - 1];
+        k22Klik(lukittu);
+        vaite(lukittu.getAttribute('aria-pressed') === 'true' && k22Kulta().length === edellinen,
+              'luukku ' + paiva + ': ' + (i + 1) + '. kortilla edellisen kortin pala sammui napautuksesta (P141)');
+        k22EiLukua((i + 1) + '. kortti');
+        vaite(!/väärin/i.test(k22Pal()),
+              'luukku ' + paiva + ': uusi kortti sanoo «väärin»: ' + k22Pal());
+      };
+      /* Väärä määrä: repliikki, heilahdus, ääni ja palautus edellisen
+         kortin oikeaan tilaan. */
+      var k22Vaara = function (edellinen, hetki) {
+        var j = k22Jono(function () { k22Klik(k22Valmis()); });
+        k22Maara(edellinen, hetki + ': väärän määrän jälkeen');
+        vaite(!k22Kortti.querySelector('.kulta__kortti--tehty') && !k22Sydan.querySelector('.kulta__pala--uusi'),
+              'luukku ' + paiva + ': ' + hetki + ': väärä määrä kelpasi tai juuri sytytetyt palat jäivät');
+        vaite(k22Pal() === ((k22Data || {}).vastaukset || {}).vaara && !/väärin/i.test(k22Pal()),
+              'luukku ' + paiva + ': ' + hetki + ': väärästä määrästä ei kuulu Poksin repliikkiä («' + k22Pal() + '», P141)');
+        vaite(k22Sydan.classList.contains('kulta__sydan--torju'),
+              'luukku ' + paiva + ': ' + hetki + ': sydän ei heilahtanut väärästä määrästä (P91 kohta 5)');
+        vaite(j.indexOf(k22Nimi('vaara')) >= 0,
+              'luukku ' + paiva + ': ' + hetki + ': väärän määrän ääntä ei soitettu (' + j.join(',') + ', P141)');
+      };
+      var k22Odota = function (seuraava) {
+        nyky.kultaVaihe = seuraava;
+        /* 🔴 OMA AJASTIN kuten luukuissa 17–21: pito on 1,5 s. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 1800);
+      };
+
+      if (k22Vaihe === 0) {
+        kultaMitattu = true;
+        var k22Odotus = k22Kortit.map(function (k) { return k.kultaisia; }).join(' | ');
+        vaite(k22Data && k22Odotus === '2 | 4 | 8 | 16'
+              && JSON.stringify(k22Data.alussa) === '[1]' && (k22Data.palat || []).length === 16,
+              'luukku ' + paiva + ': kultaa ei ole 1 → 2 → 4 → 8 → 16 tai paloja ei ole 16 ('
+              + k22Odotus + ', P141)');
+        /* Palojen rajaukset samasta tiedostosta kuin kuvat (P141). */
+        nyky.k22Tiedosto = null;
+        fetch('kuvat/luukku-22-sydan-palat.json').then(function (r) { return r.json(); })
+          .then(function (j) { nyky.k22Tiedosto = j; }, function () { nyky.k22Tiedosto = false; });
+        nyky.aani22 = {};
+        ['1', 'k1', 'k2', 'k3', 'k4', 'vaara'].forEach(function (n) {
+          NorsuAani.onko(k22Nimi(n)).then(function (on) { nyky.aani22[k22Nimi(n)] = !!on; });
+        });
+        /* MARKON KUVAT (P47, P141): pohja on sammunut sydän, ja kultainen
+           pala on kultakuvan rajaus. Ei piirrettyä sydäntä. */
+        var k22Pohja = k22Sydan.querySelector('img.kulta__pohja');
+        vaite(!!k22Pohja && /luukku-22-sydan-sammunut\.webp/.test(k22Pohja.getAttribute('src') || '')
+              && !k22Sydan.querySelector('svg, canvas'),
+              'luukku ' + paiva + ': sydän ei ole Markon kuva tai siinä on piirrettyä grafiikkaa (P47, P141)');
+        var k22Valot = k22Palat().map(function (n) { return n.querySelector('.kulta__valo'); });
+        vaite(k22Valot.length === 16 && k22Valot.every(function (v) {
+                return v && /luukku-22-sydan-kulta\.webp/.test(getComputedStyle(v).backgroundImage);
+              }),
+              'luukku ' + paiva + ': kultainen pala ei ole kultakuvan rajaus (P141)');
+        /* RAJAUS PALAN KOHDALLA: valon reunat = palan suorakulmio.
+           ⚠️ MITATAAN ILMAN SYTTYMISEN SKAALAUSTA. Sammunut valo on
+           `scale(.86)`, ja syttyvä on kesken siirtymää — 📐 mitattu
+           21.12.2026: kaikki 16 rajausta olivat «pielessä», koska
+           `getBoundingClientRect` laskee mukaan muunnoksen. Muunnos ja
+           siirtymä pois mittauksen ajaksi, sitten takaisin. */
+        var k22Tyyli = k22Valot.map(function (v) {
+          if (!v) return null;
+          var t = [v.style.transition, v.style.transform];
+          v.style.transition = 'none';
+          v.style.transform = 'none';
+          return t;
+        });
+        var k22Sr = k22Sydan.getBoundingClientRect();
+        var k22Ohi = (k22Data && k22Data.palat || []).filter(function (p, i) {
+          var v = k22Valot[i];
+          if (!v) return true;
+          var r = v.getBoundingClientRect();
+          return Math.abs(r.left - (k22Sr.left + p.x * k22Sr.width)) > 1.5
+            || Math.abs(r.top - (k22Sr.top + p.y * k22Sr.height)) > 1.5
+            || Math.abs(r.width - p.w * k22Sr.width) > 1.5
+            || Math.abs(r.height - p.h * k22Sr.height) > 1.5;
+        });
+        vaite(!k22Ohi.length,
+              'luukku ' + paiva + ': ' + k22Ohi.length + ' kultaista rajausta ei ole palansa kohdalla (P141)');
+        /* KULTAKUVA SYDÄMEN KOKOISENA JA SEN KULMASTA: muuten rajaus
+           näyttää kultakuvasta väärän kohdan, vaikka laatikko on oikealla
+           paikalla. Lasketaan taustan koko ja paikka pikseleinä
+           (`background-position`in prosentti = osuus välistä laatikko −
+           kuva) ja verrataan sydämen suorakulmioon. */
+        var k22Px = function (arvo, perus) {
+          return /%$/.test(arvo) ? parseFloat(arvo) / 100 * perus : parseFloat(arvo);
+        };
+        var k22Kuva = k22Valot.filter(function (v) {
+          if (!v) return true;
+          var r = v.getBoundingClientRect(), t = getComputedStyle(v);
+          var koko = (t.backgroundSize || '').split(' '), paikka = (t.backgroundPosition || '').split(' ');
+          var kw = k22Px(koko[0], r.width), kh = k22Px(koko[1] || koko[0], r.height);
+          var kx = r.left + k22Px(paikka[0], r.width - kw), ky = r.top + k22Px(paikka[1] || '0', r.height - kh);
+          return !(Math.abs(kw - k22Sr.width) <= 1.5 && Math.abs(kh - k22Sr.height) <= 1.5
+                   && Math.abs(kx - k22Sr.left) <= 1.5 && Math.abs(ky - k22Sr.top) <= 1.5);
+        });
+        vaite(!k22Kuva.length,
+              'luukku ' + paiva + ': ' + k22Kuva.length + ' kultaisessa palassa näkyy kultakuvasta väärä kohta (P141)');
+        /* RIVIT YLHÄÄLTÄ 4, 6, 4, 2 (P141). */
+        var k22Rivit = [];
+        k22Valot.forEach(function (v) {
+          var y = Math.round(v.getBoundingClientRect().top / 4);
+          var r = k22Rivit.filter(function (x) { return Math.abs(x.y - y) <= 1; })[0];
+          if (r) r.n += 1; else k22Rivit.push({ y: y, n: 1 });
+        });
+        k22Rivit.sort(function (a, b) { return a.y - b.y; });
+        vaite(k22Rivit.map(function (r) { return r.n; }).join(',') === '4,6,4,2',
+              'luukku ' + paiva + ': sydämen rivit ovat ' + k22Rivit.map(function (r) { return r.n; }).join(',')
+              + ' eikä 4,6,4,2 (P141)');
+        /* Muunnos takaisin ennen siirtymää, jottei palautus animoidu. */
+        k22Valot.forEach(function (v, i) {
+          if (!v) return;
+          v.style.transform = k22Tyyli[i][1];
+          void v.offsetWidth;
+          v.style.transition = k22Tyyli[i][0];
+        });
+        /* KOSKETUSALA ≥ 36 px myös puhelimella (P62 kohta 9, sama raja
+           kuin luukkujen 17 ja 18 lokeroilla). ⚠️ EI 44 px: se on nappien
+           raja. 📐 Mitattu 21.12.2026: kapein pala on 0,1229 kuvan
+           leveydestä ja palojen väli 0,0298, joten kuuden palan rivi
+           tarvitsisi 44 px:iin 288 px leveän sydämen — 360 px:n ruudulla
+           kortin sisällä on 258 px (palat 39 × 43 px). ⛔ Älä levennä
+           sydäntä kortin reunojen yli: P76 kohta 1 kieltää sen, ja
+           `vuoro-reunasta` on luukun 12 oma linjaus (P96). */
+        var k22Pieni = k22Palat().filter(function (n) {
+          var r = n.getBoundingClientRect();
+          return r.width < 36 || r.height < 36;
+        });
+        vaite(!k22Pieni.length,
+              'luukku ' + paiva + ': ' + k22Pieni.length + ' palan kosketusala on alle 36 px (esim. '
+              + (k22Pieni[0] ? Math.round(k22Pieni[0].getBoundingClientRect().width) + ' px' : '') + ')');
+        var k22Vr = k22Valmis().getBoundingClientRect();
+        vaite(k22Vr.width >= 44 && k22Vr.height >= 44,
+              'luukku ' + paiva + ': Jatka-nappi on alle 44 px');
+        /* Kortti, sydän ja Jatka allekkain kortin sisällä (P76). */
+        var k22Kr = k22Kortti.getBoundingClientRect();
+        var k22Tr = k22Kortti.querySelector('.kulta__kortti').getBoundingClientRect();
+        vaite(k22Sr.left >= k22Kr.left - 1 && k22Sr.right <= k22Kr.right + 1
+              && k22Tr.bottom <= k22Sr.top + 1 && k22Sr.bottom <= k22Vr.top + 1,
+              'luukku ' + paiva + ': kortti, sydän ja Jatka eivät ole allekkain kortin sisällä (P76)');
+        /* Alussa vain pala 1 on kultainen (P141). */
+        vaite(k22Kulta().length === 1 && k22Kulta()[0] === k22Palat()[0] && k22Palat()[0].disabled,
+              'luukku ' + paiva + ': alussa kultaisia on ' + k22Kulta().length
+              + ' tai pala 1 ei ole kultainen ja pysyvä (P141)');
+        vaite(k22Teksti() === (k22Kortit[0] || {}).teksti,
+              'luukku ' + paiva + ': ensimmäinen kortti ei ole esillä («' + k22Teksti() + '»)');
+        vaite(k22Valmis().textContent.trim() === 'Jatka',
+              'luukku ' + paiva + ': tarkistusnappi on «' + k22Valmis().textContent.trim()
+              + '» eikä «Jatka» (Marko 20.12.)');
+        vaite(!k22Kortti.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': lopetusnappi näkyy ennen ensimmäistäkään korttia');
+        k22EiLukua('alussa');
+        /* SYTYTYS JA PERUUTUS: juuri sytytetty pala sammuu napautuksesta,
+           ja sillä on näkyvä reuna. */
+        var k22Eka = k22Pimeat()[0];
+        k22Klik(k22Eka);
+        var k22Varjo = getComputedStyle(k22Eka.querySelector('.kulta__valo')).boxShadow;
+        vaite(k22Eka.getAttribute('aria-pressed') === 'true' && k22Eka.classList.contains('kulta__pala--uusi')
+              && k22Varjo && k22Varjo !== 'none',
+              'luukku ' + paiva + ': napautettu pala ei syttynyt tai sillä ei ole juuri sytytetyn reunaa (P141)');
+        k22Klik(k22Eka);
+        vaite(k22Eka.getAttribute('aria-pressed') === 'false' && k22Kulta().length === 1,
+              'luukku ' + paiva + ': juuri sytytetty pala ei sammunut uudesta napautuksesta (P141)');
+        /* Alun pala pysyy. */
+        k22Klik(k22Palat()[0]);
+        k22Maara(1, 'alun palan napautus');
+        /* VÄÄRÄ MÄÄRÄ: kaksi lisää (kultaa 3, kun pitäisi 2). */
+        k22Sytyta(2);
+        k22Maara(3, 'kaksi lisää');
+        k22Vaara(1, '1. kortti');
+        nyky.kultaVaihe = 1;
+        /* 🔴 OMA AJASTIN: heilahdus ja tiedoston haku ovat ohi. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 700);
+        return;
+      }
+      else if (k22Vaihe === 1) {
+        var k22T = nyky.k22Tiedosto;
+        vaite(!!k22T && JSON.stringify(k22T.palat) === JSON.stringify((k22Data || {}).palat)
+              && JSON.stringify(k22T.kuvat) === JSON.stringify((k22Data || {}).kuvat),
+              'luukku ' + paiva + ': tehtävän palat tai kuvat eroavat tiedostosta luukku-22-sydan-palat.json (P141)');
+        k22Aani(k22Nimi('k1'), 'ensimmäisen kortin ääni');
+        k22Sytyta(1);
+        k22Oikein(2);
+        vaite(!/\S/.test(k22Pal()),
+              'luukku ' + paiva + ': Poksin repliikki jäi oikean määrän jälkeen («' + k22Pal() + '»)');
+        /* Pidon aikana palat odottavat. */
+        var k22Pito = k22Pimeat()[0];
+        k22Klik(k22Pito);
+        vaite(k22Kulta().length === 2 && k22Valmis().disabled,
+              'luukku ' + paiva + ': pala syttyi kortin vaihdon aikana (kultaisia ' + k22Kulta().length + ')');
+        vaite(!k22Kortti.querySelector('.nappi--lopeta'),
+              'luukku ' + paiva + ': ensimmäinen kortti toi lopetusnapin');
+        k22Odota(2);
+        return;
+      }
+      else if (k22Vaihe === 2) {
+        k22Uusi(1, 2);
+        k22Sytyta(2);
+        k22Oikein(4);
+        k22Odota(3);
+        return;
+      }
+      else if (k22Vaihe === 3) {
+        k22Uusi(2, 4);
+        /* Toinen väärä määrä: kolme lisää (7, kun pitäisi 8). Palat
+           palaavat edellisen KORTIN tilaan (4), eivät alkuun. */
+        k22Sytyta(3);
+        k22Vaara(4, '3. kortti');
+        nyky.kultaVaihe = 35;
+        /* 🔴 OMA AJASTIN: repliikki vieritetään näkyviin. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 900);
+        return;
+      }
+      else if (k22Vaihe === 35) {
+        /* REPLIIKKI NÄKYY KOKONAAN myös 360 × 640:ssa. ⚠️ Ruututilan
+           alapalkki on vierityslaatikon sisällä (ks. luukku 21). */
+        var k22Ala = sisus.ownerDocument.querySelector('.arkki--ruudut .kehysala');
+        if (ruudut && k22Ala && k22Ala.getBoundingClientRect().height) {
+          var k22Pb = (k22Kortti.querySelector('.palaute') || k22Kortti).getBoundingClientRect().bottom;
+          var k22At = k22Ala.getBoundingClientRect().top;
+          vaite(k22Pb <= k22At + 1,
+                'luukku ' + paiva + ': Poksin repliikki jäi alapalkin alle (' + Math.round(k22Pb)
+                + ' px, palkki alkaa ' + Math.round(k22At) + ' px)');
+        }
+        k22Aani(k22Nimi('k3'), 'kolmannen kortin ääni Poksin repliikin jälkeen');
+        k22Sytyta(4);
+        k22Oikein(8);
+        k22Odota(4);
+        return;
+      }
+      else if (k22Vaihe === 4) {
+        k22Uusi(3, 8);
+        k22Sytyta(8);
+        k22Maara(16, 'viimeinen kortti');
+        var k22Tark = k22Valmis().textContent.trim();
+        k22Klik(k22Valmis());
+        vaite(!k22Kortti.querySelector('.kulta__ohjaimet, .kulta__valmis'),
+              'luukku ' + paiva + ': Jatka jäi näkyviin valmiin työn jälkeen');
+        var k22Lop = k22Kortti.querySelector('.nappi--lopeta');
+        vaite(!!k22Lop, 'luukku ' + paiva + ': viimeinen kortti ei tuonut lopetusnappia');
+        vaite(!!k22Lop && k22Lop.textContent.trim() === 'Jatka tarinaa'
+              && k22Lop.textContent.trim() !== k22Tark,
+              'luukku ' + paiva + ': lopetusnappi on «' + (k22Lop ? k22Lop.textContent.trim() : '')
+              + '» eikä «Jatka tarinaa» (Marko 20.12.)');
+        vaite(k22Palat().every(function (n) { return n.disabled && n.getAttribute('aria-pressed') === 'true'; }),
+              'luukku ' + paiva + ': valmiin sydämen palat eivät ole kaikki kultaisia ja kiinni');
+        vaite(!!k22Kortti.querySelector('.kulta__kehys.sailyta') && k22Sydan.getAttribute('role') === 'img',
+              'luukku ' + paiva + ': kultainen sydän ei jää kuittaukseen kuvana (P77)');
+        k22EiLukua('valmiina');
+        nyky.kultaVaihe = 5;
         tehty = true;
       }
       else { tehty = true; }

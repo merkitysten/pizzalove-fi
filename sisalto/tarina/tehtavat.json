@@ -982,7 +982,7 @@
           "alku": "Napauta paristoa ja sitten lokeroa. Voit myös vetää pariston sormella.",
           "ensinParisto": "Napauta ensin paristoa.",
           "kesken": "Valo syttyy vasta, kun lokero on täynnä.",
-      "vajaaEste": "Valoja palaa jo tarpeeksi. Ota vilkkuvat paristot pois.",
+          "vajaaEste": "Valoja palaa jo tarpeeksi. Ota vilkkuvat paristot pois.",
           "taynna": "Tämä lokero on jo täynnä.",
           "vahan": "Valot palavat, mutta virtaa tarvitaan lisää.",
           "liikaa": "Nyt virtaa on liikaa.",
@@ -1281,8 +1281,160 @@
     ],
     "22": [
       {
-        "laji": "kertomus",
-        "kuittaus": "Tarina jatkuu."
+        "laji": "kultasydan",
+        "ohje": "Kulta tuplaantuu aina, kun joku jakaa omistaan. Kuuntele kortti ja napauta lisää paloja kultaisiksi, kunnes kultaa on kaksi kertaa niin paljon kuin ennen.",
+        "alussa": [
+          1
+        ],
+        "kortit": [
+          {
+            "teksti": "Basso kaivaa taskustaan pizzapalan, jonka hän oli säästänyt itselleen jouluaattoa varten. Hän katsoo sitä hetken. Sitten hän laskee sen P1-ZZ4:n käteen.",
+            "kultaisia": 2
+          },
+          {
+            "teksti": "Poksi halaa P1-ZZ4:sta niin lämpimästi kuin vain pizzalaatikko osaa.",
+            "kultaisia": 4
+          },
+          {
+            "teksti": "Kokkiapina laittaa viimeisen lämpimän pizzapalan robotin käteen.",
+            "kultaisia": 8
+          },
+          {
+            "teksti": "Kaikki apinat tarttuvat toisiaan käsistä P1-ZZ4:n ympärillä.",
+            "kultaisia": 16
+          }
+        ],
+        "kuvat": {
+          "sammunut": "luukku-22-sydan-sammunut.webp",
+          "kulta": "luukku-22-sydan-kulta.webp"
+        },
+        "palat": [
+          {
+            "pala": 1,
+            "x": 0.056,
+            "y": 0.077,
+            "w": 0.1229,
+            "h": 0.1754
+          },
+          {
+            "pala": 2,
+            "x": 0.2087,
+            "y": 0.077,
+            "w": 0.1238,
+            "h": 0.1754
+          },
+          {
+            "pala": 3,
+            "x": 0.6685,
+            "y": 0.0758,
+            "w": 0.1238,
+            "h": 0.1765
+          },
+          {
+            "pala": 4,
+            "x": 0.822,
+            "y": 0.077,
+            "w": 0.1229,
+            "h": 0.1754
+          },
+          {
+            "pala": 5,
+            "x": 0.056,
+            "y": 0.2962,
+            "w": 0.1229,
+            "h": 0.1801
+          },
+          {
+            "pala": 6,
+            "x": 0.2087,
+            "y": 0.2962,
+            "w": 0.1238,
+            "h": 0.1801
+          },
+          {
+            "pala": 7,
+            "x": 0.3622,
+            "y": 0.2962,
+            "w": 0.1229,
+            "h": 0.1801
+          },
+          {
+            "pala": 8,
+            "x": 0.5149,
+            "y": 0.2962,
+            "w": 0.1238,
+            "h": 0.1801
+          },
+          {
+            "pala": 9,
+            "x": 0.6685,
+            "y": 0.2962,
+            "w": 0.1238,
+            "h": 0.1801
+          },
+          {
+            "pala": 10,
+            "x": 0.822,
+            "y": 0.2974,
+            "w": 0.1229,
+            "h": 0.1789
+          },
+          {
+            "pala": 11,
+            "x": 0.2087,
+            "y": 0.519,
+            "w": 0.1238,
+            "h": 0.1813
+          },
+          {
+            "pala": 12,
+            "x": 0.3622,
+            "y": 0.5213,
+            "w": 0.1229,
+            "h": 0.1789
+          },
+          {
+            "pala": 13,
+            "x": 0.5149,
+            "y": 0.519,
+            "w": 0.1238,
+            "h": 0.1813
+          },
+          {
+            "pala": 14,
+            "x": 0.6685,
+            "y": 0.519,
+            "w": 0.1238,
+            "h": 0.1813
+          },
+          {
+            "pala": 15,
+            "x": 0.3622,
+            "y": 0.7464,
+            "w": 0.1229,
+            "h": 0.1801
+          },
+          {
+            "pala": 16,
+            "x": 0.5149,
+            "y": 0.7476,
+            "w": 0.1238,
+            "h": 0.1789
+          }
+        ],
+        "sanat": {
+          "sydan": "Robotin sydän",
+          "pala": "Pala {N}",
+          "taysi": "Robotin sydän hehkuu kokonaan kultaisena",
+          "tarkista": "Jatka",
+          "jatka": "Jatka tarinaa"
+        },
+        "vastaukset": {
+          "alku": "Napauta paloja kultaisiksi ja paina Jatka.",
+          "vaara": "Lasketaan uudestaan. Montako kultaista palaa oli ennen? Kaksi kertaa niin monta on…?"
+        },
+        "kuittaus": "Sait robotin sydämen täyteen kultaa.",
+        "kuittausApu": "Poksi auttoi laskemaan kullan."
       }
     ],
     "23": [

@@ -684,6 +684,13 @@ LAMPOMITTARI_AANET = ['tehtava-21-k1', 'tehtava-21-k2', 'tehtava-21-k3',
                       'tehtava-21-k4', 'tehtava-21-k5', 'tehtava-21-vaara']
 LAMPOMITTARI_OHJE = ['tehtava-21-1']
 
+# 🎤 LUUKUN 22 TEHTAVAAANET (P141): ohje, nelja korttia ja vaaran maaran
+#    repliikki, nauhalta 00047 (21.12.2026, kalenterikansion
+#    `aanet/tee_jaot22.py`). Kaikki aanitettiin samalla kertaa, joten ne
+#    ovat yksi sarja: puuttuva kortti olisi hiljainen kortti.
+KULTASYDAN_AANET = ['tehtava-22-1', 'tehtava-22-k1', 'tehtava-22-k2',
+                    'tehtava-22-k3', 'tehtava-22-k4', 'tehtava-22-vaara']
+
 
 # ⚠️ AVATTU LUUKKU ILMAN KERTOJAN AANTA ON HILJAINEN PUUTE, JA SE LOYTYI
 #    VASTA KIERTOTIETA (12.12.2026). Luukulta 13 puuttui `luukku-13-a`,
@@ -1128,6 +1135,13 @@ def osa1():
         if _odottaa21o:
             print('   🟡 P135: luukun 21 ohje (tehtava-21-1) odottaa '
                   'aanitysta — ensimmainen kortti soi heti')
+        _odottaa22 = []
+        virheet.extend(aanisarja_tuomio(KULTASYDAN_AANET, _levylla,
+                                        'luukun 22 ohje, kortit ja repliikki',
+                                        _odottaa22))
+        if _odottaa22:
+            print('   🟡 P141: luukun 22 aanet (%d kpl) odottavat aanitysta'
+                  % _odottaa22[0])
     virheet.extend(uunitarina_tuomio())
     virheet.extend(orpokuvat_tuomio())
     virheet.extend(kuvajono_itsetesti())
@@ -2458,6 +2472,137 @@ MUTAATIOT = [
      'tehtavat.js',
      "lopeta(puoli, valmis, SANAT.jatka || 'Jatka tarinaa');",
      "lopeta(puoli, valmis);"),
+
+    # ---- P141: luukku 22 «Kultainen sydän», kultasydän ----
+    # 16 palaa (rivit 4, 6, 4, 2), alussa pala 1 kultainen, kortit 2, 4, 8, 16.
+    # Lapsi napauttaa sammuneita paloja kultaisiksi ja painaa Jatka; väärästä
+    # määrästä repliikki, sydän heilahtaa ja palat palaavat edellisen kortin
+    # tilaan. Jokainen kaataa väitteen kävelyssä (`kalenteri.js`, haara
+    # `.kulta__sydan`).
+    ('P141: luukun 22 haara ei osu (vartija)',
+     'kalenteri.js',
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .kulta__sydan')) {",
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .kulta__sydan-ei')) {"),
+    ('P141: vaara maara kelpaa',
+     'tehtavat.js',
+     "    if (kultaisia() === k.kultaisia) { oikein(); return; }",
+     "    if (true) { oikein(); return; }"),
+    ('P141: vaara maara ei palauta paloja',
+     'tehtavat.js',
+     "    palat = palat.map(function (t) { return t === 'uusi' ? '' : t; });\n    piirra();\n    soitaVaara();",
+     "    piirra();\n    soitaVaara();"),
+    ('P141: vaara maara palaa alkuun eika edellisen kortin tilaan',
+     'tehtavat.js',
+     "    palat = palat.map(function (t) { return t ? 'lukittu' : ''; });\n    lukko = true;",
+     "    lukko = true;"),
+    ('P141: vaaran maaran aani ei soi',
+     'tehtavat.js',
+     "    piirra();\n    soitaVaara();\n    try { viesti.scrollIntoView",
+     "    piirra();\n    try { viesti.scrollIntoView"),
+    ('P141: vaaran maaran aani soi ohjeena (vie kortin napilta)',
+     'tehtavat.js',
+     "soittaa yhä kortin. Puuttuva tiedosto on hiljaisuus (P36). */\n  function soitaVaara() {\n    if (!apu || !apu.soitaSanat) return;\n    var vNimi = aaniNimi('vaara');\n    apu.soitaSanat([vNimi]);",
+     "soittaa yhä kortin. Puuttuva tiedosto on hiljaisuus (P36). */\n  function soitaVaara() {\n    if (!apu || !apu.soitaSanat) return;\n    var vNimi = aaniNimi('vaara');\n    apu.soitaOhje(vNimi);",
+     'PUHELIN'),
+    ('P141: vaara maara sanoo «vaarin»',
+     'tehtavat.js',
+     "  function vaara() {\n    kerro(viesti, VAST.vaara || '');\n    sydan.classList",
+     "  function vaara() {\n    kerro(viesti, 'Väärin!');\n    sydan.classList"),
+    ('P141: sydan ei heilahda vaarasta maarasta',
+     'tehtavat.js',
+     "    sydan.classList.add('kulta__sydan--torju');\n",
+     ""),
+    ('P141: lukittu pala sammuu napautuksesta',
+     'tehtavat.js',
+     "    if (ohi || lukko || palat[i] === 'lukittu') return;",
+     "    if (ohi || lukko) return;"),
+    ('P141: juuri sytytetty pala ei sammu',
+     'tehtavat.js',
+     "    palat[i] = palat[i] === 'uusi' ? '' : 'uusi';",
+     "    palat[i] = 'uusi';"),
+    ('P141: juuri sytytetylla palalla ei reunaa',
+     'kalenteri.css',
+     ".kulta__pala--uusi .kulta__valo { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .92),\n  0 0 6px rgba(255, 214, 92, .9); }",
+     ".kulta__pala--uusi .kulta__valo { }"),
+    ('P141: pala syttyy kortin vaihdon aikana',
+     'tehtavat.js',
+     "    if (ohi || lukko || palat[i] === 'lukittu') return;",
+     "    if (ohi || palat[i] === 'lukittu') return;"),
+    ('P141: uusi kortti ei tule esiin',
+     'tehtavat.js',
+     "    esitaKortti();\n    soitaKortti(kierros);\n  }\n  function esitaKortti() {\n    var k = nyt();\n    kortti.textContent",
+     "    soitaKortti(kierros);\n  }\n  function esitaKortti() {\n    var k = nyt();\n    kortti.textContent"),
+    ('P141: kortin aanta ei soiteta',
+     'tehtavat.js',
+     "    esitaKortti();\n    soitaKortti(kierros);\n  }\n  function esitaKortti() {\n    var k = nyt();\n    kortti.textContent",
+     "    esitaKortti();\n  }\n  function esitaKortti() {\n    var k = nyt();\n    kortti.textContent",
+     'PUHELIN'),
+    ('P141: alussa ei yhtaan kultaista palaa',
+     'tarina.js',
+     '"alussa": [\n      1\n     ],',
+     '"alussa": [],'),
+    ('P141: toinen kortti vaatii viisi eika nelja',
+     'tarina.js',
+     '"kultaisia": 4',
+     '"kultaisia": 5'),
+    ('P141: palan rajaus eroaa kuvien palakartasta',
+     'tarina.js',
+     '"x": 0.2087,\n       "y": 0.077,',
+     '"x": 0.2187,\n       "y": 0.077,'),
+    ('P141: kultainen pala ei ole kultakuvan rajaus',
+     'tehtavat.js',
+     "    valo.style.backgroundPosition = pros(p.x / (1 - p.w)) + ' ' + pros(p.y / (1 - p.h));",
+     "    valo.style.backgroundPosition = pros(p.x) + ' ' + pros(p.y);"),
+    ('P141: kultakuva puuttuu (pala ilman kuvaa)',
+     'kalenteri.css',
+     "  background-image: var(--kulta-kuva); background-repeat: no-repeat;",
+     "  background: #f2c230;"),
+    ('P141: kosketusala palan kokoinen (alle 36 px puhelimella)',
+     'tehtavat.js',
+     "  var VARA_X = 1.5, VARA_Y = 2.2;",
+     "  var VARA_X = 0, VARA_Y = 0;",
+     'PUHELIN'),
+    ('P141: maara naytetaan lukuna',
+     'tehtavat.js',
+     "    tarkistus.disabled = ohi || lukko;\n  }\n  function napauta(i) {",
+     "    tarkistus.disabled = ohi || lukko;\n    tarkistus.textContent = (SANAT.tarkista || 'Jatka') + ' (' + kultaisia() + ')';\n  }\n  function napauta(i) {"),
+    ('P141: viimeinen kortti tulee liian aikaisin',
+     'tehtavat.js',
+     "    if (kierros >= KORTIT.length - 1) {\n      /* ⚠️ Ei tekstiä: b-osa alkaa heti «Viimeinenkin pala syttyi». */",
+     "    if (kierros >= KORTIT.length - 2) {\n      /* ⚠️ Ei tekstiä: b-osa alkaa heti «Viimeinenkin pala syttyi». */"),
+    ('P141: Jatka jaa valmiin tyon jalkeen',
+     'tehtavat.js',
+     "      piirra();\n      ohjaimet.remove();\n",
+     "      piirra();\n"),
+    ('P141: kultainen sydan ei jaa kuittaukseen (P77)',
+     'tehtavat.js',
+     "      /* Kultainen sydän jää kuittaukseen (P77). */\n      sydanKehys.classList.add('sailyta');\n",
+     ""),
+    ('P141: lopetusnappi samanniminen kuin tarkistus',
+     'tehtavat.js',
+     "      lopeta(ala, valmis, SANAT.jatka || 'Jatka tarinaa');",
+     "      lopeta(ala, valmis);"),
+    ('P141: tarkistusnappi taas Valmis',
+     'tarina.js',
+     '"taysi": "Robotin sydän hehkuu kokonaan kultaisena",\n      "tarkista": "Jatka",',
+     '"taysi": "Robotin sydän hehkuu kokonaan kultaisena",\n      "tarkista": "Valmis",'),
+    ('P141: sydan Jatkan alla (jarjestys sekaisin)',
+     'tehtavat.js',
+     "  ala.appendChild(ohjaimet);\n  kulta.appendChild(ala);\n  paikka.appendChild(kulta);",
+     "  ala.appendChild(ohjaimet);\n  kulta.insertBefore(ala, sydanKehys);\n  paikka.appendChild(kulta);"),
+    # Kehys: kun Aani piilottaa tekstin, ruutua korkeampi auki oleva
+    # tehtava ei saa pudota ylareunastaan ruudun ylapuolelle (21.12.,
+    # mitattu luukussa 22: ohjerivi -75 px). Kaataa kuuntelutilan
+    # ohjerivivaitteen.
+    ('P141: aanen kytkenta jattaa pitkan tehtavan ohjerivin piiloon',
+     'kalenteri.js',
+     "    paivitaSaatimet();\n    if (tila.aani && !tila.teksti) pidaVuoroNakyvissa();\n",
+     "    paivitaSaatimet();\n"),
+    ('P141: repliikkia ei vieriteta nakyviin',
+     'tehtavat.js',
+     "    soitaVaara();\n    try { viesti.scrollIntoView({ block: 'nearest' }); } catch (x) {}\n  }\n  function oikein() {\n    palat = palat.map",
+     "    soitaVaara();\n  }\n  function oikein() {\n    palat = palat.map",
+     'PUHELIN'),
 
     # ---- P139 (21.12., korjaa P129:n): vaihekuva vaihtuu vasta kaanteen jalkeen ----
     # Vaihe nakyy, kun luukku `alkaen - 1` on koettu. P129:n rajat (22 ja 23)

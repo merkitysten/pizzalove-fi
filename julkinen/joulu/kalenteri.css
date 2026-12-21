@@ -3081,6 +3081,52 @@ button,input,select,textarea{font-family:inherit}
   .lampo__mittari--torju, .lampo__kortti--uusi { animation: none; }
 }
 
+/* ---------------------------------------- luukku 22 · kultainen sydän (P141)
+   Sydän on Markon kuva (`luukku-22-sydan-sammunut.webp`), ja kultainen pala
+   on kultakuvan rajaus sen päällä. Rajausten paikat ovat sisätyyleinä
+   prosentteina kuvasta, ks. `TEHTAVAT.kultasydan`. Kortti, sydän ja «Jatka»
+   ovat allekkain: sydän on leveä, joten vierekkäin se jäisi puhelimella
+   liian pieneksi napautettavaksi. */
+.kulta { display: flex; flex-direction: column; align-items: center; gap: 10px;
+  margin: 4px 0 2px; }
+/* Kortti on tekstikortti (P141: ei korttikuvia eikä emojeja, P110). */
+.kulta__kortti { box-sizing: border-box; width: 100%; max-width: 420px; margin: 0;
+  padding: 10px 11px; border-radius: 10px; background: #fffaf0; color: #2a1a08;
+  border: 2px solid #c9a06a; box-shadow: 0 3px 10px rgba(0, 0, 0, .22);
+  font-size: 15px; line-height: 1.36; font-weight: 700; }
+.kulta__kortti--uusi { animation: lampoKortti .4s ease-out; }
+.kulta__kortti--tehty { border-color: #e0a92c; box-shadow: 0 0 0 3px rgba(255, 197, 61, .55); }
+.kulta__kehys { display: flex; justify-content: center; width: 100%; }
+.kulta__sydan { position: relative; width: min(100%, 400px); aspect-ratio: 900 / 686;
+  user-select: none; -webkit-user-select: none; }
+.kulta__pohja { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  pointer-events: none; }
+.kulta__pala { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 6px;
+  background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.kulta__pala:disabled { cursor: default; }
+.kulta__pala:focus-visible { outline: 3px solid #f6c862; outline-offset: -2px; }
+.kulta__valo { position: absolute; border-radius: 3px; pointer-events: none;
+  background-image: var(--kulta-kuva); background-repeat: no-repeat;
+  opacity: 0; transform: scale(.86); transition: opacity .25s ease, transform .25s ease; }
+.kulta__pala--kulta .kulta__valo { opacity: 1; transform: none; }
+/* Tällä kortilla sytytetty pala: ohut vaalea reuna (P141: peruttavissa). */
+.kulta__pala--uusi .kulta__valo { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .92),
+  0 0 6px rgba(255, 214, 92, .9); }
+.kulta__sydan--oikein { filter: drop-shadow(0 0 8px rgba(255, 197, 61, .9)); }
+.kulta__sydan--torju { animation: torju .4s ease; }
+.kulta__ala { display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: 100%; max-width: 420px; }
+.kulta__ala .palaute { margin-top: 0; }
+/* Ks. luukku 21: ruututilan alapalkki on vierityslaatikon sisällä. */
+.arkki--ruudut .kulta__ala .palaute { scroll-margin-bottom: 100px; }
+.kulta__valmis:disabled { opacity: .5; cursor: default; }
+/* Kuittauksessa sydän on pienempi: se on lapsen tuotos, ei työkalu. */
+.vuoro__tuotos .kulta__sydan { width: 180px; }
+@media (prefers-reduced-motion: reduce) {
+  .kulta__valo { transition: none; }
+  .kulta__sydan--torju, .kulta__kortti--uusi { animation: none; }
+}
+
 /* ----------------------------------------------- luukku 19 · sydänpizza */
 /* ⚠️ Pohjan MUOTO tulee kuvasta, ei CSS:stä: taikinasta muotoiltu sydän ei
    ole pyöreä pizza. */

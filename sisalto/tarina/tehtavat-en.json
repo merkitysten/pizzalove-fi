@@ -1292,8 +1292,60 @@
    "fi": "Poksi seurasi lämpömittaria.",
    "en": ""
   },
+  "luukut.22.0.ohje": {
+   "fi": "Kulta tuplaantuu aina, kun joku jakaa omistaan. Kuuntele kortti ja napauta lisää paloja kultaisiksi, kunnes kultaa on kaksi kertaa niin paljon kuin ennen.",
+   "en": ""
+  },
+  "luukut.22.0.kortit.0.teksti": {
+   "fi": "Basso kaivaa taskustaan pizzapalan, jonka hän oli säästänyt itselleen jouluaattoa varten. Hän katsoo sitä hetken. Sitten hän laskee sen P1-ZZ4:n käteen.",
+   "en": ""
+  },
+  "luukut.22.0.kortit.1.teksti": {
+   "fi": "Poksi halaa P1-ZZ4:sta niin lämpimästi kuin vain pizzalaatikko osaa.",
+   "en": ""
+  },
+  "luukut.22.0.kortit.2.teksti": {
+   "fi": "Kokkiapina laittaa viimeisen lämpimän pizzapalan robotin käteen.",
+   "en": ""
+  },
+  "luukut.22.0.kortit.3.teksti": {
+   "fi": "Kaikki apinat tarttuvat toisiaan käsistä P1-ZZ4:n ympärillä.",
+   "en": ""
+  },
+  "luukut.22.0.sanat.sydan": {
+   "fi": "Robotin sydän",
+   "en": ""
+  },
+  "luukut.22.0.sanat.pala": {
+   "fi": "Pala {N}",
+   "en": ""
+  },
+  "luukut.22.0.sanat.taysi": {
+   "fi": "Robotin sydän hehkuu kokonaan kultaisena",
+   "en": ""
+  },
+  "luukut.22.0.sanat.tarkista": {
+   "fi": "Jatka",
+   "en": ""
+  },
+  "luukut.22.0.sanat.jatka": {
+   "fi": "Jatka tarinaa",
+   "en": ""
+  },
+  "luukut.22.0.vastaukset.alku": {
+   "fi": "Napauta paloja kultaisiksi ja paina Jatka.",
+   "en": ""
+  },
+  "luukut.22.0.vastaukset.vaara": {
+   "fi": "Lasketaan uudestaan. Montako kultaista palaa oli ennen? Kaksi kertaa niin monta on…?",
+   "en": ""
+  },
   "luukut.22.0.kuittaus": {
-   "fi": "Tarina jatkuu.",
+   "fi": "Sait robotin sydämen täyteen kultaa.",
+   "en": ""
+  },
+  "luukut.22.0.kuittausApu": {
+   "fi": "Poksi auttoi laskemaan kullan.",
    "en": ""
   },
   "luukut.23.0.ohje": {

@@ -1418,53 +1418,89 @@ Ja mitä Pahvi aikoo nyt tehdä?
 *Avaa huominen luukku.*
 
 
-## 22. joulukuuta – Viimeinen pizzapala
+## 22. joulukuuta – Kultainen sydän
 
-Rekeen mahtui kaksikymmentäneljä pizzaa. Kaikki näytti viimein olevan valmista joulua varten.
+Pahvin huuto kaikui jäisessä tehtaassa, mutta kukaan ei tohtinut vastata.
 
-Sitten P1-ZZ4 ilmoitti huolestuttavan uutisen.
+Uunin viimeinen pieni liekki lepatti hetken, kunnes sekin sammui. Katossa jääpuikot ritisivät.
 
-– TILAUKSIA ON ENEMMÄN KUIN PIZZOJA.
+– Se on ohi, Poksi sanoi hiljaa. – P1-ZZ4 on poissa. Uuni on kylmä. Emme saa enää pizzaa. Joulu on pilalla. Kaikki on pilalla.
 
-Osa täytteistä oli mennyt pilalle ahneuden savun ja kylmyyden vuoksi.
+Basso puristi lyhtyä. Hän ei keksinyt mitään sanottavaa.
 
-Tehtaalla oli vielä nälkäisiä apinoita ja pizzalaatikoita, jotka eivät olleet saaneet yhtään pizzaa.
+Jossain hallin nurkassa pienin apina alkoi nyyhkyttää.
 
-Jotkut alkoivat jälleen puristaa omia pizzalaatikoitaan.
+Pahvi tuli P1-ZZ4:n luo ja polvistui sen viereen. NAAAAARSK! Sammuneen sydämen yläreunassa tuikki enää pieni kultainen hehku Basson lyhdyn valossa.
 
-Violettia savua ilmestyi putken suulle.
+Pahvin keltaiset kädet tärisivät. Se kaivoi esiin vanhan valokuvan.
 
-Basso huomasi sen.
+Basso tunnisti kuvan heti. Juuri sen P1-ZZ4 oli tulostanut, kun uunin lämpö sulatti sen muistin. Ja juuri sen Pahvi oli napannut itselleen.
 
-Hänellä itsellään oli säästössä neljä erityisen herkullista pizzapalaa.
+Kuvassa oli vasta valmistunut pizzatehdas, iloisia apinoita ja uudenkiiltävä pizzalaatikko, jonka kyljessä oli suuri punainen sydän.
 
-Hän oli suunnitellut syövänsä ne kaikki jouluaattona.
+– Sinä muistit tämän, vaikka minä yritin unohtaa, Pahvi kuiskasi. – Minä yritin omia sen itselleni. Mutta tämä on meidän yhteinen muistomme.
 
-Basso katsoi palojaan pitkään.
+Pahvi asetti kuvan robotin vatsan postiluukkuun.
 
-Sitten hän nosti ne yhteiselle pöydälle.
+Kukaan apinoista ei enää tahtonut itselleen yhtään mitään. Ja kaikki olivat aivan hiljaa. Tehtaassa oli aivan hiljaista. Sitten luukusta kuului hurinaa, ja kuva liukui sisään.
 
-– Minä voin jakaa näistä.
+– MUISTO… VASTAANOTETTU.
 
-Poksi toi omansa.
+Sydämen yläreunassa yksi pieni pala syttyi kultaiseksi.
 
-Sitten Loota.
+– Katsokaa! Poksi sanoi. – Mutta yksi pala ei riitä.
 
-Sitten Kansi.
+Apinat olivat seuranneet tapahtumia sivusta. Ne katsoivat sammunutta robottia ja sitten toisiaan. Kukaan ei sanonut sitä ääneen, mutta jokainen muisti oman huutonsa. Minulle! Lisää! Nyt! Heti!
 
-Lopulta myös pizzamiljonääri toi kolme kokonaista pizzaansa.
+Sitten kokkiapina astui esiin.
 
-– Muistin koodin heti, kun lakkasin laskemasta paloja. Se oli kolme.
+– Me huusimme vain lisää, se sanoi hiljaa. – Me kaikki. Me pölvästiapinat teimme tämän.
 
-[[LAPSEN VUORO: Lapsi auttaa jakamaan yhteiselle pöydälle tuodut pizzat ja palat niin, että jokaiselle riittää. Jakotapoja on monta.]]
+Kokkiapina kaivoi esiliinansa alta pizzapalan. Se oli tehtaan viimeinen lämmin pizzapala.
 
-Lopulta jokaiselle riitti syötävää.
+– Kun piilotin tämän, ajattelin itseäni.
 
-Tehtaan viimeinen violetti savupilvi katosi.
+– Minä muistan, miten se toimii, Pahvi sanoi hiljaa. – Aina kun joku jakaa omistaan, kulta tuplaantuu. Niin se on rakennettu.
 
-Basso katseli ympärilleen.
+Basso tunnusteli taskuaan.
 
-Jostain syystä hän ei enää harmitellut menettämiään neljää pizzapalaa.
+– Minulla on jotain.
+
+[[LAPSEN VUORO: Lapsi kuuntelee kortit yksi kerrallaan ja napauttaa robotin sydämen sammuneita paloja kultaisiksi, kunnes kultaa on kaksi kertaa niin paljon kuin ennen. Kultaisia paloja 1 → 2 → 4 → 8 → 16 (P141).]]
+
+Viimeinenkin pala syttyi. P1-ZZ4:n sydän hehkui kokonaan kultaisena, ja violetti savu kiemurteli tehtaan nurkkiin.
+
+P1-ZZ4:n silmät aukesivat.
+
+– TIEDOSTO… AUKI.
+
+Robotin sydämestä nousi kultainen valo, ja hallin keskelle ilmestyi hologrammi.
+
+Siinä oli ensimmäinen joulu. Nuori Pahvi ja uudenkiiltävä P1-ZZ4 istuttivat tehtaan pihalle pientä kuusta, ja apinat jakoivat pizzoja toisilleen sen ympärillä.
+
+Sitten kuva vaihtui. Apinat huusivat «LISÄÄ!», ja pienen P1-ZZ4:n sydämessä välähti violettia.
+
+Nuori Pahvi talutti robotin häkkivaraston perimmäiseen häkkiin.
+
+– Täältä sinua ei löydä kukaan. Ei kukaan. Ikinä. Täällä et kuule yhtään LISÄÄ MINULLE -huutoa. Tulen hakemaan sinut, kun joulu palaa.
+
+Laatikko painoi oven kiinni ja käänsi avainta lukossa. Sitten kuva sammui.
+
+Tehtaassa oli hiljaista. Kaikki katsoivat Pahvia.
+
+– Mutta minä en tullut koskaan hakemaan sinua, Pahvi sanoi hiljaa. – Joulu ei koskaan palannut. Minä odotin joka vuosi, että joku katsoisi omaa napaansa pidemmälle. Että joku ajattelisi toista. Mutta kukaan ei ajatellut. Lopulta lakkasin odottamasta ja aloin pitää kirjaa riidoista.
+
+– NYT SE PALAA, P1-ZZ4 vastasi.
+
+[[KOUKKU]]
+
+Jääkö violetti savu tehtaan nurkkiin?
+
+Saako apinat enää pizzaa?
+
+Ja mikä tehtaassa palaa?
+
+*Avaa huominen luukku.*
 
 ## 23. joulukuuta – Kuka on joulupukki?
 

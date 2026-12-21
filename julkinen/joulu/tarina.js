@@ -1870,7 +1870,7 @@ window.TARINA = {
   },
   {
    "paiva": 22,
-   "otsikko": "Viimeinen pizzapala",
+   "otsikko": "Kultainen sydän",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-22.webp",
    "kuvaJalkeen": "luukku-22-jalkeen.webp",
@@ -1880,16 +1880,172 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Rekeen mahtui kaksikymmentäneljä pizzaa. Kaikki näytti viimein olevan valmista joulua varten.</p><p>Sitten P1-ZZ4 ilmoitti huolestuttavan uutisen.</p><p>– TILAUKSIA ON ENEMMÄN KUIN PIZZOJA.</p><p>Osa täytteistä oli mennyt pilalle ahneuden savun ja kylmyyden vuoksi.</p><p>Tehtaalla oli vielä nälkäisiä apinoita ja pizzalaatikoita, jotka eivät olleet saaneet yhtään pizzaa.</p><p>Jotkut alkoivat jälleen puristaa omia pizzalaatikoitaan.</p><p>Violettia savua ilmestyi putken suulle.</p><p>Basso huomasi sen.</p><p>Hänellä itsellään oli säästössä neljä erityisen herkullista pizzapalaa.</p><p>Hän oli suunnitellut syövänsä ne kaikki jouluaattona.</p><p>Basso katsoi palojaan pitkään.</p><p>Sitten hän nosti ne yhteiselle pöydälle.</p><p>– Minä voin jakaa näistä.</p><p>Poksi toi omansa.</p><p>Sitten Loota.</p><p>Sitten Kansi.</p><p>Lopulta myös pizzamiljonääri toi kolme kokonaista pizzaansa.</p><p>– Muistin koodin heti, kun lakkasin laskemasta paloja. Se oli kolme.</p>"
+     "html": "<p>Pahvin huuto kaikui jäisessä tehtaassa, mutta kukaan ei tohtinut vastata.</p><p>Uunin viimeinen pieni liekki lepatti hetken, kunnes sekin sammui. Katossa jääpuikot ritisivät.</p><p>– Se on ohi, Poksi sanoi hiljaa. – P1-ZZ4 on poissa. Uuni on kylmä. Emme saa enää pizzaa. Joulu on pilalla. Kaikki on pilalla.</p><p>Basso puristi lyhtyä. Hän ei keksinyt mitään sanottavaa.</p><p>Jossain hallin nurkassa pienin apina alkoi nyyhkyttää.</p><p>Pahvi tuli P1-ZZ4:n luo ja polvistui sen viereen. NAAAAARSK! Sammuneen sydämen yläreunassa tuikki enää pieni kultainen hehku Basson lyhdyn valossa.</p><p>Pahvin keltaiset kädet tärisivät. Se kaivoi esiin vanhan valokuvan.</p><p>Basso tunnisti kuvan heti. Juuri sen P1-ZZ4 oli tulostanut, kun uunin lämpö sulatti sen muistin. Ja juuri sen Pahvi oli napannut itselleen.</p><p>Kuvassa oli vasta valmistunut pizzatehdas, iloisia apinoita ja uudenkiiltävä pizzalaatikko, jonka kyljessä oli suuri punainen sydän.</p><p>– Sinä muistit tämän, vaikka minä yritin unohtaa, Pahvi kuiskasi. – Minä yritin omia sen itselleni. Mutta tämä on meidän yhteinen muistomme.</p><p>Pahvi asetti kuvan robotin vatsan postiluukkuun.</p><p>Kukaan apinoista ei enää tahtonut itselleen yhtään mitään. Ja kaikki olivat aivan hiljaa. Tehtaassa oli aivan hiljaista. Sitten luukusta kuului hurinaa, ja kuva liukui sisään.</p><p>– MUISTO… VASTAANOTETTU.</p><p>Sydämen yläreunassa yksi pieni pala syttyi kultaiseksi.</p><p>– Katsokaa! Poksi sanoi. – Mutta yksi pala ei riitä.</p><p>Apinat olivat seuranneet tapahtumia sivusta. Ne katsoivat sammunutta robottia ja sitten toisiaan. Kukaan ei sanonut sitä ääneen, mutta jokainen muisti oman huutonsa. Minulle! Lisää! Nyt! Heti!</p><p>Sitten kokkiapina astui esiin.</p><p>– Me huusimme vain lisää, se sanoi hiljaa. – Me kaikki. Me pölvästiapinat teimme tämän.</p><p>Kokkiapina kaivoi esiliinansa alta pizzapalan. Se oli tehtaan viimeinen lämmin pizzapala.</p><p>– Kun piilotin tämän, ajattelin itseäni.</p><p>– Minä muistan, miten se toimii, Pahvi sanoi hiljaa. – Aina kun joku jakaa omistaan, kulta tuplaantuu. Niin se on rakennettu.</p><p>Basso tunnusteli taskuaan.</p><p>– Minulla on jotain.</p>"
     },
     {
-     "kuittaus": "Tarina jatkuu.",
-     "tehtava": "kertomus",
+     "ohje": "Kulta tuplaantuu aina, kun joku jakaa omistaan. Kuuntele kortti ja napauta lisää paloja kultaisiksi, kunnes kultaa on kaksi kertaa niin paljon kuin ennen.",
+     "alussa": [
+      1
+     ],
+     "kortit": [
+      {
+       "teksti": "Basso kaivaa taskustaan pizzapalan, jonka hän oli säästänyt itselleen jouluaattoa varten. Hän katsoo sitä hetken. Sitten hän laskee sen P1-ZZ4:n käteen.",
+       "kultaisia": 2
+      },
+      {
+       "teksti": "Poksi halaa P1-ZZ4:sta niin lämpimästi kuin vain pizzalaatikko osaa.",
+       "kultaisia": 4
+      },
+      {
+       "teksti": "Kokkiapina laittaa viimeisen lämpimän pizzapalan robotin käteen.",
+       "kultaisia": 8
+      },
+      {
+       "teksti": "Kaikki apinat tarttuvat toisiaan käsistä P1-ZZ4:n ympärillä.",
+       "kultaisia": 16
+      }
+     ],
+     "kuvat": {
+      "sammunut": "luukku-22-sydan-sammunut.webp",
+      "kulta": "luukku-22-sydan-kulta.webp"
+     },
+     "palat": [
+      {
+       "pala": 1,
+       "x": 0.056,
+       "y": 0.077,
+       "w": 0.1229,
+       "h": 0.1754
+      },
+      {
+       "pala": 2,
+       "x": 0.2087,
+       "y": 0.077,
+       "w": 0.1238,
+       "h": 0.1754
+      },
+      {
+       "pala": 3,
+       "x": 0.6685,
+       "y": 0.0758,
+       "w": 0.1238,
+       "h": 0.1765
+      },
+      {
+       "pala": 4,
+       "x": 0.822,
+       "y": 0.077,
+       "w": 0.1229,
+       "h": 0.1754
+      },
+      {
+       "pala": 5,
+       "x": 0.056,
+       "y": 0.2962,
+       "w": 0.1229,
+       "h": 0.1801
+      },
+      {
+       "pala": 6,
+       "x": 0.2087,
+       "y": 0.2962,
+       "w": 0.1238,
+       "h": 0.1801
+      },
+      {
+       "pala": 7,
+       "x": 0.3622,
+       "y": 0.2962,
+       "w": 0.1229,
+       "h": 0.1801
+      },
+      {
+       "pala": 8,
+       "x": 0.5149,
+       "y": 0.2962,
+       "w": 0.1238,
+       "h": 0.1801
+      },
+      {
+       "pala": 9,
+       "x": 0.6685,
+       "y": 0.2962,
+       "w": 0.1238,
+       "h": 0.1801
+      },
+      {
+       "pala": 10,
+       "x": 0.822,
+       "y": 0.2974,
+       "w": 0.1229,
+       "h": 0.1789
+      },
+      {
+       "pala": 11,
+       "x": 0.2087,
+       "y": 0.519,
+       "w": 0.1238,
+       "h": 0.1813
+      },
+      {
+       "pala": 12,
+       "x": 0.3622,
+       "y": 0.5213,
+       "w": 0.1229,
+       "h": 0.1789
+      },
+      {
+       "pala": 13,
+       "x": 0.5149,
+       "y": 0.519,
+       "w": 0.1238,
+       "h": 0.1813
+      },
+      {
+       "pala": 14,
+       "x": 0.6685,
+       "y": 0.519,
+       "w": 0.1238,
+       "h": 0.1813
+      },
+      {
+       "pala": 15,
+       "x": 0.3622,
+       "y": 0.7464,
+       "w": 0.1229,
+       "h": 0.1801
+      },
+      {
+       "pala": 16,
+       "x": 0.5149,
+       "y": 0.7476,
+       "w": 0.1238,
+       "h": 0.1789
+      }
+     ],
+     "sanat": {
+      "sydan": "Robotin sydän",
+      "pala": "Pala {N}",
+      "taysi": "Robotin sydän hehkuu kokonaan kultaisena",
+      "tarkista": "Jatka",
+      "jatka": "Jatka tarinaa"
+     },
+     "vastaukset": {
+      "alku": "Napauta paloja kultaisiksi ja paina Jatka.",
+      "vaara": "Lasketaan uudestaan. Montako kultaista palaa oli ennen? Kaksi kertaa niin monta on…?"
+     },
+     "kuittaus": "Sait robotin sydämen täyteen kultaa.",
+     "kuittausApu": "Poksi auttoi laskemaan kullan.",
+     "tehtava": "kultasydan",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Lopulta jokaiselle riitti syötävää.</p><p>Tehtaan viimeinen violetti savupilvi katosi.</p><p>Basso katseli ympärilleen.</p><p>Jostain syystä hän ei enää harmitellut menettämiään neljää pizzapalaa.</p>"
+     "html": "<p>Viimeinenkin pala syttyi. P1-ZZ4:n sydän hehkui kokonaan kultaisena, ja violetti savu kiemurteli tehtaan nurkkiin.</p><p>P1-ZZ4:n silmät aukesivat.</p><p>– TIEDOSTO… AUKI.</p><p>Robotin sydämestä nousi kultainen valo, ja hallin keskelle ilmestyi hologrammi.</p><p>Siinä oli ensimmäinen joulu. Nuori Pahvi ja uudenkiiltävä P1-ZZ4 istuttivat tehtaan pihalle pientä kuusta, ja apinat jakoivat pizzoja toisilleen sen ympärillä.</p><p>Sitten kuva vaihtui. Apinat huusivat «LISÄÄ!», ja pienen P1-ZZ4:n sydämessä välähti violettia.</p><p>Nuori Pahvi talutti robotin häkkivaraston perimmäiseen häkkiin.</p><p>– Täältä sinua ei löydä kukaan. Ei kukaan. Ikinä. Täällä et kuule yhtään LISÄÄ MINULLE -huutoa. Tulen hakemaan sinut, kun joulu palaa.</p><p>Laatikko painoi oven kiinni ja käänsi avainta lukossa. Sitten kuva sammui.</p><p>Tehtaassa oli hiljaista. Kaikki katsoivat Pahvia.</p><p>– Mutta minä en tullut koskaan hakemaan sinua, Pahvi sanoi hiljaa. – Joulu ei koskaan palannut. Minä odotin joka vuosi, että joku katsoisi omaa napaansa pidemmälle. Että joku ajattelisi toista. Mutta kukaan ei ajatellut. Lopulta lakkasin odottamasta ja aloin pitää kirjaa riidoista.</p><p>– NYT SE PALAA, P1-ZZ4 vastasi.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Jääkö violetti savu tehtaan nurkkiin?</p><p>Saako apinat enää pizzaa?</p><p>Ja mikä tehtaassa palaa?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

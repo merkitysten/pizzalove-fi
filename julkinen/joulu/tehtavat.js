@@ -8157,6 +8157,252 @@ TEHTAVAT.lampomittari = function (paikka, o, luukku, valmis, apu) {
   alkuAanet();
 };
 
+/* ------------------------------------------ 22 · kultainen sydän (P141)
+
+   «Kultainen sydän»: P1-ZZ4:n sammunut sydän, 16 yhtä suurta palaa (rivit
+   ylhäältä 4, 6, 4, 2). Alussa pala 1 on kultainen (Pahvin muisto). Neljä
+   tekstikorttia tulee yksi kerrallaan, ja joka kortilla kulta tuplaantuu:
+   1 → 2 → 4 → 8 → 16. Lapsi napauttaa sammuneita paloja kultaisiksi ja
+   painaa Jatka.
+
+   ⚠️ LAPSI LASKEE ITSE (P141: «Tuplausta ei näytetä numeroina tai
+   merkkeinä; lapsi laskee itse. Kultaisten palojen määrää ei näytetä
+   luvulla.») ⛔ Ei laskuria, ei «2 / 4» -merkintää eikä tavoitetta
+   tekstinä. Ruudunlukija saa palan tilan (`aria-pressed`), ei määrää.
+
+   ⚠️ PERUUTUS VAIN TÄMÄN KORTIN PALOIHIN (P141): napautus kultaiseen
+   palaan sammuttaa sen, jos se on lisätty tällä kortilla. Alun ja
+   aiempien korttien palat pysyvät, koska ne ovat tarinassa jo syttyneet.
+   Tällä kortilla lisätyillä paloilla on ohut vaalea reuna, jotta lapsi
+   näkee, mitkä hän juuri sytytti. Sama periaate kuin luukun 21 matkassa:
+   näytetään vain se, mitä lapsi jo teki, ei sitä, montako pitäisi.
+
+   ⚠️ VÄÄRÄ MÄÄRÄ EI OLE «VÄÄRIN» (P141, P91 kohta 5): `tehtava-22-vaara`
+   soi, sydän heilahtaa ja palat palaavat edellisen kortin oikeaan tilaan.
+   Repliikki on äänitteen sanoin (nauha 00047).
+
+   ⚠️ KUVAT OVAT MARKON (P47, P141): sammunut sydän on pohjana, ja
+   kultainen pala on kultakuvan rajaus palan suorakulmiolla sen päällä.
+   Rajaukset ovat `luukku-22-sydan-palat.json`:sta osuuksina kuvan
+   leveydestä ja korkeudesta, ja ne on kopioitu `tehtavat.json`iin.
+   Kävelijä vertaa kopiota tiedostoon. ⛔ Älä piirrä sydäntä koodilla.
+
+   ⚠️ KOSKETUSALA ON PALAA ISOMPI. 📐 360 px:n ruudulla sydän on kortin
+   sisällä 258 px leveä ja kapein pala 32 px, eli alle kosketusalan 36 px:n
+   rajan (P62 kohta 9). Nappi ulottuu puoliväliin palojen välistä kehystä
+   (`VARA_X`, `VARA_Y`: 📐 kehys on 27 px leveä ja 30 px korkea 900 px:n
+   kuvassa), jolloin ala on 39 × 43 px, ja kultainen rajaus on napin
+   sisällä tarkalla paikallaan. ⛔ Sydäntä ei levennetä kortin reunojen
+   yli (P76 kohta 1).
+
+   ⚠️ ÄÄNET kuten luukussa 21 (P135): ensin ohje `tehtava-22-1`, sitten
+   kortin ääni `tehtava-22-kN`, joka jää «Kuuntele uudelleen» -napin
+   ohjeeksi. `tehtava-22-vaara` ei ole ohje (`soitaSanat`).
+
+   ⚠️ NAPPI ON «JATKA», EI «VALMIS» (Marko 20.12. luukussa 21: «Ehkä
+   "valmis" on väärä sana tarkastusnapille. Olisiko "Jatka" parempi?»).
+   Viimeisen kortin jälkeen tulee «Jatka tarinaa», jotta samaan kohtaan
+   ei ilmesty toista «Jatka»-nappia. */
+TEHTAVAT.kultasydan = function (paikka, o, luukku, valmis, apu) {
+  var KORTIT = o.kortit || [];
+  var VAST = o.vastaukset || {};
+  var SANAT = o.sanat || {};
+  var KUVAT = o.kuvat || {};
+  var PALAT = o.palat || [];
+  var PITO = 1500;            // 📐 sama pito kuin luukuissa 17–21
+  var VARA_X = 1.5, VARA_Y = 2.2;   // % kuvan leveydestä / korkeudesta
+
+  var kierros = 0;
+  /* Palan tila: 'lukittu' = kultainen ja pysyvä (alku tai aiempi kortti),
+     'uusi' = kultainen ja tällä kortilla lisätty, '' = sammunut. */
+  var palat = PALAT.map(function () { return ''; });
+  (o.alussa || [1]).forEach(function (n) { if (n >= 1 && n <= palat.length) palat[n - 1] = 'lukittu'; });
+  var lukko = false;          // oikea määrä: seuraava kortti odottaa
+  var ohi = false;
+
+  function nyt() { return KORTIT[kierros] || null; }
+  function kultaisia() { return palat.filter(function (t) { return !!t; }).length; }
+  function aaniNimi(loppu) {
+    var nro = Number((luukku && luukku.paiva) || 22);
+    return 'tehtava-' + (nro < 10 ? '0' : '') + nro + '-' + loppu;
+  }
+  function pros(v) { return (Math.round(v * 10000) / 100) + '%'; }
+
+  var kulta = e('div', 'kulta');
+  var kortti = e('p', 'kulta__kortti');
+  kortti.setAttribute('aria-live', 'polite');
+  kulta.appendChild(kortti);
+
+  var sydanKehys = e('div', 'kulta__kehys');
+  var sydan = e('div', 'kulta__sydan');
+  sydan.setAttribute('role', 'group');
+  sydan.setAttribute('aria-label', SANAT.sydan || 'Robotin sydän');
+  sydan.style.setProperty('--kulta-kuva',
+    'url("kuvat/' + (KUVAT.kulta || 'luukku-22-sydan-kulta.webp') + '")');
+  var pohja = e('img', 'kulta__pohja');
+  pohja.src = 'kuvat/' + (KUVAT.sammunut || 'luukku-22-sydan-sammunut.webp');
+  pohja.alt = '';
+  pohja.draggable = false;
+  sydan.appendChild(pohja);
+
+  /* Nappi = pala + puolet kehyksestä joka suuntaan. Kultainen rajaus
+     (`.kulta__valo`) on napin sisällä palan tarkalla paikalla, ja sen
+     tausta on koko kultakuva siirrettynä niin, että palan kohta osuu
+     rajaukseen: koko = 1 / w, paikka = x / (1 − w) (CSS:n
+     `background-position`-prosentit). */
+  var napit = PALAT.map(function (p, i) {
+    var vx = VARA_X / 100, vy = VARA_Y / 100;
+    var n = e('button', 'kulta__pala');
+    n.type = 'button';
+    n.style.left = pros(p.x - vx);
+    n.style.top = pros(p.y - vy);
+    n.style.width = pros(p.w + 2 * vx);
+    n.style.height = pros(p.h + 2 * vy);
+    n.setAttribute('data-pala', String(i + 1));
+    n.setAttribute('aria-label', (SANAT.pala || 'Pala {N}').replace('{N}', String(i + 1)));
+    var valo = e('span', 'kulta__valo');
+    valo.setAttribute('aria-hidden', 'true');
+    valo.style.left = pros(vx / (p.w + 2 * vx));
+    valo.style.top = pros(vy / (p.h + 2 * vy));
+    valo.style.width = pros(p.w / (p.w + 2 * vx));
+    valo.style.height = pros(p.h / (p.h + 2 * vy));
+    valo.style.backgroundSize = pros(1 / p.w) + ' ' + pros(1 / p.h);
+    valo.style.backgroundPosition = pros(p.x / (1 - p.w)) + ' ' + pros(p.y / (1 - p.h));
+    n.appendChild(valo);
+    n.addEventListener('click', function () { napauta(i); });
+    sydan.appendChild(n);
+    return n;
+  });
+  sydanKehys.appendChild(sydan);
+  kulta.appendChild(sydanKehys);
+
+  /* Jatka sydämen alle ja palaute sen jälkeen: repliikki ei siirrä nappia
+     sormen alta (sama oppi kuin luukussa 21). */
+  var ala = e('div', 'kulta__ala');
+  var ohjaimet = e('div', 'kulta__ohjaimet');
+  var tarkistus = e('button', 'nappi kulta__valmis', SANAT.tarkista || 'Jatka');
+  tarkistus.type = 'button';
+  tarkistus.addEventListener('click', tarkista);
+  ohjaimet.appendChild(tarkistus);
+  ala.appendChild(ohjaimet);
+  kulta.appendChild(ala);
+  paikka.appendChild(kulta);
+  var viesti = palauteKentta(ala);
+
+  function piirra() {
+    napit.forEach(function (n, i) {
+      var t = palat[i];
+      n.classList.toggle('kulta__pala--kulta', !!t);
+      n.classList.toggle('kulta__pala--uusi', t === 'uusi');
+      n.setAttribute('aria-pressed', t ? 'true' : 'false');
+      n.disabled = ohi || lukko || t === 'lukittu';
+    });
+    tarkistus.disabled = ohi || lukko;
+  }
+  function napauta(i) {
+    if (ohi || lukko || palat[i] === 'lukittu') return;
+    palat[i] = palat[i] === 'uusi' ? '' : 'uusi';
+    piirra();
+  }
+
+  /* ---- Jatka: oikea määrä vai Poksin repliikki ---- */
+  function tarkista() {
+    var k = nyt();
+    if (ohi || lukko || !k) return;
+    if (kultaisia() === k.kultaisia) { oikein(); return; }
+    vaara();
+  }
+  /* ⚠️ Luokka poistetaan ennen uutta lisäystä: muuten toinen peräkkäinen
+     väärä määrä ei heilauttaisi sydäntä (sama kuin luukuissa 19 ja 21). */
+  function vaara() {
+    kerro(viesti, VAST.vaara || '');
+    sydan.classList.remove('kulta__sydan--torju');
+    void sydan.offsetWidth;
+    sydan.classList.add('kulta__sydan--torju');
+    palat = palat.map(function (t) { return t === 'uusi' ? '' : t; });
+    piirra();
+    soitaVaara();
+    try { viesti.scrollIntoView({ block: 'nearest' }); } catch (x) {}
+  }
+  function oikein() {
+    palat = palat.map(function (t) { return t ? 'lukittu' : ''; });
+    lukko = true;
+    sydan.classList.add('kulta__sydan--oikein');
+    kortti.classList.add('kulta__kortti--tehty');
+    if (kierros >= KORTIT.length - 1) {
+      /* ⚠️ Ei tekstiä: b-osa alkaa heti «Viimeinenkin pala syttyi». */
+      ohi = true;
+      piirra();
+      ohjaimet.remove();
+      napit.forEach(function (n) { n.tabIndex = -1; });
+      sydan.setAttribute('role', 'img');
+      sydan.setAttribute('aria-label', SANAT.taysi || SANAT.sydan || 'Robotin sydän');
+      /* Kultainen sydän jää kuittaukseen (P77). */
+      sydanKehys.classList.add('sailyta');
+      kerro(viesti, '', true);
+      lopeta(ala, valmis, SANAT.jatka || 'Jatka tarinaa');
+      return;
+    }
+    kerro(viesti, '');
+    piirra();
+    setTimeout(seuraavaKortti, PITO);
+  }
+  /* ⚠️ Ajastin kutsuu NIMETTYÄ funktiota: P57:n lähdekoe lukee kutsun
+     jälkeiset 160 merkkiä. */
+  function seuraavaKortti() {
+    if (ohi) return;
+    kierros += 1;
+    lukko = false;
+    sydan.classList.remove('kulta__sydan--oikein');
+    esitaKortti();
+    soitaKortti(kierros);
+  }
+  function esitaKortti() {
+    var k = nyt();
+    kortti.textContent = k ? (k.teksti || '') : '';
+    kortti.classList.remove('kulta__kortti--tehty');
+    kortti.classList.remove('kulta__kortti--uusi');
+    void kortti.offsetWidth;
+    kortti.classList.add('kulta__kortti--uusi');
+    piirra();
+  }
+
+  /* ---- äänet (ks. luukku 21) ----
+     ⚠️ `n === kierros`: ohjeen jälkeen ketjutettu kortti ei saa soida, jos
+     lapsi on jo seuraavassa. */
+  function soitaKortti(n) {
+    if (!apu || !apu.soitaOhje) return;
+    var kNimi = aaniNimi('k' + (n + 1));
+    if (!apu.onkoAani) { apu.soitaOhje(kNimi); return; }
+    apu.onkoAani(kNimi).then(function (on) {
+      if (on && !ohi && n === kierros) apu.soitaOhje(kNimi);
+    });
+  }
+  /* Ohje ensin, sitten ensimmäinen kortti. ⚠️ KETJUTETTU EIKÄ RINNAN:
+     `soita` pysäyttää edellisen raidan. */
+  function alkuAanet() {
+    if (!apu || !apu.soitaOhje || !apu.onkoAani) { soitaKortti(0); return; }
+    var ohje = aaniNimi('1');
+    apu.onkoAani(ohje).then(function (on) {
+      if (!on) { soitaKortti(0); return; }
+      var p = apu.soitaOhje(ohje);
+      if (p && p.then) p.then(function () { soitaKortti(0); });
+      else soitaKortti(0);
+    });
+  }
+  /* ⚠️ POKSIN REPLIIKKI EI OLE OHJE (`soitaSanat`), jotta «Kuuntele
+     uudelleen» soittaa yhä kortin. Puuttuva tiedosto on hiljaisuus (P36). */
+  function soitaVaara() {
+    if (!apu || !apu.soitaSanat) return;
+    var vNimi = aaniNimi('vaara');
+    apu.soitaSanat([vNimi]);
+  }
+
+  esitaKortti();
+  kerro(viesti, VAST.alku || '');
+  alkuAanet();
+};
+
 /* ----------------------------------- 16 · revennyt resepti
 
    ⚠️ ODOTTAA LUUKKUA (P126, 16.12.2026): luukku 17 on nyt «Sammunut robotti»
