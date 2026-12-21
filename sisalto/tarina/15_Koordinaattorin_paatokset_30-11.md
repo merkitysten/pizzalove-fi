@@ -110,6 +110,18 @@ Koskee kaikkia luukkuja, joissa on jälkeen-kuva (1, 2, 4, 5, 6 ja 7). Luukku 1 
   - Jos ei ole, näytetään tarinan oma jatko kuten "Näytä, miten tarina jatkuu" -polulla.
 - Ääni (P11) toimii kuvakirjassa samoilla napeilla.
 - Aikataulu: valmis viimeistään 6.12.
+- **Tila 21.12. (Code): rakennettu.** Marko 21.12.: «Kyllä me halutaan se kuvakirja tehdä, jotta sen voi myös julkaista jouluna kokonaisena.» ja «Ajattelen, että se kuvakirja saisi olla ihan omansa selattava kirja, jonka voisi myös halutessaan tulostaa. Lisäksi tulostettava pdf, jossa värityskuvat olisi kiva lisä.»
+  - **Oma sivu** `julkinen/joulu/kirja.html` + `kirja.js`. Lyhtyvalikon lapsen kohdissa on linkki «Lue tarina» (E1), kun jokin luukku on auennut. Sivulla on kansi (otsikkokuva, vaihekuva 1), yksi luukku kerrallaan ja lopuksi Tekijät. Selaus toimii Edellinen- ja Seuraava-napeilla sekä nuolinäppäimillä, ja osoite `kirja.html#luukku-N` vie suoraan luukkuun.
+  - **Mukana ovat vain avautuneet luukut**, saman säännön mukaan kuin kalenterissa: kello tai laitteen oma muisti avatuista luukuista.
+  - **Luukun sivu:** päiväkuva (luukun 2 kyltti samoin kuin kalenterissa), otsikko «Luukku N: Nimi» (P55), Kuuntele-nappi, tarina, vuoron kohdalla kuittaus, jälkeen-kuva viimeisen vuoron jälkeen ja koukku lopussa (P18). Lapsen toive ja lauseke korvaavat paikkamerkit samoin kuin luukussa.
+  - **Kuittaus:** koetussa luukussa näkyy lapsen oma kuittaus, muuten tarinan oma jatko (`kuittausApu`, sama kuin «Ohita tehtävä»). «Tarina jatkuu.» (luukut 16 ja 22) jätetään pois.
+  - ⚠️ **Lapsen tuotos ei ole kirjassa kokonaan.** Kalenteri säilyttää laitteella vain toivepizzan ja luukun 11 lausekkeen. Muut tuotokset, kuten pizzat ja ennusteet, ovat olemassa vain luukun ollessa auki. Kirjassa lapsen oma on siis toive, lauseke ja kuittaus. Kirja ei kirjoita laitteelle mitään.
+  - **Ääni (P11):** Kuuntele, Tauko ja Jatka soittavat luukun tarinapalat ja koukun peräkkäin. Luukussa 2 kuuluvat lapsen täytteet (P36). Ääni katkeaa, kun sivu vaihtuu. Nappi näkyy vain, jos luukulla on ääni.
+  - **Tulostus selaimesta:** «Tulosta kirja» tulostaa kaikki avautuneet luukut, ja jokainen alkaa omalta sivultaan. Kotivalikon sovelluksessa nappia ei näytetä, koska siellä tulostus ei toimi (sama syy kuin värityskuvilla). 📐 Mitattu 21.12.: Chrome upottaa webp-kuvat tulosteeseen häviöttöminä. 22 luukun tuloste oli 145 Mt ja valmistui 17,5 sekunnissa, kaikkien 24 luukun tuloste ei valmistunut 300 sekunnissa. Siksi nappi muuntaa ensin kuvat selaimessa JPEGeiksi. Sen jälkeen koko kirja on 69 sivua, 24 Mt ja valmistuu 4 sekunnissa. Selaimen oma tulostuskomento (Ctrl+P / Cmd+P) ei tee muunnosta, joten koko kirjan tulostamiseen käytetään nappia tai aattona PDF:ää.
+  - **PDF värityskuvineen:** `python3 tyokalut/kirjapdf.py` → `julkinen/joulu/kirja/joulupizzan-salaisuus.pdf`. Kaikki 24 luukkua, ja jokaisen perässä sen värityskuva (`varityskuvat/luukku-NN.pdf`). PDF:ssä ei ole lapsen tietoja. 📐 Koe-PDF 21.12.: 95 sivua, 16,6 Mt, 28 s. Yhtenä selaintulosteena se oli 166 Mt, koska Chrome upotti webp-kuvat häviöttöminä. Siksi kuvat menevät PDF:ään JPEG-kopioina (720 px, 254 dpi tulosteessa), ja osat liitetään yhteen `pdfunite`lla. Lataa-linkki näkyy kirjan kannessa, kun luukku 24 on auennut ja PDF on tehty (`kirja.html`:n `data-leima`). Kotivalikon sovelluksessa linkkiä ei näytetä.
+  - 🟡 **Julkista PDF:ää ei ole vielä tehty**, koska luukkujen 22–24 teksti odottaa P137:ää (Marko 21.12.: «Käsikirjoitusta ei ole vielä korjattu luukkuihin 22-24»). Tee PDF, kun teksti on lukittu: `python3 tyokalut/kirjapdf.py` ja commit (PDF, `kirja/lahde.json`, `kirja.html`). Joulukoe näyttää puuttuvan tai vanhentuneen PDF:n 🟡-rivinä. Aatosta 24.12. alkaen vanha PDF on 🔴.
+  - **Vartijat:** kirjan itsetesti `kirja.html?koe=1&kaikki=1` (446 väitettä) ajetaan joulukokeen osassa 4. Siinä myös: kaikkien 24 luukun tuloste PDF:ksi napin polkua pitkin (sivumäärä, JPEG-kuvat, koko alle 40 Mt), Tekijät-sivu verrattuna kalenterin Tekijät-laatikkoon, PDF:n tuoreus. Mutaatiot kyselyllä `KIRJA` (22 kpl) sekä E1:n kaksi mutaatiota valikkoon.
+  - Paikkamerkkien korvaus, «avautunut»-sääntö ja kuittauksen lyhtymerkki siirrettiin `jaettu.js`:iin, jotta kalenteri ja kirja käyttävät samaa koodia.
 
 **P11. Kuuntelunappi, Marko lukee (klo 10.03).**
 - Äänitteet tulevat kalenterikansion `aanet/`-kansioon nimillä `luukku-01-a.m4a`, `luukku-01-b.m4a` ja niin edelleen. Jaot on kuvattu tiedostossa `aanet/00_Aanitysohje_ja_jaot.md`.
@@ -1792,7 +1804,7 @@ Marko 21.12.: «Tarkasta koko P-lista, että se olisi ajantasalla.» Kohdat P1�
 3. **P80 (c)–(d), uusi Poksi vanhoihin kuviin:** aloitusoppaan kuva (`opastus-basso-poksi.webp`), vaihekuvat 1–2 sekä luukkujen 1–7 päivä-, jälkeen- ja värityskuvat ovat yhä 30.11.–4.12. versioita. Kansiota `vanhat_versiot/poksi_vanha/` ei ole. Vaihekuvassa 2, joka näkyy luukun 22 kokemiseen asti (P139), Bassolla on vanha messinkilyhty (P81). Myös varmistuskortin `poksi-kysyy.webp` (P52) on vanha Poksi (`77cf86b`, 3.12.).
 4. ✅ **Tehty 21.12. (Code). P46, ruututekstien ajatusviivat (Codelle):** `tehtavat.js` noin rivit 625 ja 697 «En löydä — näytä mistä etsiä» ja noin rivi 1033 «Vedä pala pizzaan — tai napauta palaa ja sitten pizzaa.» Tekstit korjataan P46:n muotoon. Samalla päivitetään `kalenteri.js`:n vartija (noin rivi 11198), joka vertaa vanhaan merkkijonoon ja jäisi muuten aina todeksi.
 5. ✅ **Tehty 21.12. (Code). P22, Tekijät:** rivi «Kertoja: Marko Blomqvist» puuttuu. `index.html` (noin rivi 344) sisältää yhä vain kommentin «kun äänitteet tulevat», vaikka äänet tulivat 1.12.
-6. **P10, «Lue tarina» -kuvakirja:** ei rakennettu (piti olla valmis 6.12.), eikä mikään myöhempi kohta peru sitä.
+6. ✅ **Tehty 21.12. (Code). P10, «Lue tarina» -kuvakirja:** Marko 21.12.: «Kyllä me halutaan se kuvakirja tehdä». Oma sivu `kirja.html`, linkki lyhtyvalikossa, PDF värityskuvineen. Julkinen PDF tehdään, kun luukkujen 22–24 teksti on lukittu (ks. P10:n tilarivi).
 7. ✅ **Tehty 21.12. (Code). P35 kohta 1, kirjekortti:** korttia ei ole, vaan Basson kirje näkyy tavallisena kursiivina (`.tarina em`). Kohta 2 (itsetesti) on tehty.
 8. **P36, täyteäänet luukussa 24:** täytteiden nimet soivat vain luukussa 2 (`aani.js`), joten luukun 24 {TOIVEPIZZA} jää ilman niitä. Tehdään luukun 24 äänitteiden mukana.
 9. **P30, koukkujen pohjamusiikki:** valitsematta, eikä paikkaa `aanet/pohja-koukku.m4a` ole koodissa. Code 21.12.: kun musiikki valitaan, se miksataan koukkuäänitteisiin äänen käsittelyssä eikä soiteta sivulla erikseen (yksi soitin P68:n jälkeen, eikä iOS salli äänenvoimakkuuden säätöä). Perustelu on P30:n tilarivissä.
@@ -1801,7 +1813,7 @@ Marko 21.12.: «Tarkasta koko P-lista, että se olisi ajantasalla.» Kohdat P1�
 
 ### B. Markon päätettävät (kysytty, vastausta ei ole lokissa)
 
-- **P10:** tehdäänkö «Lue tarina» -kuvakirja, vai poistuuko kohta?
+- ~~**P10:** tehdäänkö «Lue tarina» -kuvakirja, vai poistuuko kohta?~~ Vastattu 21.12.: tehdään (ks. A6).
 - **P80 (c)–(d):** uusitaanko Poksi luukkujen 1–7 kuviin, aloitusoppaan kuvaan ja vaihekuviin 1–2, vai jätetäänkö ennalleen?
 - **P72 (b)–(d):** ruututila on yhä esikatselu (`?ruudut=1`). Jääkö se esikatseluksi joulun yli?
 - **P75, jäännös:** luukun 4 palarivin suora ylösliu'utus vierittää yhä. Vaihtoehdot ovat vaakakaruselli, JS-vieritys tai ennallaan; luukku on mennyt.

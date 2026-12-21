@@ -25,8 +25,10 @@ var T = window.TARINA;
    Nostettu avain tekee testijäänteestä näkymättömän ilman että kenenkään
    tarvitsee tyhjentää selainta käsin. Kalenteri ei ole vielä auennut, joten
    oikeaa edistymistä ei ole olemassa menetettäväksi.
-   ⛔ Älä nosta tätä enää 1.12. jälkeen: silloin se pyyhkisi lapsen joulun. */
-var AVAIN = 'pl-joulu-2026-v3';
+   ⛔ Älä nosta tätä enää 1.12. jälkeen: silloin se pyyhkisi lapsen joulun.
+   ⚠️ ARVO ON `jaettu.js`:ssä (21.12.2026), koska kuvakirja lukee samaa
+   avainta: kaksi kirjoitettua arvoa ajautuisivat erilleen. */
+var AVAIN = JOULUJAETTU.AVAIN;
 var VANHAT_AVAIMET = ['pl-joulu-2026-v2'];
 /* ⚠️ SAMA OLIO KUIN `paivat.js`:ssa, ei uusi: kavelija korvaa taman
    `get`-metodin, ja paivasaannon on nahtava korvaus. */
@@ -227,8 +229,9 @@ function joulukuunPaiva() { return JOULUPAIVA.joulukuunPaiva(); }
    avattu (`tila.avatut`) — varityskuvasivu ei tunne sita muistia,
    koska se ei lue laitetta. Siksi vain kellon osa on jaettu. */
 function avautunut(paiva) {
-  if (kaikkiAuki() || tila.avatut.indexOf(paiva) >= 0) return true;
-  return JOULUPAIVA.paivaAuki(paiva);
+  if (kaikkiAuki()) return true;
+  /* Saanto on `jaettu.js`:ssa: kuvakirja (P10) kysyy samaa. */
+  return JOULUJAETTU.avautunut(paiva, tila.avatut);
 }
 function koettu(paiva) { return tila.koetut.indexOf(paiva) >= 0; }
 
@@ -243,39 +246,16 @@ function vaihe() {
   return paras;
 }
 
-/* ---------------------------------------------------------- paikkamerkit */
-function luettelo(arvot) {
-  var nimet = T.taytteet
-    .filter(function (t) { return arvot.indexOf(t.arvo) >= 0; })
-    .map(function (t) { return t.osittain; });
-  if (nimet.length === 0) return '';
-  if (nimet.length === 1) return nimet[0];
-  return nimet.slice(0, -1).join(', ') + ' ja ' + nimet[nimet.length - 1];
-}
-
-function isoAlku(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
-function toivepizzaTeksti(iso) {
-  var arvot = tila.toive;
-  if (!arvot || !arvot.length) {
-    return iso ? T.paikkamerkit.TOIVEPIZZA_tyhja_iso
-               : T.paikkamerkit.TOIVEPIZZA_tyhja_pieni;
-  }
-  var s = luettelo(arvot);
-  return iso ? isoAlku(s) : s;
-}
-
+/* ---------------------------------------------------------- paikkamerkit
+   ⚠️ SAANNOT OVAT `jaettu.js`:SSA (21.12.2026), koska kuvakirja (P10)
+   kertoo saman tarinan samalla lapsen toiveella. Nama ovat kaareita:
+   nimet pysyvat, jotta kalenterin oma koodi ja kavelija lukevat kuten
+   ennenkin. ⛔ Ala kirjoita saantoa takaisin tanne. */
+function luettelo(arvot) { return JOULUJAETTU.luettelo(arvot); }
+function isoAlku(s) { return JOULUJAETTU.isoAlku(s); }
+function toivepizzaTeksti(iso) { return JOULUJAETTU.toive(tila.toive, iso); }
 function korvaaPaikkamerkit(html) {
-  html = html.replace(/\{TOIVEPIZZA\}/g, function (osuma, kohta) {
-    // Isolla vain virkkeen alussa: «– Kalaa ja ananasta!» mutta
-    // «Siinä oli kalaa ja ananasta.»
-    var edella = html.slice(0, kohta).replace(/<[^>]*>/g, '');
-    return toivepizzaTeksti(!edella.trim() || /[–—\-.!?:]\s*$/.test(edella));
-  });
-  html = html.replace(/\{LAPSEN_LAUSEKE\}/g, function () {
-    return tila.lauseke || T.paikkamerkit.LAPSEN_LAUSEKE_oletus;
-  });
-  return html;
+  return JOULUJAETTU.korvaa(html, tila.toive, tila.lauseke);
 }
 
 /* ⚠️ KOHDISTUSTEN AIKATAULU ON YKSI LUKU, JOTA MYOS KOE LUKEE.
@@ -341,6 +321,15 @@ function kytkeValikko() {
       setTimeout(naytaVihje, 90);
     });
     lapsi.appendChild(v);
+    /* «Lue tarina» -kuvakirja (P10, E1). ⚠️ LINKKI, EI NAPPI: kirja on oma
+       sivunsa (Marko 21.12.2026: «ihan omansa selattava kirja»), ja
+       paluulinkki tuo takaisin. Sama välilehti kuin värityskuvilla.
+       Vain kun jokin luukku on auennut: tyhjä kirja ei palvele ketään. */
+    var kirja = document.createElement('a');
+    kirja.className = 'valikko__lapsinappi';
+    kirja.href = 'kirja.html';
+    kirja.textContent = 'Lue tarina';
+    lapsi.appendChild(kirja);
   }
 
   /* P17.4 · JOULUN VIIMEINEN TILAUSPÄIVÄ. ⚠️ Rivi katoaa 15.12.: lupaus
@@ -1965,11 +1954,7 @@ function soitaOdottavaOhje() {
 
 function soitaPala(jarjestys) {
   if (!tila.aani || !aaniKaytossa || !nyky) return Promise.resolve();
-  var taytteet = (tila.toive || []).slice().sort(function (x, y) {
-    return x - y;
-  }).map(function (arvo) {
-    return 'taytteet/tayte-' + (arvo < 10 ? '0' : '') + arvo;
-  });
+  var taytteet = JOULUJAETTU.taytteidenAanet(tila.toive);
   var nimet = NorsuAani.palanAanet(nyky.luukku.paiva, jarjestys,
                                    taytteet.length ? taytteet : null);
   return kertojaVaraus(NorsuAani.jono(nimet, 300));
@@ -2306,19 +2291,12 @@ function tiivistaVuoro(kaari, kuittaus, teko) {
      tehtävän lapsen puolesta — kalenteri ei arvioi lasta. Lyhty on tarinan
      oma merkki: sama kuvio kuin yläpalkissa, pienenä ja omin värein (ei
      `currentColor`, joka olisi kuittauksen vihreä). */
-  merkki.innerHTML = '<svg viewBox="0 0 40 56" width="15" height="21"'
-    + ' aria-hidden="true" focusable="false">'
-    + '<path d="M14 4h12M20 4v4" stroke="#caa64a" stroke-width="2.6"'
-    + ' stroke-linecap="round" fill="none"/>'
-    + '<rect x="8" y="8" width="24" height="6" rx="2" fill="#caa64a"/>'
-    + '<path d="M11 14h18l3 30H8z" fill="rgba(255,197,61,.30)" stroke="#caa64a"'
-    + ' stroke-width="2.4" stroke-linejoin="round"/>'
-    + '<ellipse cx="20" cy="30" rx="5.5" ry="8" fill="#ffd45e"/>'
-    + '<rect x="6" y="44" width="28" height="6" rx="2" fill="#caa64a"/></svg>';
+  // Sama merkki kuvakirjassa (P10): yksi lahde, `jaettu.js`.
+  merkki.innerHTML = JOULUJAETTU.LYHTY_MERKKI;
   merkki.setAttribute('aria-hidden', 'true');
   var teksti = document.createElement('span');
   teksti.className = 'vuoro__kuittaus';
-  teksti.textContent = teko || kuittaus || 'Tarina jatkuu.';
+  teksti.textContent = teko || kuittaus || JOULUJAETTU.TYHJA_KUITTAUS;
   kaari.appendChild(merkki);
   kaari.appendChild(teksti);
   if (repliikki) {
@@ -3568,6 +3546,20 @@ function koeAjo() {
   /* Kalenterinäkymään ei tule mitään (P22). */
   vaite(!document.querySelector('.tehdas .valikko__laatikko'),
         'Tekijät-laatikko vuoti kalenterinäkymään');
+
+  /* 5f2 · «LUE TARINA» VALIKON LAPSEN KOHDISSA (P10, E1), kun jokin luukku
+     on auennut. Kirja on oma sivu, joten kohta on linkki kirja.html:ään. */
+  var kirjaLinkki = document.querySelector('#valikkoLapsi a[href="kirja.html"]');
+  vaite(!!kirjaLinkki === !mikaanEiAuennut(),
+        'valikon «Lue tarina» -linkki ' + (kirjaLinkki ? 'näkyy, vaikka mikään ei ole auennut'
+                                                     : 'puuttuu (P10)'));
+  if (kirjaLinkki) {
+    vaite(kirjaLinkki.textContent.trim() === 'Lue tarina',
+          'valikon kirjalinkin teksti on «' + kirjaLinkki.textContent.trim() + '», ei «Lue tarina» (E1)');
+    vaite(!kirjaLinkki.target, 'kirjalinkki avautuu uuteen välilehteen');
+    vaite(getComputedStyle(kirjaLinkki).textDecorationLine === 'none',
+          'kirjalinkki on alleviivattu: se näyttää tekstilinkiltä eikä napilta');
+  }
 
   /* 5g · JOULUN VIIMEINEN TILAUSPÄIVÄ KATOAA 15.12. Lupaus joka ei enää
      pidä paikkaansa on pahempi kuin ei lupausta. */

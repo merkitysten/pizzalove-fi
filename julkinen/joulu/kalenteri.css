@@ -680,6 +680,10 @@ body{
   cursor:pointer;text-align:center}
 .valikko__lapsinappi:hover,.valikko__lapsinappi:focus-visible{
   background:rgba(246,200,98,.16);border-color:#f6c862}
+/* «Lue tarina» (P10) on linkki samassa asussa kuin nappi yllä: ei
+   alleviivausta, ja kahden kohdan väliin ilmaa. */
+a.valikko__lapsinappi{text-decoration:none}
+.valikko__lapsinappi + .valikko__lapsinappi{margin-top:10px}
 
 .valikko .valikko__vahvistus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
   margin-top:10px;font-weight:700;font-size:14px}

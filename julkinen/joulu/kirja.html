@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Joulupizzan salaisuus — kuvakirja — Pizza Love</title>
+<meta name="description" content="Pizza Love -joulukalenterin tarina kuvakirjana: luukku kerrallaan, kuvineen. Kirjassa ovat jo auenneet luukut, ja sen voi myös tulostaa.">
+<meta name="theme-color" content="#1a1030">
+<link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261201b">
+<link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261201b">
+<!-- ⛔ EI GOOGLE FONTSIA — sama perustelu kuin varityskuvat.html:ssä. -->
+<link rel="stylesheet" href="kalenteri.css?v=2026122103">
+<!-- «Lue tarina» -kuvakirja (P10, Marko 21.12.2026: «se kuvakirja saisi
+     olla ihan omansa selattava kirja, jonka voisi myös halutessaan
+     tulostaa. Lisäksi tulostettava pdf, jossa värityskuvat olisi kiva
+     lisä.»).
+     ⚠️ OMA SIVU, EI KALENTERIN TILA. Kirja ei kayta kalenterin luukkua,
+     tehtavia eika ruututilaa: se lukee saman `tarina.js`:n ja nayttaa sen
+     kirjana. Kalenterin saannot, joita kirja tarvitsee (paikkamerkit,
+     avautuneet luukut, kuittauksen merkki), ovat `jaettu.js`:ssa. -->
+<style>
+  /* Oma sijoittelu, ei omaa tyylijärjestelmää: värit, kirjasin, napit,
+     tarinan ja koukun tyylit tulevat `kalenteri.css`:stä.
+     ⚠️ YLATURVA-ALUE kuten varityskuvat.html:ssä (Marko 3.12.2026). */
+  .kirja{max-width:660px;margin:0 auto;
+    padding:calc(18px + env(safe-area-inset-top,0px)) 12px
+            calc(28px + env(safe-area-inset-bottom,0px))}
+  .kirja__paluu{display:inline-block;color:#a2947c;font-size:14px;
+    text-decoration:none;margin:0 0 12px 4px}
+  .kirja__paluu:hover{color:#f6c862}
+  /* Sivu on paperi: sama kerma kuin luukun arkissa (#FFFDF8). */
+  .kirjasivu{display:none;background:#fffdf8;color:var(--musta);
+    border-radius:18px;padding:18px 18px 26px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    /* Vaalealla paperilla toissijainen nappi on tumma kulta (P51). */
+    --nappi-toinen-teksti:var(--kulta-tumma)}
+  .kirjasivu--nyt{display:block}
+  /* ⚠️ KUVAN LEVEYS ON MAARATTY, EI SISALLON MUKAAN. Kyltti (luukku 2)
+     sijoittuu prosentteina KUVAN laatikkoon ja kirjasinkoko on `cqw`:ta,
+     joten laatikon on oltava tasan kuvan kokoinen. Kuvat ovat 2:3, ja
+     korkeus rajataan ruudun mukaan (sama tarve kuin luukun 62vh:lla). */
+  .kirjasivu__kuvakaari{position:relative;container-type:inline-size;
+    width:min(100%, calc(64vh * 2 / 3));margin:0 auto}
+  .kirjasivu__kuva{display:block;width:100%;height:auto;border-radius:12px;
+    background:#eee6d9}
+  .kirjasivu__jalkeen{margin:20px auto 4px}
+  .kirjasivu__otsikko{margin-top:16px}
+  .kirjasivu__kuuntele{margin-top:12px}
+  .kirjasivu .vuoro--tehty{margin-top:16px;margin-bottom:14px}
+  .kirjasivu .vuoro__merkki{display:inline-flex;align-items:center;height:21px}
+  /* Kansi */
+  .kirjasivu--kansi{text-align:center}
+  .kirjasivu__nimi{display:block;width:min(100%,440px);height:auto;margin:4px auto 6px}
+  .kirjasivu__alaotsikko{font-size:16px;font-weight:700;color:#5c5349;margin-bottom:14px}
+  .kirjasivu--kansi .kirjasivu__kuvakaari{width:min(100%, calc(50vh * 2 / 3))}
+  .kirjasivu__tekija{margin-top:12px;font-size:15px;font-weight:700;color:#5c5349}
+  .kirja__mukana{margin:14px auto 0;max-width:30em;font-size:15px;line-height:1.55;color:#3f3930}
+  .kirja__toiminnot{display:flex;flex-wrap:wrap;justify-content:center;
+    gap:0 18px;margin-top:10px}
+  /* ⚠️ `hidden` VOITTAA NAPIN OMAN `display`N. `.nappi--keskella` ja
+     `a.nappi` asettavat näkyvyyden itse, ja tekijän sääntö voittaa
+     selaimen oman `[hidden]`-säännön: piilotettu nappi näkyisi. */
+  .kirja [hidden]{display:none !important}
+  a.nappi{display:inline-flex;align-items:center;text-decoration:none}
+  .kirja__tekijat p{font-size:15px;line-height:1.6;margin:0 0 .8em}
+  .kirja__tekijat .valikko__pieni{font-size:13px;color:#6b6257}
+  .kirja__logo{display:block;width:150px;height:auto;margin:22px auto 0}
+  /* Selaus tummalla pohjalla: toissijainen on kultareuna (P51). */
+  .kirja__selaus{display:flex;align-items:center;justify-content:space-between;
+    gap:10px;margin-top:16px}
+  .kirja__selaus .nappi{min-width:120px}
+  .kirja__sivunro{flex:1;text-align:center;color:#eadcc4;font-size:14px;font-weight:700}
+  /* PDF-ajo (`?pdf=1`): kaikki sivut perakkain, ei selainta. */
+  .kirja--pdf .kirjasivu{display:block}
+  .kirja--pdf .kirja__paluu,.kirja--pdf .kirja__selaus{display:none}
+
+  /* ⚠️ TULOSTE ON ERI KIRJA KUIN RUUTU. Ruudulla nakyy yksi sivu kerrallaan;
+     paperille tulevat KAIKKI sivut, jokainen luukku omalta sivultaan.
+     Napit, selaus ja paluulinkki eivat kuulu paperille.
+     Vartija: kirjan itsetesti lukee nama saannot selaimen tyylipuusta, ja
+     joulukoe tulostaa PDF-kirjan ja laskee sen sivut ja kuvat. */
+  @media print{
+    @page{size:A4 portrait;margin:15mm 17mm}
+    /* ⚠️ `min-height:0`: kalenteri.css antaa bodylle `min-height:100vh`,
+       ja tulosteessa se on koko arkin korkeus — marginaalien kanssa yli
+       sivun. 📐 Mitattu 21.12.2026: kannen perään tuli tyhjä sivu. */
+    html,body{background:#fff !important;padding:0 !important;min-height:0 !important}
+    /* 🔴 KALENTERI.CSS PIILOTTAA TULOSTEESTA KAIKEN (`body > *`), koska
+       värityskuvan tulostus jättää paperille vain arkin. 📐 Mitattu
+       21.12.2026: ilman tätä kirjan PDF oli yksi tyhjä sivu (1 832 tavua).
+       Tarkkuus voittaa: molemmat ovat `!important`. */
+    body > main.kirja{display:block !important}
+    body{background-image:none !important}
+    .kirja{max-width:none;padding:0}
+    .kirja__paluu,.kirja__selaus,.kirja__toiminnot,.kirjasivu__kuuntele,
+    #aloita{display:none !important}
+    .kirjasivu{display:block !important;break-before:page;
+      box-shadow:none;border-radius:0;padding:0;background:#fff}
+    .kirjasivu:first-of-type{break-before:auto}
+    .kirjasivu__kuvakaari{width:72mm}
+    .kirjasivu--kansi .kirjasivu__kuvakaari{width:118mm}
+    .kirjasivu__nimi{width:120mm}
+    .kirjasivu__kuva{border-radius:6px}
+    .tarina{font-size:12pt;line-height:1.5}
+    .koukku p,.koukku em{font-size:12pt;line-height:1.6}
+    .tarina p,.koukku p{orphans:3;widows:3}
+    .kirjasivu__kuvakaari,.vuoro--tehty{break-inside:avoid}
+    .kirjasivu__otsikko{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<main class="kirja" id="kirja">
+  <a class="kirja__paluu" href="./">Takaisin joulukalenteriin</a>
+  <div id="sivut">
+    <section class="kirjasivu kirjasivu--kansi kirjasivu--nyt" id="kansi">
+      <img class="kirjasivu__nimi" src="kuvat/otsikko.webp?v=20261201b"
+           alt="Joulupizzan salaisuus" width="800" height="340">
+      <p class="kirjasivu__alaotsikko">Pizza Love -joulukalenterin tarina</p>
+      <div class="kirjasivu__kuvakaari">
+        <img class="kirjasivu__kuva" src="kuvat/vaihe-1.webp"
+             alt="Basso pitelee lyhtyä pizzatehtaassa, ja Poksi katsoo vierestä."
+             width="1100" height="1650">
+      </div>
+      <p class="kirjasivu__tekija">Marko Blomqvist</p>
+      <p class="kirja__mukana" id="mukana"></p>
+      <button type="button" class="nappi nappi--keskella" id="aloita" hidden>Aloita lukeminen</button>
+      <div class="kirja__toiminnot" id="toiminnot" hidden>
+        <button type="button" class="nappi nappi--kevyt" id="tulosta">Tulosta kirja</button>
+        <!-- ⚠️ `data-leima` KIRJOITTAA tyokalut/kirjapdf.py (PDF:n tiiviste).
+             Tyhjä = PDF:ää ei ole vielä tehty, eikä linkkiä näytetä. -->
+        <a class="nappi nappi--kevyt" id="pdf" hidden data-leima=""
+           href="kirja/joulupizzan-salaisuus.pdf" target="_blank"
+           rel="noopener">Lataa koko kirja PDF:nä värityskuvineen</a>
+      </div>
+    </section>
+    <!-- ⚠️ SAMA TEKSTI KUIN KALENTERIN TEKIJÄT-LAATIKOSSA (index.html, P22).
+         Joulukoe vertaa kappaleita toisiinsa, joten kumpaakaan ei voi
+         muuttaa yksin. -->
+    <section class="kirjasivu kirjasivu--tekijat" id="tekijat">
+      <h2 class="otsikko">Tekijät</h2>
+      <div class="kirja__tekijat tarina">
+    <p><strong>Tarina ja maailma:</strong> Marko Blomqvist, Yle Areenan
+      Matikkataikaa-kuunnelman käsikirjoittaja.</p>
+    <p><strong>Kertoja:</strong> Marko Blomqvist</p>
+    <p><strong>Tekoäly:</strong> Kalenterin kuvat on tehty tekoälyllä
+      Pizza Love -hahmojen pohjalta, ja tekoälyä on käytetty myös tekstien
+      ja verkkosivun toteutuksessa. Tarinan, tehtävät ja jokaisen kuvan on
+      hyväksynyt Marko Blomqvist.</p>
+    <p class="valikko__pieni">Pizza Love -hahmojen alkuperäinen kuvittaja:
+      Martta-Kaisa Virta.</p>
+    <p class="valikko__pieni">© 2026 Merkitysten Oy. Pizza Love® on
+      Merkitysten Oy:n tavaramerkki.</p>
+      </div>
+      <img class="kirja__logo" src="kuvat/merkitysten-logo.svg"
+           alt="Merkitysten" width="314" height="110">
+    </section>
+  </div>
+  <nav class="kirja__selaus" id="selaus" aria-label="Kirjan sivut">
+    <button type="button" class="nappi nappi--toinen" id="edellinen">Edellinen</button>
+    <span class="kirja__sivunro" id="sivunro" aria-live="polite"></span>
+    <button type="button" class="nappi" id="seuraava">Seuraava</button>
+  </nav>
+</main>
+<!-- Paiva- ja tekstisaannot ovat kalenterin kanssa yhteisia: yksi lahde. -->
+<script src="paivat.js?v=20261203b"></script>
+<script src="tulostus.js?v=2026121423"></script>
+<script src="aani.js?v=2026121003"></script>
+<!-- tarina.js on GENEROITU (tyokalut/tarina.py). Älä muokkaa sitä käsin. -->
+<script src="tarina.js?v=2026122101"></script>
+<script src="jaettu.js?v=2026122103"></script>
+<script src="kirja.js?v=2026122103"></script>
+</body>
+</html>
