@@ -1753,6 +1753,14 @@ Päivitä `kalenteri.js`:n itsetestin kohta 4 (rivit noin 3286–3297, «vaihe s
 
 Huom: luukun 21 jo kokeneilla tausta palaa vaiheeseen 2, kunnes luukku 22 on koettu. Tämä on hyväksytty (luukku 21 on tarinan pimein päivä). Vaihekuvat 3–5 ovat yhä vanhan tarinan kuvia; niiden uusiminen on erillinen työ.
 
+## P140 (21.12.) Vaihekuvat 3–5 uusittu uuden tarinan mukaan
+
+Marko pyysi 21.12. Sommitelma ennallaan, muutettu vain hahmot ja tarinan esineet: Basso P138:n mukaan ja 10-kiven lyhty kädessä, Poksi ohut pizzalaatikko, robotti P1-ZZ4 mukana kaikissa kolmessa.
+- `vaihe-3.webp` (näkyy luukun 22 jälkeen, P139): reseptikäärö poistettu, Pahvi parvekkeella liikuttuneena, robotin sydän kultainen, savua vain nurkissa.
+- `vaihe-4.webp` (luukun 23 jälkeen): Pahvi nauraa, sydän punainen, apinat jakavat, yksi pieni savukiehkura haihtumassa.
+- `vaihe-5.webp` (luukun 24 jälkeen): Pahvi joulupukin lakissa parvekkeella robotin kanssa, sisäkuusi poistettu, pihan kuusi tähtineen näkyy ikkunasta, ei savua.
+Lähdekuvat `kuvitukset/03_pahvin_sydan.png`, `04_sydan_heraa.png`, `05_joulun_ihme.png` on vaihdettu samoihin kuviin (vanhat `kuvitukset/vanhat_versiot/*_vanha_211226.*`), joten `tarina.py` ei palauta vanhoja. Coden ei tarvitse tehdä muuta kuin P139.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
