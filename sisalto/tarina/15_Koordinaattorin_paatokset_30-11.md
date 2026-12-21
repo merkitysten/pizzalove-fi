@@ -1808,6 +1808,14 @@ Väärästä määrästä soi `tehtava-22-vaara` ja palat palaavat edellisen kor
 
 Kuvat `luukku-22.webp` (Pahvi asettaa kuvan postiluukkuun) ja `luukku-22-jalkeen.webp` (hologrammi) ovat jo repossa (P138), samoin värityskuva 22.
 
+## P142 (21.12.) Luukku 22: hologrammi vaihtuu kesken b-osan (Marko)
+
+Luukun 22 b-osassa (`luukku-22-b.m4a`) hologrammi näyttää kaksi muistoa. Kuvat:
+- `luukku-22-jalkeen.webp`: ensimmäinen joulu (nuori Pahvi ja robotti istuttavat kuusta). Näkyy b-osan alusta.
+- `luukku-22-jalkeen-2.webp` (uusi): häkkikohtaus (apinat huutavat, nuori Pahvi lukitsee robotin häkkiin). Sama sommitelma, vain hologrammin sisältö vaihtuu.
+
+**Coden tehtävä:** kun b-osan äänite soi, vaihda jälkeen-kuva toiseen kohdassa «Sitten kuva vaihtui.» pehmeällä ristihäivytyksellä (noin 0,8 s). Toinen kuva jää näkyviin b-osan loppuun ja tehtävän jälkeiseen näkymään. Vaihtohetki on yksi säädettävä vakio sekunteina luukun 22 tiedoissa. Alkuarvo: 36 % äänitteen kestosta (tekstin osuus ennen lausetta); Marko tarkistaa ja kertoo tarkan sekunnin. Jos lapsi ohittaa tai keskeyttää äänen, näytä toinen kuva. Kuvakirjanäkymässä (P10) ja tulosteessa näytetään molemmat kuvat peräkkäin. Älä tee muutosta muihin luukkuihin.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
