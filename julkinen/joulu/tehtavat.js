@@ -374,7 +374,7 @@ function etsintaKuva(luukku, alt, kuvaNimi) {
 
   /* ⚠️ VIHJE EI SAA JÄÄDÄ KEHYKSEN ULKOPUOLELLE. Kuva on kaksi kertaa
      kehyksen levyinen, ja luukun 7 paperinkulma on kohdassa 91 % / 78,5 %:
-     ilman tätä «En löydä — näytä mistä etsiä» merkitsi kohdan, joka oli
+     ilman tätä «En löydä, näytä mistä etsiä» merkitsi kohdan, joka oli
      ruudun ulkopuolella, eli nappi ei lapsen silmissä tehnyt mitään.
      Mitattu 29.11.2026 selaimessa. Erotus luetaan sijainneista eikä
      prosenteista, jotta se pitää myös lähennettynä. */
@@ -622,7 +622,7 @@ TEHTAVAT.kivet = function (paikka, o, luukku, valmis, apu) {
   paikka.appendChild(e('p', 'etsinta__ohje',
     'Liikuta kuvaa sormella tai hiirellä raahaamalla.'));
 
-  var apunappi = e('button', 'nappi nappi--kevyt', 'En löydä — näytä mistä etsiä');
+  var apunappi = e('button', 'nappi nappi--kevyt', 'En löydä, näytä mistä etsiä');
   apunappi.type = 'button';
   apunappi.addEventListener('click', function () {
     var merkityt = Array.prototype.slice.call(haku.sisus.querySelectorAll('.loytopiste'));
@@ -694,7 +694,7 @@ TEHTAVAT.kaikkiKivet = function (paikka, o, luukku, valmis, apu) {
 
   /* ⚠️ APU MERKITSEE, EI LUETTELE. Paatehtavassa on kolme kivea ja vihjeet
      mahtuvat lauseeksi; kymmenen vihjetta olisi tekstiseina. */
-  var apunappi = e('button', 'nappi nappi--kevyt', 'En löydä — näytä mistä etsiä');
+  var apunappi = e('button', 'nappi nappi--kevyt', 'En löydä, näytä mistä etsiä');
   apunappi.type = 'button';
   apunappi.addEventListener('click', function () {
     var jaljella = Array.prototype.slice.call(
@@ -1030,7 +1030,9 @@ var PALAN_SADE = 49.5;
 var PALOJEN_RAKO = 0.55;
 TEHTAVAT.palat = function (paikka, o, luukku, valmis, apu) {
   var palaute = palauteKentta(paikka);
-  kerro(palaute, 'Vedä pala pizzaan — tai napauta palaa ja sitten pizzaa.');
+  /* P46 (Marko 2.12.2026): ruututekstissa ei ajatusviivaa. Kavelija
+     kaataa jokaisen napin ja palautteen, jossa sellainen on. */
+  kerro(palaute, 'Vedä pala pizzaan tai napauta ensin palaa ja sitten pizzaa.');
 
   /* Pohja pitaa kirjaa paloistaan, ei kulmasta: koot saa yhdistella. */
   var pohjat = o.pizzat.map(function () { return { palat: [] }; });

@@ -3552,6 +3552,13 @@ function koeAjo() {
     vaite(!!kuvittajaRivi, 'Pizza Loven alkuperäinen kuvittaja puuttuu Tekijät-laatikosta');
     vaite(!kuvittajaRivi || kuvittajaRivi.classList.contains('valikko__pieni'),
           'kuvittajan rivi ei ole pienellä tekstillä (.valikko__pieni)');
+    /* ⚠️ KERTOJA HETI «TARINA JA MAAILMA» -RIVIN JALKEEN (P22). Rivi
+       luvattiin «kun aanitteet tulevat», aanet tulivat 1.12.2026, ja rivi
+       puuttui 21.12.2026 asti, koska lupaus oli vain HTML-kommentissa. */
+    var toka = rivit[1] ? rivit[1].textContent.replace(/\s+/g, ' ').trim() : '';
+    vaite(toka === 'Kertoja: Marko Blomqvist',
+          'Tekijät-laatikon toinen rivi ei ole «Kertoja: Marko Blomqvist» («'
+          + toka.slice(0, 40) + '»)');
     /* Laatikko on ennen Merkitysten-logoa, ei sen jälkeen. */
     var allek = document.querySelector('#valikko .valikko__signeeraus');
     vaite(!!allek && (tekijat.compareDocumentPosition(allek)
@@ -4009,6 +4016,8 @@ function koeAjo() {
     vaite(tuotosMitattu, 'lapsen tuotoksen säilymistä ei mitattu kertaakaan');
     vaite(linkkiMitattu, 'luukkujen linkittömyyttä ei mitattu kertaakaan');
     vaite(varitysMitattu, 'värityskuvaa ei mitattu kertaakaan');
+    vaite(viivaMitattu, 'ruututekstien ajatusviivaa ei mitattu kertaakaan (P46)');
+    vaite(kirjeMitattu, 'Basson kirjekorttia ei mitattu kertaakaan (P35)');
     vaite(korttiMitattu, 'jouluaaton loppukorttia ei mitattu kertaakaan');
     vaite(hetkiMitattu, 'muutoshetkea ei mitattu kertaakaan — onko ajastin palannut?');
     vaite(koukkuMitattu, 'kertojan koukkua ei mitattu kertaakaan');
@@ -4494,6 +4503,30 @@ function koeAjo() {
       linkkiMitattu = true;
       vaite(linkit.length === 0, 'luukku ' + paiva + ': arkissa on ' + linkit.length
             + ' linkkiä («' + ((linkit[0] || {}).textContent || '').slice(0, 30) + '»)');
+      /* ⚠️ BASSON KIRJE ON KORTTI (P35 kohta 1, Marko 1.12.2026; P41.5).
+         Kirje naytti 21.12.2026 asti tavalliselta kursiivilta, koska
+         saanto oli vain lokissa. Kortti tunnistetaan tyylista: oma
+         laatikko, paperin tausta ja kallistus. Kirjeen on myos alettava
+         kirjeena, ettei vaite mittaa jotain muuta kursiivia. */
+      if (paiva === 2) {
+        var kirje = sisus.querySelector('.tarina em');
+        vaite(!!kirje, 'luukku 2: Basson kirjettä joulupukille ei näy');
+        if (kirje) {
+          kirjeMitattu = true;
+          var kty = getComputedStyle(kirje);
+          vaite(kirje.textContent.indexOf('Rakas joulupukki') === 0,
+                'luukku 2: kursiivi ei ole Basson kirje («'
+                + kirje.textContent.slice(0, 30) + '»)');
+          vaite(kty.display === 'block',
+                'luukku 2: Basson kirje ei ole oma korttinsa (display: '
+                + kty.display + ')');
+          vaite(kty.backgroundColor !== 'rgba(0, 0, 0, 0)'
+                && kty.backgroundColor !== 'transparent',
+                'luukku 2: kirjekortilla ei ole paperin taustaa');
+          vaite(!!kty.transform && kty.transform !== 'none',
+                'luukku 2: kirjekortti ei ole kallellaan');
+        }
+      }
       if (paiva === 24) {
         korttiMitattu = true;
         var kortti = sisus.querySelector('.loppukortti');
@@ -4672,7 +4705,7 @@ function koeAjo() {
     })[0];
   }
 
-  /* ⚠️ «En löydä — näytä mistä etsiä» ON LUPAUS NÄYTTÄMISESTÄ. Kuva on
+  /* ⚠️ «En löydä, näytä mistä etsiä» ON LUPAUS NÄYTTÄMISESTÄ. Kuva on
      kaksi kertaa kehyksen levyinen, joten merkitty kohta voi olla ruudun
      ulkopuolella — silloin nappi ei lapsen silmissä tee mitään. Mitattu
      29.11.2026 luukussa 7: paperinkulma on 91 % / 78,5 %. */
@@ -4683,6 +4716,8 @@ function koeAjo() {
   var viimeRepliikki = null, repliikkiMitattu = false, tuotosMitattu = false;
   var linkkiMitattu = false, korttiMitattu = false, vetoMitattu = false;
   var varitysMitattu = false;
+  var viivaMitattu = false;   // P46: ruututekstien ajatusviiva
+  var kirjeMitattu = false;   // P35: Basson kirje korttina
   var kymppiMitattu = false;
   var tunnusMitattu = false;
   var lisakorttiMitattu = false;
@@ -5731,6 +5766,23 @@ function koeAjo() {
     }
   }
 
+  /* ⚠️ RUUTUTEKSTISSA EI AJATUSVIIVAA (P46, Marko 2.12.2026). Kolme
+     tekstia jai korjaamatta 21.12.2026 asti, koska saanto oli vain
+     lokissa: «En löydä — näytä mistä etsiä» kahdessa tehtavassa ja
+     luukun 4 palaute. Nyt jokainen nappi ja palaute luetaan joka
+     askeleella. Repliikin vuorosanaviiva on lyhyt «–», eika kuulu tahan. */
+  function ruututekstiIlmanViivaa(paiva) {
+    Array.prototype.slice.call(sisus.querySelectorAll('.vuoro button, .palaute'))
+      .forEach(function (x) {
+        var t = (x.textContent || '').trim();
+        if (!t) return;
+        viivaMitattu = true;
+        vaite(t.indexOf('\u2014') < 0,
+              'luukku ' + paiva + ': ruututekstissä on ajatusviiva (P46): «'
+              + t.slice(0, 50) + '»');
+      });
+  }
+
   function toimi(paiva, askel, valmis) {
     /* ⚠️ PYSAHDYS ENNEN KOETTUA: `koettu` paastaa luukun lapi heti, joten
        taman jalkeen ei olisi mitaan nakyvissa. Ja `valmis`ia EI kutsuta —
@@ -5754,6 +5806,7 @@ function koeAjo() {
        yhtaan mittausta. Vaite joka ei mittaudu nayttaa tasan samalta kuin
        vaite joka pitaa. */
     ruututilanRunko(paiva);
+    ruututekstiIlmanViivaa(paiva);
     if (koettu(paiva) || askel > 60) { setTimeout(valmis, 120); return; }
     /* Luukun 7 loppu mitataan ENNEN ketjua: «Jatka» voittaa sen ketjussa
        heti kun vuoro on tehty. Tama ei kuluta askelta eika ohita mitaan. */
@@ -11195,7 +11248,11 @@ function koeAjo() {
            Etsiminen on nyt yksi esine kannella, ei neulan haku. */
         vaite(!sisus.querySelector('.etsinta'),
               'luukku ' + paiva + ': vieritettävä etsintäkuva on palannut');
-        vaite(!nappi('En löydä — näytä mistä etsiä'),
+        /* ⚠️ ALKU, EI KOKO TEKSTI. Tama vertasi 21.12.2026 asti vanhaan
+           muotoon «En löydä — …», joten P46:n korjaus olisi tehnyt
+           vaitteesta aina toden: palannut nappi uudella tekstilla ei
+           olisi kaatanut mitaan. */
+        vaite(!nappi('En löydä'),
               'luukku ' + paiva + ': «En löydä» -apulinkki on palannut');
         /* ⚠️ REVITTY YLÄREUNA PILKISTÄÄ LAUTASEN ALTA (kohta 3). Jos
            lautanen peittää paperin kokonaan, etsittävää ei näy — ja jos se

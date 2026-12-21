@@ -812,7 +812,19 @@ body{
 .tarina p:last-child{margin-bottom:0}
 .tarina h3{font-size:17px;margin:1em 0 .5em;color:var(--oranssi)}
 .tarina strong{letter-spacing:.01em}
-.tarina em{color:#5c5349}
+/* Basson kirje joulupukille KORTTINA (P35 kohta 1, Marko 1.12.2026;
+   vahvistettu P41.5). Kirje naytti 21.12.2026 asti tavalliselta
+   kursiivilta, eli lapsen toive hukkui tarinan sekaan. Kirjeen lukee vain
+   ruudulta (ei aanitetta), joten sen on erotuttava tekstista.
+   ⛔ Ei kultareunaa eika tehtavakortin kermaa: kultareuna on
+   lisatehtavakortin merkki ja kutsuu napauttamaan (tyylisaannot 2c),
+   kerma `#fff7ef` on tehtavan oma kortti. Paperi on valkoinen, reuna
+   kuplan `#e3d6c2`, eli uusia vareja ei tuotu (kohta 1). Kallistus on
+   pieni, jotta teksti pysyy teravana. ⚠️ `.tarina em` on vain tama kirje:
+   koukun kursiivi on `.koukku em` eri sailiossa. */
+.tarina em{display:block;margin:4px 6px 2px;padding:11px 15px;
+  background:#fff;border:1px solid #e3d6c2;border-radius:3px;
+  color:#5c5349;font-style:italic;transform:rotate(-1.2deg)}
 .tarina--uusi{animation:nouse .5s ease}
 @keyframes nouse{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){ .tarina--uusi{animation:none} }

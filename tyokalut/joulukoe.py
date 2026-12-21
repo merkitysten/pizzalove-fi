@@ -2472,6 +2472,37 @@ MUTAATIOT = [
      '   "alkaen": 24,',
      '   "alkaen": 23,'),
 
+    # ---- P-lokin tilakatsaus 21.12.: kolme valiin jaanytta korjausta ----
+    # Jokainen naista oli vain lokissa tai HTML-kommentissa, eika mikaan
+    # vaite kaatunut, kun korjaus puuttui. Nyt kukin kaataa oman vaitteensa.
+    # P46: ruututekstissa ei ajatusviivaa (napit ja palaute joka askeleella).
+    ('P46: luukun 1 «En löydä» -napissa taas ajatusviiva',
+     'tehtavat.js',
+     "raahaamalla.'));\n\n"
+     "  var apunappi = e('button', 'nappi nappi--kevyt', "
+     "'En löydä, näytä mistä etsiä');",
+     "raahaamalla.'));\n\n"
+     "  var apunappi = e('button', 'nappi nappi--kevyt', "
+     "'En löydä \u2014 näytä mistä etsiä');"),
+    ('P46: luukun 4 palautteessa taas ajatusviiva',
+     'tehtavat.js',
+     "kerro(palaute, 'Vedä pala pizzaan tai napauta ensin palaa ja sitten pizzaa.');",
+     "kerro(palaute, 'Vedä pala pizzaan \u2014 tai napauta palaa ja sitten pizzaa.');"),
+    # P22: Tekijät-laatikon toinen rivi on kertoja.
+    ('P22: Kertoja-rivi puuttuu Tekijöistä',
+     'index.html',
+     '    <p><strong>Kertoja:</strong> Marko Blomqvist</p>\n',
+     ''),
+    # P35 kohta 1: Basson kirje joulupukille on kortti, ei pelkka kursiivi.
+    ('P35: Basson kirje on taas pelkkää kursiivia',
+     'kalenteri.css',
+     '.tarina em{display:block;',
+     '.tarina em{display:inline;'),
+    ('P35: kirjekortti ei ole kallellaan',
+     'kalenteri.css',
+     'color:#5c5349;font-style:italic;transform:rotate(-1.2deg)}',
+     'color:#5c5349;font-style:italic}'),
+
     # ---- Luukku 15: valitse, sitten kohde — tai veda (Marko 15.12.2026) ----
     # 📐 Vanhassa saannossa palan napautus poisti sen, ja 2–3 palaa peitti
     #    lautasen: kolmatta palaa ei saanut juuri millaan.
