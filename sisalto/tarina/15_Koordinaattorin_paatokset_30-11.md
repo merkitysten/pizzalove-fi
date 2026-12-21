@@ -1828,6 +1828,22 @@ Luukun 22 b-osassa (`luukku-22-b.m4a`) hologrammi näyttää kaksi muistoa. Kuva
 
 **Coden tehtävä:** kun b-osan äänite soi, vaihda jälkeen-kuva toiseen kohdassa «Sitten kuva vaihtui.» pehmeällä ristihäivytyksellä (noin 0,8 s). Toinen kuva jää näkyviin b-osan loppuun ja tehtävän jälkeiseen näkymään. Vaihtohetki on yksi säädettävä vakio sekunteina luukun 22 tiedoissa. Alkuarvo: 36 % äänitteen kestosta (tekstin osuus ennen lausetta); Marko tarkistaa ja kertoo tarkan sekunnin. Jos lapsi ohittaa tai keskeyttää äänen, näytä toinen kuva. Kuvakirjanäkymässä (P10) ja tulosteessa näytetään molemmat kuvat peräkkäin. Älä tee muutosta muihin luukkuihin.
 
+✅ **P142 tehty (Code 21.12.).**
+- **Vaihtohetki on mitattu:** lause «Sitten kuva vaihtui.» on `luukku-22-b.m4a`:ssa kohdassa 35,36–36,70 s (ffmpeg silencedetect −45 dB, tauko ennen lausetta 34,76–35,36 s). Vakioksi tuli **35,4 s**, joten kuva alkaa vaihtua lauseen alussa. P142:n alkuarvo 36 % kestosta (100,6 s) olisi ollut 36,2 s, jolloin lause olisi jo melkein ohi. Koordinaattorin arvio 35,3 s oli 0,1 s:n päässä. Vakio on `tehtavat.json`:ssa kohdassa `kuvanvaihto` → `"22"` → `sekunti`. Kun Marko antaa tarkan sekunnin, muutetaan vain se ja ajetaan `tarina.py`.
+- **Säännöt:** kuva vaihtuu vain yhteen suuntaan. Ensimmäinen kuva näkyy b-osan alusta ja tauon ajan. Toinen kuva tulee vakiosekunnissa ja heti, jos lapsi kelaa sen ohi, ääni katkeaa tai ohitetaan, äänitiedosto ei toimi, ääni laitetaan pois kesken tai b-osa luetaan ilman ääntä. Taaksepäin kelaaminen ei palauta ensimmäistä kuvaa. Ristihäivytys kestää 0,8 s, ja `prefers-reduced-motion` vaihtaa kuvan heti. Ruututilassa (`?ruudut=1`) vaihtuu myös jatko-osion kuva.
+- **Kuvakirja ja tuloste** (`kirja.js`): molemmat kuvat ovat peräkkäin. `kirjapdf.py` ottaa toisen kuvan mukaan PDF:n lähdeleimaan.
+- **Vartija:** sivun sisäinen ajo `koeP142` kokeilee kuuntelun, tauon, hetken ennen ja jälkeen vakion, häivytyksen paikan ja keston, katkeamisen, rikkinäisen tiedoston, äänen poiston, kelauksen ja lukijan, ruututilassa myös jatkokuvan. Lisäksi kävelyn loppuväite (tehty luukku 22 näyttää toisen kuvan), kirjan itsetesti ja 17 mutaatiota (`--mutaatiot --vain=P142`). Joulukokeen osa 1 on taas vihreä. Leimat `?v=2026122105`.
+
+## P143 (21.12.) Hahmojen viralliset mallit kuviin (korvaa P138:n Basso-kohdan) (Marko)
+
+Hahmot olivat liukuneet kuvasta toiseen. Mallit ovat kalenterin alun kuvista, koottuna `_tyotiedostot/referenssit/hahmomallit_basso_pahvi_robotti.jpg`:
+- **Basso** (luukku 1): lämmin karamellinruskea turkki, vaaleampi kasvo, pieni pörröinen tukkatupsu (ei vaaleaa persikkaturkkia, ei isoa piikkipäätä). Punainen hihaton paita; rintasymbolissa nuolet < ja > ovat **valkoiset** ja = on **keltainen**. Sini-valkoraidalliset housut, vaaleanpunaiset nauhakengät. P138:n «vaalea persikanbeige» ja «keltainen <=>» olivat virhe.
+- **Pahvi** (luukku 14): korkea kulunut pahvilaatikko, alaosa levenee kuin takki, paikat kyljissä, sydän kyljessä. Pahvinruskeat tasaiset pahvijalat ja ruskeat kengät (ei keltaisia putkijalkoja, ei lenkkareita). Keltaiset kädet, valkoiset hanskat.
+- **P1-ZZ4** (luukku 12 jälkeen): punainen pyöreä pää, sivuilla keltaiset nupit, violetit tuuheat kulmakarvat, kultaiset kiharaviikset, punainen rusetti, puna-kultainen vartalo, rinnassa lasinen sydän, vatsassa postiluukku, raajat puna-violetti-vaaleanpunaraidalliset, valkoiset hanskat (ei pipoa).
+- **Poksi:** P136 ennallaan (ohut pystyssä seisova pizzalaatikko, ei syvää laatikkoa).
+
+Korjattu 21.12.: `luukku-22`, `-22-jalkeen`, `-22-jalkeen-2`, `-23`, `-23-jalkeen`, `-24`, `-24-jalkeen`, `vaihe-3`, `vaihe-4`, `vaihe-5`. Vanhat versiot `kuvitukset/vanhat_versiot/*_hahmot_liukuneet_211226.png`. Luukkujen 19–21 kuvissa on samaa liukumaa; niitä ei vielä korjattu.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
