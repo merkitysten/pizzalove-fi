@@ -1738,6 +1738,21 @@ Suunta hyväksytty 20.12. («Joo»), tekstit odottavat Markon lukua. Code ei tot
 - Värityskuvat 22–24 uusittu (`julkinen/joulu/varityskuvat/luukku-NN.pdf`, `iso-NN.webp`, `esikatselu-NN.webp`). Otsikot: 22 «Viimeinen pizzapala», 23 «Joulupizzan salaisuus», 24 «Maailman mahdottomin laskutoimitus».
 - Basson ulkonäkö (lisäys P136:een, Marko 20.12. «ole tarkkana basson paidan ja ulkonäön suhteen»): turkki ja tukka vaalean persikanbeige, ei oranssi. Paidan symboli on keltainen «<=>» (kulmanuoli, kaksi vaakapalkkia, kulmanuoli), ei yhtenäinen kaksipäinen nuoli. Malli: `luukku-12-jalkeen.webp` ja `luukku-21.webp`. Muut apinat eivät käytä punaista paitaa eivätkä raidallisia housuja.
 
+## P139 (21.12.) Vaihekuva vaihtuu vasta käänteen jälkeen (korjaa P129:n)
+
+Marko hyväksyi 21.12. Vaihe näkyy, kun luukku `alkaen − 1` on koettu (`kalenteri.js` → `vaihe()`). P129:n «vaihe 3 alkaa luukusta 22» vaihtoi siksi taustan jo luukun 21 jälkeen, pimeimmän päivän päätteeksi. Tarkoitus oli, että tausta kirkastuu vasta luukun 22 käänteen jälkeen.
+
+**Coden tehtävä:** muuta `sisalto/tarina/tehtavat.json` → `vaiheet` → `alkaen`:
+- vaihe 1 Ahneuden varjo: 1 (ennallaan)
+- vaihe 2 Ensimmäinen kipinä: 9 (ennallaan, näkyy nyt luukun 22 kokemiseen asti)
+- vaihe 3 Pahvin sydän: **23** (oli 22), näkyy kun luukku 22 on koettu
+- vaihe 4 Sydän herää: **24** (oli 23), näkyy kun luukku 23 on koettu
+- vaihe 5 Joulun ihme: 25 (ennallaan), näkyy kun luukku 24 on koettu
+
+Päivitä `kalenteri.js`:n itsetestin kohta 4 (rivit noin 3286–3297, «vaihe seuraa edistymistä») vastaamaan tätä: `[8, 21]` → vaihe 2, `[8, 21, 22]` → vaihe 3, `[8, 21, 22, 23]` → vaihe 4, `[8, 21, 22, 23, 24]` → vaihe 5. Älä muuta `vaihe()`-funktion logiikkaa. Aja `tyokalut/tarina.py` ja nosta leima P119:n mukaan.
+
+Huom: luukun 21 jo kokeneilla tausta palaa vaiheeseen 2, kunnes luukku 22 on koettu. Tämä on hyväksytty (luukku 21 on tarinan pimein päivä). Vaihekuvat 3–5 ovat yhä vanhan tarinan kuvia; niiden uusiminen on erillinen työ.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
