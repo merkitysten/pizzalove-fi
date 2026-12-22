@@ -1894,6 +1894,19 @@ Lähde: lukudokin luukut 23 ja 24 sellaisina kuin Marko ne hyväksyy (äänitys 
 
 **Luukku 23, korjaus 22.12. klo 23.50 (Marko):** lopputavut katkesivat («…varall», «…haih»), koska pilkkoja lopetti palan sulkeuman (t, k) kohdalle. Uusi `aanet/hanta.py` jatkaa jokaisen palan loppua niin kauan kuin ääntä tulee ilman 0,25 s:n taukoa (enintään 0,6 s). Kaikki viisi luukun 23 tiedostoa tehty uudelleen; vanhat `aanet/vanhat_versiot/*_tavut_katki_221226.m4a`. Marko: «Ota. Jaetaan.» ok; «Mitä nyt tapahtui?» on kertojan repliikki ja lisätty tekstiin. Pahvin nauru (15:30) jätetään pois (Marko 22.12.: «liian kreisi, pelkkä kertojan kuvailu riittää»). Nykyinen `luukku-23-b.m4a` on lopullinen.
 
+**Luukun 24 äänet valmiit (23.12. yöllä, nauhat 00106 ja 00108).** Kaikki `julkinen/joulu/aanet/`-kansiossa, noin −18 LUFS. Jaot: `aanet/tee_jaot24.py` kalenterikansiossa.
+- Tarina: `luukku-24-a` (256,8 s), `luukku-24-b` (59,8 s), `luukku-24-c` (114,7 s), `luukku-24-loppu` (25,7 s, nauha 00108).
+- Tehtävä 1: `tehtava-24-1` (12,1 s), `tehtava-24-vaara` (5,2 s).
+- Lahja: `lahja-24-1` («Pizza, jossa on», 2,2 s), `lahja-24-2` (4,4 s).
+- **Uudet, todisteet-tehtävään:** `kysymys-24-1` «Kuka tietää, mitä muut toivovat?», `kysymys-24-2` «Kuka osaa tehdä joulupizzaa?», `kysymys-24-3` «Kuka haluaa jakaa?» (leikattu Kannen repliikistä) ja `todiste-24-1` … `todiste-24-6` (kortit dokin järjestyksessä).
+
+**Code, todisteet luukussa 24 (lapsi ei välttämättä osaa lukea, Marko 22.12.):**
+1. Kun lapsi napauttaa todistekorttia pakassa, kortti valitaan kuten nyt **ja** soi sen ääni `aanet/todiste-24-N.m4a` (N = kortin järjestysnumero luukut.24-datassa, 1–6). Uusi napautus soittaa saman äänen uudelleen.
+2. Jokaisessa kysymyslaatikossa on kysymysteksti; napautus tekstiin (ei lokeroon) soittaa `aanet/kysymys-24-N.m4a`. Lokeron toiminta ennallaan.
+3. Ääni katkeaa, kun toinen ääni alkaa (sama soitin kuin muualla). Ei uusia emojeja (P110).
+4. Korttien 5 ja 6 tekstit muuttuivat äänityksessä: «Poksi halasi P1-ZZ4:n lämpimäksi.» ja «Pahvi antoi P1-ZZ4:lle rakkaimman muistonsa.» Muut kortit kuten dokissa.
+5. tarina.js:n luukku 24 dokin lukukäsikirjoituksen mukaan (koordinaattori synkkasi tekstin äänitykseen 23.12.), ja ?v=-leima (P119).
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
