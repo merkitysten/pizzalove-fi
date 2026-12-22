@@ -1844,6 +1844,18 @@ Hahmot olivat liukuneet kuvasta toiseen. Mallit ovat kalenterin alun kuvista, ko
 
 Korjattu 21.12.: `luukku-22`, `-22-jalkeen`, `-22-jalkeen-2`, `-23`, `-23-jalkeen`, `-24`, `-24-jalkeen`, `vaihe-3`, `vaihe-4`, `vaihe-5`. Vanhat versiot `kuvitukset/vanhat_versiot/*_hahmot_liukuneet_211226.png`. Luukkujen 19–21 kuvissa on samaa liukumaa; niitä ei vielä korjattu.
 
+## P144 (22.12.) Hahmo- ja tyylimallit luukuista 1–11 (korvaa P143:n P1-ZZ4-kohdan) (Marko)
+
+P143:n robottimalli oli jo liukunutta versiota (pyöreä pää luukusta 13 alkaen). Myös piirtotyyli on liukunut luukkujen aikana. Mallit otetaan nyt kalenterin alusta:
+- `_tyotiedostot/referenssit/hahmomallit_v2_a.jpg`: Basso, Poksi, Pahvi, P1-ZZ4 (luukut 10 ja 11).
+- `_tyotiedostot/referenssit/hahmomallit_v2_b.jpg`: Kansi (luukku 7), Loota (luukku 9), pizzamiljonääri (luukku 4), kokkiapina (luukku 10).
+- `_tyotiedostot/referenssit/tyylimalli_luukut_1_4_10.jpg`: piirtotyylin malli (paksut mustat ääriviivat, runsas yksityiskohta, kirkkaat värit, alkupään mittasuhteet).
+
+**P1-ZZ4:** kellertävät kulmikkaat kasvot punaisen kypärän sisällä, keltaiset korvanupit, pörröiset kulmakarvat, oranssinruskeat kiharaviikset, punainen rusetti, punakultainen runko, rinnassa näyttö ja mittari, hopeiset käsivarret punaisin ja kultaisin renkain, valkoiset mekaaniset hanskat. Sydän näkyy rintanäytöllä (kuten luukussa 12), postiluukku näytön alla. Ei pyöreää päätä, ei hehkuvia silmiä, ei violetteja raitaraajoja.
+**Kokkiapina** on samankokoinen kuin muut apinat. **Apinat** ovat aikuisia tehtaan työläisiä, eivät taaperoita.
+
+Järjestys (Marko): ensin luukkujen 23 ja 24 kuvat näillä malleilla. Kun 23 ja 24 on äänitetty, luukkujen 13–22 kuvat korjataan yhtenä eränä samoilla malleilla (samat tiedostonimet, ei uutta toteutusta Codelle).
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
