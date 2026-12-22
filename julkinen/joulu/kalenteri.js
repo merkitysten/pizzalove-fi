@@ -4313,7 +4313,14 @@ function koeAjo() {
               'P142: ruututilan jatkokuva lukijalle: ' + t142.jatkoLukija + j142);
       }
     }
-    vaite(todisteMitattu, 'luukun 23 todisteita ei mitattu kertaakaan');
+    /* ⚠️ TODISTEET ODOTTAVAT LUUKKUA 24 (P146): luukku 23 on nyt kaksi
+       kannua. Vartija KÄÄNNETTIIN eikä poistettu, kuten hyllyillä (P135). */
+    vaite(!kalenterissa('todisteet') || todisteMitattu,
+          'todisteita ei mitattu kertaakaan, vaikka ne ovat kalenterissa');
+    vaite(kalenterissa('todisteet') || !!window.TEHTAVAT.todisteet,
+          'todisteet-tehtävä hävisi sekä kalenterista että koodista');
+    vaite(!kalenterissa('kannut') || kannutMitattu,
+          'luukun 23 kannuja ei mitattu kertaakaan');
     vaite(valokuvaMitattu, 'luukun 14 valokuvia ei mitattu kertaakaan');
     /* ⚠️ RESEPTI ODOTTAA LUUKKUA (P126, muistio 70): luukku 17 on nyt
        paristot. Vartija KAANNETTIIN eika poistettu, kuten `parit` ja
@@ -5248,6 +5255,7 @@ function koeAjo() {
   var arvopizzatMitattu = false;
   var lampoMitattu = false;
   var kultaMitattu = false;
+  var kannutMitattu = false;
   var kuvanvaihtoMitattu = false;   // P142: tehtavan jalkeinen kuva kavelyssa
   /* ⚠️ SORMI EI SAA KÄYNNISTÄÄ JS-RAAHAUSTA. Etsintäkehystä vierittää
      sormella selain itse (`touch-action: pan-x pan-y`); jos JS kirjoittaa
@@ -5692,7 +5700,9 @@ function koeAjo() {
       21: '.lampo__mittari', // lapsen lukema mittarissa
       /* P141: luukun 22 tuotos on täysin kultainen sydän. b-osa alkaa
          «Viimeinenkin pala syttyi». */
-      22: '.kulta__sydan'   // lapsen kultaama sydän
+      22: '.kulta__sydan',  // lapsen kultaama sydän
+      /* P146: luukun 23 tuotos on kulho, jossa on lapsen mittaama vesi. */
+      23: '.kannut__kulho--valmis'
     };
     if (P77_TULOS[paiva]) {
       var k7 = sisus.querySelector('.vuoro--tehty:not([data-koe-p77])');
@@ -8840,6 +8850,185 @@ function koeAjo() {
       }
       else { tehty = true; }
     }
+    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .kannut')) {
+      /* P146: luukun 23 kaksi kannua. Kävelijä täyttää, kaataa ja tyhjentää,
+         yrittää väärää määrää ja mittaa sitten neljä desiä (5 → 3, 3 pois,
+         2 → 3, 5 täyteen, 5 → 3 jättää neljä).
+         ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN EIKÄ LUETTU datasta. */
+      var k23Kortti = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+      var k23Vaihe = nyky.kannuVaihe || 0;
+      var k23Hae = function (v) { return k23Kortti.querySelector(v); };
+      var k23Kannu = function (n) { return k23Hae('.kannut__kannu[data-kannu="' + n + '"]'); };
+      var k23Tyhj = function (n) { return k23Kannu(n).parentNode.querySelector('.kannut__tyhjenna'); };
+      var k23Klik = function (n) {
+        vaite(!!n, 'luukku ' + paiva + ': kannutehtävän nappia ei ole');
+        if (n) n.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      };
+      var k23Pal = function () { return (k23Hae('.palaute') || {}).textContent || ''; };
+      var k23Hana = function () { return k23Hae('.kannut__hana'); };
+      var k23Kulho = function () { return k23Hae('.kannut__kulho'); };
+      /* Määrä luetaan veden korkeudesta, koska lapsikin lukee sen siitä. */
+      var k23Dl = function (n) {
+        return parseFloat(k23Kannu(n).querySelector('.kannut__vesi').style.height) / 100 * n;
+      };
+      var k23On = function (kolme, viisi, hetki) {
+        vaite(Math.abs(k23Dl(3) - kolme) < .02 && Math.abs(k23Dl(5) - viisi) < .02,
+              'luukku ' + paiva + ': ' + hetki + ': kannuissa on ' + k23Dl(3).toFixed(2) + ' ja '
+              + k23Dl(5).toFixed(2) + ' dl, odotettiin ' + kolme + ' ja ' + viisi + ' (P146)');
+        vaite(!k23Kortti.querySelector('.kannut__esine--valittu'),
+              'luukku ' + paiva + ': ' + hetki + ': valinta jäi päälle teon jälkeen');
+      };
+      var k23EiLukua = function (hetki) {
+        vaite(!/\d/.test(k23Hae('.kannut').textContent),
+              'luukku ' + paiva + ': ' + hetki + ': tehtävässä näkyy numero (P146, P110)');
+      };
+      var k23Jono = function (teko) {
+        var nimet = [], aOli = tila.aani, jOli = NorsuAani.jono;
+        tila.aani = true;
+        NorsuAani.jono = function (ns) { nimet = nimet.concat(ns || []); return Promise.resolve(true); };
+        try { teko(); }
+        finally { NorsuAani.jono = jOli; tila.aani = aOli; }
+        return nimet;
+      };
+      var k23Vaara = function (kolme, viisi, kannu, hetki) {
+        k23Klik(k23Kannu(kannu));
+        var j = k23Jono(function () { k23Klik(k23Kulho()); });
+        k23On(kolme, viisi, hetki + ': väärän määrän jälkeen');
+        vaite(k23Pal() === 'Ei ihan vielä. Taikinaan tarvitaan täsmälleen neljä desiä vettä.',
+              'luukku ' + paiva + ': ' + hetki + ': väärästä määrästä sanotaan «' + k23Pal() + '» (P146)');
+        vaite(j.join(',') === 'tehtava-23-vaara1',
+              'luukku ' + paiva + ': ' + hetki + ': väärän määrän ääni on «' + j.join(',') + '» (P146)');
+        vaite(k23Kulho().classList.contains('kannut__esine--torju'),
+              'luukku ' + paiva + ': ' + hetki + ': kulho ei heilahtanut (P91 kohta 5)');
+        vaite(!k23Kulho().classList.contains('kannut__kulho--valmis')
+              && parseFloat(getComputedStyle(k23Hae('.kannut__kulhovesi')).opacity) === 0
+              && !k23Hae('.nappi--lopeta'),
+              'luukku ' + paiva + ': ' + hetki + ': väärä määrä jäi kulhoon (P146)');
+      };
+
+      if (k23Vaihe === 0) {
+        kannutMitattu = true;
+        vaite(!!k23Kannu(3) && !!k23Kannu(5) && k23Kortti.querySelectorAll('.kannut__kannu').length === 2,
+              'luukku ' + paiva + ': kannut eivät ole 3 ja 5 desiä (P146)');
+        [[k23Kannu(3), 'luukku-23-kannu-3'], [k23Kannu(5), 'luukku-23-kannu-5'],
+         [k23Hana(), 'luukku-23-hana'], [k23Kulho(), 'luukku-23-kulho']].forEach(function (x) {
+          var kuva = x[0] && x[0].querySelector('img');
+          vaite(!!kuva && kuva.getAttribute('src') === 'kuvat/' + x[1] + '.webp',
+                'luukku ' + paiva + ': kuva ' + x[1] + ' puuttuu (P47, P146)');
+          var r = x[0].getBoundingClientRect();
+          vaite(r.width >= 44 && r.height >= 44, 'luukku ' + paiva + ': ' + x[1] + ' on alle 44 px');
+        });
+        /* SAMA MITTAKAAVA (P146): kuvat 449 ja 600 px leveitä. */
+        var k23r3 = k23Kannu(3).getBoundingClientRect(), k23r5 = k23Kannu(5).getBoundingClientRect();
+        vaite(Math.abs(k23r3.width / k23r5.width - 449 / 600) < .02
+              && Math.abs(k23r3.height / k23r5.height - 348 / 456) < .02,
+              'luukku ' + paiva + ': kannut eivät ole samassa mittakaavassa ('
+              + (k23r3.width / k23r5.width).toFixed(3) + ', P146)');
+        /* VESIALUE koordinaattorin mitoista, ja vesi kannukuvan ALLA. */
+        [[3, .21, .86], [5, .20, .87]].forEach(function (m) {
+          var n = k23Kannu(m[0]), t = n.querySelector('.kannut__tila');
+          var r = n.getBoundingClientRect(), v = t.getBoundingClientRect();
+          vaite(Math.abs((v.left - r.left) / r.width - .16) < .01 && Math.abs((v.right - r.left) / r.width - .72) < .01
+                && Math.abs((v.top - r.top) / r.height - m[1]) < .01 && Math.abs((v.bottom - r.top) / r.height - m[2]) < .01,
+                'luukku ' + paiva + ': ' + m[0] + ' desin kannun vesialue on väärässä kohdassa (P146)');
+          vaite(!!(t.compareDocumentPosition(n.querySelector('img')) & 4)
+                && getComputedStyle(n.querySelector('img')).position === 'relative',
+                'luukku ' + paiva + ': vesi on kannun lasin päällä eikä alla (P146)');
+        });
+        var k23Kr = k23Kortti.getBoundingClientRect();
+        vaite(k23r3.left >= k23Kr.left && k23r5.right <= k23Kr.right,
+              'luukku ' + paiva + ': kannut menevät kortin reunan yli (P76)');
+        [3, 5].forEach(function (n) {
+          vaite(k23Tyhj(n).getBoundingClientRect().height >= 44 && k23Tyhj(n).disabled,
+                'luukku ' + paiva + ': «Kaada tyhjäksi» on alle 44 px tai auki tyhjällä kannulla');
+        });
+        k23On(0, 0, 'alussa');
+        k23EiLukua('alussa');
+        if (ruudut && ruudut.osiot && ruudut.osiot.tehtava) {
+          vaite(ruudut.osiot.tehtava.ohjeNimi === 'tehtava-23-1',
+                'luukku ' + paiva + ': ohjeääni on ' + ruudut.osiot.tehtava.ohjeNimi + ' (P146)');
+        }
+        /* Kulho ennen kannua, ja tyhjän kannun kaato. */
+        k23Klik(k23Kulho());
+        vaite(k23Pal() === 'Napauta ensin kannua.', 'luukku ' + paiva + ': kulho ilman kannua: «' + k23Pal() + '»');
+        k23Klik(k23Kannu(3));
+        vaite(k23Kannu(3).getAttribute('aria-pressed') === 'true'
+              && k23Kannu(3).classList.contains('kannut__esine--valittu'),
+              'luukku ' + paiva + ': napautettu kannu ei näy valittuna');
+        k23Klik(k23Kulho());
+        vaite(k23Pal() === 'Kannu on tyhjä.', 'luukku ' + paiva + ': tyhjä kannu kulhoon: «' + k23Pal() + '»');
+        /* Täyttö kumpaankin järjestykseen: kannu → hana ja hana → kannu. */
+        k23Klik(k23Kannu(3)); k23Klik(k23Hana());
+        k23On(3, 0, 'kolmen desin täyttö');
+        k23Klik(k23Hana()); k23Klik(k23Kannu(5));
+        k23On(3, 5, 'viiden desin täyttö');
+        vaite(/viisi desiä/.test(k23Kannu(5).getAttribute('aria-label')),
+              'luukku ' + paiva + ': ruudunlukija ei saa veden määrää («' + k23Kannu(5).getAttribute('aria-label') + '»)');
+        /* Täyteen kannuun ei mahdu. */
+        k23Klik(k23Kannu(3)); k23Klik(k23Kannu(5));
+        k23On(3, 5, 'kaato täyteen kannuun');
+        vaite(k23Pal() === 'Kannu on jo täynnä.', 'luukku ' + paiva + ': täysi kannu: «' + k23Pal() + '»');
+        k23Vaara(3, 5, 5, 'viisi desiä');
+        k23EiLukua('väärän määrän jälkeen');
+        nyky.kannuVaihe = 1;
+        /* 🔴 OMA AJASTIN: veden nousu ja vieritys ovat ohi. */
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 900);
+        return;
+      }
+      else if (k23Vaihe === 1) {
+        Array.prototype.slice.call(k23Kortti.querySelectorAll('.kannut__kuva')).forEach(function (k) {
+          vaite(k.naturalWidth > 0, 'luukku ' + paiva + ': kuva ' + k.getAttribute('src') + ' ei lataudu');
+        });
+        /* Vesi NÄKYY: piirretty korkeus vastaa määrää. ⚠️ Ilman siirtymää:
+           päätön Chrome jättää sen kesken (sama oppi kuin luukussa 22). */
+        k23Kannu(5).querySelector('.kannut__vesi').style.transition = 'none';
+        var k23Vr = k23Kannu(5).querySelector('.kannut__vesi').getBoundingClientRect();
+        var k23Tr = k23Kannu(5).querySelector('.kannut__tila').getBoundingClientRect();
+        vaite(k23Vr.width > 20 && Math.abs(k23Vr.height - k23Tr.height) < 2
+              && getComputedStyle(k23Kannu(5).querySelector('.kannut__vesi')).backgroundImage !== 'none',
+              'luukku ' + paiva + ': täyden kannun vesi ei näy reunaan asti (P146)');
+        var k23Ala = sisus.ownerDocument.querySelector('.arkki--ruudut .kehysala');
+        if (ruudut && k23Ala && k23Ala.getBoundingClientRect().height) {
+          vaite(k23Hae('.palaute').getBoundingClientRect().bottom <= k23Ala.getBoundingClientRect().top + 1,
+                'luukku ' + paiva + ': väärän määrän repliikki jäi alapalkin alle');
+        }
+        k23Klik(k23Tyhj(3));
+        k23On(0, 5, 'kolmen desin tyhjennys');
+        k23Klik(k23Kannu(5)); k23Klik(k23Kannu(3));
+        k23On(3, 2, 'viidestä kolmeen');
+        k23Klik(k23Tyhj(3));
+        k23Klik(k23Kannu(5)); k23Klik(k23Kannu(3));
+        k23On(2, 0, 'kaadettava tyhjenee');
+        k23Klik(k23Kannu(5)); k23Klik(k23Hana());
+        k23Klik(k23Kannu(5)); k23Klik(k23Kannu(3));
+        k23On(3, 4, 'neljä desiä');
+        /* Kolme desiä ei kelpaa, vaikka toisessa kannussa on neljä. */
+        k23Vaara(3, 4, 3, 'kolme desiä');
+        k23Klik(k23Kannu(5)); k23Klik(k23Kulho());
+        vaite(k23Kulho().classList.contains('kannut__kulho--valmis') && !!k23Hae('.nappi--lopeta')
+              && Math.abs(k23Dl(5)) < .02,
+              'luukku ' + paiva + ': neljä desiä ei kelvannut (palaute «' + k23Pal() + '», P146)');
+        vaite(!/\S/.test(k23Pal()), 'luukku ' + paiva + ': repliikki jäi oikean määrän jälkeen («' + k23Pal() + '»)');
+        vaite(k23Hae('.nappi--lopeta') && k23Hae('.nappi--lopeta').textContent === 'Jatka tarinaa'
+              && !k23Kortti.classList.contains('vuoro--tehty'),
+              'luukku ' + paiva + ': lapsi ei saa itse jatkaa tarinaan (P57)');
+        k23Klik(k23Tyhj(3));
+        vaite(Math.abs(k23Dl(3) - 3) < .02, 'luukku ' + paiva + ': kannut toimivat yhä valmiin työn jälkeen');
+        k23EiLukua('valmiina');
+        nyky.kannuVaihe = 2;
+        setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 900);
+        return;
+      }
+      else if (k23Vaihe === 2) {
+        k23Hae('.kannut__kulhovesi').style.transition = 'none';
+        vaite(parseFloat(getComputedStyle(k23Hae('.kannut__kulhovesi')).opacity) > .9,
+              'luukku ' + paiva + ': mitattu vesi ei näy kulhossa (P146)');
+        nyky.kannuVaihe = 3;
+        k23Klik(k23Hae('.nappi--lopeta'));
+        tehty = true;
+      }
+      else { tehty = true; }
+    }
     else if (sisus.querySelector('.pohja--sydan')) {
       /* Pahvin toive (sydänpizza). Arvot NÄKYVÄT, koska oivallus on arvon
          pienuus — ja ylimääräinen täyte ei ole virhe vaan toiveen vastainen.
@@ -8925,7 +9114,8 @@ function koeAjo() {
       else { tehty = true; }           // odotetaan vuoron valmistumista
     }
     else if (sisus.querySelector('.todiste')) {
-      /* Luukku 23: ei oikeaa vastausta, joten ei yhtään kieltäytymistä. */
+      /* Todisteet: ei oikeaa vastausta, joten ei yhtään kieltäytymistä.
+         ⚠️ ODOTTAA LUUKKUA 24 (P146): luukku 23 on nyt kaksi kannua. */
       var kortit23 = uudet('.todisteet__pakka .todiste');
       var lokerot23 = Array.prototype.slice.call(sisus.querySelectorAll('.todisteet__lokero'));
       var valinnat23 = sisus.querySelector('.todisteet__valinnat');

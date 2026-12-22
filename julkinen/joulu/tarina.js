@@ -2075,7 +2075,7 @@ window.TARINA = {
   },
   {
    "paiva": 23,
-   "otsikko": "Kuka on joulupukki?",
+   "otsikko": "Joulupizzan salaisuus",
    "osa": "OSA IV – TEHTAAN SYDÄN HERÄÄ",
    "kuva": "luukku-23.webp",
    "kuvaJalkeen": "luukku-23-jalkeen.webp",
@@ -2086,73 +2086,81 @@ window.TARINA = {
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Basso oli niin innoissaan jouluaatosta, ettei ollut nukkunut kunnolla.</p><p>Hän kiipesi korkeimmalle parvekkeelle ja tähysti taivaalle.</p><p>Ei rekeä.</p><p>Ei poroja.</p><p>Ei joulupukkia.</p><p>– Entä jos joulupukki ei tulekaan? Basso kysyi Pahvilta.</p><p>Pahvi keinutteli hetken tuolissaan.</p><p>– Kuka sinun mielestäsi on joulupukki?</p><p>– No sellainen, joka jakaa kaikille lahjoja ja toteuttaa toiveita!</p><p>– Aivan.</p><p>Pahvi nousi tuolistaan ja otti hyllyltä vanhan punaisen joululakin.</p><p>– Pizzatehtaalla on ollut monta joulupukkia. Joskus apina. Joskus pizzalaatikko. Joskus monta ystävystä yhdessä.</p><p>Basso kurtisti kulmiaan.</p><p>– Mutta kuka tänä vuonna on joulupukki?</p><p>Pahvi katsoi Bassoa ja sitten lyhtyä.</p><p>– Selvitetään se. Minulla on kolme kysymystä. Kuka tietää, mitä muut toivovat? Kuka osaa valmistaa pizzoja? Ja ketkä haluavat jakaa niitä toisille?</p>"
+     "html": "<p>Aamulla violettia savua oli enää tehtaan nurkissa. Mutta täytesäiliöt olivat melkein tyhjiä, ja apinoiden vatsat kurnivat.</p><p>Silloin portailta kuului tuttu ääni. NAAAAARSK! Pahvi tuli alas, ja sen kainalossa oli vanha paperikäärö.</p><p>– Joulupizzan resepti, Pahvi sanoi. – Minä vein sen sinisestä kaapista. Ahneus olisi tehnyt siitä pelkän lisää-pizzan reseptin.</p><p>– Ja ne jauhojäljet kaapin juurella? Poksi kysyi. – Yksi, kaksi, neljä, kahdeksan…</p><p>– Ne olivat minun jälkiäni. Toivoin, että joku ymmärtäisi niiden säännön.</p><p>Pahvi avasi käärön. Ensimmäisellä rivillä luki: Taikinaan täsmälleen neljä desiä vettä.</p><p>Kokkiapina riensi hakemaan mittakannua. Se oli jäätynyt ja haljennut. Hyllyllä oli enää kaksi kannua: kolmen desin kannu ja viiden desin kannu.</p><p>– Kummassakaan ei ole neljää desiä, kokkiapina sanoi.</p><p>– Ei. Mutta kahdella kannulla sen voi mitata, Basso sanoi.</p>"
     },
     {
-     "ohje": "Aseta todistekortit kysymysten alle.",
-     "kysymykset": [
-      "Kuka tietää, mitä muut toivovat?",
-      "Kuka osaa valmistaa pizzoja?",
-      "Ketkä haluavat jakaa niitä toisille?"
-     ],
-     "kortit": [
+     "ohje": "Mittaa kannuilla täsmälleen neljä desiä vettä taikinaan. Voit täyttää kannun, kaataa sen tyhjäksi tai kaataa vettä kannusta toiseen.",
+     "tavoite": 4,
+     "kannut": [
       {
-       "paiva": 9,
-       "teksti": "Herkkusieni avasi varastonsa."
+       "tilavuus": 3,
+       "kuva": "luukku-23-kannu-3.webp",
+       "mitat": [
+        449,
+        348
+       ],
+       "vesi": {
+        "vasen": 0.16,
+        "oikea": 0.72,
+        "yla": 0.21,
+        "ala": 0.86
+       },
+       "nimi": "Kolmen desin kannu"
       },
       {
-       "paiva": 11,
-       "teksti": "Laatikko pyysi yhtä oliivia."
-      },
-      {
-       "paiva": 15,
-       "teksti": "Laatikot jakoivat paloja apinoille."
-      },
-      {
-       "paiva": 16,
-       "teksti": "Pahvi vei reseptin turvaan."
-      },
-      {
-       "paiva": 18,
-       "teksti": "Kokki lähti kysymään toiveita."
-      },
-      {
-       "paiva": 19,
-       "teksti": "Basso kysyi, mitä Pahvi haluaisi."
+       "tilavuus": 5,
+       "kuva": "luukku-23-kannu-5.webp",
+       "mitat": [
+        600,
+        456
+       ],
+       "vesi": {
+        "vasen": 0.16,
+        "oikea": 0.72,
+        "yla": 0.2,
+        "ala": 0.87
+       },
+       "nimi": "Viiden desin kannu"
       }
      ],
-     "vaihtoehdot": [
-      {
-       "teksti": "Basso"
-      },
-      {
-       "teksti": "Poksi"
-      },
-      {
-       "teksti": "Basso ja Poksi yhdessä"
-      },
-      {
-       "teksti": "Lyhdyn kantaja"
-      }
-     ],
+     "kuvat": {
+      "hana": "luukku-23-hana.webp",
+      "kulho": "luukku-23-kulho.webp"
+     },
      "sanat": {
-      "lokero": "Kysymys {N}: aseta kortti tähän"
+      "hana": "Vesihana",
+      "kulho": "Taikinakulho",
+      "kulhoValmis": "Taikinakulho, jossa on vettä",
+      "tyhjenna": "Kaada tyhjäksi",
+      "maarat": [
+       "tyhjä",
+       "vettä yksi desi",
+       "vettä kaksi desiä",
+       "vettä kolme desiä",
+       "vettä neljä desiä",
+       "vettä viisi desiä"
+      ],
+      "jatka": "Jatka tarinaa"
      },
      "vastaukset": {
-      "alku": "Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.",
-      "korttiValittu": "Napauta nyt kysymystä.",
-      "valitseEnsin": "Napauta ensin korttia.",
-      "kesken": "Napauta seuraavaa korttia.",
-      "kaikkiSijoitettu": "Tee valintasi."
+      "alku": "Napauta kannua ja sitten hanaa, toista kannua tai kulhoa.",
+      "valitseEnsin": "Napauta ensin kannua.",
+      "tyhja": "Kannu on tyhjä.",
+      "taynna": "Kannu on jo täynnä.",
+      "vaara": "Ei ihan vielä. Taikinaan tarvitaan täsmälleen neljä desiä vettä."
      },
-     "kuittaus": "Päätit, kuka on tänä vuonna joulupukki.",
-     "kuittausApu": "Basso päätti, kuka on tänä vuonna joulupukki.",
-     "tehtava": "todisteet",
+     "kuittaus": "Mittasit taikinaan täsmälleen neljä desiä vettä.",
+     "kuittausApu": "Basso mittasi veden kahdella kannulla.",
+     "tehtava": "kannut",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>– Sinä ajattelit itse etkä uskonut huhuja, Pahvi sanoi.</p><p>Basso mietti.</p><p>– Poksi tietää, mitä muut toivovat. Ja minä osaan valmistaa pizzoja.</p><p>Basso katsoi Poksia.</p><p>Poksi katsoi Bassoa.</p><p>Sitten molemmat katsoivat lyhtyä.</p><p>– AI MEKÖ?!</p><p>Pahvi asetti joululakin Basson päähän.</p><p>P1-ZZ4 käynnisti pizzareen moottorin.</p><p>Kansi sitoi suuren punaisen rusetin Poksin ympärille.</p><p>Loota pakkasi viimeiset pizzalaatikot rekeen.</p><p>Basso tarkisti vielä tilausten määrän.</p><p>Hänen silmänsä suurenivat.</p><p>– Poksi... meillä on vielä yksi iso ongelma.</p>"
+     "html": "<p>Taikina kohosi lämpimänä ja pehmeänä. Pahvi luki reseptin viimeisen rivin ääneen.</p><p>– Joulupizzaan jokainen tuo jotain omastaan.</p><p>Apinat katsoivat toisiaan. Sitten ne alkoivat kaivaa taskujaan. Yhdeltä löytyi kourallinen oliiveja, toiselta ananasta, kolmannelta katkarapuja. Ne olivat säästäneet niitä itselleen pahan päivän varalle.</p><p>Yksi kerrallaan apinat laskivat täytteensä yhteiselle pöydälle. Aina kun joku jakoi, violettia savua haihtui.</p><p>Kaikkien katseet kääntyivät pizzamiljonäärin suuntaan. Se seisoi holvinsa edessä ja puristi kätensä nyrkkiin.</p><p>– TSAIJJAIJ Mutta minähän olen pizzamiljonääri…</p><p>Se katsoi pöytää, jolle muut olivat tuoneet omansa. Sitten se huokaisi ja avasi holvinsa.</p><p>Pizzamiljonääri kantoi pöytään kolme kokonaista pizzaa.</p><p>– Minulla ei ole täytteitä, mutta ajattelin, että syötäisiinkö nämä yhdessä sillä aikaa, kun joulupizza paistuu?</p><p>Pizzamiljonääri jakoi pizzat paloiksi kaikille. Viimeisen palan se söi itse, ensimmäistä kertaa koko joulukuussa.</p><p>– TSAIJJAIJJAI! Näin pizzasta kuuluu nauttia!</p><p>Nurkissa ahneuden savu kutistui puoleen.</p><p>Kun pizza tuli uunista, nuorin apina kurotti ja nappasi suurimman palan.</p><p>Keittiössä kaikki hiljeni. Nurkasta nousi pieni violetti pilvi.</p><p>Silloin vieressä istuva apina ojensi pikkuapinalle puolet omasta palastaan.</p><p>– Ota. Jaetaan.</p><p>Nuorin apina katsoi palojaan. Sitten se nauroi ja antoi ison palansa takaisin pöydälle. Violetti pilvi haihtui saman tien.</p><p>Mitä nyt tapahtui? Jostain kuului todella outo ääni. Ääni, jota ei oltu kuultu tehtaassa vuosikausiin. Se ääni tuli Pahvista. Pahvi nauroi ensimmäistä kertaa vuosiin, niin että sen vanhat kulmat narisivat: NAAAAARSK! NAAAAARSK! ja sen haalistunut sydän punertui.</p><p>– HUOMIO. HUOMENNA ON JOULUAATTO.</p><p>Pahvi ja P1-ZZ4 vilkaisivat toisiaan. Pahvi iski robotille silmää, ja ne kipusivat yhdessä portaita ylös. NAAAAARSK!</p><p>Koko yön yläkerrasta kuului kolinaa, kilinää ja outoa hurinaa.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Miksi yläkerrasta kuuluu kolinaa?</p><p>Miksi Pahvi iski silmää P1-ZZ4:lle?</p><p>Nauraako Pahvi myös huomenna?</p><p><em>Avaa huominen luukku.</em></p>"
     }
    ]
   },

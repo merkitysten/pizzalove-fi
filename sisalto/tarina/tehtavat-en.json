@@ -1341,79 +1341,87 @@
    "en": ""
   },
   "luukut.23.0.ohje": {
-   "fi": "Aseta todistekortit kysymysten alle.",
+   "fi": "Mittaa kannuilla täsmälleen neljä desiä vettä taikinaan. Voit täyttää kannun, kaataa sen tyhjäksi tai kaataa vettä kannusta toiseen.",
    "en": ""
   },
-  "luukut.23.0.kortit.0.teksti": {
-   "fi": "Herkkusieni avasi varastonsa.",
+  "luukut.23.0.kannut.0.nimi": {
+   "fi": "Kolmen desin kannu",
    "en": ""
   },
-  "luukut.23.0.kortit.1.teksti": {
-   "fi": "Laatikko pyysi yhtä oliivia.",
+  "luukut.23.0.kannut.1.nimi": {
+   "fi": "Viiden desin kannu",
    "en": ""
   },
-  "luukut.23.0.kortit.2.teksti": {
-   "fi": "Laatikot jakoivat paloja apinoille.",
+  "luukut.23.0.sanat.hana": {
+   "fi": "Vesihana",
    "en": ""
   },
-  "luukut.23.0.kortit.3.teksti": {
-   "fi": "Pahvi vei reseptin turvaan.",
+  "luukut.23.0.sanat.kulho": {
+   "fi": "Taikinakulho",
    "en": ""
   },
-  "luukut.23.0.kortit.4.teksti": {
-   "fi": "Kokki lähti kysymään toiveita.",
+  "luukut.23.0.sanat.kulhoValmis": {
+   "fi": "Taikinakulho, jossa on vettä",
    "en": ""
   },
-  "luukut.23.0.kortit.5.teksti": {
-   "fi": "Basso kysyi, mitä Pahvi haluaisi.",
+  "luukut.23.0.sanat.tyhjenna": {
+   "fi": "Kaada tyhjäksi",
    "en": ""
   },
-  "luukut.23.0.vaihtoehdot.0.teksti": {
-   "fi": "Basso",
+  "luukut.23.0.sanat.maarat.0": {
+   "fi": "tyhjä",
    "en": ""
   },
-  "luukut.23.0.vaihtoehdot.1.teksti": {
-   "fi": "Poksi",
+  "luukut.23.0.sanat.maarat.1": {
+   "fi": "vettä yksi desi",
    "en": ""
   },
-  "luukut.23.0.vaihtoehdot.2.teksti": {
-   "fi": "Basso ja Poksi yhdessä",
+  "luukut.23.0.sanat.maarat.2": {
+   "fi": "vettä kaksi desiä",
    "en": ""
   },
-  "luukut.23.0.vaihtoehdot.3.teksti": {
-   "fi": "Lyhdyn kantaja",
+  "luukut.23.0.sanat.maarat.3": {
+   "fi": "vettä kolme desiä",
    "en": ""
   },
-  "luukut.23.0.sanat.lokero": {
-   "fi": "Kysymys {N}: aseta kortti tähän",
+  "luukut.23.0.sanat.maarat.4": {
+   "fi": "vettä neljä desiä",
+   "en": ""
+  },
+  "luukut.23.0.sanat.maarat.5": {
+   "fi": "vettä viisi desiä",
+   "en": ""
+  },
+  "luukut.23.0.sanat.jatka": {
+   "fi": "Jatka tarinaa",
    "en": ""
   },
   "luukut.23.0.vastaukset.alku": {
-   "fi": "Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.",
-   "en": ""
-  },
-  "luukut.23.0.vastaukset.korttiValittu": {
-   "fi": "Napauta nyt kysymystä.",
+   "fi": "Napauta kannua ja sitten hanaa, toista kannua tai kulhoa.",
    "en": ""
   },
   "luukut.23.0.vastaukset.valitseEnsin": {
-   "fi": "Napauta ensin korttia.",
+   "fi": "Napauta ensin kannua.",
    "en": ""
   },
-  "luukut.23.0.vastaukset.kesken": {
-   "fi": "Napauta seuraavaa korttia.",
+  "luukut.23.0.vastaukset.tyhja": {
+   "fi": "Kannu on tyhjä.",
    "en": ""
   },
-  "luukut.23.0.vastaukset.kaikkiSijoitettu": {
-   "fi": "Tee valintasi.",
+  "luukut.23.0.vastaukset.taynna": {
+   "fi": "Kannu on jo täynnä.",
+   "en": ""
+  },
+  "luukut.23.0.vastaukset.vaara": {
+   "fi": "Ei ihan vielä. Taikinaan tarvitaan täsmälleen neljä desiä vettä.",
    "en": ""
   },
   "luukut.23.0.kuittaus": {
-   "fi": "Päätit, kuka on tänä vuonna joulupukki.",
+   "fi": "Mittasit taikinaan täsmälleen neljä desiä vettä.",
    "en": ""
   },
   "luukut.23.0.kuittausApu": {
-   "fi": "Basso päätti, kuka on tänä vuonna joulupukki.",
+   "fi": "Basso mittasi veden kahdella kannulla.",
    "en": ""
   },
   "luukut.24.0.ohje": {

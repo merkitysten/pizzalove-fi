@@ -1502,69 +1502,79 @@ Ja mikä tehtaassa palaa?
 
 *Avaa huominen luukku.*
 
-## 23. joulukuuta – Kuka on joulupukki?
+## 23. joulukuuta – Joulupizzan salaisuus
 
-Basso oli niin innoissaan jouluaatosta, ettei ollut nukkunut kunnolla.
+Aamulla violettia savua oli enää tehtaan nurkissa. Mutta täytesäiliöt olivat melkein tyhjiä, ja apinoiden vatsat kurnivat.
 
-Hän kiipesi korkeimmalle parvekkeelle ja tähysti taivaalle.
+Silloin portailta kuului tuttu ääni. NAAAAARSK! Pahvi tuli alas, ja sen kainalossa oli vanha paperikäärö.
 
-Ei rekeä.
+– Joulupizzan resepti, Pahvi sanoi. – Minä vein sen sinisestä kaapista. Ahneus olisi tehnyt siitä pelkän lisää-pizzan reseptin.
 
-Ei poroja.
+– Ja ne jauhojäljet kaapin juurella? Poksi kysyi. – Yksi, kaksi, neljä, kahdeksan…
 
-Ei joulupukkia.
+– Ne olivat minun jälkiäni. Toivoin, että joku ymmärtäisi niiden säännön.
 
-– Entä jos joulupukki ei tulekaan? Basso kysyi Pahvilta.
+Pahvi avasi käärön. Ensimmäisellä rivillä luki: Taikinaan täsmälleen neljä desiä vettä.
 
-Pahvi keinutteli hetken tuolissaan.
+Kokkiapina riensi hakemaan mittakannua. Se oli jäätynyt ja haljennut. Hyllyllä oli enää kaksi kannua: kolmen desin kannu ja viiden desin kannu.
 
-– Kuka sinun mielestäsi on joulupukki?
+– Kummassakaan ei ole neljää desiä, kokkiapina sanoi.
 
-– No sellainen, joka jakaa kaikille lahjoja ja toteuttaa toiveita!
+– Ei. Mutta kahdella kannulla sen voi mitata, Basso sanoi.
 
-– Aivan.
+[[LAPSEN VUORO: Lapsi mittaa kolmen ja viiden desin kannulla täsmälleen neljä desiä vettä ja kaataa sen taikinakulhoon. Kannun voi täyttää hanasta, kaataa tyhjäksi tai kaataa toiseen kannuun (P146).]]
 
-Pahvi nousi tuolistaan ja otti hyllyltä vanhan punaisen joululakin.
+Taikina kohosi lämpimänä ja pehmeänä. Pahvi luki reseptin viimeisen rivin ääneen.
 
-– Pizzatehtaalla on ollut monta joulupukkia. Joskus apina. Joskus pizzalaatikko. Joskus monta ystävystä yhdessä.
+– Joulupizzaan jokainen tuo jotain omastaan.
 
-Basso kurtisti kulmiaan.
+Apinat katsoivat toisiaan. Sitten ne alkoivat kaivaa taskujaan. Yhdeltä löytyi kourallinen oliiveja, toiselta ananasta, kolmannelta katkarapuja. Ne olivat säästäneet niitä itselleen pahan päivän varalle.
 
-– Mutta kuka tänä vuonna on joulupukki?
+Yksi kerrallaan apinat laskivat täytteensä yhteiselle pöydälle. Aina kun joku jakoi, violettia savua haihtui.
 
-Pahvi katsoi Bassoa ja sitten lyhtyä.
+Kaikkien katseet kääntyivät pizzamiljonäärin suuntaan. Se seisoi holvinsa edessä ja puristi kätensä nyrkkiin.
 
-– Selvitetään se. Minulla on kolme kysymystä. Kuka tietää, mitä muut toivovat? Kuka osaa valmistaa pizzoja? Ja ketkä haluavat jakaa niitä toisille?
+– TSAIJJAIJ Mutta minähän olen pizzamiljonääri…
 
-[[LAPSEN VUORO: Salapoliisitehtävä. Lapsi yhdistää todistekortit joulukuun tapahtumista Pahvin kolmeen kysymykseen ja päättää sitten, kuka tai ketkä ovat tänä vuonna pizzatehtaan joulupukki. Valittavana on myös lyhdyn kantaja eli lapsi itse. Oikeaa vastausta ei ole, eikä tarina kerro omaa vastaustaan ennen lasta.]]
+Se katsoi pöytää, jolle muut olivat tuoneet omansa. Sitten se huokaisi ja avasi holvinsa.
 
-– Sinä ajattelit itse etkä uskonut huhuja, Pahvi sanoi.
+Pizzamiljonääri kantoi pöytään kolme kokonaista pizzaa.
 
-Basso mietti.
+– Minulla ei ole täytteitä, mutta ajattelin, että syötäisiinkö nämä yhdessä sillä aikaa, kun joulupizza paistuu?
 
-– Poksi tietää, mitä muut toivovat. Ja minä osaan valmistaa pizzoja.
+Pizzamiljonääri jakoi pizzat paloiksi kaikille. Viimeisen palan se söi itse, ensimmäistä kertaa koko joulukuussa.
 
-Basso katsoi Poksia.
+– TSAIJJAIJJAI! Näin pizzasta kuuluu nauttia!
 
-Poksi katsoi Bassoa.
+Nurkissa ahneuden savu kutistui puoleen.
 
-Sitten molemmat katsoivat lyhtyä.
+Kun pizza tuli uunista, nuorin apina kurotti ja nappasi suurimman palan.
 
-– AI MEKÖ?!
+Keittiössä kaikki hiljeni. Nurkasta nousi pieni violetti pilvi.
 
-Pahvi asetti joululakin Basson päähän.
+Silloin vieressä istuva apina ojensi pikkuapinalle puolet omasta palastaan.
 
-P1-ZZ4 käynnisti pizzareen moottorin.
+– Ota. Jaetaan.
 
-Kansi sitoi suuren punaisen rusetin Poksin ympärille.
+Nuorin apina katsoi palojaan. Sitten se nauroi ja antoi ison palansa takaisin pöydälle. Violetti pilvi haihtui saman tien.
 
-Loota pakkasi viimeiset pizzalaatikot rekeen.
+Mitä nyt tapahtui? Jostain kuului todella outo ääni. Ääni, jota ei oltu kuultu tehtaassa vuosikausiin. Se ääni tuli Pahvista. Pahvi nauroi ensimmäistä kertaa vuosiin, niin että sen vanhat kulmat narisivat: NAAAAARSK! NAAAAARSK! ja sen haalistunut sydän punertui.
 
-Basso tarkisti vielä tilausten määrän.
+– HUOMIO. HUOMENNA ON JOULUAATTO.
 
-Hänen silmänsä suurenivat.
+Pahvi ja P1-ZZ4 vilkaisivat toisiaan. Pahvi iski robotille silmää, ja ne kipusivat yhdessä portaita ylös. NAAAAARSK!
 
-– Poksi... meillä on vielä yksi iso ongelma.
+Koko yön yläkerrasta kuului kolinaa, kilinää ja outoa hurinaa.
+
+[[KOUKKU]]
+
+Miksi yläkerrasta kuuluu kolinaa?
+
+Miksi Pahvi iski silmää P1-ZZ4:lle?
+
+Nauraako Pahvi myös huomenna?
+
+*Avaa huominen luukku.*
 
 # OSA V – JOULUN IHME
 

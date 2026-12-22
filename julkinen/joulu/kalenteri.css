@@ -3137,6 +3137,55 @@ button,input,select,textarea{font-family:inherit}
   .kulta__sydan--torju, .kulta__kortti--uusi { animation: none; }
 }
 
+/* ---------------------------------------------- luukku 23 · kaksi kannua (P146)
+   Hana ja kulho ylärivissä, kannut alarivissä samassa mittakaavassa (leveys
+   kuvan pikselien suhteessa, `TEHTAVAT.kannut`). Vesi on kannukuvan alla. */
+.kannut { display: flex; flex-direction: column; align-items: center; gap: 10px;
+  margin: 4px 0 2px; }
+.kannut__rivi { display: flex; justify-content: space-evenly; align-items: flex-end;
+  gap: 8px; width: 100%; max-width: 400px; }
+.kannut__esine { position: relative; display: block; margin: 0; padding: 0; border: 0;
+  background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform .2s ease, filter .2s ease; }
+.kannut__esine:disabled { cursor: default; }
+.kannut__esine:focus-visible { outline: 3px solid #f6c862; outline-offset: 2px; border-radius: 8px; }
+.kannut__kuva { position: relative; display: block; width: 100%; height: auto; pointer-events: none; }
+/* Mitat kuvista: tila on varattu ennen kuin kuva on ladattu. */
+.kannut__hana { width: 27%; aspect-ratio: 493 / 600; }
+.kannut__kulhokehys { width: 42%; }
+.kannut__kulho { width: 100%; aspect-ratio: 600 / 469; }
+.kannut__paikka { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;
+  align-items: center; gap: 8px; }
+.kannut__kannu { width: 100%; }
+.kannut__tila { position: absolute; pointer-events: none; }
+.kannut__vesi { position: absolute; left: 0; right: 0; bottom: 0; height: 0;
+  background: linear-gradient(#5db8ee, #2f8fd6); border-radius: 0 0 14% 14% / 0 0 10px 10px;
+  transition: height .5s ease; }
+.kannut__vesi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  max-height: 100%; background: #d3f0ff; }
+/* Valittu nousee, ja mahdolliset kohteet hehkuvat himmeästi. */
+.kannut--kohde .kannut__esine { filter: drop-shadow(0 0 5px rgba(255, 214, 92, .75)); }
+.kannut .kannut__esine--valittu { transform: translateY(-6px);
+  filter: drop-shadow(0 0 3px #ffc53d) drop-shadow(0 0 8px #ffc53d); }
+.kannut__esine--torju { animation: torju .4s ease; }
+.kannut__tyhjenna { min-height: 44px; padding: 6px 10px; font-size: 14px; }
+.kannut__tyhjenna:disabled { opacity: .5; cursor: default; }
+/* Vesi kulhossa: soikio, jonka kulhon suuaukko rajaa. */
+.kannut__kulhovesi { position: absolute; left: 8%; width: 84.5%; top: 5%; height: 45.5%;
+  border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.kannut__kulhovesi::before { content: ""; position: absolute; left: 9%; right: 9%; top: 42%;
+  height: 80%; border-radius: 50%; background: linear-gradient(#8fd3f7, #3d9ade); }
+.kannut__kulho--valmis .kannut__kulhovesi { opacity: 1; }
+.kannut__kulho--valmis { filter: drop-shadow(0 0 8px rgba(255, 197, 61, .9)); }
+.kannut .palaute { margin-top: 0; min-height: 1.4em; }
+/* Ks. luukku 21: ruututilan alapalkki on vierityslaatikon sisällä. */
+.arkki--ruudut .kannut .palaute { scroll-margin-bottom: 100px; }
+.vuoro__tuotos .kannut__kulhokehys { width: 170px; }
+@media (prefers-reduced-motion: reduce) {
+  .kannut__esine, .kannut__vesi, .kannut__kulhovesi { transition: none; }
+  .kannut__esine--torju { animation: none; }
+}
+
 /* ----------------------------------------------- luukku 19 · sydänpizza */
 /* ⚠️ Pohjan MUOTO tulee kuvasta, ei CSS:stä: taikinasta muotoiltu sydän ei
    ole pyöreä pizza. */

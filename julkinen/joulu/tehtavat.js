@@ -8407,6 +8407,192 @@ TEHTAVAT.kultasydan = function (paikka, o, luukku, valmis, apu) {
   alkuAanet();
 };
 
+/* ------------------------------------------ 23 · kaksi kannua (P146)
+
+   Vesihana, 3 desin ja 5 desin kannu ja taikinakulho. Lapsi mittaa
+   täsmälleen neljä desiä: täyttää kannun hanasta, kaataa sen tyhjäksi tai
+   kaataa kannusta toiseen. Kaato loppuu, kun toinen kannu täyttyy tai
+   kaadettava tyhjenee.
+
+   ⚠️ KAKSI NAPAUTUSTA: ensin kannu, sitten kohde (hana, toinen kannu tai
+   kulho). Hanan voi napauttaa myös ensin. Valinta poistuu jokaisen teon
+   jälkeen, jotta seuraava napautus ei kaada vahingossa. «Kaada tyhjäksi» on
+   kannun alla, koska sille ei ole kuvaa (P47).
+
+   ⚠️ EI NUMEROITA (P146, P110): määrä näkyy vain veden korkeutena.
+   Ruudunlukija saa saman tiedon sanoina kannun nimessä, muuten tehtävää ei
+   voisi ratkaista näkemättä.
+
+   ⚠️ KUVAT OVAT MARKON, KOODI PIIRTÄÄ VAIN VEDEN (P47, P146). Vesi on
+   kannukuvan ALLA, joten lasi ja ääriviivat jäävät sen päälle. Vesialue on
+   datassa osuuksina kuvan mitoista, ja pinta nousee lineaarisesti.
+   Kannut piirretään samassa mittakaavassa (`mitat` = kuvan pikselit).
+
+   ⚠️ VÄÄRÄ MÄÄRÄ EI OLE «VÄÄRIN» (P91 kohta 5): kulho heilahtaa ja pysyy
+   tyhjänä, `tehtava-23-vaara1` soi, ja vesi jää kannuun, jotta lapsi voi
+   jatkaa siitä mihin jäi. Repliikki ei ole ohje (`soitaSanat`). */
+TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
+  var KANNUT = o.kannut || [];
+  var SANAT = o.sanat || {};
+  var VAST = o.vastaukset || {};
+  var KUVAT = o.kuvat || {};
+  var vesi = KANNUT.map(function () { return 0; });
+  var valittu = null;         // kannun numero, 'hana' tai null
+  var ohi = false;
+
+  function kannuAani(loppu) {
+    var nro = Number((luukku && luukku.paiva) || 23);
+    return 'tehtava-' + (nro < 10 ? '0' : '') + nro + '-' + loppu;
+  }
+  function osuus(v) { return (Math.round(v * 10000) / 100) + '%'; }
+  function esine(luokka, kuva, nimi) {
+    var n = e('button', 'kannut__esine ' + luokka);
+    n.type = 'button';
+    n.setAttribute('aria-label', nimi);
+    var k = e('img', 'kannut__kuva');
+    k.src = 'kuvat/' + kuva;
+    k.alt = '';
+    k.draggable = false;
+    n.appendChild(k);
+    return n;
+  }
+
+  var alue = e('div', 'kannut');
+  var ylarivi = e('div', 'kannut__rivi');
+  var hana = esine('kannut__hana', KUVAT.hana, SANAT.hana || 'Vesihana');
+  hana.addEventListener('click', function () { napautaHana(); });
+  var kulhoKehys = e('div', 'kannut__kulhokehys');
+  var kulho = esine('kannut__kulho', KUVAT.kulho, SANAT.kulho || 'Taikinakulho');
+  var kulhoVesi = e('span', 'kannut__kulhovesi');
+  kulhoVesi.setAttribute('aria-hidden', 'true');
+  kulho.appendChild(kulhoVesi);
+  kulho.addEventListener('click', function () { napautaKulho(); });
+  kulhoKehys.appendChild(kulho);
+  ylarivi.appendChild(hana);
+  ylarivi.appendChild(kulhoKehys);
+  alue.appendChild(ylarivi);
+
+  var alarivi = e('div', 'kannut__rivi kannut__rivi--kannut');
+  var leveys = KANNUT.reduce(function (s, k) { return s + k.mitat[0]; }, 0) || 1;
+  var kannuNapit = KANNUT.map(function (k, i) {
+    var paikkaK = e('div', 'kannut__paikka');
+    paikkaK.style.flexGrow = String(k.mitat[0] / leveys);
+    var n = esine('kannut__kannu', k.kuva, k.nimi);
+    n.style.aspectRatio = k.mitat[0] + ' / ' + k.mitat[1];
+    n.setAttribute('data-kannu', String(k.tilavuus));
+    var tila = e('span', 'kannut__tila');
+    tila.setAttribute('aria-hidden', 'true');
+    tila.style.left = osuus(k.vesi.vasen);
+    tila.style.right = osuus(1 - k.vesi.oikea);
+    tila.style.top = osuus(k.vesi.yla);
+    tila.style.bottom = osuus(1 - k.vesi.ala);
+    tila.appendChild(e('span', 'kannut__vesi'));
+    n.insertBefore(tila, n.firstChild);
+    n.addEventListener('click', function () { napautaKannu(i); });
+    paikkaK.appendChild(n);
+    var t = e('button', 'nappi kannut__tyhjenna', SANAT.tyhjenna || 'Kaada tyhjäksi');
+    t.type = 'button';
+    t.setAttribute('aria-label', t.textContent + ': ' + k.nimi);
+    t.addEventListener('click', function () { tyhjenna(i); });
+    paikkaK.appendChild(t);
+    alarivi.appendChild(paikkaK);
+    return { nappi: n, vesi: tila.firstChild, tyhjenna: t };
+  });
+  alue.appendChild(alarivi);
+  paikka.appendChild(alue);
+  var kannuViesti = palauteKentta(alue);
+
+  function piirraKannut() {
+    kannuNapit.forEach(function (n, i) {
+      var k = KANNUT[i];
+      n.vesi.style.height = osuus(vesi[i] / k.tilavuus);
+      n.nappi.classList.toggle('kannut__esine--valittu', valittu === i);
+      n.nappi.setAttribute('aria-pressed', valittu === i ? 'true' : 'false');
+      n.nappi.setAttribute('aria-label', k.nimi + ', ' + ((SANAT.maarat || [])[vesi[i]] || ''));
+      n.nappi.disabled = ohi;
+      n.tyhjenna.disabled = ohi || !vesi[i];
+    });
+    hana.classList.toggle('kannut__esine--valittu', valittu === 'hana');
+    hana.setAttribute('aria-pressed', valittu === 'hana' ? 'true' : 'false');
+    alue.classList.toggle('kannut--kohde', valittu !== null);
+    hana.disabled = ohi;
+    kulho.disabled = ohi;
+  }
+  function valitse(mika) { valittu = mika; kerro(kannuViesti, ''); piirraKannut(); }
+  /* Luokka pois ennen lisäystä: toinen peräkkäinen torjunta heilahtaa
+     myös (sama kuin luukuissa 19, 21 ja 22). */
+  function heilauta(n) {
+    n.classList.remove('kannut__esine--torju');
+    void n.offsetWidth;
+    n.classList.add('kannut__esine--torju');
+  }
+  function huomauta(teksti, n) {
+    valittu = null;
+    piirraKannut();
+    kerro(kannuViesti, teksti || '');
+    if (n) heilauta(n);
+  }
+
+  function tayta(i) {
+    if (vesi[i] === KANNUT[i].tilavuus) { huomauta(VAST.taynna, kannuNapit[i].nappi); return; }
+    vesi[i] = KANNUT[i].tilavuus;
+    valitse(null);
+  }
+  function tyhjenna(i) {
+    if (ohi) return;
+    vesi[i] = 0;
+    valitse(null);
+  }
+  function kaada(mista, mihin) {
+    if (!vesi[mista]) { huomauta(VAST.tyhja, kannuNapit[mista].nappi); return; }
+    var mahtuu = KANNUT[mihin].tilavuus - vesi[mihin];
+    if (!mahtuu) { huomauta(VAST.taynna, kannuNapit[mihin].nappi); return; }
+    var maara = Math.min(vesi[mista], mahtuu);
+    vesi[mista] -= maara;
+    vesi[mihin] += maara;
+    valitse(null);
+  }
+
+  function napautaKannu(i) {
+    if (ohi) return;
+    if (valittu === 'hana') { tayta(i); return; }
+    if (valittu === i) { valitse(null); return; }
+    if (valittu === null) { valitse(i); return; }
+    kaada(valittu, i);
+  }
+  function napautaHana() {
+    if (ohi) return;
+    if (valittu === null) { valitse('hana'); return; }
+    if (valittu === 'hana') { valitse(null); return; }
+    tayta(valittu);
+  }
+  function napautaKulho() {
+    if (ohi) return;
+    if (typeof valittu !== 'number') { huomauta(VAST.valitseEnsin); return; }
+    var i = valittu;
+    if (!vesi[i]) { huomauta(VAST.tyhja, kannuNapit[i].nappi); return; }
+    if (vesi[i] !== o.tavoite) {
+      huomauta(VAST.vaara, kulho);
+      if (apu && apu.soitaSanat) apu.soitaSanat([kannuAani('vaara1')]);
+      try { kannuViesti.scrollIntoView({ block: 'nearest' }); } catch (x) {}
+      return;
+    }
+    vesi[i] = 0;
+    ohi = true;
+    valitse(null);
+    kulho.classList.add('kannut__kulho--valmis');
+    kulho.setAttribute('aria-label', SANAT.kulhoValmis || SANAT.kulho || 'Taikinakulho');
+    /* Kulho vesineen jää kuittaukseen (P77). Lapsi näkee veden kulhossa
+       ja jatkaa itse (P57). */
+    kulhoKehys.classList.add('sailyta');
+    lopeta(alue, valmis, SANAT.jatka || 'Jatka tarinaa');
+  }
+
+  piirraKannut();
+  kerro(kannuViesti, VAST.alku || '');
+  if (apu && apu.soitaOhje) apu.soitaOhje(kannuAani('1'));
+};
+
 /* ----------------------------------- 16 · revennyt resepti
 
    ⚠️ ODOTTAA LUUKKUA (P126, 16.12.2026): luukku 17 on nyt «Sammunut robotti»

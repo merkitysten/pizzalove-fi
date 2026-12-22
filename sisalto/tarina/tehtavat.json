@@ -1455,65 +1455,69 @@
     ],
     "23": [
       {
-        "laji": "todisteet",
-        "ohje": "Aseta todistekortit kysymysten alle.",
-        "kysymykset": [
-          "Kuka tietää, mitä muut toivovat?",
-          "Kuka osaa valmistaa pizzoja?",
-          "Ketkä haluavat jakaa niitä toisille?"
-        ],
-        "kortit": [
+        "laji": "kannut",
+        "ohje": "Mittaa kannuilla täsmälleen neljä desiä vettä taikinaan. Voit täyttää kannun, kaataa sen tyhjäksi tai kaataa vettä kannusta toiseen.",
+        "tavoite": 4,
+        "kannut": [
           {
-            "paiva": 9,
-            "teksti": "Herkkusieni avasi varastonsa."
+            "tilavuus": 3,
+            "kuva": "luukku-23-kannu-3.webp",
+            "mitat": [
+              449,
+              348
+            ],
+            "vesi": {
+              "vasen": 0.16,
+              "oikea": 0.72,
+              "yla": 0.21,
+              "ala": 0.86
+            },
+            "nimi": "Kolmen desin kannu"
           },
           {
-            "paiva": 11,
-            "teksti": "Laatikko pyysi yhtä oliivia."
-          },
-          {
-            "paiva": 15,
-            "teksti": "Laatikot jakoivat paloja apinoille."
-          },
-          {
-            "paiva": 16,
-            "teksti": "Pahvi vei reseptin turvaan."
-          },
-          {
-            "paiva": 18,
-            "teksti": "Kokki lähti kysymään toiveita."
-          },
-          {
-            "paiva": 19,
-            "teksti": "Basso kysyi, mitä Pahvi haluaisi."
+            "tilavuus": 5,
+            "kuva": "luukku-23-kannu-5.webp",
+            "mitat": [
+              600,
+              456
+            ],
+            "vesi": {
+              "vasen": 0.16,
+              "oikea": 0.72,
+              "yla": 0.2,
+              "ala": 0.87
+            },
+            "nimi": "Viiden desin kannu"
           }
         ],
-        "vaihtoehdot": [
-          {
-            "teksti": "Basso"
-          },
-          {
-            "teksti": "Poksi"
-          },
-          {
-            "teksti": "Basso ja Poksi yhdessä"
-          },
-          {
-            "teksti": "Lyhdyn kantaja"
-          }
-        ],
+        "kuvat": {
+          "hana": "luukku-23-hana.webp",
+          "kulho": "luukku-23-kulho.webp"
+        },
         "sanat": {
-          "lokero": "Kysymys {N}: aseta kortti tähän"
+          "hana": "Vesihana",
+          "kulho": "Taikinakulho",
+          "kulhoValmis": "Taikinakulho, jossa on vettä",
+          "tyhjenna": "Kaada tyhjäksi",
+          "maarat": [
+            "tyhjä",
+            "vettä yksi desi",
+            "vettä kaksi desiä",
+            "vettä kolme desiä",
+            "vettä neljä desiä",
+            "vettä viisi desiä"
+          ],
+          "jatka": "Jatka tarinaa"
         },
         "vastaukset": {
-          "alku": "Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.",
-          "korttiValittu": "Napauta nyt kysymystä.",
-          "valitseEnsin": "Napauta ensin korttia.",
-          "kesken": "Napauta seuraavaa korttia.",
-          "kaikkiSijoitettu": "Tee valintasi."
+          "alku": "Napauta kannua ja sitten hanaa, toista kannua tai kulhoa.",
+          "valitseEnsin": "Napauta ensin kannua.",
+          "tyhja": "Kannu on tyhjä.",
+          "taynna": "Kannu on jo täynnä.",
+          "vaara": "Ei ihan vielä. Taikinaan tarvitaan täsmälleen neljä desiä vettä."
         },
-        "kuittaus": "Päätit, kuka on tänä vuonna joulupukki.",
-        "kuittausApu": "Basso päätti, kuka on tänä vuonna joulupukki."
+        "kuittaus": "Mittasit taikinaan täsmälleen neljä desiä vettä.",
+        "kuittausApu": "Basso mittasi veden kahdella kannulla."
       }
     ],
     "24": [

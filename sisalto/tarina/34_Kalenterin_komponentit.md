@@ -52,7 +52,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `12.5px` | 4 | `.tila`, `.valikko .valikko__alanimi`, `.lista__ohje` |
 | `13px` | 10 | `.valikko .valikko__pieni`, `.valikko__jaaviesti`, `.valikko__tiiviste` |
 | `13.5px` | 6 | `.valikko .valikko__valiotsikko`, `.valikko .valikko__tilaus`, `.valikko .valikko__koodi` |
-| `14px` | 7 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
+| `14px` | 8 | `.valikko .valikko__vahvistus`, `.vihjeodotus`, `.tayte` |
 | `14.5px` | 6 | `.valikko p`, `.vuoro--tehty .vuoro__kuittaus`, `.vuoro__repliikki` |
 | `15px` | 18 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
@@ -148,8 +148,9 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 
 ## 6 · Poikkeamat säännöistä
 
-⚠️ 2 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
+⚠️ 3 kohtaa, jotka eivät ole tyylisääntöjen mukaisia tai ovat kahdessa paikassa:
 
 - `.lautanen` on määritelty 2 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
 - `.lautanen .kiila` on määritelty 3 kertaa ilman media-ehtoa — jälkimmäinen voittaa hiljaa
+- `--kulta` (#FFC53D) on kirjoitettu 2 kertaa suoraan, vaikka tokeni on olemassa
 

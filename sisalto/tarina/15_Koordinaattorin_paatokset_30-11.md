@@ -1907,6 +1907,13 @@ Lähde: lukudokin luukut 23 ja 24 sellaisina kuin Marko ne hyväksyy (äänitys 
 4. Korttien 5 ja 6 tekstit muuttuivat äänityksessä: «Poksi halasi P1-ZZ4:n lämpimäksi.» ja «Pahvi antoi P1-ZZ4:lle rakkaimman muistonsa.» Muut kortit kuten dokissa.
 5. tarina.js:n luukku 24 dokin lukukäsikirjoituksen mukaan (koordinaattori synkkasi tekstin äänitykseen 23.12.), ja ?v=-leima (P119).
 
+✅ **P146, luukku 23 tehty (Code 22.12.). Luukku 24 on tekemättä.**
+- **Teksti:** `kasikirjoitus.md`:n luku 23 on lukudokin tekstin mukaan sanasta sanaan, otsikkona «Joulupizzan salaisuus». Marko antoi Codelle luvan tähän chatissa 22.12. («Kyllä, vie luukku 23»). Muihin lukuihin ei koskettu.
+- **Tehtävä `kannut`:** lapsi napauttaa kannua ja sitten kohdetta (hana, toinen kannu tai kulho). Hanan voi napauttaa myös ensin. «Kaada tyhjäksi» on kannun alla. Väärästä määrästä kulho pysyy tyhjänä ja vesi jää kannuun. Määrä ei näy numerona, mutta ruudunlukija saa sen sanoina. Neljän desin jälkeen vesi näkyy kulhossa ja lapsi painaa «Jatka tarinaa» (P57). Kulho jää kuittaukseen (P77).
+- **Coden muotoilemat tekstit (ei dokissa, Marko voi muuttaa):** «Napauta kannua ja sitten hanaa, toista kannua tai kulhoa.», «Napauta ensin kannua.», «Kannu on tyhjä.», «Kannu on jo täynnä.», kuittaus «Mittasit taikinaan täsmälleen neljä desiä vettä.» ja apukuittaus «Basso mittasi veden kahdella kannulla.»
+- **Todisteet-tehtävä** jää koodiin odottamaan luukkua 24. Luukun 24 lahjakuvat ovat `joulukoe.py`:n KUVAT_KAYTTAMATTA-listalla, ja rivit poistetaan, kun `lahja` rakennetaan.
+- **Vartija:** kävelyhaara `.kannut` ja 24 mutaatiota (`--mutaatiot --vain=P146`). Leimat `?v=2026122201`.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.

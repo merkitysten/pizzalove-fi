@@ -691,6 +691,10 @@ LAMPOMITTARI_OHJE = ['tehtava-21-1']
 KULTASYDAN_AANET = ['tehtava-22-1', 'tehtava-22-k1', 'tehtava-22-k2',
                     'tehtava-22-k3', 'tehtava-22-k4', 'tehtava-22-vaara']
 
+# 🎤 LUUKUN 23 TEHTAVAAANET (P146): ohje ja vaaran maaran repliikki,
+#    nauhalta 00105 (22.12.2026, kalenterikansion `aanet/tee_jaot23.py`).
+KANNUT_AANET = ['tehtava-23-1', 'tehtava-23-vaara1']
+
 
 # ⚠️ AVATTU LUUKKU ILMAN KERTOJAN AANTA ON HILJAINEN PUUTE, JA SE LOYTYI
 #    VASTA KIERTOTIETA (12.12.2026). Luukulta 13 puuttui `luukku-13-a`,
@@ -787,6 +791,12 @@ KUVAT_KAYTTAMATTA = {
     # eivat ole enaa kaytossa luukussa 12.»
     'luukku-12-runko.webp': 'P96: korvattu venttiilin kolmella omalla kuvalla',
     'luukku-12-vipu.webp': 'P96: korvattu venttiilin kolmella omalla kuvalla',
+    # P146: luukun 24 `lahja`-tehtavan kuvat. ⚠️ Poista rivit, kun tehtava
+    # rakennetaan: vanhentunut rivi halyttaa itse.
+    'luukku-24-lahja-1.webp': 'P146: odottaa luukun 24 lahjatehtavaa',
+    'luukku-24-lahja-2.webp': 'P146: odottaa luukun 24 lahjatehtavaa',
+    'luukku-24-lahja-3.webp': 'P146: odottaa luukun 24 lahjatehtavaa',
+    'luukku-24-lahja-4.webp': 'P146: odottaa luukun 24 lahjatehtavaa',
 }
 
 
@@ -1142,6 +1152,8 @@ def osa1():
         if _odottaa22:
             print('   🟡 P141: luukun 22 aanet (%d kpl) odottavat aanitysta'
                   % _odottaa22[0])
+        virheet.extend(aanisarja_tuomio(KANNUT_AANET, _levylla,
+                                        'luukun 23 ohje ja repliikki'))
     virheet.extend(uunitarina_tuomio())
     virheet.extend(orpokuvat_tuomio())
     virheet.extend(kuvajono_itsetesti())
@@ -2687,6 +2699,61 @@ MUTAATIOT = [
      "            s.appendChild(j2);",
      "            s.insertBefore(j2, j);",
      'KIRJA'),
+
+    # ---- P146: luukku 23 «Joulupizzan salaisuus», kaksi kannua ----
+    # 3 ja 5 desin kannu, hana ja kulho. Jokainen kaataa väitteen kävelyssä
+    # (`kalenteri.js`, haara `.kannut`).
+    ('P146: luukun 23 haara ei osu (vartija)', 'kalenteri.js',
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .kannut')) {",
+     "    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .kannut-ei')) {"),
+    ('P146: vaara maara kelpaa', 'tehtavat.js',
+     "    if (vesi[i] !== o.tavoite) {", "    if (false) {"),
+    ('P146: vaara maara katoaa kannusta', 'tehtavat.js',
+     "      huomauta(VAST.vaara, kulho);\n", "      vesi[i] = 0;\n      huomauta(VAST.vaara, kulho);\n"),
+    ('P146: vaaran maaran aani ei soi', 'tehtavat.js',
+     "      if (apu && apu.soitaSanat) apu.soitaSanat([kannuAani('vaara1')]);\n", ""),
+    ('P146: vaaran maaran aanen nimi vaara', 'tehtavat.js',
+     "kannuAani('vaara1')", "kannuAani('vaara')"),
+    ('P146: ohjeaani puuttuu', 'tehtavat.js',
+     "  if (apu && apu.soitaOhje) apu.soitaOhje(kannuAani('1'));\n", "", 'PUHELIN'),
+    ('P146: torjunta ei heilahda', 'tehtavat.js',
+     "    n.classList.add('kannut__esine--torju');\n", ""),
+    ('P146: kaato valuu yli (kaikki siirtyy)', 'tehtavat.js',
+     "    var maara = Math.min(vesi[mista], mahtuu);", "    var maara = vesi[mista];"),
+    ('P146: tyhjennys ei tyhjenna', 'tehtavat.js',
+     "  function tyhjenna(i) {\n    if (ohi) return;\n    vesi[i] = 0;",
+     "  function tyhjenna(i) {\n    if (ohi) return;"),
+    ('P146: hana ensin ei tayta', 'tehtavat.js',
+     "    if (valittu === 'hana') { tayta(i); return; }", "    if (valittu === 'hana') { valitse(i); return; }"),
+    ('P146: valinta jaa paalle teon jalkeen', 'tehtavat.js',
+     "    vesi[mihin] += maara;\n    valitse(null);", "    vesi[mihin] += maara;\n    valitse(mihin);"),
+    ('P146: valittu kannu ei nay', 'tehtavat.js',
+     "      n.nappi.classList.toggle('kannut__esine--valittu', valittu === i);\n", ""),
+    ('P146: maara numerona', 'tehtavat.js',
+     "      n.tyhjenna.disabled = ohi || !vesi[i];",
+     "      n.tyhjenna.disabled = ohi || !vesi[i];\n      n.tyhjenna.textContent = 'Kaada tyhjäksi (' + vesi[i] + ')';"),
+    ('P146: ruudunlukija ei saa maaraa', 'tehtavat.js',
+     "k.nimi + ', ' + ((SANAT.maarat || [])[vesi[i]] || '')", "k.nimi"),
+    ('P146: vesi lasin paalla', 'tehtavat.js',
+     "    n.insertBefore(tila, n.firstChild);", "    n.appendChild(tila);"),
+    ('P146: kannut eri mittakaavassa', 'tehtavat.js',
+     "    paikkaK.style.flexGrow = String(k.mitat[0] / leveys);\n", ""),
+    ('P146: vesialue vaarassa kohdassa', 'tarina.js', '"yla": 0.21', '"yla": 0.31'),
+    ('P146: vesi ei nay', 'kalenteri.css',
+     "  background: linear-gradient(#5db8ee, #2f8fd6); border-radius", "  border-radius"),
+    ('P146: vesi ei nay kulhossa', 'kalenteri.css',
+     ".kannut__kulho--valmis .kannut__kulhovesi { opacity: 1; }", ""),
+    ('P146: kulhossa vetta alusta asti', 'kalenteri.css',
+     "pointer-events: none; opacity: 0; transition: opacity .5s ease; }\n.kannut__kulhovesi::before",
+     "pointer-events: none; }\n.kannut__kulhovesi::before"),
+    ('P146: kannut toimivat valmiin tyon jalkeen', 'tehtavat.js',
+     "    vesi[i] = 0;\n    ohi = true;", "    vesi[i] = 0;"),
+    ('P146: tarina jatkuu ilman lasta (P57)', 'tehtavat.js',
+     "    lopeta(alue, valmis, SANAT.jatka || 'Jatka tarinaa');", "    valmis();"),
+    ('P146: kulho ei jaa kuittaukseen (P77)', 'tehtavat.js',
+     "    kulhoKehys.classList.add('sailyta');\n", ""),
+    ('P146: repliikkia ei vieriteta nakyviin', 'tehtavat.js',
+     "      try { kannuViesti.scrollIntoView({ block: 'nearest' }); } catch (x) {}\n", "", 'PUHELIN'),
 
     # ---- P139 (21.12., korjaa P129:n): vaihekuva vaihtuu vasta kaanteen jalkeen ----
     # Vaihe nakyy, kun luukku `alkaen - 1` on koettu. P129:n rajat (22 ja 23)
