@@ -1863,6 +1863,29 @@ Järjestys (Marko): ensin luukkujen 23 ja 24 kuvat näillä malleilla. Kun 23 ja
 - Jokaisella esineellä ja teolla pitää olla peruste aiemmasta tarinasta. Ennen viittausta tarkistetaan, mitä aiemmassa luukussa oikeasti tapahtui (esim. luukussa 9 valoa ei saatu talteen; pizzamiljonäärin holvin koodia ei kerrota).
 - Avoimet koukut maksetaan takaisin, kun mahdollista (esim. kokin patakinnas luukussa 24).
 
+## P146 (22.12.) Luukut 23 ja 24: uusi rakenne, tehtävät ja kuvat (korvaa P137:n 23–24-osat) (Marko)
+
+Lähde: lukudokin luukut 23 ja 24 sellaisina kuin Marko ne hyväksyy (äänitys 22.12.). Tekstit, 🎙-rivit ja tiedostonimet sieltä sanasta sanaan.
+
+**Otsikot `tarina.js`:** luukku 23 = «Joulupizzan salaisuus» (oli «Kuka on joulupukki?»), luukku 24 = «Maailman mahdottomin laskutoimitus» (ennallaan).
+
+**Luukku 23 (yksi tehtävä):**
+- Äänitiedostot: `luukku-23-a`, `tehtava-23-1`, `tehtava-23-vaara1`, `luukku-23-b`, `luukku-23-koukku`. Ei enää `luukku-23-c`:tä eikä `tehtava-23-2`:ta.
+- Tehtävä: uusi laji `kannut` (dokin tehtävärivi): vesihana, 3 dl:n ja 5 dl:n kannu, taikinakulho. Toiminnot: täytä hanasta, kaada tyhjäksi, kaada kannusta toiseen (kaato loppuu kun vastaanottaja täyttyy tai kaatava tyhjenee). Kun jossain kannussa on täsmälleen 4 dl ja lapsi kaataa sen kulhoon → valmis. Muun määrän kaatamisesta kulhoon soi `tehtava-23-vaara1` ja kulho pysyy tyhjänä. Vesimäärä näkyy kannussa veden korkeutena (Code piirtää veden; ei numeroita, P110).
+- Kuvat: `luukku-23-kannu-3.webp`, `luukku-23-kannu-5.webp` (tyhjät, läpinäkyvä tausta), `luukku-23-hana.webp`, `luukku-23-kulho.webp`. Koordinaattori toimittaa.
+- `tehtavat.json` `luukut.23`: vanha todisteet-tehtävä poistetaan, tilalle `kannut`.
+
+**Luukku 24:**
+- Äänitiedostot: `luukku-24-a`, `tehtava-24-1`, `tehtava-24-vaara`, `luukku-24-b`, `lahja-24-1`, `lahja-24-2`, `luukku-24-c`, `luukku-24-loppu`.
+- Tehtävä 1: nykyinen laji `todisteet` uusilla korteilla (siirretty luukusta 23). Kysymykset (ruudulla sanasta sanaan samat kuin Kannen repliikissä): «Kuka tietää, mitä muut toivovat?» / «Kuka osaa tehdä joulupizzaa?» / «Kuka haluaa jakaa?». Kortit ja oikea lokero: «Basso kysyi sinulta, millaisen pizzan toivot.» → 1 · «Pahvi seurasi kaukoputkella koko tehdasta ja tiesi, mistä jokainen riiteli.» → 1 · «Kokkiapina teki pizzoja liukuhihnalla.» → 2 · «Pahvi toi joulupizzan reseptin.» → 2 · «Poksi halasi robottia lämpimäksi.» → 3 · «Pahvi antoi robotille rakkaimman muistonsa.» → 3. Vaihtoehdot: Basso, Poksi, kokkiapina, Pahvi, sinä. Oikea: Pahvi. Väärästä: `tehtava-24-vaara`. Korttien kuvat: kunkin luukun kuva (luvut suluissa dokissa).
+- Tehtävä 2: uusi laji `lahja`. Pizzanpalan muotoinen paketti; lapsi napauttaa 3 kertaa: `luukku-24-lahja-1.webp` → `-2` → `-3` → `-4` (avattu, kultainen hehku). Avatun paketin päälle piirtyy lapsen toivepizza (tallennettu toive luukusta 2). Ääni: `lahja-24-1` («Pizza, jossa on»), täytteiden sanaäänet (aanet/taytteet/, kuten muualla), `lahja-24-2`. Jos toivetta ei ole muistissa: avatussa paketissa tyhjä pizzapohja ja lapsi valitsee täytteet (nykyinen toivepizza-vuoro), sitten sama ääni. Tämä korvaa nykyisen erillisen «Basso kysyy toiveen» -varapolun luukussa 24.
+- Vanhat `valinta`- ja `reki`-tehtävät poistuvat `luukut.24`:stä.
+- Lyhty: tarinassa Basson lyhty sammuu luukussa 24 («Sen tehtävä oli tehty»). Luukun 24 jälkeen lyhtynäkymä näyttää lyhdyn sammuneena (himmennys riittää; erillistä kuvaa ei tehdä, ellei Code tarvitse).
+
+**Kuvat (valmiina repossa, P144-mallit):** `luukku-23.webp`, `luukku-23-jalkeen.webp`, `luukku-24.webp`, `luukku-24-jalkeen.webp`, `luukku-24-lahja-1..4.webp`. Jälkeen-kuvat näytetään tehtävän jälkeen kuten muissakin luukuissa (luukussa 24 todistetehtävän jälkeen, ennen `luukku-24-b`:tä).
+
+**Vaihekuvat 23/24:** P139/P140 ennallaan.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
