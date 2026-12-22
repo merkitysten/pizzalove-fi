@@ -8602,6 +8602,14 @@ function koeAjo() {
               && JSON.stringify(k22Data.alussa) === '[1]' && (k22Data.palat || []).length === 16,
               'luukku ' + paiva + ': kultaa ei ole 1 → 2 → 4 → 8 → 16 tai paloja ei ole 16 ('
               + k22Odotus + ', P141)');
+        /* EI TOISTOA (Marko 22.12.: «Tässä on aika paljon tätä
+           selostusta. Onko se kaikki tarpeen?»). Ohje kertoo jo, mitä
+           tehdään, joten palauterivi on alussa tyhjä; siihen tulee vain
+           väärän määrän palaute. */
+        var k22Rivi = k22Kortti.querySelector('.kulta .palaute');
+        vaite(!!k22Rivi && !k22Rivi.textContent.trim(),
+              'luukku ' + paiva + ': palauterivi toistaa ohjeen heti alussa («'
+              + (k22Rivi ? k22Rivi.textContent.trim() : 'ei riviä') + '», Marko 22.12.)');
         /* Palojen rajaukset samasta tiedostosta kuin kuvat (P141). */
         nyky.k22Tiedosto = null;
         fetch('kuvat/luukku-22-sydan-palat.json').then(function (r) { return r.json(); })

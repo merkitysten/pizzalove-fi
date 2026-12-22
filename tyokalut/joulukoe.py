@@ -2580,6 +2580,12 @@ MUTAATIOT = [
      'tehtavat.js',
      "      valmis();\n      return;\n    }\n    kerro(viesti, '');",
      "      lopeta(ala, valmis, 'Jatka tarinaa');\n      return;\n    }\n    kerro(viesti, '');"),
+    # Marko 22.12.: «Tässä on aika paljon tätä selostusta. Onko se kaikki
+    # tarpeen?» Alarivi toisti ohjeen, joten se poistettiin.
+    ('P141: alarivi toistaa ohjeen',
+     'tarina.js',
+     '"vastaukset": {\n      "vaara": "Lasketaan uudestaan.',
+     '"vastaukset": {\n      "alku": "Napauta paloja kultaisiksi ja paina Jatka.",\n      "vaara": "Lasketaan uudestaan.'),
     ('P141: tarkistusnappi taas Valmis',
      'tarina.js',
      '"taysi": "Robotin sydän hehkuu kokonaan kultaisena",\n      "tarkista": "Jatka"\n',

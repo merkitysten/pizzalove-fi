@@ -2056,7 +2056,6 @@ window.TARINA = {
       "tarkista": "Jatka"
      },
      "vastaukset": {
-      "alku": "Napauta paloja kultaisiksi ja paina Jatka.",
       "vaara": "Lasketaan uudestaan. Montako kultaista palaa oli ennen? Kaksi kertaa niin monta on…?"
      },
      "kuittaus": "Sait robotin sydämen täyteen kultaa.",
@@ -2262,8 +2261,8 @@ window.TARINA = {
   "esikatselu-20.webp": "7c2660b8",
   "esikatselu-21.webp": "e0150aef",
   "esikatselu-22.webp": "0fffd513",
-  "esikatselu-23.webp": "19f9f249",
-  "esikatselu-24.webp": "6f50a5f1",
+  "esikatselu-23.webp": "3452d8fc",
+  "esikatselu-24.webp": "03f73af9",
   "iso-01.webp": "502fbb6a",
   "iso-02.webp": "1fcb2331",
   "iso-03.webp": "d6887e31",
@@ -2286,8 +2285,8 @@ window.TARINA = {
   "iso-20.webp": "f3aeb145",
   "iso-21.webp": "b2c04a49",
   "iso-22.webp": "a7338ba3",
-  "iso-23.webp": "33936860",
-  "iso-24.webp": "a8d4fb0e",
+  "iso-23.webp": "57d186db",
+  "iso-24.webp": "b72ca43e",
   "luukku-01.pdf": "927245b0",
   "luukku-02.pdf": "ef1b971f",
   "luukku-03.pdf": "58b96429",
@@ -2310,7 +2309,7 @@ window.TARINA = {
   "luukku-20.pdf": "263b9d59",
   "luukku-21.pdf": "2474d6f0",
   "luukku-22.pdf": "7985dad7",
-  "luukku-23.pdf": "fb70ff0a",
-  "luukku-24.pdf": "1449fe36"
+  "luukku-23.pdf": "de10965c",
+  "luukku-24.pdf": "f290400e"
  }
 };
