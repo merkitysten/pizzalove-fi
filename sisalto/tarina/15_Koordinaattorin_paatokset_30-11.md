@@ -1909,6 +1909,8 @@ Lähde: lukudokin luukut 23 ja 24 sellaisina kuin Marko ne hyväksyy (äänitys 
 
 **Luukku 24, korjaus 23.12. klo 0.10 (Marko):** lause «Pienin apina ei ollut koko joulukuussa sanonut sanaakaan.» poistettu tekstistä ja äänestä, ja c-osan hutiotto («Joulupukki nauroi…» alku, 1:30) poistettu. Uudet `luukku-24-a.m4a` (252,8 s) ja `luukku-24-c.m4a` (111,8 s); vanhat `aanet/vanhat_versiot/`.
 
+**Värityskuvat 23 ja 24 uusittu (23.12., koordinaattori):** vanhat oli tehty 21.12. vanhoista päiväkuvista (pipot kuusessa, pyöreäpäinen robotti, lapsiapinat). Uudet viivapiirrokset lopullisista päiväkuvista (`kuvitukset/door_23.png`, `door_24.png`), P144-hahmot. Repossa `julkinen/joulu/varityskuvat/luukku-23.pdf`, `iso-23.webp`, `esikatselu-23.webp` ja samat 24:lle. Vanhat `_tyotiedostot/varityskuvat/vanhat_versiot/julkaistut_231226/`. **Code:** aja `tyokalut/tarina.py`, jotta värityskuvien 23–24 välimuistitiivisteet päivittyvät.
+
 ✅ **P146, luukku 23 tehty (Code 22.12.). Luukku 24 on tekemättä.**
 - **Teksti:** `kasikirjoitus.md`:n luku 23 on lukudokin tekstin mukaan sanasta sanaan, otsikkona «Joulupizzan salaisuus». Marko antoi Codelle luvan tähän chatissa 22.12. («Kyllä, vie luukku 23»). Muihin lukuihin ei koskettu.
 - **Tehtävä `kannut`:** lapsi napauttaa kannua ja sitten kohdetta (hana, toinen kannu tai kulho). Hanan voi napauttaa myös ensin. «Kaada tyhjäksi» on kannun alla. Väärästä määrästä kulho pysyy tyhjänä ja vesi jää kannuun. Määrä ei näy numerona, mutta ruudunlukija saa sen sanoina. Neljän desin jälkeen vesi näkyy kulhossa ja lapsi painaa «Jatka tarinaa» (P57). Kulho jää kuittaukseen (P77).
