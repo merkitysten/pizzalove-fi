@@ -1886,7 +1886,9 @@ Lähde: lukudokin luukut 23 ja 24 sellaisina kuin Marko ne hyväksyy (äänitys 
 
 **Vaihekuvat 23/24:** P139/P140 ennallaan.
 
-**Tila 22.12. klo 12.30:** luukku 23 on äänitetty. Dokin luukun 23 teksti on lopullinen ja vastaa äänitystä (koordinaattori tarkisti; tiedostot `luukku-23-a`, `tehtava-23-1`, `tehtava-23-vaara1`, `luukku-23-b`, `luukku-23-koukku` kuten yllä). Uusia repliikkejä: pizzamiljonääri jakaa kolme pizzaansa syötäväksi («TSAIJJAIJJAI! Näin pizzasta kuuluu nauttia!»), Pahvi ja P1-ZZ4 kipuavat yläkertaan. Kannutehtävän kuvat tulevat erikseen. Luukku 24 äänitetään myöhemmin.
+**Tila 22.12. klo 12.30:** luukku 23 on äänitetty. Dokin luukun 23 teksti on lopullinen ja vastaa äänitystä (koordinaattori tarkisti; tiedostot `luukku-23-a`, `tehtava-23-1`, `tehtava-23-vaara1`, `luukku-23-b`, `luukku-23-koukku` kuten yllä). Uusia repliikkejä: pizzamiljonääri jakaa kolme pizzaansa syötäväksi («TSAIJJAIJJAI! Näin pizzasta kuuluu nauttia!»), Pahvi ja P1-ZZ4 kipuavat yläkertaan. Luukku 24 äänitetään myöhemmin.
+
+**Kannutehtävän kuvat valmiit (22.12.):** `julkinen/joulu/kuvat/luukku-23-kannu-3.webp` (449×348), `luukku-23-kannu-5.webp` (600×456), `luukku-23-hana.webp` (493×600), `luukku-23-kulho.webp` (600×469). Kaikki läpinäkyvää taustaa. Kannut ovat tyhjiä ja keskenään samassa mittakaavassa (näytä samalla skaalalla, niin 5 dl:n kannu näkyy isompana). Kannun lasi on läpinäkyvä: piirrä vesi kannukuvan **alle** (z-index alempi), niin lasi ja ääriviivat jäävät veden päälle. Vesialue kuvan mitoista suhteessa (vasen, oikea, ylä = kannu täynnä, ala = pohja): kannu-3 0.16 / 0.72 / 0.21 / 0.86, kannu-5 0.16 / 0.72 / 0.20 / 0.87. Pinnan korkeus lineaarisesti: ala − (dl / tilavuus) × (ala − ylä). Hana kaataa kannuun, kulhoon kaadetaan lopuksi.
 
 ## Odottaa Markon päätöstä
 
