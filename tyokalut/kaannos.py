@@ -179,7 +179,7 @@ def luokittele(data):
 
 # ------------------------------------------------------------ kasikirjoitus
 
-VUORO = re.compile(r'\[\[(?:LAPSEN VUORO|VARAPOLKU)\s*:?.*?\]\]', re.S)
+VUORO = re.compile(r'\[\[(?:LAPSEN VUORO)\s*:?.*?\]\]', re.S)
 MERKINTA = re.compile(r'\[\[[A-ZÄÖ ]+\]\]')
 OHJAUSRIVI = re.compile(r'^(#\s+OSA\s+.*|\*Tunnetila:.*\*)\s*$', re.M)
 PAIVA = re.compile(r'^##\s+(\d+)\.\s*joulukuuta\s*[–—-]\s*(.+?)\s*$', re.M)

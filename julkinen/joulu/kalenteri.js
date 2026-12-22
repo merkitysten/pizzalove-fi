@@ -522,6 +522,10 @@ function paivitaLyhty() {
   var valo = n === 0 ? 0 : Math.min(1, 0.4 + 0.6 * (n - 1) / 23);
   var ennen = parseFloat(lyhty.style.getPropertyValue('--valo') || '0');
   lyhty.style.setProperty('--valo', String(valo));
+  /* P146: luukussa 24 Basson lyhty sammuu, koska valo on nyt kuusessa. */
+  var sammunut = tila.koetut.indexOf(24) >= 0;
+  lyhty.classList.toggle('lyhty--sammunut', sammunut);
+  if (sammunut) return;
   if (valo > ennen + 0.001) {
     lyhty.classList.add('lyhty--valahtaa');
     setTimeout(function () { lyhty.classList.remove('lyhty--valahtaa'); }, 900);
@@ -542,7 +546,7 @@ function piirraTilarivi() {
 }
 
 /* ---------------------------------------------------------- arkki */
-var nyky = null;   // { luukku, kohta, varapolkuTehty }
+var nyky = null;   // { luukku, kohta }
 
 /* ⚠️ ÄÄNIKYTKIN NÄKYY VAIN SILLÄ LUUKULLA, JOLLA ON ÄÄNITYS.
    📐 Mitattu 1.12.2026 luukulla 5: nappi oli joka luukussa, ja sen
@@ -566,7 +570,7 @@ function avaaLuukku(paiva) {
   // P12: joka avauksesta. Ehto `jos ei ole vielä avattu` olisi laitteen
   // muistin lukemista mittausta varten.
   laske('luukku-' + nro(paiva));
-  nyky = { luukku: l, kohta: 0, varapolkuTehty: false };
+  nyky = { luukku: l, kohta: 0 };
   sisus.innerHTML = '';
   kertojaKatkaise(true);
   ruudutLopeta();
@@ -794,37 +798,6 @@ function jatka() {
   var l = nyky.luukku;
   while (nyky.kohta < l.osat.length) {
     var o = l.osat[nyky.kohta];
-
-    // Luukku 24: jos lapsen toivetta ei ole muistissa, Basso kysyy sen
-    // nyt — ennen viimeistä tarinaosaa, jossa toive mainitaan.
-    if (o.laji === 'tarina' && l.varapolku && !nyky.varapolkuTehty
-        && nyky.kohta === l.osat.length - 1
-        && (!tila.toive || !tila.toive.length)) {
-      nyky.varapolkuTehty = true;
-      /* 🔴 LUUKKU 24 EI SAA VIEDA ETEENPAIN TASSA (9.12.2026). Lapsen
-         painallus nostaa lipun `ruudut.lapsiPainoi`, ja ilman tata rivia
-         «Hetkinen» synnyttaa Jatko-osion JA vie lapsen sinne — mutta
-         toivepizza lisataan heti perään Tehtava-osioon, jonka han juuri
-         jatti. Tehtava jaisi edelliseen ruutuun ilman nappia takaisin.
-         ⚠️ Saanto on yleinen eika luukun 24 erikoisuus: painalluksen
-         palkinto ei ole seuraava ruutu silloin, kun luukku on juuri
-         kysymassa lapselta viela yhta asiaa. Siksi lippu lasketaan ENNEN
-         kuin «Hetkinen» kirjoitetaan.
-         📐 Mitattu: tama yksi luukku kantoi kolmea P72-mutaatiota
-         (`pyyhkaisy vaihtaa osiota`, `osion aanet alkavat heti`,
-         `«Jatka» ei siirry osion peraan`) — se on ainoa luukku jossa
-         lapsi jaa Tehtava-osioon Jatko-osion jo auettua. */
-      if (ruudut) ruudut.lapsiPainoi = false;
-      lisaaTarina('<p>– Hetkinen. Me emme ole vielä kysyneet sinulta!</p>');
-      // ⚠️ Askel taaksepäin, koska `vuoroValmis` kasvattaa kohtaa yhdellä.
-      // Ilman tätä viimeinen tarinaosa — se, jossa lapsen oma toivepizza
-      // on reen pohjalla — jäisi kokonaan näyttämättä. Juuri se osa on
-      // koko 24 päivän tarinan loppu.
-      nyky.kohta--;
-      lisaaVuoro({ laji: 'vuoro', tehtava: 'toivepizza',
-                   ohje: 'Valitse toivepizzasi.' });
-      return;
-    }
 
     if (o.laji === 'tarina') {
       var lupaus = lisaaTarina(o.html);
@@ -1983,9 +1956,7 @@ function soitaPala(jarjestys) {
 
 function lisaaTarina(html) {
   /* ⚠️ PERÄKKÄISET TARINAOSAT JÄÄVÄT SAMAAN RUUTUUN, vuoron jälkeinen saa
-     oman. Ehto luetaan uusimman ruudun SISÄLLÖSTÄ eikä `nyky.kohta`sta:
-     luukun 24 varapolku siirtää kohtaa taaksepäin, eikä ruutujako saa
-     riippua siitä laskurista. */
+     oman. */
   /* ⚠️ OSIO LASKETAAN DATASTA, EI DOMISTA (P72). Tassa luki «jos uusimman
      ruudun sisalto on vuoro tai koukku, tee uusi ruutu», ja se tuotti
      luukulle 2 viisi ruutua. Nyt osio on `tarinanOsio`n paatos, joten
@@ -2393,9 +2364,13 @@ function jatkaVuorosta() {
   // kaksi vuoroa, ja kuva kuuluu jälkimmäiseen (pahvinpala nostetaan).
   // Automaattinen näyttö ensimmäisen jälkeen paljastaisi jäljet ennen
   // kuin lapsi on ehtinyt ennustaa.
-  var vuoroaJaljella = nyky.luukku.osat.slice(nyky.kohta)
-    .some(function (x) { return x.laji === 'vuoro'; });
-  if (vuoroaJaljella) { jatka(); return; }
+  /* P146: vuoro voi kantaa kuvan myös itse (`jalkeenKuva`). Luukussa 24
+     kuva kuuluu todisteiden jälkeen, ennen lahjan avaamista. */
+  var omistaa = nyky.luukku.osat.some(function (x) { return x.jalkeenKuva; })
+    ? !!nyky.luukku.osat[nyky.kohta - 1].jalkeenKuva
+    : !nyky.luukku.osat.slice(nyky.kohta)
+        .some(function (x) { return x.laji === 'vuoro'; });
+  if (!omistaa) { jatka(); return; }
   naytaJalkeen(jatka);
 }
 
@@ -3340,7 +3315,7 @@ function koeAjo() {
         'keskellä virkettä toive ei ole pienellä: '
         + korvaaPaikkamerkit('<p>Siinä oli {TOIVEPIZZA}.</p>'));
   // Ja paikkamerkki on yha siella, missa lapsen toive luvataan nayttaa.
-  [[1, 'luukku 2'], [23, 'luukku 24']].forEach(function (p) {
+  [[1, 'luukku 2']].forEach(function (p) {
     var osa = T.luukut[p[0]].osat.filter(function (o) {
       return o.laji === 'tarina' && o.html.indexOf('{TOIVEPIZZA}') >= 0; })[0];
     vaite(!!osa, p[1] + ': {TOIVEPIZZA}-paikkamerkki on kadonnut tarinasta');
@@ -3965,27 +3940,29 @@ function koeAjo() {
   tila.kympit = [];
   kavele(1, function () { varapolkuKoe(lopeta); });
 
-  /* ⚠️ LUUKKU 24 ILMAN TALLENNETTUA TOIVETTA. Basso kysyy toiveen vasta
-     siinä, ja sen jälkeen on vielä tultava se osa, jossa toive on reen
-     pohjalla. Ilman tätä väitettä lapsi voisi valita toiveensa ja saada
-     vastaukseksi pelkän «Sulje luukku» — mitattu 29.11.2026. */
+  /* ⚠️ LUUKKU 24 ILMAN TALLENNETTUA TOIVETTA (P146). Avatussa paketissa on
+     tyhjä pohja, ja lapsi täyttää sen itse. Tarinan loppu tulee sen jälkeen
+     samoin kuin muillakin. */
   function varapolkuKoe(lopuksi) {
     tila.toive = null;
     tila.koetut = tila.koetut.filter(function (p) { return p !== 24; });
     par.get = function (k) { return k === 'kaikki' ? '1' : haku.call(par, k); };
     avaaLuukku(24);
     par.get = haku;
+    lahjaValitsinMitattu = false;
     toimi(24, 0, function () {
       var teksti = sisus.innerText || '';
-      vaite(teksti.indexOf('Hetkinen. Me emme ole vielä kysyneet') >= 0,
-            'luukku 24: varapolku ei kysy toivetta, vaikka tallennusta ei ole');
-      vaite(teksti.indexOf('lyhdyn kantaja') >= 0,
-            'luukku 24: viimeinen tarinaosa jäi näyttämättä varapolun jälkeen');
-      vaite(tila.toive && tila.toive.length > 0, 'luukku 24: varapolun toive ei tallentunut');
+      vaite(lahjaValitsinMitattu,
+            'luukku 24: paketti ei anna valita täytteitä, vaikka toivetta ei ole (P146)');
+      vaite(teksti.indexOf('Oikein hyvää joulua!') >= 0,
+            'luukku 24: tarinan loppu jäi näyttämättä, kun toive valittiin vasta paketissa');
+      vaite(tila.toive && tila.toive.length > 0, 'luukku 24: paketissa valittu toive ei tallentunut');
       if (tila.toive && tila.toive.length) {
-        vaite(teksti.indexOf(luettelo(tila.toive)) >= 0,
-              'luukku 24: lapsen oma toive ei näy lopussa (' + luettelo(tila.toive) + ')');
+        vaite(teksti.indexOf('Pizza, jossa on ' + luettelo(tila.toive) + '.') >= 0,
+              'luukku 24: lapsen oma toive ei näy paketin vieressä (' + luettelo(tila.toive) + ')');
       }
+      vaite(!sisus.querySelector('.lahja__valitsin'),
+            'luukku 24: täytevalitsin jäi näkyviin valinnan jälkeen');
       vaite(teksti.indexOf('{') < 0, 'luukku 24: paikkamerkki jäi näkyviin');
       if (arkki.open) arkki.close();
       lopuksi();
@@ -4106,13 +4083,12 @@ function koeAjo() {
     vaite(jatkaMitattu, 'muutoshetken «Jatka»-napin paikkaa ei mitattu kertaakaan');
     /* ⚠️ VAIN RUUTUTILASSA: vieritettavassa nakymassa osioita ei ole,
        eika puuttuvaa nappia voi vaatia. */
+    if (ruudut) vaite(osioPorttiMitattu && tehtPyyhkaisyMitattu,
+          'karusellin sääntöjä ei mitattu kertaakaan (P72)');
     if (ruudut) vaite(osioJatkaMitattu,
           'osion «Jatka»-nappia ei mitattu kertaakaan (P72 kohta 4)');
     if (ruudut) vaite(kertojaLahdeMitattu,
           'kertojan lahdetta ei mitattu kertaakaan (P72: soitaNykyinen)');
-    if (ruudut) vaite(luukku24NappiMitattu,
-          'luukun 24 Tehtava-osion «Jatka»-nappia ei mitattu kertaakaan — '
-          + 'juuri se nappi on ero umpikujan ja toivepizzan valilla');
     if (ruudut) vaite(yksiNappiMitattu,
           'Tehtava-osion «Jatka»-napin puuttumista ei mitattu kertaakaan — '
           + 'syntyiko Jatko-osio lainkaan? (yksi nappi, 9.12.2026)');
@@ -4179,7 +4155,10 @@ function koeAjo() {
     }
     vaite(lukkoMitattu, 'luukun 4 kassakaapin lukkoa ei mitattu kertaakaan');
     vaite(valintaMitattu, 'valinnan jatkonappia ei mitattu kertaakaan');
-    vaite(rekiMitattu, 'luukun 24 reen pizzoja ei laskettu kertaakaan');
+    /* P146: `reki` väistyi luukusta 24 ja odottaa luukkua. */
+    vaite(!kalenterissa('reki') || rekiMitattu, 'reen pizzoja ei laskettu kertaakaan');
+    vaite(kalenterissa('reki') || !!window.TEHTAVAT.reki,
+          'reki-tehtävä hävisi sekä kalenterista että koodista');
     /* ⚠️ `tilaukset` VAISTYI LUUKUSTA 20 (P114): samanarvoisuus on jo
        luukuissa 10 ja 11, ja `parit` tuli tilalle. Sama kaannetty vartija
        kuin parilla oli — ks. `kalenterissa`. */
@@ -4317,8 +4296,8 @@ function koeAjo() {
        kannua. Vartija KÄÄNNETTIIN eikä poistettu, kuten hyllyillä (P135). */
     vaite(!kalenterissa('todisteet') || todisteMitattu,
           'todisteita ei mitattu kertaakaan, vaikka ne ovat kalenterissa');
-    vaite(kalenterissa('todisteet') || !!window.TEHTAVAT.todisteet,
-          'todisteet-tehtävä hävisi sekä kalenterista että koodista');
+    vaite(!kalenterissa('lahja') || lahjaMitattu,
+          'lahjaa ei mitattu kertaakaan, vaikka se on kalenterissa (P146)');
     vaite(!kalenterissa('kannut') || kannutMitattu,
           'luukun 23 kannuja ei mitattu kertaakaan');
     vaite(valokuvaMitattu, 'luukun 14 valokuvia ei mitattu kertaakaan');
@@ -4765,9 +4744,22 @@ function koeAjo() {
         vaite(!!kortti, 'luukku 24: jouluaaton loppukorttia ei tullut');
         vaite(!!kortti && kortti.querySelectorAll('a').length >= 2,
               'luukku 24: loppukortista puuttuvat linkit');
+        vaite(!!sisus.querySelector('.vuoro--tehty .lahja .lahja__pizza .pohja__tayte'),
+              'luukku 24: avattu lahja pizzoineen katosi kuittauksessa (P77, P146)');
+        vaite(NorsuAani.koukunAani(24) === 'luukku-24-loppu',
+              'luukku 24: lopetuksen ääni on ' + NorsuAani.koukunAani(24) + ' (P146)');
+        /* P146: lyhty sammuu luukussa 24. Siirtymä pois mittauksen ajaksi. */
+        var l24 = lyhty.querySelector('.lyhty__kuva--palava'), l24h = lyhty.querySelector('.lyhty__hehku');
+        l24.style.transition = l24h.style.transition = 'none';
+        vaite(parseFloat(getComputedStyle(l24).opacity) === 0
+              && parseFloat(getComputedStyle(l24h).opacity) === 0,
+              'luukku 24: yläpalkin lyhty palaa yhä, vaikka se sammui tarinassa (P146)');
+        l24.style.transition = l24h.style.transition = '';
       } else {
         vaite(!sisus.querySelector('.loppukortti'),
               'luukku ' + paiva + ': loppukortti tuli ennen jouluaattoa');
+        vaite(!lyhty.classList.contains('lyhty--sammunut'),
+              'luukku ' + paiva + ': lyhty sammui ennen luukkua 24 (P146)');
       }
       /* ⚠️ HAHMON VASTAUS EI SAA KADOTA. Tiivistys pyyhki paneelin, ja Poksin
          repliikki lapsen omaan valintaan hävisi sen mukana (luukut 2, 3, 5, 6). */
@@ -5166,9 +5158,9 @@ function koeAjo() {
   var lyhtyMitattu = false;
   var lisaMitattu = false;
   var jatkaMitattu = false;
+  var osioPorttiMitattu = false, tehtPyyhkaisyMitattu = false;   // P72, 23.12.2026
   var osioJatkaMitattu = false;   // P72: osion oma «Jatka» (ei muutoshetken)
   var yksiNappiMitattu = false;   // 9.12.2026: Tehtava-osiossa EI omaa «Jatka»a
-  var luukku24NappiMitattu = false; // ...paitsi luukussa 24, jossa se ON pakko
   var palkkiKehysMitattu = false; // 9.12.2026: palkki karusellin kehyksessa
   var jatkoKuvaMitattu = false;  // P89 kohta 5
   var alapehmusteMitattu = false;  // P90 A.7
@@ -5209,6 +5201,15 @@ function koeAjo() {
   var viivatMitattu = false;
 
   /* Käyttääkö jokin luukku tätä tehtävälajia juuri nyt? */
+  /* Mitä sanajonoja teko soittaisi? Päätön selain ei soita mitään. */
+  function koeJono(teko) {
+    var nimet = [], aOli = tila.aani, jOli = NorsuAani.jono;
+    tila.aani = true;
+    NorsuAani.jono = function (ns) { nimet = nimet.concat(ns || []); return Promise.resolve(true); };
+    try { teko(); }
+    finally { NorsuAani.jono = jOli; tila.aani = aOli; }
+    return nimet;
+  }
   function kalenterissa(laji) {
     return ((window.TARINA && window.TARINA.luukut) || []).some(function (l) {
       return ((l && l.osat) || []).some(function (x) {
@@ -5248,6 +5249,7 @@ function koeAjo() {
   var sydanMitattu = false;
   var hyllyMitattu = false;
   var todisteMitattu = false;
+  var lahjaMitattu = false, lahjaValitsinMitattu = false;   // P146
   var valokuvaMitattu = false;
   var reseptiMitattu = false;
   var paristotMitattu = false;
@@ -5702,7 +5704,10 @@ function koeAjo() {
          «Viimeinenkin pala syttyi». */
       22: '.kulta__sydan',  // lapsen kultaama sydän
       /* P146: luukun 23 tuotos on kulho, jossa on lapsen mittaama vesi. */
-      23: '.kannut__kulho--valmis'
+      23: '.kannut__kulho--valmis',
+      /* P146: luukussa 24 on kaksi tuotosta, ratkaistut kysymykset ja
+         avattu paketti pizzoineen. */
+      24: '.todisteet__kysymykset, .lahja .lahja__pizza'
     };
     if (P77_TULOS[paiva]) {
       var k7 = sisus.querySelector('.vuoro--tehty:not([data-koe-p77])');
@@ -5816,25 +5821,7 @@ function koeAjo() {
     var teht = ruudut.osiot.tehtava;
     if (teht && ruudut.auki > ruudut.lista.indexOf(teht)) {
       var onJatka = !!(teht.jatka || teht.el.querySelector('.ruutu__jatka'));
-      /* ⚠️ LUUKKU 24 ON POIKKEUS, JA POIKKEUS ON SE JOTA TASSA ENITEN
-         VARTIOIDAAN. Basso kysyy toivepizzan vasta kun Jatko-osio on jo
-         syntynyt, joten lapsi JAA Tehtava-osioon ja tarvitsee sielta napin
-         eteenpain. 🔴 Tein 9.12.2026 juuri sen virheen etta vein hanet
-         Jatko-ruutuun ja toivepizza ilmestyi ruutuun jonka han oli jattanyt:
-         umpikuja, jota kukaan ei olisi nahnyt ennen jouluaattoa.
-         ⛔ Ala «yksinkertaista» tata yhdeksi vaitteeksi: silloin joko
-         luukku 24 on umpikuja tai 23 muuta luukkua saa kaksi Jatkaa. */
-      /* ⚠️ VASTA KUN TOIVEPIZZA ON LISATTY. Ennen sita luukku 24 on kuin
-         mika tahansa luukku, ja ennen tata rajausta vaite huusi siita
-         hetkesta jolloin nappia ei VIELA ollut. `varapolkuTehty` asetetaan
-         samassa kohdassa jossa toivepizza lisataan Tehtava-osioon. */
-      if (nyky.luukku.varapolku && nyky.varapolkuTehty) {
-        luukku24NappiMitattu = true;
-        vaite(onJatka,
-              'luukku ' + paiva + ': Tehtava-osiossa ei ole «Jatka»-nappia, '
-              + 'vaikka Basso kysyy taalla viela toivepizzan — lapsi jaa '
-              + 'umpikujaan osioon jossa ei ole mitaan tekemista');
-      } else if (!nyky.luukku.varapolku) {
+      {
         yksiNappiMitattu = true;
         vaite(!onJatka,
               'luukku ' + paiva + ': Tehtava-osiossa on oma «Jatka»-nappi, '
@@ -6023,6 +6010,52 @@ function koeAjo() {
       });
   }
 
+  /* ⚠️ KOLME KARUSELLIN SÄÄNTÖÄ SUORAAN (P72, 23.12.2026). Ne mittasi
+     aiemmin vain luukun 24 vanha varapolku, jossa lapsi jäi Tehtävä-osioon
+     Jatkon jo auettua. P146 poisti sen reitin, ja 📐 kolme mutaatiota jäi
+     huomaamatta. Säännöt eivät kuulu mihinkään luukkuun, joten ne mitataan
+     oikeilla funktioilla kerran. */
+  function karusellinSaannot(paiva) {
+    if (!ruudut) return false;
+    var osio = ruudut.lista[ruudut.nyt];
+    if (osio && osio.nimi === 'alku' && osio.jatka && ruudut.osiot.tehtava
+        && !osioPorttiMitattu) {
+      osioPorttiMitattu = true;
+      /* Toisen osion ääni jää jonoon, eikä soi lapsen osion päällä. */
+      var teht = ruudut.osiot.tehtava, soi = false, soitettuOli = teht.soitettu;
+      var spy = function () { soi = true; return Promise.resolve(); };
+      osioAani('tehtava', spy);
+      vaite(!soi && teht.aanet.indexOf(spy) >= 0,
+            'luukku ' + paiva + ': Tehtävä-osion ääni alkoi jo Alku-osiossa (P72 kohta 5)');
+      teht.aanet = teht.aanet.filter(function (f) { return f !== spy; });
+      teht.soitettu = soitettuOli;
+      /* Osioon tullut lisäsisältö ei jää «Jatka»-napin alle. */
+      var kohdeOli = ruudut.kohde, sailio = osio.jatka.parentNode;
+      ruutuOsio('alku');
+      var lisa = document.createElement('div');
+      sailio.appendChild(lisa);
+      ruudut.kohde = kohdeOli;
+      setTimeout(function () {
+        vaite(sailio.lastElementChild === osio.jatka,
+              'luukku ' + paiva + ': «Jatka» jäi lisätyn sisällön yläpuolelle (P72 kohta 4)');
+        if (lisa.parentNode) lisa.parentNode.removeChild(lisa);
+      }, 30);
+      return true;
+    }
+    if (osio && osio.nimi === 'tehtava' && ruudut.nyt > 0 && !tehtPyyhkaisyMitattu) {
+      tehtPyyhkaisyMitattu = true;
+      /* Veto oikealle veisi muissa osioissa edelliseen. */
+      var nytOli = ruudut.nyt, rata = arkki.querySelector('.rata');
+      [['pointerdown', 100], ['pointermove', 220], ['pointerup', 280]].forEach(function (x) {
+        rata.dispatchEvent(new PointerEvent(x[0], { clientX: x[1], clientY: 200, bubbles: true,
+          cancelable: true, pointerId: 9, pointerType: 'touch', isPrimary: true }));
+      });
+      vaite(ruudut.nyt === nytOli,
+            'luukku ' + paiva + ': pyyhkäisy vaihtoi osiota tehtäväruudussa (P72 kohta 4)');
+    }
+    return false;
+  }
+
   function toimi(paiva, askel, valmis) {
     /* ⚠️ PYSAHDYS ENNEN KOETTUA: `koettu` paastaa luukun lapi heti, joten
        taman jalkeen ei olisi mitaan nakyvissa. Ja `valmis`ia EI kutsuta —
@@ -6046,6 +6079,11 @@ function koeAjo() {
        yhtaan mittausta. Vaite joka ei mittaudu nayttaa tasan samalta kuin
        vaite joka pitaa. */
     ruututilanRunko(paiva);
+    if (!koettu(paiva) && karusellinSaannot(paiva)) {
+      /* Koe-elementti pois ennen kuin muut väitteet lukevat osion. */
+      setTimeout(function () { toimi(paiva, askel, valmis); }, 80);
+      return;
+    }
     ruututekstiIlmanViivaa(paiva);
     if (koettu(paiva) || askel > 60) { setTimeout(valmis, 120); return; }
     /* Luukun 7 loppu mitataan ENNEN ketjua: «Jatka» voittaa sen ketjussa
@@ -9113,56 +9151,182 @@ function koeAjo() {
       }
       else { tehty = true; }           // odotetaan vuoron valmistumista
     }
-    else if (sisus.querySelector('.todiste')) {
-      /* Todisteet: ei oikeaa vastausta, joten ei yhtään kieltäytymistä.
-         ⚠️ ODOTTAA LUUKKUA 24 (P146): luukku 23 on nyt kaksi kannua. */
-      var kortit23 = uudet('.todisteet__pakka .todiste');
-      var lokerot23 = Array.prototype.slice.call(sisus.querySelectorAll('.todisteet__lokero'));
-      var valinnat23 = sisus.querySelector('.todisteet__valinnat');
-      var vaihe23 = nyky.todisteVaihe || 0;
-
-      if (vaihe23 === 0) {
+    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .todiste')) {
+      /* P146: luukun 24 todistekortit. ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN
+         eikä luettu datasta. Rajaus tekemättömään vuoroon: ratkaisu jää
+         kuittaukseen, ja lahja tulee vasta sen jälkeen. */
+      var k24 = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+      var k24Vaihe = nyky.todisteVaihe || 0;
+      var k24Kortit = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__pakka .todiste'));
+      var k24Lokerot = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__lokero'));
+      var k24Kysym = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__teksti'));
+      var k24Nimet = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__valinnat .valinta'));
+      var k24Rivi = k24.querySelector('.todisteet__valinnat');
+      var k24Pal = function () { return (k24.querySelector('.palaute') || {}).textContent || ''; };
+      var k24Jono = koeJono;
+      var k24Odotus = [
+        ['Basso kysyi sinulta, millaisen pizzan toivot.', 'luukku-02', 0],
+        ['Pahvi seurasi kaukoputkella koko tehdasta ja tiesi, mistä jokainen riiteli.', 'luukku-14', 0],
+        ['Kokkiapina teki pizzoja liukuhihnalla.', 'luukku-18', 1],
+        ['Pahvi toi joulupizzan reseptin.', 'luukku-23', 1],
+        ['Poksi halasi P1-ZZ4:n lämpimäksi.', 'luukku-22', 2],
+        ['Pahvi antoi P1-ZZ4:lle rakkaimman muistonsa.', 'luukku-22', 2]];
+      if (k24Vaihe === 0) {
         todisteMitattu = true;
-        vaite(sisus.querySelectorAll('.todisteet__pakka .todiste').length === 6,
-              'luukku ' + paiva + ': todistekortteja ei ole kuusi');
-        vaite(lokerot23.length === 3,
-              'luukku ' + paiva + ': kysymyksiä ei ole kolme (' + lokerot23.length + ')');
-        vaite(valinnat23 && valinnat23.style.display === 'none',
-              'luukku ' + paiva + ': joulupukkivalinta näkyy ennen kuin kortit on sijoitettu');
         nyky.todisteVaihe = 1;
-        kortit23[0].click();
-        lokerot23[0].click();
-        tehty = true;
-      }
-      else if (vaihe23 === 1) {
-        vaite(lokerot23[0].querySelectorAll('.todiste').length === 1,
-              'luukku ' + paiva + ': kortti ei siirtynyt kysymyksen alle');
-        vaite(valinnat23.style.display === 'none',
-              'luukku ' + paiva + ': valinta näkyy, vaikka kortteja on sijoittamatta');
-        nyky.todisteVaihe = 2;
-        kortit23.forEach(function (k, j) {
-          k.click();
-          lokerot23[j % 3].click();
+        vaite(!nyky.jalkeenNaytetty, 'luukku 24: jälkeen-kuva näkyi ennen todisteita (P146)');
+        vaite(k24Kortit.length === 6 && k24Lokerot.length === 3,
+              'luukku ' + paiva + ': kortteja ' + k24Kortit.length + ' ja kysymyksiä ' + k24Lokerot.length);
+        vaite(k24Kysym.map(function (x) { return x.textContent; }).join('|')
+              === 'Kuka tietää, mitä muut toivovat?|Kuka osaa tehdä joulupizzaa?|Kuka haluaa jakaa?',
+              'luukku ' + paiva + ': kysymykset eivät ole Kannen sanoilla (P146)');
+        vaite(getComputedStyle(k24Rivi).display === 'none',
+              'luukku ' + paiva + ': nimet näkyvät ennen kuin kortit on sijoitettu');
+        if (ruudut && ruudut.osiot && ruudut.osiot.tehtava) {
+          vaite(ruudut.osiot.tehtava.ohjeNimi === 'tehtava-24-1',
+                'luukku ' + paiva + ': ohjeääni on ' + ruudut.osiot.tehtava.ohjeNimi + ' (P146)');
+        }
+        var k24r = k24.getBoundingClientRect();
+        k24Kortit.concat(k24Lokerot, k24Kysym).forEach(function (n) {
+          var r = n.getBoundingClientRect();
+          vaite(r.width >= 44 && r.height >= 44 && r.left >= k24r.left && r.right <= k24r.right,
+                'luukku ' + paiva + ': «' + n.textContent.slice(0, 24) + '» on alle 44 px tai yli reunan');
         });
+        /* Kysymyksen teksti puhuu. */
+        k24Kysym.forEach(function (n, i) {
+          var j = k24Jono(function () { n.click(); });
+          vaite(j.join(',') === 'kysymys-24-' + (i + 1),
+                'luukku ' + paiva + ': kysymyksen ' + (i + 1) + ' ääni on «' + j.join(',') + '» (P146)');
+        });
+        k24Lokerot[0].click();
+        vaite(k24Pal() === 'Napauta ensin korttia.' && !k24Lokerot[0].querySelector('.todiste'),
+              'luukku ' + paiva + ': lokero ilman korttia: «' + k24Pal() + '»');
+        /* Kortti puhuu joka napautuksella ja pysyy valittuna. */
+        k24Kortit.forEach(function (n, i) {
+          vaite(n.textContent === k24Odotus[i][0]
+                && n.querySelector('img').getAttribute('src') === 'kuvat/' + k24Odotus[i][1] + '.webp',
+                'luukku ' + paiva + ': kortti ' + (i + 1) + ' on «' + n.textContent + '» (P146)');
+          var im = n.querySelector('img').getBoundingClientRect(), ke = n.querySelector('.todiste__kehys').getBoundingClientRect();
+          vaite(!im.height || (im.left <= ke.left + 1 && im.right >= ke.right - 1
+                && im.top <= ke.top + 1 && im.bottom >= ke.bottom - 1),
+                'luukku ' + paiva + ': kortin ' + (i + 1) + ' kuvarajaus jättää tyhjän reunan');
+          var j = k24Jono(function () { n.click(); n.click(); });
+          vaite(j.join(',') === 'todiste-24-' + (i + 1) + ',todiste-24-' + (i + 1),
+                'luukku ' + paiva + ': kortin ' + (i + 1) + ' ääni on «' + j.join(',') + '» (P146)');
+          vaite(k24.querySelectorAll('.todiste--valittu').length === 1
+                && n.classList.contains('todiste--valittu'),
+                'luukku ' + paiva + ': napautettu kortti ei ole ainoa valittu');
+        });
+        /* Väärä lokero ei ota korttia, mutta kortti pysyy valittuna. */
+        k24Kortit.forEach(function (n, i) {
+          n.click();
+          [0, 1, 2].forEach(function (l) {
+            if (l === k24Odotus[i][2]) return;
+            k24Lokerot[l].click();
+            vaite(!n.disabled && n.classList.contains('todiste--valittu'),
+                  'luukku ' + paiva + ': kortti ' + (i + 1) + ' kelpasi väärän kysymyksen alle (P146)');
+            vaite(k24Lokerot[l].classList.contains('todisteet--torju')
+                  && !/väärin/i.test(k24Pal()) && k24Pal().length > 3,
+                  'luukku ' + paiva + ': väärä lokero ei vastaa pehmeästi (P91): «' + k24Pal() + '»');
+          });
+        });
+        k24Kortit.forEach(function (n, i) {
+          vaite(getComputedStyle(k24Rivi).display === 'none',
+                'luukku ' + paiva + ': nimet näkyvät, vaikka kortteja on sijoittamatta');
+          n.click();
+          k24Lokerot[k24Odotus[i][2]].click();
+        });
+        vaite(k24Lokerot.every(function (l) { return l.querySelectorAll('.todiste').length === 2; }),
+              'luukku ' + paiva + ': joka kysymyksen alla ei ole kahta korttia (P146)');
         tehty = true;
       }
-      else if (vaihe23 === 2) {
-        vaite(valinnat23.style.display !== 'none',
-              'luukku ' + paiva + ': valinta ei ilmesty, kun kaikki kortit on sijoitettu');
-        var t23 = (sisus.querySelector('.vuoro:not(.vuoro--tehty)') || {}).innerText || '';
-        vaite(t23.toLowerCase().indexOf('väärin') < 0 && t23.toLowerCase().indexOf('oikein') < 0,
-              'luukku ' + paiva + ': tehtävässä ilman oikeaa vastausta arvioidaan: ' + t23);
-        nyky.todisteVaihe = 3;
-        /* Lyhdyn kantaja: lapsi itse. Script sanoo sen olevan valittavissa. */
-        var omaValinta = uudet('.todisteet__valinnat .valinta').filter(function (b) {
-          return b.textContent.indexOf('Lyhdyn') >= 0;
-        })[0];
-        vaite(!!omaValinta,
-              'luukku ' + paiva + ': lyhdyn kantajaa ei voi valita');
-        (omaValinta || uudet('.todisteet__valinnat .valinta')[0]).click();
+      else if (k24Vaihe === 1) {
+        nyky.todisteVaihe = 2;
+        vaite(getComputedStyle(k24Rivi).display !== 'none',
+              'luukku ' + paiva + ': nimet eivät tule, kun kaikki kortit on sijoitettu');
+        vaite(k24Nimet.map(function (n) { return n.textContent; }).join(',')
+              === 'Basso,Poksi,kokkiapina,Pahvi,sinä',
+              'luukku ' + paiva + ': vaihtoehdot ovat ' + k24Nimet.length + ' (P146)');
+        k24Nimet.forEach(function (n) {
+          if (n.textContent === 'Pahvi') return;
+          var j = k24Jono(function () { n.click(); });
+          vaite(j.join(',') === 'tehtava-24-vaara'
+                && k24Pal() === 'Hän sopii yhteen kysymykseen. Kuka sopii kaikkiin kolmeen?',
+                'luukku ' + paiva + ': «' + n.textContent + '»: ääni «' + j.join(',') + '», teksti «' + k24Pal() + '» (P146)');
+          vaite(!n.disabled && !k24.querySelector('.nappi--lopeta'),
+                'luukku ' + paiva + ': «' + n.textContent + '» kelpasi joulupukiksi (P146)');
+        });
+        k24Nimet[3].click();
+        var k24Lopeta = k24.querySelector('.nappi--lopeta');
+        vaite(!!k24Lopeta && k24Nimet[3].classList.contains('valinta--valittu'),
+              'luukku ' + paiva + ': Pahvi ei kelpaa joulupukiksi (P146)');
+        vaite(!k24.querySelector('.sailyta button:not([disabled])'),
+              'luukku ' + paiva + ': ratkaisuun jäi toimivia nappeja');
+        vaite(!k24.classList.contains('vuoro--tehty'), 'luukku ' + paiva + ': tarina jatkui ilman lasta (P57)');
+        if (k24Lopeta) k24Lopeta.click();
         tehty = true;
       }
       else { tehty = true; }
+    }
+    else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .lahja')
+             && !sisus.querySelector('.lahja__valitsin')) {
+      /* P146: joulupukin lahja. Toiveen kanssa paketti avautuu valmiina;
+         ilman sitä täytteet valitsee `toivepizza`n oma haara. */
+      var g24 = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
+      var g24Paketti = g24.querySelector('.lahja__paketti');
+      var g24Kuva = function () { return g24Paketti.querySelector('img').getAttribute('src'); };
+      if (!nyky.lahjaVaihe) {
+        nyky.lahjaVaihe = 1;
+        lahjaMitattu = true;
+        vaite(nyky.jalkeenNaytetty, 'luukku 24: jälkeen-kuva ei näkynyt ennen lahjaa (P146)');
+        var g24Oli = tila.toive, g24Jono = koeJono(function () {
+          [1, 2, 3, 4].forEach(function (n) {
+            vaite(g24Kuva() === 'kuvat/luukku-24-lahja-' + n + '.webp',
+                  'luukku ' + paiva + ': ' + (n - 1) + ' napautuksen jälkeen paketti on ' + g24Kuva() + ' (P146)');
+            vaite(!!g24.querySelector('.lahja__pizza') === (n === 4),
+                  'luukku ' + paiva + ': pizza näkyy väärällä napautuksella (' + (n - 1) + ', P146)');
+            if (n < 4) g24Paketti.click();
+          });
+        });
+        var g24Pizza = g24.querySelector('.lahja__pizza').getBoundingClientRect();
+        var g24r = g24Paketti.getBoundingClientRect();
+        vaite(g24Pizza.width > 100 && g24Pizza.left >= g24r.left && g24Pizza.right <= g24r.right
+              && g24Pizza.top >= g24r.top && g24Pizza.bottom <= g24r.bottom,
+              'luukku ' + paiva + ': pizza ei ole paketin päällä (P146)');
+        if (g24Oli) {
+          vaite(!g24.querySelector('.lahja__valitsin'),
+                'luukku ' + paiva + ': täytteitä kysytään, vaikka toive on muistissa (P146)');
+          vaite(g24Jono.join(',') === ['lahja-24-1'].concat(JOULUJAETTU.taytteidenAanet(g24Oli),
+                                                          ['lahja-24-2']).join(','),
+                'luukku ' + paiva + ': lahjan ääni on «' + g24Jono.join(',') + '» (P146)');
+          vaite(g24.querySelectorAll('.lahja__pizza .pohja__tayte').length >= g24Oli.length,
+                'luukku ' + paiva + ': toiveen täytteet eivät ole pizzassa (P146)');
+          vaite((g24.querySelector('.palaute').textContent || '') === 'Pizza, jossa on ' + luettelo(g24Oli)
+                + '. Juuri sitä sinä toivoit jo joulukuun toisena päivänä.',
+                'luukku ' + paiva + ': lahjan teksti on «' + g24.querySelector('.palaute').textContent + '»');
+          vaite(!!g24.querySelector('.nappi--lopeta') && !g24.classList.contains('vuoro--tehty'),
+                'luukku ' + paiva + ': lahjan jälkeen lapsi ei jatka itse (P57)');
+        } else {
+          lahjaValitsinMitattu = !!g24.querySelector('.lahja__valitsin')
+            && !g24.querySelector('.pohja__tayte') && !g24Jono.length;
+        }
+        /* PELKKÄ POHJA ON TOIVE: tyhjä lista ei saa avata valitsinta. */
+        var g24Koe = document.createElement('div'), g24Nimet = [];
+        TEHTAVAT.lahja(g24Koe, { kuvat: ['luukku-24-lahja-1.webp'], sanat: {}, vastaukset: { avattu: '{TOIVE}' } },
+          nyky.luukku, function () {}, { taytteet: T.taytteet, toive: function () { return []; },
+            soitaSanat: function (n) { g24Nimet = n; } });
+        [1, 2, 3].forEach(function () { g24Koe.querySelector('.lahja__paketti').click(); });
+        vaite(!g24Koe.querySelector('.lahja__valitsin')
+              && g24Nimet.join(',') === 'lahja-24-1,taytteet/pelkka-pohja,lahja-24-2',
+              'luukku ' + paiva + ': pelkkä pohja ei kelpaa toiveeksi (' + g24Nimet.join(',') + ')');
+        tehty = true;
+      }
+      else {
+        var g24Lopeta = g24.querySelector('.nappi--lopeta');
+        vaite(!!g24Lopeta, 'luukku ' + paiva + ': avatun lahjan jälkeen ei ole «Jatka tarinaa» -nappia');
+        if (g24Lopeta) g24Lopeta.click();
+        tehty = true;
+      }
     }
     else if (sisus.querySelector('.aikajana__paikka')) {
       /* Luukku 16: jarjesta nelja kuvaa — ja se on koko tehtava.

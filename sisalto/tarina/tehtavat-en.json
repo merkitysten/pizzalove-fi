@@ -1425,59 +1425,119 @@
    "en": ""
   },
   "luukut.24.0.ohje": {
-   "fi": "Valitse luku.",
+   "fi": "Kuuntele jokainen todistekortti ja vie se oikean kysymyksen alle. Katso sitten, kenen nimi löytyy kaikkien kolmen kysymyksen alta. Hän on joulupukki.",
    "en": ""
   },
-  "luukut.24.0.valinnat.0.teksti": {
-   "fi": "5",
+  "luukut.24.0.kortit.0.teksti": {
+   "fi": "Basso kysyi sinulta, millaisen pizzan toivot.",
    "en": ""
   },
-  "luukut.24.0.valinnat.1.teksti": {
-   "fi": "10",
+  "luukut.24.0.kortit.1.teksti": {
+   "fi": "Pahvi seurasi kaukoputkella koko tehdasta ja tiesi, mistä jokainen riiteli.",
    "en": ""
   },
-  "luukut.24.0.valinnat.2.teksti": {
-   "fi": "20",
+  "luukut.24.0.kortit.2.teksti": {
+   "fi": "Kokkiapina teki pizzoja liukuhihnalla.",
    "en": ""
   },
-  "luukut.24.0.valinnat.3.teksti": {
-   "fi": "30",
+  "luukut.24.0.kortit.3.teksti": {
+   "fi": "Pahvi toi joulupizzan reseptin.",
    "en": ""
   },
-  "luukut.24.0.vastaukset.10": {
-   "fi": "– Kaksikymmentä toivetta ja kymmenen pizzaa, Basso laski. – Kymmenen puuttuu.",
+  "luukut.24.0.kortit.4.teksti": {
+   "fi": "Poksi halasi P1-ZZ4:n lämpimäksi.",
    "en": ""
   },
-  "luukut.24.0.vastaukset.muu": {
-   "fi": "– Kaksikymmentä miinus kymmenen, Basso laski ääneen. – Kymmenen puuttuu.",
+  "luukut.24.0.kortit.5.teksti": {
+   "fi": "Pahvi antoi P1-ZZ4:lle rakkaimman muistonsa.",
+   "en": ""
+  },
+  "luukut.24.0.vaihtoehdot.0.teksti": {
+   "fi": "Basso",
+   "en": ""
+  },
+  "luukut.24.0.vaihtoehdot.1.teksti": {
+   "fi": "Poksi",
+   "en": ""
+  },
+  "luukut.24.0.vaihtoehdot.2.teksti": {
+   "fi": "kokkiapina",
+   "en": ""
+  },
+  "luukut.24.0.vaihtoehdot.3.teksti": {
+   "fi": "Pahvi",
+   "en": ""
+  },
+  "luukut.24.0.vaihtoehdot.4.teksti": {
+   "fi": "sinä",
+   "en": ""
+  },
+  "luukut.24.0.sanat.lokero": {
+   "fi": "Kysymys {N}: aseta kortti tähän",
+   "en": ""
+  },
+  "luukut.24.0.sanat.jatka": {
+   "fi": "Jatka tarinaa",
+   "en": ""
+  },
+  "luukut.24.0.vastaukset.alku": {
+   "fi": "Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.",
+   "en": ""
+  },
+  "luukut.24.0.vastaukset.korttiValittu": {
+   "fi": "Napauta nyt paikkaa kysymyksen alla.",
+   "en": ""
+  },
+  "luukut.24.0.vastaukset.valitseEnsin": {
+   "fi": "Napauta ensin korttia.",
+   "en": ""
+  },
+  "luukut.24.0.vastaukset.toinenKysymys": {
+   "fi": "Kortti kuuluu toisen kysymyksen alle.",
+   "en": ""
+  },
+  "luukut.24.0.vastaukset.kesken": {
+   "fi": "Napauta seuraavaa korttia.",
+   "en": ""
+  },
+  "luukut.24.0.vastaukset.kaikkiSijoitettu": {
+   "fi": "Kuka sopii kaikkiin kolmeen?",
+   "en": ""
+  },
+  "luukut.24.0.vastaukset.vaara": {
+   "fi": "Hän sopii yhteen kysymykseen. Kuka sopii kaikkiin kolmeen?",
    "en": ""
   },
   "luukut.24.0.kuittaus": {
-   "fi": "Laskit, montako pizzaa puuttuu.",
+   "fi": "Selvitit, kuka on joulupukki.",
    "en": ""
   },
   "luukut.24.0.kuittausApu": {
-   "fi": "Basso laski puuttuvat itse.",
+   "fi": "Kansi selvitti, kuka on joulupukki.",
    "en": ""
   },
   "luukut.24.1.ohje": {
-   "fi": "Ennusta ensin, laske sitten.",
+   "fi": "Napauta lahjaa.",
    "en": ""
   },
-  "luukut.24.1.vastaukset.9": {
-   "fi": "Ennustit yhdeksän. Laskit pizzat yksi kerrallaan.",
+  "luukut.24.1.sanat.paketti": {
+   "fi": "Lahjapaketti: napauta ja avaa",
    "en": ""
   },
-  "luukut.24.1.vastaukset.muu": {
-   "fi": "Laskit pizzat yksi kerrallaan.",
+  "luukut.24.1.sanat.jatka": {
+   "fi": "Jatka tarinaa",
+   "en": ""
+  },
+  "luukut.24.1.vastaukset.avattu": {
+   "fi": "Pizza, jossa on {TOIVE}. Juuri sitä sinä toivoit jo joulukuun toisena päivänä.",
    "en": ""
   },
   "luukut.24.1.kuittaus": {
-   "fi": "Laskit reen pizzat.",
+   "fi": "Avasit lahjasi.",
    "en": ""
   },
   "luukut.24.1.kuittausApu": {
-   "fi": "Poksi laski pizzat.",
+   "fi": "Basso auttoi avaamaan lahjasi.",
    "en": ""
   }
  }

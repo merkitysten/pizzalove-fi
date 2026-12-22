@@ -695,6 +695,13 @@ KULTASYDAN_AANET = ['tehtava-22-1', 'tehtava-22-k1', 'tehtava-22-k2',
 #    nauhalta 00105 (22.12.2026, kalenterikansion `aanet/tee_jaot23.py`).
 KANNUT_AANET = ['tehtava-23-1', 'tehtava-23-vaara1']
 
+# 🎤 LUUKUN 24 TEHTAVAAANET (P146): nauhat 00106 ja 00108 (23.12.2026,
+#    `aanet/tee_jaot24.py`). `luukku-24-loppu` on lopetus koukun paikalla.
+LUUKKU24_AANET = (['tehtava-24-1', 'tehtava-24-vaara', 'lahja-24-1', 'lahja-24-2',
+                   'luukku-24-a', 'luukku-24-b', 'luukku-24-c', 'luukku-24-loppu']
+                  + ['kysymys-24-%d' % n for n in range(1, 4)]
+                  + ['todiste-24-%d' % n for n in range(1, 7)])
+
 
 # ⚠️ AVATTU LUUKKU ILMAN KERTOJAN AANTA ON HILJAINEN PUUTE, JA SE LOYTYI
 #    VASTA KIERTOTIETA (12.12.2026). Luukulta 13 puuttui `luukku-13-a`,
@@ -791,12 +798,6 @@ KUVAT_KAYTTAMATTA = {
     # eivat ole enaa kaytossa luukussa 12.»
     'luukku-12-runko.webp': 'P96: korvattu venttiilin kolmella omalla kuvalla',
     'luukku-12-vipu.webp': 'P96: korvattu venttiilin kolmella omalla kuvalla',
-    # P146: luukun 24 `lahja`-tehtavan kuvat. ⚠️ Poista rivit, kun tehtava
-    # rakennetaan: vanhentunut rivi halyttaa itse.
-    'luukku-24-lahja-1.webp': 'P146: odottaa luukun 24 lahjatehtavaa',
-    'luukku-24-lahja-2.webp': 'P146: odottaa luukun 24 lahjatehtavaa',
-    'luukku-24-lahja-3.webp': 'P146: odottaa luukun 24 lahjatehtavaa',
-    'luukku-24-lahja-4.webp': 'P146: odottaa luukun 24 lahjatehtavaa',
 }
 
 
@@ -1154,6 +1155,8 @@ def osa1():
                   % _odottaa22[0])
         virheet.extend(aanisarja_tuomio(KANNUT_AANET, _levylla,
                                         'luukun 23 ohje ja repliikki'))
+        virheet.extend(aanisarja_tuomio(LUUKKU24_AANET, _levylla,
+                                        'luukun 24 aanet'))
     virheet.extend(uunitarina_tuomio())
     virheet.extend(orpokuvat_tuomio())
     virheet.extend(kuvajono_itsetesti())
@@ -2755,6 +2758,101 @@ MUTAATIOT = [
     ('P146: repliikkia ei vieriteta nakyviin', 'tehtavat.js',
      "      try { kannuViesti.scrollIntoView({ block: 'nearest' }); } catch (x) {}\n", "", 'PUHELIN'),
 
+    # ---- P146: luukku 24, todistekortit, lahja ja lyhty ----
+    ('P146/24: vaara lokero kelpaa', 'tehtavat.js',
+     '    if (valittuKortti.data.kysymys !== kysymys) {',
+     '    if (false) {'),
+    ('P146/24: vaara lokero ei heilahda', 'tehtavat.js',
+     '      torju(lokero);\n',
+     ''),
+    ('P146/24: kortti ei puhu', 'tehtavat.js',
+     "      soitaTodiste('todiste', i + 1);\n",
+     ''),
+    ('P146/24: kortin aani on edellisen', 'tehtavat.js',
+     "      soitaTodiste('todiste', i + 1);",
+     "      soitaTodiste('todiste', i);"),
+    ('P146/24: kysymys ei puhu', 'tehtavat.js',
+     "soitaTodiste('kysymys', i + 1); });",
+     '});'),
+    ('P146/24: todisteiden ohjeaani puuttuu', 'tehtavat.js',
+     "    apu.soitaOhje('tehtava-' + nro2(",
+     "    void ('tehtava-' + nro2(", 'koe=1&ruudut=1'),
+    ('P146/24: vaara nimi kelpaa joulupukiksi', 'tehtavat.js',
+     '      if (!v.oikein) {',
+     '      if (false) {'),
+    ('P146/24: vaaran nimen aani ei soi', 'tehtavat.js',
+     "        soitaTodiste('tehtava', 'vaara');\n",
+     ''),
+    ('P146/24: nimet nakyvat heti', 'tehtavat.js',
+     "  valintarivi.style.display = 'none';\n",
+     ''),
+    ('P146/24: nimet eivat tule', 'tehtavat.js',
+     "    valintarivi.style.display = '';\n",
+     ''),
+    ('P146/24: ratkaisuun jaa toimivia nappeja', 'tehtavat.js',
+     "          function (x) { x.disabled = true; });\n      });\n      n.classList.add('valinta--valittu');",
+     "          function (x) { void x; });\n      });\n      n.classList.add('valinta--valittu');"),
+    ('P146/24: todisteiden ratkaisu ei jaa kuittaukseen', 'tehtavat.js',
+     "e('div', 'todisteet__kysymykset sailyta')",
+     "e('div', 'todisteet__kysymykset')"),
+    ('P146/24: kortti vaaraan kysymykseen datassa', 'tarina.js',
+     '"kysymys": 3,\n       "rajaus": [\n        0,',
+     '"kysymys": 2,\n       "rajaus": [\n        0,'),
+    ('P146/24: oikea vastaus on Poksi', 'tarina.js',
+     '"oikein": true',
+     '"oikein": false'),
+    ('P146/24: kortin rajaus jattaa tyhjan reunan', 'tehtavat.js',
+     "'translate(' + (-r[0] * 100)",
+     "'translate(' + (r[0] * 100 + 5)"),
+    ('P146/24: jalkeen-kuva vasta lahjan jalkeen', 'tarina.js',
+     '"jalkeenKuva": true',
+     '"jalkeenKuva": false'),
+    ('P146/24: paketti aukeaa kahdella', 'tehtavat.js',
+     '    vaihe += 1;\n    kuva.src',
+     '    vaihe += 2;\n    kuva.src'),
+    ('P146/24: paketin kuva ei vaihdu', 'tehtavat.js',
+     "    kuva.src = 'kuvat/' + KUVAT[vaihe];\n",
+     ''),
+    ('P146/24: toive ei piirry pakettiin', 'tehtavat.js',
+     "      levitaPohjalle(pizza, apu.taytteet, apu.toive(), 17, 'tiheys');\n",
+     ''),
+    ('P146/24: lahja ei puhu', 'tehtavat.js',
+     "      apu.soitaSanat(['lahja-24-1']",
+     "      void (['lahja-24-1']"),
+    ('P146/24: lahjan aanesta puuttuvat taytteet', 'tehtavat.js',
+     "        .concat(taytteet.length ? taytteet : ['taytteet/pelkka-pohja'], ['lahja-24-2']));",
+     "        .concat(['lahja-24-2']));"),
+    ('P146/24: pelkka pohja ei ole toive', 'tehtavat.js',
+     '    if (apu.toive()) {\n      var pizza',
+     '    if (apu.toive() && apu.toive().length) {\n      var pizza'),
+    ('P146/24: puuttuvaa toivetta ei kysyta', 'tehtavat.js',
+     '    if (apu.toive()) {\n      var pizza',
+     '    if (true) {\n      var pizza'),
+    ('P146/24: tarina jatkuu lahjasta ilman lasta', 'tehtavat.js',
+     '    lopeta(paikka, valmis, SANAT.jatka);\n  }\n\n  function avattu',
+     '    valmis();\n  }\n\n  function avattu'),
+    ('P146/24: taytevalitsin jaa nakyviin', 'tehtavat.js',
+     '      paikka.removeChild(valitsin);\n',
+     "      valitsin.className = 'lahja__valitsin sailyta';\n"),
+    ('P146/24: lahja ei jaa kuittaukseen', 'tehtavat.js',
+     "e('div', 'lahja sailyta')",
+     "e('div', 'lahja')"),
+    ('P146/24: pizza paketin ulkopuolella', 'kalenteri.css',
+     '  left: 47%;\n  top: 50%;',
+     '  left: 95%;\n  top: 50%;'),
+    ('P146/24: lopetus soittaa koukun', 'aani.js',
+     "    if (paiva === 24) return 'luukku-24-loppu';\n",
+     ''),
+    ('P146/24: lyhty palaa luukun 24 jalkeen', 'kalenteri.css',
+     '.lyhty.lyhty--sammunut .lyhty__kuva--palava,.lyhty.lyhty--sammunut .lyhty__hehku{opacity:0;animation:none}',
+     ''),
+    ('P146/24: lyhty sammuu liian aikaisin', 'kalenteri.js',
+     'tila.koetut.indexOf(24) >= 0;',
+     'tila.koetut.indexOf(23) >= 0;'),
+    ('P146/24: luukun 24 haarat eivat osu (vartija)', 'kalenteri.js',
+     '        todisteMitattu = true;\n',
+     ''),
+
     # ---- P139 (21.12., korjaa P129:n): vaihekuva vaihtuu vasta kaanteen jalkeen ----
     # Vaihe nakyy, kun luukku `alkaen - 1` on koettu. P129:n rajat (22 ja 23)
     # vaihtoivat taustan jo pimeimman paivan (luukku 21) jalkeen. Ne
@@ -3353,16 +3451,6 @@ MUTAATIOT = [
      '  position:static;z-index:3;background:#fffdf8;',
      'koe=1&ruudut=1'),
 
-    # 🔴 LUUKUN 24 UMPIKUJA. Ilman lipun laskemista «Hetkinen»-rivi vie
-    #    lapsen Jatko-ruutuun, ja toivepizza lisataan Tehtava-osioon jonka
-    #    han juuri jatti — ilman nappia takaisin. Luukku aukeaa 24.12., eli
-    #    ilman tata mutaatiota vika loytyisi vasta lapsen edesta.
-    ('9.12.2026: luukku 24 vie eteenpain kesken toivepizzan',
-     'kalenteri.js',
-     '      if (ruudut) ruudut.lapsiPainoi = false;',
-     '      void 0;  // lippu jaa paalle',
-     'koe=1&ruudut=1'),
-
     # ⛔ Kahta palkkia ei saa olla yhta aikaa (P73): kahden kappaleen
     #    pitaminen samassa tahdissa on vika jota kukaan ei huomaa ruudulta.
     ('9.12.2026: palkki syntyy kahteen paikkaan yhta aikaa',
@@ -3674,14 +3762,6 @@ MUTAATIOT = [
      "  nappi.textContent = 'Ohita tehtävä';",
      "  nappi.textContent = 'Jatka';"),
 
-    # Toinen 29.11. loytynyt oikea vika: lapsi valitsee toivepizzansa
-    # luukussa 24, ja tarina loppuu siihen — se osa, jossa toive on reen
-    # pohjalla, jai kokonaan nayttamatta.
-    ('varapolun jalkeen viimeinen tarinaosa jaa valiin',
-     'kalenteri.js',
-     '      nyky.kohta--;',
-     '      nyky.kohta -= 0;'),
-
     ('tehtavan nimi ei vastaa yhtaan tehtavaa',
      'tarina.js',
      '"tehtava": "kivet"',
@@ -3806,8 +3886,8 @@ MUTAATIOT = [
     # Lapsen oma toivepizza ja kympit katosivat kuittaukseen.
     ('lapsen tuotos katoaa kuittaukseen',
      'tehtavat.js',
-     "  var pohja = pizzaPohja('sailyta pohja--toive');",
-     "  var pohja = pizzaPohja();"),
+     "'lahja__pizza pohja--toive' : 'sailyta pohja--toive');",
+     "'lahja__pizza pohja--toive' : '');"),
 
     # Kuva sanoi eri luvun kuin lasku: «1 + 9 = 10» piirtyi kuutena palana,
     # koska jokaisesta taytteesta piirrettiin kolme (mitattu 29.11.2026).

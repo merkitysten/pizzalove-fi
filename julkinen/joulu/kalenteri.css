@@ -207,6 +207,9 @@ body{
 .lyhty__kuva--palava{opacity:max(.85, var(--valo, 0));transition:opacity .6s ease}
 /* ⚠️ `lyhty__liekki` oli SVG:n oma osa, ja SVG korvattiin piirretylla
    kuvalla (P19). Valahdys kohdistuu nyt palavaan kuvaan. */
+/* P146: Basson lyhty sammui luukussa 24 («Sen tehtävä oli tehty»), joten
+   luukun jälkeen näkyy sammunut kuva ilman loimua. Muuten lyhty palaa aina. */
+.lyhty.lyhty--sammunut .lyhty__kuva--palava,.lyhty.lyhty--sammunut .lyhty__hehku{opacity:0;animation:none}
 .lyhty--valahtaa .lyhty__kuva--palava{animation:liekkiValahtaa .9s ease}
 .lyhty--valahtaa .lyhty__hehku{animation:liekkiValahtaa .9s ease}
 @keyframes liekkiValahtaa{0%{filter:brightness(1)}35%{filter:brightness(2.4)}100%{filter:brightness(1)}}
@@ -3226,37 +3229,45 @@ button,input,select,textarea{font-family:inherit}
 .hyllyt__paikka--taynna { border-style: solid; background: rgba(255, 255, 255, .3); }
 .hyllyt__paikka .pohja--mini { width: 100%; height: 100%; margin: 0; }
 
-/* ------------------------------------------------ luukku 23 · todistekortit */
-/* ⚠️ Korttien kuvat ovat joulukuun omia päiväkuvia, eivät uusia kuvia. */
+/* ------------------------------------------------ luukku 24 · todistekortit (P146) */
+/* ⚠️ Korttien kuvat ovat luukkujen omia päiväkuvia rajattuina, eivät uusia. */
+/* Kolme saraketta: kortit ja kysymykset mahtuvat puhelimessa samaan
+   näkymään, eikä lapsi joudu vierittämään kesken siirron. */
 .todisteet__pakka {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
-  width: min(330px, 94%);
+  width: min(360px, 100%);
   margin: 8px auto 12px;
+}
+/* 360 px:n ruudulla «kaukoputkella» ei mahdu kolmasosaan. */
+@media (max-width: 379px) {
+  .todisteet__pakka { grid-template-columns: repeat(2, 1fr); }
 }
 .todiste {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   padding: 4px;
   border: 2px solid var(--reuna, #c9a06a);
   border-radius: 8px;
   background: #fffaf1;
   cursor: pointer;
   font: inherit;
-  font-size: .62rem;
-  line-height: 1.15;
+  font-size: .74rem;
+  line-height: 1.2;
   text-align: center;
   color: inherit;
 }
 .todiste:disabled { cursor: default; }
-.todiste__kuva {
+.todiste__kehys {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 5px;
 }
+.todiste__kuva { display: block; max-width: none; height: auto; }
 .todiste--valittu {
   border-color: #d8392b;
   box-shadow: 0 0 0 3px rgba(216, 57, 43, .28);
@@ -3264,35 +3275,90 @@ button,input,select,textarea{font-family:inherit}
 .todisteet__kysymykset {
   display: grid;
   gap: 8px;
-  width: min(340px, 94%);
+  width: min(360px, 100%);
   margin: 0 auto 10px;
 }
 .todisteet__kysymys {
-  padding: 7px 9px;
+  padding: 4px 9px 9px;
   border-radius: 10px;
   background: rgba(255, 255, 255, .55);
 }
-.todisteet__teksti { margin: 0 0 5px; font-size: .78rem; font-weight: 600; }
-.todisteet__lokero {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+.todisteet__teksti {
+  display: block;
   width: 100%;
-  min-height: 42px;
-  padding: 4px;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.todisteet__teksti:disabled { cursor: default; }
+.todisteet__lokero {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  width: 100%;
+  min-height: 56px;
+  padding: 5px;
   border: 2px dashed var(--reuna, #c9a06a);
   border-radius: 8px;
   background: none;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
 }
-.todisteet__lokero .todiste { width: 62px; padding: 2px; font-size: .54rem; }
+.todisteet__lokero:disabled { cursor: default; }
+.todiste__nimi { white-space: nowrap; }
+.todisteet__lokero .todiste { font-size: .8rem; cursor: inherit; }
 .todisteet__valinnat {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   justify-content: center;
-  width: min(340px, 94%);
+  width: min(360px, 100%);
   margin: 0 auto 6px;
+}
+.todisteet--torju { animation: todisteTorju .4s ease; }
+@keyframes todisteTorju {
+  25% { transform: translateX(-6px); }
+  60% { transform: translateX(5px); }
+}
+
+/* ------------------------------------------------ luukku 24 · lahja (P146) */
+.lahja { position: relative; width: min(340px, 100%); aspect-ratio: 1; margin: 6px auto; }
+.lahja__paketti {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.lahja__paketti:disabled { cursor: default; }
+.lahja__kuva { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lahja__paketti--repeaa { animation: lahjaRepeaa .35s ease; }
+@keyframes lahjaRepeaa {
+  30% { transform: rotate(-4deg) scale(1.04); }
+  65% { transform: rotate(3deg) scale(1.02); }
+}
+/* Pizza paketin kultaisen hehkun päällä. */
+.lahja .lahja__pizza {
+  position: absolute;
+  left: 47%;
+  top: 50%;
+  width: 60%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+.lahja__pizza--valmis { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .todisteet--torju, .lahja__paketti--repeaa { animation: none; }
 }
 
 /* ---------- luukku 14 · nelja valokuvaa samasta laatikosta ----------

@@ -384,7 +384,10 @@ var NorsuAani = (function () {
     return ['luukku-' + nro + '-' + kirjain];
   }
 
+  /* Luukun 24 lopetus ei ole koukku huomiseen, joten sen tiedosto on
+     `luukku-24-loppu` (P146). */
   function koukunAani(paiva) {
+    if (paiva === 24) return 'luukku-24-loppu';
     return 'luukku-' + ((paiva < 10 ? '0' : '') + paiva) + '-koukku';
   }
 

@@ -297,7 +297,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -453,7 +452,6 @@ window.TARINA = {
    },
    "muutos": "zoom",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -512,7 +510,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -573,7 +570,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -641,7 +637,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -680,7 +675,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -730,7 +724,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -789,7 +782,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -823,7 +815,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -883,7 +874,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -944,7 +934,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1029,7 +1018,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1080,7 +1068,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1150,7 +1137,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1241,7 +1227,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1304,7 +1289,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1372,7 +1356,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1515,7 +1498,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1713,7 +1695,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1777,7 +1758,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1830,7 +1810,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -1902,7 +1881,6 @@ window.TARINA = {
     "aani": "luukku-22-b",
     "sekunti": 35.4
    },
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -2082,7 +2060,6 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": false,
    "osat": [
     {
      "laji": "tarina",
@@ -2173,75 +2150,148 @@ window.TARINA = {
    "kyltti": null,
    "muutos": "haivytys",
    "kuvanvaihto": null,
-   "varapolku": true,
    "osat": [
     {
      "laji": "tarina",
-     "html": "<p>Jouluaatto oli saapunut.</p><p>Basso oli pukeutunut joulupukiksi. Punaisen takin alta näkyivät edelleen hänen turkoosivalkoiset housunsa ja jalassa olivat tutut pinkit saappaat.</p><p>Poksi istui hänen vieressään lentävässä pizzareessä.</p><p>Tehtaan kaikki valot loistivat.</p><p>Apinat ja pizzalaatikot vilkuttivat.</p><p>Pahvi seisoi ylimmällä parvekkeella ja hymyili.</p><p>Mutta Basso oli edelleen huolissaan.</p><p>– Poksi, meillä on reessä vain kymmenen pizzaa, ja tehtaan ulkopuolelta on tullut kaksikymmentä joulutoivetta. Montako meiltä puuttuu?</p>"
+     "html": "<p>Oli jouluaatto. Lunta satoi hiljaa, kun koko tehtaan väki kulki pihalle suuren kuusen luo. Kuusi oli pimeä, ja sen oksat notkuivat lunta.</p><p>Pienin apina katsoi pimeää kuusta. Sitten se katsoi palaa kädessään. Se oli sen oma pala joulupizzasta, ja sen vatsa kurisi.</p><p>Pikkuapina tepasteli kuusen luo, nousi varpailleen ja ripusti palan alimmalle oksalle.</p><p>Kokkiapina kumartui sen viereen.</p><p>– Miksi sinä annoit palasi kuuselle?</p><p>– Siinä hehkuvassa robotin kuvassa kaikki jakoivat tämän kuusen alla. He näyttivät onnellisilta. Minulla ei ole koskaan ollut joulua. Haluan, että se joulu tulee takaisin.</p><p>Kokkiapina katsoi omaa palaansa pitkään. Sitten se ripusti sen pienen apinan palan viereen ja lisäsi oksalle vielä vanhan kauhansa.</p><p>– Toiveen mukaan, se sanoi.</p><p>Ja koska ne olivat apinoita, muutkin alkoivat apinoida. Yksi kerrallaan apinat ripustivat oksille omat joulupizzapalansa, kaikkein rakkainta, mitä niillä oli.</p><p>Loota seisoi hetken paikallaan. Sitten se avasi kantensa ja kaivoi sieltä jotain punaista. Se oli kokin kadonnut patakinnas.</p><p>– Parempi antaa pois, Loota mutisi.</p><p>Kokkiapina sai vihdoin patakintaalleen parin. Se ripusti kintaat rinnakkain oksalle kuin kaksi pientä joulusukkaa.</p><p>Täytteet kiipesivät itse oksille. Kala asettui korkealle kuin kuningas, kinkku aurinkolaseissaan sen viereen ja herkkusieni arvokkaasti vähän alemmas. Pieni oliivi nousi kuitenkin kaikkein ylimäksi lähes latvaan. Perässä kiipesivät tomaatti, ananas, sinihomejuusto, katkarapu, munakoiso ja rucola, kunnes kuusessa oli kaikki kymmenen täytettä.</p><p>Kuusi oli upea, mutta jotain siitä vielä puuttui.</p><p>Silloin pizzamiljonääri astui esiin. Sen kädessä oli lasikupu, jonka se oli kantanut holvistaan. Kuvun alla oli sen kaikkein ensimmäinen pizzapala, ensipala. Pizzamiljonääri kiipesi tikkaat ylös ja asetti ensipalansa kuusen latvaan.</p><p>Basso nosti lyhdyn. Sen kymmenen kiveä hehkuivat kaikissa väreissään kuin taivaalla sateenkaari ja revontulet tanssisivat polkkaa.</p><p>– Tämä valo kasvoi aina, kun sinä ratkaisit tehtävän, Basso sanoi. – Jaetaan se kaikille.</p><p>Valo nousi lyhdystä, kiersi kuusen ympäri ja syttyi latvan ensipalaan. Pala loisti kuin kirkas kultainen tähti, ja koko kuusi alkoi loistaa. Tehtaan nurkista karkasi viimeinen violetti savunhaiku. Se haihtui talvi-iltaan eikä enää palannut. Basson lyhty sammui hiljaa. Sen tehtävä oli tehty, sillä valoa oli nyt kaikkialla.</p><p>Kaikki seisoivat kuusen ympärillä hymyssä suin. Mutta pöydät olivat tyhjiä, sillä kaikki oli annettu pois. Kurrrr. Jonkun vatsa murisi. Sitten toisen ja kolmannen.</p><p>– Missä Pahvi on? Poksi kysyi. – Ja P1-ZZ4?</p><p>Kukaan ei ollut nähnyt niitä koko päivänä.</p><p>– Ennen vanhaan joulupukki lähti jouluaattona punaisella reellä jakamaan pizzoja, kokkiapina sanoi. – Mutta joulupukkia ei ole näkynyt vuosikausiin!</p><p>– Tämä on tapaus mestarietsivälle! Kansi sanoi ja nosti suurennuslasinsa. – Minulla on kolme kysymystä, Kansi jatkoi dramaattisesti. – Ensimmäinen: kuka tietää, mitä muut toivovat? Toinen: kuka osaa tehdä joulupizzaa? Ja kolmas: kuka haluaa jakaa?</p><p>Kansi kiersi kuusen ympäri ja heilautti suurennuslasiaan kuin taikuri taikasauvaansa.</p><p>– Moni sopii yhteen kysymykseen. Mutta joulupukki sopii kaikkiin kolmeen. Etsitään todisteet!</p>"
     },
     {
-     "ohje": "Valitse luku.",
-     "valinnat": [
+     "jalkeenKuva": true,
+     "ohje": "Kuuntele jokainen todistekortti ja vie se oikean kysymyksen alle. Katso sitten, kenen nimi löytyy kaikkien kolmen kysymyksen alta. Hän on joulupukki.",
+     "kysymykset": [
+      "Kuka tietää, mitä muut toivovat?",
+      "Kuka osaa tehdä joulupizzaa?",
+      "Kuka haluaa jakaa?"
+     ],
+     "kortit": [
       {
-       "tunnus": "5",
-       "teksti": "5"
+       "paiva": 2,
+       "kysymys": 1,
+       "rajaus": [
+        0,
+        0.45,
+        0.55
+       ],
+       "teksti": "Basso kysyi sinulta, millaisen pizzan toivot."
       },
       {
-       "tunnus": "10",
-       "teksti": "10"
+       "paiva": 14,
+       "kysymys": 1,
+       "rajaus": [
+        0.32,
+        0.17,
+        0.55
+       ],
+       "teksti": "Pahvi seurasi kaukoputkella koko tehdasta ja tiesi, mistä jokainen riiteli."
       },
       {
-       "tunnus": "20",
-       "teksti": "20"
+       "paiva": 18,
+       "kysymys": 2,
+       "rajaus": [
+        0.38,
+        0.23,
+        0.6
+       ],
+       "teksti": "Kokkiapina teki pizzoja liukuhihnalla."
       },
       {
-       "tunnus": "30",
-       "teksti": "30"
+       "paiva": 23,
+       "kysymys": 2,
+       "rajaus": [
+        0,
+        0.53,
+        0.6
+       ],
+       "teksti": "Pahvi toi joulupizzan reseptin."
+      },
+      {
+       "paiva": 22,
+       "kysymys": 3,
+       "rajaus": [
+        0,
+        0.72,
+        0.5
+       ],
+       "teksti": "Poksi halasi P1-ZZ4:n lämpimäksi."
+      },
+      {
+       "paiva": 22,
+       "kysymys": 3,
+       "rajaus": [
+        0.42,
+        0.53,
+        0.58
+       ],
+       "teksti": "Pahvi antoi P1-ZZ4:lle rakkaimman muistonsa."
       }
      ],
-     "vastaukset": {
-      "10": "– Kaksikymmentä toivetta ja kymmenen pizzaa, Basso laski. – Kymmenen puuttuu.",
-      "muu": "– Kaksikymmentä miinus kymmenen, Basso laski ääneen. – Kymmenen puuttuu."
-     },
-     "paattaa": [
-      "10"
+     "vaihtoehdot": [
+      {
+       "teksti": "Basso"
+      },
+      {
+       "teksti": "Poksi"
+      },
+      {
+       "teksti": "kokkiapina"
+      },
+      {
+       "teksti": "Pahvi",
+       "oikein": true
+      },
+      {
+       "teksti": "sinä"
+      }
      ],
-     "kuittaus": "Laskit, montako pizzaa puuttuu.",
-     "kuittausApu": "Basso laski puuttuvat itse.",
-     "tehtava": "valinta",
+     "sanat": {
+      "lokero": "Kysymys {N}: aseta kortti tähän",
+      "jatka": "Jatka tarinaa"
+     },
+     "vastaukset": {
+      "alku": "Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.",
+      "korttiValittu": "Napauta nyt paikkaa kysymyksen alla.",
+      "valitseEnsin": "Napauta ensin korttia.",
+      "toinenKysymys": "Kortti kuuluu toisen kysymyksen alle.",
+      "kesken": "Napauta seuraavaa korttia.",
+      "kaikkiSijoitettu": "Kuka sopii kaikkiin kolmeen?",
+      "vaara": "Hän sopii yhteen kysymykseen. Kuka sopii kaikkiin kolmeen?"
+     },
+     "kuittaus": "Selvitit, kuka on joulupukki.",
+     "kuittausApu": "Kansi selvitti, kuka on joulupukki.",
+     "tehtava": "todisteet",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>– Liian monta, Poksi totesi.</p><p>Basso katsoi tilausten osoitteita.</p><p>Jokainen oli kirjoittanut oman toiveensa.</p><p>Hän ei halunnut jättää ketään ilman.</p><p>– Lähdetään silti, Basso sanoi. – Annetaan ainakin se, mitä meillä on.</p><p>Hän ripusti lyhtynsä reen keulaan. Lyhty oli kerännyt valoa koko joulukuun, ja nyt se näytti tietä.</p><p>P1-ZZ4 käynnisti palkeet.</p><p>PUH! PUH! PUH!</p><p>Reki nousi ilmaan ja lensi tähtitaivaalle.</p><p>Ensimmäisen talon ikkunassa odotti sama pieni apina, jonka kanssa Basso oli jakanut sydäntomaattipalansa portailla. Basso ojensi sille pizzalaatikon.</p><p>Apina avasi laatikon.</p><p>Siellä oli juuri sen toivoma pizza.</p><p>Sen kasvot kirkastuivat.</p><p>– Hyvää joulua! Basso ja Poksi huusivat.</p><p>Basso palasi rekeen.</p><p>– Yksi annettu. Montako on jäljellä?</p>"
+     "html": "<p>– Pahvi! Basso huudahti. – Mutta missä se on?</p><p>Silloin taivaalta kuului outo ääni. VHHHUUUM!</p><p>Tähtien välistä syöksyi punainen reki, ja sen perässä leiskui kultainen rakettiliekki. Reen edessä lensi peltinen poro. Sen kypärästä törrötti kaksi pahvista sarvea, nenä hehkui punaisena, ja nenän alla kiemurtelivat tutut kultaiset viikset.</p><p>Ohjaksissa istui joulupukki punaisessa takissaan ja tupsulakissaan. Takin alta pilkisti punaisena hehkuva sydän.</p><p>– HOU. HOU. HOU. JOULUPUKKI SAAPUU.</p><p>Joulupukki heitteli reestä lahjoja oikealle ja vasemmalle. Ne olivat pizzanpalan muotoisia paketteja, ja apinat hyppivät niitä kiinni riemusta kiljuen. Ensimmäinen paketti osui suoraan Basson syliin.</p><p>– Tämä on sinulle, joulupukki sanoi. – Avaa se!</p>"
     },
     {
-     "ohje": "Ennusta ensin, laske sitten.",
-     "valinnat": [
-      8,
-      9,
-      10,
-      11
+     "ohje": "Napauta lahjaa.",
+     "kuvat": [
+      "luukku-24-lahja-1.webp",
+      "luukku-24-lahja-2.webp",
+      "luukku-24-lahja-3.webp",
+      "luukku-24-lahja-4.webp"
      ],
-     "laskuohje": "Laske nyt pizzat. Napauta jokainen.",
-     "maara": 10,
-     "pizza": [
-      3,
-      7
-     ],
-     "vastaukset": {
-      "9": "Ennustit yhdeksän. Laskit pizzat yksi kerrallaan.",
-      "muu": "Laskit pizzat yksi kerrallaan."
+     "sanat": {
+      "paketti": "Lahjapaketti: napauta ja avaa",
+      "jatka": "Jatka tarinaa"
      },
-     "teko": "Ennustit {N} ja laskit pizzat.",
-     "kuittaus": "Laskit reen pizzat.",
-     "kuittausApu": "Poksi laski pizzat.",
-     "tehtava": "reki",
+     "vastaukset": {
+      "avattu": "Pizza, jossa on {TOIVE}. Juuri sitä sinä toivoit jo joulukuun toisena päivänä."
+     },
+     "kuittaus": "Avasit lahjasi.",
+     "kuittausApu": "Basso auttoi avaamaan lahjasi.",
+     "tehtava": "lahja",
      "laji": "vuoro"
     },
     {
      "laji": "tarina",
-     "html": "<p>Poksi laski pizzat.</p><p>– Kymmenen.</p><p>– Ei, Poksi. Kymmenen miinus yksi on yhdeksän.</p><p>Poksi laski uudelleen.</p><p>– Kymmenen.</p><p>Basso laski itse.</p><p>Kymmenen.</p><p>– MITÄ?!</p><p>He lensivät seuraavan talon luokse.</p><p>Basso antoi toisen pizzan.</p><p>Palattuaan rekeen hän laski pizzat jälleen.</p><p>Kymmenen.</p><p>Hän kurkisti reen alle.</p><p>Hän tarkisti hyllyt.</p><p>Hän tutki oman joulupukin lakkinsakin.</p><p>– Poksi! Minä vähennän näitä koko ajan, mutta nämä eivät vähene!</p><p>Poksi nauroi.</p><p>– Ehkä sinä lasket taas väärää asiaa.</p><p>– Mutta pizzatkaan eivät vähene!</p><p>Poksi katsoi tähtitaivasta.</p><p>– Sitten taitaa olla joulu.</p><p>He jatkoivat matkaansa.</p><p>Jokainen sai oman toivepizzansa.</p><p>Jokainen lahja annettiin täydestä sydämestä.</p><p>Ja aina, kun yksi pizza annettiin, reen pohjalle ilmestyi uusi, höyryävä pizza.</p><p>Kun viimeinenkin toive oli toteutettu, reen pohjalle jäi vielä yksi pizza. Basso nosti sen varovasti esiin. Siinä oli {TOIVEPIZZA}.</p><p>– Tämä on sinulle, lyhdyn kantaja, Basso sanoi. – Muistatko, kun kysyin sinulta toivettasi? En tiennyt sitä. Siksi kysyin.</p><p>Viimein Basso ja Poksi palasivat tehtaalle.</p><p>Kaikki olivat kokoontuneet pitkän pöydän ääreen.</p><p>Kokki kantoi pöytään pizzan jokaiselle, ja jokainen pizza oli erilainen.</p><p>– Toiveen mukaan! hän hihkaisi.</p><p>Pahvi oli säästänyt heille viimeisen palan sydämenmuotoisesta pizzastaan.</p><p>Basso nosti sen korkealle.</p><p>Pizzapala alkoi hehkua.</p><p>Sen ympäriltä levisi kultaisia valonsäteitä koko tehtaaseen. Putket, uunit, kuljetushihnat ja jokainen pieni joululamppu syttyivät loistamaan kirkkaammin kuin koskaan ennen.</p><p>Basso jakoi pizzapalan Poksin ja Pahvin kanssa.</p><p>Hän ei enää laskenut, kuinka paljon hänelle itselleen jäi.</p><p>Hän tiesi, että hänellä oli tarpeeksi.</p><p>P1-ZZ4 tulosti vielä viimeisen laskelmansa.</p><p><strong>JAETTU ILO: KASVAA.</strong></p><p><strong>JOULUN IHME: EI VOIDA MITATA.</strong></p><p><strong>PIZZAN MÄÄRÄ: VIRHE. VIRHE. VIRHE.</strong></p><p>Kaikki purskahtivat nauruun.</p><p>Ja niin pizzatehtaalla vietettiin kaikkein ihaninta joulua pitkään aikaan.</p><p>Ei siksi, että jokainen olisi saanut kaiken, mitä halusi.</p><p>Vaan siksi, että jokainen oli saanut olla mukana ja jokaisella oli jotakin arvokasta annettavaa toiselle.</p><p>Pahvi katsoi vanhaa, paikattua sydäntään.</p><p>Tehdas oli löytänyt kadonneen sydämensä.</p><p><strong>Every Pizza Counts.</strong></p><p><strong>Hyvää joulua!</strong></p>"
+     "html": "<p>Sitten lahjoja satoi kaikille: kokkiapinalle, Lootalle ja Kannelle, pizzamiljonäärille ja pienimmälle apinalle. Jokaisessa paketissa oli juuri sen oma toivepizza.</p><p>– Mutta varastothan olivat tyhjät! kokkiapina ihmetteli.</p><p>– Se on joulupizzan salaisuus! NAAAAARSK! joulupukki huusi ja nauroi.</p><p>Reki laskeutui kuusen juurelle, ja poro laski vielä kerran.</p><p>– LASKELMA. KAIKKI ANTOIVAT OMASTAAN. JÄLJELLÄ: NOLLA. SAATU: ENEMMÄN KUIN KOSKAAN… VIRHE. VIRHE… EI. TÄMÄ EI OLE VIRHE. TÄMÄ ON JOULU.</p><p>Basso purskahti nauruun.</p><p>– Nyt minä ymmärrän, Poksi! Silloin portailla minä laskin pizzoja. Olisi pitänyt laskea iloa.</p><p>– Se on maailman mahdottomin laskutoimitus, Poksi sanoi. – Jaettu ilo kasvaa myös antajallaan!</p><p>Kansi ripusti suurennuslasinsa kuuseen.</p><p>– Tapaus ratkaistu.</p><p>– Minä lakkasin jo odottamasta, joulupukki sanoi hiljaa.</p><p>– JOULU PALASI. JA SINÄ MYÖS, VANHA YSTÄVÄ.</p><p>Joulupukki nauroi niin, että kulmat narisivat. NAAAAARSK! Reki nousi taas tähtiin. Maailmassa oli vielä paljon apinoita, joiden toiveet oli toteutettavana.</p><p>– Hyvää joulua, Basso kuiskasi lyhdylle. – Ja kiitos, että jaoit valoasi.</p>"
+    },
+    {
+     "laji": "koukku",
+     "html": "<p>Kiitos, että olit mukana selvittämässä joulupizzan salaisuutta. Joka kerta, kun ratkaisit tehtävän, lyhdyn valo kasvoi. Nyt se valo loistaa pizzatehtaan kuusen latvassa.</p><p>Ja joulupizzan salaisuushan ei ole vain apinoiden juttu. Tänään voit kokeilla sitä itse: jaa jollekulle jotain omastasi ja katso, mitä tapahtuu.</p><p>Oikein hyvää joulua!</p>"
     }
    ]
   }
@@ -2269,8 +2319,8 @@ window.TARINA = {
   "esikatselu-20.webp": "7c2660b8",
   "esikatselu-21.webp": "e0150aef",
   "esikatselu-22.webp": "0fffd513",
-  "esikatselu-23.webp": "3452d8fc",
-  "esikatselu-24.webp": "03f73af9",
+  "esikatselu-23.webp": "ab2bbb9e",
+  "esikatselu-24.webp": "d9476ca3",
   "iso-01.webp": "502fbb6a",
   "iso-02.webp": "1fcb2331",
   "iso-03.webp": "d6887e31",
@@ -2293,8 +2343,8 @@ window.TARINA = {
   "iso-20.webp": "f3aeb145",
   "iso-21.webp": "b2c04a49",
   "iso-22.webp": "a7338ba3",
-  "iso-23.webp": "57d186db",
-  "iso-24.webp": "b72ca43e",
+  "iso-23.webp": "6fea270c",
+  "iso-24.webp": "87c20ed1",
   "luukku-01.pdf": "927245b0",
   "luukku-02.pdf": "ef1b971f",
   "luukku-03.pdf": "58b96429",
@@ -2317,7 +2367,7 @@ window.TARINA = {
   "luukku-20.pdf": "263b9d59",
   "luukku-21.pdf": "2474d6f0",
   "luukku-22.pdf": "7985dad7",
-  "luukku-23.pdf": "de10965c",
-  "luukku-24.pdf": "f290400e"
+  "luukku-23.pdf": "ecf4632c",
+  "luukku-24.pdf": "02289ece"
  }
 };

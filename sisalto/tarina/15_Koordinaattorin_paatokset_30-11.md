@@ -1911,12 +1911,21 @@ Lähde: lukudokin luukut 23 ja 24 sellaisina kuin Marko ne hyväksyy (äänitys 
 
 **Värityskuvat 23 ja 24 uusittu (23.12., koordinaattori):** vanhat oli tehty 21.12. vanhoista päiväkuvista (pipot kuusessa, pyöreäpäinen robotti, lapsiapinat). Uudet viivapiirrokset lopullisista päiväkuvista (`kuvitukset/door_23.png`, `door_24.png`), P144-hahmot. Repossa `julkinen/joulu/varityskuvat/luukku-23.pdf`, `iso-23.webp`, `esikatselu-23.webp` ja samat 24:lle. Vanhat `_tyotiedostot/varityskuvat/vanhat_versiot/julkaistut_231226/`. **Code:** aja `tyokalut/tarina.py`, jotta värityskuvien 23–24 välimuistitiivisteet päivittyvät.
 
-✅ **P146, luukku 23 tehty (Code 22.12.). Luukku 24 on tekemättä.**
+✅ **P146, luukku 23 tehty (Code 22.12.). Luukku 24: ks. alla.**
 - **Teksti:** `kasikirjoitus.md`:n luku 23 on lukudokin tekstin mukaan sanasta sanaan, otsikkona «Joulupizzan salaisuus». Marko antoi Codelle luvan tähän chatissa 22.12. («Kyllä, vie luukku 23»). Muihin lukuihin ei koskettu.
 - **Tehtävä `kannut`:** lapsi napauttaa kannua ja sitten kohdetta (hana, toinen kannu tai kulho). Hanan voi napauttaa myös ensin. «Kaada tyhjäksi» on kannun alla. Väärästä määrästä kulho pysyy tyhjänä ja vesi jää kannuun. Määrä ei näy numerona, mutta ruudunlukija saa sen sanoina. Neljän desin jälkeen vesi näkyy kulhossa ja lapsi painaa «Jatka tarinaa» (P57). Kulho jää kuittaukseen (P77).
 - **Coden muotoilemat tekstit (ei dokissa, Marko voi muuttaa):** «Napauta kannua ja sitten hanaa, toista kannua tai kulhoa.», «Napauta ensin kannua.», «Kannu on tyhjä.», «Kannu on jo täynnä.», kuittaus «Mittasit taikinaan täsmälleen neljä desiä vettä.» ja apukuittaus «Basso mittasi veden kahdella kannulla.»
-- **Todisteet-tehtävä** jää koodiin odottamaan luukkua 24. Luukun 24 lahjakuvat ovat `joulukoe.py`:n KUVAT_KAYTTAMATTA-listalla, ja rivit poistetaan, kun `lahja` rakennetaan.
 - **Vartija:** kävelyhaara `.kannut` ja 24 mutaatiota (`--mutaatiot --vain=P146`). Leimat `?v=2026122201`.
+
+✅ **P146, luukku 24 tehty (Code 23.12.).** Marko pyysi toteutusta chatissa 23.12. («toteuta luukut 23 ja 24»).
+- **Teksti:** `kasikirjoitus.md`:n luku 24 on lukudokin tekstin mukaan sanasta sanaan (äänitykseen synkattu versio). Vanha teksti on dokin säästössä. Lopputervehdys on koukun paikalla ja soittaa `luukku-24-loppu`n.
+- **Todisteet:** kortti ja kysymyksen teksti puhuvat napautuksesta. Kortti kelpaa vain oikean kysymyksen alle: väärä lokero heilahtaa ja kortti pysyy valittuna. Väärä nimi soittaa `tehtava-24-vaara`n. Korttien kuvat ovat luukkukuvien rajauksia (`rajaus` `tehtavat.json`:issa).
+- **Jälkeen-kuva** tulee todisteiden jälkeen (`jalkeenKuva` vuorossa), myös kuvakirjassa.
+- **Lahja:** kolme napautusta, lapsen toivepizza paketin päällä. Ilman toivetta täytteet valitaan paketin omaan pohjaan. Pelkkä pohja on sekin toive: silloin soi `taytteet/pelkka-pohja`. Vanha «Hetkinen»-varapolku (`VARAPOLKU`-merkintä) on poistettu.
+- **Lyhty:** yläpalkin lyhty on sammunut, kun luukku 24 on koettu.
+- **`reki`** jää koodiin odottamaan luukkua.
+- **Coden muotoilemat tekstit (ei dokissa, Marko voi muuttaa):** «Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.», «Napauta nyt paikkaa kysymyksen alla.», «Napauta ensin korttia.», «Kortti kuuluu toisen kysymyksen alle.», «Napauta seuraavaa korttia.», «Kuka sopii kaikkiin kolmeen?», «Napauta lahjaa.», kuittaukset «Selvitit, kuka on joulupukki.» / «Kansi selvitti, kuka on joulupukki.» ja «Avasit lahjasi.» / «Basso auttoi avaamaan lahjasi.»
+- **Vartija:** kävelyhaarat `.todiste` ja `.lahja`, 31 mutaatiota (`--mutaatiot --vain=P146/24`). Leimat `?v=2026122301`. Vanha varapolku kantoi myös kolmea P72-mutaatiota; niillä on nyt omat väitteensä (`karusellinSaannot`).
 
 ## Odottaa Markon päätöstä
 

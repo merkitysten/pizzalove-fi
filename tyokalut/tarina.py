@@ -73,7 +73,7 @@ LAATU = 80
 
 PAIVA = re.compile(r'^##\s+(\d+)\.\s*joulukuuta\s*[–—-]\s*(.+?)\s*$', re.M)
 OSA = re.compile(r'^#\s+(OSA\s+.+?)\s*$', re.M)
-MERKINTA = re.compile(r'\[\[(LAPSEN VUORO|VARAPOLKU|KOUKKU)\s*:?(.*?)\]\]', re.S)
+MERKINTA = re.compile(r'\[\[(LAPSEN VUORO|KOUKKU)\s*:?(.*?)\]\]', re.S)
 # ⚠️ OSAN OTSIKKO JA TUNNETILA EIVAT KUULU LAPSELLE. Ne ovat
 # kasikirjoituksen keskella, siis paivan tekstin seassa: «# OSA II – PIENI
 # IHME» ja «*Tunnetila: epaily, seikkailunhalu...*» ovat tyoryhman
@@ -125,7 +125,7 @@ def jasenna(lahde):
     for n, m in enumerate(osumat):
         loppu = osumat[n + 1].start() if n + 1 < len(osumat) else len(lahde)
         runko = OHJAUSRIVI.sub('', lahde[m.end():loppu])
-        osat, vuoroja, varapolku = [], 0, None
+        osat, vuoroja = [], 0
         kohta = 0
         for merkinta in MERKINTA.finditer(runko):
             edella = runko[kohta:merkinta.start()]
@@ -141,13 +141,6 @@ def jasenna(lahde):
                     osat.append({'laji': 'koukku', 'html': teksti_htmlksi(koukku)})
                 kohta = len(runko)
                 break
-            if merkinta.group(1) == 'VARAPOLKU':
-                # Ohje minulle: ei oma vuoronsa, vaan luukun 24 varareitti.
-                varapolku = merkinta.group(2).strip()
-                if edella.strip():
-                    osat.append({'laji': 'tarina', 'html': teksti_htmlksi(edella)})
-                kohta = merkinta.end()
-                continue
             if edella.strip():
                 osat.append({'laji': 'tarina', 'html': teksti_htmlksi(edella)})
             osat.append({'laji': 'vuoro'})
@@ -156,8 +149,7 @@ def jasenna(lahde):
         loput = runko[kohta:]
         if loput.strip():
             osat.append({'laji': 'tarina', 'html': teksti_htmlksi(loput)})
-        # VARAPOLKU jakaa luukun 24 lopun kahtia. Ne nakyvat yhta aikaa,
-        # joten perakkaiset tarinapalat yhdistetaan takaisin yhdeksi.
+        # Perakkaiset tarinapalat nakyvat yhta aikaa, joten ne ovat yksi osa.
         yhdistetty = []
         for o in osat:
             if (o['laji'] == 'tarina' and yhdistetty
@@ -172,7 +164,6 @@ def jasenna(lahde):
             'osa': osa_kohdassa(m.start()),
             'osat': osat,
             'vuoroja': vuoroja,
-            'varapolku': bool(varapolku),
         })
     return paivat
 
@@ -603,7 +594,6 @@ def rakenna(paivat, tehtavat, vaihekuvat, paivakuvat, jalkeenkuvat, tkuvat):
             # P142: jalkeen-kuva vaihtuu toiseen kesken tarinaosan (tai None).
             # Ks. tehtavat.json/kuvanvaihto; vaihtohetki on `sekunti`.
             'kuvanvaihto': tehtavat.get('kuvanvaihto', {}).get(str(p['paiva'])),
-            'varapolku': p['varapolku'],
             'osat': osat,
         })
 

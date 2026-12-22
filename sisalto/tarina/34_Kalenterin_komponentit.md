@@ -34,13 +34,13 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | koko | sääntöjä | esimerkkejä |
 |---|---|---|
 | `0` | 2 | `.arkki__sulku button`, `.arkki--ruudut .piste` |
-| `.54rem` | 1 | `.todisteet__lokero .todiste` |
 | `.58rem` | 1 | `.kuvapuuttuu` |
-| `.62rem` | 1 | `.todiste` |
 | `.67em` | 1 | `.vaakanaytto__rivi--valmis` |
 | `.68rem` | 1 | `.aikajana__paat` |
 | `.72rem` | 1 | `.soitin__aika` |
-| `.78rem` | 1 | `.todisteet__teksti` |
+| `.74rem` | 1 | `.todiste` |
+| `.8rem` | 1 | `.todisteet__lokero .todiste` |
+| `.95rem` | 1 | `.todisteet__teksti` |
 | `1em` | 1 | `.kyltti__rivi--painettu` |
 | `1.05em` | 1 | `.kyltti__rivi--kasiala` |
 | `8px` | 1 | `.vuoro__tuotos .lampo__luku` |

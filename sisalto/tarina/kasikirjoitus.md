@@ -1582,156 +1582,106 @@ Nauraako Pahvi myös huomenna?
 
 ## 24. joulukuuta – Maailman mahdottomin laskutoimitus
 
-Jouluaatto oli saapunut.
+Oli jouluaatto. Lunta satoi hiljaa, kun koko tehtaan väki kulki pihalle suuren kuusen luo. Kuusi oli pimeä, ja sen oksat notkuivat lunta.
 
-Basso oli pukeutunut joulupukiksi. Punaisen takin alta näkyivät edelleen hänen turkoosivalkoiset housunsa ja jalassa olivat tutut pinkit saappaat.
+Pienin apina katsoi pimeää kuusta. Sitten se katsoi palaa kädessään. Se oli sen oma pala joulupizzasta, ja sen vatsa kurisi.
 
-Poksi istui hänen vieressään lentävässä pizzareessä.
+Pikkuapina tepasteli kuusen luo, nousi varpailleen ja ripusti palan alimmalle oksalle.
 
-Tehtaan kaikki valot loistivat.
+Kokkiapina kumartui sen viereen.
 
-Apinat ja pizzalaatikot vilkuttivat.
+– Miksi sinä annoit palasi kuuselle?
 
-Pahvi seisoi ylimmällä parvekkeella ja hymyili.
+– Siinä hehkuvassa robotin kuvassa kaikki jakoivat tämän kuusen alla. He näyttivät onnellisilta. Minulla ei ole koskaan ollut joulua. Haluan, että se joulu tulee takaisin.
 
-Mutta Basso oli edelleen huolissaan.
+Kokkiapina katsoi omaa palaansa pitkään. Sitten se ripusti sen pienen apinan palan viereen ja lisäsi oksalle vielä vanhan kauhansa.
 
-– Poksi, meillä on reessä vain kymmenen pizzaa, ja tehtaan ulkopuolelta on tullut kaksikymmentä joulutoivetta. Montako meiltä puuttuu?
+– Toiveen mukaan, se sanoi.
 
-[[LAPSEN VUORO: Lapsi laskee, montako pizzaa puuttuu.]]
+Ja koska ne olivat apinoita, muutkin alkoivat apinoida. Yksi kerrallaan apinat ripustivat oksille omat joulupizzapalansa, kaikkein rakkainta, mitä niillä oli.
 
-– Liian monta, Poksi totesi.
+Loota seisoi hetken paikallaan. Sitten se avasi kantensa ja kaivoi sieltä jotain punaista. Se oli kokin kadonnut patakinnas.
 
-Basso katsoi tilausten osoitteita.
+– Parempi antaa pois, Loota mutisi.
 
-Jokainen oli kirjoittanut oman toiveensa.
+Kokkiapina sai vihdoin patakintaalleen parin. Se ripusti kintaat rinnakkain oksalle kuin kaksi pientä joulusukkaa.
 
-Hän ei halunnut jättää ketään ilman.
+Täytteet kiipesivät itse oksille. Kala asettui korkealle kuin kuningas, kinkku aurinkolaseissaan sen viereen ja herkkusieni arvokkaasti vähän alemmas. Pieni oliivi nousi kuitenkin kaikkein ylimäksi lähes latvaan. Perässä kiipesivät tomaatti, ananas, sinihomejuusto, katkarapu, munakoiso ja rucola, kunnes kuusessa oli kaikki kymmenen täytettä.
 
-– Lähdetään silti, Basso sanoi. – Annetaan ainakin se, mitä meillä on.
+Kuusi oli upea, mutta jotain siitä vielä puuttui.
 
-Hän ripusti lyhtynsä reen keulaan. Lyhty oli kerännyt valoa koko joulukuun, ja nyt se näytti tietä.
+Silloin pizzamiljonääri astui esiin. Sen kädessä oli lasikupu, jonka se oli kantanut holvistaan. Kuvun alla oli sen kaikkein ensimmäinen pizzapala, ensipala. Pizzamiljonääri kiipesi tikkaat ylös ja asetti ensipalansa kuusen latvaan.
 
-P1-ZZ4 käynnisti palkeet.
+Basso nosti lyhdyn. Sen kymmenen kiveä hehkuivat kaikissa väreissään kuin taivaalla sateenkaari ja revontulet tanssisivat polkkaa.
 
-PUH! PUH! PUH!
+– Tämä valo kasvoi aina, kun sinä ratkaisit tehtävän, Basso sanoi. – Jaetaan se kaikille.
 
-Reki nousi ilmaan ja lensi tähtitaivaalle.
+Valo nousi lyhdystä, kiersi kuusen ympäri ja syttyi latvan ensipalaan. Pala loisti kuin kirkas kultainen tähti, ja koko kuusi alkoi loistaa. Tehtaan nurkista karkasi viimeinen violetti savunhaiku. Se haihtui talvi-iltaan eikä enää palannut. Basson lyhty sammui hiljaa. Sen tehtävä oli tehty, sillä valoa oli nyt kaikkialla.
 
-Ensimmäisen talon ikkunassa odotti sama pieni apina, jonka kanssa Basso oli jakanut sydäntomaattipalansa portailla. Basso ojensi sille pizzalaatikon.
+Kaikki seisoivat kuusen ympärillä hymyssä suin. Mutta pöydät olivat tyhjiä, sillä kaikki oli annettu pois. Kurrrr. Jonkun vatsa murisi. Sitten toisen ja kolmannen.
 
-Apina avasi laatikon.
+– Missä Pahvi on? Poksi kysyi. – Ja P1-ZZ4?
 
-Siellä oli juuri sen toivoma pizza.
+Kukaan ei ollut nähnyt niitä koko päivänä.
 
-Sen kasvot kirkastuivat.
+– Ennen vanhaan joulupukki lähti jouluaattona punaisella reellä jakamaan pizzoja, kokkiapina sanoi. – Mutta joulupukkia ei ole näkynyt vuosikausiin!
 
-– Hyvää joulua! Basso ja Poksi huusivat.
+– Tämä on tapaus mestarietsivälle! Kansi sanoi ja nosti suurennuslasinsa. – Minulla on kolme kysymystä, Kansi jatkoi dramaattisesti. – Ensimmäinen: kuka tietää, mitä muut toivovat? Toinen: kuka osaa tehdä joulupizzaa? Ja kolmas: kuka haluaa jakaa?
 
-Basso palasi rekeen.
+Kansi kiersi kuusen ympäri ja heilautti suurennuslasiaan kuin taikuri taikasauvaansa.
 
-– Yksi annettu. Montako on jäljellä?
+– Moni sopii yhteen kysymykseen. Mutta joulupukki sopii kaikkiin kolmeen. Etsitään todisteet!
 
-[[LAPSEN VUORO: Lapsi ennustaa, montako pizzaa reessä on nyt, ja laskee ne sitten.]]
+[[LAPSEN VUORO: Lapsi vie todistekortit kysymysten alle ja selvittää, kuka on joulupukki.]]
 
-Poksi laski pizzat.
+– Pahvi! Basso huudahti. – Mutta missä se on?
 
-– Kymmenen.
+Silloin taivaalta kuului outo ääni. VHHHUUUM!
 
-– Ei, Poksi. Kymmenen miinus yksi on yhdeksän.
+Tähtien välistä syöksyi punainen reki, ja sen perässä leiskui kultainen rakettiliekki. Reen edessä lensi peltinen poro. Sen kypärästä törrötti kaksi pahvista sarvea, nenä hehkui punaisena, ja nenän alla kiemurtelivat tutut kultaiset viikset.
 
-Poksi laski uudelleen.
+Ohjaksissa istui joulupukki punaisessa takissaan ja tupsulakissaan. Takin alta pilkisti punaisena hehkuva sydän.
 
-– Kymmenen.
+– HOU. HOU. HOU. JOULUPUKKI SAAPUU.
 
-Basso laski itse.
+Joulupukki heitteli reestä lahjoja oikealle ja vasemmalle. Ne olivat pizzanpalan muotoisia paketteja, ja apinat hyppivät niitä kiinni riemusta kiljuen. Ensimmäinen paketti osui suoraan Basson syliin.
 
-Kymmenen.
+– Tämä on sinulle, joulupukki sanoi. – Avaa se!
 
-– MITÄ?!
+[[LAPSEN VUORO: Lapsi avaa lahjan, jossa on hänen toivepizzansa.]]
 
-He lensivät seuraavan talon luokse.
+Sitten lahjoja satoi kaikille: kokkiapinalle, Lootalle ja Kannelle, pizzamiljonäärille ja pienimmälle apinalle. Jokaisessa paketissa oli juuri sen oma toivepizza.
 
-Basso antoi toisen pizzan.
+– Mutta varastothan olivat tyhjät! kokkiapina ihmetteli.
 
-Palattuaan rekeen hän laski pizzat jälleen.
+– Se on joulupizzan salaisuus! NAAAAARSK! joulupukki huusi ja nauroi.
 
-Kymmenen.
+Reki laskeutui kuusen juurelle, ja poro laski vielä kerran.
 
-Hän kurkisti reen alle.
+– LASKELMA. KAIKKI ANTOIVAT OMASTAAN. JÄLJELLÄ: NOLLA. SAATU: ENEMMÄN KUIN KOSKAAN… VIRHE. VIRHE… EI. TÄMÄ EI OLE VIRHE. TÄMÄ ON JOULU.
 
-Hän tarkisti hyllyt.
+Basso purskahti nauruun.
 
-Hän tutki oman joulupukin lakkinsakin.
+– Nyt minä ymmärrän, Poksi! Silloin portailla minä laskin pizzoja. Olisi pitänyt laskea iloa.
 
-– Poksi! Minä vähennän näitä koko ajan, mutta nämä eivät vähene!
+– Se on maailman mahdottomin laskutoimitus, Poksi sanoi. – Jaettu ilo kasvaa myös antajallaan!
 
-Poksi nauroi.
+Kansi ripusti suurennuslasinsa kuuseen.
 
-– Ehkä sinä lasket taas väärää asiaa.
+– Tapaus ratkaistu.
 
-– Mutta pizzatkaan eivät vähene!
+– Minä lakkasin jo odottamasta, joulupukki sanoi hiljaa.
 
-Poksi katsoi tähtitaivasta.
+– JOULU PALASI. JA SINÄ MYÖS, VANHA YSTÄVÄ.
 
-– Sitten taitaa olla joulu.
+Joulupukki nauroi niin, että kulmat narisivat. NAAAAARSK! Reki nousi taas tähtiin. Maailmassa oli vielä paljon apinoita, joiden toiveet oli toteutettavana.
 
-He jatkoivat matkaansa.
+– Hyvää joulua, Basso kuiskasi lyhdylle. – Ja kiitos, että jaoit valoasi.
 
-Jokainen sai oman toivepizzansa.
+[[KOUKKU]]
 
-Jokainen lahja annettiin täydestä sydämestä.
+Kiitos, että olit mukana selvittämässä joulupizzan salaisuutta. Joka kerta, kun ratkaisit tehtävän, lyhdyn valo kasvoi. Nyt se valo loistaa pizzatehtaan kuusen latvassa.
 
-Ja aina, kun yksi pizza annettiin, reen pohjalle ilmestyi uusi, höyryävä pizza.
+Ja joulupizzan salaisuushan ei ole vain apinoiden juttu. Tänään voit kokeilla sitä itse: jaa jollekulle jotain omastasi ja katso, mitä tapahtuu.
 
-Kun viimeinenkin toive oli toteutettu, reen pohjalle jäi vielä yksi pizza. Basso nosti sen varovasti esiin. Siinä oli {TOIVEPIZZA}.
-
-– Tämä on sinulle, lyhdyn kantaja, Basso sanoi. – Muistatko, kun kysyin sinulta toivettasi? En tiennyt sitä. Siksi kysyin.
-
-[[VARAPOLKU: Jos kalenteri ei muista lapsen toivetta, Basso sanoo ennen tätä: ”Hetkinen. Me emme ole vielä kysyneet sinulta!” ja lapsi valitsee toivepizzansa nyt.]]
-
-Viimein Basso ja Poksi palasivat tehtaalle.
-
-Kaikki olivat kokoontuneet pitkän pöydän ääreen.
-
-Kokki kantoi pöytään pizzan jokaiselle, ja jokainen pizza oli erilainen.
-
-– Toiveen mukaan! hän hihkaisi.
-
-Pahvi oli säästänyt heille viimeisen palan sydämenmuotoisesta pizzastaan.
-
-Basso nosti sen korkealle.
-
-Pizzapala alkoi hehkua.
-
-Sen ympäriltä levisi kultaisia valonsäteitä koko tehtaaseen. Putket, uunit, kuljetushihnat ja jokainen pieni joululamppu syttyivät loistamaan kirkkaammin kuin koskaan ennen.
-
-Basso jakoi pizzapalan Poksin ja Pahvin kanssa.
-
-Hän ei enää laskenut, kuinka paljon hänelle itselleen jäi.
-
-Hän tiesi, että hänellä oli tarpeeksi.
-
-P1-ZZ4 tulosti vielä viimeisen laskelmansa.
-
-**JAETTU ILO: KASVAA.**
-
-**JOULUN IHME: EI VOIDA MITATA.**
-
-**PIZZAN MÄÄRÄ: VIRHE. VIRHE. VIRHE.**
-
-Kaikki purskahtivat nauruun.
-
-Ja niin pizzatehtaalla vietettiin kaikkein ihaninta joulua pitkään aikaan.
-
-Ei siksi, että jokainen olisi saanut kaiken, mitä halusi.
-
-Vaan siksi, että jokainen oli saanut olla mukana ja jokaisella oli jotakin arvokasta annettavaa toiselle.
-
-Pahvi katsoi vanhaa, paikattua sydäntään.
-
-Tehdas oli löytänyt kadonneen sydämensä.
-
-**Every Pizza Counts.**
-
-**Hyvää joulua!**
+Oikein hyvää joulua!

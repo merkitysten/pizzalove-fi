@@ -1522,58 +1522,128 @@
     ],
     "24": [
       {
-        "laji": "valinta",
-        "ohje": "Valitse luku.",
-        "valinnat": [
+        "laji": "todisteet",
+        "jalkeenKuva": true,
+        "ohje": "Kuuntele jokainen todistekortti ja vie se oikean kysymyksen alle. Katso sitten, kenen nimi löytyy kaikkien kolmen kysymyksen alta. Hän on joulupukki.",
+        "kysymykset": [
+          "Kuka tietää, mitä muut toivovat?",
+          "Kuka osaa tehdä joulupizzaa?",
+          "Kuka haluaa jakaa?"
+        ],
+        "kortit": [
           {
-            "tunnus": "5",
-            "teksti": "5"
+            "paiva": 2,
+            "kysymys": 1,
+            "rajaus": [
+              0,
+              0.45,
+              0.55
+            ],
+            "teksti": "Basso kysyi sinulta, millaisen pizzan toivot."
           },
           {
-            "tunnus": "10",
-            "teksti": "10"
+            "paiva": 14,
+            "kysymys": 1,
+            "rajaus": [
+              0.32,
+              0.17,
+              0.55
+            ],
+            "teksti": "Pahvi seurasi kaukoputkella koko tehdasta ja tiesi, mistä jokainen riiteli."
           },
           {
-            "tunnus": "20",
-            "teksti": "20"
+            "paiva": 18,
+            "kysymys": 2,
+            "rajaus": [
+              0.38,
+              0.23,
+              0.6
+            ],
+            "teksti": "Kokkiapina teki pizzoja liukuhihnalla."
           },
           {
-            "tunnus": "30",
-            "teksti": "30"
+            "paiva": 23,
+            "kysymys": 2,
+            "rajaus": [
+              0,
+              0.53,
+              0.6
+            ],
+            "teksti": "Pahvi toi joulupizzan reseptin."
+          },
+          {
+            "paiva": 22,
+            "kysymys": 3,
+            "rajaus": [
+              0,
+              0.72,
+              0.5
+            ],
+            "teksti": "Poksi halasi P1-ZZ4:n lämpimäksi."
+          },
+          {
+            "paiva": 22,
+            "kysymys": 3,
+            "rajaus": [
+              0.42,
+              0.53,
+              0.58
+            ],
+            "teksti": "Pahvi antoi P1-ZZ4:lle rakkaimman muistonsa."
           }
         ],
-        "vastaukset": {
-          "10": "– Kaksikymmentä toivetta ja kymmenen pizzaa, Basso laski. – Kymmenen puuttuu.",
-          "muu": "– Kaksikymmentä miinus kymmenen, Basso laski ääneen. – Kymmenen puuttuu."
-        },
-        "paattaa": [
-          "10"
+        "vaihtoehdot": [
+          {
+            "teksti": "Basso"
+          },
+          {
+            "teksti": "Poksi"
+          },
+          {
+            "teksti": "kokkiapina"
+          },
+          {
+            "teksti": "Pahvi",
+            "oikein": true
+          },
+          {
+            "teksti": "sinä"
+          }
         ],
-        "kuittaus": "Laskit, montako pizzaa puuttuu.",
-        "kuittausApu": "Basso laski puuttuvat itse."
+        "sanat": {
+          "lokero": "Kysymys {N}: aseta kortti tähän",
+          "jatka": "Jatka tarinaa"
+        },
+        "vastaukset": {
+          "alku": "Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.",
+          "korttiValittu": "Napauta nyt paikkaa kysymyksen alla.",
+          "valitseEnsin": "Napauta ensin korttia.",
+          "toinenKysymys": "Kortti kuuluu toisen kysymyksen alle.",
+          "kesken": "Napauta seuraavaa korttia.",
+          "kaikkiSijoitettu": "Kuka sopii kaikkiin kolmeen?",
+          "vaara": "Hän sopii yhteen kysymykseen. Kuka sopii kaikkiin kolmeen?"
+        },
+        "kuittaus": "Selvitit, kuka on joulupukki.",
+        "kuittausApu": "Kansi selvitti, kuka on joulupukki."
       },
       {
-        "laji": "reki",
-        "ohje": "Ennusta ensin, laske sitten.",
-        "valinnat": [
-          8,
-          9,
-          10,
-          11
+        "laji": "lahja",
+        "ohje": "Napauta lahjaa.",
+        "kuvat": [
+          "luukku-24-lahja-1.webp",
+          "luukku-24-lahja-2.webp",
+          "luukku-24-lahja-3.webp",
+          "luukku-24-lahja-4.webp"
         ],
-        "laskuohje": "Laske nyt pizzat. Napauta jokainen.",
-        "maara": 10,
-        "pizza": [
-          3,
-          7
-        ],
-        "vastaukset": {
-          "9": "Ennustit yhdeksän. Laskit pizzat yksi kerrallaan.",
-          "muu": "Laskit pizzat yksi kerrallaan."
+        "sanat": {
+          "paketti": "Lahjapaketti: napauta ja avaa",
+          "jatka": "Jatka tarinaa"
         },
-        "teko": "Ennustit {N} ja laskit pizzat.",
-        "kuittaus": "Laskit reen pizzat.",
-        "kuittausApu": "Poksi laski pizzat."
+        "vastaukset": {
+          "avattu": "Pizza, jossa on {TOIVE}. Juuri sitä sinä toivoit jo joulukuun toisena päivänä."
+        },
+        "kuittaus": "Avasit lahjasi.",
+        "kuittausApu": "Basso auttoi avaamaan lahjasi."
       }
     ]
   },

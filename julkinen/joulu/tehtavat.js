@@ -727,7 +727,7 @@ function tilattuKuva(polku, luokka, teksti) {
   return kuva;
 }
 
-/* ---------------------------------------------- 2a · toivepizza (ja 24 varapolku) */
+/* ---------------------------------------------- 2a · toivepizza (myös luukun 24 paketissa) */
 TEHTAVAT.toivepizza = function (paikka, o, luukku, valmis, apu) {
   /* ⚠️ LAPSI TÖPSYTTELEE TÄYTTEET ITSE (P41.5, Marko 1.12.2026).
      Ennen: nappi päälle/pois ja kone levitti palat spiraalille. Nyt lapsi
@@ -743,7 +743,9 @@ TEHTAVAT.toivepizza = function (paikka, o, luukku, valmis, apu) {
      1,37-kertainen — sama mitattu sääntö kuin `levitaPohjalle`ssa. */
   var MAX_SADE = 40 - PALA_KOKO * 0.70;
 
-  var pohja = pizzaPohja('sailyta pohja--toive');
+  /* Luukussa 24 (P146) pohja on avatussa paketissa, ja paketti säilyy
+     kuittaukseen pohjineen. */
+  var pohja = pizzaPohja(o.pohjanPaikka ? 'lahja__pizza pohja--toive' : 'sailyta pohja--toive');
   var palat = [];
   var valittuArvo = null;
   var palaute = null;
@@ -856,7 +858,7 @@ TEHTAVAT.toivepizza = function (paikka, o, luukku, valmis, apu) {
      jäi jo kysymättä. */
   palaute = palauteKentta(paikka);
   paikka.appendChild(taytteet);
-  paikka.appendChild(pohja);
+  (o.pohjanPaikka || paikka).appendChild(pohja);
 
   var alusta = e('button', 'nappi nappi--kevyt toive__alusta', 'Aloita alusta');
   alusta.type = 'button';
@@ -5942,77 +5944,121 @@ TEHTAVAT.hyllyt = function (paikka, o, luukku, valmis, apu) {
   kerro(palaute, o.vastaukset.alku || '');
 };
 
-/* ------------------------------------- 23 · kuka on tänä vuonna joulupukki
+/* ------------------------------------- 24 · todistekortit: kuka on joulupukki (P146)
 
-   ⚠️ TÄLLÄ TEHTÄVÄLLÄ EI OLE OIKEAA VASTAUSTA, eikä se siis kieltäydy
-   kertaäkään. Todistekortti kelpaa mille tahansa kysymykselle, ja valinnan
-   tekee lapsi — myös itsensä voi valita (lyhdyn kantaja).
+   Lapsi vie kuusi todistekorttia kolmen kysymyksen alle ja valitsee sitten,
+   kuka sopii kaikkiin kolmeen. Oikea vastaus on Pahvi.
 
-   ⚠️ KORTIT OVAT JOULUKUUN OMIA KUVIA, EIVÄT UUSIA (tyylisääntö 7b:
-   rajaus olemassa olevasta kuvituksesta). Siksi tämä luukku ei odota
-   yhtään kuvaa.
+   ⚠️ LAPSI EI VÄLTTÄMÄTTÄ OSAA LUKEA (Marko 22.12.2026). Kortin napautus
+   valitsee sen JA soittaa `todiste-NN-K` (K = kortin järjestysnumero), ja
+   uusi napautus soittaa saman uudelleen. Kysymyksen tekstin napautus
+   soittaa `kysymys-NN-K`; lokero sen alla ottaa kortin vastaan.
 
-   ⚠️ TARINA EI KERRO OMAA VASTAUSTAAN ENNEN LASTA: vuoro valmistuu vasta
-   kun lapsi on valinnut. */
+   ⚠️ VÄÄRÄ PAIKKA EI OLE «VÄÄRIN» (P91 kohta 5): lokero heilahtaa, kortti
+   pysyy valittuna ja lapsi kokeilee toista. Väärä nimi soittaa
+   `tehtava-NN-vaara`, ja nimet pysyvät valittavina.
+
+   ⚠️ KORTTIEN KUVAT OVAT LUUKKUJEN OMIA KUVIA (P47, P146). `rajaus` on
+   [vasen, ylä, leveys] osuuksina kuvasta: pienessä kortissa koko kuvasta
+   ei näkisi, kenestä kortti kertoo. */
 TEHTAVAT.todisteet = function (paikka, o, luukku, valmis, apu) {
   var kortit = o.kortit || [];
   var kysymykset = o.kysymykset || [];
-  var valittuKortti = null;
+  var VAST = o.vastaukset || {};
+  var SANAT = o.sanat || {};
+  var valittuKortti = null;     // { nappi, data }
   var sijoitettu = 0;
   var ohi = false;
   var palaute = palauteKentta(paikka);
 
+  function nro2(n) { return (n < 10 ? '0' : '') + n; }
+  function soitaTodiste(alku, loppu) {
+    if (apu && apu.soitaSanat) {
+      apu.soitaSanat([alku + '-' + nro2(Number(luukku && luukku.paiva) || 24) + '-' + loppu]);
+    }
+  }
+  function torju(n) {
+    n.classList.remove('todisteet--torju');
+    void n.offsetWidth;
+    n.classList.add('todisteet--torju');
+  }
+
   var pakka = e('div', 'todisteet__pakka');
+  /* `sailyta`: lapsen ratkaisu jää kuittaukseen näkyviin. */
   var kysymysrivi = e('div', 'todisteet__kysymykset sailyta');
-  /* `sailyta`: lapsen oma valinta jää kuittaukseen näkyviin. */
   var valintarivi = e('div', 'todisteet__valinnat sailyta');
 
-  var kysymyslaatikot = kysymykset.map(function (k, i) {
+  function sijoita(lokero, kysymys) {
+    if (ohi) return;
+    if (!valittuKortti) { kerro(palaute, VAST.valitseEnsin); return; }
+    if (valittuKortti.data.kysymys !== kysymys) {
+      kerro(palaute, VAST.toinenKysymys);
+      torju(lokero);
+      return;
+    }
+    /* ⚠️ SIJOITETTU KORTTI EI OLE ENÄÄ NAPPI. Nappi napin sisällä on
+       kelvotonta HTML:ää ja näyttää lapselle yhä painettavalta. */
+    var n = valittuKortti.nappi;
+    n.classList.remove('todiste--valittu');
+    var kopio = e('span', n.className + ' vuoro__inertti');
+    kopio.innerHTML = n.innerHTML;
+    kopio.setAttribute('role', 'img');
+    kopio.setAttribute('aria-label', valittuKortti.data.teksti);
+    lokero.appendChild(kopio);
+    n.disabled = true;
+    n.style.visibility = 'hidden';
+    valittuKortti = null;
+    sijoitettu += 1;
+    if (sijoitettu < kortit.length) { kerro(palaute, VAST.kesken); return; }
+    pakka.style.display = 'none';
+    valintarivi.style.display = '';
+    kerro(palaute, VAST.kaikkiSijoitettu);
+  }
+
+  kysymykset.forEach(function (k, i) {
     var laatikko = e('div', 'todisteet__kysymys');
-    laatikko.appendChild(e('p', 'todisteet__teksti', k));
+    var teksti = e('button', 'todisteet__teksti', k);
+    teksti.type = 'button';
+    teksti.addEventListener('click', function () { soitaTodiste('kysymys', i + 1); });
+    laatikko.appendChild(teksti);
     var lokero = e('button', 'todisteet__lokero');
     lokero.type = 'button';
-    lokero.setAttribute('aria-label', o.sanat.lokero.replace('{N}', String(i + 1)));
-    lokero.addEventListener('click', function () {
-      if (ohi || !valittuKortti) { kerro(palaute, o.vastaukset.valitseEnsin); return; }
-      /* ⚠️ SIJOITETTU KORTTI EI OLE ENÄÄ NAPPI. Nappi napin sisällä on
-         kelvotonta HTML:ää ja näyttää lapselle yhä painettavalta, vaikka
-         se olisi pois käytöstä. Ilme tulee luokista, joten kuva ei muutu. */
-      var sijoitettuKortti = e('span', valittuKortti.className.replace('todiste--valittu', '')
-                                       + ' vuoro__inertti');
-      sijoitettuKortti.innerHTML = valittuKortti.innerHTML;
-      sijoitettuKortti.setAttribute('role', 'img');
-      sijoitettuKortti.setAttribute('aria-label', valittuKortti.getAttribute('aria-label') || '');
-      lokero.appendChild(sijoitettuKortti);
-      valittuKortti.classList.remove('todiste--valittu');
-      valittuKortti.disabled = true;
-      valittuKortti.style.visibility = 'hidden';
-      valittuKortti = null;
-      sijoitettu += 1;
-      if (sijoitettu < kortit.length) { kerro(palaute, o.vastaukset.kesken); return; }
-      kerro(palaute, o.vastaukset.kaikkiSijoitettu);
-      valintarivi.style.display = '';
-    });
+    lokero.setAttribute('aria-label', (SANAT.lokero || '').replace('{N}', String(i + 1)));
+    lokero.addEventListener('click', function () { sijoita(lokero, i + 1); });
     laatikko.appendChild(lokero);
     kysymysrivi.appendChild(laatikko);
-    return lokero;
   });
 
-  kortit.forEach(function (k) {
+  kortit.forEach(function (k, i) {
     var n = e('button', 'todiste');
     n.type = 'button';
+    var kehys = e('span', 'todiste__kehys');
     var kuva = e('img', 'todiste__kuva');
-    kuva.src = 'kuvat/luukku-' + (k.paiva < 10 ? '0' : '') + k.paiva + '.webp';
+    kuva.src = 'kuvat/luukku-' + nro2(k.paiva) + '.webp';
     kuva.alt = '';
-    n.appendChild(kuva);
-    n.appendChild(e('span', 'todiste__teksti', k.teksti));
-    n.setAttribute('aria-label', k.teksti);
+    var r = k.rajaus || [0, 0, 1];
+    kuva.style.width = (100 / r[2]) + '%';
+    kuva.style.transform = 'translate(' + (-r[0] * 100) + '%,' + (-r[1] * 100) + '%)';
+    kehys.appendChild(kuva);
+    n.appendChild(kehys);
+    /* Robotin nimi ei katkea tavuviivan kohdalta. */
+    var teksti = e('span', 'todiste__teksti');
+    k.teksti.split(/(P1-ZZ4\S*)/).forEach(function (pala) {
+      if (pala) teksti.appendChild(e('span', /^P1/.test(pala) ? 'todiste__nimi' : null, pala));
+    });
+    n.appendChild(teksti);
+    n.setAttribute('aria-pressed', 'false');
     n.addEventListener('click', function () {
       if (ohi || n.disabled) return;
-      if (valittuKortti) valittuKortti.classList.remove('todiste--valittu');
-      valittuKortti = n;
+      if (valittuKortti) {
+        valittuKortti.nappi.classList.remove('todiste--valittu');
+        valittuKortti.nappi.setAttribute('aria-pressed', 'false');
+      }
+      valittuKortti = { nappi: n, data: k };
       n.classList.add('todiste--valittu');
-      kerro(palaute, o.vastaukset.korttiValittu);
+      n.setAttribute('aria-pressed', 'true');
+      kerro(palaute, VAST.korttiValittu);
+      soitaTodiste('todiste', i + 1);
     });
     pakka.appendChild(n);
   });
@@ -6026,23 +6072,106 @@ TEHTAVAT.todisteet = function (paikka, o, luukku, valmis, apu) {
     n.type = 'button';
     n.addEventListener('click', function () {
       if (ohi) return;
+      if (!v.oikein) {
+        kerro(palaute, VAST.vaara);
+        torju(n);
+        soitaTodiste('tehtava', 'vaara');
+        return;
+      }
       ohi = true;
-      Array.prototype.slice.call(valintarivi.querySelectorAll('button'))
-        .forEach(function (x) { x.disabled = true; });
-      /* ⚠️ MYÖS LOKEROT: ne ovat `sailyta`-osassa, joka jää kuittaukseen,
-         ja kuittauksessa ei saa olla toimivia nappeja. */
-      kysymyslaatikot.forEach(function (x) { x.disabled = true; });
+      /* Molemmat rivit jäävät kuittaukseen, eikä siinä saa olla toimivia
+         nappeja. */
+      [valintarivi, kysymysrivi].forEach(function (rivi) {
+        Array.prototype.forEach.call(rivi.querySelectorAll('button'),
+          function (x) { x.disabled = true; });
+      });
       n.classList.add('valinta--valittu');
-      /* ⚠️ VASTAUS ON LAPSEN. Palaute toistaa hänen valintansa eikä
-         arvioi sitä — eikä kerro että jokin muu olisi ollut oikein. */
-      kerro(palaute, v.kuittaus || '', true);
-      lopeta(paikka, valmis);
+      kerro(palaute, '');
+      lopeta(paikka, valmis, SANAT.jatka);
     });
     valintarivi.appendChild(n);
   });
   paikka.appendChild(valintarivi);
 
-  kerro(palaute, o.vastaukset.alku || '');
+  kerro(palaute, VAST.alku || '');
+  if (apu && apu.soitaOhje) {
+    apu.soitaOhje('tehtava-' + nro2(Number(luukku && luukku.paiva) || 24) + '-1');
+  }
+};
+
+/* ------------------------------------- 24 · joulupukin lahja (P146)
+
+   Pizzanpalan muotoinen paketti aukeaa kolmella napautuksella, ja siinä on
+   lapsen oma toivepizza luukusta 2. Ääni: «Pizza, jossa on» + täytteiden
+   sanat + «Juuri sitä sinä toivoit…».
+
+   Jos laitteella ei ole toivetta, avatussa paketissa on tyhjä pizzapohja ja
+   lapsi täyttää sen (`toivepizza`, sama tehtävä kuin luukussa 2). Tyhjä
+   lista on eri asia kuin puuttuva toive: pelkkä pohja on sekin toive.
+
+   ⚠️ KUVAT OVAT MARKON (P47). Koodi piirtää paketin päälle vain saman
+   pizzan kuin muissakin luukuissa. */
+TEHTAVAT.lahja = function (paikka, o, luukku, valmis, apu) {
+  var KUVAT = o.kuvat || [];
+  var SANAT = o.sanat || {};
+  var vaihe = 0;
+  var palaute = palauteKentta(paikka);
+  var kehys = e('div', 'lahja sailyta');
+  var paketti = e('button', 'lahja__paketti');
+  paketti.type = 'button';
+  paketti.setAttribute('aria-label', SANAT.paketti || 'Lahjapaketti');
+  var kuva = e('img', 'lahja__kuva');
+  kuva.alt = '';
+  kuva.draggable = false;
+  kuva.src = 'kuvat/' + KUVAT[0];
+  paketti.appendChild(kuva);
+  kehys.appendChild(paketti);
+  paikka.appendChild(kehys);
+  /* Seuraavat vaiheet valmiiksi, jotta napautus näkyy heti. */
+  KUVAT.slice(1).forEach(function (k) { new Image().src = 'kuvat/' + k; });
+
+  function esittele() {
+    var toive = apu.toive() || [];
+    kerro(palaute, ((o.vastaukset || {}).avattu || '')
+      .replace('{TOIVE}', JOULUJAETTU.toive(toive, false)), true);
+    var taytteet = JOULUJAETTU.taytteidenAanet(toive);
+    if (apu.soitaSanat) {
+      apu.soitaSanat(['lahja-24-1']
+        .concat(taytteet.length ? taytteet : ['taytteet/pelkka-pohja'], ['lahja-24-2']));
+    }
+    lopeta(paikka, valmis, SANAT.jatka);
+  }
+
+  function avattu() {
+    paketti.disabled = true;
+    if (apu.toive()) {
+      var pizza = pizzaPohja('lahja__pizza');
+      levitaPohjalle(pizza, apu.taytteet, apu.toive(), 17, 'tiheys');
+      kehys.appendChild(pizza);
+      esittele();
+      return;
+    }
+    var valitsin = e('div', 'lahja__valitsin');
+    paikka.appendChild(valitsin);
+    TEHTAVAT.toivepizza(valitsin, { pohjanPaikka: kehys }, luukku, function () {
+      /* Lapsen oma pizza jää pakettiin sellaisena kuin hän sen teki. */
+      var oma = kehys.querySelector('.lahja__pizza');
+      oma.removeAttribute('tabindex');
+      oma.classList.add('lahja__pizza--valmis');
+      paikka.removeChild(valitsin);
+      esittele();
+    }, apu);
+  }
+
+  paketti.addEventListener('click', function () {
+    if (vaihe >= 3) return;
+    vaihe += 1;
+    kuva.src = 'kuvat/' + KUVAT[vaihe];
+    paketti.classList.remove('lahja__paketti--repeaa');
+    void paketti.offsetWidth;
+    paketti.classList.add('lahja__paketti--repeaa');
+    if (vaihe === 3) avattu();
+  });
 };
 
 /* ------------------------------------------ 20 · kahden täytteen parit

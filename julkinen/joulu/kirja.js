@@ -235,6 +235,8 @@ var KIRJA = (function () {
        lapsen teko (tai tarinan oma jatko) sai aikaan. */
     var viimeinen = -1;
     l.osat.forEach(function (o, i) { if (o.laji === 'vuoro') viimeinen = i; });
+    /* P146: luukussa 24 kuva on todisteiden jälkeen, ennen lahjaa. */
+    l.osat.forEach(function (o, i) { if (o.jalkeenKuva) viimeinen = i; });
     var pala = 0;
     l.osat.forEach(function (o, i) {
       if (o.laji === 'tarina') {
@@ -612,6 +614,7 @@ function kirjanItsetesti(K) {
         jalkeenMitattu++;
         var viim = -1;
         l.osat.forEach(function (o, i) { if (o.laji === 'vuoro') viim = i; });
+        if (l.paiva === 24) viim = 1;     // P146: todisteiden jälkeen, ennen b-osaa
         var ennen = l.osat.slice(0, viim).filter(function (o) { return o.laji === 'tarina'; }).length;
         var edella = 0;
         Array.prototype.forEach.call(s.querySelectorAll('.tarina'), function (t) {
@@ -633,7 +636,7 @@ function kirjanItsetesti(K) {
       var pala = 'luukku-' + (l.paiva < 10 ? '0' : '') + l.paiva;
       vaite(a[0] === pala + '-a', 'luukku ' + l.paiva + ': ääni ei ala a-palasta (' + a[0] + ')');
       if (l.osat[l.osat.length - 1].laji === 'koukku') {
-        vaite(a[a.length - 1] === pala + '-koukku',
+        vaite(a[a.length - 1] === pala + (l.paiva === 24 ? '-loppu' : '-koukku'),
               'luukku ' + l.paiva + ': koukun ääni ei ole viimeisenä');
       }
       vaite(!!s.querySelector('.kirjasivu__kuuntele[data-paiva="' + l.paiva + '"]'),
