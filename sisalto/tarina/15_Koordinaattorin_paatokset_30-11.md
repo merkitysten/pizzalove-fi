@@ -1856,6 +1856,13 @@ P143:n robottimalli oli jo liukunutta versiota (pyöreä pää luukusta 13 alkae
 
 Järjestys (Marko): ensin luukkujen 23 ja 24 kuvat näillä malleilla. Kun 23 ja 24 on äänitetty, luukkujen 13–22 kuvat korjataan yhtenä eränä samoilla malleilla (samat tiedostonimet, ei uutta toteutusta Codelle).
 
+## P145 (22.12.) Kirjoitussääntöjä luukkujen 23–24 työstöstä (Marko)
+
+- Ei kollektiivista muistamista tai oivaltamista («kaikki muistivat»). Yksi hahmo muistaa, sanoo tai tekee, ja muut seuraavat perässä.
+- Ei liiallista selittämistä. Ihmeen saa jättää ihmeeksi («Se on joulupizzan salaisuus!»), syytä ei avata.
+- Jokaisella esineellä ja teolla pitää olla peruste aiemmasta tarinasta. Ennen viittausta tarkistetaan, mitä aiemmassa luukussa oikeasti tapahtui (esim. luukussa 9 valoa ei saatu talteen; pizzamiljonäärin holvin koodia ei kerrota).
+- Avoimet koukut maksetaan takaisin, kun mahdollista (esim. kokin patakinnas luukussa 24).
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
