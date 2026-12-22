@@ -1886,6 +1886,8 @@ Lähde: lukudokin luukut 23 ja 24 sellaisina kuin Marko ne hyväksyy (äänitys 
 
 **Vaihekuvat 23/24:** P139/P140 ennallaan.
 
+**Tila 22.12. klo 12.30:** luukku 23 on äänitetty. Dokin luukun 23 teksti on lopullinen ja vastaa äänitystä (koordinaattori tarkisti; tiedostot `luukku-23-a`, `tehtava-23-1`, `tehtava-23-vaara1`, `luukku-23-b`, `luukku-23-koukku` kuten yllä). Uusia repliikkejä: pizzamiljonääri jakaa kolme pizzaansa syötäväksi («TSAIJJAIJJAI! Näin pizzasta kuuluu nauttia!»), Pahvi ja P1-ZZ4 kipuavat yläkertaan. Kannutehtävän kuvat tulevat erikseen. Luukku 24 äänitetään myöhemmin.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
