@@ -1907,6 +1907,8 @@ Lähde: lukudokin luukut 23 ja 24 sellaisina kuin Marko ne hyväksyy (äänitys 
 4. Korttien 5 ja 6 tekstit muuttuivat äänityksessä: «Poksi halasi P1-ZZ4:n lämpimäksi.» ja «Pahvi antoi P1-ZZ4:lle rakkaimman muistonsa.» Muut kortit kuten dokissa.
 5. tarina.js:n luukku 24 dokin lukukäsikirjoituksen mukaan (koordinaattori synkkasi tekstin äänitykseen 23.12.), ja ?v=-leima (P119).
 
+**Luukku 24, korjaus 23.12. klo 0.10 (Marko):** lause «Pienin apina ei ollut koko joulukuussa sanonut sanaakaan.» poistettu tekstistä ja äänestä, ja c-osan hutiotto («Joulupukki nauroi…» alku, 1:30) poistettu. Uudet `luukku-24-a.m4a` (252,8 s) ja `luukku-24-c.m4a` (111,8 s); vanhat `aanet/vanhat_versiot/`.
+
 ✅ **P146, luukku 23 tehty (Code 22.12.). Luukku 24 on tekemättä.**
 - **Teksti:** `kasikirjoitus.md`:n luku 23 on lukudokin tekstin mukaan sanasta sanaan, otsikkona «Joulupizzan salaisuus». Marko antoi Codelle luvan tähän chatissa 22.12. («Kyllä, vie luukku 23»). Muihin lukuihin ei koskettu.
 - **Tehtävä `kannut`:** lapsi napauttaa kannua ja sitten kohdetta (hana, toinen kannu tai kulho). Hanan voi napauttaa myös ensin. «Kaada tyhjäksi» on kannun alla. Väärästä määrästä kulho pysyy tyhjänä ja vesi jää kannuun. Määrä ei näy numerona, mutta ruudunlukija saa sen sanoina. Neljän desin jälkeen vesi näkyy kulhossa ja lapsi painaa «Jatka tarinaa» (P57). Kulho jää kuittaukseen (P77).
