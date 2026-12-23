@@ -386,9 +386,13 @@
     "lataa_teksti": "Fullständiga regler för alla spellägen på finska, svenska och engelska.",
     "lataukset": {
       "pikaohje": "Snabbguide (för utskrift)",
-      "peruspeli": "Grundspel – hela regelboken",
-      "apinat": "Hungriga apor – hela regelboken",
-      "salatut": "Hemliga pizzor – hela regelboken"
+      "lauta_saannot": "Regler",
+      "lauta_opas": "Startguide (för utskrift)",
+      "lauta_apinat": "Hungriga apor – regler",
+      "lauta_salatut": "Hemliga pizzor – regler",
+      "peruspeli": "Grundspel – reglerna i spellådan (FI · SV · EN)",
+      "apinat": "Hungriga apor – reglerna i spellådan (FI · SV · EN)",
+      "salatut": "Hemliga pizzor – reglerna i spellådan (FI · SV · EN)"
     },
     "pelaa_otsikko": "Apavågen",
     "pelaa_teksti": "Lär känna brädspelets våg online: mata hungriga apor och hjälp Basso med kluriga uppgifter.",

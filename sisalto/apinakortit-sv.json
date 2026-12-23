@@ -2,7 +2,7 @@
   "title": "Pizza Love® brädspel: apakort 01–33",
   "kuvaus": "Alla 33 apakort i Pizza Love® brädspel och vad du ska göra. Hitta kortet med numret.",
   "h1": "Apakort",
-  "ingressi": "Om du tillagade minst en pizza under din speltur lyfter du ett apakort i slutet av turen. Hitta kortets nummer och gör som det står.",
+  "ingressi": "Om du tillagade minst en pizza under din speltur lyfter du ett apakort i slutet av spelturen. Hitta kortets nummer och gör som det står.",
   "kaytto": "Apakorten används i grundspelet och i Hemliga pizzor, inte i Hungriga apor. Spelet blir enklare om ni lämnar bort apakorten.",
   "takaisin": "Brädspel",
   "linkki": "Apakort 01–33",
@@ -14,7 +14,7 @@
     {
       "n": 1,
       "nimi": "Wow, vad tunn och krispig pizzabotten!",
-      "ohje": "Kasta tärningen och spela en ny tur."
+      "ohje": "Kasta tärningen och spela en ny speltur."
     },
     {
       "n": 2,
@@ -25,21 +25,21 @@
       "n": 3,
       "nimi": "Det är något skumt med fyllningarna.",
       "ohje": "Lägg till ett till talet på tärningen.",
-      "huom": "Kortet kan sparas och spelas under vilken spelares tur som helst.",
+      "huom": "Kortet kan sparas och spelas under vilken spelares speltur som helst.",
       "tarkennus": "Spela kortet direkt efter tärningskastet."
     },
     {
       "n": 4,
       "nimi": "Det är något skumt med fyllningarna.",
       "ohje": "Dra av ett från talet på tärningen.",
-      "huom": "Kortet kan sparas och spelas under vilken spelares tur som helst.",
+      "huom": "Kortet kan sparas och spelas under vilken spelares speltur som helst.",
       "tarkennus": "Spela kortet direkt efter tärningskastet. Talet kan bli 0, och då flyttas inga fyllningar."
     },
     {
       "n": 5,
       "nimi": "Linjen behöver fyllas på!",
       "ohje": "Kasta tärningen två gånger – fyll på linjen båda gångerna. Pizzor tillagas först efter båda kasten.",
-      "huom": "Kortet kan sparas och spelas under vilken spelares tur som helst.",
+      "huom": "Kortet kan sparas och spelas under vilken spelares speltur som helst.",
       "tarkennus": "Den spelare vars tur det är kastar tärningen igen."
     },
     {
@@ -171,7 +171,7 @@
       "n": 27,
       "nimi": "Du har viljestyrka!",
       "ohje": "Du kan ta tillbaka effekten av ett apakort.",
-      "huom": "Kortet kan sparas och spelas under vilken spelares tur som helst.",
+      "huom": "Kortet kan sparas och spelas under vilken spelares speltur som helst.",
       "tarkennus": "Spela kortet direkt när någon lyfter ett apakort. Det kortets effekt tas tillbaka."
     },
     {

@@ -116,8 +116,7 @@ KIELET = {
     },
     # 🔵 Marko 23.12.2026: «Olisiko netissä kätevin olla ne selkeät pdf:t myös
     # suomeksi, ruotsiksi ja englanniksi?» → «Tee PDF:t». Laatikon InDesign-ohjeet
-    # (pizza-love-lautapeli-*.pdf) jäävät latauslistan loppuun. Ruotsilta puuttuu
-    # lautasaannot-sv.json.
+    # (pizza-love-lautapeli-*.pdf) jäävät latauslistan loppuun.
     'fi': {
         'lahde': 'lautasaannot-fi.json',
         'kortit': 'apinakortit-fi.json',
@@ -133,6 +132,14 @@ KIELET = {
         'guide': 'pizza-love-board-game-getting-started-en.pdf',
         'singes': 'pizza-love-board-game-hungry-monkeys-en.pdf',
         'secretes': 'pizza-love-board-game-secret-pizzas-en.pdf',
+    },
+    'sv': {
+        'lahde': 'lautasaannot-sv.json',
+        'kortit': 'apinakortit-sv.json',
+        'regles': 'pizza-love-bradspel-regler-sv.pdf',
+        'guide': 'pizza-love-bradspel-startguide-sv.pdf',
+        'singes': 'pizza-love-bradspel-hungriga-apor-sv.pdf',
+        'secretes': 'pizza-love-bradspel-hemliga-pizzor-sv.pdf',
     },
 }
 
@@ -151,6 +158,13 @@ VERKKO = {
                        'Each player takes an empty box. Put the slices in a pile.',
                        'Shuffle the pizza cards, place 4 on the board and deal 2 secret pizzas to each player. You may look at your own, but do not show them to others. The rest form the deck.',
                        'Shuffle the monkey cards and place them as a deck on the table.']},
+    'sv': {'loppu': 'Om pizzakorten tar slut, blanda de tillagade pizzakorten till en ny kortlek.',
+           'salatut_ingressi': 'De andra vet inte vilka pizzor du tänker tillaga. Bli först med att fylla din box med 10 olika bitar, så vinner du!',
+           'sisalto': 'Spelbräde · 10 fyllningar (55 brickor) · 10 vikter · Merkitysten®-tärning · 42 pizzakort · 33 apakort · 4 boxar · regler · klistermärken',
+           'salatut': ['Stapla varje färg till ett torn i lagret.',
+                       'Varje spelare tar en tom box. Lägg bitarna i en hög.',
+                       'Blanda pizzakorten, lägg 4 på spelbrädet och dela ut 2 hemliga pizzor till varje spelare. Du får titta på dina egna, men visa dem inte för de andra. Resten av korten är kortleken.',
+                       'Blanda apakorten och lägg dem i en kortlek på bordet.']},
 }
 
 
@@ -1198,7 +1212,7 @@ def sivuja(pdf):
 def tee(kieli):
     k = KIELET[kieli]
     s, a = sisalto(kieli)
-    korjaa = {'fr': ranska, 'fi': ei_katkea, 'en': ei_katkea}.get(kieli, lambda x: x)
+    korjaa = {'fr': ranska, 'fi': ei_katkea, 'en': ei_katkea, 'sv': ei_katkea}.get(kieli, lambda x: x)
     virhe = 0 if sanastokoe(kieli, s) else 1
     # Salatuissa pizzoissa pizzat valmistetaan ENNEN heittoa, joten peruspelin «ilman siirtoa ei
     # valmisteta pizzaa» ei päde. Nälkäisten apinoiden teksti päättyy «vuoro päättyy» (23.12.2026).

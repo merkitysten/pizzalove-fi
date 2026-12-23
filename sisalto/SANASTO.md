@@ -135,6 +135,7 @@ Leima «LUKU» = luku, jonka näet tornin korkeudesta, ei lukumäärä: de **ZAH
 
 - **sk:** škatuľ, základný ťah, súčtový ťah, rozdielový ťah, cimbal
 - **de:** Zutat, Linie, Spielfigur, Belagkarte
+- **sv:** apkort, apvåg, apinakort, pjäs, pizzakartong
 
 sk «cimbal» on cimbalo-soitin, ei symbaali: apinavaa'an symbaali on slovakiksi **činel** (mon. činely), kuten
 lautapelivideon slovakinkielisessä tekstityksessä (Marko 17.12.2026: «Korjaa säännöt»).

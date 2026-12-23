@@ -1,5 +1,5 @@
 {
-  "lahde": "Koottu 23.12.2026 PAINETUISTA ruotsinkielisista ohjeista (peruspeli s. 9-15, Nalkaiset apinat s. 7-11, Salatut pizzat s. 9-15), lukitusta pikaohjeesta (guide) ja sivuston teksteista (sv.json, apinakortit-sv.json). Tiivistys, saantotarkennukset (23.12.2026) ja vaaka-kentat kaannetty suomesta (lautasaannot-fi.json). Painovirheet korjattu. ODOTTAA MARKON TARKASTUSTA: ei PDF:ia eika sivua ennen sita. Natiivitarkistus puuttuu.",
+  "lahde": "Koottu 23.12.2026 painetuista ruotsinkielisista ohjeista (peruspeli s. 9-15, Nalkaiset apinat s. 7-11, Salatut pizzat s. 9-15), pikaohjeesta (guide) ja sivuston teksteista. Puuttuvat kohdat ja saantotarkennukset (23.12.2026) kaannetty suomesta (lautasaannot-fi.json). Painovirheet korjattu. Verrattu fi, en, fr, de ja sk 23.12.2026. Natiivitarkistus puuttuu.",
   "title": "Pizza Love® brädspel – regler",
   "h1": "Pizza Love® brädspel",
   "alaotsikko": "Rykande roligt familjespel – om kärlek till pizza",
@@ -18,7 +18,7 @@
   "tarina_otsikko": "Spelets berättelse",
   "tarina": "Pizzalådorna har genom tiderna haft ett hjärtskärande problem: de älskar pizza, men kan inte laga den själva! De smarta aporna hörde talas om problemet, och eftersom de också älskar pizza – på sitt eget sätt – föreslog de en enkel lösning: en pizzafabrik där en sugmaskin transporterar fyllningarna när man pumpar bälgar. På ett litet villkor: att lådorna delar pizzornas ångande saftiga bitar med aporna. Avtalet ingicks, och så byggde aporna en pizzafabrik där varje pizza räknas. Men se upp: inget tar bort de bitar du redan förtjänat från din box snabbare än din egen kurrande mage…",
   "osat_otsikko": "Spelets delar",
-  "sisalto": "Spelbräde · 10 fyllningar (55 brickor) · 10 vikter · Merkitysten®-tärning · 42 pizzakort · 33 apakort · 4 boxar · instruktioner · klistermärken",
+  "sisalto": "Spelbräde · 10 fyllningar (55 brickor) · 10 vikter · Merkitysten®-tärning · 42 pizzakort · 33 apakort · 4 boxar · instruktioner · klistermärkesark",
   "osat": [
     {
       "otsikko": "Boxar och bitar",
@@ -116,7 +116,7 @@
     {
       "kirjain": "C",
       "otsikko": "Skillnadsflytt – ”minska fyllningar”",
-      "html": "Hämta en fyllning med större tal än tärningens värde från lagret och ta bort en fyllning som är lika stor som skillnaden från linjen.",
+      "html": "Hämta fyllningar med högre tal än tärningens värde från lagret och ta bort en fyllning som är lika stor som skillnaden från linjen.",
       "kuvat": [
         "deplacement-c1",
         "deplacement-c2",
@@ -225,7 +225,7 @@
       "title": "Hemliga pizzor – Pizza Love® brädspel – spelets regler",
       "h1": "Hemliga pizzor",
       "alaotsikko": "Pizza Love® brädspel · spännande och strategiskt",
-      "ingressi": "Hemliga pizzor är ett spännande och strategiskt sätt att spela Pizza Love, eftersom de andra inte vet vilka pizzor du kommer att tillaga. Fyll din box först med 10 olika bitar, så vinner du!",
+      "ingressi": "Hemliga pizzor är ett spännande och strategiskt sätt att spela Pizza Love, eftersom de andra inte vet vilka pizzor du kommer att tillaga. Bli först med att fylla din box med 10 olika bitar, så vinner du!",
       "tiedot": [
         "2–4 spelare",
         "8+",
@@ -267,7 +267,7 @@
       "valmistelut": [
         "Placera fyllningarna på sina egna platser i lagret på spelbrädet.",
         "Varje spelare tar en egen box och tömmer den på bitar. Placera bitarna på ett ställe där de är lätta att nå.",
-        "Blanda alla pizzakort. Lägg fyra kort på spelbrädet med pizzasidan uppåt och dela ut två hemliga pizzor till varje spelare. Du får titta på dina egna hemliga pizzor, men det är inte bra att visa dem för de andra. Resten av korten läggs i en kortlek på bordet.",
+        "Blanda alla pizzakort. Lägg fyra kort på spelbrädet med pizzasidan uppåt och dela ut två hemliga pizzor till varje spelare. Du får titta på dina egna hemliga pizzor, men visa dem helst inte för de andra. Resten av korten läggs i en kortlek på bordet.",
         "Blanda apakorten och lägg dem i en kortlek på bordet."
       ],
       "vuoro": "Den spelare som senast åt pizza börjar genom att kasta tärningen. Gör steg 1–3 i ordning under din speltur, varefter turen byts. Turen går medurs.",
@@ -394,7 +394,7 @@
     "osat": [
       {
         "otsikko": "Förbered spelet",
-        "html": "<p>Blanda pizzakorten, lägg 4 på spelbrädet och dela ut 2 hemliga pizzor till varje spelare. Du får titta på dina egna, men det är inte bra att visa dem. Resten av korten är kortleken.</p>"
+        "html": "<p>Blanda pizzakorten, lägg 4 på spelbrädet och dela ut 2 hemliga pizzor till varje spelare. Du får titta på dina egna, men visa dem helst inte för de andra. Resten av korten är kortleken.</p>"
       },
       {
         "otsikko": "Spelturen – i en annan ordning!",
