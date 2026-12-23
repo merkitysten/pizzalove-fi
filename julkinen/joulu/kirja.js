@@ -281,6 +281,8 @@ var KIRJA = (function () {
       kuva.alt = '';                 // nappi kertoo itse, mitä se tekee
       kuva.loading = 'lazy';
       kuva.src = kuvaOsoite(nimi + '.webp');
+      // Kolmen desin kannu on pienempi kuin viiden (Marko 23.12.2026).
+      if (nimi === 'luukku-23-kannu-3') kuva.className = 'kutsu__pieni';
       if (k.kuva) {
         kuva.style.width = 100 / k.w + '%';
         kuva.style.left = -100 * k.x / k.w + '%';
@@ -978,6 +980,10 @@ function kirjanItsetesti(K) {
       } catch (e) { return false; }
     });
     vaite(tulostus, 'tehtäväpaneeli tulostuu paperille');
+    K.siirryTunnukseen('luukku-23');
+    var kannu3 = document.querySelector('.kutsu img[src*="kannu-3"]');
+    vaite(!!kannu3 && getComputedStyle(kannu3).transform.indexOf('matrix(0.8,') === 0,
+          'kolmen desin kannu ei ole kortissa pienempi');
     vaite(tehtavia >= 25, 'kirjassa avattiin vain ' + tehtavia + ' tehtävää');
 
     /* 12 · tehtävä loppuun asti: kuittaus, tuotos, uudelleen, ja kertoja

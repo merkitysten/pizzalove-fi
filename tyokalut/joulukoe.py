@@ -2997,6 +2997,8 @@ MUTAATIOT = [
     ('KIRJA: tehtävät puuttuvat sivulta', 'kirja.html',
      '<script src="tehtavat.js', '<script data-x="tehtavat.js', 'KIRJA'),
     # Marko 23.12.2026: tehtävien kuvat houkuttelevat tekemään ne.
+    ('KIRJA: kannut ovat kortissa samankokoiset', 'kirja.html',
+     '.kutsu__pieni{transform:scale(.8);', '.kutsu__pieni{', 'KIRJA'),
     ('KIRJA: tehtävältä puuttuu kutsukuva', 'kirja.js',
      "    jako: ['luukku-08-pala'],\n", '', 'KIRJA'),
     ('KIRJA: kutsukuvan tiedostoa ei ole', 'kirja.js',
