@@ -712,7 +712,7 @@ LUUKKU24_AANET = (['tehtava-24-1', 'tehtava-24-vaara', 'lahja-24-1', 'lahja-24-2
 # 🟡 eika 🔴: aanitys on Markon ja koordinaattorin tyota, ja tulevat
 #    luukut saavat olla ilman. Rajaus on siksi «luukku on jo auki».
 def kolmiot_samat(kansio=None):
-    """Onko ▶-kolmio sama tehtavat.js:ssa ja kalenteri.js:ssa?
+    """Onko ▶-kolmio sama tehtavat.js:ssa ja jaettu.js:ssa?
 
     ⚠️ Kaksoiskappale on tahallinen: kalenteri.js on IIFE eika vie
     `kuvakeJatka`a ulos, joten tehtavat.js ei voi kutsua sita (kokeiltu:
@@ -723,13 +723,13 @@ def kolmiot_samat(kansio=None):
     #    saanto lukisi OIKEAA tiedostoa ja olisi aina vihrea.
     juuri = kansio or SIVU
     teh = open(os.path.join(juuri, 'tehtavat.js'), encoding='utf-8').read()
-    kal = open(os.path.join(juuri, 'kalenteri.js'), encoding='utf-8').read()
+    kal = open(os.path.join(juuri, 'jaettu.js'), encoding='utf-8').read()
     m = re.search(r"var KOLMIO_D = '([^']+)'", teh)
     if not m:
         return 'tehtavat.js: KOLMIO_D puuttuu'
     if m.group(1) not in kal:
         return ('kolmion polku eroaa: tehtavat.js «%s» ei loydy '
-                'kalenteri.js:sta' % m.group(1))
+                'jaettu.js:sta' % m.group(1))
     return ''
 
 
@@ -2996,6 +2996,18 @@ MUTAATIOT = [
      '.kirja__selaus{position:sticky;bottom:0;', '.kirja__selaus{', 'KIRJA'),
     ('KIRJA: tehtävät puuttuvat sivulta', 'kirja.html',
      '<script src="tehtavat.js', '<script data-x="tehtavat.js', 'KIRJA'),
+    # Marko 23.12.2026: tehtävien kuvat houkuttelevat tekemään ne.
+    ('KIRJA: tehtävältä puuttuu kutsukuva', 'kirja.js',
+     "    jako: ['luukku-08-pala'],\n", '', 'KIRJA'),
+    ('KIRJA: kutsukuvan tiedostoa ei ole', 'kirja.js',
+     "jako: ['luukku-08-pala']", "jako: ['luukku-08-palat']", 'KIRJA'),
+    # Marko 23.12.2026: «mahd vähän tekstiä napeissa».
+    ('KIRJA: kuuntelunapissa on teksti', 'kirja.js',
+     "    n.innerHTML = J.kuvake(nimi);\n", "    n.textContent = selite;\n", 'KIRJA'),
+    ('KIRJA: kuvakenapilla ei ole nimeä', 'kirja.js',
+     "    n.setAttribute('aria-label', selite);\n", '', 'KIRJA'),
+    ('KIRJA: kuuntelun kuvake ei vaihdu taukoon', 'kirja.js',
+     ": (NorsuAani.tauolla() ? 'jatka' : 'tauko')", ": 'kaiutin'", 'KIRJA'),
     ('KIRJA: palaa tarinaan ei sulje tehtävää', 'kirja.js',
      "    a.kohta.lastChild.remove();\n", '', 'KIRJA'),
     ('KIRJA: kertoja puhuu tehtävän päällä', 'kirja.js',

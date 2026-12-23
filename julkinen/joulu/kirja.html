@@ -45,8 +45,8 @@
   .kirjasivu__kuva{display:block;width:100%;height:auto;border-radius:12px;
     background:#eee6d9}
   .kirjasivu__jalkeen{margin:20px auto 4px}
-  .kirjasivu__otsikko{margin-top:16px}
-  .kirjasivu__kuuntele{margin-top:12px}
+  .kirjasivu__otsikkorivi{margin-top:16px}
+  .kirjasivu__otsikko{margin:0}
   .kirjasivu .vuoro--tehty{margin-top:16px;margin-bottom:14px}
   .kirjasivu .vuoro__merkki{display:inline-flex;align-items:center;height:21px}
   /* Kansi */
@@ -69,13 +69,34 @@
   /* Selaus tummalla pohjalla: toissijainen on kultareuna (P51). */
   .kirja__selaus{display:flex;align-items:center;justify-content:space-between;
     gap:10px;margin-top:16px}
-  .kirja__selaus .nappi{min-width:120px}
+  .kuvakenappi{display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 auto;width:50px;height:50px;padding:0}
+  .kuvakenappi svg{width:26px;height:26px}
+  .kirja__selaus .kuvakenappi{width:64px}
+  .kirjasivu__otsikkorivi{display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:12px}
+  .kirjavuoro__ylarivi{display:flex;align-items:flex-start;gap:8px}
+  .kirjavuoro__ylarivi .vuoro__ohje{flex:1 1 auto;min-width:0;padding:10px 0 0}
+  .kirjavuoro__ylarivi .kuvakenappi{width:44px;height:44px;min-height:44px}
+  .kirjavuoro__ylarivi .kuvakenappi svg{width:22px;height:22px}
+  .kirjavuoro__uudelleen{margin-top:12px}
   .aukeama + .aukeama{margin-top:22px}
   .aukeama__kuvat--kaksi .kirjasivu__jalkeen + .kirjasivu__jalkeen{margin-top:14px}
   .kirjavuoro{margin:16px 0 18px}
-  .kirjavuoro .vuoro{margin-top:0;margin-bottom:0}
-  .kirjavuoro__nappi{margin-top:12px}
-  .kirjavuoro .vuoro__apu .kirjavuoro__nappi{margin-top:0}
+  .kirjavuoro > .vuoro{margin-top:0;margin-bottom:0}
+  /* Tehtävän kutsu: koko kortti on nappi. */
+  .kutsu{display:block;width:min(100%,400px);margin:0 auto;padding:14px;border:2px solid #d9a441;
+    border-radius:18px;background:#fff3d2;font:inherit;color:inherit;text-align:center;cursor:pointer}
+  .kutsu:hover{background:#ffe9b0}
+  .kutsu:focus-visible{outline:3px solid var(--oranssi);outline-offset:3px}
+  .kutsu__kuva{display:flex;align-items:center;justify-content:center;gap:12px;height:150px}
+  .kutsu__kuva img{display:block;flex:0 1 auto;min-width:0;max-width:100%;max-height:100%;object-fit:contain}
+  .kutsu__kuva img:not(:only-child){max-width:calc(33% - 6px)}
+  .kutsu__kuva--rajaus{display:block;position:relative;height:auto;aspect-ratio:5/3;
+    overflow:hidden;border-radius:12px;background:#eee6d9}
+  .kutsu__kuva--rajaus img{position:absolute;max-width:none;max-height:none;height:auto}
+  .kutsu + .vuoro--tehty{margin-top:12px}
+  .kutsu__sana{display:inline-block;margin-top:12px}
 
   /* AUKEAMA (Marko 23.12.2026: «kuva toisella sivulla ja sitten teksti
      vieressä»). Kuva pysyy paikallaan, kun tekstiä lukee alaspäin.
@@ -95,7 +116,7 @@
     .aukeama__kuvat--kaksi .kirjasivu__kuvakaari{
       width:min(100%, calc((var(--kuvakorkeus) - 46px) / 3))}
     .aukeama__teksti{padding:20px 30px 26px 34px;max-width:660px}
-    .kirjasivu__otsikko{margin-top:0}
+    .kirjasivu__otsikkorivi{margin-top:0}
     .kirja__selaus{position:sticky;bottom:0;z-index:5;margin:0;border-radius:0 0 18px 18px;
       padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));background:#1a1030}
     .kirjasivu--luukku{border-radius:18px 18px 0 0}
@@ -121,7 +142,7 @@
     body{background-image:none !important}
     .kirja{max-width:none;padding:0}
     .kirja__paluu,.kirja__selaus,.kirja__toiminnot,.kirjasivu__kuuntele,
-    .kirjavuoro__nappi,#aloita{display:none !important}
+    .kuvakenappi,.kirjavuoro__nappi,#aloita{display:none !important}
     .kirjasivu{display:block !important;break-before:page;
       box-shadow:none;border-radius:0;padding:0;background:#fff}
     .kirjasivu:first-of-type{break-before:auto}
@@ -137,7 +158,7 @@
     .kirjavuoro__lepo{display:block !important}
     /* `.koukku`: muuten sivulle jäi yksin «Avaa huominen luukku.» (luukut 2, 5, 20). */
     .kirjasivu__kuvakaari,.vuoro--tehty,.koukku{break-inside:avoid}
-    .kirjasivu__otsikko{break-after:avoid}
+    .kirjasivu__otsikkorivi{break-after:avoid}
   }
 </style>
 </head>
@@ -156,7 +177,7 @@
       </div>
       <p class="kirjasivu__tekija">Marko Blomqvist</p>
       <p class="kirja__mukana" id="mukana"></p>
-      <button type="button" class="nappi nappi--keskella" id="aloita" hidden>Aloita lukeminen</button>
+      <button type="button" class="nappi nappi--keskella" id="aloita" hidden>Aloita</button>
       <div class="kirja__toiminnot" id="toiminnot" hidden>
         <button type="button" class="nappi nappi--kevyt" id="tulosta">Tulosta kirja</button>
       </div>
@@ -184,9 +205,9 @@
     </section>
   </div>
   <nav class="kirja__selaus" id="selaus" aria-label="Kirjan sivut">
-    <button type="button" class="nappi nappi--toinen" id="edellinen">Edellinen</button>
+    <button type="button" class="nappi nappi--toinen kuvakenappi" id="edellinen"></button>
     <span class="kirja__sivunro" id="sivunro" aria-live="polite"></span>
-    <button type="button" class="nappi" id="seuraava">Seuraava</button>
+    <button type="button" class="nappi kuvakenappi" id="seuraava"></button>
   </nav>
 </main>
 <!-- Paiva- ja tekstisaannot ovat kalenterin kanssa yhteisia: yksi lahde. -->
@@ -197,7 +218,7 @@
 <script src="tarina.js?v=2026122302"></script>
 <!-- Samat tehtävät kuin kalenterissa. -->
 <script src="tehtavat.js?v=2026122303"></script>
-<script src="jaettu.js?v=2026122303"></script>
-<script src="kirja.js?v=2026122303"></script>
+<script src="jaettu.js?v=2026122304"></script>
+<script src="kirja.js?v=2026122304"></script>
 </body>
 </html>

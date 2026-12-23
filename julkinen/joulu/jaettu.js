@@ -191,7 +191,29 @@ var JOULUJAETTU = (function () {
 
   }
 
-  return { AVAIN: AVAIN, tiivistaVuoro: tiivistaVuoro, luettelo: luettelo, isoAlku: isoAlku, toive: toive,
+  /* Nappien viivakuvakkeet (P42), yhteiset kalenterille ja kuvakirjalle.
+     Nuolet, rasti ja kaiutin ovat samat kuin luukussa. */
+  var VIIVA = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+  var KUVAKKEET = {
+    kaiutin: '<path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"'
+      + ' fill-opacity=".22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<g ' + VIIVA + ' stroke-width="1.6"><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/>'
+      + '<path d="M18 6.8a7.5 7.5 0 0 1 0 10.4"/></g>',
+    tauko: '<rect x="7.5" y="5.5" width="3.4" height="13" rx="1.1" fill="currentColor"/>'
+      + '<rect x="13.1" y="5.5" width="3.4" height="13" rx="1.1" fill="currentColor"/>',
+    jatka: '<path d="M8.4 5.6 18 12l-9.6 6.4z" fill="currentColor"'
+      + ' stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    vasen: '<path d="M15 5l-7 7 7 7" ' + VIIVA + ' stroke-width="2.4"/>',
+    oikea: '<path d="M9 5l7 7-7 7" ' + VIIVA + ' stroke-width="2.4"/>',
+    sulje: '<path d="M8 8l8 8M16 8l-8 8" ' + VIIVA + ' stroke-width="2.1"/>',
+    uudelleen: '<path d="M18.5 12a6.5 6.5 0 1 1-2.1-4.8M18.6 4.4v3.9h-3.9" ' + VIIVA + ' stroke-width="2"/>'
+  };
+  function kuvake(nimi) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+      + KUVAKKEET[nimi] + '</svg>';
+  }
+
+  return { AVAIN: AVAIN, kuvake: kuvake, tiivistaVuoro: tiivistaVuoro, luettelo: luettelo, isoAlku: isoAlku, toive: toive,
            korvaa: korvaa, avautunut: avautunut, TYHJA_KUITTAUS: TYHJA_KUITTAUS,
            LYHTY_MERKKI: LYHTY_MERKKI, taytteidenAanet: taytteidenAanet };
 })();

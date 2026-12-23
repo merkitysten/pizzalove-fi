@@ -1406,16 +1406,7 @@ function ruudutNappaimet() {
    otsikon ja Jatkan väliin kiinni tyhjään. Tilalla on SOITIN, joka jää
    osion loppumisen jälkeen näkyviin alkuun kelattuna (ks. `paivitaSoitin`).
    ⛔ Älä palauta `.ruutu__toisto--alku`-nappia tarinaan. */
-function kuvakeToisto() {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-    + '<path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"'
-    + ' fill-opacity=".22" stroke="currentColor" stroke-width="1.6"'
-    + ' stroke-linejoin="round"/>'
-    + '<g fill="none" stroke="currentColor" stroke-width="1.6"'
-    + ' stroke-linecap="round">'
-    + '<path d="M15.4 9.2a4 4 0 0 1 0 5.6"/>'
-    + '<path d="M18 6.8a7.5 7.5 0 0 1 0 10.4"/></g></svg>';
-}
+function kuvakeToisto() { return JOULUJAETTU.kuvake('kaiutin'); }
 /* Tehtäväohjeen pieni kaiutinnappi. ⚠️ Pelkkä kuvake, mutta KOSKETUSALUE
    on 44 px (⛔ älä pienennä: sormi ei osu 20 px:n nappiin). */
 function ruutuToistoNappi(soita) {
@@ -1795,18 +1786,8 @@ function paivitaSoitin() {
     kesto ? (kello(k.sijainti) + ' / ' + kello(kesto)) : '';
 }
 
-function kuvakeTauko() {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-    + '<rect x="7.5" y="5.5" width="3.4" height="13" rx="1.1"'
-    + ' fill="currentColor"/><rect x="13.1" y="5.5" width="3.4" height="13"'
-    + ' rx="1.1" fill="currentColor"/></svg>';
-}
-function kuvakeJatka() {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-    + '<path d="M8.4 5.6 18 12l-9.6 6.4z" fill="currentColor"'
-    + ' stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
-    + '</svg>';
-}
+function kuvakeTauko() { return JOULUJAETTU.kuvake('tauko'); }
+function kuvakeJatka() { return JOULUJAETTU.kuvake('jatka'); }
 
 /* Onko tällä luukulla äänitys? Vastaus ratkaisee, näkyvätkö kytkimet.
 

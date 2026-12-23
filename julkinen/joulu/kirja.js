@@ -124,21 +124,34 @@ var KIRJA = (function () {
     soitossa = null;
     NorsuAani.katkaise();
   }
+  /* Marko 23.12.2026: «Siinä saisi olla ne kuvakkeet esim. kuuntelulle.
+     Eli mahd vähän tekstiä napeissa.» Nimi jää ruudunlukijalle ja
+     hiiren vihjeeksi. */
+  function asetaKuvake(n, nimi, selite) {
+    if (n.getAttribute('data-kuvake') === nimi) return;
+    n.setAttribute('data-kuvake', nimi);
+    n.innerHTML = J.kuvake(nimi);
+    n.setAttribute('aria-label', selite);
+    n.title = selite;
+  }
+  function kuvakeNappi(luokka, nimi, selite, teko) {
+    var n = el('button', 'nappi nappi--toinen kuvakenappi ' + luokka);
+    n.type = 'button';
+    asetaKuvake(n, nimi, selite);
+    n.addEventListener('click', teko);
+    return n;
+  }
   function paivitaKuuntele() {
     Array.prototype.forEach.call(document.querySelectorAll('.kirjasivu__kuuntele'),
       function (n) {
         var paiva = parseInt(n.getAttribute('data-paiva'), 10);
-        n.textContent = soitossa !== paiva ? 'Kuuntele'
-          : (NorsuAani.tauolla() ? 'Jatka' : 'Tauko');
+        var tila = soitossa !== paiva ? 'kaiutin'
+          : (NorsuAani.tauolla() ? 'jatka' : 'tauko');
+        asetaKuvake(n, tila, { kaiutin: 'Kuuntele', jatka: 'Jatka', tauko: 'Tauko' }[tila]);
       });
   }
   function kuunteleNappi(l) {
-    var n = el('button', 'nappi nappi--toinen kirjasivu__kuuntele');
-    n.type = 'button';
-    n.hidden = true;            // näkyviin vasta kun ääni on olemassa
-    n.textContent = 'Kuuntele';
-    n.setAttribute('data-paiva', l.paiva);
-    n.addEventListener('click', function () {
+    var n = kuvakeNappi('kirjasivu__kuuntele', 'kaiutin', 'Kuuntele', function () {
       if (soitossa === l.paiva) {
         if (NorsuAani.tauolla()) NorsuAani.jatka(); else NorsuAani.tauko();
         paivitaKuuntele();
@@ -150,6 +163,8 @@ var KIRJA = (function () {
       aaniPaalla = true;
       soitaLuukku(l);
     });
+    n.hidden = true;            // näkyviin vasta kun ääni on olemassa
+    n.setAttribute('data-paiva', l.paiva);
     return n;
   }
   /* Nappi näkyy vain, jos luukun ensimmäinen ääni on olemassa.
@@ -224,21 +239,77 @@ var KIRJA = (function () {
      kuin luukussa. Tarinan voi siis lukea tekemättä tehtävää (P10). */
   var avoin = null;               // auki oleva tehtävä, vain yksi kerrallaan
 
+  /* Tehtävän kutsukuva (Marko 23.12.2026: «Tehtävistä saisi olla
+     jonkinlaiset kuvat myös, että ne houkuttelisi tekemään ne tehtävät»).
+     ⚠️ VAIN KALENTERIN OMIA KUVIA (P47), eikä kuva saa näyttää vastausta.
+     Merkkijonot: esineet rivissä. Olio: rajaus päiväkuvasta osuuksina
+     (vasen reuna, yläreuna, leveys), näkyvä alue on 5:3. */
+  var KUTSUKUVAT = {
+    kivet: ['lyhty-tehtava/lyhty-tehtava'],
+    toivepizza: ['tayte-03', 'pizzapohja-tyhja', 'tayte-02'],
+    ennuste: { kuva: 'luukku-02', x: .05, y: .6, w: .85 },
+    valinta: { kuva: 'luukku-03', x: .1, y: .23, w: .88 },
+    palat: { kuva: 'luukku-04', x: 0, y: .48, w: 1 },
+    kymppi: { kuva: 'luukku-05', x: .15, y: .3, w: .8 },
+    imurit: ['luukku-06-imurit'],
+    paivat: ['luukku-07-paperi-yla'],
+    jako: ['luukku-08-pala'],
+    sienet: ['tayte-08', 'pizzapohja-tyhja', 'tayte-08'],
+    laatikot: ['luukku-10-laatikko-1', 'luukku-10-laatikko-2', 'luukku-10-laatikko-3'],
+    vaaka: { kuva: 'luukku-11', x: .12, y: .09, w: .88 },
+    uuni: { kuva: 'luukku-12', x: .38, y: .2, w: .62 },
+    ohjelmointi: ['luukku-13-robotti', 'luukku-13-jaa', 'luukku-13-sydan'],
+    viivat: { kuva: 'luukku-14', x: .17, y: .04, w: .7 },
+    lautaset: { kuva: 'luukku-15', x: .02, y: .7, w: .72 },
+    valokuvat: ['luukku-16-aika3', 'luukku-16-aika1', 'luukku-16-aika4'],
+    paristot: ['luukku-17-paneeli'],
+    leikkaa: ['luukku-18-pizza'],
+    arvopizzat: ['tayte-09', 'pizzapohja', 'tayte-05'],
+    parit: { kuva: 'luukku-20', x: .15, y: .36, w: .85 },
+    lampomittari: { kuva: 'luukku-21', x: 0, y: .02, w: .6 },
+    kultasydan: ['luukku-22-sydan-sammunut'],
+    kannut: ['luukku-23-kannu-3', 'luukku-23-kulho', 'luukku-23-kannu-5'],
+    todisteet: { kuva: 'luukku-24', x: .3, y: .65, w: .7 },
+    lahja: ['luukku-24-lahja-1']
+  };
+  function kutsukuva(o) {
+    var k = KUTSUKUVAT[o.tehtava || o.laji];
+    if (!k) return null;
+    var d = el('span', 'kutsu__kuva' + (k.kuva ? ' kutsu__kuva--rajaus' : ''));
+    (k.kuva ? [k.kuva] : k).forEach(function (nimi) {
+      var kuva = document.createElement('img');
+      kuva.alt = '';                 // nappi kertoo itse, mitä se tekee
+      kuva.loading = 'lazy';
+      kuva.src = kuvaOsoite(nimi + '.webp');
+      if (k.kuva) {
+        kuva.style.width = 100 / k.w + '%';
+        kuva.style.left = -100 * k.x / k.w + '%';
+        kuva.style.top = -250 * k.y / k.w + '%';   // kuva 2:3, alue 5:3
+      }
+      d.appendChild(kuva);
+    });
+    return d;
+  }
+
   function vuoroKohta(l, o, i) {
     var kohta = el('div', 'kirjavuoro');
     var lepo = el('div', 'kirjavuoro__lepo');
+    /* Ainoa tekstinappi tarinan keskellä: tehtävälle ei ole kuvaketta,
+       jonka lapsi tuntisi. */
+    var tee = el('button', 'kutsu kirjavuoro__nappi');
+    tee.type = 'button';
+    var kuva = kutsukuva(o);
+    if (kuva) tee.appendChild(kuva);
+    var sana = el('span', 'nappi kutsu__sana');
+    sana.textContent = 'Tee tehtävä';
+    tee.appendChild(sana);
+    tee.addEventListener('click', function () { avaaTehtava(kohta, l, o, i); });
+    lepo.appendChild(tee);
+    // Kutsu ensin, tarinan oma jatko vasta sen jälkeen.
     var t = kuittaus(l, o);
     if (t) lepo.appendChild(kuittausRivi(t));
-    lepo.appendChild(tehtavaNappi('Tee tehtävä', function () { avaaTehtava(kohta, l, o, i); }));
     kohta.appendChild(lepo);
     return kohta;
-  }
-  function tehtavaNappi(teksti, teko) {
-    var n = el('button', 'nappi nappi--toinen kirjavuoro__nappi');
-    n.type = 'button';
-    n.textContent = teksti;
-    n.addEventListener('click', teko);
-    return n;
   }
 
   function avaaTehtava(kohta, l, o, i) {
@@ -252,15 +323,12 @@ var KIRJA = (function () {
 
     var kaari = el('section', 'vuoro');
     kaari.setAttribute('aria-label', 'Sinun vuorosi');
-    if (o.ohje) {
-      var ohje = el('p', 'vuoro__ohje');
-      ohje.textContent = o.ohje;
-      kaari.appendChild(ohje);
-    }
-    var paikka = el('div');
-    kaari.appendChild(paikka);
-    var rivi = el('div', 'vuoro__apu');
-    oma.nappi = tehtavaNappi('Kuuntele ohje', function () {
+    /* Ohje, sen kaiutin ja rasti samalla rivillä kuten luukussa. */
+    var rivi = el('div', 'kirjavuoro__ylarivi');
+    var ohje = el('p', 'vuoro__ohje');
+    ohje.textContent = o.ohje || '';
+    rivi.appendChild(ohje);
+    oma.nappi = kuvakeNappi('kirjavuoro__ohjeaani', 'kaiutin', 'Kuuntele ohje', function () {
       aaniPaalla = true;
       lopetaAani();
       NorsuAani.avaa();
@@ -268,8 +336,10 @@ var KIRJA = (function () {
     });
     oma.nappi.hidden = true;      // näkyviin, kun ohjeen ääni on olemassa
     rivi.appendChild(oma.nappi);
-    rivi.appendChild(tehtavaNappi('Palaa tarinaan', suljeTehtava));
+    rivi.appendChild(kuvakeNappi('kirjavuoro__sulje', 'sulje', 'Palaa tarinaan', suljeTehtava));
     kaari.appendChild(rivi);
+    var paikka = el('div');
+    kaari.appendChild(paikka);
     kohta.appendChild(kaari);
 
     window.TEHTAVAT[o.tehtava || o.laji](paikka, o, l, function (teko) {
@@ -285,7 +355,8 @@ var KIRJA = (function () {
       avoin = null;
       lopetaAani();
       J.tiivistaVuoro(kaari, kuittausTeksti, kuvaus);
-      kohta.appendChild(tehtavaNappi('Tee uudelleen', function () { avaaTehtava(kohta, l, o, i); }));
+      kohta.appendChild(kuvakeNappi('kirjavuoro__uudelleen', 'uudelleen', 'Tee uudelleen',
+        function () { avaaTehtava(kohta, l, o, i); }));
       try { kaari.scrollIntoView({ block: 'nearest' }); } catch (e) {}
       /* Lapsi kuunteli, kun hän aloitti tehtävän: kertoja jatkaa siitä. */
       if (oma.kuunteli) soitaLuukku(l, i + 1);
@@ -381,8 +452,10 @@ var KIRJA = (function () {
     tunnus.textContent = 'Luukku ' + l.paiva + ':';
     h.appendChild(tunnus);
     h.appendChild(document.createTextNode(' ' + l.otsikko));
-    a.teksti.appendChild(h);
-    a.teksti.appendChild(kuunteleNappi(l));
+    var otsikkorivi = el('div', 'kirjasivu__otsikkorivi');
+    otsikkorivi.appendChild(h);
+    otsikkorivi.appendChild(kuunteleNappi(l));
+    a.teksti.appendChild(otsikkorivi);
 
     /* Jälkeen-kuva tulee viimeisen vuoron jälkeen: se näyttää, mitä
        lapsen teko (tai tarinan oma jatko) sai aikaan. */
@@ -445,6 +518,8 @@ var KIRJA = (function () {
   }
 
   /* ------------------------------------------------------------- selaus */
+  asetaKuvake(document.getElementById('edellinen'), 'vasen', 'Edellinen');
+  asetaKuvake(document.getElementById('seuraava'), 'oikea', 'Seuraava');
   var sivutEl = document.getElementById('sivut');
   var kansi = document.getElementById('kansi');
   var tekijat = document.getElementById('tekijat');
@@ -882,12 +957,13 @@ function kirjanItsetesti(K) {
       Array.prototype.forEach.call(kohdat, function (kohta) {
         tehtavia++;
         var nappi = kohta.querySelector('.kirjavuoro__nappi');
+        vaite(!!nappi.querySelector('.kutsu__kuva img'), 'luukku ' + l.paiva + ': tehtävällä ei ole kuvaa');
         try { nappi.click(); } catch (e) { heitot.push(e.message); }
         var kortti = kohta.querySelector('.vuoro:not(.vuoro--tehty)');
         vaite(!!kortti && kortti.children[1] && kortti.children[1].children.length > 0
               && !nakyy(kohta.firstChild),
               'luukku ' + l.paiva + ': tehtävä ei avaudu kirjassa');
-        var takaisin = kortti && kortti.lastElementChild.lastElementChild;
+        var takaisin = kortti && kortti.querySelector('.kirjavuoro__sulje');
         if (takaisin) takaisin.click();
         vaite(kohta.children.length === 1 && nakyy(kohta.firstChild) && !K.avoin(),
               'luukku ' + l.paiva + ': «Palaa tarinaan» ei sulje tehtävää');
@@ -913,8 +989,12 @@ function kirjanItsetesti(K) {
     NorsuAani.jono = function (nimet) { jonossa.push(nimet.slice()); return new Promise(function () {}); };
     try {
       K.soitaLuukku(l23);
+      vaite(q('.kirjasivu__kuuntele').getAttribute('data-kuvake') === 'tauko',
+            'kuuntelunappi ei vaihdu taukoon, kun kertoja puhuu');
       q('.kirjavuoro__nappi').click();
       vaite(K.soitossa() === null, 'kertoja puhuu tehtävän päällä');
+      vaite(q('.kirjasivu__kuuntele').getAttribute('data-kuvake') === 'kaiutin',
+            'kaiutin ei palaa, kun kertoja vaikenee');
       var kannu = function (n) { return q('.kannut__kannu[data-kannu="' + n + '"]'); };
       var kaada = function (a, b) { a.click(); b.click(); };
       var tyhjaa = function () { kannu(3).parentNode.querySelector('.kannut__tyhjenna').click(); };
@@ -937,6 +1017,15 @@ function kirjanItsetesti(K) {
       K.nayta(K.nyt() - 1, false);
       vaite(!K.avoin() && !q('.kirjavuoro .kannut'), 'tehtävä jää auki, kun sivu vaihtuu');
     } finally { NorsuAani.jono = jonoOli; }
+
+    /* Napit ovat kuvakkeita, ja jokaisella on silti nimi (Marko 23.12.2026). */
+    var kuvakkeet = document.querySelectorAll('.kuvakenappi');
+    vaite(kuvakkeet.length >= luukut.length + 2, 'kuvakenappeja vain ' + kuvakkeet.length);
+    Array.prototype.forEach.call(kuvakkeet, function (n) {
+      vaite(!!n.querySelector('svg path, svg rect') && teksti(n) === '',
+            'napissa on tekstiä eikä kuvaketta: ' + n.className);
+      vaite(!!n.getAttribute('aria-label'), 'kuvakenapilla ei ole nimeä: ' + n.className);
+    });
 
     /* Kirjassa valittu toivepizza näkyy heti tarinassa, muttei laitteella. */
     var apu = K.apuvalineet({});
@@ -989,7 +1078,8 @@ function kirjanItsetesti(K) {
   var sivutEl = document.getElementById('sivut');
   var irrallaan = Array.prototype.filter.call(sivutEl.querySelectorAll('img'), function (k) {
     return !k.closest('.kirjasivu__kuvakaari') && !k.classList.contains('kirjasivu__nimi')
-      && !k.classList.contains('kirja__logo');
+      && !k.classList.contains('kirja__logo')
+      && !k.closest('.kutsu');       // kutsukuvat eivät tulostu
   });
   vaite(irrallaan.length === 0, 'kuva kuvakehyksen ulkopuolella jää tulosteeseen webp:nä: '
         + irrallaan.map(function (k) { return k.getAttribute('src'); }).join(', '));
@@ -1034,6 +1124,17 @@ function kirjanItsetesti(K) {
   }
   mittaaAukeama(1200, 800, 22).then(function () { return mittaaAukeama(820, 1180, 23); })
     .then(function () { return mittaaAukeama(390, 800, 24); })
+    .then(function () {
+      // Jokainen kutsukuva on olemassa: väärä nimi jättäisi kortin tyhjäksi.
+      return Promise.all(Array.prototype.map.call(document.querySelectorAll('.kutsu img'), function (k) {
+        return new Promise(function (valmis) {
+          var i = new Image();
+          i.onload = valmis;
+          i.onerror = function () { vaite(false, 'kutsukuva puuttuu: ' + k.getAttribute('src')); valmis(); };
+          i.src = k.src;
+        });
+      }));
+    })
     .then(function () { return K.valmisteleTuloste(); }).then(function () {
     var kaaret = Array.prototype.slice.call(sivutEl.querySelectorAll('.kirjasivu__kuvakaari img'));
     var odotus = 1;                   // kansi
