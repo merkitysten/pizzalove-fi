@@ -310,6 +310,7 @@
     "<b>Palauta käytetyt täytteet varastoon</b> välittömästi.",
     "<b>Nosta pakasta uusi pizza</b>: valmistettu pizza poistuu pelistä ja tilalle nostetaan uusi. Saat valmistaa sen heti, jos linjastolla on siihen sopivat täytteet."
   ],
+  "pizzakortit_loppu": "Jos pizzakortit loppuvat, sekoita valmistetut pizzakortit uudeksi pakaksi.",
   "pizza_saannot": [
     "Pizzoja voi valmistaa useita, jos niihin kaikkiin riittää linjastolla täytteitä.",
     "Sama täyte riittää vain <b>yhteen pizzaan</b>. Käytetty täyte palaa varastoon, ja sitä saa käyttää uudelleen, kun se on taas linjastolla."

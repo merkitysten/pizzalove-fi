@@ -4,8 +4,10 @@
 # samoilla poluilla kuin repossa:
 #   sisalto/konekaannos/<koodi>.json
 #   julkinen/pdf/pizza-love-card-game-rules-<koodi>.pdf
+#   julkinen/pdf/pizza-love-board-game-*-<koodi>.pdf (lautapelin neljä, 23.12.2026)
 #   julkinen/kuvat/liput/<koodi>.svg (jos lippu tehtiin)
 #   konekaannos-jono.json           (tilaukset joita ei ole vielä toimitettu)
+#   lautapdf-tila.json              (mistä sisällöstä lautapelin PDF:t on tehty)
 #
 # ⚠️ Jono on repon JUURESSA eikä sisalto/konekaannos/issa, jossa jokainen
 # *.json on yksi kieli — siellä se olisi näyttänyt kieleltä nimeltä «jono».
@@ -40,6 +42,7 @@ case "${1:-}" in
       cp -f "$KK"/julkinen/pdf/*.pdf julkinen/pdf/ 2>/dev/null || true
       cp -f "$KK"/julkinen/kuvat/liput/*.svg julkinen/kuvat/liput/ 2>/dev/null || true
       cp -f "$KK"/konekaannos-jono.json . 2>/dev/null || true
+      cp -f "$KK"/lautapdf-tila.json . 2>/dev/null || true
       echo "Konekäännökset haarasta: $(ls "$KK"/sisalto/konekaannos 2>/dev/null | tr '\n' ' ')"
       git worktree remove --force "$KK"
     else
@@ -58,10 +61,15 @@ case "${1:-}" in
     # Tilausjono mukaan aina, myös kun yhtään arkkia ei syntynyt: se on se
     # tiedosto joka muistaa kääntämättä jääneen kielen seuraavaan ajoon.
     if [ -f konekaannos-jono.json ]; then cp -f konekaannos-jono.json "$KK/"; fi
+    if [ -f lautapdf-tila.json ]; then cp -f lautapdf-tila.json "$KK/"; fi
     for k in $(echo $KOODIT | tr ' ' '\n' | sort -u); do
       cp -f "sisalto/konekaannos/$k.json" "$KK/sisalto/konekaannos/"
       pdf=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['kielet']['tiedosto'])" "sisalto/konekaannos/$k.json")
       [ -f "julkinen/pdf/$pdf" ] && cp -f "julkinen/pdf/$pdf" "$KK/julkinen/pdf/"
+      # Lautapelin neljä PDF:ää. Epäonnistunutta ei ole levyllä, joten haaraan jää edellinen.
+      for pdf in $(python3 -c "import json,sys; print(*((json.load(open(sys.argv[1])).get('lauta') or {}).get('tiedostot') or {}).values())" "sisalto/konekaannos/$k.json"); do
+        if [ -f "julkinen/pdf/$pdf" ]; then cp -f "julkinen/pdf/$pdf" "$KK/julkinen/pdf/"; fi
+      done
       [ -f "julkinen/kuvat/liput/$k.svg" ] && cp -f "julkinen/kuvat/liput/$k.svg" "$KK/julkinen/kuvat/liput/"
     done
     cd "$KK"

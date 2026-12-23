@@ -128,6 +128,22 @@ TARRAT = {
 }
 
 
+# Pizzakorttien loppuminen (Marko 23.12.2026) käännöksille, jotka tehtiin ennen kuin kohta oli
+# lähteessä (`pizzakortit_loppu`, lautasaannot-fi/en.json). Uusi käännös saa sen lähteestä.
+LOPPU = {
+    'ar': 'إذا نفدت بطاقات البيتزا، اخلط بطاقات البيتزا المحضّرة لتصنع رزمة جديدة.',
+    'et': 'Kui pitsakaardid saavad otsa, sega valmistatud pitsade kaardid uueks pakiks.',
+    'hi': 'अगर पिज़्ज़ा कार्ड ख़त्म हो जाएँ, तो बन चुके पिज़्ज़ा के कार्ड फेंटकर नई गड्डी बनाएँ।',
+    'ja': 'ピザカードがなくなったら、作り終えたピザカードをシャッフルして新しい山札にします。',
+    'ko': '피자 카드가 다 떨어지면 이미 만든 피자 카드를 섞어 새 더미를 만드세요.',
+    'pl': 'Gdy skończą się karty pizzy, potasuj karty zrobionych pizz i utwórz z nich nową talię.',
+    'ru': 'Если карты пицц закончились, перемешайте карты приготовленных пицц в новую колоду.',
+    'se': 'Jos pizzakoarttat nohket, seagut ráhkaduvvon pizzaid koarttaid ođđa báhkkan.',
+    'tr': 'Pizza kartları biterse, yapılan pizzaların kartlarını karıştırıp yeni bir deste yap.',
+    'vi': 'Nếu hết thẻ pizza, xáo các thẻ pizza đã làm thành chồng thẻ mới.',
+}
+
+
 def _virkkeet(teksti):
     return [v.strip() for v in re.findall(r'[^.。।]+[.。।]', teksti)]
 
@@ -141,6 +157,8 @@ def paikkaa(d):
         nayta, piilota = NAPIT[d['kieli']]
         d['ui'] = dict(d.get('ui', {}), apinakortti_nayta=nayta, apinakortti_piilota=piilota)
     s = lauta['saannot']
+    if 'pizzakortit_loppu' not in s and d['kieli'] in LOPPU:
+        s['pizzakortit_loppu'] = LOPPU[d['kieli']]
     if len(s['ennen']) == 4:                    # uudessa kaannoksessa kohtia on 3, ks. lautasaannot-en.json
         ylin, muut, myohemmin, opas = TARRAT[d['kieli']]
         vali = '' if d['kieli'] == 'ja' else ' '

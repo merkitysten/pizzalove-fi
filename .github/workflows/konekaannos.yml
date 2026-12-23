@@ -215,6 +215,19 @@ jobs:
           else
             echo "koodit=" >> "$GITHUB_OUTPUT"; echo "uusi=0" >> "$GITHUB_OUTPUT"
           fi
+          # 🔵 Marko 23.12.2026: lautapelin PDF:t omana listanaan. Mukana ovat myös kielet, joiden
+          # lautapeli täydennettiin tässä ajossa, ja ne, joiden sisältö muuttui (jono.py lauta).
+          # Asiakkaan pyynnössä vain pyydetty kieli, jotta vastaus ei viivästy.
+          case "$KIELI" in
+            jono)   lauta="$(python3 tyokalut/jono.py lauta 10 || true)" ;;
+            kaikki) lauta="$(python3 tyokalut/jono.py lauta 4 || true)" ;;
+            *)      lauta="$( [ -z "${{ steps.kaannos.outputs.koodi }}" ] || python3 tyokalut/jono.py lauta 1 "${{ steps.kaannos.outputs.koodi }}" || true)" ;;
+          esac
+          lauta="$(printf '%s' "$lauta" | tr '\n' ' ')"
+          echo "Lautapelin PDF:t: ${lauta:-(ajan tasalla)}"
+          echo "lauta=$lauta" >> "$GITHUB_OUTPUT"
+          # Viimeinen rivi voittaa: PDF:t julkaistaan, vaikka muuta uutta ei olisi.
+          if [ -n "$(printf '%s' "$lauta" | tr -d ' ')" ]; then echo "uusi=1" >> "$GITHUB_OUTPUT"; fi
 
       - name: Fontit ja selain
         if: steps.tulos.outputs.uusi == '1'
@@ -283,17 +296,16 @@ jobs:
         if: steps.tulos.outputs.uusi == '1'
         run: |
           virheita=0
-          for k in ${{ steps.tulos.outputs.koodit }}; do
-            if ! python3 -c "import json,sys; d=json.load(open('sisalto/konekaannos/%s.json' % sys.argv[1])); sys.exit(0 if d.get('lauta') else 1)" "$k" 2>/dev/null; then
-              continue
-            fi
+          for k in ${{ steps.tulos.outputs.lauta }}; do
             if python3 lautasaannot.py "$k" > "$RUNNER_TEMP/lauta-$k.log" 2>&1; then
               cat "$RUNNER_TEMP/lauta-$k.log"
+              python3 tyokalut/jono.py lauta-kirjaa "$k" ok
             else
               cat "$RUNNER_TEMP/lauta-$k.log"
               echo "::error::lautapelin ohjeet $k epäonnistuivat"
               grep -E '^(🔴|🟡|   )' "$RUNNER_TEMP/lauta-$k.log" | head -14 \
                 | while IFS= read -r rivi; do echo "::error::$k $rivi"; done
+              python3 tyokalut/jono.py lauta-kirjaa "$k" virhe
               virheita=$((virheita + 1))
             fi
           done

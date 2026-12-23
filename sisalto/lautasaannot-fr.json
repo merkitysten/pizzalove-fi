@@ -154,8 +154,9 @@
     "<b>Utilise les ingrédients</b> : place les ingrédients nécessaires sur les pizzas.",
     "<b>Gagne les parts pour ta boîte</b> : tu gagnes dans ta boîte les parts correspondant aux ingrédients de la pizza préparée. Si tu as déjà un ou plusieurs ingrédients de la pizza dans ta boîte, tu ne reçois pas ces parts.",
     "<b>Remets aussitôt les ingrédients utilisés dans la réserve.</b>",
-    "<b>Pioche une nouvelle pizza</b> : la pizza préparée quitte le jeu et une nouvelle prend sa place. Tu peux la préparer tout de suite si les bons ingrédients sont sur la chaîne. Si les cartes pizza sont épuisées, mélange les cartes des pizzas préparées pour former une nouvelle pioche."
+    "<b>Pioche une nouvelle pizza</b> : la pizza préparée quitte le jeu et une nouvelle prend sa place. Tu peux la préparer tout de suite si les bons ingrédients sont sur la chaîne."
   ],
+  "pizzakortit_loppu": "Si les cartes pizza sont épuisées, mélange les cartes des pizzas préparées pour former une nouvelle pioche.",
   "pizza_saannot": [
     "Tu peux préparer plusieurs pizzas s’il y a assez d’ingrédients sur la chaîne pour toutes.",
     "Un même ingrédient ne suffit que pour <b>une seule pizza</b>. L’ingrédient utilisé retourne dans la réserve et peut resservir quand il est de nouveau sur la chaîne."
@@ -452,7 +453,7 @@
         "<b>Utilise les ingrédients</b> : place les ingrédients nécessaires sur les pizzas.",
         "<b>Gagne les parts pour ta boîte</b> : tu gagnes dans ta boîte les parts correspondant aux ingrédients de la pizza préparée. Si tu as déjà un ou plusieurs ingrédients de la pizza dans ta boîte, tu ne reçois pas ces parts.",
         "<b>Remets aussitôt les ingrédients utilisés dans la réserve.</b>",
-        "<b>Pioche une nouvelle pizza</b> : retire du jeu les pizzas préparées et pioche de nouvelles pizzas, sur le plateau ou en main. Tu peux les préparer tout de suite si les bons ingrédients sont sur la chaîne. Si les cartes pizza sont épuisées, mélange les cartes des pizzas préparées pour former une nouvelle pioche."
+        "<b>Pioche une nouvelle pizza</b> : retire du jeu les pizzas préparées et pioche de nouvelles pizzas, sur le plateau ou en main. Tu peux les préparer tout de suite si les bons ingrédients sont sur la chaîne."
       ],
       "ei_pizzaa": "Si tu ne prépares aucune pizza au début de ton tour, lance le dé et déplace des ingrédients sur la chaîne. Ensuite, le tour passe au joueur suivant.",
       "apina_otsikko": "2. Piocher une carte singe",

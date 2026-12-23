@@ -118,6 +118,14 @@ def aja():
             d['lauta']['tiedostot']['regles'] == 'pizza-love-board-game-rules-xx.pdf')
         tulos['osoite on kielen oma lautapelisivu'] = (
             d['lauta']['saannot']['osoite'] == 'https://pizzalove.fi/xx/board-game.html')
+        # 23.12.2026: vanhojen kielten taulukko kaatoi uuden kielen (KeyError)
+        import koneteksti
+        try:
+            koneteksti.paikkaa(d)
+            tulos['uusi kieli: korttien loppuminen tulee lahteesta'] = (
+                d['lauta']['saannot'].get('pizzakortit_loppu') == kl.lahteet()['fi']['saannot']['pizzakortit_loppu'])
+        except KeyError as v:
+            tulos['uusi kieli: paikkaa kaatui (%s)' % v] = False
         tulos['ei tmp-tiedostoa jaljella'] = not os.path.exists(polku + '.tmp')
     finally:
         kl.KONEKAANNOS = oma_kk

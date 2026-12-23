@@ -310,6 +310,7 @@
     "<b>Returnera använda fyllningar till lagret</b> omedelbart.",
     "<b>Ta en ny pizza från kortleken</b>: den tillagade pizzan tas bort från spelet och en ny läggs upp i stället. Du får tillaga den direkt om det finns passande fyllningar på linjen."
   ],
+  "pizzakortit_loppu": "Om pizzakorten tar slut, blanda de tillagade pizzakorten till en ny kortlek.",
   "pizza_saannot": [
     "Du kan tillaga flera pizzor om det finns tillräckligt med fyllningar till alla på linjen.",
     "Samma fyllning räcker bara till <b>en pizza</b>. En använd fyllning går tillbaka till lagret, och du får använda den igen när den är tillbaka på linjen."

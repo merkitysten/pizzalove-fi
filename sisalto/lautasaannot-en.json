@@ -157,6 +157,7 @@
     "<b>Return the used toppings to the storage</b> immediately.",
     "<b>Draw a new pizza card from the deck</b>: the prepared pizza is removed from the game and a new one is placed on the board. You can prepare it right away if the line has the right toppings."
   ],
+  "pizzakortit_loppu": "If the pizza cards run out, shuffle the completed pizza cards into a new deck.",
   "pizza_saannot": [
     "You can make several pizzas if there are enough toppings on the line for all of them.",
     "The same topping is only enough for <b>one pizza</b>. A used topping returns to the storage and can be used again once it is back on the line."

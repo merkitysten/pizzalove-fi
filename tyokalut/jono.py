@@ -330,6 +330,64 @@ def puuttuvat(juuri=TANNE):
     return ulos
 
 
+# ------------------------------------------------------------- lautapelin PDF:t
+# 🔵 Marko 23.12.2026: «Korjaa kaikki neljä». Ajo teki kielen neljä lautapeli-PDF:ää, mutta haaraan
+# tallennettiin vain korttipelin arkki, joten yhdelläkään konekielellä ei ollut niitä sivulla.
+# Tila on omassa tiedostossaan haaran juuressa: {koodi: {leima, ok, yritykset}}.
+LAUTA_TIEDOSTO = 'lautapdf-tila.json'
+LAUTA_YRITYKSET = 3          # sama sisältö epäonnistui näin monta kertaa → odotetaan korjausta
+
+
+def lauta_tiedostot(koodi, juuri=TANNE):
+    """Kielen lautapeli-PDF:ien polut, tai [] jos lautapeliä ei ole käännetty."""
+    try:
+        d = json.load(open(kaannos_polku(koodi, juuri), encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    nimet = ((d.get('lauta') or {}).get('tiedostot') or {}).values()
+    return [os.path.join(juuri, 'julkinen', 'pdf', n) for n in nimet]
+
+
+def lauta_tila(juuri=TANNE):
+    try:
+        d = json.load(open(os.path.join(juuri, LAUTA_TIEDOSTO), encoding='utf-8'))
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _sisaltoleima(koodi):
+    sys.path.insert(0, TANNE)
+    import lautasaannot
+    return lautasaannot.sisaltoleima(koodi)
+
+
+def lauta_jaljessa(maks, vain=None, juuri=TANNE, leimaaja=_sisaltoleima):
+    """Kielet, joiden lautapeli-PDF puuttuu tai on tehty vanhasta sisällöstä.
+    Puuttuvat ensin. ⚠️ Aja vasta kun haara on haettu, kuten `puuttuvat`."""
+    tila, puuttuu, vanha = lauta_tila(juuri), [], []
+    for k in koodit(juuri):
+        polut = lauta_tiedostot(k, juuri)
+        if not polut or (vain and k != vain):
+            continue
+        rivi, ehjat = tila.get(k) or {}, all(pdf_ehja(p) for p in polut)
+        sama = rivi.get('leima') == leimaaja(k)
+        if sama and (rivi.get('ok') and ehjat or int(rivi.get('yritykset') or 0) >= LAUTA_YRITYKSET):
+            continue
+        (vanha if ehjat else puuttuu).append(k)
+    return (puuttuu + vanha)[:maks]
+
+
+def lauta_kirjaa(koodi, ok, juuri=TANNE, leimaaja=_sisaltoleima):
+    tila, nyt_leima = lauta_tila(juuri), leimaaja(koodi)
+    rivi = tila.get(koodi) or {}
+    ennen = int(rivi.get('yritykset') or 0) if rivi.get('leima') == nyt_leima and not rivi.get('ok') else 0
+    tila[koodi] = {'leima': nyt_leima, 'ok': bool(ok), 'yritykset': 0 if ok else ennen + 1}
+    with open(os.path.join(juuri, LAUTA_TIEDOSTO), 'w', encoding='utf-8') as f:
+        json.dump(tila, f, ensure_ascii=False, indent=1, sort_keys=True)
+    return tila[koodi]
+
+
 # ------------------------------------------------------------------ arkki
 def arkkituomio(koodi, loki=None, juuri=TANNE):
     """Saako epäonnistuneen ajon arkki lähteä julkaisuun? Kolme tilaa, ei kahta.
@@ -630,9 +688,35 @@ def itsetesti():
     vaadi(lue(j) == {}, 'rikkinäinen jono kaatoi lukemisen')
     vaadi('JONOON' in paivita('fa', '', j), 'rikkinäisen jonon päälle ei voi kirjoittaa')
 
+    # 14. Lautapelin PDF:t (Marko 23.12.2026): puuttuva, vanhentunut, valmis ja toivoton.
+    j = _hiekka()
+    nimet = ['a-%s.pdf', 'b-%s.pdf']
+    for k in ('aa', 'bb', 'cc'):
+        json.dump({'kieli': k, 'kielet': {'tiedosto': 'x.pdf'},
+                   'lauta': {'tiedostot': {str(i): n % k for i, n in enumerate(nimet)}} if k != 'cc' else None},
+                  open(kaannos_polku(k, j), 'w', encoding='utf-8'))
+    v1, v2 = (lambda k: 'v1'), (lambda k: 'v2')
+    vaadi(lauta_jaljessa(9, None, j, v1) == ['aa', 'bb'], 'puuttuvat lautapeli-PDF:t eivät tulleet listalle')
+    vaadi(lauta_jaljessa(1, None, j, v1) == ['aa'], 'enimmäismäärä ei rajannut listaa')
+    vaadi(lauta_jaljessa(9, 'bb', j, v1) == ['bb'], 'pyydetty kieli ei rajannut listaa')
+    for n in nimet:
+        _pdf(j, n % 'aa')
+    vaadi(lauta_kirjaa('aa', True, j, v1)['yritykset'] == 0, 'onnistunut kirjautui yritykseksi')
+    vaadi(lauta_jaljessa(9, None, j, v1) == ['bb'], 'valmis kieli tehtiin uudelleen')
+    vaadi(lauta_jaljessa(9, None, j, v2) == ['bb', 'aa'], 'muuttunut sisältö ei palauttanut kieltä listalle')
+    _pdf(j, nimet[1] % 'aa', tavuja=5)
+    vaadi('aa' in lauta_jaljessa(9, None, j, v1), 'katkennut lautapeli-PDF kelpasi')
+    for _ in range(2):
+        lauta_kirjaa('bb', False, j, v1)
+    vaadi('bb' in lauta_jaljessa(9, None, j, v1), 'kolmatta yritystä ei tehty')
+    lauta_kirjaa('bb', False, j, v1)
+    vaadi('bb' not in lauta_jaljessa(9, None, j, v1), 'epäonnistuvaa kieltä yritetään loputtomiin')
+    vaadi('bb' in lauta_jaljessa(9, None, j, v2), 'korjattua kieltä ei yritetty uudelleen')
+    vaadi(lauta_kirjaa('bb', False, j, v2)['yritykset'] == 1, 'laskuri ei alkanut alusta uudesta sisällöstä')
+
     for v in virheet:
         print('🔴 ' + v)
-    print('Itsetesti: %s' % ('🔴 %d' % len(virheet) if virheet else 'OK (59 väitettä)'))
+    print('Itsetesti: %s' % ('🔴 %d' % len(virheet) if virheet else 'OK (70 väitettä)'))
     return 1 if virheet else 0
 
 
@@ -650,6 +734,8 @@ def mutaatiot():
         ('hinnasto tyhjä', 'HINNASTO', {}),
         ('raharaja pois', 'KULUKATTO_DOLLARIA', 10 ** 6),
         ('toisto auttaa aina', 'TOISTO_EI_AUTA', ()),
+        ('lautapeliä yritetään loputtomiin', 'LAUTA_YRITYKSET', 10 ** 6),
+        ('lautapeliä ei yritetä uudelleen', 'LAUTA_YRITYKSET', 1),
     ]
     for nimi, avain, arvo in kokeet:
         vanha = getattr(mod, avain)
@@ -668,7 +754,8 @@ def mutaatiot():
     for nimi, avain, korvike in (('kaikki PDF:t ehjiä', 'pdf_ehja', lambda polku: True),
                                  ('joka yritys näyttää maksetulta', 'kulut',
                                   lambda kk: (1, 0.34, 45000, 8000)),
-                                 ('lajia ei lueta', 'lue_tulos', lambda polku: {})):
+                                 ('lajia ei lueta', 'lue_tulos', lambda polku: {}),
+                                 ('lautapelin tila katoaa', 'lauta_tila', lambda juuri=TANNE: {})):
         vanha = getattr(mod, avain)
         setattr(mod, avain, korvike)
         try:
@@ -708,6 +795,12 @@ def main():
         return 0
     if komento == 'puuttuvat':
         print('\n'.join(puuttuvat()))
+        return 0
+    if komento == 'lauta':                      # lauta <enintään> [<koodi>]
+        print('\n'.join(lauta_jaljessa(int(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)))
+        return 0
+    if komento == 'lauta-kirjaa':               # lauta-kirjaa <koodi> ok|virhe
+        print('%s: %s' % (sys.argv[2], lauta_kirjaa(sys.argv[2], sys.argv[3] == 'ok')))
         return 0
     if komento == 'arkki':
         if len(sys.argv) < 3:

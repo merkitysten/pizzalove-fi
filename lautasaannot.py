@@ -57,11 +57,13 @@ ja koko tarkistetaan. Rajan ylitys kaataa ajon.
 
 import html
 import json
+import hashlib
 import os
 import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 
 TANNE = os.path.dirname(os.path.abspath(__file__))
 
@@ -84,6 +86,32 @@ ISKULAUSE_KIRJASIN = "Otsikko,'DIN Condensed',sans-serif"
 QR_MM = 22.0
 SIVU_KATTO = 5
 KOKO_KATTO = 2 * 1000 * 1000   # Philibertin liiteraja
+# Konekielen PDF ladataan sivulta eikä lähetetä Philibertille. Japanin kirjasin vie yksin ~1 Mt.
+KOKO_KATTO_KONE = 4 * 1000 * 1000
+
+# 🔵 Marko 23.12.2026 «Korjaa kaikki neljä». Käännöksen pituutta ei voi ennustaa, ja sisäiset
+# viittaukset («sivu 4», «sivu 5») vaativat, että jokainen osa pysyy omalla sivullaan. Siksi
+# konekielen sivu, joka ei mahdu A4:lle, pienennetään – vain se sivu, ja enintään 80 %:iin.
+# Jos sekään ei riitä, sivuja tulee liikaa ja ajo on punainen.
+SOVITUS = '''<style>
+  .sivu + .sivu { break-before: page }
+  .sivu > section:first-child { margin-top: 0 }
+</style>
+<script>
+function sovita() {
+  const mm = 96 / 25.4;
+  for (const s of document.querySelectorAll('.sivu')) {
+    for (let z = 100; z >= 80; z -= 2) {
+      s.style.zoom = z / 100;
+      s.style.width = 196 * 100 / z + 'mm';
+      if (s.getBoundingClientRect().height <= 284 * mm) break;
+    }
+  }
+}
+// Uudelleen kirjasinten latauduttua: varakirjasimen korkeus on eri.
+addEventListener('load', sovita);
+document.fonts.ready.then(sovita);
+</script>'''
 
 KIELET = {
     'fr': {
@@ -143,23 +171,20 @@ KIELET = {
     },
 }
 
-# Verkon PDF:n omat lisäykset: sääntö korttien loppumisesta (Marko 23.12.2026) ja tiivistykset,
-# joilla vihkot mahtuvat sivukattoon. Tarrojen helppo aloitus on JSONissa (ennen, guide).
+# Tiivistykset, joilla Salatut pizzat -vihkon etusivu mahtuu. Säännöt ovat JSONissa.
+# Konekielillä ei ole tiivistyksiä: niiden sivut sovitetaan (SOVITUS).
 VERKKO = {
-    'fi': {'loppu': 'Jos pizzakortit loppuvat, sekoita valmistetut pizzakortit uudeksi pakaksi.',
-           'salatut': ['Pinoa kunkin värin nappulat torneiksi paikoilleen varastoon.',
+    'fi': {'salatut': ['Pinoa kunkin värin nappulat torneiksi paikoilleen varastoon.',
                        'Jokainen ottaa boksin ja tyhjentää sen. Laita kaikki palat kasaan helposti ulottuville.',
                        'Sekoita pizzakortit, vie 4 pelilaudalle ja jaa jokaiselle 2 salaista pizzaa. Saat katsoa omiasi, mutta älä näytä niitä muille. Muut kortit jäävät pakaksi.',
                        'Sekoita apinakortit ja aseta ne pakaksi pöydälle.']},
-    'en': {'loppu': 'If the pizza cards run out, shuffle the completed pizza cards into a new deck.',
-           'salatut_ingressi': 'The others don’t know which pizzas you are going to make. Be the first to fill your box with 10 different slices!',
+    'en': {'salatut_ingressi': 'The others don’t know which pizzas you are going to make. Be the first to fill your box with 10 different slices!',
            'sisalto': 'Game board · 10 toppings (55 pieces) · 10 weights · Merkitysten® dice · 42 pizza cards · 33 monkey cards · 4 boxes · rules · stickers',
            'salatut': ['Stack each colour into a tower in the storage.',
                        'Each player takes an empty box. Put the slices in a pile.',
                        'Shuffle the pizza cards, place 4 on the board and deal 2 secret pizzas to each player. You may look at your own, but do not show them to others. The rest form the deck.',
                        'Shuffle the monkey cards and place them as a deck on the table.']},
-    'sv': {'loppu': 'Om pizzakorten tar slut, blanda de tillagade pizzakorten till en ny kortlek.',
-           'salatut_ingressi': 'De andra vet inte vilka pizzor du tänker tillaga. Bli först med att fylla din box med 10 olika bitar, så vinner du!',
+    'sv': {'salatut_ingressi': 'De andra vet inte vilka pizzor du tänker tillaga. Bli först med att fylla din box med 10 olika bitar, så vinner du!',
            'sisalto': 'Spelbräde · 10 fyllningar (55 brickor) · 10 vikter · Merkitysten®-tärning · 42 pizzakort · 33 apakort · 4 boxar · regler · klistermärken',
            'salatut': ['Stapla varje färg till ett torn i lagret.',
                        'Varje spelare tar en tom box. Lägg bitarna i en hög.',
@@ -203,17 +228,21 @@ def sisalto(kieli):
     if k.get('kone'):
         d = json.load(open(os.path.join(KONEKAANNOS, kieli + '.json'), encoding='utf-8'))
         koneteksti.paikkaa(d)
-        return d['lauta']['saannot'], d['lauta']['kortit']
-    s = json.load(open(os.path.join(TANNE, 'sisalto', k['lahde']), encoding='utf-8'))
+        s, a = d['lauta']['saannot'], d['lauta']['kortit']
+    else:
+        s = json.load(open(os.path.join(TANNE, 'sisalto', k['lahde']), encoding='utf-8'))
+        a = json.load(open(os.path.join(TANNE, 'sisalto', k['kortit']), encoding='utf-8'))
     v = VERKKO.get(kieli)
     if v:
         s['sisalto'] = v.get('sisalto', s['sisalto'])
         s['kirjaset']['secretes']['valmistelut'] = v['salatut']      # vihkosen etusivu mahtuu
         if 'salatut_ingressi' in v:
             s['kirjaset']['secretes']['ingressi'] = v['salatut_ingressi']
+    if s.get('pizzakortit_loppu'):
+        vali = '' if kieli.split('-')[0] in ('ja', 'zh') else ' '
         for osa in (s, s['kirjaset']['secretes']):     # Nälkäisissä apinoissa 10 korttia riittää
-            osa['pizza_vaiheet'][3] += ' ' + v['loppu']
-    return s, json.load(open(os.path.join(TANNE, 'sisalto', k['kortit']), encoding='utf-8'))
+            osa['pizza_vaiheet'][3] += vali + s['pizzakortit_loppu']
+    return s, a
 
 
 def tekstisuunta(kieli):
@@ -910,10 +939,12 @@ def regles_html(kieli, s, a, rakenne):
         loppu_huom=e(s['apinat']['huom']), pisteet=pisteet, kuva_syo='<img class="apina-syo" src="julkinen/kuvat/basso-syo.webp" alt="">',
         vaihto_otsikko=e(s['salatut']['osat'][2]['otsikko']), vaihto_html=s['salatut']['osat'][2]['html'],
         variante_otsikko=e(s['salatut']['osat'][3]['otsikko']), variante_html=s['salatut']['osat'][3]['html'])
-    osat = []
+    osat, vaihtaja, alku, loppu = [], '<div class="sivunvaihto"></div>', '', ''
+    if k.get('kone'):
+        vaihtaja, alku, loppu = '</div><div class="sivu">', '<div class="sivu">', '</div>' + SOVITUS
     for nimi, vaihto in rakenne:
-        osat.append(('<div class="sivunvaihto"></div>' if vaihto else '') + BLOKIT[nimi].format(**v))
-    return eristykset(PAA.format(**v) + '\n'.join(osat) + '\n'
+        osat.append((vaihtaja if vaihto else '') + BLOKIT[nimi].format(**v))
+    return eristykset(PAA.format(**v) + alku + '\n'.join(osat) + loppu + '\n'
                        + v['qr_skripti'] + '\n</html>')
 
 
@@ -1105,7 +1136,15 @@ def norm(s):
     s = re.sub(r'<[^>]+>', '', s).replace('\u00a0', ' ')
     for a, b in {'ﬀ': 'ff', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬃ': 'ffi', 'ﬄ': 'ffl'}.items():
         s = s.replace(a, b)
-    return re.sub(r'\s+', '', html.unescape(s)).lower()
+    # Suuntamerkit pois, ja turkin İ/ı samaksi kuin i: otsikot ovat PDF:ssa versaalina.
+    s = ''.join(c for c in unicodedata.normalize('NFKC', html.unescape(s)) if unicodedata.category(c) != 'Cf')
+    return re.sub(r'\s+', '', s).lower().replace('i\u0307', 'i').replace('ı', 'i')
+
+
+def ilman_merkkeja(s):
+    """Arabian vokaali- ja välimerkit pois: purkaja siirtää ne väärään kohtaan. Alif pois,
+    koska purkaja kääntää lam-alif-yhdysmerkin (لا → ال)."""
+    return ''.join(c for c in unicodedata.normalize('NFKD', s) if unicodedata.category(c)[0] in 'L' and c != 'ا')
 
 
 def rivityksen_takana(o, t, vahintaan=4):
@@ -1123,6 +1162,15 @@ def rivityksen_takana(o, t, vahintaan=4):
     sisaan. Molempien puoliskojen on oltava vahintaan `vahintaan` merkkia,
     jottei lyhyt otsikko loydy sattumalta kahtena tavuna."""
     n = norm(o)
+    # Numero ja otsikko eri riveillä: japanin «2. ピザを作る» on vain 7 merkkiä, «1–3枚» neljä.
+    m = re.match(r'(\d+\.)(.{4,})$', n) or re.match(r'(\d+–\d+)(.+)$', n)
+    if m and m.group(1) in t and m.group(2) in t:
+        return True
+    # Oikealta vasemmalle: purkaja vaihtaa sanojen ja numeroiden järjestyksen, joten
+    # todettavissa on vain, että otsikon jokainen sana on PDF:ssä.
+    if any(unicodedata.bidirectional(c) in ('R', 'AL') for c in o):
+        sanat, pelkka = [ilman_merkkeja(x) for x in o.split()], ilman_merkkeja(t)
+        return any(sanat) and all(x.lower() in pelkka for x in sanat)
     if len(n) < 2 * vahintaan:
         return False          # liian lyhyt: kahtena osana loytyminen ei todista mitaan
     for i in range(vahintaan, len(n) - vahintaan + 1):
@@ -1209,30 +1257,47 @@ def sivuja(pdf):
     return len(re.findall(rb'/Type\s*/Page[^s]', open(pdf, 'rb').read()))
 
 
-def tee(kieli):
-    k = KIELET[kieli]
+def asiakirjat(kieli):
+    """→ (saannot, kortit, [(laji, tekstit, html)]): kielen nelja PDF:aa ennen tulostusta."""
     s, a = sisalto(kieli)
     korjaa = {'fr': ranska, 'fi': ei_katkea, 'en': ei_katkea, 'sv': ei_katkea}.get(kieli, lambda x: x)
-    virhe = 0 if sanastokoe(kieli, s) else 1
     # Salatuissa pizzoissa pizzat valmistetaan ENNEN heittoa, joten peruspelin «ilman siirtoa ei
     # valmisteta pizzaa» ei päde. Nälkäisten apinoiden teksti päättyy «vuoro päättyy» (23.12.2026).
     s['kirjaset']['secretes'].setdefault('ei_siirtoa', s['kirjaset']['singes']['ei_siirtoa'])
-    tehtavat = [('regles', s)] + [(x, dict(s, **s['kirjaset'][x])) for x in ('singes', 'secretes')]
-    for laji, sx in tehtavat + [('guide', s)]:
-        tee_html = ((lambda sx=sx, laji=laji: regles_html(kieli, sx, a, RAKENTEET[laji]))
-                    if laji != 'guide' else (lambda: guide_html(kieli, s)))
+    ulos = [(x, sx, regles_html(kieli, sx, a, RAKENTEET[x]))
+            for x, sx in [('regles', s)] + [(x, dict(s, **s['kirjaset'][x])) for x in ('singes', 'secretes')]]
+    ulos.append(('guide', s, guide_html(kieli, s)))
+    return s, a, [(x, sx, kaavat(korjaa(h))) for x, sx, h in ulos]
+
+
+def sisaltoleima(kieli):
+    """Tiiviste PDF:ien sisällöstä. Vain muuttunut sisältö tehdään uudelleen (tyokalut/jono.py):
+    kielen PDF:t ovat yhdessä ~6 Mt, ja jokainen uusi versio jää haaran historiaan."""
+    return hashlib.sha1(''.join(h for _, _, h in asiakirjat(kieli)[2]).encode('utf-8')).hexdigest()[:12]
+
+
+def tee(kieli):
+    k = KIELET[kieli]
+    s, a, kaikki = asiakirjat(kieli)
+    virhe = 0 if sanastokoe(kieli, s) else 1
+    kone = bool(k.get('kone'))
+    koko_katto = KOKO_KATTO_KONE if kone else KOKO_KATTO
+    for laji, sx, html_ in kaikki:
+        ennen, virhe = virhe, 0            # tämän PDF:n oma tuomio, ks. silmukan loppu
+        # Konekielen jokainen osa omalla sivullaan (SOVITUS), muilla vanha katto.
+        katto = 1 + sum(x for _, x in RAKENTEET[laji]) if kone and laji != 'guide' else SIVU_KATTO
         sivu = os.path.join(TANNE, '.lautasaannot-%s-%s.html' % (kieli, laji))
         kohde = os.path.join(TANNE, 'julkinen', 'pdf', k[laji])
         with open(sivu, 'w', encoding='utf-8') as f:
-            f.write(kaavat(korjaa(tee_html())))
+            f.write(html_)
         tulosta(sivu, kohde)
         os.unlink(sivu)
         pakattu = pakkaa(kohde)
         n, koko = sivuja(kohde), os.path.getsize(kohde)
         print('%s  (%.0f kt, %d sivua)' % (kohde, koko / 1024, n))
-        if koko > KOKO_KATTO:
+        if koko > koko_katto:
             if pakattu:
-                print('🔴 YLI 2 Mt: Philibert ei ota liitetta vastaan.')
+                print('🔴 YLI %d Mt%s.' % (koko_katto / 1e6, '' if kone else ': Philibert ei ota liitetta vastaan'))
                 virhe = 1
             else:
                 print('⚠️  KOKOA EI MITATTU: pymupdf puuttuu, joten PDF on pakkaamaton '
@@ -1243,20 +1308,26 @@ def tee(kieli):
             print('🔴 pymupdf puuttuu ajoympariston asennuksesta — PDF jai pakkaamatta.')
             virhe = 1
         if laji == 'regles':
-            if n > SIVU_KATTO:
-                print('🔴 SAANNOT KASVOIVAT: %d sivua, katto %d.' % (n, SIVU_KATTO))
+            if n > katto:
+                print('🔴 SAANNOT KASVOIVAT: %d sivua, katto %d.' % (n, katto))
                 virhe = 1
             if sisaltokoe(kohde, s, a) is False:
                 virhe = 1
         elif laji in RAKENTEET:
-            if n > SIVU_KATTO:
-                print('🔴 %s KASVOI: %d sivua, katto %d.' % (laji, n, SIVU_KATTO))
+            if n > katto:
+                print('🔴 %s KASVOI: %d sivua, katto %d.' % (laji, n, katto))
                 virhe = 1
             if kirjaskoe(kohde, sx, a, laji) is False:
                 virhe = 1
         elif n != 1:
             print('🔴 ALOITUSOPAS EI MAHDU YHDELLE SIVULLE (%d).' % n)
             virhe = 1
+        # ⚠️ Punainen konekielen PDF ei saa lahtea haaraan eika sivulle: puuttuva tiedosto on
+        # oikea signaali, vaara sisalto ei ole. Haaraan jaa edellinen ehja versio.
+        if virhe and kone and os.path.exists(kohde):
+            os.unlink(kohde)
+            print('   Poistettu: %s' % os.path.basename(kohde))
+        virhe = virhe or ennen
     return virhe
 
 
