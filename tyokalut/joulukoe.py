@@ -2745,6 +2745,11 @@ MUTAATIOT = [
      "    kulhoLuku.textContent = desit(kulhossa);\n", "    kulhoLuku.textContent = desit(0);\n"),
     ('P146: luku valuu astian ulkopuolelle', 'kalenteri.css',
      ".kannut__luku { position: absolute;", ".kannut__luku { position: static;"),
+    # Marko 23.12.2026: «Laske sitä dl-merkintää alemmas ja ota pois tuo täyttöraja.»
+    ('P146: tilavuus kannun ylareunassa', 'tehtavat.js',
+     "    luku.style.top = osuus((k.vesi.yla + k.vesi.ala) / 2);", "    luku.style.top = tila.style.top;"),
+    ('P146: tilavuudella on tayttoraja', 'kalenteri.css',
+     ".kannut__luku { position: absolute;", ".kannut__luku { border-top: 2px solid #2a1a3e; position: absolute;"),
     ('P146: kulhon luku kulhon alapuolella', 'kalenteri.css',
      ".kannut__luku--kulho { left: 50%; top: 62%;", ".kannut__luku--kulho { left: 50%; top: 102%;"),
     ('P146: ruudunlukija ei saa maaraa', 'tehtavat.js',

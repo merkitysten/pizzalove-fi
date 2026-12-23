@@ -8822,6 +8822,9 @@ function koeAjo() {
         vaite(v.height >= 14 && v.left >= r.left && v.right <= r.right && v.top >= r.top && v.bottom <= r.bottom
               && l.scrollWidth <= l.clientWidth + 1 && parseFloat(t.fontSize) >= 14 && t.position === 'absolute',
               'luukku ' + paiva + ': ' + nimi + ' luku ei näy astian kyljessä');
+        /* Marko 23.12.2026: «Laske sitä dl-merkintää alemmas ja ota pois tuo täyttöraja.» */
+        vaite(v.top >= r.top + r.height / 2 && parseFloat(t.borderTopWidth) === 0,
+              'luukku ' + paiva + ': ' + nimi + ' luku on ylhäällä tai siinä on täyttöraja');
       };
       var k23Jono = function (teko) {
         var nimet = [], aOli = tila.aani, jOli = NorsuAani.jono;

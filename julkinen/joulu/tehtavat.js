@@ -8551,7 +8551,7 @@ TEHTAVAT.kultasydan = function (paikka, o, luukku, valmis, apu) {
 
    ⚠️ KANNUISSA TILAVUUS, KULHOSSA VEDEN MÄÄRÄ (Marko 23.12.2026:
    «Mitta-astioiden kokoja ei muista tehtävää tehdessä», korvaa kohdan «ei
-   numeroita», P146/P110). Kannun luku on täyttörajan kohdalla eikä muutu,
+   numeroita», P146/P110). Kannun luku on kannun alaosassa eikä muutu,
    kulhon luku muuttuu kaataessa. Kannussa oleva määrä näkyy veden
    korkeutena, ja ruudunlukija saa sen sanoina kannun nimessä.
 
@@ -8652,7 +8652,7 @@ TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
     luku.setAttribute('aria-hidden', 'true');
     luku.style.left = tila.style.left;
     luku.style.right = tila.style.right;
-    luku.style.top = tila.style.top;
+    luku.style.top = osuus((k.vesi.yla + k.vesi.ala) / 2);
     n.appendChild(luku);
     n.addEventListener('click', function () { napautaKannu(i); });
     paikkaK.appendChild(n);
