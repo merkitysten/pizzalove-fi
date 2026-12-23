@@ -9,7 +9,7 @@
   "hae": "Numéro de carte",
   "huom": "ATTENTION !",
   "tarkennus": "Précision",
-  "yleista": "Ton tour se termine quand tu pioches la carte singe. Le joueur suivant lance le dé et déplace des ingrédients avant de préparer des pizzas. Une carte que l’on peut garder appartient au joueur qui l’a piochée.",
+  "yleista": "Dans le jeu de base, ton tour se termine quand tu pioches la carte singe, sauf si la carte te fait continuer ou rejouer. Le joueur suivant lance le dé et déplace des ingrédients avant de préparer des pizzas. Dans Pizzas secrètes, tu lances encore le dé après la carte singe. Une carte que l’on peut garder appartient au joueur qui l’a piochée.",
   "kortit": [
     {
       "n": 1,
@@ -99,7 +99,7 @@
       "n": 15,
       "nimi": "Fête de la pizza !",
       "ohje": "Tous les ingrédients vont sur la chaîne.",
-      "huom": "Tu peux continuer ton tour en préparant des pizzas. Pioche une nouvelle carte singe à la fin.",
+      "huom": "Tu peux continuer ton tour en préparant des pizzas.",
       "tarkennus": "Si tu prépares des pizzas, pioche une nouvelle carte singe à la fin."
     },
     {
@@ -190,9 +190,8 @@
     {
       "n": 30,
       "nimi": "Tu as la pizza en tête.",
-      "ohje": "Prépare une pizza avant ou après le lancer du dé.",
-      "huom": "Tu peux garder la carte et la jouer plus tard.",
-      "tarkennus": "Tu peux préparer des pizzas avant et après le lancer du dé."
+      "ohje": "À ton tour, tu peux préparer des pizzas avant et après le lancer du dé.",
+      "huom": "Tu peux garder la carte et la jouer plus tard."
     },
     {
       "n": 31,

@@ -1,11 +1,11 @@
 {
-  "lahde": "⚠️ RANSKA EI OLE ALKUPERAINEN LAHDE (Marko 9.12.2026): se tehtiin englannin, ruotsin ja suomen avulla. Pohjana painettu pitka ohje (FI/EN, 2025), Nalkaiset apinat ja Salatut pizzat (FI/EN, 12/2025), lautapelin pikaohje (lukittu 17.5.2026) ja Markon apinakorttitarkennukset (25.10.2026). 69 kenttaa kirjoitettu uudelleen 9.12.2026 sen suomen mukaan, joka tulee nyt PAINETUSTA alkuperaislahteesta — ranska kantoi samaa vinoumaa kuin suomi ja englanti ennen korjausta («aident les enfants a visualiser», «Mets sur la chaine» painetun «Prends dans la reserve» tilalla). Painetussa ohjeessa ei ole ranskankielisia sivuja, joten tama on kaannos eika digitointi. ⛔ ennen[0..2] on PIKA-ALOITUS (Marko 9.12.2026, commit eb08b13) eika kaannos suomesta. Natiivitarkistus puuttuu. Ks. lautasaannot.py.",
+  "lahde": "⚠️ RANSKA EI OLE ALKUPERAINEN LAHDE (Marko 9.12.2026): se tehtiin englannin, ruotsin ja suomen avulla. Pohjana painettu pitka ohje (FI/EN, 2025), Nalkaiset apinat ja Salatut pizzat (FI/EN, 12/2025), lautapelin pikaohje (lukittu 17.5.2026) ja Markon apinakorttitarkennukset (25.10.2026). 69 kenttaa kirjoitettu uudelleen 9.12.2026 sen suomen mukaan, joka tulee nyt PAINETUSTA alkuperaislahteesta — ranska kantoi samaa vinoumaa kuin suomi ja englanti ennen korjausta («aident les enfants a visualiser», «Mets sur la chaine» painetun «Prends dans la reserve» tilalla). Painetussa ohjeessa ei ole ranskankielisia sivuja, joten tama on kaannos eika digitointi. ⛔ ennen[0..2] on PIKA-ALOITUS (Marko 9.12.2026, commit eb08b13) eika kaannos suomesta. Epäselvät kohdat selvennetty 23.12.2026 (Marko: «Korjaa ja tee PDF»). Natiivitarkistus puuttuu. Ks. lautasaannot.py.",
   "title": "Jeu de plateau Pizza Love® – règles du jeu",
   "h1": "Jeu de plateau Pizza Love®",
   "alaotsikko": "Un jeu familial délicieusement drôle – pour l’amour de la pizza",
   "ingressi": "Prépare les pizzas préférées des boîtes à pizza et collecte 10 parts différentes avant les autres. C’est comme ça que tu gagnes !",
   "tiedot": [
-    "2 à 4 joueurs",
+    "2 à 4 joueurs (solo possible)",
     "dès 6 ans",
     "3 façons de jouer",
     "10 à 20 min ou plus"
@@ -16,9 +16,9 @@
   "videot": "Plus d’informations et de vidéos sur",
   "oikeudet": "Pizza Love® et Merkitysten® sont des marques déposées de Merkitysten Oy. Tous droits réservés.",
   "tarina_otsikko": "L’histoire",
-  "tarina": "Les boîtes à pizza ont depuis toujours un problème qui leur brise le cœur : elles adorent les pizzas, mais elles ne savent pas les préparer ! Des singes ingénieux ont entendu parler du problème et, comme eux aussi adorent la pizza – à leur manière –, ils ont proposé une solution simple : une usine à pizzas où un système d’aspiration transporte les ingrédients, actionné par des soufflets. À une petite condition : que les boîtes partagent avec les singes les parts brûlantes et juteuses des pizzas préparées. L’accord fut conclu, et les singes ont construit une usine à pizzas où chaque pizza compte. Mais attention : rien ne retire de ta boîte les parts déjà gagnées plus vite que ton propre ventre qui gargouille…",
+  "tarina": "Les boîtes à pizza ont depuis toujours un problème qui leur brise le cœur : elles adorent les pizzas, mais elles ne savent pas les préparer ! Des singes ingénieux ont entendu parler du problème et, comme eux aussi adorent la pizza – à leur manière –, ils ont proposé une solution simple : une usine à pizzas où un système d’aspiration transporte les ingrédients, actionné par des soufflets. À une petite condition : que les boîtes partagent avec les singes les parts brûlantes et juteuses des pizzas préparées. L’accord fut conclu, et les singes ont construit une usine à pizzas où chaque pizza compte. Mais attention : rien ne vide ta boîte plus vite que ton propre ventre qui gargouille…",
   "osat_otsikko": "Le matériel",
-  "sisalto": "Plateau de jeu · 10 ingrédients (55 pions) · 10 poids · dé Merkitysten® · 42 cartes pizza · 33 cartes singe · 4 boîtes · règles · planche d’autocollants",
+  "sisalto": "Plateau de jeu · 10 ingrédients (55 pions) · 10 poids · dé Merkitysten® (1 à 10) · 42 cartes pizza · 33 cartes singe · 4 boîtes · règles · autocollants",
   "osat": [
     {
       "otsikko": "Boîtes et parts",
@@ -69,8 +69,8 @@
   "ennen_otsikko": "Avant ta première partie",
   "ennen": [
     "Colle un autocollant d’ingrédient sur le pion du dessus de chaque tour. Les autres pions n’ont pas besoin d’autocollant.",
-    "Monte les boîtes : colle les petits autocollants ronds double face aux endroits marqués dans les coins de la boîte, puis presse bien les pièces ensemble.",
-    "Plus tard, si vous voulez : le reste des autocollants d’ingrédients, les autocollants 1 à 10 sur les poids blancs (pour la balance des singes) et l’autocollant blanc sur le pion en plus."
+    "Monte les boîtes : colle les autocollants ronds aux endroits marqués dans les coins et presse bien les pièces ensemble.",
+    "Plus tard, si vous voulez : les autres autocollants d’ingrédients, les 1 à 10 sur les poids et le blanc sur le pion en plus."
   ],
   "ennen_video": "Des vidéos montrent comment faire (QR code en haut).",
   "valmistelut_otsikko": "Mise en place",
@@ -133,7 +133,7 @@
   "huomautukset": [
     "Le déplacement de base (A) <b>ne se combine</b> avec aucun autre.",
     "Dans le déplacement différence (C), tu ne peux retirer de la chaîne qu’<b>un seul</b> ingrédient.",
-    "Les déplacements somme (B) et différence (C) peuvent se combiner. Exemple avec un 3 : la tomate (2) et la roquette (7) vont sur la chaîne, l’aubergine (6) retourne dans la réserve. 3 = (2 + 7) − 6"
+    "Les déplacements somme (B) et différence (C) peuvent se combiner. Exemple avec un 3 : la tomate (2) et la roquette (7) vont sur la chaîne, l’aubergine (6) retourne dans la réserve. 3 = (2 + 7) − 6"
   ],
   "vinkki_otsikko": "Astuce",
   "vinkki": "Quand tu retires de la chaîne un ingrédient de grande valeur, tu peux prendre dans la réserve davantage de petits ingrédients.",
@@ -154,14 +154,14 @@
     "<b>Utilise les ingrédients</b> : place les ingrédients nécessaires sur les pizzas.",
     "<b>Gagne les parts pour ta boîte</b> : tu gagnes dans ta boîte les parts correspondant aux ingrédients de la pizza préparée. Si tu as déjà un ou plusieurs ingrédients de la pizza dans ta boîte, tu ne reçois pas ces parts.",
     "<b>Remets aussitôt les ingrédients utilisés dans la réserve.</b>",
-    "<b>Pioche une nouvelle pizza</b> : la pizza préparée quitte le jeu et une nouvelle prend sa place. Tu peux la préparer tout de suite si les bons ingrédients sont sur la chaîne."
+    "<b>Pioche une nouvelle pizza</b> : la pizza préparée quitte le jeu et une nouvelle prend sa place. Tu peux la préparer tout de suite si les bons ingrédients sont sur la chaîne. Si les cartes pizza sont épuisées, mélange les cartes des pizzas préparées pour former une nouvelle pioche."
   ],
   "pizza_saannot": [
     "Tu peux préparer plusieurs pizzas s’il y a assez d’ingrédients sur la chaîne pour toutes.",
     "Un même ingrédient ne peut servir qu’à préparer <b>une seule pizza</b> par tour."
   ],
   "esimerkki_otsikko": "Exemple",
-  "esimerkki": "Dans cet exemple, les ingrédients de la chaîne te permettent de préparer deux pizzas : le jambon, et olive-ananas-crevette.",
+  "esimerkki": "Dans cet exemple, les ingrédients de la chaîne te permettent de préparer deux pizzas : la pizza jambon et la pizza olive-ananas-crevette.",
   "sydan_otsikko": "Pizza cœur",
   "sydan": "Les ingrédients d’une pizza cœur valent 10 au total. Quand tu prépares une telle pizza, tu gagnes dans ta boîte une part supplémentaire de ton choix ! Tu reconnais les pizzas cœur à ce symbole :",
   "ei_pizzaa": "Si tu ne prépares aucune pizza pendant ton tour, le tour se termine et passe au joueur suivant. Dans ce cas, tu ne pioches pas de carte singe.",
@@ -228,7 +228,7 @@
       ],
       [
         "10 parts",
-        "Ça y est – la Pizza préférée du singe !"
+        "Ça y est – la pizza préférée du singe !"
       ]
     ],
     "huom": "Parfois, on ne peut préparer aucune pizza après le premier lancer. Vous pouvez alors continuer : relancez le dé et déplacez de nouveaux ingrédients."
@@ -394,7 +394,7 @@
       "title": "Pizzas secrètes – jeu de plateau Pizza Love® – règles du jeu",
       "h1": "Pizzas secrètes",
       "alaotsikko": "Jeu de plateau Pizza Love® · palpitant et stratégique",
-      "ingressi": "Pizzas secrètes est une façon passionnante et stratégique de jouer à Pizza Love, car les autres ne savent pas quelles pizzas tu vas préparer. Remplis ta boîte avant les autres avec 10 parts différentes et tu gagnes !",
+      "ingressi": "Les autres ne savent pas quelles pizzas tu vas préparer. Remplis ta boîte avant eux avec 10 parts différentes et tu gagnes !",
       "tiedot": [
         "2 à 4 joueurs",
         "dès 8 ans",
@@ -435,8 +435,8 @@
       ],
       "valmistelut": [
         "Mets les ingrédients à leur place dans la réserve du plateau.",
-        "Chaque joueur prend sa propre boîte et la vide de ses parts. Posez les parts en un seul endroit, facile à atteindre.",
-        "Mélange toutes les cartes pizza. Pose quatre cartes sur le plateau, face pizza visible, et distribue deux pizzas secrètes à chaque joueur. Chacun peut regarder les siennes, mais il vaut mieux ne pas les montrer. Les autres cartes restent sur la table comme pioche.",
+        "Chaque joueur prend une boîte et la vide. Mets toutes les parts en tas, à portée de main.",
+        "Mélange les cartes pizza, pose-en 4 sur le plateau et donne 2 pizzas secrètes à chaque joueur. Tu peux regarder les tiennes, mais mieux vaut ne pas les montrer. Les autres cartes forment la pioche.",
         "Mélange les cartes singe et pose-les en pioche sur la table."
       ],
       "vuoro": "Le joueur qui a mangé une pizza en dernier commence en lançant le dé. À ton tour, fais les étapes 1 à 3 dans l’ordre, puis le tour change. Le tour passe dans le sens des aiguilles d’une montre.",
@@ -452,7 +452,7 @@
         "<b>Utilise les ingrédients</b> : place les ingrédients nécessaires sur les pizzas.",
         "<b>Gagne les parts pour ta boîte</b> : tu gagnes dans ta boîte les parts correspondant aux ingrédients de la pizza préparée. Si tu as déjà un ou plusieurs ingrédients de la pizza dans ta boîte, tu ne reçois pas ces parts.",
         "<b>Remets aussitôt les ingrédients utilisés dans la réserve.</b>",
-        "<b>Pioche une nouvelle pizza</b> : retire du jeu les pizzas préparées et pioche de nouvelles pizzas, sur le plateau ou en main. Tu peux les préparer tout de suite si les bons ingrédients sont sur la chaîne."
+        "<b>Pioche une nouvelle pizza</b> : retire du jeu les pizzas préparées et pioche de nouvelles pizzas, sur le plateau ou en main. Tu peux les préparer tout de suite si les bons ingrédients sont sur la chaîne. Si les cartes pizza sont épuisées, mélange les cartes des pizzas préparées pour former une nouvelle pioche."
       ],
       "ei_pizzaa": "Si tu ne prépares aucune pizza au début de ton tour, lance le dé et déplace des ingrédients sur la chaîne. Ensuite, le tour passe au joueur suivant.",
       "apina_otsikko": "2. Piocher une carte singe",
