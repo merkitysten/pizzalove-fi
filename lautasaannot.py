@@ -141,7 +141,7 @@ KIELET = {
 # kuin sivulla (`kokoaminen_pika`, Marko 7.12. ja 9.12.2026) ja sääntö korttien
 # loppumisesta (Marko 23.12.2026). ennen = koko lista, opas = aloitusoppaan 1. kohta.
 VERKKO = {
-    'fi': {'ennen': ['Kiinnitä täytetarra kunkin tornin päällimmäiseen nappulaan. Muihin nappuloihin ei tarvitse laittaa tarroja.',
+    'fi': {'ennen': ['Kiinnitä täytetarra kunkin tornin päällimmäiseen nappulaan. Muihin nappuloihin ei tarvitse heti laittaa tarroja.',
                      'Kokoa boksit: kiinnitä pyöreät tarrat boksin kulmissa oleviin merkittyihin kohtiin ja paina osat tiiviisti yhteen.',
                      'Myöhemmin, jos haluatte: loput täytetarrat, 1–10-tarrat valkoisiin punnuksiin ja valkoinen tarra varanappulaan.'],
            'opas': 'Ennen ensimmäistä peliä: kiinnitä täytetarra kunkin tornin päällimmäiseen nappulaan ja kokoa boksit (ks. ohjeet).',
@@ -150,7 +150,7 @@ VERKKO = {
                        'Jokainen ottaa boksin ja tyhjentää sen. Laita kaikki palat kasaan helposti ulottuville.',
                        'Sekoita pizzakortit, vie 4 pelilaudalle ja jaa jokaiselle 2 salaista pizzaa. Saat katsoa omiasi, mutta älä näytä niitä muille. Muut kortit jäävät pakaksi.',
                        'Sekoita apinakortit ja aseta ne pakaksi pöydälle.']},
-    'en': {'ennen': ['Put a topping sticker on the top piece of each tower. The other pieces do not need stickers.',
+    'en': {'ennen': ['Put a topping sticker on the top piece of each tower. The other pieces do not need stickers right away.',
                      'Put the boxes together: attach the round stickers to the marked spots in the corners of the box and press the parts firmly together.',
                      'Later, if you like: the rest of the topping stickers, stickers 1–10 on the white weights and the white sticker on the spare piece.'],
            'opas': 'Before the first game: put a sticker on the top piece of each tower and put the boxes together (see instructions).',
