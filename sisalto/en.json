@@ -391,9 +391,13 @@
     "lataa_teksti": "Full rules for every game mode in Finnish, Swedish and English.",
     "lataukset": {
       "pikaohje": "Quick guide (printable)",
-      "peruspeli": "Basic game – full rules",
-      "apinat": "Hungry Monkeys – full rules",
-      "salatut": "Secret Pizzas – full rules"
+      "lauta_saannot": "Rules",
+      "lauta_opas": "Getting started (printable)",
+      "lauta_apinat": "Hungry Monkeys – rules",
+      "lauta_salatut": "Secret Pizzas – rules",
+      "peruspeli": "Basic game – rules from the box (FI · SV · EN)",
+      "apinat": "Hungry Monkeys – rules from the box (FI · SV · EN)",
+      "salatut": "Secret Pizzas – rules from the box (FI · SV · EN)"
     },
     "pelaa_otsikko": "Monkey Scales",
     "pelaa_teksti": "Get to know the board game’s scales online: feed hungry monkeys and help Basso solve puzzles.",

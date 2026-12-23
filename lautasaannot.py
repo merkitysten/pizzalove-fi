@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Lautapelin saannot ja aloitusopas PDF:na, kieli kerrallaan (fr, sk, de).
+"""Lautapelin saannot ja aloitusopas PDF:na, kieli kerrallaan (fi, en, fr, sk, de).
 
 🔵 Marko 9.12.2026: slovakki ja saksa (sk ennen de:ta). Sama runko ja samat
 avaimet kuin ranskassa; teksti kaannetty suomen tarkistusversiosta
@@ -114,6 +114,53 @@ KIELET = {
         'singes': 'pizza-love-brettspiel-hungrige-affen-de.pdf',
         'secretes': 'pizza-love-brettspiel-geheime-pizzas-de.pdf',
     },
+    # 🔵 Marko 23.12.2026: «Olisiko netissä kätevin olla ne selkeät pdf:t myös
+    # suomeksi, ruotsiksi ja englanniksi?» → «Tee PDF:t». Laatikon InDesign-ohjeet
+    # (pizza-love-lautapeli-*.pdf) jäävät latauslistan loppuun. Ruotsilta puuttuu
+    # lautasaannot-sv.json.
+    'fi': {
+        'lahde': 'lautasaannot-fi.json',
+        'kortit': 'apinakortit-fi.json',
+        'regles': 'pizza-love-lautapeli-saannot-fi.pdf',
+        'guide': 'pizza-love-lautapeli-aloitusopas-fi.pdf',
+        'singes': 'pizza-love-lautapeli-nalkaiset-apinat-fi.pdf',
+        'secretes': 'pizza-love-lautapeli-salatut-pizzat-fi.pdf',
+    },
+    'en': {
+        'lahde': 'lautasaannot-en.json',
+        'kortit': 'apinakortit-en.json',
+        'regles': 'pizza-love-board-game-rules-en.pdf',
+        'guide': 'pizza-love-board-game-getting-started-en.pdf',
+        'singes': 'pizza-love-board-game-hungry-monkeys-en.pdf',
+        'secretes': 'pizza-love-board-game-secret-pizzas-en.pdf',
+    },
+}
+
+# ⚠️ fi- ja en-JSON kantavat PAINETUN ohjeen aloituksen (kaikki tarrat), koska ne ovat
+# konekäännösten lähde (tyokalut/kaannalauta.py). Verkon PDF:ään tulee sama pika-aloitus
+# kuin sivulla (`kokoaminen_pika`, Marko 7.12. ja 9.12.2026) ja sääntö korttien
+# loppumisesta (Marko 23.12.2026). ennen = koko lista, opas = aloitusoppaan 1. kohta.
+VERKKO = {
+    'fi': {'ennen': ['Kiinnitä täytetarra kunkin tornin päällimmäiseen nappulaan. Muihin nappuloihin ei tarvitse laittaa tarroja.',
+                     'Kokoa boksit: kiinnitä pyöreät tarrat boksin kulmissa oleviin merkittyihin kohtiin ja paina osat tiiviisti yhteen.',
+                     'Myöhemmin, jos haluatte: loput täytetarrat, 1–10-tarrat valkoisiin punnuksiin ja valkoinen tarra varanappulaan.'],
+           'opas': 'Ennen ensimmäistä peliä: kiinnitä täytetarra kunkin tornin päällimmäiseen nappulaan ja kokoa boksit (ks. ohjeet).',
+           'loppu': 'Jos pizzakortit loppuvat, sekoita valmistetut pizzakortit uudeksi pakaksi.',
+           'salatut': ['Pinoa kunkin värin nappulat torneiksi paikoilleen varastoon.',
+                       'Jokainen ottaa boksin ja tyhjentää sen. Laita kaikki palat kasaan helposti ulottuville.',
+                       'Sekoita pizzakortit, vie 4 pelilaudalle ja jaa jokaiselle 2 salaista pizzaa. Saat katsoa omiasi, mutta älä näytä niitä muille. Muut kortit jäävät pakaksi.',
+                       'Sekoita apinakortit ja aseta ne pakaksi pöydälle.']},
+    'en': {'ennen': ['Put a topping sticker on the top piece of each tower. The other pieces do not need stickers.',
+                     'Put the boxes together: attach the round stickers to the marked spots in the corners of the box and press the parts firmly together.',
+                     'Later, if you like: the rest of the topping stickers, stickers 1–10 on the white weights and the white sticker on the spare piece.'],
+           'opas': 'Before the first game: put a sticker on the top piece of each tower and put the boxes together (see instructions).',
+           'loppu': 'If the pizza cards run out, shuffle the completed pizza cards into a new deck.',
+           'salatut_ingressi': 'The others don’t know which pizzas you are going to make. Be the first to fill your box with 10 different slices!',
+           'sisalto': 'Game board · 10 toppings (55 pieces) · 10 weights · Merkitysten® dice · 42 pizza cards · 33 monkey cards · 4 boxes · rules · stickers',
+           'salatut': ['Stack each colour into a tower in the storage.',
+                       'Each player takes an empty box. Put the slices in a pile.',
+                       'Shuffle the pizza cards, place 4 on the board and deal 2 secret pizzas to each player. You may look at your own, but do not show them to others. The rest form the deck.',
+                       'Shuffle the monkey cards and place them as a deck on the table.']},
 }
 
 
@@ -153,8 +200,18 @@ def sisalto(kieli):
         d = json.load(open(os.path.join(KONEKAANNOS, kieli + '.json'), encoding='utf-8'))
         koneteksti.paikkaa(d)
         return d['lauta']['saannot'], d['lauta']['kortit']
-    return (json.load(open(os.path.join(TANNE, 'sisalto', k['lahde']), encoding='utf-8')),
-            json.load(open(os.path.join(TANNE, 'sisalto', k['kortit']), encoding='utf-8')))
+    s = json.load(open(os.path.join(TANNE, 'sisalto', k['lahde']), encoding='utf-8'))
+    v = VERKKO.get(kieli)
+    if v:
+        s['ennen'] = v['ennen']
+        s['sisalto'] = v.get('sisalto', s['sisalto'])
+        s['guide']['valmistelut'][0] = v['opas']
+        s['kirjaset']['secretes']['valmistelut'] = v['salatut']      # vihkosen etusivu mahtuu
+        if 'salatut_ingressi' in v:
+            s['kirjaset']['secretes']['ingressi'] = v['salatut_ingressi']
+        for osa in (s, s['kirjaset']['secretes']):     # Nälkäisissä apinoissa 10 korttia riittää
+            osa['pizza_vaiheet'][3] += ' ' + v['loppu']
+    return s, json.load(open(os.path.join(TANNE, 'sisalto', k['kortit']), encoding='utf-8'))
 
 
 def tekstisuunta(kieli):
@@ -231,6 +288,14 @@ def kaavat(s):
     «3 +» / «2 = 5»). Vain tekstisolmuihin, ei tageihin."""
     return re.sub(r'>([^<]+)<', lambda m: '>' + KAAVA.sub(
         lambda k: '<span class="kaava">%s</span>' % k.group(0), m.group(1)) + '<', s)
+
+
+def ei_katkea(s):
+    """«-pelimuodossa» ja «1–10» eivät katkea väliviivasta. Vain tyylien jälkeiseen tekstiin."""
+    alku, loppu = s.rsplit('</style>', 1)
+    return alku + '</style>' + re.sub(r'>([^<]+)<', lambda m: '>' + re.sub(
+        r'(?<= )-\w+|\b\d+–\d+\b', lambda k: '<span class="kaava">%s</span>' % k.group(0),
+        m.group(1)) + '<', loppu)
 
 
 def ranska(s):
@@ -1145,8 +1210,11 @@ def sivuja(pdf):
 def tee(kieli):
     k = KIELET[kieli]
     s, a = sisalto(kieli)
-    korjaa = ranska if kieli == 'fr' else (lambda x: x)
+    korjaa = {'fr': ranska, 'fi': ei_katkea, 'en': ei_katkea}.get(kieli, lambda x: x)
     virhe = 0 if sanastokoe(kieli, s) else 1
+    # Salatuissa pizzoissa pizzat valmistetaan ENNEN heittoa, joten peruspelin «ilman siirtoa ei
+    # valmisteta pizzaa» ei päde. Nälkäisten apinoiden teksti päättyy «vuoro päättyy» (23.12.2026).
+    s['kirjaset']['secretes'].setdefault('ei_siirtoa', s['kirjaset']['singes']['ei_siirtoa'])
     tehtavat = [('regles', s)] + [(x, dict(s, **s['kirjaset'][x])) for x in ('singes', 'secretes')]
     for laji, sx in tehtavat + [('guide', s)]:
         tee_html = ((lambda sx=sx, laji=laji: regles_html(kieli, sx, a, RAKENTEET[laji]))

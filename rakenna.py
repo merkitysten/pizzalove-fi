@@ -479,6 +479,15 @@ PDF = {
     'lauta_opas_de': ('pdf/pizza-love-brettspiel-startanleitung-de.pdf', 'lauta_opas'),
     'lauta_apinat_de': ('pdf/pizza-love-brettspiel-hungrige-affen-de.pdf', 'lauta_apinat'),
     'lauta_salatut_de': ('pdf/pizza-love-brettspiel-geheime-pizzas-de.pdf', 'lauta_salatut'),
+    # 🔵 Marko 23.12.2026 «Tee PDF:t»: selkeät A4-ohjeet myös suomeksi ja englanniksi.
+    'lauta_saannot_fi': ('pdf/pizza-love-lautapeli-saannot-fi.pdf', 'lauta_saannot'),
+    'lauta_opas_fi': ('pdf/pizza-love-lautapeli-aloitusopas-fi.pdf', 'lauta_opas'),
+    'lauta_apinat_fi': ('pdf/pizza-love-lautapeli-nalkaiset-apinat-fi.pdf', 'lauta_apinat'),
+    'lauta_salatut_fi': ('pdf/pizza-love-lautapeli-salatut-pizzat-fi.pdf', 'lauta_salatut'),
+    'lauta_saannot_en': ('pdf/pizza-love-board-game-rules-en.pdf', 'lauta_saannot'),
+    'lauta_opas_en': ('pdf/pizza-love-board-game-getting-started-en.pdf', 'lauta_opas'),
+    'lauta_apinat_en': ('pdf/pizza-love-board-game-hungry-monkeys-en.pdf', 'lauta_apinat'),
+    'lauta_salatut_en': ('pdf/pizza-love-board-game-secret-pizzas-en.pdf', 'lauta_salatut'),
     # Tulostettava apinakorttilappu laatikkoon (`korttilappu.py`).
     'apinalappu_fi': ('pdf/apinakortit-a4.pdf', 'apinalappu'),
     'apinalappu_de': ('pdf/affenkarten-a4.pdf', 'apinalappu'),
@@ -499,6 +508,8 @@ LAUTA_OMAT = {
     'fr': ['lauta_saannot_fr', 'lauta_opas_fr', 'lauta_apinat_fr', 'lauta_salatut_fr'],
     'sk': ['lauta_saannot_sk', 'lauta_opas_sk', 'lauta_apinat_sk', 'lauta_salatut_sk'],
     'de': ['lauta_saannot_de', 'lauta_opas_de', 'lauta_apinat_de', 'lauta_salatut_de'],
+    'fi': ['lauta_saannot_fi', 'lauta_opas_fi', 'lauta_apinat_fi', 'lauta_salatut_fi'],
+    'en': ['lauta_saannot_en', 'lauta_opas_en', 'lauta_apinat_en', 'lauta_salatut_en'],
 }
 
 

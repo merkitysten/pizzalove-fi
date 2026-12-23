@@ -154,7 +154,7 @@
     "<b>Verwende die Beläge</b>: Lege die benötigten Beläge auf die Pizzas.",
     "<b>Verdiene die Stücke für deine Box</b>: Du verdienst die Stücke, die den Belägen der zubereiteten Pizza entsprechen, in deine eigene Box. Wenn du einen oder mehrere Beläge der Pizza schon in deiner Box hast, bekommst du diese Stücke nicht.",
     "<b>Bringe die verwendeten Beläge sofort ins Lager zurück.</b>",
-    "<b>Zieh eine neue Pizza vom Stapel</b>: Die zubereitete Pizza verlässt das Spiel und eine neue nimmt ihren Platz ein. Du darfst sie sofort zubereiten, wenn die passenden Beläge auf dem Band liegen."
+    "<b>Zieh eine neue Pizza vom Stapel</b>: Die zubereitete Pizza verlässt das Spiel und eine neue nimmt ihren Platz ein. Du darfst sie sofort zubereiten, wenn die passenden Beläge auf dem Band liegen. Wenn die Pizzakarten ausgehen, mische die zubereiteten Pizzakarten zu einem neuen Stapel."
   ],
   "pizza_saannot": [
     "Du kannst mehrere Pizzas zubereiten, wenn auf dem Band für alle genug Beläge liegen.",
@@ -459,7 +459,7 @@
         "<b>Verwende die Beläge</b>: Lege die benötigten Beläge auf die Pizzas.",
         "<b>Verdiene die Stücke für deine Box</b>: Du verdienst die Stücke, die den Belägen der zubereiteten Pizza entsprechen, in deine eigene Box. Wenn du einen oder mehrere Beläge der Pizza schon in deiner Box hast, bekommst du diese Stücke nicht.",
         "<b>Bringe die verwendeten Beläge sofort ins Lager zurück.</b>",
-        "<b>Zieh eine neue Pizza vom Stapel</b>: Nimm die zubereiteten Pizzas aus dem Spiel und zieh neue ins Spiel, auf das Spielbrett oder auf die Hand. Du darfst sie sofort zubereiten, wenn die passenden Beläge auf dem Band liegen."
+        "<b>Zieh eine neue Pizza vom Stapel</b>: Nimm die zubereiteten Pizzas aus dem Spiel und zieh neue ins Spiel, auf das Spielbrett oder auf die Hand. Du darfst sie sofort zubereiten, wenn die passenden Beläge auf dem Band liegen. Wenn die Pizzakarten ausgehen, mische die zubereiteten Pizzakarten zu einem neuen Stapel."
       ],
       "ei_pizzaa": "Wenn du am Anfang deines Zuges keine Pizza zubereitest, würfle und bewege Beläge auf das Band. Danach geht der Zug an den nächsten Spieler.",
       "apina_otsikko": "2. Eine Affenkarte ziehen",

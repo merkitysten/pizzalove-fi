@@ -154,7 +154,7 @@
     "<b>Použite prísady</b>: potrebné prísady položte na pizze.",
     "<b>Získajte kúsky do krabice</b>: získate kúsky podľa prísad pizze, ktorú ste pripravili, do svojej krabice. Ak už jednu alebo viac prísad pizze v krabici máte, tieto kúsky nedostanete.",
     "<b>Použité prísady vráťte do skladu</b> okamžite.",
-    "<b>Vezmite si z balíčka novú pizzu</b>: pripravená pizza odchádza z hry a na jej miesto príde nová. Môžete ju pripraviť hneď, ak sú na linke vhodné prísady."
+    "<b>Vezmite si z balíčka novú pizzu</b>: pripravená pizza odchádza z hry a na jej miesto príde nová. Môžete ju pripraviť hneď, ak sú na linke vhodné prísady. Ak sa minú karty pizze, zamiešajte karty pripravených pízz do nového balíčka."
   ],
   "pizza_saannot": [
     "Pízz môžete pripraviť viac, ak je na linke dosť prísad na všetky.",
@@ -459,7 +459,7 @@
         "<b>Použite prísady</b>: potrebné prísady položte na pizze.",
         "<b>Získajte kúsky do krabice</b>: získate kúsky podľa prísad pizze, ktorú ste pripravili, do svojej krabice. Ak už jednu alebo viac prísad pizze v krabici máte, tieto kúsky nedostanete.",
         "<b>Použité prísady vráťte do skladu</b> okamžite.",
-        "<b>Vezmite si z balíčka novú pizzu</b>: pripravené pizze odstráňte z hry a nové si vezmite do hry, na herný plán alebo do ruky. Môžete ich pripraviť hneď, ak sú na linke vhodné prísady."
+        "<b>Vezmite si z balíčka novú pizzu</b>: pripravené pizze odstráňte z hry a nové si vezmite do hry, na herný plán alebo do ruky. Môžete ich pripraviť hneď, ak sú na linke vhodné prísady. Ak sa minú karty pizze, zamiešajte karty pripravených pízz do nového balíčka."
       ],
       "ei_pizzaa": "Ak na začiatku svojho ťahu nepripravíte žiadnu pizzu, hoďte kockou a presuňte prísady na linku. Potom ťah prechádza na ďalšieho hráča.",
       "apina_otsikko": "2. Opičia karta",

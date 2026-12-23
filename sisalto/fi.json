@@ -433,9 +433,13 @@
     "lataa_teksti": "Kaikkien pelimuotojen tarkat säännöt suomeksi, ruotsiksi ja englanniksi.",
     "lataukset": {
       "pikaohje": "Pikaohje (tulostettava)",
-      "peruspeli": "Peruspeli – koko ohje",
-      "apinat": "Nälkäiset apinat – koko ohje",
-      "salatut": "Salatut pizzat – koko ohje",
+      "lauta_saannot": "Säännöt",
+      "lauta_opas": "Aloitusopas (tulostettava)",
+      "lauta_apinat": "Nälkäiset apinat – säännöt",
+      "lauta_salatut": "Salatut pizzat – säännöt",
+      "peruspeli": "Peruspeli – laatikon ohje (FI · SV · EN)",
+      "apinat": "Nälkäiset apinat – laatikon ohje (FI · SV · EN)",
+      "salatut": "Salatut pizzat – laatikon ohje (FI · SV · EN)",
       "apinalappu": "Apinakortit 01–33 (tulostettava A4)"
     },
     "pelaa_otsikko": "Apinavaaka",
