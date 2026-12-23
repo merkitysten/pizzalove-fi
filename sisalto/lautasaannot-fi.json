@@ -68,10 +68,9 @@
   "leima_lapsille": "LAPSILLE",
   "ennen_otsikko": "Ennen ensimmäistä peliä",
   "ennen": [
-    "Boksien valmistelu: kiinnitä pyöreät kaksipuoliset tarrat niille merkityille paikoille boksin sisään ja sulje boksi tiiviisti.",
-    "Kiinnitä 1–10-tarrat valkoisiin punnusnappuloihin.",
-    "Kiinnitä täytetarrat täytenappuloihin värin mukaan.",
-    "Huom. pelin mukana on yksi valkoinen varanappula. Siihen liimataan valkoinen tarra."
+    "Kiinnitä täytetarra kunkin tornin päällimmäiseen nappulaan. Muihin nappuloihin ei tarvitse heti laittaa tarroja.",
+    "Kokoa boksit: kiinnitä pyöreät tarrat boksin kulmissa oleviin merkittyihin kohtiin ja paina osat tiiviisti yhteen.",
+    "Myöhemmin, jos haluatte: loput täytetarrat, 1–10-tarrat valkoisiin punnuksiin ja valkoinen tarra varanappulaan."
   ],
   "ennen_video": "Videot näyttävät, miten se tehdään (QR-koodi ylhäällä).",
   "valmistelut_otsikko": "Pelivalmistelut",
@@ -426,7 +425,7 @@
     ],
     "valmistelut_otsikko": "PELIVALMISTELUT",
     "valmistelut": [
-      "Ennen ensimmäistä peliä: kiinnitä tarrat nappuloihin ja valmistele boksit (ks. ohjeet).",
+      "Ennen ensimmäistä peliä: kiinnitä täytetarra kunkin tornin päällimmäiseen nappulaan ja kokoa boksit (ks. ohjeet).",
       "Pinoa värikkäät täytetornit (E) paikoilleen varastoon (F).",
       "Sekoita ja vie 4 pizzakorttia pelilaudalle (B). Aseta muut pizzakortit pakaksi pöydälle.",
       "Sekoita ja aseta apinakortit (G) pakaksi pöydälle.",

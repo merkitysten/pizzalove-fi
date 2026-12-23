@@ -53,12 +53,12 @@ LAHTEET
                                 suomesta; samat kaksi vinoumaa korjattiin
                                 jokaisesta (lapsikehys ja «tuo linjastolle»
                                 painetun «ota varastosta» tilalla).
-                                ⛔ ennen[0..2] on PIKA-ALOITUS (Marko 9.12.,
-                                commit eb08b13) eika kaannos suomesta: se on
-                                naissa kolmessa TARKOITUKSELLA eri kuin
-                                painetussa ohjeessa, ja fi/en kantavat
-                                painetun nelikohtaisen version.
-                                ✓ guide sailyy kaikissa lukitun pikaohjeen
+                                ⛔ ennen[0..2] ja guide.valmistelut[0] ovat
+                                PIKA-ALOITUS (Marko 9.12.) kaikissa kielissa,
+                                23.12.2026 alkaen myos lahteissa fi/en. Ne ovat
+                                TARKOITUKSELLA eri kuin painetussa ohjeessa.
+                                Vanhat konekaannokset: koneteksti.TARRAT.
+                                ✓ guide on muuten lukitun pikaohjeen
                                 sanamuodossa, lapsikehys mukaan lukien.
   sisalto/apinakortit-{fi,en}.json  samat kortit kuin sivulla ja laatikon lapulla
   sisalto/SANASTO.md            «Lautapelin sanasto» (en-sarake) + kieltolista
