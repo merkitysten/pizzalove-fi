@@ -726,6 +726,9 @@ def mutaatiot():
     peilaama eikä palautusta voi taata (11.11.2026)."""
     mod = sys.modules[__name__]
     huonot = []
+    if itsetesti():                # punainen pohja «huomaisi» jokaisen mutaation
+        print('Mutaatiot: 🔴 EI MITATTAVISSA, itsetesti on punainen jo ilman mutaatiota')
+        return 1
     kokeet = [
         ('kattoraja pois', 'YRITYKSET_MAKS', 10 ** 6),
         ('odotusaika pois', 'ODOTUS_TUNNIT', 0),

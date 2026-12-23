@@ -512,6 +512,7 @@ LAJIT = (('Virheellinen kielikoodi', 'paatos'),
          ('OIDC-tunnusta ei saatu', 'asetus'),
          ('Tunnuksen vaihto epäonnistui', 'asetus'),
          ('Puuttuu:', 'asetus'),
+         ('moduulia ei voitu ladata', 'asetus'),
          ('Vastaus katkesi', 'katkesi'),
          ('API-virhe', 'api'))
 
