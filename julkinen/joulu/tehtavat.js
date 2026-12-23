@@ -8557,15 +8557,25 @@ TEHTAVAT.kultasydan = function (paikka, o, luukku, valmis, apu) {
    datassa osuuksina kuvan mitoista, ja pinta nousee lineaarisesti.
    Kannut piirretään samassa mittakaavassa (`mitat` = kuvan pikselit).
 
-   ⚠️ VÄÄRÄ MÄÄRÄ EI OLE «VÄÄRIN» (P91 kohta 5): kulho heilahtaa ja pysyy
-   tyhjänä, `tehtava-23-vaara1` soi, ja vesi jää kannuun, jotta lapsi voi
-   jatkaa siitä mihin jäi. Repliikki ei ole ohje (`soitaSanat`). */
+   ⚠️ KULHO KERÄÄ VEDEN (Marko 23.12.2026: «muuta niin, että sen voi
+   ratkoa kummallakin tavalla»). Marko kaatoi 2 dl + 2 dl, ja kulho torjui
+   oikean ajatuksen. Nyt osissa kaataminen kelpaa, ja kulhon voi tyhjentää.
+   Neljä desiä kerralla on lisätehtävä: jos lapsi täytti kulhon osissa,
+   häneltä kysytään, onnistuuko se kerralla. «Jatka tarinaa» on koko ajan
+   esillä, joten lisätehtävä ei ole ehto. Siinä kelpaa vain neljä desiä.
+
+   ⚠️ LIIKA VESI EI OLE «VÄÄRIN» (P91 kohta 5): kulho heilahtaa,
+   `tehtava-23-vaara1` soi, ja vesi jää kannuun, jotta lapsi voi jatkaa
+   siitä mihin jäi. Repliikki ei ole ohje (`soitaSanat`). */
 TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
   var KANNUT = o.kannut || [];
   var SANAT = o.sanat || {};
   var VAST = o.vastaukset || {};
   var KUVAT = o.kuvat || {};
   var vesi = KANNUT.map(function () { return 0; });
+  var kulhossa = 0;
+  var haaste = false;         // lapsi yrittää neljää desiä kerralla
+  var haasteRivi = null;
   var valittu = null;         // kannun numero, 'hana' tai null
   var ohi = false;
 
@@ -8590,15 +8600,29 @@ TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
   var ylarivi = e('div', 'kannut__rivi');
   var hana = esine('kannut__hana', KUVAT.hana, SANAT.hana || 'Vesihana');
   hana.addEventListener('click', function () { napautaHana(); });
+  var kulhoPaikka = e('div', 'kannut__kulhopaikka');
   var kulhoKehys = e('div', 'kannut__kulhokehys');
   var kulho = esine('kannut__kulho', KUVAT.kulho, SANAT.kulho || 'Taikinakulho');
   var kulhoVesi = e('span', 'kannut__kulhovesi');
   kulhoVesi.setAttribute('aria-hidden', 'true');
+  var pinta = e('span', 'kannut__pinta');
+  kulhoVesi.appendChild(pinta);
   kulho.appendChild(kulhoVesi);
   kulho.addEventListener('click', function () { napautaKulho(); });
   kulhoKehys.appendChild(kulho);
   ylarivi.appendChild(hana);
-  ylarivi.appendChild(kulhoKehys);
+  kulhoPaikka.appendChild(kulhoKehys);
+  /* Kehyksen ulkopuolella: kehys jää kuittaukseen, nappi ei. */
+  var kulhoTyhj = e('button', 'nappi kannut__tyhjenna', SANAT.tyhjenna || 'Kaada tyhjäksi');
+  kulhoTyhj.type = 'button';
+  kulhoTyhj.setAttribute('aria-label', kulhoTyhj.textContent + ': ' + (SANAT.kulho || 'Taikinakulho'));
+  kulhoTyhj.addEventListener('click', function () {
+    if (ohi) return;
+    kulhossa = 0;
+    valitse(null);
+  });
+  kulhoPaikka.appendChild(kulhoTyhj);
+  ylarivi.appendChild(kulhoPaikka);
   alue.appendChild(ylarivi);
 
   var alarivi = e('div', 'kannut__rivi kannut__rivi--kannut');
@@ -8644,8 +8668,18 @@ TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
     hana.classList.toggle('kannut__esine--valittu', valittu === 'hana');
     hana.setAttribute('aria-pressed', valittu === 'hana' ? 'true' : 'false');
     alue.classList.toggle('kannut--kohde', valittu !== null);
+    alue.classList.toggle('kannut--valmis', ohi);
     hana.disabled = ohi;
     kulho.disabled = ohi;
+    kulhoTyhj.disabled = ohi || !kulhossa;
+    /* Pinta nousee ja levenee, kun kulho täyttyy. */
+    var puuttuu = o.tavoite - kulhossa;
+    kulho.classList.toggle('kannut__kulho--vetta', kulhossa > 0);
+    kulho.classList.toggle('kannut__kulho--valmis', kulhossa === o.tavoite);
+    pinta.style.top = (42 + puuttuu * 11) + '%';
+    pinta.style.left = pinta.style.right = (9 + puuttuu * 5) + '%';
+    kulho.setAttribute('aria-label', (SANAT.kulho || 'Taikinakulho') + ', '
+      + ((SANAT.maarat || [])[kulhossa] || ''));
   }
   function valitse(mika) { valittu = mika; kerro(kannuViesti, ''); piirraKannut(); }
   /* Luokka pois ennen lisäystä: toinen peräkkäinen torjunta heilahtaa
@@ -8700,21 +8734,55 @@ TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
     if (typeof valittu !== 'number') { huomauta(VAST.valitseEnsin); return; }
     var i = valittu;
     if (!vesi[i]) { huomauta(VAST.tyhja, kannuNapit[i].nappi); return; }
-    if (vesi[i] !== o.tavoite) {
+    if (haaste ? vesi[i] !== o.tavoite : kulhossa + vesi[i] > o.tavoite) {
       huomauta(VAST.vaara, kulho);
       if (apu && apu.soitaSanat) apu.soitaSanat([kannuAani('vaara1')]);
       try { kannuViesti.scrollIntoView({ block: 'nearest' }); } catch (x) {}
       return;
     }
+    var kerralla = !kulhossa;
+    kulhossa += vesi[i];
     vesi[i] = 0;
+    if (kulhossa < o.tavoite) { valitse(null); return; }
     ohi = true;
     valitse(null);
-    kulho.classList.add('kannut__kulho--valmis');
-    kulho.setAttribute('aria-label', SANAT.kulhoValmis || SANAT.kulho || 'Taikinakulho');
     /* Kulho vesineen jää kuittaukseen (P77). Lapsi näkee veden kulhossa
        ja jatkaa itse (P57). */
     kulhoKehys.classList.add('sailyta');
-    lopeta(alue, valmis, SANAT.jatka || 'Jatka tarinaa');
+    if (haaste) {
+      haasteRivi.parentNode.removeChild(haasteRivi);
+      kerro(kannuViesti, VAST.onnistui || '', true);
+    } else if (!kerralla) { naytaHaaste(); }
+    var jatko = lopeta(alue, function () {
+      /* Kesken jäänyt lisätehtävä ei vie jo mitattua vettä kuittauksesta. */
+      ohi = true;
+      kulhossa = o.tavoite;
+      valittu = null;
+      piirraKannut();     // ei `valitse`: se pyyhkisi kuittaukseen jäävän kehun
+      valmis();
+    }, SANAT.jatka || 'Jatka tarinaa');
+    try { jatko.scrollIntoView({ block: 'nearest' }); } catch (x) {}
+  }
+
+  function naytaHaaste() {
+    haasteRivi = e('div', 'kannut__haaste');
+    haasteRivi.setAttribute('role', 'status');
+    var teksti = e('p', 'kannut__haasteteksti', (VAST.osissa || '') + ' ' + (VAST.haaste || ''));
+    haasteRivi.appendChild(teksti);
+    var k = e('button', 'nappi kannut__kokeile', SANAT.kokeile || 'Kokeile');
+    k.type = 'button';
+    k.addEventListener('click', function () {
+      haaste = true;
+      ohi = false;
+      kulhossa = 0;
+      haasteRivi.removeChild(k);
+      teksti.textContent = VAST.haaste || '';   // kulho on nyt tyhjä
+      valitse(null);
+      kannuNapit[0].nappi.focus({ preventScroll: true });
+    });
+    haasteRivi.appendChild(k);
+    /* ⚠️ Ei palautekentän eteen: ruututilassa kenttä on siirretty muualle. */
+    alue.insertBefore(haasteRivi, alarivi.nextSibling);
   }
 
   piirraKannut();

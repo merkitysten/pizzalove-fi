@@ -3155,7 +3155,9 @@ button,input,select,textarea{font-family:inherit}
 .kannut__kuva { position: relative; display: block; width: 100%; height: auto; pointer-events: none; }
 /* Mitat kuvista: tila on varattu ennen kuin kuva on ladattu. */
 .kannut__hana { width: 27%; aspect-ratio: 493 / 600; }
-.kannut__kulhokehys { width: 42%; }
+.kannut__kulhopaikka { width: 42%; display: flex; flex-direction: column;
+  align-items: center; gap: 8px; }
+.kannut__kulhokehys { width: 100%; }
 .kannut__kulho { width: 100%; aspect-ratio: 600 / 469; }
 .kannut__paikka { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;
   align-items: center; gap: 8px; }
@@ -3173,19 +3175,26 @@ button,input,select,textarea{font-family:inherit}
 .kannut__esine--torju { animation: torju .4s ease; }
 .kannut__tyhjenna { min-height: 44px; padding: 6px 10px; font-size: 14px; }
 .kannut__tyhjenna:disabled { opacity: .5; cursor: default; }
-/* Vesi kulhossa: soikio, jonka kulhon suuaukko rajaa. */
+/* Vesi kulhossa: soikio, jonka kulhon suuaukko rajaa. Korkeus tulee koodista. */
 .kannut__kulhovesi { position: absolute; left: 8%; width: 84.5%; top: 5%; height: 45.5%;
   border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
-.kannut__kulhovesi::before { content: ""; position: absolute; left: 9%; right: 9%; top: 42%;
-  height: 80%; border-radius: 50%; background: linear-gradient(#8fd3f7, #3d9ade); }
-.kannut__kulho--valmis .kannut__kulhovesi { opacity: 1; }
+.kannut__pinta { position: absolute; left: 9%; right: 9%; top: 42%;
+  height: 80%; border-radius: 50%; background: linear-gradient(#8fd3f7, #3d9ade);
+  transition: top .5s ease, left .5s ease, right .5s ease; }
+.kannut__kulho--vetta .kannut__kulhovesi { opacity: 1; }
 .kannut__kulho--valmis { filter: drop-shadow(0 0 8px rgba(255, 197, 61, .9)); }
 .kannut .palaute { margin-top: 0; min-height: 1.4em; }
+.kannut__haaste { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.kannut__haasteteksti { margin: 0; }
+/* Valmiina tyhjennysnapeilla ei ole tekemistä, ja niiden tila tarvitaan:
+   kulho, haaste ja «Jatka tarinaa» mahtuvat samaan ruutuun (390 × 664). */
+.kannut--valmis .kannut__tyhjenna { display: none; }
+.arkki--ruudut .kannut .nappi--lopeta { scroll-margin-bottom: 100px; }
 /* Ks. luukku 21: ruututilan alapalkki on vierityslaatikon sisällä. */
 .arkki--ruudut .kannut .palaute { scroll-margin-bottom: 100px; }
 .vuoro__tuotos .kannut__kulhokehys { width: 170px; }
 @media (prefers-reduced-motion: reduce) {
-  .kannut__esine, .kannut__vesi, .kannut__kulhovesi { transition: none; }
+  .kannut__esine, .kannut__vesi, .kannut__kulhovesi, .kannut__pinta { transition: none; }
   .kannut__esine--torju { animation: none; }
 }
 

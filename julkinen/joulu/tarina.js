@@ -2107,7 +2107,7 @@ window.TARINA = {
      "sanat": {
       "hana": "Vesihana",
       "kulho": "Taikinakulho",
-      "kulhoValmis": "Taikinakulho, jossa on vettä",
+      "kokeile": "Kokeile",
       "tyhjenna": "Kaada tyhjäksi",
       "maarat": [
        "tyhjä",
@@ -2124,7 +2124,10 @@ window.TARINA = {
       "valitseEnsin": "Napauta ensin kannua.",
       "tyhja": "Kannu on tyhjä.",
       "taynna": "Kannu on jo täynnä.",
-      "vaara": "Ei ihan vielä. Taikinaan tarvitaan täsmälleen neljä desiä vettä."
+      "vaara": "Ei ihan vielä. Taikinaan tarvitaan täsmälleen neljä desiä vettä.",
+      "osissa": "Taikinassa on neljä desiä vettä.",
+      "haaste": "Onnistutko kaatamaan kerralla neljä desiä?",
+      "onnistui": "Onnistuit! Kaadoit neljä desiä kerralla."
      },
      "kuittaus": "Mittasit taikinaan täsmälleen neljä desiä vettä.",
      "kuittausApu": "Basso mittasi veden kahdella kannulla.",

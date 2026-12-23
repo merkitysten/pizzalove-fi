@@ -88,6 +88,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `.nappi--iso` | — | index.html |
 | `.nappi--keskella` | — | tehtavat.js |
 | `.nappi--kevyt` | `background: none` · `color: #6b6257` · `border-radius: 8px` · `box-shadow: none` · `font-size: 13.5px` · `font-weight: 600` · `line-height: 1.3` · `padding: 12px 4px` · `min-height: 44px` | index.html, tehtavat.js |
+| `.nappi--lopeta` | — | tehtavat.js |
 | `.nappi--toinen` | `background: transparent` · `color: var(--nappi-toinen-teksti,#f6c862)` · `border: 2px solid #d9a441` · `box-shadow: none` | index.html, kalenteri.js |
 | `.nappi--vaalea` | `background: #fff3d2` · `color: #6d4300` · `border: 2px solid #d9a441` · `box-shadow: 0 2px 0 rgba(217,164,65,.45)` · `font-weight: 800` | kalenteri.js |
 | `.ohjelmointi__nappi` | `background: #2b2650` · `color: #f3efff` · `border: 2px solid #4a4380` · `border-radius: 10px` · `min-height: 44px` | tehtavat.js |

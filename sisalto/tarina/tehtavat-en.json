@@ -1360,8 +1360,8 @@
    "fi": "Taikinakulho",
    "en": ""
   },
-  "luukut.23.0.sanat.kulhoValmis": {
-   "fi": "Taikinakulho, jossa on vettä",
+  "luukut.23.0.sanat.kokeile": {
+   "fi": "Kokeile",
    "en": ""
   },
   "luukut.23.0.sanat.tyhjenna": {
@@ -1414,6 +1414,18 @@
   },
   "luukut.23.0.vastaukset.vaara": {
    "fi": "Ei ihan vielä. Taikinaan tarvitaan täsmälleen neljä desiä vettä.",
+   "en": ""
+  },
+  "luukut.23.0.vastaukset.osissa": {
+   "fi": "Taikinassa on neljä desiä vettä.",
+   "en": ""
+  },
+  "luukut.23.0.vastaukset.haaste": {
+   "fi": "Onnistutko kaatamaan kerralla neljä desiä?",
+   "en": ""
+  },
+  "luukut.23.0.vastaukset.onnistui": {
+   "fi": "Onnistuit! Kaadoit neljä desiä kerralla.",
    "en": ""
   },
   "luukut.23.0.kuittaus": {

@@ -8890,8 +8890,9 @@ function koeAjo() {
     }
     else if (sisus.querySelector('.vuoro:not(.vuoro--tehty) .kannut')) {
       /* P146: luukun 23 kaksi kannua. Kävelijä täyttää, kaataa ja tyhjentää,
-         yrittää väärää määrää ja mittaa sitten neljä desiä (5 → 3, 3 pois,
-         2 → 3, 5 täyteen, 5 → 3 jättää neljä).
+         yrittää liian suurta määrää, täyttää kulhon osissa (2 + 2 dl, Marko
+         23.12.2026) ja ottaa sitten haasteen: neljä desiä kerralla (5 → 3,
+         3 pois, 2 → 3, 5 täyteen, 5 → 3 jättää neljä).
          ⚠️ ODOTUKSET ON KIRJOITETTU TÄHÄN EIKÄ LUETTU datasta. */
       var k23Kortti = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
       var k23Vaihe = nyky.kannuVaihe || 0;
@@ -8928,7 +8929,19 @@ function koeAjo() {
         finally { NorsuAani.jono = jOli; tila.aani = aOli; }
         return nimet;
       };
-      var k23Vaara = function (kolme, viisi, kannu, hetki) {
+      /* Kulhon vesi luetaan pinnan korkeudesta: 4 dl = 42 %, 11 % / dl. */
+      var k23KulhossaOn = function (dl, hetki) {
+        var v = k23Hae('.kannut__kulhovesi');
+        v.style.transition = 'none';
+        vaite((parseFloat(getComputedStyle(v).opacity) > .9) === (dl > 0),
+              'luukku ' + paiva + ': ' + hetki + ': kulhon vesi ' + (dl ? 'ei näy' : 'näkyy tyhjässä kulhossa'));
+        vaite(Math.abs(parseFloat(k23Hae('.kannut__pinta').style.top) - (42 + (4 - dl) * 11)) < .02,
+              'luukku ' + paiva + ': ' + hetki + ': kulhon pinta ei vastaa ' + dl + ' desiä');
+        vaite(k23Kulho().classList.contains('kannut__kulho--valmis') === (dl === 4),
+              'luukku ' + paiva + ': ' + hetki + ': kulhon valmis-tila on väärä (' + dl + ' dl)');
+      };
+      var k23KulhoTyhj = function () { return k23Hae('.kannut__kulhopaikka .kannut__tyhjenna'); };
+      var k23Vaara = function (kolme, viisi, kannu, hetki, kulhossa) {
         k23Klik(k23Kannu(kannu));
         var j = k23Jono(function () { k23Klik(k23Kulho()); });
         k23On(kolme, viisi, hetki + ': väärän määrän jälkeen');
@@ -8938,10 +8951,7 @@ function koeAjo() {
               'luukku ' + paiva + ': ' + hetki + ': väärän määrän ääni on «' + j.join(',') + '» (P146)');
         vaite(k23Kulho().classList.contains('kannut__esine--torju'),
               'luukku ' + paiva + ': ' + hetki + ': kulho ei heilahtanut (P91 kohta 5)');
-        vaite(!k23Kulho().classList.contains('kannut__kulho--valmis')
-              && parseFloat(getComputedStyle(k23Hae('.kannut__kulhovesi')).opacity) === 0
-              && !k23Hae('.nappi--lopeta'),
-              'luukku ' + paiva + ': ' + hetki + ': väärä määrä jäi kulhoon (P146)');
+        k23KulhossaOn(kulhossa || 0, hetki + ': liian suuren määrän jälkeen');
       };
 
       if (k23Vaihe === 0) {
@@ -9007,6 +9017,9 @@ function koeAjo() {
         k23On(3, 5, 'kaato täyteen kannuun');
         vaite(k23Pal() === 'Kannu on jo täynnä.', 'luukku ' + paiva + ': täysi kannu: «' + k23Pal() + '»');
         k23Vaara(3, 5, 5, 'viisi desiä');
+        vaite(!k23Hae('.nappi--lopeta'), 'luukku ' + paiva + ': tarina jatkuu ilman vettä (P146)');
+        vaite(k23KulhoTyhj().getBoundingClientRect().height >= 44 && k23KulhoTyhj().disabled,
+              'luukku ' + paiva + ': kulhon «Kaada tyhjäksi» on alle 44 px tai auki tyhjällä kulholla');
         k23EiLukua('väärän määrän jälkeen');
         nyky.kannuVaihe = 1;
         /* 🔴 OMA AJASTIN: veden nousu ja vieritys ovat ohi. */
@@ -9034,6 +9047,45 @@ function koeAjo() {
         k23On(0, 5, 'kolmen desin tyhjennys');
         k23Klik(k23Kannu(5)); k23Klik(k23Kannu(3));
         k23On(3, 2, 'viidestä kolmeen');
+        /* MARKON RATKAISU (23.12.2026): 2 dl kulhoon, ja sama uudelleen. */
+        k23Klik(k23Kannu(5)); k23Klik(k23Kulho());
+        k23On(3, 0, 'kaksi desiä kulhoon');
+        k23KulhossaOn(2, 'kaksi desiä kulhossa');
+        vaite(/kaksi desiä/.test(k23Kulho().getAttribute('aria-label')),
+              'luukku ' + paiva + ': ruudunlukija ei saa kulhon määrää');
+        vaite(!k23Hae('.nappi--lopeta'), 'luukku ' + paiva + ': kaksi desiä riitti valmiiksi');
+        k23Vaara(3, 0, 3, 'kaksi ja kolme desiä', 2);
+        k23Klik(k23KulhoTyhj());
+        k23KulhossaOn(0, 'kulhon tyhjennys');
+        for (var k23i = 0; k23i < 2; k23i++) {
+          k23Klik(k23Tyhj(3));
+          k23Klik(k23Kannu(5)); k23Klik(k23Hana());
+          k23Klik(k23Kannu(5)); k23Klik(k23Kannu(3));
+          k23Klik(k23Kannu(5)); k23Klik(k23Kulho());
+        }
+        k23On(3, 0, 'kaksi kertaa kaksi desiä');
+        k23KulhossaOn(4, 'kaksi kertaa kaksi desiä');
+        vaite(!!k23Hae('.nappi--lopeta')
+              && (k23Hae('.kannut__haasteteksti') || {}).textContent
+                 === 'Taikinassa on neljä desiä vettä. Onnistutko kaatamaan kerralla neljä desiä?',
+              'luukku ' + paiva + ': osissa mitattu vesi ei kelpaa tai haastetta ei tarjota (Marko 23.12.2026)');
+        vaite(k23Hae('.kannut__kokeile') && k23Hae('.kannut__kokeile').getBoundingClientRect().height >= 44,
+              'luukku ' + paiva + ': «Kokeile» puuttuu tai on alle 44 px');
+        k23EiLukua('haasteessa');
+        if (ruudut && k23Ala && k23Ala.getBoundingClientRect().height && k23Hae('.nappi--lopeta')) {
+          vaite(k23Hae('.nappi--lopeta').getBoundingClientRect().bottom <= k23Ala.getBoundingClientRect().top + 1,
+                'luukku ' + paiva + ': «Jatka tarinaa» jäi haasteen alla alapalkin taakse');
+        }
+        k23Klik(k23Hae('.kannut__kokeile'));
+        vaite((k23Hae('.kannut__haasteteksti') || {}).textContent === 'Onnistutko kaatamaan kerralla neljä desiä?',
+              'luukku ' + paiva + ': haaste väittää tyhjässä kulhossa olevan vettä');
+        k23KulhossaOn(0, 'haasteen alussa');
+        vaite(!k23Hae('.kannut__kokeile') && !!k23Hae('.nappi--lopeta') && !k23Hae('.nappi--lopeta').disabled,
+              'luukku ' + paiva + ': haasteesta ei pääse tarinaan');
+        k23Vaara(3, 0, 3, 'haasteessa kolme desiä');
+        k23Klik(k23Kannu(5)); k23Klik(k23Hana());
+        k23Klik(k23Tyhj(3));
+        k23Klik(k23Kannu(5)); k23Klik(k23Kannu(3));
         k23Klik(k23Tyhj(3));
         k23Klik(k23Kannu(5)); k23Klik(k23Kannu(3));
         k23On(2, 0, 'kaadettava tyhjenee');
@@ -9046,7 +9098,33 @@ function koeAjo() {
         vaite(k23Kulho().classList.contains('kannut__kulho--valmis') && !!k23Hae('.nappi--lopeta')
               && Math.abs(k23Dl(5)) < .02,
               'luukku ' + paiva + ': neljä desiä ei kelvannut (palaute «' + k23Pal() + '», P146)');
-        vaite(!/\S/.test(k23Pal()), 'luukku ' + paiva + ': repliikki jäi oikean määrän jälkeen («' + k23Pal() + '»)');
+        vaite(k23Pal() === 'Onnistuit! Kaadoit neljä desiä kerralla.' && !k23Hae('.kannut__haaste'),
+              'luukku ' + paiva + ': haasteen onnistuminen ei näy («' + k23Pal() + '»)');
+        /* KAKSI MUUTA REITTIÄ omassa kappaleessa: neljä desiä heti kerralla
+           (ei haastetta), ja haaste joka jää kesken (vesi palaa kulhoon). */
+        var k23o = nyky.luukku.osat.filter(function (x) { return x.kannut; })[0];
+        vaite(!!k23o, 'luukku ' + paiva + ': kannutehtävän dataa ei löydy');
+        [true, false].forEach(function (kerralla) {
+          if (!k23o) return;
+          var p = document.createElement('div'), jatkui = 0;
+          document.body.appendChild(p);
+          window.TEHTAVAT.kannut(p, k23o, nyky.luukku, function () { jatkui++; }, {});
+          var q = function (v) { return p.querySelector(v); };
+          var nk = function (n) { return q('.kannut__kannu[data-kannu="' + n + '"]'); };
+          var kaada = function (a, b) { a.click(); b.click(); };
+          var h = q('.kannut__hana'), ku = q('.kannut__kulho');
+          var ty = nk(3).parentNode.querySelector('.kannut__tyhjenna');
+          kaada(nk(5), h); kaada(nk(5), nk(3)); ty.click();
+          if (kerralla) { kaada(nk(5), nk(3)); kaada(nk(5), h); kaada(nk(5), nk(3)); kaada(nk(5), ku); }
+          else { kaada(nk(5), ku); kaada(nk(5), h); kaada(nk(5), nk(3)); kaada(nk(5), ku); }
+          vaite(!!q('.nappi--lopeta') && !!q('.kannut__haaste') === !kerralla,
+                'luukku ' + paiva + ': haaste tarjotaan väärään aikaan (' + (kerralla ? 'kerralla' : 'osissa') + ')');
+          if (!kerralla && q('.kannut__kokeile')) q('.kannut__kokeile').click();
+          if (q('.nappi--lopeta')) q('.nappi--lopeta').click();
+          vaite(jatkui === 1 && ku.classList.contains('kannut__kulho--valmis'),
+                'luukku ' + paiva + ': kesken jäänyt haaste vei veden kulhosta');
+          p.parentNode.removeChild(p);
+        });
         vaite(k23Hae('.nappi--lopeta') && k23Hae('.nappi--lopeta').textContent === 'Jatka tarinaa'
               && !k23Kortti.classList.contains('vuoro--tehty'),
               'luukku ' + paiva + ': lapsi ei saa itse jatkaa tarinaan (P57)');
