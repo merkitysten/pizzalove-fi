@@ -64,7 +64,7 @@
       "palat": "Hur samlar man pizzabitar?",
       "tehdas": "Hur fungerar pizzafabriken?",
       "noppa": "Slå tärningen och flytta fyllningar",
-      "vaaka": "Apvågen och matematiskt tänkande",
+      "vaaka": "Apavågen och matematiskt tänkande",
       "apinakortit": "Apkort och vad de gör",
       "pelatyin": "Det mest fruktade apkortet",
       "vuoro": "Så går en hel tur till"
@@ -113,7 +113,7 @@
     "lautapeli_tiedot": "2–4 spelare · 6+ · 3 sätt att spela · 10–20+ min",
     "avaa": "Regler och videor",
     "pelaa_otsikko": "Spela Pizza Love online",
-    "pelaa_teksti": "Pizza Party och Pizza Basso från kortspelet, Apvågen och Hungriga apor från brädspelet. Kortspelen kan du också spela med kompisar – var och en på sin egen telefon.",
+    "pelaa_teksti": "Pizza Party och Pizza Basso från kortspelet, Apavågen och Hungriga apor från brädspelet. Kortspelen kan du också spela med kompisar – var och en på sin egen telefon.",
     "pelaa_nappi": "Spela nu",
     "kauppa_otsikko": "Vill du ha fler?",
     "kauppa_teksti": "Pizza Love®-spelen finns i Merkitystens webbutik.",
@@ -309,7 +309,7 @@
     "kokoaminen_myohemmin_otsikko": "Senare, om ni vill",
     "kokoaminen_myohemmin": [
       "Sätt klistermärken på resten av fyllningsbrickorna.",
-      "Apvågen och de vita vikterna hjälper barnet att uppfatta dragen. De behövs inte för att spela."
+      "Apavågen och de vita vikterna hjälper barnet att uppfatta dragen. De behövs inte för att spela."
     ],
     "videot": {
       "HE9301owOKI": "Montera boxarna",
@@ -320,7 +320,7 @@
     "lauta": {
       "varasto": "Lager",
       "linjasto": "Linje",
-      "vaaka": "Apvåg",
+      "vaaka": "Apavåg",
       "pizzat": "Pizzakort"
     },
     "lauta_otsikko": "Spelbrädet",
@@ -328,7 +328,7 @@
     "lauta_tiedot": {
       "varasto": "I lagret väntar alla tio fyllningarna i egna färgtorn. Tärningen säger hur många brickor som flyttas mellan lagret och linjen, och fyllningar som använts till en pizza kommer tillbaka hit.",
       "linjasto": "Pizzorna tillagas av fyllningarna på linjen. När pizzakortets fyllningar finns på linjen kan du tillaga den pizzan.",
-      "vaaka": "Apvågen och vikterna hjälper barnet att uppfatta hur många brickor som flyttas. Man måste inte använda dem.",
+      "vaaka": "Apavågen och vikterna hjälper barnet att uppfatta hur många brickor som flyttas. Man måste inte använda dem.",
       "pizzat": "På spelbrädet ligger fyra pizzakort som alla spelare försöker tillaga. Kortet visar vilka fyllningar pizzan behöver. När ett kort är klart dras ett nytt i stället."
     },
     "lauta_selaa": "Bläddra bland pizzakorten",
@@ -352,7 +352,7 @@
     "vaiheet": [
       {
         "otsikko": "Kasta tärningen och flytta brickorna",
-        "html": "<p>Den som senast åt pizza börjar genom att kasta tärningen. Tärningen avgör hur många brickor som flyttas mellan lagret och linjen. Brickor med samma färg flyttas alltid som ett torn. Om du inte hittar någon förflyttning får de andra hjälpa till. Hittar någon en, görs den. Hittar ingen någon, slutar din speltur.</p><p class=\"pieni\">Apvågen och vikterna hjälper barn att förstå förflyttningarna. <b>De behöver inte användas.</b></p>"
+        "html": "<p>Den som senast åt pizza börjar genom att kasta tärningen. Tärningen avgör hur många brickor som flyttas mellan lagret och linjen. Brickor med samma färg flyttas alltid som ett torn. Om du inte hittar någon förflyttning får de andra hjälpa till. Hittar någon en, görs den. Hittar ingen någon, slutar din speltur.</p><p class=\"pieni\">Apavågen och vikterna hjälper barn att förstå förflyttningarna. <b>De behöver inte användas.</b></p>"
       },
       {
         "otsikko": "Tillaga pizza",
@@ -390,7 +390,7 @@
       "apinat": "Hungriga apor – hela regelboken",
       "salatut": "Hemliga pizzor – hela regelboken"
     },
-    "pelaa_otsikko": "Apvågen",
+    "pelaa_otsikko": "Apavågen",
     "pelaa_teksti": "Lär känna brädspelets våg online: mata hungriga apor och hjälp Basso med kluriga uppgifter.",
     "ristiin_otsikko": "Nästa: Pizza Love® kortspel",
     "ristiin_teksti": "Samma pizzor och fyllningar som kortspel: tillaga en pizza med dina fyllningskort och säg räkneoperationen högt. Tre spel med samma kortlek.",

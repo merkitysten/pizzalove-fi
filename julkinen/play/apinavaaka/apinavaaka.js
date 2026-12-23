@@ -364,7 +364,7 @@
         varasto: { nimi: 'Lager', kerro: 'Lagret är fyllningarnas startplats. Brickor med samma färg är en fyllning, och deras antal är fyllningens tal.', pyynto: 'Tryck på lagret.' },
         linjasto: { nimi: 'Linje', kerro: 'Passande fyllningar flyttas över till linjen. Bara fyllningarna på linjen kan användas till pizzor.', pyynto: 'Tryck på linjen.' },
         noppa: { nimi: 'Tärning', kerro: 'Tärningen kombinerar fyllningar, färger och tal. Talet visar hur mycket linjens värde växer under turen.', pyynto: 'Kasta tärningen.' },
-        vaaka: { nimi: 'Apvåg', kerro: 'Apvågen väger fyllningarna under din flytt. När tornen är lika höga stämmer flytten och lampan tänds.', pyynto: 'Tryck på apvågen.' },
+        vaaka: { nimi: 'Apavåg', kerro: 'Apavågen väger fyllningarna under din flytt. När tornen är lika höga stämmer flytten och lampan tänds.', pyynto: 'Tryck på apavågen.' },
         vuoro: { nimi: 'Spelturen', kerro: 'Spelturen går alltid i samma ordning.',
           askeleet: ['Kasta tärningen och flytta fyllningar från lagret till linjen.', 'Tillaga pizzor med fyllningarna på linjen och förtjäna bitar till din box.', 'Om du tillagade minst en pizza, lyft ett apkort och gör som det säger.'],
           huomio: 'Apkortet hör till brädspelet. I den här digitala versionen dras det inte — nu övar vi de två första stegen.' }

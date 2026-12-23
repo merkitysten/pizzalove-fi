@@ -199,7 +199,7 @@
         "Tillaga pizza"
       ],
       "perusmuoto": "",
-      "ei_siirtoa": "Om du inte hittar någon flytt får de andra hjälpa till. Hittar någon en flytt, görs den. Hittar ingen någon, slutar turen.",
+      "ei_siirtoa": "Om du inte hittar någon flytt får de andra hjälpa till. Hittar någon en flytt, görs den. Hittar ingen någon, slutar spelturen.",
       "pizza_otsikko": "2. Tillaga pizza",
       "pizza_vaiheet": [
         "<b>Använd fyllningen</b>: lägg den på pizzan.",
@@ -208,7 +208,7 @@
         "<b>Ta en ny pizza från kortleken</b>: den tillagade pizzan tas bort från spelet och en ny läggs upp i stället. Ni får tillaga den direkt om det finns en passande fyllning på linjen."
       ],
       "pizza_saannot": [
-        "Ni kan tillaga flera pizzor under turen om det finns tillräckligt med fyllningar på linjen.",
+        "Ni kan tillaga flera pizzor under spelturen om det finns tillräckligt med fyllningar på linjen.",
         "Samma fyllning räcker bara till <b>en pizza</b>. En använd fyllning går tillbaka till lagret, och ni får använda den igen när den är tillbaka på linjen."
       ],
       "sydan_otsikko": "Fiskpizza (10)",
@@ -219,7 +219,7 @@
           9
         ]
       ],
-      "ei_pizzaa": "Spelet slutar när boxen är full eller om ni inte lyckas tillaga någon pizza under turen."
+      "ei_pizzaa": "Spelet slutar när boxen är full eller om ni inte lyckas tillaga någon pizza under spelturen."
     },
     "secretes": {
       "title": "Hemliga pizzor – Pizza Love® brädspel – spelets regler",
@@ -256,7 +256,7 @@
         {
           "otsikko": "Apakort",
           "kuva": null,
-          "html": "Apakorten ger spelet slumpmässighet, berättelser och rykande känslor, och korten utvecklar spelarnas matematiska tänkande. Ett apakort lyfts om du har tillagat minst en pizza i början av din tur."
+          "html": "Apakorten ger spelet slumpmässighet, berättelser och rykande känslor, och korten utvecklar spelarnas matematiska tänkande. Ett apakort lyfts om du har tillagat minst en pizza i början av din speltur."
         },
         {
           "otsikko": "Apavåg och vikter",
@@ -276,22 +276,22 @@
         "Lyfta ett apakort",
         "Kasta tärningen och flytta brickorna"
       ],
-      "perusmuoto": "I Hemliga pizzor tillagas pizzorna direkt i början av turen.",
+      "perusmuoto": "I Hemliga pizzor tillagas pizzorna direkt i början av spelturen.",
       "pizza_otsikko": "1. Tillaga pizza",
-      "pizza": "Tillaga pizzor i början av din tur med fyllningarna på linjen: pizzorna på spelbrädet eller dina egna hemliga pizzor.",
+      "pizza": "Tillaga pizzor i början av din speltur med fyllningarna på linjen: pizzorna på spelbrädet eller dina egna hemliga pizzor.",
       "pizza_vaiheet": [
         "<b>Använd fyllningarna</b>: lägg de fyllningar som behövs på pizzorna.",
         "<b>Förtjäna bitarna till boxen</b>: du förtjänar bitar som matchar fyllningarna på din pizza till din box. Om du redan har en eller flera av pizzans fyllningar i din box får du inte de bitarna.",
         "<b>Returnera använda fyllningar till lagret</b> omedelbart.",
         "<b>Ta en ny pizza från kortleken</b>: ta bort de tillagade pizzorna från spelet och ta nya i stället, till spelbrädet eller handen. Du får tillaga dem direkt om det finns passande fyllningar på linjen."
       ],
-      "ei_pizzaa": "Om du inte tillagar någon pizza i början av din tur kastar du tärningen och flyttar fyllningar till linjen. Därefter går turen vidare till nästa spelare.",
+      "ei_pizzaa": "Om du inte tillagar någon pizza i början av din speltur kastar du tärningen och flyttar fyllningar till linjen. Därefter går turen vidare till nästa spelare.",
       "apina_otsikko": "2. Lyfta ett apakort",
-      "apina": "Om du lyckades tillaga minst en pizza lyfter du ett apakort och följer det. Efter att ha lyft ett apakort får du inte tillaga nya pizzor under samma tur. Korten förklaras på sidan 5.",
+      "apina": "Om du lyckades tillaga minst en pizza lyfter du ett apakort och följer det. Efter att ha lyft ett apakort får du inte tillaga nya pizzor under samma speltur. Korten förklaras på sidan 5.",
       "siirto_otsikko": "3. Kasta tärningen och flytta brickorna",
-      "siirto": "Avsluta din tur med att kasta tärningen. <b>Linjens värde ökar med tärningens tal.</b> Flytta därför fyllningar mellan lagret och linjen, alltid ett helt torn i taget. Flytten kan göras på tre sätt. I exemplen visar tärningen 3.",
+      "siirto": "Avsluta din speltur med att kasta tärningen. <b>Linjens värde ökar med tärningens tal.</b> Flytta därför fyllningar mellan lagret och linjen, alltid ett helt torn i taget. Flytten kan göras på tre sätt. I exemplen visar tärningen 3.",
       "kaikille": "Spelet kan förenklas genom att ta bort apakorten. Ni kan också hitta på egna regler.",
-      "kortit_ingressi": "Om du tillagade minst en pizza i början av din tur lyfter du ett apakort. Hitta kortets nummer och gör som det står.",
+      "kortit_ingressi": "Om du tillagade minst en pizza i början av din speltur lyfter du ett apakort. Hitta kortets nummer och gör som det står.",
       "kortit_yleista": "Ett kort som kan sparas tillhör den spelare som lyfte det."
     }
   },
@@ -336,7 +336,7 @@
   "kaikille_otsikko": "Pizza Love passar alla",
   "kaikille": "Med pizzor med en eller två fyllningar passar Pizza Love att spela tillsammans med barn redan från 4–5 år. Du kan också förenkla spelet genom att ta bort apakorten. Spelmekaniken gör det också möjligt att utveckla egna regler.",
   "hoyry_otsikko": "Extra rykande – byte av bitar",
-  "hoyry": "Lägg till taktik och snabbhet i spelet. I början av din tur, innan tärningen kastas, kan du byta ut bitar i din box mot bitar som du saknar: genom att räkna ihop bitarnas värden kan du byta bitar med samma sammanlagda värde mot varandra. Bitarna du ger bort läggs bredvid de andra bitarna. Använd extra rykande när ni har lärt er grundspelet.",
+  "hoyry": "Lägg till taktik och snabbhet i spelet. I början av din speltur, innan tärningen kastas, kan du byta ut bitar i din box mot bitar som du saknar: genom att räkna ihop bitarnas värden kan du byta bitar med samma sammanlagda värde mot varandra. Bitarna du ger bort läggs bredvid de andra bitarna. Använd extra rykande när ni har lärt er grundspelet.",
   "hoyry_esimerkit": [
     {
       "lasku": "1 + 9 = 10",
@@ -359,12 +359,12 @@
         "html": "<ul class=\"lista\"><li>En gemensam box för alla.</li><li>Ta de 10 pizzakorten med en fyllning, blanda och lägg 4 på spelbrädet. Resten är kortleken.</li><li>Apakorten används inte.</li></ul>"
       },
       {
-        "otsikko": "Turen",
+        "otsikko": "Spelturen",
         "html": "<p>En spelare kastar tärningen och flyttar fyllningarna. Ni tillagar pizzorna tillsammans och lägger bitarna i den gemensamma boxen. Fiskpizzan (10) ger en valfri extrabit. Sedan går tärningen vidare till nästa spelare medurs.</p>"
       },
       {
         "otsikko": "Spelets slut",
-        "html": "<p>Spelet slutar när boxen är full eller om ni inte tillagar någon pizza under turen. Räkna då bitarna i boxen:</p>"
+        "html": "<p>Spelet slutar när boxen är full eller om ni inte tillagar någon pizza under spelturen. Räkna då bitarna i boxen:</p>"
       }
     ],
     "pisteet": [
@@ -397,12 +397,12 @@
         "html": "<p>Blanda pizzakorten, lägg 4 på spelbrädet och dela ut 2 hemliga pizzor till varje spelare. Du får titta på dina egna, men det är inte bra att visa dem. Resten av korten är kortleken.</p>"
       },
       {
-        "otsikko": "Turen – i en annan ordning!",
-        "html": "<ol class=\"lista\"><li><b>Tillaga pizza</b> i början av turen med fyllningarna på linjen: en pizza på spelbrädet eller en av dina hemliga pizzor. Ersätt den tillagade pizzan med ett kort från kortleken, till spelbrädet eller handen.</li><li><b>Lyft ett apakort</b> om du tillagade minst en pizza. Efter apakortet tillagar du inga fler pizzor under samma tur.</li><li><b>Kasta tärningen och flytta brickorna.</b> Sedan går turen vidare till nästa spelare.</li></ol><p>Om du inte tillagar någon pizza i början av din tur kastar du tärningen och flyttar fyllningar, sedan går turen vidare till nästa spelare.</p>"
+        "otsikko": "Spelturen – i en annan ordning!",
+        "html": "<ol class=\"lista\"><li><b>Tillaga pizza</b> i början av spelturen med fyllningarna på linjen: en pizza på spelbrädet eller en av dina hemliga pizzor. Ersätt den tillagade pizzan med ett kort från kortleken, till spelbrädet eller handen.</li><li><b>Lyft ett apakort</b> om du tillagade minst en pizza. Efter apakortet tillagar du inga fler pizzor under samma speltur.</li><li><b>Kasta tärningen och flytta brickorna.</b> Sedan går turen vidare till nästa spelare.</li></ol><p>Om du inte tillagar någon pizza i början av din speltur kastar du tärningen och flyttar fyllningar, sedan går turen vidare till nästa spelare.</p>"
       },
       {
         "otsikko": "Byta hemlig pizza",
-        "html": "<p>På din tur kan du byta en av dina hemliga pizzor. Det kostar en valfri bit från din box (gratis om din box är tom).</p><ol class=\"lista\"><li>Lägg pizzan du vill göra dig av med nederst i kortleken.</li><li>Dra de två översta korten från kortleken och välj ett av dem.</li><li>Lägg det andra nederst i kortleken.</li></ol>"
+        "html": "<p>På din speltur kan du byta en av dina hemliga pizzor. Det kostar en valfri bit från din box (gratis om din box är tom).</p><ol class=\"lista\"><li>Lägg pizzan du vill göra dig av med nederst i kortleken.</li><li>Dra de två översta korten från kortleken och välj ett av dem.</li><li>Lägg det andra nederst i kortleken.</li></ol>"
       },
       {
         "otsikko": "Variant",
