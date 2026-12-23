@@ -57,7 +57,7 @@ Käytössä olevat koot (montako sääntöä käyttää kutakin):
 | `15px` | 18 | `.opastus p`, `.valikko h3`, `.valikko__laatikko > summary` |
 | `15.5px` | 5 | `.koukku p`, `.koukku em`, `.lisakortti__lause` |
 | `16px` | 8 | `.muutos__jatka`, `.valikko__osta,.valikko__pelit,.valikko__jaanappi`, `.valikko__lapsinappi` |
-| `17px` | 2 | `.tarina h3`, `.arvopizza__arvo` |
+| `17px` | 3 | `.tarina h3`, `.arvopizza__arvo`, `.kannut__luku` |
 | `17.5px` | 1 | `.valikko h2` |
 | `18px` | 2 | `.zoomnappi`, `.loppukortti h3` |
 | `19px` | 1 | `.arkki--kuuntelu .vuoro__ohje` |

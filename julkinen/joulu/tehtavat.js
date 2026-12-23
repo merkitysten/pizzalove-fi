@@ -8549,9 +8549,11 @@ TEHTAVAT.kultasydan = function (paikka, o, luukku, valmis, apu) {
    jälkeen, jotta seuraava napautus ei kaada vahingossa. «Kaada tyhjäksi» on
    kannun alla, koska sille ei ole kuvaa (P47).
 
-   ⚠️ EI NUMEROITA (P146, P110): määrä näkyy vain veden korkeutena.
-   Ruudunlukija saa saman tiedon sanoina kannun nimessä, muuten tehtävää ei
-   voisi ratkaista näkemättä.
+   ⚠️ KANNUISSA TILAVUUS, KULHOSSA VEDEN MÄÄRÄ (Marko 23.12.2026:
+   «Mitta-astioiden kokoja ei muista tehtävää tehdessä», korvaa kohdan «ei
+   numeroita», P146/P110). Kannun luku on täyttörajan kohdalla eikä muutu,
+   kulhon luku muuttuu kaataessa. Kannussa oleva määrä näkyy veden
+   korkeutena, ja ruudunlukija saa sen sanoina kannun nimessä.
 
    ⚠️ KUVAT OVAT MARKON, KOODI PIIRTÄÄ VAIN VEDEN (P47, P146). Vesi on
    kannukuvan ALLA, joten lasi ja ääriviivat jäävät sen päälle. Vesialue on
@@ -8585,6 +8587,7 @@ TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
     return 'tehtava-' + (nro < 10 ? '0' : '') + nro + '-' + loppu;
   }
   function osuus(v) { return (Math.round(v * 10000) / 100) + '%'; }
+  function desit(maara) { return maara + '\u00a0dl'; }
   function esine(luokka, kuva, nimi) {
     var n = e('button', 'kannut__esine ' + luokka);
     n.type = 'button';
@@ -8609,6 +8612,9 @@ TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
   var pinta = e('span', 'kannut__pinta');
   kulhoVesi.appendChild(pinta);
   kulho.appendChild(kulhoVesi);
+  var kulhoLuku = e('span', 'kannut__luku kannut__luku--kulho');
+  kulhoLuku.setAttribute('aria-hidden', 'true');
+  kulho.appendChild(kulhoLuku);
   kulho.addEventListener('click', function () { napautaKulho(); });
   kulhoKehys.appendChild(kulho);
   ylarivi.appendChild(hana);
@@ -8642,6 +8648,12 @@ TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
     tila.style.bottom = osuus(1 - k.vesi.ala);
     tila.appendChild(e('span', 'kannut__vesi'));
     n.insertBefore(tila, n.firstChild);
+    var luku = e('span', 'kannut__luku', desit(k.tilavuus));
+    luku.setAttribute('aria-hidden', 'true');
+    luku.style.left = tila.style.left;
+    luku.style.right = tila.style.right;
+    luku.style.top = tila.style.top;
+    n.appendChild(luku);
     n.addEventListener('click', function () { napautaKannu(i); });
     paikkaK.appendChild(n);
     var t = e('button', 'nappi kannut__tyhjenna', SANAT.tyhjenna || 'Kaada tyhjäksi');
@@ -8675,6 +8687,7 @@ TEHTAVAT.kannut = function (paikka, o, luukku, valmis, apu) {
     kulhoTyhj.disabled = ohi || !kulhossa;
     /* Pinta nousee ja levenee, kun kulho täyttyy. */
     var puuttuu = o.tavoite - kulhossa;
+    kulhoLuku.textContent = desit(kulhossa);
     kulho.classList.toggle('kannut__kulho--vetta', kulhossa > 0);
     kulho.classList.toggle('kannut__kulho--valmis', kulhossa === o.tavoite);
     pinta.style.top = (42 + puuttuu * 11) + '%';

@@ -8800,9 +8800,28 @@ function koeAjo() {
         vaite(!k23Kortti.querySelector('.kannut__esine--valittu'),
               'luukku ' + paiva + ': ' + hetki + ': valinta jäi päälle teon jälkeen');
       };
-      var k23EiLukua = function (hetki) {
-        vaite(!/\d/.test(k23Hae('.kannut').textContent),
-              'luukku ' + paiva + ': ' + hetki + ': tehtävässä näkyy numero (P146, P110)');
+      /* Kannuissa tilavuus, kulhossa vesimäärä, muualla ei numeroita (Marko
+         23.12.2026: «Mitta-astioiden kokoja ei muista tehtävää tehdessä»). */
+      var k23Luku = function (n) {
+        var l = n && n.querySelector('.kannut__luku');
+        return l ? l.textContent.replace(/\s/g, ' ') : '';
+      };
+      var k23Luvut = function (hetki) {
+        vaite(k23Luku(k23Kannu(3)) === '3 dl' && k23Luku(k23Kannu(5)) === '5 dl',
+              'luukku ' + paiva + ': ' + hetki + ': kannujen tilavuudet ovat «' + k23Luku(k23Kannu(3))
+              + '» ja «' + k23Luku(k23Kannu(5)) + '»');
+        var kopio = k23Hae('.kannut').cloneNode(true);
+        Array.prototype.forEach.call(kopio.querySelectorAll('.kannut__luku'), function (l) { l.textContent = ''; });
+        vaite(!/\d/.test(kopio.textContent),
+              'luukku ' + paiva + ': ' + hetki + ': tehtävässä näkyy muu numero kuin tilavuus ja kulhon vesi (P146)');
+      };
+      var k23LukuNakyy = function (n, nimi) {
+        var l = n.querySelector('.kannut__luku'), r = n.getBoundingClientRect();
+        if (!l) return;
+        var v = l.getBoundingClientRect(), t = getComputedStyle(l);
+        vaite(v.height >= 14 && v.left >= r.left && v.right <= r.right && v.top >= r.top && v.bottom <= r.bottom
+              && l.scrollWidth <= l.clientWidth + 1 && parseFloat(t.fontSize) >= 14 && t.position === 'absolute',
+              'luukku ' + paiva + ': ' + nimi + ' luku ei näy astian kyljessä');
       };
       var k23Jono = function (teko) {
         var nimet = [], aOli = tila.aani, jOli = NorsuAani.jono;
@@ -8820,6 +8839,8 @@ function koeAjo() {
               'luukku ' + paiva + ': ' + hetki + ': kulhon vesi ' + (dl ? 'ei näy' : 'näkyy tyhjässä kulhossa'));
         vaite(Math.abs(parseFloat(k23Hae('.kannut__pinta').style.top) - (42 + (4 - dl) * 11)) < .02,
               'luukku ' + paiva + ': ' + hetki + ': kulhon pinta ei vastaa ' + dl + ' desiä');
+        vaite(k23Luku(k23Kulho()) === dl + ' dl',
+              'luukku ' + paiva + ': ' + hetki + ': kulhossa lukee «' + k23Luku(k23Kulho()) + '», vettä on ' + dl + ' dl');
         vaite(k23Kulho().classList.contains('kannut__kulho--valmis') === (dl === 4),
               'luukku ' + paiva + ': ' + hetki + ': kulhon valmis-tila on väärä (' + dl + ' dl)');
       };
@@ -8874,7 +8895,11 @@ function koeAjo() {
                 'luukku ' + paiva + ': «Kaada tyhjäksi» on alle 44 px tai auki tyhjällä kannulla');
         });
         k23On(0, 0, 'alussa');
-        k23EiLukua('alussa');
+        k23Luvut('alussa');
+        k23KulhossaOn(0, 'alussa');
+        k23LukuNakyy(k23Kannu(3), 'kolmen desin kannun');
+        k23LukuNakyy(k23Kannu(5), 'viiden desin kannun');
+        k23LukuNakyy(k23Kulho(), 'kulhon');
         if (ruudut && ruudut.osiot && ruudut.osiot.tehtava) {
           vaite(ruudut.osiot.tehtava.ohjeNimi === 'tehtava-23-1',
                 'luukku ' + paiva + ': ohjeääni on ' + ruudut.osiot.tehtava.ohjeNimi + ' (P146)');
@@ -8903,7 +8928,7 @@ function koeAjo() {
         vaite(!k23Hae('.nappi--lopeta'), 'luukku ' + paiva + ': tarina jatkuu ilman vettä (P146)');
         vaite(k23KulhoTyhj().getBoundingClientRect().height >= 44 && k23KulhoTyhj().disabled,
               'luukku ' + paiva + ': kulhon «Kaada tyhjäksi» on alle 44 px tai auki tyhjällä kulholla');
-        k23EiLukua('väärän määrän jälkeen');
+        k23Luvut('väärän määrän jälkeen');
         nyky.kannuVaihe = 1;
         /* 🔴 OMA AJASTIN: veden nousu ja vieritys ovat ohi. */
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 900);
@@ -8954,7 +8979,7 @@ function koeAjo() {
               'luukku ' + paiva + ': osissa mitattu vesi ei kelpaa tai haastetta ei tarjota (Marko 23.12.2026)');
         vaite(k23Hae('.kannut__kokeile') && k23Hae('.kannut__kokeile').getBoundingClientRect().height >= 44,
               'luukku ' + paiva + ': «Kokeile» puuttuu tai on alle 44 px');
-        k23EiLukua('haasteessa');
+        k23Luvut('haasteessa');
         if (ruudut && k23Ala && k23Ala.getBoundingClientRect().height && k23Hae('.nappi--lopeta')) {
           vaite(k23Hae('.nappi--lopeta').getBoundingClientRect().bottom <= k23Ala.getBoundingClientRect().top + 1,
                 'luukku ' + paiva + ': «Jatka tarinaa» jäi haasteen alla alapalkin taakse');
@@ -9013,7 +9038,7 @@ function koeAjo() {
               'luukku ' + paiva + ': lapsi ei saa itse jatkaa tarinaan (P57)');
         k23Klik(k23Tyhj(3));
         vaite(Math.abs(k23Dl(3) - 3) < .02, 'luukku ' + paiva + ': kannut toimivat yhä valmiin työn jälkeen');
-        k23EiLukua('valmiina');
+        k23Luvut('valmiina');
         nyky.kannuVaihe = 2;
         setTimeout(function () { toimi(paiva, askel + 1, valmis); }, 900);
         return;
