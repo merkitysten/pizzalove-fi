@@ -177,7 +177,10 @@ def lasku_pieni(lauseke):
 
 def sisalto(kieli):
     k = ks.KIELET[kieli]
-    s = json.load(open(ks.lahdepolku(kieli), encoding='utf-8'))['korttipeli']
+    d = json.load(open(ks.lahdepolku(kieli), encoding='utf-8'))
+    if d.get('konekaannos'):
+        rk.lisaa_loppuneet_kortit(d)      # sama lisäys kuin kielen sivulla (Marko 23.12.2026)
+    s = d['korttipeli']
     a = []
     # --- perusteet (otsikko ja ingressi karsittu, ks. KIELET-kommentti kohta 1)
     a.append('<div class="korttirivi"><div><h3 class="palkki">%s</h3>'
@@ -476,7 +479,8 @@ def sivu_html(kieli, luonnos=True, ohita_murrot=False):
   .koti {{ border: .25mm solid {musta}; padding: 1mm 1.6mm .3mm; margin-top: 1.4mm }}
   .koti h3 {{ margin-top: 0 }}
   .kaavio {{ margin: .8mm 0 }}
-  .kaavio svg {{ width: 56mm; height: auto; display: block; margin: 0 auto }}
+  /* overflow: venäjän «СТОПКА ПИЦЦ» on kaaviota leveämpi ja leikkautui (23.12.2026) */
+  .kaavio svg {{ width: 56mm; height: auto; display: block; margin: 0 auto; overflow: visible }}
   .tapa {{ margin: 1.2mm 0 1.6mm }}
   .ilmava .tapa .laskut {{ gap: 1.8mm }}
   .tapa .laskut {{ flex: none; flex-direction: column; gap: 1.2mm; margin: 0 }}
@@ -862,7 +866,10 @@ def tee(kieli, luonnos):
     # Sama otsikkolista kuin verkko-PDF:n kokeessa (korttisaannot.otsikot),
     # luettuna valmiista PDF:sta.
     # Tarkoituksella karsittu otsikko (perusteiden otsikko, ks. KIELET-kommentti) ohitetaan.
-    lahde = json.load(open(ks.lahdepolku(kieli), encoding='utf-8'))['korttipeli']
+    lahde = json.load(open(ks.lahdepolku(kieli), encoding='utf-8'))
+    if lahde.get('konekaannos'):
+        rk.lisaa_loppuneet_kortit(lahde)
+    lahde = lahde['korttipeli']
     karsitut = {ks.norm(lahde['perusteet_otsikko'])}
     # ⚠️ OSUMASAANTO ON korttisaannot.osuu — EI omaa kopiota. Tassa oli oma
     # rivinsa, ja CI ajaa nimenomaan taman (ei korttisaannot.sisaltokoe:ta).
