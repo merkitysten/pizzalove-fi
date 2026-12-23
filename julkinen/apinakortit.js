@@ -14,6 +14,17 @@
  * ja `selite:false` — muuten sama sääntö luettaisiin ruudulla kahdesti.
  */
 (function () {
+  /* i-painike avaa kortin HUOM- ja Tarkennus-tekstit. ⚠️ Ennen alla olevaa `return`ia:
+     tekstien pitää aueta myös kielellä tai selaimessa, jossa animaatioita ei ole.
+     🔴 23.12.2026: käsittelijä puuttui kokonaan, joten tekstejä ei nähnyt kukaan. */
+  document.addEventListener('click', function (e) {
+    var i = e.target.closest ? e.target.closest('.apinakortti__i') : null;
+    var lisa = i && document.getElementById(i.getAttribute('aria-controls'));
+    if (!lisa) return;
+    lisa.hidden = !lisa.hidden;
+    i.setAttribute('aria-expanded', String(!lisa.hidden));
+  });
+
   /* Sama kytkentä palvelee kahta sivua: apinakorttisivun 33 korttia ja
      lautapelisivun opasanimaatiot. Asetukset luetaan siltä elementiltä joka
      ne kantaa, ei korttiä listalta — muuten lautapelisivu tarvitsisi oman

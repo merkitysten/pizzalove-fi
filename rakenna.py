@@ -2447,7 +2447,8 @@ def konekieli_sivu(k, d, kaikki):
         # 🔵 A.6 (9.12.2026): lautapelisivu on nyt omalla kielella, JOS lautapeli
         # on kaannetty. ⚠️ Ehto on `lauta`-avain eika kielilista: muuten valikko
         # veisi englantiin sivulta joka on olemassa kohdekielella.
-        oma = sivu == 'lautapeli' and d.get('lauta')
+        # Apinakorttisivu on omalla kielellä 23.12.2026 alkaen, samalla ehdolla.
+        oma = d.get('lauta')
         h = re.sub(r'href="%s\.html(?=["#?])' % sivu,
                    'href="%s' % sivutiedosto(sivu, k) if oma
                    else 'href="../en/%s' % sivutiedosto(sivu, 'en'), h)
@@ -2551,7 +2552,6 @@ def kone_lauta_teksti(d):
 def konekieli_lautapeli(k, d, kaikki):
     """Konekaannetyn kielen lautapelisivu xx/board-game.html (A.6, 9.12.2026).
     Sama sivupohja kuin englanniksi; tekstit `kone_lauta_teksti`sta."""
-    from urllib.parse import quote
     t = copy.deepcopy(kaikki['en'])
     t['lang'], t['nimi'] = k, d['nimi']
     kone = kone_lauta_teksti(d)
@@ -2561,16 +2561,39 @@ def konekieli_lautapeli(k, d, kaikki):
     # englannin `lataukset`issa. Ilman tata yhdistamista koko julkaisu kaatui
     # KeyErroriin 'pikaohje' (Julkaise-ajot 189-194, 9.12. klo 16.50 alkaen).
     t['lautapeli']['lataukset'] = dict(kaikki['en']['lautapeli'].get('lataukset', {}), **kone.get('lataukset', {}))
+    t['apinakortit'] = d['lauta']['kortit']
     # Latausnimet: sivupohja hakee laatikon ohjeiden nimet `lataukset`ista
     # kielen omilla avaimilla, joten englannin jaannokset eivat haittaa.
     t['ui'] = dict(t['ui'], **d.get('ui', {}))
-    h = lautapeli(t, kaikki)
+    return _kone_lautasivu(lautapeli(t, kaikki), k, d)
+
+
+def konekieli_kortit(k, d, kaikki):
+    """Konekäännetyn kielen apinakorttisivu xx/monkey-cards.html (Marko 23.12.2026: «miksei
+    konekäännetyillä kielille tule apinakorttisivua?» → «Tee molemmat»). Sama sivupohja kuin
+    muilla kielillä; tekstit käännöksen `lauta.kortit`ista, laudan sanat painetuista säännöistä."""
+    t = copy.deepcopy(kaikki['en'])
+    t['lang'], t['nimi'] = k, d['nimi']
+    t['apinakortit'] = d['lauta']['kortit']
+    S = d['lauta']['saannot']
+    t['lautapeli']['lauta'] = dict(t['lautapeli']['lauta'], linjasto=S['linjasto_nimi'],
+                                   varasto=S['varasto_nimi'])
+    ui = d.get('ui', {})
+    t['ui'] = dict(t['ui'], **ui)
+    # Ei englanninkielistä «Show»-nappia: ilman käännöstä sivu jää ilman animaatiota.
+    for avain in ('apinakortti_nayta', 'apinakortti_piilota'):
+        t['ui'][avain] = ui.get(avain)
+    return _kone_lautasivu(apinakortit(t, kaikki), k, d)
+
+
+def _kone_lautasivu(h, k, d):
+    """Lautapeli- ja apinakorttisivun yhteinen loppu: linkit ja merkintä «konekäännös»."""
+    from urllib.parse import quote
     for sivu in ('index.html', 'essen-2026.html'):
         h = h.replace('href="%s"' % sivu, 'href="../en/%s"' % sivu)
     h = re.sub(r'href="tekijat\.html(?=["#?])', 'href="../en/%s' % sivutiedosto('tekijat', 'en'), h)
-    # Apinakorttisivua ei ole konekielella: linkit englantiin.
-    h = re.sub(r'href="apinakortit\.html(?=["#?])', 'href="../en/%s' % sivutiedosto('apinakortit', 'en'), h)
-    h = re.sub(r'href="lautapeli\.html(?=["#?])', 'href="%s' % sivutiedosto('lautapeli', k), h)
+    for sivu in ('lautapeli', 'apinakortit'):
+        h = re.sub(r'href="%s\.html(?=["#?])' % sivu, 'href="%s' % sivutiedosto(sivu, k), h)
     h = h.replace('../play/?kieli=%s' % k, '../play/?kieli=en')
     aihe = quote('Pizza Love – käännösvirhe / translation error (%s)' % k)
     ilmoitus = ('<div class="konekaannos" lang="%s"><p><strong>%s</strong> '
@@ -2754,6 +2777,10 @@ def main():
             # 13.11. painos) — ohjaussivu kuten ihmisen tarkastamilla kielilla.
             with open(os.path.join(ULOS, k, 'lautapeli.html'), 'w', encoding='utf-8') as out:
                 out.write(korttipeli_ohjaus(k, KONE_LAUTA_SIVU))
+            with open(os.path.join(ULOS, k, KONE_KORTIT_SIVU + '.html'), 'w', encoding='utf-8') as out:
+                out.write(konekieli_kortit(k, d, kaikki))
+            with open(os.path.join(ULOS, k, 'apinakortit.html'), 'w', encoding='utf-8') as out:
+                out.write(korttipeli_ohjaus(k, KONE_KORTIT_SIVU))
     if KONEKIELET:
         print('konekäännökset:', ', '.join(sorted(KONEKIELET)))
     os.makedirs(os.path.join(ULOS, 'varainhankinta'), exist_ok=True)

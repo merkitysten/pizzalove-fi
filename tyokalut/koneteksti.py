@@ -76,6 +76,10 @@ YLEISOHJE = {
 }
 
 
+# Animaation napit kielille, joiden käännös tehtiin ennen kuin napit olivat käännettävissä.
+NAPIT = {'ja': ('表示', '隠す'), 'ko': ('보기', '숨기기'), 'pl': ('Pokaż', 'Ukryj')}
+
+
 def _virkkeet(teksti):
     return [v.strip() for v in re.findall(r'[^.。।]+[.。।]', teksti)]
 
@@ -85,6 +89,9 @@ def paikkaa(d):
     lauta, tekstit = d.get('lauta'), TEKSTIT.get(d.get('kieli'))
     if not lauta or not tekstit:
         return d
+    if d['kieli'] in NAPIT and not d.get('ui', {}).get('apinakortti_nayta'):
+        nayta, piilota = NAPIT[d['kieli']]
+        d['ui'] = dict(d.get('ui', {}), apinakortti_nayta=nayta, apinakortti_piilota=piilota)
     kortti = next((k for k in lauta['kortit']['kortit'] if k['n'] == 30), None)
     if not kortti or 'tarkennus' not in kortti:
         return d
