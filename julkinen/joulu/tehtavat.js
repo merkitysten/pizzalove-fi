@@ -5062,7 +5062,8 @@ TEHTAVAT.ohjelmointi = function (paikka, o, luukku, valmis, apu) {
        siksi mittaus toistetaan vielä kerran alempana. */
     var kortti13 = kehys.closest('.vuoro');
     var apuRivi = kortti13 && kortti13.querySelector('.vuoro__apu');
-    var arkki = kehys.closest('dialog') || kehys.closest('.arkki');
+    var arkki = kehys.closest('dialog') || kehys.closest('.arkki')
+      || kehys.closest('.kirja');      // kuvakirjassa sivu vierittyy
     var raja = arkki ? arkki.getBoundingClientRect().bottom
                      : (window.innerHeight || 0);
     for (var kierros = 0; kierros < 5; kierros++) {

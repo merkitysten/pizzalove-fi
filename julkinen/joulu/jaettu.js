@@ -93,7 +93,105 @@ var JOULUJAETTU = (function () {
     });
   }
 
-  return { AVAIN: AVAIN, luettelo: luettelo, isoAlku: isoAlku, toive: toive,
+  /* Tehty vuoro tiivistyy kuittaukseksi: lapsen tuotos, kuittaus ja hahmon
+     repliikki. Kalenterin luukku ja kuvakirjan aukeama. */
+  function tiivistaVuoro(kaari, kuittaus, teko) {
+
+    // ⚠️ PANEELI TIIVISTYY. Kaikki napit katoavat — «En löydä», «Näytä,
+    // miten tarina jatkuu» ja valintanapit — ja tilalle jää yksi rivi siitä
+    // mitä tapahtui. Muuten lapsi jää katsomaan paneelia eikä huomaa, että
+    // tarina jatkui.
+    /* ⚠️ HAHMON VASTAUS EI SAA KADOTA TIIVISTYKSEEN. Paneeli pyyhittiin
+       29.11.2026 asti tyhjäksi, ja tilalle jäi yleinen tilateksti — jolloin
+       Poksin repliikki lapsen omaan ennusteeseen («Seitsemänkin on järkevä!»)
+       ei näkynyt kertaakaan. Se on luukun pedagoginen ydin: lapsen erilainen
+       sääntö tunnustetaan. Vastaus tunnistetaan `palaute--iloinen`-luokasta,
+       jolla tehtävät jo merkitsevät hahmon repliikin — ohjeet jäävät pois. */
+    var repliikki = kaari.querySelector('.palaute--iloinen');
+    repliikki = repliikki && repliikki.textContent.trim();
+    // Sama lause kahdesti näyttää virheeltä: «Lyhty syttyi.» / «Lyhty syttyi!»
+    var sama = function (a, b) {
+      var p = function (x) { return (x || '').toLowerCase().replace(/[.!?\s]/g, ''); };
+      return p(a) === p(b);
+    };
+    if (sama(repliikki, teko) || sama(repliikki, kuittaus)) repliikki = null;
+    /* ⚠️ JA LAPSEN OMA TUOTOS JÄÄ NÄKYVIIN. Toivepizza ja kympit katosivat
+       samalla tavalla; lapsi haluaa nähdä tekemänsä. Tehtävä merkitsee
+       säilytettävän `sailyta`-luokalla. */
+    var tuotos = Array.prototype.slice.call(kaari.querySelectorAll('.sailyta'))
+      .map(function (x) { return x.cloneNode(true); });
+
+    kaari.innerHTML = '';
+    kaari.classList.add('vuoro--tehty');
+    var merkki = document.createElement('span');
+    merkki.className = 'vuoro__merkki';
+    /* ⚠️ LYHTY, EI RASTIA (koordinaattorin päätös P4, 30.11.2026). Rasti
+       luetaan «oikein»-merkiksi, ja se näkyi MYÖS silloin kun Poksi teki
+       tehtävän lapsen puolesta — kalenteri ei arvioi lasta. Lyhty on tarinan
+       oma merkki: sama kuvio kuin yläpalkissa, pienenä ja omin värein (ei
+       `currentColor`, joka olisi kuittauksen vihreä). */
+    // Sama merkki kuvakirjassa (P10): yksi lahde, `jaettu.js`.
+    merkki.innerHTML = LYHTY_MERKKI;
+    merkki.setAttribute('aria-hidden', 'true');
+    var teksti = document.createElement('span');
+    teksti.className = 'vuoro__kuittaus';
+    teksti.textContent = teko || kuittaus || TYHJA_KUITTAUS;
+    kaari.appendChild(merkki);
+    kaari.appendChild(teksti);
+    if (repliikki) {
+      var r = document.createElement('p');
+      r.className = 'vuoro__repliikki';
+      r.textContent = repliikki;
+      kaari.appendChild(r);
+    }
+    if (tuotos.length) {
+      var laatikko = document.createElement('div');
+      laatikko.className = 'vuoro__tuotos';
+      tuotos.forEach(function (x) {
+        x.classList.remove('sailyta');
+        /* ⚠️ NAPPI EI JÄÄ KUITTAUKSEEN NAPIKSI — EIKÄ RIITÄ, ETTÄ SE ON
+           POISSA KÄYTÖSTÄ. Tässä luki aiemmin `b.disabled = true`, ja
+           kävelijän oma väite sanoo silti «tehdyssä vuorossa on vielä
+           nappeja»: pois käytöstä oleva nappi näyttää yhä napilta ja
+           kutsuu napauttamaan. Ristiriita ei näkynyt ennen, koska yksikään
+           säilytetty tuotos ei sisältänyt nappeja; luukut 15, 21 ja 23
+           paljastivat sen.
+
+           Nappi vaihdetaan `span`iksi, joka kantaa samat luokat — ilme
+           tulee luokista, joten kuva ei muutu — ja `:where(.vuoro__inertti)`
+           antaa sille `display`in NOLLATARKKUUDELLA, jotta komponentin oma
+           sääntö voittaa aina. */
+        /* ⚠️ SISÄKKÄINEN NAPPI VAATII KIERROKSEN KERRALLAAN. Jos nappi on
+           toisen napin sisällä, ulommaisen `innerHTML`-kopio tuo sisältä
+           UUDET nappielementit, eivätkä etukäteen kerätyt viittaukset osu
+           niihin. Siksi vaihdetaan yksi kerrallaan, kunnes nappeja ei ole. */
+        for (var kierros = 0; kierros < 200 && x.querySelector('button'); kierros++) {
+          (function (b) {
+            var tilalle = document.createElement('span');
+            tilalle.className = b.className + ' vuoro__inertti';
+            tilalle.innerHTML = b.innerHTML;
+            var nimi = b.getAttribute('aria-label');
+            if (nimi) { tilalle.setAttribute('role', 'img'); tilalle.setAttribute('aria-label', nimi); }
+            else tilalle.setAttribute('aria-hidden', 'true');
+            b.parentNode.replaceChild(tilalle, b);
+          })(x.querySelector('button'));
+        }
+        laatikko.appendChild(x);
+      });
+      /* ⚠️ TUOTOS ENSIN, KUITTAUSLAUSE SEN ALLE (P77 kohta 1). Tassa luki
+         `kaari.appendChild(laatikko)`, ja silloin lause tuli lapsen oman
+         tyon PAALLE ylariville: «Vastasit 3. Paperista puuttui nelja
+         paivaa.» kertoi tuloksen valmiiksi ennen kuin lapsi oli ehtinyt
+         katsoa paperia. Jarjestys on osa vaitetta: lapsen tekema ylin,
+         kuittaus sen alla, Jatka niiden alla. ⛔ Ala palauta `appendChild`ia
+         — ruudukon `grid-column` yksin ei paata jarjestysta, vaan
+         lahdejarjestys paattaa. */
+      kaari.insertBefore(laatikko, merkki);
+    }
+
+  }
+
+  return { AVAIN: AVAIN, tiivistaVuoro: tiivistaVuoro, luettelo: luettelo, isoAlku: isoAlku, toive: toive,
            korvaa: korvaa, avautunut: avautunut, TYHJA_KUITTAUS: TYHJA_KUITTAUS,
            LYHTY_MERKKI: LYHTY_MERKKI, taytteidenAanet: taytteidenAanet };
 })();

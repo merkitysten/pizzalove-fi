@@ -2699,8 +2699,8 @@ MUTAATIOT = [
      'KIRJA'),
     ('P142: kirjan toinen hologrammikuva ennen ensimmaista',
      'kirja.js',
-     "            s.appendChild(j2);",
-     "            s.insertBefore(j2, j);",
+     "            a.kuvat.appendChild(j2);",
+     "            a.kuvat.insertBefore(j2, j);",
      'KIRJA'),
 
     # ---- P146: luukku 23 «Joulupizzan salaisuus», kaksi kannua ----
@@ -2941,8 +2941,8 @@ MUTAATIOT = [
      'if (l.kuvaJalkeen) {', 'KIRJA'),
     ('P18: kirjan koukku ei ole luukun lopussa',
      'kirja.js',
-     "        k.innerHTML = J.korvaa(o.html, lapsi.toive, lapsi.lauseke);\n        s.appendChild(k);",
-     "        k.innerHTML = J.korvaa(o.html, lapsi.toive, lapsi.lauseke);\n        s.insertBefore(k, s.children[2]);",
+     "        kirjoita(k, o.html);\n        a.teksti.appendChild(k);",
+     "        kirjoita(k, o.html);\n        a.teksti.insertBefore(k, a.teksti.firstChild);",
      'KIRJA'),
     ('P55: kirjan otsikossa ei ole luukkutunnusta',
      'kirja.js',
@@ -2950,8 +2950,8 @@ MUTAATIOT = [
      "tunnus.textContent = l.paiva + '.';", 'KIRJA'),
     ('P10: paikkamerkki jää kirjassa korvaamatta',
      'kirja.js',
-     'd.innerHTML = J.korvaa(o.html, lapsi.toive, lapsi.lauseke);',
-     'd.innerHTML = o.html;', 'KIRJA'),
+     'd.innerHTML = J.korvaa(html, lapsi.toive, lapsi.lauseke);',
+     'd.innerHTML = html;', 'KIRJA'),
     ('P10: kirjan tuloste näyttää vain yhden sivun',
      'kirja.html',
      '.kirjasivu{display:block !important;break-before:page;',
@@ -2970,20 +2970,51 @@ MUTAATIOT = [
      '    .kirja__paluu,.kirja__toiminnot,', 'KIRJA'),
     ('P10: kirjan ääni ei katkea sivua vaihdettaessa',
      'kirja.js',
-     '    if (i !== nyt) lopetaAani();\n',
-     '', 'KIRJA'),
+     '    if (i !== nyt) { suljeTehtava(); lopetaAani(); }\n',
+     '    if (i !== nyt) suljeTehtava();\n', 'KIRJA'),
     ('P36: kirjan luukun 2 täytteet eivät soi',
      'kirja.js',
      'taytteet.length ? taytteet : null));',
      'null));', 'KIRJA'),
     ('P10: kirja lukee lapsen tiedot kokeessa',
      'kirja.js',
-     'if (KOE || PDF) return oletus;',
-     'if (PDF) return oletus;', 'KIRJA'),
-    ('P10: PDF-linkki näkyy ennen jouluaattoa',
-     'kirja.js',
-     'return !!(kaikkiAuki && !sovelluksena && leima);',
-     'return !!(!sovelluksena && leima);', 'KIRJA'),
+     'if (KOE) return oletus;',
+     '', 'KIRJA'),
+    # Marko 23.12.2026: luukku on aukeama, ja tehtävän voi tehdä kirjassa.
+    ('KIRJA: tehtävä jää auki sivua vaihdettaessa', 'kirja.js',
+     '    if (i !== nyt) { suljeTehtava(); lopetaAani(); }\n',
+     '    if (i !== nyt) lopetaAani();\n', 'KIRJA'),
+    ('KIRJA: kuva ei ole tekstin vieressä', 'kirja.html',
+     '.aukeama{display:grid;', '.aukeama{', 'KIRJA'),
+    ('KIRJA: kuva ei pysy näkyvissä', 'kirja.html',
+     '.aukeama__kuvat{position:sticky;top:16px;', '.aukeama__kuvat{', 'KIRJA'),
+    ('KIRJA: kuva ei mahdu ruutuun', 'kirja.html',
+     'width:min(100%, calc((var(--kuvakorkeus) - 46px) / 3))}', 'width:100%}', 'KIRJA'),
+    ('KIRJA: kuvapalsta ei seuraa ruudun korkeutta', 'kirja.html',
+     '--vasen:min(48%, calc(var(--kuvakorkeus) * 2 / 3 + 44px));', '--vasen:60%;', 'KIRJA'),
+    ('KIRJA: selausnapit karkaavat aukeaman alle', 'kirja.html',
+     '.kirja__selaus{position:sticky;bottom:0;', '.kirja__selaus{', 'KIRJA'),
+    ('KIRJA: tehtävät puuttuvat sivulta', 'kirja.html',
+     '<script src="tehtavat.js', '<script data-x="tehtavat.js', 'KIRJA'),
+    ('KIRJA: palaa tarinaan ei sulje tehtävää', 'kirja.js',
+     "    a.kohta.lastChild.remove();\n", '', 'KIRJA'),
+    ('KIRJA: kertoja puhuu tehtävän päällä', 'kirja.js',
+     "kuunteli: soitossa === l.paiva };\n    lopetaAani();\n", "kuunteli: soitossa === l.paiva };\n", 'KIRJA'),
+    ('KIRJA: kertoja ei jatka tehtävän jälkeen', 'kirja.js',
+     '      if (oma.kuunteli) soitaLuukku(l, i + 1);\n', '', 'KIRJA'),
+    ('KIRJA: kertoja aloittaa luukun alusta tehtävän jälkeen', 'kirja.js',
+     '    var alku = osa ? a.alut[osa] : 0;', '    var alku = 0;', 'KIRJA'),
+    ('KIRJA: nuoli kääntää sivun kesken tehtävän', 'kirja.js',
+     "    if (ev.defaultPrevented || (ev.target.closest && ev.target.closest('.kirjavuoro .vuoro'))) return;\n", '', 'KIRJA'),
+    ('KIRJA: toive ei päivity tarinaan', 'kirja.js',
+     'lapsi.toive = arvot.slice(); paivitaTekstit(); },', 'lapsi.toive = arvot.slice(); },', 'KIRJA'),
+    ('KIRJA: toive tallentuu laitteelle', 'kirja.js',
+     'lapsi.toive = arvot.slice(); paivitaTekstit(); },',
+     "lapsi.toive = arvot.slice(); localStorage.setItem(J.AVAIN + '-toivepizza', '[]'); paivitaTekstit(); },", 'KIRJA'),
+    ('KIRJA: tehtäväpaneeli tulostuu paperille', 'kirja.html',
+     '    .kirjavuoro > .vuoro{display:none !important}\n', '', 'KIRJA'),
+    ('KIRJA: tehty tehtävä ei tiivisty', 'kirja.js',
+     '      J.tiivistaVuoro(kaari, kuittausTeksti, kuvaus);\n', '', 'KIRJA'),
     ('P10: selaus jättää edellisen sivun näkyviin',
      'kirja.js',
      "    sivut[nyt].classList.remove('kirjasivu--nyt');\n",
@@ -3902,7 +3933,7 @@ MUTAATIOT = [
     # Tiivistys pyyhki paneelin, ja hahmon vastaus lapsen omaan valintaan
     # katosi sen mukana — luukun 2 pedagoginen ydin (mitattu 29.11.2026).
     ('hahmon repliikki katoaa tiivistykseen',
-     'kalenteri.js',
+     'jaettu.js',
      "  var repliikki = kaari.querySelector('.palaute--iloinen');",
      "  var repliikki = kaari.querySelector('.ei-mitaan');"),
 
@@ -4332,7 +4363,7 @@ MUTAATIOT = [
      'koe=1&ruudut=1'),
 
     ('P77: kuittauslause tulee tuotoksen ylle',
-     'kalenteri.js',
+     'jaettu.js',
      '    kaari.insertBefore(laatikko, merkki);',
      '    kaari.appendChild(laatikko);',
      'koe=1&ruudut=1'),
@@ -5013,7 +5044,7 @@ def varityssivu_tuomio(dom, odotus=24):
 # 📐 21.12.2026 itsetesti ajoi 440 vaitetta. Raja on alempana, jotta
 # luukkujen 22–24 korjaus ei kaada koetta, mutta niin korkealla, etta
 # kesken kaatunut kavely (kymmenia vaitteita) ei mene lapi vihreana.
-KIRJA_VAITTEET_MIN = 400
+KIRJA_VAITTEET_MIN = 500
 
 
 def tekijat_kappaleet(html, kirja=False):
@@ -5064,54 +5095,9 @@ def tekijat_itsetesti():
     return virheet
 
 
-def kirjapdf_tuomio(olemassa, html_leima, pdf_leima, lahde, nyt_leima, aatto):
-    """Kuvakirjan PDF (P10). → (virheet, huomiot).
-
-    ⚠️ VANHA PDF ON VIRHE VASTA AATTONA. Linkki nakyy vasta, kun luukku 24
-    on auennut, joten sita ennen vanha PDF ei nay kenellekaan — ja
-    luukkujen 22–24 teksti viela muuttuu. Jos jokainen tekstikorjaus
-    vaatisi 17 Mt:n uuden PDF:n repoon, git-historia kasvaisi turhaan."""
-    if not olemassa:
-        if html_leima:
-            return (['kirja.html lupaa PDF:n (data-leima %s), mutta tiedostoa ei ole'
-                     % html_leima], [])
-        return ([], ['kuvakirjan PDF:ää ei ole vielä tehty — aja python3 '
-                     'tyokalut/kirjapdf.py, kun luukkujen 22–24 teksti on lukittu'])
-    virheet, huomiot = [], []
-    if html_leima != pdf_leima:
-        virheet.append('kirja.html:n data-leima %r ei ole PDF:n tiiviste %s — aja '
-                       'python3 tyokalut/kirjapdf.py' % (html_leima, pdf_leima))
-    if not lahde or lahde.get('lahde') != nyt_leima:
-        (virheet if aatto else huomiot).append(
-            'kuvakirjan PDF kertoo vanhaa tarinaa tai kuvia (lahde %s, nyt %s) — aja '
-            'python3 tyokalut/kirjapdf.py' % ((lahde or {}).get('lahde'), nyt_leima))
-    return virheet, huomiot
-
-
-def kirjapdf_itsetesti():
-    tuore = {'lahde': 'aaa'}
-    tapaukset = [
-        ('ei PDF:aa, ei leimaa', (False, '', None, None, 'aaa', False), (0, 1)),
-        ('ei PDF:aa, leima on', (False, 'x1', None, None, 'aaa', True), (1, 0)),
-        ('kunnossa', (True, 'x1', 'x1', tuore, 'aaa', True), (0, 0)),
-        ('leima eri', (True, 'x0', 'x1', tuore, 'aaa', False), (1, 0)),
-        ('vanha ennen aattoa', (True, 'x1', 'x1', tuore, 'bbb', False), (0, 1)),
-        ('vanha aattona', (True, 'x1', 'x1', tuore, 'bbb', True), (1, 0)),
-        ('lahde puuttuu aattona', (True, 'x1', 'x1', None, 'aaa', True), (1, 0)),
-    ]
-    virheet = []
-    for nimi, arg, odotus in tapaukset:
-        v, h = kirjapdf_tuomio(*arg)
-        if (len(v), len(h)) != odotus:
-            virheet.append('kirjapdf_itsetesti: «%s» antoi %d virhettä ja %d huomiota, '
-                           'odotus %d ja %d' % (nimi, len(v), len(h), odotus[0], odotus[1]))
-    return virheet
-
-
 def kirja_osa():
-    """Kuvakirja (P10): itsetesti selaimessa, Tekijat, PDF:n tuoreus ja
-    selaimen oma tuloste. → virheet; huomiot tulostetaan 🟡-riveina."""
-    import kirjapdf
+    """Kuvakirja (P10): itsetesti selaimessa, Tekijat ja selaimen oma
+    tuloste. → virheet."""
     virheet = []
     kansio, kohde = hiekka()
     try:
@@ -5152,7 +5138,9 @@ def kirja_osa():
             with open(ulos, 'rb') as f:
                 raaka = f.read()
             sivuja = len(re.findall(rb'/Type\s*/Page[^s]', raaka))
-            luukkuja = len(kirjapdf.tarina(kohde)['luukut'])
+            with open(os.path.join(kohde, 'tarina.js'), encoding='utf-8') as f:
+                _t = f.read()
+            luukkuja = len(json.loads(_t[_t.index('{'):_t.rindex('}') + 1])['luukut'])
             if sivuja < luukkuja + 2:
                 virheet.append('kuvakirjan tuloste on %d sivua, odotus vähintään %d '
                                '(kansi, luukut, Tekijät)' % (sivuja, luukkuja + 2))
@@ -5177,17 +5165,6 @@ def kirja_osa():
         kirja_html = f.read()
     virheet.extend(tekijat_itsetesti())
     virheet.extend(tekijat_tuomio(index_html, kirja_html))
-    virheet.extend(kirjapdf_itsetesti())
-    lahde = None
-    if os.path.exists(kirjapdf.LAHDE):
-        with open(kirjapdf.LAHDE, encoding='utf-8') as f:
-            lahde = json.load(f)
-    v, huomiot = kirjapdf_tuomio(
-        os.path.exists(kirjapdf.PDF), kirjapdf.html_leima(), kirjapdf.pdf_leima(),
-        lahde, kirjapdf.lahdeleima(), datetime.date.today() >= datetime.date(2026, 12, 24))
-    virheet.extend(v)
-    for h in huomiot:
-        print('   🟡 ' + h)
     return virheet
 
 

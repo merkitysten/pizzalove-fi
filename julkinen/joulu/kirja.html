@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <title>Joulupizzan salaisuus — kuvakirja — Pizza Love</title>
-<meta name="description" content="Pizza Love -joulukalenterin tarina kuvakirjana: luukku kerrallaan, kuvineen. Kirjassa ovat jo auenneet luukut, ja sen voi myös tulostaa.">
+<meta name="description" content="Pizza Love -joulukalenterin tarina kuvakirjana: kuvat, tehtävät ja ääni. Kirjassa ovat jo auenneet luukut.">
 <meta name="theme-color" content="#1a1030">
 <link rel="apple-touch-icon" href="kuvat/kuvake-180.png?v=20261201b">
 <link rel="icon" type="image/png" sizes="512x512" href="kuvat/kuvake-512.png?v=20261201b">
@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="kalenteri.css?v=2026122302">
 <!-- «Lue tarina» -kuvakirja (P10, Marko 21.12.2026: «se kuvakirja saisi
      olla ihan omansa selattava kirja, jonka voisi myös halutessaan
-     tulostaa. Lisäksi tulostettava pdf, jossa värityskuvat olisi kiva
-     lisä.»).
-     ⚠️ OMA SIVU, EI KALENTERIN TILA. Kirja ei kayta kalenterin luukkua,
-     tehtavia eika ruututilaa: se lukee saman `tarina.js`:n ja nayttaa sen
+     tulostaa.»). Marko 23.12.2026: luukku on aukeama, jossa kuva on
+     tekstin vieressä, ja tehtävän voi tehdä kirjassa.
+     ⚠️ OMA SIVU, EI KALENTERIN TILA. Kirja ei kayta kalenterin luukkua
+     eika ruututilaa: se lukee saman `tarina.js`:n ja nayttaa sen
      kirjana. Kalenterin saannot, joita kirja tarvitsee (paikkamerkit,
      avautuneet luukut, kuittauksen merkki), ovat `jaettu.js`:ssa. -->
 <style>
@@ -70,16 +70,43 @@
   .kirja__selaus{display:flex;align-items:center;justify-content:space-between;
     gap:10px;margin-top:16px}
   .kirja__selaus .nappi{min-width:120px}
+  .aukeama + .aukeama{margin-top:22px}
+  .aukeama__kuvat--kaksi .kirjasivu__jalkeen + .kirjasivu__jalkeen{margin-top:14px}
+  .kirjavuoro{margin:16px 0 18px}
+  .kirjavuoro .vuoro{margin-top:0;margin-bottom:0}
+  .kirjavuoro__nappi{margin-top:12px}
+  .kirjavuoro .vuoro__apu .kirjavuoro__nappi{margin-top:0}
+
+  /* AUKEAMA (Marko 23.12.2026: «kuva toisella sivulla ja sitten teksti
+     vieressä»). Kuva pysyy paikallaan, kun tekstiä lukee alaspäin.
+     --kuvakorkeus: ruutu ilman selausriviä, joka on aina näkyvissä. */
+  @media screen and (min-width:760px){
+    .kirja{--kuvakorkeus:calc(100vh - 128px);max-width:1180px;padding-bottom:0}
+    .kirjasivu--kansi,.kirjasivu--tekijat{max-width:660px;margin:0 auto}
+    .kirjasivu--luukku{padding:0;
+      /* Kirjan selkä: varjo sivujen välissä, samassa kohdassa kuin palstaraja. */
+      --vasen:min(48%, calc(var(--kuvakorkeus) * 2 / 3 + 44px));
+      background:linear-gradient(90deg,transparent calc(var(--vasen) - 26px),
+        rgba(90,60,30,.16) var(--vasen),transparent calc(var(--vasen) + 26px)) #fffdf8}
+    .aukeama{display:grid;grid-template-columns:var(--vasen) minmax(0,1fr);align-items:start}
+    .aukeama + .aukeama{margin-top:0}
+    .aukeama__kuvat{position:sticky;top:16px;padding:16px 22px 16px 20px}
+    .aukeama__kuvat .kirjasivu__kuvakaari{margin:0 auto}   /* palsta rajaa korkeuden */
+    .aukeama__kuvat--kaksi .kirjasivu__kuvakaari{
+      width:min(100%, calc((var(--kuvakorkeus) - 46px) / 3))}
+    .aukeama__teksti{padding:20px 30px 26px 34px;max-width:660px}
+    .kirjasivu__otsikko{margin-top:0}
+    .kirja__selaus{position:sticky;bottom:0;z-index:5;margin:0;border-radius:0 0 18px 18px;
+      padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));background:#1a1030}
+    .kirjasivu--luukku{border-radius:18px 18px 0 0}
+  }
   .kirja__sivunro{flex:1;text-align:center;color:#eadcc4;font-size:14px;font-weight:700}
-  /* PDF-ajo (`?pdf=1`): kaikki sivut perakkain, ei selainta. */
-  .kirja--pdf .kirjasivu{display:block}
-  .kirja--pdf .kirja__paluu,.kirja--pdf .kirja__selaus{display:none}
 
   /* ⚠️ TULOSTE ON ERI KIRJA KUIN RUUTU. Ruudulla nakyy yksi sivu kerrallaan;
      paperille tulevat KAIKKI sivut, jokainen luukku omalta sivultaan.
      Napit, selaus ja paluulinkki eivat kuulu paperille.
      Vartija: kirjan itsetesti lukee nama saannot selaimen tyylipuusta, ja
-     joulukoe tulostaa PDF-kirjan ja laskee sen sivut ja kuvat. */
+     joulukoe tulostaa kirjan ja laskee sen sivut ja kuvat. */
   @media print{
     @page{size:A4 portrait;margin:15mm 17mm}
     /* ⚠️ `min-height:0`: kalenteri.css antaa bodylle `min-height:100vh`,
@@ -94,7 +121,7 @@
     body{background-image:none !important}
     .kirja{max-width:none;padding:0}
     .kirja__paluu,.kirja__selaus,.kirja__toiminnot,.kirjasivu__kuuntele,
-    #aloita{display:none !important}
+    .kirjavuoro__nappi,#aloita{display:none !important}
     .kirjasivu{display:block !important;break-before:page;
       box-shadow:none;border-radius:0;padding:0;background:#fff}
     .kirjasivu:first-of-type{break-before:auto}
@@ -105,7 +132,11 @@
     .tarina{font-size:12pt;line-height:1.5}
     .koukku p,.koukku em{font-size:12pt;line-height:1.6}
     .tarina p,.koukku p{orphans:3;widows:3}
-    .kirjasivu__kuvakaari,.vuoro--tehty{break-inside:avoid}
+    /* Paperilla on tarinan oma jatko, ei tehtävän paneelia. */
+    .kirjavuoro > .vuoro{display:none !important}
+    .kirjavuoro__lepo{display:block !important}
+    /* `.koukku`: muuten sivulle jäi yksin «Avaa huominen luukku.» (luukut 2, 5, 20). */
+    .kirjasivu__kuvakaari,.vuoro--tehty,.koukku{break-inside:avoid}
     .kirjasivu__otsikko{break-after:avoid}
   }
 </style>
@@ -128,11 +159,6 @@
       <button type="button" class="nappi nappi--keskella" id="aloita" hidden>Aloita lukeminen</button>
       <div class="kirja__toiminnot" id="toiminnot" hidden>
         <button type="button" class="nappi nappi--kevyt" id="tulosta">Tulosta kirja</button>
-        <!-- ⚠️ `data-leima` KIRJOITTAA tyokalut/kirjapdf.py (PDF:n tiiviste).
-             Tyhjä = PDF:ää ei ole vielä tehty, eikä linkkiä näytetä. -->
-        <a class="nappi nappi--kevyt" id="pdf" hidden data-leima=""
-           href="kirja/joulupizzan-salaisuus.pdf" target="_blank"
-           rel="noopener">Lataa koko kirja PDF:nä värityskuvineen</a>
       </div>
     </section>
     <!-- ⚠️ SAMA TEKSTI KUIN KALENTERIN TEKIJÄT-LAATIKOSSA (index.html, P22).
@@ -169,7 +195,9 @@
 <script src="aani.js?v=2026122301"></script>
 <!-- tarina.js on GENEROITU (tyokalut/tarina.py). Älä muokkaa sitä käsin. -->
 <script src="tarina.js?v=2026122302"></script>
-<script src="jaettu.js?v=2026122103"></script>
-<script src="kirja.js?v=2026122301"></script>
+<!-- Samat tehtävät kuin kalenterissa. -->
+<script src="tehtavat.js?v=2026122303"></script>
+<script src="jaettu.js?v=2026122303"></script>
+<script src="kirja.js?v=2026122303"></script>
 </body>
 </html>
