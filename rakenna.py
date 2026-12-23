@@ -82,6 +82,18 @@ def suunta(lang):
     return suunta_tiedoista(KONEKIELET.get(lang))
 
 
+def lisaa_loppuneet_kortit(d):
+    """Pizza Loveen kohta «Jos täytekortit loppuvat» (Marko 23.12.2026: «ne käytetyt
+    kortit sekoitetaan uudeksi nostopakaksi»). Sama kohta on jo käännetty Pizza Basson
+    sääntöihin, joten se kopioidaan sieltä. ⚠️ Tehdään tässä eikä JSONissa: julkaisu
+    kirjoittaa haaran `konekaannokset` tiedostot main-haaran tiedostojen päälle.
+    Uusissa käännöksissä kohta on jo mukana (11 väliotsikkoa), koska se on lähteessä."""
+    m = d['korttipeli']['muodot']
+    osat = [re.split(r'(?=<h3>)', x['html']) for x in m]
+    if [len(o) - 1 for o in osat] == [8, 7, 10]:
+        m[2]['html'] = ''.join(osat[2][:6] + [osat[1][5]] + osat[2][6:])
+
+
 def lue_konekaannokset():
     out = {}
     if os.path.isdir(KONEKAANNOS):
@@ -90,6 +102,7 @@ def lue_konekaannokset():
                 with open(os.path.join(KONEKAANNOS, nimi), encoding='utf-8') as f:
                     d = json.load(f)
                 if d.get('konekaannos') and d['kieli'] not in KIELET:
+                    lisaa_loppuneet_kortit(d)
                     out[d['kieli']] = d
     return out
 # Korttipelin sivun nimi kielen mukaan (Marko 15.11.2026: «voisko se olla vain
@@ -2450,6 +2463,25 @@ def konekieli_sivu(k, d, kaikki):
     return h.replace('<main id="sisalto">', '<main id="sisalto">\n' + ilmoitus, 1)
 
 
+# «Jos pizzakortit loppuvat, sekoita valmistetut pizzakortit uudeksi pakaksi.»
+# (Marko 23.12.2026) — konekäännetyille lautapelisivuille. Lautapelin käännös tulee
+# lautasaannot-en.jsonista, jossa kohtaa ei ole, joten lause on tässä. ⚠️ Konekäännös,
+# ei tarkastettu; sanat samat kuin kielen omassa käännöksessä. Kieli, jota ei ole
+# listalla, jää ilman lausetta.
+KONE_PIZZAKORTIT_LOPPU = {
+    'ar': 'إذا نفدت بطاقات البيتزا، اخلط بطاقات البيتزا المحضّرة لتصنع رزمة جديدة.',
+    'et': 'Kui pitsakaardid saavad otsa, sega valmistatud pitsade kaardid uueks pakiks.',
+    'hi': 'अगर पिज़्ज़ा कार्ड ख़त्म हो जाएँ, तो बन चुके पिज़्ज़ा के कार्ड फेंटकर नई गड्डी बनाएँ।',
+    'ja': 'ピザカードがなくなったら、作り終えたピザカードをシャッフルして新しい山札にします。',
+    'ko': '피자 카드가 다 떨어지면 이미 만든 피자 카드를 섞어 새 더미를 만드세요.',
+    'pl': 'Gdy skończą się karty pizzy, potasuj karty zrobionych pizz i utwórz z nich nową talię.',
+    'ru': 'Если карты пицц закончились, перемешайте карты приготовленных пицц в новую колоду.',
+    'se': 'Jos pizzakoarttat nohket, seagut ráhkaduvvon pizzaid koarttaid ođđa báhkkan.',
+    'tr': 'Pizza kartları biterse, yapılan pizzaların kartlarını karıştırıp yeni bir deste yap.',
+    'vi': 'Nếu hết thẻ pizza, xáo các thẻ pizza đã làm thành chồng thẻ mới.',
+}
+
+
 def kone_lauta_teksti(d):
     """Konekaannetyn kielen lautapelisivun tekstit PAINETUISTA saannoista.
 
@@ -2489,6 +2521,9 @@ def kone_lauta_teksti(d):
                      'html': '<ul class="lista">%s</ul>'
                              % ''.join('<li>%s</li>' % e(x) for x in v['kohdat'])}
                     for nimi, v in zip(S['vaiheet'], G['vaiheet'])]
+    loppu = KONE_PIZZAKORTIT_LOPPU.get(d['kieli'])
+    if loppu:
+        t['vaiheet'][1]['html'] += '<p>%s</p>' % e(loppu)
     t['muodot'] = [
         {'nimi': S['h1'], 'kuvaus': ' · '.join(S['tiedot']),
          'html': '<p>%s</p>' % e(S['perusmuoto'])},
