@@ -1,0 +1,474 @@
+{
+  "lahde": "Koottu 23.12.2026 PAINETUISTA ruotsinkielisista ohjeista (peruspeli s. 9-15, Nalkaiset apinat s. 7-11, Salatut pizzat s. 9-15), lukitusta pikaohjeesta (guide) ja sivuston teksteista (sv.json, apinakortit-sv.json). Tiivistys, saantotarkennukset (23.12.2026) ja vaaka-kentat kaannetty suomesta (lautasaannot-fi.json). Painovirheet korjattu. ODOTTAA MARKON TARKASTUSTA: ei PDF:ia eika sivua ennen sita. Natiivitarkistus puuttuu.",
+  "title": "Pizza Love® brädspel – regler",
+  "h1": "Pizza Love® brädspel",
+  "alaotsikko": "Rykande roligt familjespel – om kärlek till pizza",
+  "ingressi": "Tillaga pizzalådornas favoritpizzor och bli den första att samla 10 olika bitar. Så vinner du!",
+  "tiedot": [
+    "2–4 spelare",
+    "6+",
+    "3 sätt att spela",
+    "10–20 min eller mer"
+  ],
+  "iskulause": "VARJE PIZZA RÄKNAS",
+  "osoite": "https://pizzalove.fi/sv/bradspel.html",
+  "qr_teksti": "Regler och<br>videor online",
+  "videot": "Mer information och videor på",
+  "oikeudet": "Pizza Love® och Merkitysten® är registrerade varumärken som tillhör Merkitysten Oy. Alla rättigheter förbehålls.",
+  "tarina_otsikko": "Spelets berättelse",
+  "tarina": "Pizzalådorna har genom tiderna haft ett hjärtskärande problem: de älskar pizza, men kan inte laga den själva! De smarta aporna hörde talas om problemet, och eftersom de också älskar pizza – på sitt eget sätt – föreslog de en enkel lösning: en pizzafabrik där en sugmaskin transporterar fyllningarna när man pumpar bälgar. På ett litet villkor: att lådorna delar pizzornas ångande saftiga bitar med aporna. Avtalet ingicks, och så byggde aporna en pizzafabrik där varje pizza räknas. Men se upp: inget tar bort de bitar du redan förtjänat från din box snabbare än din egen kurrande mage…",
+  "osat_otsikko": "Spelets delar",
+  "sisalto": "Spelbräde · 10 fyllningar (55 brickor) · 10 vikter · Merkitysten®-tärning · 42 pizzakort · 33 apakort · 4 boxar · instruktioner · klistermärken",
+  "osat": [
+    {
+      "otsikko": "Boxar och bitar",
+      "kuva": "boite-pleine",
+      "html": "I början av spelet har varje spelare en tom box där hen samlar bitar. Bitarna samlas genom att man tillagar pizzor."
+    },
+    {
+      "otsikko": "Fyllningar",
+      "kuva": "tours",
+      "html": "Spelet innehåller 55 färgglada fyllningsbrickor som utgör spelets 10 olika fyllningar. Fyllningar med samma färg hanteras alltid tillsammans, <b>och deras antal utgör värdet för fyllningen.</b> Du kan alltså inte ta bara en brun svampbricka, utan alla svampbrickor flyttas samtidigt."
+    },
+    {
+      "otsikko": "Lager och linje",
+      "kuva": null,
+      "html": "Fyllningarna finns alltid på sin egen plats, antingen i lagret eller på linjen. Pizzor kan endast tillagas med fyllningar som finns på linjen. Siffrorna syns på fyllningens plats i lagret samt på boxens bitar."
+    },
+    {
+      "otsikko": "Pizzakort",
+      "kuva": null,
+      "html": "Spelet innehåller 42 olika pizzakort. Pizzorna har en, två, tre eller fyra fyllningar. Varje enskild pizza har ett värde mellan 1 och 10."
+    },
+    {
+      "otsikko": "Apakort",
+      "kuva": null,
+      "html": "Apakorten ger spelet slumpmässighet, berättelser och rykande känslor, och korten utvecklar spelarnas matematiska tänkande. Ett apakort lyfts i slutet av spelturen om spelaren har lyckats tillaga en eller flera pizzor under sin speltur."
+    },
+    {
+      "otsikko": "Apavåg och vikter",
+      "kuva": null,
+      "html": "Apavågen i mitten av spelbrädet och 10 vita viktbrickor hjälper till att flytta fyllningarna mellan lagret och linjen. <b>De behöver inte användas.</b>"
+    }
+  ],
+  "taytteet_otsikko": "10 fyllningar och deras värden",
+  "taytteet": [
+    "oliv",
+    "tomat",
+    "ananas",
+    "blåmögelost",
+    "räka",
+    "aubergine",
+    "ruccola",
+    "champinjon",
+    "skinka",
+    "fisk"
+  ],
+  "leima_torni": "TORN<br>=<br>TAL",
+  "leima_lapsille": "FÖR BARN",
+  "ennen_otsikko": "Före första spelet",
+  "ennen": [
+    "Sätt ett fyllningsklistermärke på den översta brickan i varje torn. De andra brickorna behöver inte få klistermärken genast.",
+    "Montera boxarna: fäst de runda klistermärkena på de markerade platserna i boxens hörn och tryck ihop delarna ordentligt.",
+    "Senare, om ni vill: resten av fyllningsklistermärkena, klistermärkena 1–10 på de vita vikterna och det vita klistermärket på den extra brickan."
+  ],
+  "ennen_video": "Videorna visar hur man gör (QR-koden ovan).",
+  "valmistelut_otsikko": "Förbered spelet",
+  "valmistelut": [
+    "Stapla brickorna i varje färg till torn på sina platser i lagret.",
+    "Varje spelare tar en box och tömmer den. Lägg alla bitar i en hög där de är lätta att nå.",
+    "Blanda pizzakorten och lägg 4 på spelbrädet med pizzasidan uppåt. Resten av korten läggs i en kortlek på bordet.",
+    "Blanda apakorten och lägg dem i en kortlek på bordet."
+  ],
+  "vuoro_otsikko": "Spelturen",
+  "vuoro": "Den spelare som senast åt pizza börjar genom att kasta tärningen. Gör steg 1–3 i ordning under din speltur, varefter turen byts. Turen går medurs.",
+  "vaiheet": [
+    "Kasta tärningen och flytta brickorna",
+    "Tillaga pizza",
+    "Lyfta ett apakort"
+  ],
+  "perusmuoto": "Det här är grundspelets regler. Hungriga apor och Hemliga pizzor ändrar bara några få regler (sidan 4).",
+  "siirto_otsikko": "1. Kasta tärningen och flytta brickorna",
+  "siirto": "Kasta tärningen. <b>Tärningen bestämmer hur mycket värdet på fyllningarna på linjen ökar under flytten.</b> Fyllningar flyttas mellan lagret och linjen, alltid ett helt torn i taget, och flytten kan göras på tre olika sätt. I exemplen har tärningen gett talet tre.",
+  "tavat": [
+    {
+      "kirjain": "A",
+      "otsikko": "Basflytt – ”lika med”",
+      "html": "Lägg en fyllning som motsvarar tärningens värde på linjen.",
+      "kuvat": [
+        "deplacement-a"
+      ],
+      "kuvateksti": [
+        "Ananas (3) till linjen: 3 = 3."
+      ]
+    },
+    {
+      "kirjain": "B",
+      "otsikko": "Summaflytt – ”lägg till små fyllningar”",
+      "html": "Hämta fyllningar med lägre tal än tärningens värde från lagret tills det finns rätt antal fyllningar på den högra cymbalen.",
+      "kuvat": [
+        "deplacement-b"
+      ],
+      "kuvateksti": [
+        "Oliv (1) och tomat (2) till linjen: 3 = 1 + 2."
+      ]
+    },
+    {
+      "kirjain": "C",
+      "otsikko": "Skillnadsflytt – ”minska fyllningar”",
+      "html": "Hämta en fyllning med större tal än tärningens värde från lagret och ta bort en fyllning som är lika stor som skillnaden från linjen.",
+      "kuvat": [
+        "deplacement-c1",
+        "deplacement-c2",
+        "deplacement-c3"
+      ],
+      "kuvateksti": [
+        "Räkan (5) är för mycket: 3 < 5.",
+        "Linjens tomat (2) ovanpå vikterna: 3 + 2 = 5.",
+        "Räkan till linjen, tomaten till lagret: 3 = 5 − 2."
+      ]
+    }
+  ],
+  "huomautukset_otsikko": "Kommentarer",
+  "huomautukset": [
+    "Basflytten (A) <b>kan inte kombineras</b> med andra sätt att flytta.",
+    "Vid skillnadsflytt (C) kan du bara ta bort <b>en</b> fyllning från linjen.",
+    "Summaflytt (B) och skillnadsflytt (C) kan kombineras. Exempel när tärningen visar 3: tomat (2) och ruccola (7) till linjen, aubergine (6) till lagret. 3 = (2 + 7) − 6"
+  ],
+  "vinkki_otsikko": "Tips",
+  "vinkki": "Genom att ta bort en fyllning med högt värde från linjen kan du hämta fler små fyllningar från lagret.",
+  "ei_siirtoa_otsikko": "Ingen flytt?",
+  "ei_siirtoa": "Om du inte hittar någon flytt får de andra hjälpa till. Hittar någon en flytt, görs den. Hittar ingen någon, slutar din speltur: utan flytt tillagas ingen pizza.",
+  "vaaka_otsikko": "Apavågen",
+  "vaaka": "Vågen visar flytten med vikter och torn. Den hjälper barnet att förstå flytten.",
+  "vaaka_valmistelu": "Före spelet: stapla vikterna i nummerordning (1, 2, 3…) till vänster om apavågen.",
+  "kirjaset": {
+    "singes": {
+      "title": "Hungriga apor – Pizza Love® brädspel – spelets regler",
+      "h1": "Hungriga apor",
+      "alaotsikko": "Pizza Love® brädspel · samarbetsspel",
+      "ingressi": "Spela tillsammans och fyll en gemensam box med 10 olika bitar: det är det enklaste sättet att börja spela Pizza Love!",
+      "tiedot": [
+        "1–4 spelare",
+        "från 4 år med en vuxen",
+        "samarbetsspel",
+        "ca 10 min"
+      ],
+      "tarina": "Pizzalådorna har genom tiderna haft ett hjärtskärande problem: de älskar pizza, men kan inte laga den själva! De smarta aporna hörde talas om problemet och föreslog en enkel lösning: en pizzafabrik där en sugmaskin transporterar fyllningarna när man pumpar bälgar. På ett litet villkor: att lådorna delar pizzornas ångande saftiga bitar med aporna. Er uppgift är att tillaga lådornas favoritpizzor och förtjäna bitar till er gemensamma box. Men att vänta hungrig är svårt: ni äter alla era bitar direkt när inga nya dyker upp i boxen. Blir era magar mätta eller förblir ni hungriga? Det beror på hur bra ni spelar…",
+      "osat": [
+        {
+          "otsikko": "En gemensam box",
+          "kuva": "boite-pleine",
+          "html": "Spelarna har en gemensam tom box i början av spelet, där de samlar bitar. Bitar samlas genom att tillaga pizzor. Spelet vinns genom att fylla boxen med 10 olika bitar."
+        },
+        {
+          "otsikko": "Fyllningar",
+          "kuva": "tours",
+          "html": "Spelet innehåller 55 färgglada fyllningsbrickor som utgör spelets 10 olika fyllningar. Fyllningar med samma färg hanteras alltid tillsammans, <b>och deras antal utgör värdet för fyllningen.</b> Du kan alltså inte ta bara en brun svampbricka, utan alla svampbrickor flyttas samtidigt."
+        },
+        {
+          "otsikko": "Lager och linje",
+          "kuva": null,
+          "html": "Fyllningarna finns alltid på sin egen plats, antingen i lagret eller på linjen. Pizzor kan endast tillagas med fyllningar som finns på linjen. Siffrorna syns på fyllningens plats i lagret samt på boxens bitar."
+        },
+        {
+          "otsikko": "Pizzakort",
+          "kuva": null,
+          "html": "Spelet använder 10 pizzakort med en fyllning. Pizzans värde är fyllningens värde: 1–10."
+        },
+        {
+          "otsikko": "Apakort",
+          "kuva": null,
+          "html": "Apakorten används inte i Hungriga apor."
+        },
+        {
+          "otsikko": "Apavåg och vikter",
+          "kuva": null,
+          "html": "Apavågen i mitten av spelbrädet och 10 vita viktbrickor hjälper till att flytta fyllningarna mellan lagret och linjen. <b>De behöver inte användas.</b>"
+        }
+      ],
+      "valmistelut": [
+        "Placera fyllningarna på sina egna platser i lagret på spelbrädet.",
+        "Spelarna tar en gemensam box och tömmer den på bitar. Placera bitarna på ett ställe där de är lätta att nå.",
+        "Hungriga apor spelas med pizzor med en fyllning. Sök upp de 10 pizzakorten med en fyllning och blanda dem. Lägg fyra på spelbrädet med pizzasidan uppåt; resten läggs i en kortlek.",
+        "Apakorten används inte."
+      ],
+      "vuoro": "Den spelare som senast åt pizza börjar genom att kasta tärningen. Spelarna turas om att kasta tärningen och försöker tillsammans tillaga pizzor. Efter det byts tärningskastaren. Turen går medurs.",
+      "vaiheet": [
+        "Kasta tärningen och flytta brickorna",
+        "Tillaga pizza"
+      ],
+      "perusmuoto": "",
+      "ei_siirtoa": "Om du inte hittar någon flytt får de andra hjälpa till. Hittar någon en flytt, görs den. Hittar ingen någon, slutar turen.",
+      "pizza_otsikko": "2. Tillaga pizza",
+      "pizza_vaiheet": [
+        "<b>Använd fyllningen</b>: lägg den på pizzan.",
+        "<b>Förtjäna biten</b>: lägg biten som motsvarar fyllningen i er gemensamma box.",
+        "<b>Returnera den använda fyllningen till lagret</b> omedelbart.",
+        "<b>Ta en ny pizza från kortleken</b>: den tillagade pizzan tas bort från spelet och en ny läggs upp i stället. Ni får tillaga den direkt om det finns en passande fyllning på linjen."
+      ],
+      "pizza_saannot": [
+        "Ni kan tillaga flera pizzor under turen om det finns tillräckligt med fyllningar på linjen.",
+        "Samma fyllning räcker bara till <b>en pizza</b>. En använd fyllning går tillbaka till lagret, och ni får använda den igen när den är tillbaka på linjen."
+      ],
+      "sydan_otsikko": "Fiskpizza (10)",
+      "sydan": "Fiskpizzans värde är 10: den ger en valfri extrabit. Du känner igen den på den här ikonen.",
+      "esimerkki": "På linjen finns skinka och oliv: ni kan tillaga skinkpizzan.",
+      "esimerkki_palat": [
+        [
+          9
+        ]
+      ],
+      "ei_pizzaa": "Spelet slutar när boxen är full eller om ni inte lyckas tillaga någon pizza under turen."
+    },
+    "secretes": {
+      "title": "Hemliga pizzor – Pizza Love® brädspel – spelets regler",
+      "h1": "Hemliga pizzor",
+      "alaotsikko": "Pizza Love® brädspel · spännande och strategiskt",
+      "ingressi": "Hemliga pizzor är ett spännande och strategiskt sätt att spela Pizza Love, eftersom de andra inte vet vilka pizzor du kommer att tillaga. Fyll din box först med 10 olika bitar, så vinner du!",
+      "tiedot": [
+        "2–4 spelare",
+        "8+",
+        "spännande och strategiskt",
+        "20 min eller mer"
+      ],
+      "osat": [
+        {
+          "otsikko": "Boxar och bitar",
+          "kuva": "boite-pleine",
+          "html": "I början av spelet har varje spelare en tom box där hen samlar bitar. Bitarna samlas genom att man tillagar pizzor. Den spelare som först fyller sin box med 10 olika bitar vinner."
+        },
+        {
+          "otsikko": "Fyllningar",
+          "kuva": "tours",
+          "html": "Spelet innehåller 55 färgglada fyllningsbrickor som utgör spelets 10 olika fyllningar. Fyllningar med samma färg hanteras alltid tillsammans, <b>och deras antal utgör värdet för fyllningen.</b> Du kan alltså inte ta bara en brun svampbricka, utan alla svampbrickor flyttas samtidigt."
+        },
+        {
+          "otsikko": "Lager och linje",
+          "kuva": null,
+          "html": "Fyllningarna finns alltid på sin egen plats, antingen i lagret eller på linjen. Pizzor kan endast tillagas med fyllningar som finns på linjen. Siffrorna syns på fyllningens plats i lagret samt på boxens bitar."
+        },
+        {
+          "otsikko": "Pizzakort",
+          "kuva": null,
+          "html": "Spelet innehåller 42 olika pizzakort. Pizzorna har en, två, tre eller fyra fyllningar. Varje enskild pizza har ett värde mellan 1 och 10. Dessutom har varje spelare två hemliga pizzor i handen."
+        },
+        {
+          "otsikko": "Apakort",
+          "kuva": null,
+          "html": "Apakorten ger spelet slumpmässighet, berättelser och rykande känslor, och korten utvecklar spelarnas matematiska tänkande. Ett apakort lyfts om du har tillagat minst en pizza i början av din tur."
+        },
+        {
+          "otsikko": "Apavåg och vikter",
+          "kuva": null,
+          "html": "Apavågen i mitten av spelbrädet och 10 vita viktbrickor hjälper till att flytta fyllningarna mellan lagret och linjen. <b>De behöver inte användas.</b>"
+        }
+      ],
+      "valmistelut": [
+        "Placera fyllningarna på sina egna platser i lagret på spelbrädet.",
+        "Varje spelare tar en egen box och tömmer den på bitar. Placera bitarna på ett ställe där de är lätta att nå.",
+        "Blanda alla pizzakort. Lägg fyra kort på spelbrädet med pizzasidan uppåt och dela ut två hemliga pizzor till varje spelare. Du får titta på dina egna hemliga pizzor, men det är inte bra att visa dem för de andra. Resten av korten läggs i en kortlek på bordet.",
+        "Blanda apakorten och lägg dem i en kortlek på bordet."
+      ],
+      "vuoro": "Den spelare som senast åt pizza börjar genom att kasta tärningen. Gör steg 1–3 i ordning under din speltur, varefter turen byts. Turen går medurs.",
+      "vaiheet": [
+        "Tillaga pizza",
+        "Lyfta ett apakort",
+        "Kasta tärningen och flytta brickorna"
+      ],
+      "perusmuoto": "I Hemliga pizzor tillagas pizzorna direkt i början av turen.",
+      "pizza_otsikko": "1. Tillaga pizza",
+      "pizza": "Tillaga pizzor i början av din tur med fyllningarna på linjen: pizzorna på spelbrädet eller dina egna hemliga pizzor.",
+      "pizza_vaiheet": [
+        "<b>Använd fyllningarna</b>: lägg de fyllningar som behövs på pizzorna.",
+        "<b>Förtjäna bitarna till boxen</b>: du förtjänar bitar som matchar fyllningarna på din pizza till din box. Om du redan har en eller flera av pizzans fyllningar i din box får du inte de bitarna.",
+        "<b>Returnera använda fyllningar till lagret</b> omedelbart.",
+        "<b>Ta en ny pizza från kortleken</b>: ta bort de tillagade pizzorna från spelet och ta nya i stället, till spelbrädet eller handen. Du får tillaga dem direkt om det finns passande fyllningar på linjen."
+      ],
+      "ei_pizzaa": "Om du inte tillagar någon pizza i början av din tur kastar du tärningen och flyttar fyllningar till linjen. Därefter går turen vidare till nästa spelare.",
+      "apina_otsikko": "2. Lyfta ett apakort",
+      "apina": "Om du lyckades tillaga minst en pizza lyfter du ett apakort och följer det. Efter att ha lyft ett apakort får du inte tillaga nya pizzor under samma tur. Korten förklaras på sidan 5.",
+      "siirto_otsikko": "3. Kasta tärningen och flytta brickorna",
+      "siirto": "Avsluta din tur med att kasta tärningen. <b>Linjens värde ökar med tärningens tal.</b> Flytta därför fyllningar mellan lagret och linjen, alltid ett helt torn i taget. Flytten kan göras på tre sätt. I exemplen visar tärningen 3.",
+      "kaikille": "Spelet kan förenklas genom att ta bort apakorten. Ni kan också hitta på egna regler.",
+      "kortit_ingressi": "Om du tillagade minst en pizza i början av din tur lyfter du ett apakort. Hitta kortets nummer och gör som det står.",
+      "kortit_yleista": "Ett kort som kan sparas tillhör den spelare som lyfte det."
+    }
+  },
+  "vaaka_vaiheet": [
+    "Tärningen bestämmer hur mycket linjens värde ökar.",
+    "Lämna det antal vikter som tärningen visar till vänster på apavågen. Lägg de återstående vikterna åt sidan tills din speltur är slut.",
+    "Skapa två lika höga torn genom att placera fyllningar på vågen (A, B eller C). På vänster sida läggs fyllningar endast vid skillnadsflytt (C).",
+    "Flytta fyllningarna till höger till linjen och fyllningarna till vänster till lagret.",
+    "Sätt tillbaka vikterna på sin plats."
+  ],
+  "pizza_otsikko": "2. Tillaga pizza",
+  "pizza": "Pizzorna tillagas alltid med fyllningar från linjen.",
+  "pizza_vaiheet": [
+    "<b>Använd fyllningarna</b>: lägg de fyllningar som behövs på pizzorna.",
+    "<b>Förtjäna bitarna till boxen</b>: du förtjänar bitar som matchar fyllningarna på din pizza till din box. Om du redan har en eller flera av pizzans fyllningar i din box får du inte de bitarna.",
+    "<b>Returnera använda fyllningar till lagret</b> omedelbart.",
+    "<b>Ta en ny pizza från kortleken</b>: den tillagade pizzan tas bort från spelet och en ny läggs upp i stället. Du får tillaga den direkt om det finns passande fyllningar på linjen."
+  ],
+  "pizza_saannot": [
+    "Du kan tillaga flera pizzor om det finns tillräckligt med fyllningar till alla på linjen.",
+    "Samma fyllning räcker bara till <b>en pizza</b>. En använd fyllning går tillbaka till lagret, och du får använda den igen när den är tillbaka på linjen."
+  ],
+  "esimerkki_otsikko": "Exempel",
+  "esimerkki": "I det här exemplet kan du tillaga två pizzor med fyllningarna på linjen: skinka och oliv-ananas-räka.",
+  "sydan_otsikko": "Hjärtpizza",
+  "sydan": "Det sammanlagda värdet för fyllningarna på en hjärtpizza är 10. När du tillagar en sådan pizza får du en valfri extrabit till din box! Du känner igen hjärtpizzor på den här ikonen:",
+  "ei_pizzaa": "Om du inte tillagar någon pizza under din speltur avslutas den och turen går vidare till nästa spelare. Då lyfts inget apakort.",
+  "apina_otsikko": "3. Lyfta ett apakort",
+  "apina": "Om du lyckades tillaga en eller flera pizzor lyfter du ett apakort i slutet av din speltur och följer anvisningarna. Korten och tillhörande instruktioner är numrerade: förklaringarna finns på sidan 5.",
+  "erityis_otsikko": "Specialsituationer på linjen",
+  "erityis": "Spänningen ökar när linjen är nästan full. Då riskerar du att orsaka svinn — eller i bästa fall ordnar du pizzaparty!",
+  "havikki_otsikko": "Svinn – fyllningar tas bort från linjen",
+  "havikki": "Det blir svinn om du kastar ett högre tal med tärningen än det totala värdet av de fyllningar som finns i lagret. Då läggs inga fyllningar alls till på linjen, utan fyllningar enligt det tal tärningen visar tas bort från linjen till lagret.",
+  "havikki_lista": [
+    "Fyllningarna tas bort med hjälp av flytt A, B och C.",
+    "Du förlorar de bitar från din box som motsvarar de fyllningar du tagit bort från linjen.",
+    "Om du inte har dessa bitar i din box förlorar du dem inte."
+  ],
+  "juhla_otsikko": "Pizzaparty – du får en ny speltur",
+  "juhla": "Om du fyller linjen med ditt eget kast ordnas ett pizzaparty! Den spelare som ordnade pizzapartyt, alltså kastade tärningen, får genast en ny speltur efter sin speltur.",
+  "valinnaiset_otsikko": "Valfria regler",
+  "kaikille_otsikko": "Pizza Love passar alla",
+  "kaikille": "Med pizzor med en eller två fyllningar passar Pizza Love att spela tillsammans med barn redan från 4–5 år. Du kan också förenkla spelet genom att ta bort apakorten. Spelmekaniken gör det också möjligt att utveckla egna regler.",
+  "hoyry_otsikko": "Extra rykande – byte av bitar",
+  "hoyry": "Lägg till taktik och snabbhet i spelet. I början av din tur, innan tärningen kastas, kan du byta ut bitar i din box mot bitar som du saknar: genom att räkna ihop bitarnas värden kan du byta bitar med samma sammanlagda värde mot varandra. Bitarna du ger bort läggs bredvid de andra bitarna. Använd extra rykande när ni har lärt er grundspelet.",
+  "hoyry_esimerkit": [
+    {
+      "lasku": "1 + 9 = 10",
+      "teksti": "Oliv och skinka mot fisk."
+    },
+    {
+      "lasku": "9 = 4 + 5",
+      "teksti": "Skinka mot blåmögelost och räka."
+    }
+  ],
+  "muodot_otsikko": "Två andra sätt att spela",
+  "muodot_ingressi": "Att kasta tärningen, flytta fyllningar och tillaga pizza fungerar som i grundspelet. Här är det som ändras.",
+  "apinat": {
+    "nimi": "Hungriga apor",
+    "kuvaus": "Samarbetsspel · från 4 år med en vuxen · ca 10 min · även som solospel",
+    "ingressi": "Det enklaste sättet att börja. Ni spelar tillsammans och fyller en gemensam box. Men hungriga apor har svårt att vänta: om inga nya bitar kommer äter de upp allt!",
+    "osat": [
+      {
+        "otsikko": "Förbered spelet",
+        "html": "<ul class=\"lista\"><li>En gemensam box för alla.</li><li>Ta de 10 pizzakorten med en fyllning, blanda och lägg 4 på spelbrädet. Resten är kortleken.</li><li>Apakorten används inte.</li></ul>"
+      },
+      {
+        "otsikko": "Turen",
+        "html": "<p>En spelare kastar tärningen och flyttar fyllningarna. Ni tillagar pizzorna tillsammans och lägger bitarna i den gemensamma boxen. Fiskpizzan (10) ger en valfri extrabit. Sedan går tärningen vidare till nästa spelare medurs.</p>"
+      },
+      {
+        "otsikko": "Spelets slut",
+        "html": "<p>Spelet slutar när boxen är full eller om ni inte tillagar någon pizza under turen. Räkna då bitarna i boxen:</p>"
+      }
+    ],
+    "pisteet": [
+      [
+        "1–3 bitar",
+        "AARGH! Tom mage."
+      ],
+      [
+        "4–6 bitar",
+        "Öö… Vad äter vi nu?"
+      ],
+      [
+        "7–9 bitar",
+        "Mums. Några bitar till hade suttit fint."
+      ],
+      [
+        "10 bitar",
+        "Det är klart – Apans favoritpizza!"
+      ]
+    ],
+    "huom": "Ibland går det inte att tillaga någon pizza efter första kastet. Då kan ni fortsätta: kasta tärningen igen och flytta nya fyllningar."
+  },
+  "salatut": {
+    "nimi": "Hemliga pizzor",
+    "kuvaus": "Spännande och strategiskt · 8+ · 20 min eller mer",
+    "ingressi": "Alla har två hemliga pizzor: ingen vet vilka pizzor du tänker tillaga. Den som först fyller sin box med 10 olika bitar vinner.",
+    "osat": [
+      {
+        "otsikko": "Förbered spelet",
+        "html": "<p>Blanda pizzakorten, lägg 4 på spelbrädet och dela ut 2 hemliga pizzor till varje spelare. Du får titta på dina egna, men det är inte bra att visa dem. Resten av korten är kortleken.</p>"
+      },
+      {
+        "otsikko": "Turen – i en annan ordning!",
+        "html": "<ol class=\"lista\"><li><b>Tillaga pizza</b> i början av turen med fyllningarna på linjen: en pizza på spelbrädet eller en av dina hemliga pizzor. Ersätt den tillagade pizzan med ett kort från kortleken, till spelbrädet eller handen.</li><li><b>Lyft ett apakort</b> om du tillagade minst en pizza. Efter apakortet tillagar du inga fler pizzor under samma tur.</li><li><b>Kasta tärningen och flytta brickorna.</b> Sedan går turen vidare till nästa spelare.</li></ol><p>Om du inte tillagar någon pizza i början av din tur kastar du tärningen och flyttar fyllningar, sedan går turen vidare till nästa spelare.</p>"
+      },
+      {
+        "otsikko": "Byta hemlig pizza",
+        "html": "<p>På din tur kan du byta en av dina hemliga pizzor. Det kostar en valfri bit från din box (gratis om din box är tom).</p><ol class=\"lista\"><li>Lägg pizzan du vill göra dig av med nederst i kortleken.</li><li>Dra de två översta korten från kortleken och välj ett av dem.</li><li>Lägg det andra nederst i kortleken.</li></ol>"
+      },
+      {
+        "otsikko": "Variant",
+        "html": "<p>Dela ut 7 hemliga pizzor till varje spelare. Den som först tillagar alla sina hemliga pizzor vinner.</p>"
+      }
+    ]
+  },
+  "kortit_otsikko": "Apakort 01–33",
+  "kortit_huom": "Hitta ditt kort med hjälp av numret.",
+  "kortit_verkossa": "Alla kort finns också online med animationer:",
+  "kortit_osoite": "https://pizzalove.fi/sv/apakort",
+  "guide": {
+    "lisez": "LÄS MIG",
+    "nimi": "STARTGUIDE",
+    "voitto_otsikko": "ATT VINNA SPELET",
+    "voitto": [
+      "Vinn genom att först samla <b>10 olika</b> bitar i din box (A).",
+      "Tillaga pizzor (B) och få motsvarande bitar i din box (C).",
+      "En hjärtpizza (D) ger dig en valfri extrabit."
+    ],
+    "valmistelut_otsikko": "SPELFÖRBEREDELSER",
+    "valmistelut": [
+      "Före första spelet: sätt ett klistermärke på den översta brickan i varje torn och montera boxarna (se instruktioner).",
+      "Stapla de färgglada fyllningstornen (E) på plats i lagret (F).",
+      "Blanda och lägg 4 pizzakort på spelbrädet (B). Lägg övriga pizzakort som kortlek på bordet.",
+      "Blanda och lägg apakorten (G) som kortlek på bordet.",
+      "Ge varje spelare en tom box (A)."
+    ],
+    "vaiheet": [
+      {
+        "otsikko": "1. KASTA TÄRNINGEN OCH FLYTTA BRICKORNA",
+        "kohdat": [
+          "Den som senast åt pizza börjar genom att kasta tärningen.",
+          "Tärningen avgör hur många brickor (E) som flyttas.",
+          "Brickor flyttas mellan lagret (F) och linjen (H).",
+          "Brickor med samma färg flyttas alltid som ett torn.",
+          "Flytten kan göras på tre olika sätt (se instruktioner).",
+          "Apavågens och vikternas (I) uppgift är att hjälpa barn att förstå flyttarna. <b>De behöver inte användas.</b>",
+          "Om du inte kan göra en flytt slutar din speltur."
+        ]
+      },
+      {
+        "otsikko": "2. TILLAGA PIZZA",
+        "kohdat": [
+          "Pizzan (B) tillagas med fyllningarna (E) på linjen (H).",
+          "Du kan tillaga flera pizzor per speltur.",
+          "Samma fyllning räcker bara till en pizza åt gången.",
+          "Returnera använda fyllningar till lagret (F).",
+          "Samla bitarna till din box (C).",
+          "Dra ett nytt pizzakort från kortleken till spelbrädet."
+        ]
+      },
+      {
+        "otsikko": "3. LYFTA ETT APAKORT",
+        "kohdat": [
+          "Om du tillagade minst en pizza (B), lyft ett apakort (G) i slutet av spelturen och följ det.",
+          "Turen går medurs."
+        ]
+      }
+    ]
+  },
+  "vaaka_peli_otsikko": "Lär dig spela!",
+  "vaaka_peli": "Skanna koden och spela på din telefon.",
+  "vaaka_peli_osoite": "https://pizzalove.fi/play/apinavaaka.html?kieli=sv&tila=harjoitus",
+  "linjasto_nimi": "Linje",
+  "vaaka_kuvateksti": "Summaflytt: 3 = 1 + 2",
+  "linjasto_teksti": "När en fyllning används flyttas hela tornet.",
+  "varasto_nimi": "Lager"
+}
