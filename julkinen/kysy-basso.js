@@ -125,31 +125,56 @@
     while (i < a.length && i < b.length && a[i] === b[i]) i++;
     return i;
   }
+  /* Osuuko kysyjän sana w hakusanaan s? Lyhyt hakusana (enintään 3 merkkiä)
+     vain sellaisenaan: «ero» ei saa osua sanaan «erotus». Pidemmissä saa
+     lyhyemmän sanan viimeinen merkki erota: «varasto» ei osu sanaan «varanappula». */
+  function osuu(w, s) {
+    if (w === s) return 3;
+    if (s.length <= 3) return 0;
+    if (w.indexOf(s) === 0) return 2.5;
+    return yhteinen(w, s) >= Math.max(4, Math.min(w.length, s.length) - 1) ? 2 : 0;
+  }
+  function onOhitettava(w) { return data.hakusanat.ohita.indexOf(w) >= 0; }
+  function onYleinen(w) { return data.hakusanat.yleiset.some(function (y) { return w.indexOf(y) === 0 && w.length <= y.length + 4; }); }
+  /* Jokainen kysyjän sana antaa pisteet kerran, parhaasta osumastaan. */
+  function sananPisteet(kys, w) {
+    var p = 0;
+    kys.sanat.forEach(function (s) { s = normaali(s); if (s.indexOf(' ') < 0) p = Math.max(p, osuu(w, s)); });
+    normaali(kys.k).split(' ').forEach(function (kw) {
+      if (kw.length >= 4 && !onOhitettava(kw) && w.length >= 4 && osuu(w, kw)) p = Math.max(p, 1.5);
+    });
+    return onYleinen(w) ? Math.min(p, 0.5) : p;
+  }
   function pisteet(kys, haku, sanat) {
     var p = 0;
-    kys.sanat.forEach(function (s) {
-      s = normaali(s);
-      if (s.indexOf(' ') >= 0) { if (haku.indexOf(s) >= 0) p += 3; return; }
-      sanat.forEach(function (w) {
-        if (w === s) p += 3;
-        else if (w.length >= 3 && yhteinen(w, s) >= Math.min(4, s.length)) p += 2;
-      });
-    });
-    normaali(kys.k).split(' ').forEach(function (kw) {
-      if (kw.length < 4) return;
-      sanat.forEach(function (w) { if (w.length >= 4 && kw.indexOf(w.slice(0, 5)) === 0) p += 1; });
-    });
-    if (kys.ryhma === sivunRyhma()) p += 0.5;
+    kys.sanat.forEach(function (s) { s = normaali(s); if (s.indexOf(' ') >= 0 && haku.indexOf(s) >= 0) p = Math.max(p, 4); });
+    sanat.forEach(function (w) { p += sananPisteet(kys, w); });
+    if (!p) return 0;
+    /* Kysyjän mainitsema peli ratkaisee; muuten avoinna oleva sivu. */
+    var peli = haku.indexOf('lautapel') >= 0 ? 'lauta' : /korttipel|pizza (party|basso|love)/.test(haku) ? 'kortti' : '';
+    peli = peli || sivunRyhma();
+    if (peli !== 'yleinen' && kys.ryhma !== 'yleinen' && kys.ryhma !== peli) p *= 0.6;
     return p;
   }
+  /* ⚠️ VÄÄRÄ VASTAUS ON PAHEMPI KUIN «EN LÖYDÄ» (Marko 23.12.2026: «Tee kaikki»).
+     Suora vastaus annetaan vain, kun voittaja on selvä EIKÄ kysymyksessä ole
+     sanaa, jota mikään vastaus ei tunne. Muuten näytetään ehdotukset.
+     Koe: python3 tyokalut/bassokoe.py */
   function hae(teksti) {
-    var h = normaali(teksti), sanat = h.split(' ');
-    return data.kysymykset
+    var h = normaali(teksti);
+    var sanat = h.split(' ').filter(function (w) { return w && !onOhitettava(w); });
+    var lista = data.kysymykset
       .map(function (k) { return { k: k, p: pisteet(k, h, sanat) }; })
       .filter(function (x) { return x.p >= 2; })
-      .sort(function (a, b) { return b.p - a.p; })
-      .filter(function (x, i, l) { return i === 0 || x.p * 2 > l[0].p; })   // selvä voittaja vastaa suoraan
+      .sort(function (a, b) { return b.p - a.p; });
+    var vieras = sanat.some(function (w) {
+      return w.length >= 4 && !onYleinen(w) && !data.kysymykset.some(function (k) {
+        return sananPisteet(k, w) || k.sanat.some(function (s) { return s.indexOf(' ') >= 0 && h.indexOf(s) >= 0 && s.indexOf(w.slice(0, 4)) >= 0; });
+      });
+    });
+    var osumat = lista.filter(function (x) { return x.p >= lista[0].p * 0.7; })
       .slice(0, 3).map(function (x) { return x.k; });
+    return { osumat: osumat, varma: osumat.length === 1 && !vieras };
   }
 
   function sivunRyhma() {
@@ -391,8 +416,8 @@
       if (!t) return;
       hakukentta.value = '';
       omaKupla(t);
-      var osumat = hae(t);
-      if (osumat.length === 1) { loki.lastChild.remove(); vastaa(osumat[0]); return; }
+      var tulos = hae(t), osumat = tulos.osumat;
+      if (tulos.varma) { loki.lastChild.remove(); vastaa(osumat[0]); return; }
       if (osumat.length) { sirut(data.osumat, osumat); }
       else {
         bassoSanoo(data.ei_osumaa + '<br><a href="' + (sivunRyhma() === 'kortti' ? 'korttipeli.html' : 'lautapeli.html') + '">' + data.lue_lisaa + '</a>');
