@@ -213,7 +213,19 @@ var JOULUJAETTU = (function () {
       + KUVAKKEET[nimi] + '</svg>';
   }
 
-  return { AVAIN: AVAIN, kuvake: kuvake, tiivistaVuoro: tiivistaVuoro, luettelo: luettelo, isoAlku: isoAlku, toive: toive,
+  /* Soittimen laskut: kelauskohta osuutena ja aika tekstinä. */
+  function soitinOsuus(leveys, x) {
+    if (!leveys || leveys <= 0) return 0;
+    var o = x / leveys;
+    return o < 0 ? 0 : (o > 1 ? 1 : o);
+  }
+  function kello(sek) {
+    if (!isFinite(sek) || sek < 0) sek = 0;
+    var m = Math.floor(sek / 60), s2 = Math.floor(sek % 60);
+    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  }
+
+  return { AVAIN: AVAIN, kuvake: kuvake, soitinOsuus: soitinOsuus, kello: kello, tiivistaVuoro: tiivistaVuoro, luettelo: luettelo, isoAlku: isoAlku, toive: toive,
            korvaa: korvaa, avautunut: avautunut, TYHJA_KUITTAUS: TYHJA_KUITTAUS,
            LYHTY_MERKKI: LYHTY_MERKKI, taytteidenAanet: taytteidenAanet };
 })();

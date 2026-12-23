@@ -1719,17 +1719,9 @@ function soitinOsa() {
    ⚠️ Oma funktio, koska tämä on ainoa osa soittimesta jonka voi mitata
    ilman ääntä: päätön selain ei soita mitään, joten kävelijä vartioi
    tätä laskentaa eikä toistoa. */
-function soitinOsuus(leveys, x) {
-  if (!leveys || leveys <= 0) return 0;
-  var o = x / leveys;
-  return o < 0 ? 0 : (o > 1 ? 1 : o);
-}
+function soitinOsuus(leveys, x) { return JOULUJAETTU.soitinOsuus(leveys, x); }
 
-function kello(sek) {
-  if (!isFinite(sek) || sek < 0) sek = 0;
-  var m = Math.floor(sek / 60), s2 = Math.floor(sek % 60);
-  return m + ':' + (s2 < 10 ? '0' : '') + s2;
-}
+function kello(sek) { return JOULUJAETTU.kello(sek); }
 
 /* Soittimen ulkoasu yhdestä paikasta. Kutsutaan sekä napista että
    `NorsuAani`n ilmoituksesta (timeupdate), joten tämä on ainoa kohta

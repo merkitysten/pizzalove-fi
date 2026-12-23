@@ -73,13 +73,21 @@
     flex:0 0 auto;width:50px;height:50px;padding:0}
   .kuvakenappi svg{width:26px;height:26px}
   .kirja__selaus .kuvakenappi{width:64px}
+  /* Soitin (Marko 23.12.2026) on selausrivillä ja rivi pysyy ruudun
+     alareunassa soiton ajan, joten tauko ja kelaus ovat aina käsillä.
+     Puhelimella soitin on omalla rivillään: pitkä ura on tarkempi. */
+  .kirja__selaus--soi{position:sticky;bottom:0;z-index:5;flex-wrap:wrap;background:#1a1030;
+    border-radius:16px 16px 0 0;padding:6px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+  .kirja__selaus .soitin{order:-1;flex:1 0 100%;gap:12px}
+  .kirja__selaus .soitin__aika{font-size:13px}
   .kirjasivu__otsikkorivi{display:flex;align-items:center;justify-content:space-between;
     gap:12px;margin-bottom:12px}
   .kirjavuoro__ylarivi{display:flex;align-items:flex-start;gap:8px}
   .kirjavuoro__ylarivi .vuoro__ohje{flex:1 1 auto;min-width:0;padding:10px 0 0}
   .kirjavuoro__ylarivi .kuvakenappi{width:44px;height:44px;min-height:44px}
   .kirjavuoro__ylarivi .kuvakenappi svg{width:22px;height:22px}
-  .kirjavuoro__uudelleen{margin-top:12px}
+  .kirjavuoro__jalki{display:flex;gap:12px;margin-top:12px}
+  .kirjavuoro__lepo .kirjavuoro__jatka{margin-top:12px}
   .aukeama + .aukeama{margin-top:22px}
   .aukeama__kuvat--kaksi .kirjasivu__jalkeen + .kirjasivu__jalkeen{margin-top:14px}
   .kirjavuoro{margin:16px 0 18px}
@@ -121,6 +129,9 @@
     .kirja__selaus{position:sticky;bottom:0;z-index:5;margin:0;border-radius:0 0 18px 18px;
       padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));background:#1a1030}
     .kirjasivu--luukku{border-radius:18px 18px 0 0}
+    .kirja__selaus--soi{flex-wrap:nowrap}
+    .kirja__selaus .soitin{order:0;flex:1 1 auto;max-width:640px;margin:0 auto}
+    .kirja__selaus--soi .kirja__sivunro{display:none}
   }
   .kirja__sivunro{flex:1;text-align:center;color:#eadcc4;font-size:14px;font-weight:700}
 
@@ -207,6 +218,11 @@
   </div>
   <nav class="kirja__selaus" id="selaus" aria-label="Kirjan sivut">
     <button type="button" class="nappi nappi--toinen kuvakenappi" id="edellinen"></button>
+    <div class="soitin" id="soitin" hidden>
+      <button type="button" class="saadin soitin__kytkin"></button>
+      <div class="soitin__ura" role="slider" tabindex="0" aria-label="Kelaa tarinaa"><div class="soitin__tay"></div></div>
+      <span class="soitin__aika"></span>
+    </div>
     <span class="kirja__sivunro" id="sivunro" aria-live="polite"></span>
     <button type="button" class="nappi kuvakenappi" id="seuraava"></button>
   </nav>
@@ -219,7 +235,7 @@
 <script src="tarina.js?v=2026122303"></script>
 <!-- Samat tehtävät kuin kalenterissa. -->
 <script src="tehtavat.js?v=2026122303"></script>
-<script src="jaettu.js?v=2026122304"></script>
-<script src="kirja.js?v=2026122305"></script>
+<script src="jaettu.js?v=2026122306"></script>
+<script src="kirja.js?v=2026122306"></script>
 </body>
 </html>

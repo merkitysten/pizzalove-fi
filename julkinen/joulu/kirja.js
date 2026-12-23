@@ -101,16 +101,24 @@ var KIRJA = (function () {
 
   var soitossa = null;          // sen luukun päivä, jonka jono soi
   var soittoKerta = null;       // vanhentunut jono ei saa nollata uutta
+  var soitto = null;            // { l, nimet, raita, hae }: mitä juuri nyt soi
   /* `osa`: jatka luukun tästä osasta (tehtävän jälkeen), muuten alusta. */
   function soitaLuukku(l, osa) {
+    soitaRaidasta(l, osa ? luukunAanet(l).alut[osa] : 0, 0);
+  }
+  /* `kohta`: sekunnit raidan alusta. Kelaus tehdään, kun raidan kesto on
+     luettu (`paivitaSoitin`), sillä sitä ennen selain ei osaa hypätä. */
+  function soitaRaidasta(l, alku, kohta) {
     var a = luukunAanet(l);
-    var alku = osa ? a.alut[osa] : 0;
     var nimet = a.nimet.slice(alku);
     if (!nimet.length) return;
     var oma = {};
     soittoKerta = oma;
     soitossa = l.paiva;
+    soitto = { l: l, nimet: a.nimet, raita: alku, hae: kohta };
+    lueKestot(a.nimet);
     NorsuAani.jono(nimet, function (nimi, i) {
+      if (soittoKerta === oma) { soitto.raita = i + alku + 1; soitto.hae = 0; }
       return a.rajat.indexOf(i + alku) >= 0 ? 900 : 300;
     }).then(function () {
       if (soittoKerta !== oma) return;
@@ -122,8 +130,137 @@ var KIRJA = (function () {
   function lopetaAani() {
     soittoKerta = null;
     soitossa = null;
+    soitto = null;
     NorsuAani.katkaise();
+    paivitaSoitin();
   }
+  /* ------------------------------------------------------------ soitin */
+  /* Marko 23.12.2026: «Se soitin voisi olla hyvin tässä kirjassa myös,
+     että pystyisi kelaamaan halutun kohdan audiosta.»
+     Kirjassa kertoja lukee koko luukun yhteen menoon, joten ura kattaa
+     KOKO LUUKUN eikä yhtä äänitiedostoa kuten kalenterissa. Siihen
+     tarvitaan jokaisen raidan kesto. Jos jokin kesto ei ole tiedossa,
+     ura kattaa vain soivan raidan. */
+  var kestot = {};                // raidan nimi -> sekunnit (puuttuva tiedosto 0)
+  var kysytyt = {};
+  function lueKestot(nimet) {
+    if (KOE) return;              // päätön selain ei pura ääntä
+    nimet.forEach(function (nimi) {
+      if (kysytyt[nimi]) return;
+      var a;
+      try { a = new Audio(); } catch (e) { return; }
+      kysytyt[nimi] = a;
+      a.preload = 'metadata';
+      a.addEventListener('loadedmetadata', function () {
+        if (isFinite(a.duration)) kestot[nimi] = a.duration;
+        paivitaSoitin();
+      });
+      a.addEventListener('error', function () { kestot[nimi] = 0; paivitaSoitin(); });
+      a.src = NorsuAani.osoite(nimi);
+    });
+  }
+  /* Uran sisältö juuri nyt: { kesto, sijainti, koko }. */
+  function soittoTila() {
+    var k = NorsuAani.kohta();
+    var omassa = k && !k.valmis ? (soitto.hae || k.sijainti) : 0;
+    var alkuun = 0, yht = 0, kaikki = true;
+    soitto.nimet.forEach(function (nimi, i) {
+      if (!(nimi in kestot)) { kaikki = false; return; }
+      if (i < soitto.raita) alkuun += kestot[nimi];
+      yht += kestot[nimi];
+    });
+    if (kaikki && yht > 0) return { kesto: yht, sijainti: Math.min(yht, alkuun + omassa), koko: true };
+    return { kesto: k && isFinite(k.kesto) ? k.kesto : 0, sijainti: omassa, koko: false };
+  }
+  /* Luukun kohta sekunteina -> raita ja kohta sen sisällä. */
+  function raitaKohdassa(nimet, sek) {
+    for (var i = 0; i < nimet.length; i++) {
+      var d = kestot[nimet[i]] || 0;
+      if (d > 0 && (sek < d || i === nimet.length - 1)) return { raita: i, kohta: Math.min(sek, d) };
+      sek -= d;
+    }
+    return { raita: 0, kohta: 0 };
+  }
+  function kelaaKohtaan(sek) {
+    if (!soitto) return;
+    var t = soittoTila();
+    if (!t.kesto) return;
+    /* Aivan loppuun ei hypätä: raita päättyisi heti ja soitin katoaisi. */
+    sek = Math.max(0, Math.min(t.kesto - 1, sek));
+    var p = t.koko ? raitaKohdassa(soitto.nimet, sek) : { raita: soitto.raita, kohta: sek };
+    var k = NorsuAani.kohta();
+    if (p.raita === soitto.raita && k && isFinite(k.kesto) && k.kesto > 0) {
+      soitto.hae = 0;
+      NorsuAani.kelaa(p.kohta / k.kesto);
+      NorsuAani.jatka();
+    } else {
+      soitaRaidasta(soitto.l, p.raita, p.kohta);
+    }
+    paivitaSoitin();
+  }
+
+  var soitinEl = document.getElementById('soitin');
+  var ura = soitinEl.querySelector('.soitin__ura');
+  var veto = null;                // osuus 0–1, kun sormi on uralla
+  /* ⚠️ KELAUS VASTA KUN SORMI NOUSEE. Vedon aikana liikkuu vain nuppi:
+     raidan vaihto kesken vedon lataisi tiedostoja turhaan ja pätkisi. */
+  function vetoKohta(ev) {
+    var r = ura.getBoundingClientRect();
+    veto = J.soitinOsuus(r.width, ev.clientX - r.left);
+    paivitaSoitin();
+  }
+  ura.addEventListener('pointerdown', function (ev) {
+    if (ura.setPointerCapture) { try { ura.setPointerCapture(ev.pointerId); } catch (e) {} }
+    vetoKohta(ev);
+    ev.preventDefault();
+  });
+  ura.addEventListener('pointermove', function (ev) { if (veto !== null) vetoKohta(ev); });
+  ura.addEventListener('pointerup', function () {
+    if (veto === null) return;
+    var o = veto;
+    veto = null;
+    if (soitto) kelaaKohtaan(o * soittoTila().kesto);
+  });
+  ura.addEventListener('pointercancel', function () { veto = null; paivitaSoitin(); });
+  ura.addEventListener('keydown', function (ev) {
+    var askel = ev.key === 'ArrowRight' ? 5 : (ev.key === 'ArrowLeft' ? -5 : 0);
+    if (!askel || !soitto) return;
+    ev.preventDefault();          // muuten nuoli kääntäisi sivun
+    kelaaKohtaan(soittoTila().sijainti + askel);
+  });
+  function taukoTaiJatko() {
+    if (NorsuAani.tauolla()) NorsuAani.jatka(); else NorsuAani.tauko();
+    paivitaKuuntele();
+  }
+  soitinEl.querySelector('.soitin__kytkin').addEventListener('click', taukoTaiJatko);
+
+  function paivitaSoitin() {
+    var soi = soitossa !== null && !!soitto;
+    soitinEl.hidden = !soi;
+    document.getElementById('selaus').classList.toggle('kirja__selaus--soi', soi);
+    if (!soi) { veto = null; return; }
+    /* Raita ladattu: hyppää kohtaan, johon lapsi kelasi. */
+    var k = NorsuAani.kohta();
+    if (soitto.hae && k && !k.valmis && NorsuAani.nimi() === soitto.nimet[soitto.raita]
+        && isFinite(k.kesto) && k.kesto > 0) {
+      var hae = soitto.hae;
+      soitto.hae = 0;
+      NorsuAani.kelaa(hae / k.kesto);
+    }
+    var tauolla = NorsuAani.tauolla();
+    asetaKuvake(soitinEl.querySelector('.soitin__kytkin'), tauolla ? 'jatka' : 'tauko',
+                tauolla ? 'Jatka' : 'Tauko');
+    var t = soittoTila();
+    var sij = veto !== null ? veto * t.kesto : t.sijainti;
+    soitinEl.querySelector('.soitin__tay').style.width = (t.kesto ? 100 * sij / t.kesto : 0) + '%';
+    var aika = t.kesto ? J.kello(sij) + ' / ' + J.kello(t.kesto) : '';
+    soitinEl.querySelector('.soitin__aika').textContent = aika;
+    ura.setAttribute('aria-valuemin', '0');
+    ura.setAttribute('aria-valuemax', String(Math.round(t.kesto)));
+    ura.setAttribute('aria-valuenow', String(Math.round(sij)));
+    ura.setAttribute('aria-valuetext', aika);
+  }
+
   /* Marko 23.12.2026: «Siinä saisi olla ne kuvakkeet esim. kuuntelulle.
      Eli mahd vähän tekstiä napeissa.» Nimi jää ruudunlukijalle ja
      hiiren vihjeeksi. */
@@ -149,12 +286,17 @@ var KIRJA = (function () {
           : (NorsuAani.tauolla() ? 'jatka' : 'tauko');
         asetaKuvake(n, tila, { kaiutin: 'Kuuntele', jatka: 'Jatka', tauko: 'Tauko' }[tila]);
       });
+    Array.prototype.forEach.call(document.querySelectorAll('.kirjavuoro__jatka'), function (n) {
+      var paiva = parseInt(n.getAttribute('data-paiva'), 10);
+      n.hidden = soitossa === paiva
+        || n.closest('.kirjasivu').querySelector('.kirjasivu__kuuntele').hidden;
+    });
+    paivitaSoitin();
   }
   function kuunteleNappi(l) {
     var n = kuvakeNappi('kirjasivu__kuuntele', 'kaiutin', 'Kuuntele', function () {
       if (soitossa === l.paiva) {
-        if (NorsuAani.tauolla()) NorsuAani.jatka(); else NorsuAani.tauko();
-        paivitaKuuntele();
+        taukoTaiJatko();
         return;
       }
       /* ⚠️ AVAUS NAPAUTUKSEN SISÄLLÄ (P68 kohta 1): iOS sallii toiston
@@ -175,7 +317,7 @@ var KIRJA = (function () {
     if (!n || n.getAttribute('data-tarkistettu')) return;
     n.setAttribute('data-tarkistettu', '1');
     var l = luukku(parseInt(s.getAttribute('data-paiva'), 10));
-    NorsuAani.onko(luukunAanet(l).nimet[0]).then(function (on) { n.hidden = !on; });
+    NorsuAani.onko(luukunAanet(l).nimet[0]).then(function (on) { n.hidden = !on; paivitaKuuntele(); });
   }
   if (NorsuAani.katso) NorsuAani.katso(paivitaKuuntele);
 
@@ -314,9 +456,22 @@ var KIRJA = (function () {
     return kohta;
   }
 
+  /* Tehtävä vaientaa kertojan, joten sen jälkeen on kaiutin, joka jatkaa
+     tarinaa tästä kohdasta (Marko 23.12.2026: «tehtävän jälkeen ei ole
+     nappia, jolla äänen saisi taas päälle»). Piilossa, kun kertoja puhuu. */
+  function jatkoNappi(l, i) {
+    var n = kuvakeNappi('kirjavuoro__jatka', 'kaiutin', 'Jatka tarinan kuuntelua', function () {
+      NorsuAani.avaa();
+      aaniPaalla = true;
+      soitaLuukku(l, i + 1);
+    });
+    n.setAttribute('data-paiva', l.paiva);
+    return n;
+  }
+
   function avaaTehtava(kohta, l, o, i) {
     suljeTehtava();
-    var oma = { kohta: kohta, ohje: null, kuunteli: soitossa === l.paiva };
+    var oma = { kohta: kohta, l: l, i: i, ohje: null, kuunteli: soitossa === l.paiva };
     lopetaAani();
     NorsuAani.avaa();             // napautuksen sisällä (P68 kohta 1)
     Array.prototype.slice.call(kohta.children, 1).forEach(function (x) { x.remove(); });
@@ -357,8 +512,12 @@ var KIRJA = (function () {
       avoin = null;
       lopetaAani();
       J.tiivistaVuoro(kaari, kuittausTeksti, kuvaus);
-      kohta.appendChild(kuvakeNappi('kirjavuoro__uudelleen', 'uudelleen', 'Tee uudelleen',
+      var jalki = el('div', 'kirjavuoro__jalki');
+      jalki.appendChild(jatkoNappi(l, i));
+      jalki.appendChild(kuvakeNappi('kirjavuoro__uudelleen', 'uudelleen', 'Tee uudelleen',
         function () { avaaTehtava(kohta, l, o, i); }));
+      kohta.appendChild(jalki);
+      paivitaKuuntele();
       try { kaari.scrollIntoView({ block: 'nearest' }); } catch (e) {}
       /* Lapsi kuunteli, kun hän aloitti tehtävän: kertoja jatkaa siitä. */
       if (oma.kuunteli) soitaLuukku(l, i + 1);
@@ -371,7 +530,10 @@ var KIRJA = (function () {
     avoin = null;
     lopetaAani();
     a.kohta.lastChild.remove();
-    a.kohta.firstChild.hidden = false;
+    var lepo = a.kohta.firstChild;
+    lepo.hidden = false;
+    if (!lepo.querySelector('.kirjavuoro__jatka')) lepo.appendChild(jatkoNappi(a.l, a.i));
+    paivitaKuuntele();
   }
 
   /* Sama rajapinta kuin `kalenteri.js`:n `apuvalineet`. ⚠️ `tallenna*`
@@ -687,9 +849,11 @@ var KIRJA = (function () {
     luukunAanet: luukunAanet, luukkuSivu: luukkuSivu, rakennaSivut: rakennaSivut,
     mukanaTeksti: mukanaTeksti, nayta: nayta, apuvalineet: apuvalineet,
     siirryTunnukseen: siirryTunnukseen, soitaLuukku: soitaLuukku,
+    kestot: kestot, raitaKohdassa: raitaKohdassa, kelaaKohtaan: kelaaKohtaan,
     valmisteleTuloste: valmisteleTuloste,
     lue: lue, sivut: sivut,
     nyt: function () { return nyt; },
+    paivitaSoitin: paivitaSoitin, paivitaKuuntele: paivitaKuuntele, lopetaAani: lopetaAani,
     soitossa: function () { return soitossa; },
     avoin: function () { return avoin; }
   };
@@ -1014,15 +1178,93 @@ function kirjanItsetesti(K) {
             'luukku 23: tehty tehtävä ei tiivisty kuittaukseksi kirjassa');
       vaite(jonossa.length === 2 && jonossa[1][0] === 'luukku-23-b',
             'kertoja ei jatka tehtävän jälkeen b-osasta (' + (jonossa[1] || []).join(',') + ')');
-      s23.querySelector('.kirjavuoro').lastChild.click();
+      // Kaiutin tehtävän jälkeen: piilossa kertojan puhuessa, muuten jatkaa b-osasta.
+      q('.kirjasivu__kuuntele').hidden = false;
+      K.paivitaKuuntele();
+      var jatko = q('.kirjavuoro__jalki .kirjavuoro__jatka');
+      vaite(!!jatko && !nakyy(jatko), 'jatkokaiutin näkyy, vaikka kertoja puhuu');
+      K.lopetaAani();
+      K.paivitaKuuntele();
+      vaite(!!jatko && nakyy(jatko), 'tehdyn tehtävän jälkeen ei ole kaiutinta');
+      if (jatko) jatko.click();
+      vaite(jonossa.length === 3 && jonossa[2][0] === 'luukku-23-b',
+            'jatkokaiutin ei jatka tehtävän jälkeisestä osasta');
+      q('.kirjavuoro__uudelleen').click();
       vaite(!!K.avoin() && !!q('.kirjavuoro .vuoro:not(.vuoro--tehty) .kannut')
             && !q('.kirjavuoro > .vuoro--tehty'), '«Tee uudelleen» ei avaa tehtävää alusta');
       var ennenNuolta = K.nyt();
       kannu(3).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
       vaite(K.nyt() === ennenNuolta, 'nuolinäppäin kääntää sivun kesken tehtävän');
+      q('.kirjavuoro__sulje').click();
+      vaite(nakyy(q('.kirjavuoro__lepo .kirjavuoro__jatka')), 'rastin jälkeen ei ole kaiutinta');
+      q('.kirjavuoro__nappi').click();
       K.nayta(K.nyt() - 1, false);
       vaite(!K.avoin() && !q('.kirjavuoro .kannut'), 'tehtävä jää auki, kun sivu vaihtuu');
     } finally { NorsuAani.jono = jonoOli; }
+
+    /* Soitin: ura kattaa koko luukun, ja kelaus osuu oikeaan raitaan ja
+       kohtaan. Päätön selain ei soita, joten soitto on korvattu. */
+    var N = { jono: NorsuAani.jono, kohta: NorsuAani.kohta, kelaa: NorsuAani.kelaa,
+              nimi: NorsuAani.nimi, jatka: NorsuAani.jatka };
+    var jonot = [], kelaukset = [], jatkoja = 0, nytSoi = null;
+    var sEl = document.getElementById('soitin'), uraEl = sEl.querySelector('.soitin__ura');
+    var tayte = function () { return parseFloat(sEl.querySelector('.soitin__tay').style.width); };
+    try {
+      NorsuAani.jono = function (nimet) { jonot.push(nimet.slice()); return new Promise(function () {}); };
+      NorsuAani.kohta = function () { return nytSoi; };
+      NorsuAani.nimi = function () { return nytSoi && nytSoi.nimi; };
+      NorsuAani.kelaa = function (o) { kelaukset.push(o); return true; };
+      NorsuAani.jatka = function () { jatkoja++; };
+      K.siirryTunnukseen('luukku-23');
+      vaite(!nakyy(sEl), 'soitin näkyy, vaikka mitään ei soi');
+      K.kestot['luukku-23-a'] = 100; K.kestot['luukku-23-b'] = 200; K.kestot['luukku-23-koukku'] = 20;
+      nytSoi = { nimi: 'luukku-23-a', sijainti: 32, kesto: 100 };
+      K.soitaLuukku(l23);
+      vaite(nakyy(sEl), 'soitin ei näy, kun kertoja puhuu');
+      vaite(Math.abs(tayte() - 10) < .01
+            && sEl.querySelector('.soitin__aika').textContent === '0:32 / 5:20',
+            'soittimen ura ei kata koko luukkua (' + tayte() + ' %)');
+      // saman raidan sisällä
+      K.kelaaKohtaan(50);
+      vaite(jonot.length === 1 && kelaukset[0] === .5 && jatkoja === 1,
+            'kelaus saman raidan sisällä ei osu (' + kelaukset.join() + ')');
+      // sormella toiseen raitaan: 200 s = b-raidan 100 s
+      var ur = uraEl.getBoundingClientRect();
+      var sormi = function (tyyppi, osuus) {
+        uraEl.dispatchEvent(new PointerEvent(tyyppi, { bubbles: true, cancelable: true, pointerId: 1,
+          clientX: ur.left + ur.width * osuus, clientY: ur.top + 5 }));
+      };
+      sormi('pointerdown', .3); sormi('pointermove', .625);
+      vaite(Math.abs(tayte() - 62.5) < .5 && jonot.length === 1, 'nuppi ei seuraa sormea tai kelaa jo vedon aikana');
+      nytSoi = { nimi: 'luukku-23-b', sijainti: 0, kesto: NaN };
+      sormi('pointerup', .625);
+      vaite(jonot.length === 2 && jonot[1][0] === 'luukku-23-b' && jonot[1].length === 2,
+            'kelaus toiseen raitaan ei vaihda raitaa');
+      vaite(kelaukset.length === 1, 'kelaus yritetään ennen kuin raidan kesto on tiedossa');
+      nytSoi = { nimi: 'luukku-23-b', sijainti: 0, kesto: 200 };
+      uraEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+      vaite(K.nyt() === 23 && Math.abs(kelaukset[kelaukset.length - 1] - 105 / 200) < .01,
+            'nuoli uralla ei kelaa viittä sekuntia (' + kelaukset.join() + ')');
+      K.soitaLuukku(l23);
+      nytSoi = { nimi: 'luukku-23-b', sijainti: 0, kesto: NaN };
+      K.kelaaKohtaan(200);
+      kelaukset = [];
+      nytSoi = { nimi: 'luukku-23-b', sijainti: 0, kesto: 200 };
+      K.paivitaSoitin();
+      vaite(kelaukset.length === 1 && kelaukset[0] === .5, 'raidan vaihto ei hyppää valittuun kohtaan');
+      var viime = K.raitaKohdassa(['luukku-23-a', 'luukku-23-b', 'luukku-23-koukku'], 319);
+      vaite(viime.raita === 2 && viime.kohta === 19, 'luukun loppu ei osu koukkuun');
+      // yksi kesto puuttuu: ura kattaa vain soivan raidan
+      delete K.kestot['luukku-23-koukku'];
+      nytSoi = { nimi: 'luukku-23-b', sijainti: 50, kesto: 200 };
+      K.paivitaSoitin();
+      vaite(Math.abs(tayte() - 25) < .01, 'ura on väärin, kun kaikkia kestoja ei tiedetä');
+      K.nayta(K.nyt() - 1, false);
+      vaite(!nakyy(sEl), 'soitin jää näkyviin, kun sivu vaihtuu');
+    } finally {
+      for (var nn in N) NorsuAani[nn] = N[nn];
+      Object.keys(K.kestot).forEach(function (x) { delete K.kestot[x]; });
+    }
 
     /* Napit ovat kuvakkeita, ja jokaisella on silti nimi (Marko 23.12.2026). */
     var kuvakkeet = document.querySelectorAll('.kuvakenappi');
