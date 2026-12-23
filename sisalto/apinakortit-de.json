@@ -9,7 +9,7 @@
   "hae": "Kartennummer",
   "huom": "HINWEIS!",
   "tarkennus": "Genauer",
-  "yleista": "Dein Zug endet, wenn du die Affenkarte ziehst. Der nächste Spieler würfelt und bewegt Beläge, bevor er Pizzas zubereitet. Eine Karte zum Aufbewahren gehört dem, der sie gezogen hat.",
+  "yleista": "Im Grundspiel endet dein Zug, wenn du die Affenkarte ziehst, außer die Karte lässt dich weiterspielen. Der nächste Spieler würfelt und bewegt Beläge, bevor er Pizzas zubereitet. Bei „Geheime Pizzas“ würfelst du nach der Karte noch. Eine Karte zum Aufbewahren gehört dem, der sie gezogen hat.",
   "kortit": [
     {
       "n": 1,
@@ -99,8 +99,7 @@
       "n": 15,
       "nimi": "Pizzaparty!",
       "ohje": "Alle Beläge kommen auf das Band.",
-      "huom": "Du darfst deinen Zug fortsetzen und Pizzas zubereiten. Danach ziehst du eine neue Affenkarte.",
-      "tarkennus": "Wenn du Pizzas zubereitest, ziehst du am Ende eine neue Affenkarte."
+      "huom": "Du darfst deinen Zug fortsetzen und Pizzas zubereiten. Wenn du Pizzas zubereitest, ziehst du am Ende eine neue Affenkarte."
     },
     {
       "n": 16,

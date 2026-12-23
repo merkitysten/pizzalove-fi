@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """Lautapelin linjaukset jo tehtyihin konekaannoksiin (Marko 23.12.2026: «Vie kaikkiin kieliin»).
 
-Saanto muuttui kahdessa kohdassa:
+Saannot tarkentuivat:
   1. Apinakortti 30: pizzoja saa valmistaa KAKSI KERTAA vuoron aikana, ennen heittoa ja sen jalkeen.
   2. Sama tayte riittaa yhteen pizzaan, mutta kaytetyn taytteen saa kayttaa uudelleen, kun se on
      taas linjastolla. Vanha teksti rajasi sen koko vuoroon.
+  3. Apinakortti 15: uuden apinakortin nostaminen sanotaan vain kerran.
+  4. Yleisohje: vuoro paattyy apinakorttiin vain peruspelissa; Salatuissa pizzoissa heitetaan viela noppaa.
 
 ⚠️ Tekstit ovat tassa eivatka JSONissa: julkaisu ja kaannosajo kirjoittavat haaran `konekaannokset`
 tiedostot main-haaran paalle. Uusi kaannos saa saannon lahteesta (lautasaannot-en.json), joten
@@ -12,6 +14,7 @@ paikkaus tehdaan vain, jos kortissa 30 on viela vanha `tarkennus`.
 ⚠️ Konekaannoksia, ei tarkastettu. Sanat samat kuin kielen omassa kaannoksessa.
 Kaytto: rakenna.py (sivut) ja lautasaannot.py (PDF:t).
 """
+import re
 
 # kieli: (kortti 30, taytesaanto, taytesaanto pikaohjeessa)
 TEKSTIT = {
@@ -48,6 +51,35 @@ TEKSTIT = {
 }
 
 
+# kieli: (yleisohjeen uusi ensimmainen virke, uusi virke Salatuista pizzoista)
+YLEISOHJE = {
+    'ar': ('في اللعبة الأساسية ينتهي دورك عند سحب بطاقة القرد، إلا إذا سمحت لك البطاقة بالمتابعة.',
+           'في «البيتزا السرية» ترمي النرد أيضًا بعد البطاقة.'),
+    'et': ('Põhimängus lõpeb sinu kord ahvikaardi tõmbamisega, kui kaart ei luba korda jätkata.',
+           'Salapitsades veeretad pärast kaarti veel täringut.'),
+    'hi': ('मूल खेल में बंदर कार्ड उठाने पर आपकी बारी खत्म हो जाती है, जब तक कार्ड बारी जारी रखने न दे।',
+           'गुप्त पिज़्ज़ा में आप कार्ड के बाद पासा भी फेंकते हैं।'),
+    'ja': ('基本ゲームでは、カードで番を続けられるとき以外、おさるカードを引いたら自分の番は終わりです。',
+           '「ひみつのピザ」では、カードのあとにサイコロをふります。'),
+    'ko': ('기본 게임에서는 카드가 차례를 계속하게 해 주지 않는 한, 원숭이 카드를 뽑으면 차례가 끝납니다.',
+           '비밀 피자에서는 카드를 뽑은 뒤 주사위도 굴립니다.'),
+    'pl': ('W grze podstawowej twoja tura kończy się, gdy dobierasz kartę małpy, chyba że karta pozwala ją kontynuować.',
+           'W Tajnych pizzach po karcie rzucasz jeszcze kostką.'),
+    'ru': ('В базовой игре ваш ход заканчивается, когда вы берёте карту обезьяны, если карта не позволяет его продолжить.',
+           'В «Тайных пиццах» после карты вы ещё бросаете кубик.'),
+    'se': ('Vuođđospealus du vuorru nohká go válddát ápekoartta, jus koarta ii divtte du joatkit.',
+           'Čiegus pizzain bálkestat koartta maŋŋá vel terdnega.'),
+    'tr': ('Temel oyunda, kart devam etmene izin vermiyorsa, maymun kartını çektiğinde sıran biter.',
+           'Gizli Pizzalar oyununda karttan sonra bir de zar atarsın.'),
+    'vi': ('Trong trò chơi cơ bản, lượt của bạn kết thúc khi bạn rút thẻ khỉ, trừ khi thẻ cho bạn chơi tiếp.',
+           'Trong Pizza bí mật, bạn còn tung xúc xắc sau khi rút thẻ.'),
+}
+
+
+def _virkkeet(teksti):
+    return [v.strip() for v in re.findall(r'[^.。।]+[.。।]', teksti)]
+
+
 def paikkaa(d):
     """Muuttaa konekaannoksen `lauta`-osan tekstit muistissa. Ei kirjoita tiedostoon."""
     lauta, tekstit = d.get('lauta'), TEKSTIT.get(d.get('kieli'))
@@ -58,6 +90,14 @@ def paikkaa(d):
         return d
     kortti['ohje'] = tekstit[0]
     del kortti['tarkennus']
+    vali = '' if d['kieli'] == 'ja' else ' '
+    k15 = next(k for k in lauta['kortit']['kortit'] if k['n'] == 15)
+    if 'tarkennus' in k15:
+        k15['huom'] = _virkkeet(k15['huom'])[0] + vali + k15.pop('tarkennus')
+    vanha = _virkkeet(lauta['kortit']['yleista'])
+    if len(vanha) == 3:
+        alku, salatut = YLEISOHJE[d['kieli']]
+        lauta['kortit']['yleista'] = vali.join([alku, vanha[1], salatut, vanha[2]])
     s = lauta['saannot']
     s['pizza_saannot'][1] = tekstit[1]
     s['kirjaset']['singes']['pizza_saannot'][1] = tekstit[1]

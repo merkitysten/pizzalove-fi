@@ -9,7 +9,7 @@
   "hae": "Číslo karty",
   "huom": "POZOR!",
   "tarkennus": "Spresnenie",
-  "yleista": "Váš ťah končí, keď si vezmete opičiu kartu. Ďalší hráč hodí kockou a presunie prísady skôr, ako pripraví pizze. Karta, ktorú si možno odložiť, patrí hráčovi, ktorý si ju vzal.",
+  "yleista": "V základnej hre váš ťah končí, keď si vezmete opičiu kartu, pokiaľ vám karta nedovolí pokračovať. Ďalší hráč hodí kockou a presunie prísady skôr, ako pripraví pizze. V Tajných pizzách po karte ešte hodíte kockou. Karta, ktorú si možno odložiť, patrí hráčovi, ktorý si ju vzal.",
   "kortit": [
     {
       "n": 1,
@@ -99,8 +99,7 @@
       "n": 15,
       "nimi": "Pizza párty!",
       "ohje": "Všetky prísady sa presunú na linku.",
-      "huom": "V ťahu môžete pokračovať prípravou pízz. Na konci si vezmite novú opičiu kartu.",
-      "tarkennus": "Ak pripravíte pizze, na konci si vezmite novú opičiu kartu."
+      "huom": "V ťahu môžete pokračovať prípravou pízz. Ak pripravíte pizze, na konci si vezmite novú opičiu kartu."
     },
     {
       "n": 16,

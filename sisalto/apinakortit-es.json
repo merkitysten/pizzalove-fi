@@ -9,7 +9,7 @@
   "hae": "Número de carta",
   "huom": "¡OJO!",
   "tarkennus": "Aclaración",
-  "yleista": "Tu turno termina cuando robas la carta de mono. El siguiente jugador tira el dado y mueve ingredientes antes de preparar pizzas. Una carta que se puede guardar pertenece al jugador que la robó.",
+  "yleista": "En el juego básico, tu turno termina cuando robas la carta de mono, a menos que la carta te permita continuar. El siguiente jugador tira el dado y mueve ingredientes antes de preparar pizzas. En Pizzas Secretas, después de la carta todavía tiras el dado. Una carta que se puede guardar pertenece al jugador que la robó.",
   "kortit": [
     {
       "n": 1,
@@ -99,8 +99,7 @@
       "n": 15,
       "nimi": "¡Fiesta de pizza!",
       "ohje": "Todos los ingredientes pasan a la línea.",
-      "huom": "Puedes seguir tu turno preparando pizzas. Al final, roba una nueva carta de mono.",
-      "tarkennus": "Si preparas pizzas, roba una nueva carta de mono al final."
+      "huom": "Puedes seguir tu turno preparando pizzas. Si preparas pizzas, roba una nueva carta de mono al final."
     },
     {
       "n": 16,

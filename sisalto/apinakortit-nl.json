@@ -9,7 +9,7 @@
   "hae": "Kaartnummer",
   "huom": "LET OP!",
   "tarkennus": "Toelichting",
-  "yleista": "Je beurt eindigt als je de apenkaart trekt. De volgende speler gooit met de dobbelsteen en verplaatst toppings voordat er pizza’s worden gemaakt. Een kaart die je mag bewaren, is van de speler die hem heeft getrokken.",
+  "yleista": "In het basisspel eindigt je beurt als je de apenkaart trekt, tenzij je van de kaart mag doorgaan. De volgende speler gooit met de dobbelsteen en verplaatst toppings voordat er pizza’s worden gemaakt. Bij Geheime Pizza’s gooi je na de kaart nog met de dobbelsteen. Een kaart die je mag bewaren, is van de speler die hem heeft getrokken.",
   "kortit": [
     {
       "n": 1,
@@ -99,8 +99,7 @@
       "n": 15,
       "nimi": "Pizzafeest!",
       "ohje": "Alle toppings gaan naar de lopende band.",
-      "huom": "Je kunt je beurt voortzetten door pizza’s te maken. Trek aan het eind een nieuwe apenkaart.",
-      "tarkennus": "Als je pizza’s maakt, trek je aan het eind een nieuwe apenkaart."
+      "huom": "Je kunt je beurt voortzetten door pizza’s te maken. Als je pizza’s maakt, trek je aan het eind een nieuwe apenkaart."
     },
     {
       "n": 16,

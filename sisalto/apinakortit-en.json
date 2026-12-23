@@ -9,7 +9,7 @@
   "hae": "Card number",
   "huom": "NOTE!",
   "tarkennus": "Clarification",
-  "yleista": "Your turn ends when you draw the monkey card. The next player rolls the dice and moves toppings before making pizzas. A card that can be saved belongs to the player who drew it.",
+  "yleista": "In the basic game, your turn ends when you draw the monkey card, unless the card lets you continue. The next player rolls the dice and moves toppings before making pizzas. In Secret Pizzas, you still roll the dice after the card. A card that can be saved belongs to the player who drew it.",
   "kortit": [
     {
       "n": 1,
@@ -99,8 +99,7 @@
       "n": 15,
       "nimi": "Pizza party!",
       "ohje": "All toppings are moved to the line.",
-      "huom": "You can continue your turn by making pizzas. Draw a new monkey card at the end.",
-      "tarkennus": "If you make pizzas, draw a new monkey card at the end."
+      "huom": "You can continue your turn by making pizzas. If you make pizzas, draw a new monkey card at the end."
     },
     {
       "n": 16,

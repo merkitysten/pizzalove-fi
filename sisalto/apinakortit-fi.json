@@ -9,7 +9,7 @@
   "hae": "Kortin numero",
   "huom": "HUOM!",
   "tarkennus": "Tarkennus",
-  "yleista": "Vuorosi päättyy apinakortin nostoon. Seuraava pelaaja heittää noppaa ja siirtää täytteitä ennen kuin valmistaa pizzoja. Säästettävä kortti on nostajan oma.",
+  "yleista": "Peruspelissä vuorosi päättyy apinakortin nostoon, ellei kortti anna jatkaa vuoroa. Seuraava pelaaja heittää noppaa ja siirtää täytteitä ennen kuin valmistaa pizzoja. Salatuissa pizzoissa heität kortin jälkeen vielä noppaa. Säästettävä kortti on nostajan oma.",
   "kortit": [
     {
       "n": 1,
@@ -99,8 +99,7 @@
       "n": 15,
       "nimi": "Pizzaparty!",
       "ohje": "Kaikki täytteet siirtyvät linjastolle.",
-      "huom": "Saat jatkaa vuoroasi valmistamalla pizzoja. Valmistamisen jälkeen nostat uuden apinakortin.",
-      "tarkennus": "Jos valmistat pizzoja, nosta lopuksi uusi apinakortti."
+      "huom": "Saat jatkaa vuoroasi valmistamalla pizzoja. Jos valmistat pizzoja, nosta lopuksi uusi apinakortti."
     },
     {
       "n": 16,

@@ -9,7 +9,7 @@
   "hae": "Kortets nummer",
   "huom": "OBS!",
   "tarkennus": "Förtydligande",
-  "yleista": "Din speltur slutar när du lyfter apakortet. Nästa spelare kastar tärningen och flyttar fyllningar innan hen tillagar pizzor. Ett kort som kan sparas tillhör den som lyfte det.",
+  "yleista": "I grundspelet slutar din speltur när du lyfter apakortet, om inte kortet låter dig fortsätta. Nästa spelare kastar tärningen och flyttar fyllningar innan hen tillagar pizzor. I Hemliga pizzor kastar du ännu tärningen efter kortet. Ett kort som kan sparas tillhör den som lyfte det.",
   "kortit": [
     {
       "n": 1,
@@ -99,8 +99,7 @@
       "n": 15,
       "nimi": "Pizzaparty!",
       "ohje": "Alla fyllningar flyttas till linjen.",
-      "huom": "Du får fortsätta din speltur genom att tillaga pizzor. När du är klar lyfter du ett nytt apakort.",
-      "tarkennus": "Om du tillagar pizzor lyfter du till sist ett nytt apakort."
+      "huom": "Du får fortsätta din speltur genom att tillaga pizzor. Om du tillagar pizzor lyfter du till sist ett nytt apakort."
     },
     {
       "n": 16,
