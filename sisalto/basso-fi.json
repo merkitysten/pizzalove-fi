@@ -528,6 +528,22 @@
       "lisa": "Samalla vuorolla voi silti tehdä monta pizzaa, jos täytteet riittävät. Käytetyt täytteet palautetaan varastoon."
     },
     {
+      "id": "l-loppu",
+      "ryhma": "lauta",
+      "k": "Mitä tehdään, kun lautapelin pizzakortit loppuvat?",
+      "vitsi": "Niin monta pizzaa! Kutsu minutkin.",
+      "v": "Valmistetut pizzakortit sekoitetaan uudeksi pakaksi, ja peli jatkuu.",
+      "sanat": [
+        "loppuvat",
+        "loppui",
+        "pizzakortit loppu",
+        "kortit loppu",
+        "nostopak",
+        "pakka"
+      ],
+      "lisa": "Näin käy hyvin harvoin."
+    },
+    {
       "id": "l-pala",
       "ryhma": "lauta",
       "k": "Saanko palan, joka minulla jo on?",
@@ -817,7 +833,7 @@
       "ryhma": "kortti",
       "k": "Mitä tehdään, kun täytekortit loppuvat?",
       "vitsi": "Pizza ei saisi loppua koskaan.",
-      "v": "Pizza Bassossa käytetyt täytekortit sekoitetaan uudeksi nostopakaksi. Pizza Partyssa peli päättyy pian.",
+      "v": "Käytetyt täytekortit sekoitetaan uudeksi nostopakaksi. Pizza Partyssa peli päättyy pian.",
       "sanat": [
         "loppuvat",
         "loppui",
@@ -826,7 +842,7 @@
         "nostopak",
         "pakka"
       ],
-      "lisa": "Pizza Partyssa pelataan kädessä olevilla korteilla, kunnes kukaan ei enää pysty tekemään pizzaa."
+      "lisa": "Näin tehdään Pizza Bassossa ja Pizza Lovessa. Pizza Lovessa varastoissa olevat kortit jäävät paikoilleen. Pizza Partyssa pelataan kädessä olevilla korteilla, kunnes kukaan ei enää pysty tekemään pizzaa."
     },
     {
       "id": "k-love",

@@ -12,6 +12,7 @@ JUURI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 KOE = {
     'lauta': {
+        'mitä jos pizzakortit loppuvat': '!l-loppu',
         'mikä on hävikki': '!l-havikki', 'mitä jos varasto on tyhjä': 'l-havikki',
         'mitä tapahtuu kun linjasto on täynnä': 'l-pizzapartyt', 'mitkä ovat pizzapartyt': '!l-pizzapartyt',
         'saanko uuden vuoron': 'l-pizzapartyt', 'voiko peliä pelata yksin': '!pelaajat',
@@ -28,7 +29,7 @@ KOE = {
     },
     'kortti': {
         'montako korttia jaetaan': 'k-jako', 'kuka aloittaa': '!k-aloittaja',
-        'mitä jos täytekortit loppuvat': 'k-loppu', 'miten varasto toimii': '!k-varasto',
+        'mitä jos täytekortit loppuvat': '!k-loppu', 'miten varasto toimii': '!k-varasto',
         'miten vaihdan kortteja kaverin kanssa': 'k-vaihto', 'mikä on vaihtopizza': '!k-vaihtopizza',
         'saako kaverin kortin ottaa': 'k-vaihto', 'pitääkö vaihtoon suostua': '!k-vaihto',
         'miten kortin voi lukita': '!k-lukko', 'saako varaston kortteja siirtää': 'k-varasto',
