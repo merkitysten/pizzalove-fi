@@ -351,7 +351,7 @@
       },
       {
         "otsikko": "Préparer une pizza",
-        "html": "<p>Quand les ingrédients d’une pizza sont sur la chaîne, prépare la pizza et mets les parts dans ta boîte. Tu peux préparer plusieurs pizzas par tour, mais chaque ingrédient ne peut servir qu’à une seule pizza par tour. Remets les ingrédients utilisés dans la réserve et pioche une nouvelle carte pizza pour le plateau. Si les cartes pizza sont épuisées, mélange les cartes des pizzas préparées pour former une nouvelle pioche.</p>"
+        "html": "<p>Quand les ingrédients d’une pizza sont sur la chaîne, prépare la pizza et mets les parts dans ta boîte. Tu peux préparer plusieurs pizzas, mais un même ingrédient ne suffit que pour une seule pizza. L’ingrédient utilisé retourne dans la réserve, et tu peux le réutiliser quand il est de nouveau sur la chaîne. Pioche une nouvelle carte pizza pour le plateau. Si les cartes pizza sont épuisées, mélange les cartes des pizzas préparées pour former une nouvelle pioche.</p>"
       },
       {
         "otsikko": "Piocher une carte singe",

@@ -158,7 +158,7 @@
   ],
   "pizza_saannot": [
     "Tu peux préparer plusieurs pizzas s’il y a assez d’ingrédients sur la chaîne pour toutes.",
-    "Un même ingrédient ne peut servir qu’à préparer <b>une seule pizza</b> par tour."
+    "Un même ingrédient ne suffit que pour <b>une seule pizza</b>. L’ingrédient utilisé retourne dans la réserve et peut resservir quand il est de nouveau sur la chaîne."
   ],
   "esimerkki_otsikko": "Exemple",
   "esimerkki": "Dans cet exemple, les ingrédients de la chaîne te permettent de préparer deux pizzas : la pizza jambon et la pizza olive-ananas-crevette.",
@@ -295,7 +295,7 @@
         "kohdat": [
           "Les ingrédients (E) de la pizza (B) doivent être sur la chaîne (H).",
           "Tu peux préparer plusieurs pizzas pendant ton tour.",
-          "Chaque ingrédient ne sert qu’à une seule pizza par tour.",
+          "Un même ingrédient ne sert qu’à une seule pizza à la fois.",
           "Remets les ingrédients utilisés dans la réserve (F).",
           "Mets les parts dans ta boîte (C).",
           "Pioche une nouvelle carte pizza pour le plateau."
@@ -378,7 +378,7 @@
       ],
       "pizza_saannot": [
         "Vous pouvez préparer plusieurs pizzas pendant un tour, s’il y a assez d’ingrédients sur la chaîne.",
-        "Chaque ingrédient ne sert qu’à <b>une seule pizza</b> par tour."
+        "Un même ingrédient ne suffit que pour <b>une seule pizza</b>. L’ingrédient utilisé retourne dans la réserve et peut resservir quand il est de nouveau sur la chaîne."
       ],
       "sydan_otsikko": "Pizza poisson (10)",
       "sydan": "La pizza poisson vaut 10 : elle donne une part en plus, au choix. Tu la reconnais à ce symbole.",

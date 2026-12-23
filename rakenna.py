@@ -14,9 +14,11 @@ uudelleen joka ajossa. Muuta tekstiä sisalto/*.json:ssa ja ulkoasua
 julkinen/tyyli.css:ssä. Poikkeus: docs/play/ (pelit) ja docs/pdf/
 eivät ole rakentajan tuotosta, vaan ne kopioidaan julkinen/-kansiosta.
 """
-import copy, json, os, re, shutil, html
+import copy, json, os, re, shutil, html, sys
 
 JUURI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(JUURI, 'tyokalut'))
+import koneteksti                         # noqa: E402
 SISALTO = os.path.join(JUURI, 'sisalto')
 JULKINEN = os.path.join(JUURI, 'julkinen')
 ULOS = os.path.join(JUURI, 'docs')
@@ -103,6 +105,7 @@ def lue_konekaannokset():
                     d = json.load(f)
                 if d.get('konekaannos') and d['kieli'] not in KIELET:
                     lisaa_loppuneet_kortit(d)
+                    koneteksti.paikkaa(d)
                     out[d['kieli']] = d
     return out
 # Korttipelin sivun nimi kielen mukaan (Marko 15.11.2026: «voisko se olla vain

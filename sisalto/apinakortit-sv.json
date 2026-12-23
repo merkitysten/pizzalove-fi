@@ -190,9 +190,8 @@
     {
       "n": 30,
       "nimi": "Du tycker att pizza är det viktigaste.",
-      "ohje": "Tillaga en pizza antingen före eller efter att du har kastat tärningen.",
-      "huom": "Kortet kan sparas och spelas senare.",
-      "tarkennus": "Du får tillaga pizzor både före och efter tärningskastet."
+      "ohje": "Du får tillaga pizzor två gånger under din speltur: före tärningskastet och efter det.",
+      "huom": "Kortet kan sparas och spelas senare."
     },
     {
       "n": 31,

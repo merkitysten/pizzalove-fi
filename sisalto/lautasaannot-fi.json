@@ -210,7 +210,7 @@
       ],
       "pizza_saannot": [
         "Voitte valmistaa vuoron aikana useita pizzoja, jos linjastolla on niihin riittävästi täytteitä.",
-        "Täytettä voi käyttää vuoron aikana vain <b>yhteen pizzaan</b>."
+        "Sama täyte riittää vain <b>yhteen pizzaan</b>. Käytetty täyte palaa varastoon, ja sitä saa käyttää uudelleen, kun se on taas linjastolla."
       ],
       "sydan_otsikko": "Kalapizza (10)",
       "sydan": "Kalapizzan arvo on 10: siitä saa yhden vapaavalintaisen lisäpalan. Tunnistat sen tästä kuvakkeesta.",
@@ -313,7 +313,7 @@
   ],
   "pizza_saannot": [
     "Pizzoja voi valmistaa useita, jos niihin kaikkiin riittää linjastolla täytteitä.",
-    "Samaa täytettä voi käyttää vuoron aikana vain <b>yhden pizzan</b> valmistamiseen."
+    "Sama täyte riittää vain <b>yhteen pizzaan</b>. Käytetty täyte palaa varastoon, ja sitä saa käyttää uudelleen, kun se on taas linjastolla."
   ],
   "esimerkki_otsikko": "Esimerkki",
   "esimerkki": "Tässä esimerkissä linjastolla olevilla täytteillä voit valmistaa kaksi pizzaa: kinkun sekä oliivi-ananas-katkaravun.",
@@ -450,7 +450,7 @@
         "kohdat": [
           "Linjastolla (H) tulee olla pizzaan (B) tarvittavat täytteet (E).",
           "Voit valmistaa vuoron aikana useita pizzoja.",
-          "Täytettä voi käyttää vuoron aikana vain yhteen pizzaan.",
+          "Sama täyte riittää kerralla vain yhteen pizzaan.",
           "Palauta käytetyt täytteet varastoon (F).",
           "Kerää palat boksiisi (C).",
           "Nosta pakasta uusi pizzakortti pelilaudalle."

@@ -158,7 +158,7 @@
   ],
   "pizza_saannot": [
     "Pízz môžete pripraviť viac, ak je na linke dosť prísad na všetky.",
-    "Tú istú prísadu môžete v jednom ťahu použiť len na prípravu <b>jednej pizze</b>."
+    "Jedna prísada stačí len na <b>jednu pizzu</b>. Použitá prísada sa vráti do skladu a možno ju použiť znova, keď je opäť na linke."
   ],
   "esimerkki_otsikko": "Príklad",
   "esimerkki": "V tomto príklade môžete z prísad na linke pripraviť dve pizze: šunkovú a pizzu s olivou, ananásom a krevetou.",
@@ -303,7 +303,7 @@
         "kohdat": [
           "Prísady (E) potrebné pre pizzu (B) musia byť na linke (H).",
           "Vo svojom ťahu môžete pripraviť viac pízz.",
-          "Každú prísadu možno v jednom ťahu použiť len na jednu pizzu.",
+          "Každú prísadu možno naraz použiť len na jednu pizzu.",
           "Použité prísady vráťte do skladu (F).",
           "Kúsky si dajte do krabice (C).",
           "Z balíčka položte na herný plán novú kartu pizze."
@@ -385,7 +385,7 @@
       ],
       "pizza_saannot": [
         "V jednom ťahu môžete pripraviť viac pízz, ak je na linke dosť prísad.",
-        "Každú prísadu môžete v jednom ťahu použiť len na <b>jednu pizzu</b>."
+        "Jedna prísada stačí len na <b>jednu pizzu</b>. Použitá prísada sa vráti do skladu a možno ju použiť znova, keď je opäť na linke."
       ],
       "sydan_otsikko": "Rybia pizza (10)",
       "sydan": "Rybia pizza má hodnotu 10: dá jeden kúsok navyše podľa vlastného výberu. Spoznáte ju podľa tohto symbolu.",

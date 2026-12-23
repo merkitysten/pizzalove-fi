@@ -69,6 +69,7 @@ TANNE = os.path.dirname(os.path.abspath(__file__))
 # levy tayttyi). Yksi lahde: tyokalut/chromeprofiilit.py.
 sys.path.insert(0, os.path.join(TANNE, 'tyokalut'))
 import chromeprofiilit                    # noqa: E402
+import koneteksti                         # noqa: E402
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 PELIVALINTA = os.path.join(TANNE, 'julkinen', 'play', 'pelivalinta.js')
 
@@ -150,6 +151,7 @@ def sisalto(kieli):
     k = KIELET[kieli]
     if k.get('kone'):
         d = json.load(open(os.path.join(KONEKAANNOS, kieli + '.json'), encoding='utf-8'))
+        koneteksti.paikkaa(d)
         return d['lauta']['saannot'], d['lauta']['kortit']
     return (json.load(open(os.path.join(TANNE, 'sisalto', k['lahde']), encoding='utf-8')),
             json.load(open(os.path.join(TANNE, 'sisalto', k['kortit']), encoding='utf-8')))

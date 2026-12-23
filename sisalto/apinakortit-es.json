@@ -190,9 +190,8 @@
     {
       "n": 30,
       "nimi": "Solo piensas en pizza.",
-      "ohje": "Prepara una pizza antes o después de tirar el dado.",
-      "huom": "La carta se puede guardar y jugar más tarde.",
-      "tarkennus": "Puedes preparar pizzas antes y después de tirar el dado."
+      "ohje": "Puedes preparar pizzas dos veces en tu turno: antes de tirar el dado y después.",
+      "huom": "La carta se puede guardar y jugar más tarde."
     },
     {
       "n": 31,

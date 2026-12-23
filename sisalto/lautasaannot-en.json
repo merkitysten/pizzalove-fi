@@ -160,7 +160,7 @@
   ],
   "pizza_saannot": [
     "You can make several pizzas if there are enough toppings on the line for all of them.",
-    "The same topping can only be used for <b>one pizza</b> per turn."
+    "The same topping is only enough for <b>one pizza</b>. A used topping returns to the storage and can be used again once it is back on the line."
   ],
   "esimerkki_otsikko": "Example",
   "esimerkki": "In this example, you can make two pizzas with the toppings on the line: ham, and olive–pineapple–shrimp.",
@@ -297,7 +297,7 @@
         "kohdat": [
           "Pizzas (B) are made with the toppings (E) on the line (H).",
           "You can make several pizzas per turn.",
-          "Each topping can only be used for one pizza per turn.",
+          "Each topping can only be used for one pizza at a time.",
           "Return the used toppings to the storage (F).",
           "Collect slices into your box (C).",
           "Draw a new pizza card from the deck to the board."
@@ -379,7 +379,7 @@
       ],
       "pizza_saannot": [
         "You can make several pizzas per turn, if there are enough toppings on the line.",
-        "Each topping can only be used for <b>one pizza</b> per turn."
+        "The same topping is only enough for <b>one pizza</b>. A used topping returns to the storage and can be used again once it is back on the line."
       ],
       "sydan_otsikko": "Fish pizza (10)",
       "sydan": "The fish pizza is worth 10: it gives one extra slice of your choice. You recognise it by this symbol.",

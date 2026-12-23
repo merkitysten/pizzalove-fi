@@ -351,7 +351,7 @@
       },
       {
         "otsikko": "Príprava pizze",
-        "html": "<p>Keď sú prísady potrebné pre pizzu na linke, pripravte pizzu a kúsky si dajte do krabice. Za ťah môžete pripraviť viac pízz, ale každú prísadu môžete v jednom ťahu použiť len na jednu pizzu. Použité prísady vráťte do skladu a z balíčka si na plán dobierte novú kartu pizze. Ak sa minú karty pizze, zamiešajte karty pripravených pízz do nového balíčka.</p>"
+        "html": "<p>Keď sú prísady potrebné pre pizzu na linke, pripravte pizzu a kúsky si dajte do krabice. Môžete pripraviť viac pízz, ale jedna prísada stačí len na jednu pizzu. Použitá prísada sa vráti do skladu a môžete ju použiť znova, keď je opäť na linke. Z balíčka si na plán dobierte novú kartu pizze. Ak sa minú karty pizze, zamiešajte karty pripravených pízz do nového balíčka.</p>"
       },
       {
         "otsikko": "Opičia karta",

@@ -190,10 +190,9 @@
     {
       "n": 30,
       "nimi": "You have pizza on your mind.",
-      "ohje": "Make a pizza either before or after rolling the dice.",
+      "ohje": "You may make pizzas twice during your turn: before and after rolling the dice.",
       "huom": "The card can be saved and played later.",
-      "virhe": "In the printed English rules, this card is numbered 31 by mistake.",
-      "tarkennus": "You may make pizzas both before and after rolling the dice."
+      "virhe": "In the printed English rules, this card is numbered 31 by mistake."
     },
     {
       "n": 31,

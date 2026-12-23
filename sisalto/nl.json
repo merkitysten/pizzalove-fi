@@ -351,7 +351,7 @@
       },
       {
         "otsikko": "Pizza’s maken",
-        "html": "<p>Liggen de toppings die een pizza nodig heeft op de lopende band, maak dan de pizza en verzamel de stukken in je doos. Je kunt meerdere pizza’s per beurt maken, maar elke topping mag per beurt maar voor één pizza worden gebruikt. Leg de gebruikte toppings terug in de voorraad en leg een nieuwe pizzakaart van de stapel op het bord. Als de pizzakaarten op zijn, schud je de gemaakte pizzakaarten tot een nieuwe stapel.</p>"
+        "html": "<p>Liggen de toppings die een pizza nodig heeft op de lopende band, maak dan de pizza en verzamel de stukken in je doos. Je kunt meerdere pizza’s maken, maar een topping is maar genoeg voor één pizza. Een gebruikte topping gaat terug naar de voorraad en je mag hem opnieuw gebruiken zodra hij weer op de lopende band ligt. Leg een nieuwe pizzakaart van de stapel op het bord. Als de pizzakaarten op zijn, schud je de gemaakte pizzakaarten tot een nieuwe stapel.</p>"
       },
       {
         "otsikko": "Een apenkaart trekken",

@@ -190,9 +190,8 @@
     {
       "n": 30,
       "nimi": "Für dich ist Pizza das Wichtigste.",
-      "ohje": "Bereite eine Pizza entweder vor oder nach dem Würfeln zu.",
-      "huom": "Die Karte kann aufbewahrt und später gespielt werden.",
-      "tarkennus": "Du darfst vor und nach dem Würfeln Pizzas zubereiten."
+      "ohje": "Du darfst in deinem Zug zweimal Pizzas zubereiten: vor dem Würfeln und danach.",
+      "huom": "Die Karte kann aufbewahrt und später gespielt werden."
     },
     {
       "n": 31,

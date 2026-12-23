@@ -356,7 +356,7 @@
       },
       {
         "otsikko": "Tillaga pizza",
-        "html": "<p>När fyllningarna som pizzan behöver finns på linjen, tillaga pizzan och samla bitarna till din box. Du kan tillaga flera pizzor per speltur, men varje fyllning får bara användas till en pizza per speltur. Returnera använda fyllningar till lagret och dra ett nytt pizzakort från kortleken till spelbrädet. Om pizzakorten tar slut, blanda de tillagade pizzakorten till en ny kortlek.</p>"
+        "html": "<p>När fyllningarna som pizzan behöver finns på linjen, tillaga pizzan och samla bitarna till din box. Du kan tillaga flera pizzor, men samma fyllning räcker bara till en pizza. En använd fyllning går tillbaka till lagret, och du får använda den igen när den är tillbaka på linjen. Dra ett nytt pizzakort från kortleken till spelbrädet. Om pizzakorten tar slut, blanda de tillagade pizzakorten till en ny kortlek.</p>"
       },
       {
         "otsikko": "Lyfta ett apakort",

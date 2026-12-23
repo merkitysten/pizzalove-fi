@@ -403,7 +403,7 @@
       },
       {
         "otsikko": "Pizzan valmistaminen",
-        "html": "<p>Kun linjastolla on pizzaan tarvittavat täytteet, valmista pizza ja kerää palat boksiisi. Voit valmistaa vuoron aikana useita pizzoja, mutta samaa täytettä voi käyttää vain yhteen pizzaan. Palauta käytetyt täytteet varastoon ja nosta pakasta uusi pizzakortti pelilaudalle. Jos pizzakortit loppuvat, sekoita valmistetut pizzakortit uudeksi pakaksi.</p>"
+        "html": "<p>Kun linjastolla on pizzaan tarvittavat täytteet, valmista pizza ja kerää palat boksiisi. Voit valmistaa useita pizzoja, mutta sama täyte riittää vain yhteen pizzaan. Käytetty täyte palaa varastoon, ja saat käyttää sitä uudelleen, kun se on taas linjastolla. Nosta pakasta uusi pizzakortti pelilaudalle. Jos pizzakortit loppuvat, sekoita valmistetut pizzakortit uudeksi pakaksi.</p>"
       },
       {
         "otsikko": "Apinakortin nostaminen",

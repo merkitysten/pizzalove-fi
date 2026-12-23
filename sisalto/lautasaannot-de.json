@@ -158,7 +158,7 @@
   ],
   "pizza_saannot": [
     "Du kannst mehrere Pizzas zubereiten, wenn auf dem Band für alle genug Beläge liegen.",
-    "Denselben Belag darfst du in einem Zug nur für <b>eine Pizza</b> verwenden."
+    "Ein Belag reicht nur für <b>eine Pizza</b>. Ein verwendeter Belag kommt ins Lager zurück und darf erneut verwendet werden, wenn er wieder auf dem Band liegt."
   ],
   "esimerkki_otsikko": "Beispiel",
   "esimerkki": "In diesem Beispiel kannst du mit den Belägen auf dem Band zwei Pizzas zubereiten: den Schinken und die Olive-Ananas-Garnele.",
@@ -303,7 +303,7 @@
         "kohdat": [
           "Die Beläge (E) der Pizza (B) müssen auf dem Band (H) liegen.",
           "Du kannst in deinem Zug mehrere Pizzas zubereiten.",
-          "Jeder Belag darf pro Zug nur für eine Pizza verwendet werden.",
+          "Ein Belag reicht immer nur für eine Pizza auf einmal.",
           "Bringe die verwendeten Beläge ins Lager (F) zurück.",
           "Lege die Stücke in deine Box (C).",
           "Lege eine neue Pizzakarte vom Stapel auf das Spielbrett."
@@ -385,7 +385,7 @@
       ],
       "pizza_saannot": [
         "Ihr könnt in einem Zug mehrere Pizzas zubereiten, wenn genug Beläge auf dem Band liegen.",
-        "Jeder Belag darf pro Zug nur für <b>eine Pizza</b> verwendet werden."
+        "Ein Belag reicht nur für <b>eine Pizza</b>. Ein verwendeter Belag kommt ins Lager zurück und darf erneut verwendet werden, wenn er wieder auf dem Band liegt."
       ],
       "sydan_otsikko": "Fischpizza (10)",
       "sydan": "Die Fischpizza ist 10 wert: Sie bringt ein zusätzliches Stück nach Wahl. Du erkennst sie an diesem Symbol.",

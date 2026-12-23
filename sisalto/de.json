@@ -351,7 +351,7 @@
       },
       {
         "otsikko": "Pizza zubereiten",
-        "html": "<p>Wenn die Beläge, die eine Pizza braucht, auf dem Band liegen, bereite die Pizza zu und sammle die Stücke in deiner Box. Du kannst in einem Zug mehrere Pizzas zubereiten, aber jeder Belag darf pro Zug nur für eine Pizza verwendet werden. Bringe die verwendeten Beläge ins Lager zurück und lege eine neue Pizzakarte vom Stapel auf das Spielbrett. Wenn die Pizzakarten ausgehen, mische die zubereiteten Pizzakarten zu einem neuen Stapel.</p>"
+        "html": "<p>Wenn die Beläge, die eine Pizza braucht, auf dem Band liegen, bereite die Pizza zu und sammle die Stücke in deiner Box. Du kannst mehrere Pizzas zubereiten, aber ein Belag reicht nur für eine Pizza. Ein verwendeter Belag kommt ins Lager zurück, und du darfst ihn erneut verwenden, wenn er wieder auf dem Band liegt. Lege eine neue Pizzakarte vom Stapel auf das Spielbrett. Wenn die Pizzakarten ausgehen, mische die zubereiteten Pizzakarten zu einem neuen Stapel.</p>"
       },
       {
         "otsikko": "Eine Affenkarte ziehen",

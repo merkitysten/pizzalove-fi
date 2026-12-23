@@ -190,10 +190,9 @@
     {
       "n": 30,
       "nimi": "Myslíte len na pizzu.",
-      "ohje": "Pripravte pizzu buď pred hodom kockou, alebo po ňom.",
+      "ohje": "Vo svojom ťahu môžete pripravovať pizze dvakrát: pred hodom kockou a po ňom.",
       "huom": "Kartu si môžete odložiť a zahrať neskôr.",
-      "virhe": "V tlačených anglických pravidlách má táto karta omylom číslo 31.",
-      "tarkennus": "Pizze môžete pripravovať pred hodom kockou aj po ňom."
+      "virhe": "V tlačených anglických pravidlách má táto karta omylom číslo 31."
     },
     {
       "n": 31,

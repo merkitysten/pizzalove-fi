@@ -190,9 +190,8 @@
     {
       "n": 30,
       "nimi": "Mielestäsi pizza on pääasia.",
-      "ohje": "Valmista pizzaa joko ennen tai jälkeen nopan heiton.",
-      "huom": "Kortin voi säästää ja pelata myöhemmin.",
-      "tarkennus": "Saat valmistaa pizzoja sekä ennen nopan heittoa että sen jälkeen."
+      "ohje": "Saat valmistaa pizzoja kaksi kertaa vuorosi aikana: ennen nopan heittoa ja sen jälkeen.",
+      "huom": "Kortin voi säästää ja pelata myöhemmin."
     },
     {
       "n": 31,

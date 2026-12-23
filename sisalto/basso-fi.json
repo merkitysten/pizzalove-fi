@@ -1166,7 +1166,7 @@
       },
       "valmistaa": {
         "nimi": "Pizzan valmistaminen",
-        "teksti": "Kun pizzan kaikki täytteet ovat linjastolla, saat valmistaa sen. Ota täytteitä vastaavat palat boksiisi ja palauta täytteet varastoon. Samaa täytettä voi käyttää vain yhteen pizzaan, eikä samaa palaa voi saada kahdesti."
+        "teksti": "Kun pizzan kaikki täytteet ovat linjastolla, saat valmistaa sen. Ota täytteitä vastaavat palat boksiisi ja palauta täytteet varastoon. Sama täyte riittää vain yhteen pizzaan, mutta saat käyttää sitä uudelleen, kun se on taas linjastolla. Samaa palaa ei voi saada kahdesti."
       },
       "apinakortti": {
         "nimi": "Apinakortti",

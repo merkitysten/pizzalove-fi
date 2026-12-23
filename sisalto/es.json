@@ -351,7 +351,7 @@
       },
       {
         "otsikko": "Preparar pizzas",
-        "html": "<p>Cuando los ingredientes que necesita una pizza están en la línea, prepara la pizza y guarda las porciones en tu caja. Puedes preparar varias pizzas en un turno, pero cada ingrediente solo se puede usar para una pizza por turno. Devuelve los ingredientes usados al almacén y pon en el tablero una nueva carta de pizza del mazo. Si se acaban las cartas de pizza, baraja las cartas de las pizzas ya preparadas para formar un nuevo mazo.</p>"
+        "html": "<p>Cuando los ingredientes que necesita una pizza están en la línea, prepara la pizza y guarda las porciones en tu caja. Puedes preparar varias pizzas, pero un mismo ingrediente solo alcanza para una pizza. El ingrediente usado vuelve al almacén y puedes usarlo otra vez cuando esté de nuevo en la línea. Pon en el tablero una nueva carta de pizza del mazo. Si se acaban las cartas de pizza, baraja las cartas de las pizzas ya preparadas para formar un nuevo mazo.</p>"
       },
       {
         "otsikko": "Robar una carta de mono",
