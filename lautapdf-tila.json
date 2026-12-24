@@ -18,5 +18,35 @@
   "leima": "b2da9a137753",
   "ok": true,
   "yritykset": 0
+ },
+ "ko": {
+  "leima": "4b37844bd3dd",
+  "ok": true,
+  "yritykset": 0
+ },
+ "pl": {
+  "leima": "75f91134fa23",
+  "ok": true,
+  "yritykset": 0
+ },
+ "ru": {
+  "leima": "1e0545141bbb",
+  "ok": true,
+  "yritykset": 0
+ },
+ "se": {
+  "leima": "155283784cca",
+  "ok": true,
+  "yritykset": 0
+ },
+ "tr": {
+  "leima": "01f556fb54ff",
+  "ok": true,
+  "yritykset": 0
+ },
+ "vi": {
+  "leima": "8e0b9802e300",
+  "ok": true,
+  "yritykset": 0
  }
 }
