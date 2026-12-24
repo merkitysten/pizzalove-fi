@@ -1942,6 +1942,17 @@ Jäljellä: värityskuvat 13 ja 17–22 sekä somekuvat 13 ja 17–19 vanhalla r
 - **Coden muotoilemat tekstit (ei dokissa, Marko voi muuttaa):** «Napauta korttia ja sitten kysymystä, jonka alle se kuuluu.», «Napauta nyt paikkaa kysymyksen alla.», «Napauta ensin korttia.», «Kortti kuuluu toisen kysymyksen alle.», «Napauta seuraavaa korttia.», «Kuka sopii kaikkiin kolmeen?», «Napauta lahjaa.», kuittaukset «Selvitit, kuka on joulupukki.» / «Kansi selvitti, kuka on joulupukki.» ja «Avasit lahjasi.» / «Basso auttoi avaamaan lahjasi.»
 - **Vartija:** kävelyhaarat `.todiste` ja `.lahja`, 31 mutaatiota (`--mutaatiot --vain=P146/24`). Leimat `?v=2026122301`. Vanha varapolku kantoi myös kolmea P72-mutaatiota; niillä on nyt omat väitteensä (`karusellinSaannot`).
 
+## P147 (24.12. klo 8.30) Luukku 24: korjaukset Markon testin jälkeen. Code tekee HETI, luukku on auki.
+
+Marko testasi luukun 24 puhelimella 24.12. aamulla.
+
+1. **Äänet korjattu (koordinaattori, valmiina repossa):** `aanet/luukku-24-a.m4a` (260,4 s): mukaan puuttunut «Sen kädessä oli lasikupu,» (pizzamiljonäärin kohta), vatsojen murinat kokonaan («Sitten toisen» puuttui) ja Kannen «Ja kolmas:». `aanet/kysymys-24-3.m4a`: alkaa nyt «Kuka haluaa jakaa?» (ennen puuttui «Kuka»). Ei koodimuutosta, mutta nosta äänien välimuistileima.
+2. **Todistekortit eivät saa olla valmiiksi järjestyksessä.** Nyt kortit tulevat pakkaan kysymysten järjestyksessä (kaksi ensimmäistä 1. kysymykseen jne.), joten tehtävä ratkeaa itsestään. Näytä kortit pakassa järjestyksessä **3, 6, 1, 5, 2, 4** (kortin numero = `todiste-24-N`, äänet ja oikeat lokerot pysyvät kortin numeron mukana). Kiinteä järjestys, ei satunnaista, jotta jokainen lapsi saa saman tehtävän; vierekkäin ei ole kahta saman kysymyksen korttia.
+3. **Ääninappi kysymyksiin ja kortteihin.** Lapsi ei välttämättä osaa lukea. Jokaisessa kysymyslaatikossa näkyvä pieni kaiutinnappi (sama SVG-kuvake kuin muualla kalenterissa «Kuuntele»-toiminnossa, ei emojia, P110), joka soittaa `kysymys-24-N`. Kortin napautus soittaa `todiste-24-N` (P146:n lisäys 22.12.); jos se ei vielä soi, korjaa. Ääni katkaisee edellisen äänen.
+4. **Lahjapizza näyttää liian tyhjältä.** Nyt jokaista valittua täytettä on pizzassa yksi pala. Piirrä jokaista valittua täytettä **8 palaa**, levitettynä tasaisesti pohjan sisälle (enintään 75 % säteestä, ei reunan yli), pieni satunnainen kierto ja koon vaihtelu (±10 %), kiinteällä siemenellä, jotta kuva on joka kerta sama. Kahdella täytteellä 16 palaa sekaisin, ei rinkeissä.
+5. **Varakulku (laitteella ei tallennettua toivetta):** Marko teki pizzan itse luukussa 24, ja silti kalenteri sanoi «Juuri sitä sinä toivoit jo joulukuun toisena päivänä». Varakulussa soi vain `lahja-24-1` ja täytteiden sanaäänet, **ei** `lahja-24-2`:ta, eikä tekstiä «…toivoit jo joulukuun toisena päivänä» näytetä. Tallenna valinta toiveeksi kuten luukussa 2.
+6. Testaa 360 × 640: kortit sekaisin, kaiutinnapit soivat, lahjapizzassa runsaasti täytteitä, varakulku ilman lahja-24-2:ta. Linkki `?paiva=24`.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.
