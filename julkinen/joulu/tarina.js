@@ -2166,6 +2166,14 @@ window.TARINA = {
       "Kuka osaa tehdä joulupizzaa?",
       "Kuka haluaa jakaa?"
      ],
+     "jarjestys": [
+      3,
+      6,
+      1,
+      5,
+      2,
+      4
+     ],
      "kortit": [
       {
        "paiva": 2,
@@ -2248,6 +2256,7 @@ window.TARINA = {
      ],
      "sanat": {
       "lokero": "Kysymys {N}: aseta kortti tähän",
+      "kuuntele": "Kuuntele kysymys {N}",
       "jatka": "Jatka tarinaa"
      },
      "vastaukset": {
@@ -2281,7 +2290,8 @@ window.TARINA = {
       "jatka": "Jatka tarinaa"
      },
      "vastaukset": {
-      "avattu": "Pizza, jossa on {TOIVE}. Juuri sitä sinä toivoit jo joulukuun toisena päivänä."
+      "avattu": "Pizza, jossa on {TOIVE}. Juuri sitä sinä toivoit jo joulukuun toisena päivänä.",
+      "avattuNyt": "Pizza, jossa on {TOIVE}."
      },
      "kuittaus": "Avasit lahjasi.",
      "kuittausApu": "Basso auttoi avaamaan lahjasi.",

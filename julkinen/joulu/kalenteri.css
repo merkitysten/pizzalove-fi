@@ -3314,6 +3314,14 @@ button,input,select,textarea{font-family:inherit}
   cursor: pointer;
 }
 .todisteet__teksti:disabled { cursor: default; }
+/* Kysymys ja sen kaiutin (P147). Ratkaistuna kaiutin poistuu. */
+.todisteet__rivi { display: flex; align-items: center; gap: 8px; }
+.todisteet__rivi .todisteet__teksti { flex: 1 1 auto; width: auto; min-width: 0; }
+.todisteet__kuuntele { display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; width: 44px; height: 44px; margin: 0; padding: 0; border: 2px solid #d9a441;
+  border-radius: 50%; background: #fffaf1; color: #7a4a12; cursor: pointer; }
+.todisteet__kuuntele svg { width: 22px; height: 22px; }
+.todisteet__kuuntele:disabled { display: none; }
 .todisteet__lokero {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

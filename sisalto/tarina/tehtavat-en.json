@@ -1488,6 +1488,10 @@
    "fi": "Kysymys {N}: aseta kortti tähän",
    "en": ""
   },
+  "luukut.24.0.sanat.kuuntele": {
+   "fi": "Kuuntele kysymys {N}",
+   "en": ""
+  },
   "luukut.24.0.sanat.jatka": {
    "fi": "Jatka tarinaa",
    "en": ""
@@ -1542,6 +1546,10 @@
   },
   "luukut.24.1.vastaukset.avattu": {
    "fi": "Pizza, jossa on {TOIVE}. Juuri sitä sinä toivoit jo joulukuun toisena päivänä.",
+   "en": ""
+  },
+  "luukut.24.1.vastaukset.avattuNyt": {
+   "fi": "Pizza, jossa on {TOIVE}.",
    "en": ""
   },
   "luukut.24.1.kuittaus": {

@@ -1953,6 +1953,14 @@ Marko testasi luukun 24 puhelimella 24.12. aamulla.
 5. **Varakulku (laitteella ei tallennettua toivetta):** Marko teki pizzan itse luukussa 24, ja silti kalenteri sanoi «Juuri sitä sinä toivoit jo joulukuun toisena päivänä». Varakulussa soi vain `lahja-24-1` ja täytteiden sanaäänet, **ei** `lahja-24-2`:ta, eikä tekstiä «…toivoit jo joulukuun toisena päivänä» näytetä. Tallenna valinta toiveeksi kuten luukussa 2.
 6. Testaa 360 × 640: kortit sekaisin, kaiutinnapit soivat, lahjapizzassa runsaasti täytteitä, varakulku ilman lahja-24-2:ta. Linkki `?paiva=24`.
 
+✅ **P147 tehty (Code 24.12.).** Muutokset ovat sekä kalenterissa että kuvakirjassa.
+- **Kortit:** järjestys on datassa (`jarjestys` `tehtavat.json`:issa). Kortin numero, ääni ja oikea kysymys pysyvät kortin mukana.
+- **Kaiutin:** 44 px:n nappi joka kysymyksessä. Se soi myös silloin, kun lapsi on ottanut äänen pois päältä. Kortin napautus soittaa kortin, kun ääni on päällä. Kysymyksen tekstin napautus toimii ennallaan.
+- **Pizza:** 8 palaa täytettä kohti, sekaisin ja joka kerta samoin. Palat ovat sitä isompia, mitä vähemmän niitä on. Sama koskee paketissa tehtyä pizzaa. Jos lapsi on itse laittanut siihen vähintään yhtä monta palaa, hänen oma asettelunsa jää.
+- **Lause:** `lahja-24-2` ja «Juuri sitä sinä toivoit jo joulukuun toisena päivänä.» tulevat vain, jos luukku 2 on koettu ja toive oli jo laitteella. Muuten teksti on «Pizza, jossa on {TOIVE}.»
+- **Äänien leima:** äänitiedostoilla ei ole `?v=`-leimaa. Palvelin antaa niille 10 minuutin välimuistin, joten korjatut äänet tulevat laitteille itsestään.
+- **Vartija:** 13 mutaatiota (`--mutaatiot --vain=P147/24`). Leimat `?v=2026122401`.
+
 ## Odottaa Markon päätöstä
 
 - **Idea, harkinnassa (Marko 20.12.): Pahvi on tämän vuoden joulupukki.** Pahvi löytää joulun ihmeen ja oppii taas jakamaan ja iloitsemaan jakamisesta, kun näkee, että apinatkin oppivat sen. Vaikuttaa luukkuihin 22–24: luukun 23 salapoliisitehtävän vastaus (nykyisin vaihtoehdot Basso, Poksi, Basso ja Poksi yhdessä, lyhdyn kantaja) ja luukun 24 reki. Kirjoitettu luonnokseen P137 (20.12.); lopullinen päätös Markon luvun jälkeen.

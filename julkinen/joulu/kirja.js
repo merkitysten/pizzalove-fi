@@ -56,6 +56,7 @@ var KIRJA = (function () {
     lauseke: lue('-lauseke', null),
     kympit:  lista(lue('-kympit', []))
   };
+  lapsi.toiveLuukusta2 = lapsi.koetut.indexOf(2) >= 0;   // P147, ks. `TEHTAVAT.lahja`
   /* Tehtävän ääni kuuluu, jos ääni on päällä kalenterissa tai lapsi on
      painanut kirjassa jotain kuuntelunappia. */
   var aaniPaalla = lue('-aani', false) === true;
@@ -543,7 +544,18 @@ var KIRJA = (function () {
     return {
       taytteet: T.taytteet,
       toive: function () { return lapsi.toive; },
-      tallennaToive: function (arvot) { lapsi.toive = arvot.slice(); paivitaTekstit(); },
+      tallennaToive: function (arvot) {
+        lapsi.toive = arvot.slice();
+        lapsi.toiveLuukusta2 = !!(oma.l && oma.l.paiva === 2);
+        paivitaTekstit();
+      },
+      toiveLuukusta2: function () { return lapsi.toiveLuukusta2; },
+      soitaNappi: function (nimi) {
+        aaniPaalla = true;
+        lopetaAani();
+        NorsuAani.avaa();
+        return NorsuAani.soita(nimi);
+      },
       tallennaLauseke: function (x) { lapsi.lauseke = x; paivitaTekstit(); },
       lueKympit: function () { return lapsi.kympit.slice(); },
       tallennaKympit: function (x) { lapsi.kympit = x.slice(); },
@@ -1277,6 +1289,17 @@ function kirjanItsetesti(K) {
 
     /* Kirjassa valittu toivepizza näkyy heti tarinassa, muttei laitteella. */
     var apu = K.apuvalineet({});
+    /* P147: kirja tietää, tehtiinkö toive luukussa 2 vai vasta luukussa 24. */
+    [2, 24].forEach(function (p) {
+      var a = K.apuvalineet({ l: { paiva: p } });
+      a.tallennaToive([3]);
+      vaite(a.toiveLuukusta2() === (p === 2), 'kirja: luukussa ' + p + ' tehdyn toiveen alkuperä on väärä');
+    });
+    var sOli = NorsuAani.soita, soiNappi = [];
+    NorsuAani.soita = function (n) { soiNappi.push(n); return Promise.resolve(true); };
+    apu.soitaNappi('kysymys-24-1');
+    NorsuAani.soita = sOli;
+    vaite(soiNappi.join(',') === 'kysymys-24-1', 'kirja: kysymyksen kaiutin ei soi');
     apu.tallennaToive([T.taytteet[2].arvo, T.taytteet[0].arvo]);
     vaite(teksti(document.getElementById('luukku-2')).indexOf(J.luettelo(K.lapsi.toive)) >= 0,
           'kirjassa valittu toive ei näy luukun 2 tarinassa');

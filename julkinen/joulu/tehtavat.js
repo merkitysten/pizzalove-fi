@@ -174,10 +174,12 @@ function pizzaPohja(luokka) {
                ja summan voi laskea kuvasta.
      `tiheys`  toivepizzassa luvulla ei ole merkitystä, joten täytetään
                tasaisella tiheydellä — silloin määrä ei väitä mitään.
+     `lahja`   luukun 24 pizza: kahdeksan palaa jokaista täytettä (P147).
 
    ⚠️ SIJOITTELU KULTAISELLA KULMALLA, ei satunnaisella: satunnainen kulma
    kasaa palat ryppäiksi ja jättää aukkoja. Säde skaalautuu neliöjuurella,
    jolloin palat jakautuvat tasaisesti PINTA-ALALLE eikä keskelle. */
+var LAHJAN_PALAT = 8;   // palaa täytettä kohti luukun 24 lahjapizzassa (P147)
 function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
   pohja.innerHTML = '';
   /* ⚠️ Pohjan kuva kertoo tilan: tyhjä taikina vs. paistettu pohja. Luokka
@@ -192,7 +194,8 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
     pohja.setAttribute('aria-label', 'Tyhjä pizzapohja');
     return;
   }
-  var luku = tapa !== 'tiheys';
+  var lahja = tapa === 'lahja';
+  var luku = tapa !== 'tiheys' && !lahja;
   /* ⚠️ KOLMAS TAPA `'kappale'`: YKSI PALA PER RIVIÄ — pizza, jonka
      täytteet voi LASKEA (luukku 9: kolme herkkusientä). Kumpikaan muu tapa
      ei kelpaa siihen: `'luku'` piirtäisi täytteen ARVON verran paloja
@@ -217,7 +220,7 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
   var perTayte = 0;
   if (!luku) {
     var yhteensa = Math.round(22 + 4.8 * arvot.length);
-    perTayte = Math.max(3, Math.round(yhteensa / arvot.length));
+    perTayte = lahja ? LAHJAN_PALAT : Math.max(3, Math.round(yhteensa / arvot.length));
   }
 
   var palat = [];
@@ -255,6 +258,9 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
   var koko = luku
     ? Math.max(7, Math.min(16, 46 / Math.sqrt(palat.length)))
     : Math.max(9, Math.min(12.5, 30 / Math.pow(palat.length, 0.22)));
+  /* P147: kahdeksan palaa on vähän, joten ne ovat isompia. Koko vaihtelee
+     ±10 %, ja isoinkin pala jää 75 %:n sisään säteestä. */
+  if (lahja) koko = Math.max(9, Math.min(21, 62 / Math.sqrt(palat.length)));
   /* ⚠️ PALA ON KIERRETTY, JOTEN SEN LAATIKKO ON LEVEÄMPI KUIN SE ITSE.
      ±30° kierto kasvattaa reunalaatikon kertoimella cos30+sin30 ≈ 1,37, eli
      puolikas on 0,68 × koko eikä koko/2. Tiheystilassa paloja on nyt niin
@@ -262,6 +268,7 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
      1.12.2026 yksi pala ylitti juuston rajan (72 % säteestä). `luku`-tila
      pitää mitatun kaavansa: siellä paloja on vähemmän eikä uloin yllä reunaan. */
   var maxSade = Math.max(10, luku ? 35 - koko / 2 : 40 - koko * 0.70);
+  if (lahja) maxSade = 37.5 - koko * 1.1 / 2;
   var kulta = Math.PI * (3 - Math.sqrt(5));
 
   palat.forEach(function (t, i) {
@@ -269,9 +276,10 @@ function levitaPohjalle(pohja, taytteet, arvot, siemen, tapa) {
     var sade = maxSade * Math.sqrt(osuus);
     var kulma = i * kulta + arpa(siemen + i * 7) * 0.5;
     var pala = tayteKuva(t, 0);
+    var oma = lahja ? koko * (0.9 + 0.2 * arpa(siemen + i * 19)) : koko;
     pala.classList.add('pohja__tayte');
-    pala.style.width = koko + '%';
-    pala.style.height = koko + '%';
+    pala.style.width = oma + '%';
+    pala.style.height = oma + '%';
     pala.style.left = (50 + Math.cos(kulma) * sade) + '%';
     pala.style.top = (50 + Math.sin(kulma) * sade) + '%';
     pala.style.transform = 'translate(-50%,-50%) rotate('
@@ -5955,6 +5963,11 @@ TEHTAVAT.hyllyt = function (paikka, o, luukku, valmis, apu) {
    uusi napautus soittaa saman uudelleen. Kysymyksen tekstin napautus
    soittaa `kysymys-NN-K`; lokero sen alla ottaa kortin vastaan.
 
+   ⚠️ KORTIT TULEVAT PAKKAAN DATAN `jarjestys`-LISTAN MUKAAN (P147, Marko
+   24.12.2026). Kysymysten järjestyksessä tehtävä ratkesi itsestään. Kortin
+   numero, ääni ja oikea kysymys pysyvät kortin mukana. Kysymyksellä on
+   lisäksi kaiutinnappi: se soittaa aina, myös kun kertoja on pois päältä.
+
    ⚠️ VÄÄRÄ PAIKKA EI OLE «VÄÄRIN» (P91 kohta 5): lokero heilahtaa, kortti
    pysyy valittuna ja lapsi kokeilee toista. Väärä nimi soittaa
    `tehtava-NN-vaara`, ja nimet pysyvät valittavina.
@@ -6021,7 +6034,19 @@ TEHTAVAT.todisteet = function (paikka, o, luukku, valmis, apu) {
     var teksti = e('button', 'todisteet__teksti', k);
     teksti.type = 'button';
     teksti.addEventListener('click', function () { soitaTodiste('kysymys', i + 1); });
-    laatikko.appendChild(teksti);
+    var rivi = e('div', 'todisteet__rivi');
+    rivi.appendChild(teksti);
+    var kuuntele = e('button', 'todisteet__kuuntele');
+    kuuntele.type = 'button';
+    kuuntele.innerHTML = JOULUJAETTU.kuvake('kaiutin');
+    kuuntele.setAttribute('aria-label', (SANAT.kuuntele || 'Kuuntele kysymys {N}').replace('{N}', String(i + 1)));
+    kuuntele.addEventListener('click', function () {
+      if (apu && apu.soitaNappi) {
+        apu.soitaNappi('kysymys-' + nro2(Number(luukku && luukku.paiva) || 24) + '-' + (i + 1));
+      }
+    });
+    rivi.appendChild(kuuntele);
+    laatikko.appendChild(rivi);
     var lokero = e('button', 'todisteet__lokero');
     lokero.type = 'button';
     lokero.setAttribute('aria-label', (SANAT.lokero || '').replace('{N}', String(i + 1)));
@@ -6030,7 +6055,9 @@ TEHTAVAT.todisteet = function (paikka, o, luukku, valmis, apu) {
     kysymysrivi.appendChild(laatikko);
   });
 
-  kortit.forEach(function (k, i) {
+  var jarjestys = o.jarjestys || kortit.map(function (k, i) { return i + 1; });
+  jarjestys.forEach(function (numero) {
+    var i = numero - 1, k = kortit[i];
     var n = e('button', 'todiste');
     n.type = 'button';
     var kehys = e('span', 'todiste__kehys');
@@ -6106,6 +6133,14 @@ TEHTAVAT.todisteet = function (paikka, o, luukku, valmis, apu) {
    lapsen oma toivepizza luukusta 2. Ääni: «Pizza, jossa on» + täytteiden
    sanat + «Juuri sitä sinä toivoit…».
 
+   ⚠️ «TOIVOIT JO JOULUKUUN TOISENA PÄIVÄNÄ» VAIN, JOS SE ON TOTTA (P147,
+   Marko 24.12.2026). Jos pizza tehdään vasta tässä, `lahja-24-2` ja sen
+   teksti jäävät pois, myös kun luukku avataan myöhemmin uudelleen
+   (`toiveLuukusta2`: onko luukku 2 koettu).
+
+   ⚠️ KAHDEKSAN PALAA TÄYTETTÄ KOHTI (P147), myös paketissa tehtyyn pizzaan.
+   Lapsen oma asettelu jää, jos siinä on jo vähintään yhtä monta palaa.
+
    Jos laitteella ei ole toivetta, avatussa paketissa on tyhjä pizzapohja ja
    lapsi täyttää sen (`toivepizza`, sama tehtävä kuin luukussa 2). Tyhjä
    lista on eri asia kuin puuttuva toive: pelkkä pohja on sekin toive.
@@ -6131,14 +6166,17 @@ TEHTAVAT.lahja = function (paikka, o, luukku, valmis, apu) {
   /* Seuraavat vaiheet valmiiksi, jotta napautus näkyy heti. */
   KUVAT.slice(1).forEach(function (k) { new Image().src = 'kuvat/' + k; });
 
-  function esittele() {
+  function esittele(vastaTehty) {
     var toive = apu.toive() || [];
-    kerro(palaute, ((o.vastaukset || {}).avattu || '')
+    var toivottu = !vastaTehty && !!apu.toiveLuukusta2 && apu.toiveLuukusta2();
+    var VAST = o.vastaukset || {};
+    kerro(palaute, ((toivottu ? VAST.avattu : VAST.avattuNyt) || '')
       .replace('{TOIVE}', JOULUJAETTU.toive(toive, false)), true);
     var taytteet = JOULUJAETTU.taytteidenAanet(toive);
     if (apu.soitaSanat) {
       apu.soitaSanat(['lahja-24-1']
-        .concat(taytteet.length ? taytteet : ['taytteet/pelkka-pohja'], ['lahja-24-2']));
+        .concat(taytteet.length ? taytteet : ['taytteet/pelkka-pohja'],
+                toivottu ? ['lahja-24-2'] : []));
     }
     lopeta(paikka, valmis, SANAT.jatka);
   }
@@ -6147,7 +6185,7 @@ TEHTAVAT.lahja = function (paikka, o, luukku, valmis, apu) {
     paketti.disabled = true;
     if (apu.toive()) {
       var pizza = pizzaPohja('lahja__pizza');
-      levitaPohjalle(pizza, apu.taytteet, apu.toive(), 17, 'tiheys');
+      levitaPohjalle(pizza, apu.taytteet, apu.toive(), 17, 'lahja');
       kehys.appendChild(pizza);
       esittele();
       return;
@@ -6155,12 +6193,15 @@ TEHTAVAT.lahja = function (paikka, o, luukku, valmis, apu) {
     var valitsin = e('div', 'lahja__valitsin');
     paikka.appendChild(valitsin);
     TEHTAVAT.toivepizza(valitsin, { pohjanPaikka: kehys }, luukku, function () {
-      /* Lapsen oma pizza jää pakettiin sellaisena kuin hän sen teki. */
       var oma = kehys.querySelector('.lahja__pizza');
+      var toive = apu.toive() || [];
+      if (oma.querySelectorAll('.pohja__tayte').length < toive.length * LAHJAN_PALAT) {
+        levitaPohjalle(oma, apu.taytteet, toive, 17, 'lahja');
+      }
       oma.removeAttribute('tabindex');
       oma.classList.add('lahja__pizza--valmis');
       paikka.removeChild(valitsin);
-      esittele();
+      esittele(true);
     }, apu);
   }
 

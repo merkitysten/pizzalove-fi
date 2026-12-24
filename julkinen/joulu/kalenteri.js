@@ -2882,6 +2882,8 @@ function apuvalineet() {
     tallennaToive: function (arvot) {
       tila.toive = arvot.slice(); talleta('-toivepizza', tila.toive);
     },
+    /* Luukun 24 lahja (P147): tehtiinkö toive luukussa 2 vai vasta nyt? */
+    toiveLuukusta2: function () { return koettu(2); },
     tallennaLauseke: function (s) {
       tila.lauseke = s; talleta('-lauseke', s);
     },
@@ -2918,6 +2920,11 @@ function apuvalineet() {
       return NorsuAani.jono(nimet, function (nimi, i) {
         return i === nimet.length - 2 ? 300 : 100;
       }, 400);
+    },
+    /* Tehtävän oma kaiutinnappi (P147): lapsi pyysi ääntä, joten se soi
+       myös silloin, kun kertoja on pois päältä. */
+    soitaNappi: function (nimi) {
+      return lapsiSoitto(function () { NorsuAani.avaa(); return NorsuAani.soita(nimi); });
     },
     /* 🔴 ONKO TÄTÄ ÄÄNTÄ OLEMASSA? (P93 A.2) Tehtävä joka ketjuttaa
        ohjeen jälkeen toisen äänen EI saa ilmoittaa ohjeeksi nimeä, jota
@@ -3843,6 +3850,8 @@ function koeAjo() {
       if (tila.toive && tila.toive.length) {
         vaite(teksti.indexOf('Pizza, jossa on ' + luettelo(tila.toive) + '.') >= 0,
               'luukku 24: lapsen oma toive ei näy paketin vieressä (' + luettelo(tila.toive) + ')');
+        vaite(teksti.indexOf('toisena päivänä') < 0,
+              'luukku 24: vasta nyt tehdystä pizzasta sanotaan, että se toivottiin joulukuun toisena (P147)');
       }
       vaite(!sisus.querySelector('.lahja__valitsin'),
             'luukku 24: täytevalitsin jäi näkyviin valinnan jälkeen');
@@ -9146,7 +9155,12 @@ function koeAjo() {
          kuittaukseen, ja lahja tulee vasta sen jälkeen. */
       var k24 = sisus.querySelector('.vuoro:not(.vuoro--tehty)');
       var k24Vaihe = nyky.todisteVaihe || 0;
-      var k24Kortit = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__pakka .todiste'));
+      /* P147: kortit ovat pakassa järjestyksessä 3, 6, 1, 5, 2, 4. Tästä
+         eteenpäin `k24Kortit[n - 1]` on kortti n. */
+      var k24Pakka = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__pakka .todiste'));
+      var k24Kortit = [1, 2, 3, 4, 5, 6].map(function (n) { return k24Pakka[[3, 6, 1, 5, 2, 4].indexOf(n)]; })
+        .filter(Boolean);
+      var k24Kuuntele = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__kuuntele'));
       var k24Lokerot = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__lokero'));
       var k24Kysym = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__teksti'));
       var k24Nimet = Array.prototype.slice.call(k24.querySelectorAll('.todisteet__valinnat .valinta'));
@@ -9176,7 +9190,7 @@ function koeAjo() {
                 'luukku ' + paiva + ': ohjeääni on ' + ruudut.osiot.tehtava.ohjeNimi + ' (P146)');
         }
         var k24r = k24.getBoundingClientRect();
-        k24Kortit.concat(k24Lokerot, k24Kysym).forEach(function (n) {
+        k24Kortit.concat(k24Lokerot, k24Kysym, k24Kuuntele).forEach(function (n) {
           var r = n.getBoundingClientRect();
           vaite(r.width >= 44 && r.height >= 44 && r.left >= k24r.left && r.right <= k24r.right,
                 'luukku ' + paiva + ': «' + n.textContent.slice(0, 24) + '» on alle 44 px tai yli reunan');
@@ -9186,6 +9200,20 @@ function koeAjo() {
           var j = k24Jono(function () { n.click(); });
           vaite(j.join(',') === 'kysymys-24-' + (i + 1),
                 'luukku ' + paiva + ': kysymyksen ' + (i + 1) + ' ääni on «' + j.join(',') + '» (P146)');
+        });
+        /* P147: kaiutin joka kysymyksessä, ja se soi myös kertojan ollessa pois. */
+        vaite(k24Kuuntele.length === 3, 'luukku ' + paiva + ': kysymysten kaiuttimia on ' + k24Kuuntele.length + ' (P147)');
+        k24Kuuntele.forEach(function (n, i) {
+          var soi = [], aOli = tila.aani, sOli = NorsuAani.soita, kOli = NorsuAani.katkaise, katkesi = 0;
+          tila.aani = false;
+          NorsuAani.soita = function (x) { soi.push(x); return Promise.resolve(true); };
+          NorsuAani.katkaise = function () { katkesi++; };
+          try { n.click(); }
+          finally { NorsuAani.soita = sOli; NorsuAani.katkaise = kOli; tila.aani = aOli; }
+          vaite(soi.join(',') === 'kysymys-24-' + (i + 1) && katkesi > 0,
+                'luukku ' + paiva + ': kaiutin ' + (i + 1) + ' soittaa «' + soi.join(',') + '» (P147)');
+          vaite(!!n.querySelector('svg path') && n.getAttribute('aria-label') === 'Kuuntele kysymys ' + (i + 1),
+                'luukku ' + paiva + ': kaiuttimella ' + (i + 1) + ' ei ole kuvaketta tai nimeä (P147)');
         });
         k24Lokerot[0].click();
         vaite(k24Pal() === 'Napauta ensin korttia.' && !k24Lokerot[0].querySelector('.todiste'),
@@ -9249,6 +9277,8 @@ function koeAjo() {
         var k24Lopeta = k24.querySelector('.nappi--lopeta');
         vaite(!!k24Lopeta && k24Nimet[3].classList.contains('valinta--valittu'),
               'luukku ' + paiva + ': Pahvi ei kelpaa joulupukiksi (P146)');
+        vaite(k24Kuuntele.every(function (n) { return getComputedStyle(n).display === 'none'; }),
+              'luukku ' + paiva + ': kaiutin jää ratkaisuun (P147)');
         vaite(!k24.querySelector('.sailyta button:not([disabled])'),
               'luukku ' + paiva + ': ratkaisuun jäi toimivia nappeja');
         vaite(!k24.classList.contains('vuoro--tehty'), 'luukku ' + paiva + ': tarina jatkui ilman lasta (P57)');
@@ -9288,8 +9318,8 @@ function koeAjo() {
           vaite(g24Jono.join(',') === ['lahja-24-1'].concat(JOULUJAETTU.taytteidenAanet(g24Oli),
                                                           ['lahja-24-2']).join(','),
                 'luukku ' + paiva + ': lahjan ääni on «' + g24Jono.join(',') + '» (P146)');
-          vaite(g24.querySelectorAll('.lahja__pizza .pohja__tayte').length >= g24Oli.length,
-                'luukku ' + paiva + ': toiveen täytteet eivät ole pizzassa (P146)');
+          vaite(g24.querySelectorAll('.lahja__pizza .pohja__tayte').length === g24Oli.length * 8,
+                'luukku ' + paiva + ': pizzassa ei ole kahdeksaa palaa täytettä kohti (P147)');
           vaite((g24.querySelector('.palaute').textContent || '') === 'Pizza, jossa on ' + luettelo(g24Oli)
                 + '. Juuri sitä sinä toivoit jo joulukuun toisena päivänä.',
                 'luukku ' + paiva + ': lahjan teksti on «' + g24.querySelector('.palaute').textContent + '»');
@@ -9303,11 +9333,58 @@ function koeAjo() {
         var g24Koe = document.createElement('div'), g24Nimet = [];
         TEHTAVAT.lahja(g24Koe, { kuvat: ['luukku-24-lahja-1.webp'], sanat: {}, vastaukset: { avattu: '{TOIVE}' } },
           nyky.luukku, function () {}, { taytteet: T.taytteet, toive: function () { return []; },
-            soitaSanat: function (n) { g24Nimet = n; } });
+            toiveLuukusta2: function () { return true; }, soitaSanat: function (n) { g24Nimet = n; } });
         [1, 2, 3].forEach(function () { g24Koe.querySelector('.lahja__paketti').click(); });
         vaite(!g24Koe.querySelector('.lahja__valitsin')
               && g24Nimet.join(',') === 'lahja-24-1,taytteet/pelkka-pohja,lahja-24-2',
               'luukku ' + paiva + ': pelkkä pohja ei kelpaa toiveeksi (' + g24Nimet.join(',') + ')');
+        /* P147: lahja omassa kappaleessa. ⚠️ ODOTUKSET KIRJOITETTU TÄHÄN. */
+        var g24Data = nyky.luukku.osat.filter(function (x) { return x.laji === 'lahja' || x.tehtava === 'lahja'; })[0];
+        var g24Tee = function (toive, luukusta2) {
+          var p = document.createElement('div'), u = { p: p, nimet: [], toive: toive };
+          TEHTAVAT.lahja(p, g24Data, nyky.luukku, function () {}, { taytteet: T.taytteet,
+            toive: function () { return u.toive; }, tallennaToive: function (a) { u.toive = a.slice(); },
+            toiveLuukusta2: function () { return luukusta2; }, soitaSanat: function (n) { u.nimet = n; } });
+          [1, 2, 3].forEach(function () { p.querySelector('.lahja__paketti').click(); });
+          u.palat = function () { return Array.prototype.slice.call(p.querySelectorAll('.lahja__pizza .pohja__tayte')); };
+          u.teksti = function () { return p.querySelector('.palaute').textContent; };
+          return u;
+        };
+        var g24Kaksi = g24Tee([2, 8], true), g24P = g24Kaksi.palat();
+        var g24Laji = g24P.map(function (x) { return x.getAttribute('src') || x.style.background; });
+        var g24Eka = g24Laji.filter(function (x) { return x === g24Laji[0]; }).length;
+        vaite(g24P.length === 16 && g24Eka === 8, 'luukku ' + paiva + ': kahdella täytteellä paloja on '
+              + g24P.length + ', ensimmäistä ' + g24Eka + ' (P147)');
+        vaite(g24Laji.slice(0, 8).some(function (x) { return x !== g24Laji[0]; }),
+              'luukku ' + paiva + ': täytteet ovat lahjapizzassa omissa renkaissaan (P147)');
+        [g24P, g24Tee([3], true).palat(), g24Tee([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], true).palat()].forEach(function (l) {
+          var koot = l.map(function (x) { return parseFloat(x.style.width); });
+          vaite(l.every(function (x, i) {
+            var dx = parseFloat(x.style.left) - 50, dy = parseFloat(x.style.top) - 50;
+            return Math.sqrt(dx * dx + dy * dy) + koot[i] / 2 <= 37.5;
+          }), 'luukku ' + paiva + ': lahjapizzan pala on yli 75 %:n säteestä (' + l.length + ' palaa, P147)');
+          var isoin = Math.max.apply(null, koot), pienin = Math.min.apply(null, koot);
+          vaite(isoin / pienin > 1.05 && isoin / pienin < 1.23,
+                'luukku ' + paiva + ': palojen koko ei vaihtele ±10 % (' + (isoin / pienin).toFixed(2) + ', P147)');
+        });
+        vaite(g24Tee([2, 8], true).p.querySelector('.lahja__pizza').innerHTML
+              === g24Kaksi.p.querySelector('.lahja__pizza').innerHTML,
+              'luukku ' + paiva + ': lahjapizza ei ole joka kerta sama (P147)');
+        /* Pizza vasta luukussa 24: ei «toivoit jo joulukuun toisena päivänä». */
+        var g24Uusi = g24Tee(null, true);
+        g24Uusi.p.querySelector('.tayte').click();
+        g24Uusi.p.querySelector('.pohja--toive').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+        Array.prototype.filter.call(g24Uusi.p.querySelectorAll('button'), function (x) {
+          return x.textContent === 'Valmis'; })[0].click();
+        vaite(g24Uusi.toive && g24Uusi.toive.length === 1 && g24Uusi.palat().length === 8,
+              'luukku ' + paiva + ': paketissa tehdyssä pizzassa on ' + g24Uusi.palat().length + ' palaa (P147)');
+        [g24Uusi, g24Tee([3], false)].forEach(function (u) {
+          vaite(u.nimet[0] === 'lahja-24-1' && u.nimet.length === 2 && u.nimet.indexOf('lahja-24-2') < 0
+                && u.teksti() === 'Pizza, jossa on ' + luettelo(u.toive) + '.',
+                'luukku ' + paiva + ': luukussa 24 tehdystä pizzasta sanotaan «' + u.teksti() + '» ('
+                + u.nimet.join(',') + ', P147)');
+        });
+        vaite(apuvalineet().toiveLuukusta2() === koettu(2), 'luukku 24: toiveen alkuperä on väärä (P147)');
         tehty = true;
       }
       else {
