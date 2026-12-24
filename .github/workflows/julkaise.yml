@@ -59,8 +59,15 @@ jobs:
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
+          ENNEN: ${{ github.event.before }}
         run: |
-          if git diff --name-only HEAD~1 HEAD | grep -Eq '^(koteloarkki\.py|korttisaannot\.py|julkinen/kuvat/liput/)'; then
+          # Verrataan pushia edeltäneeseen tilaan, ei pelkkään viimeiseen commitiin.
+          # 📐 24.12.2026: koteloarkki.py muuttui pushin toiseksi viimeisessä
+          # commitissa, ja 11 konekielen arkit jäivät uusimatta.
+          # Jos edeltävää tilaa ei saada (uusi haara), verrataan viimeiseen commitiin.
+          if ! git fetch -q --no-tags --depth=1 origin "$ENNEN"; then ENNEN=HEAD~1; fi
+          MUUTTUI="$(git diff --name-only "$ENNEN" HEAD)"
+          if printf '%s\n' "$MUUTTUI" | grep -Eq '^(koteloarkki\.py|korttisaannot\.py|julkinen/kuvat/liput/)'; then
             gh workflow run konekaannos.yml -f kieli=kaikki
             echo "::notice::Arkin pohja muuttui — konekäännösarkit tehdään uudelleen."
           fi

@@ -45,6 +45,8 @@ tulostettavasta sääntölapusta»). `--luonnos` näyttää ne arviointia varten
 
 AJO: python3 koteloarkki.py [fi] [--luonnos]
   Macilla Chrome kuten muut generaattorit, muualla Playwright.
+  Kun tama tiedosto muuttuu pushissa, julkaise.yml kaynnistaa kaikkien
+  konekielten arkkien uusinnan (missa tahansa pushin commitissa, 24.12.2026).
 """
 
 import html
