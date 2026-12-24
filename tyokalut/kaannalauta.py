@@ -75,6 +75,12 @@ import re
 
 TANNE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KONEKAANNOS = os.path.join(TANNE, 'sisalto', 'konekaannos')
+# Claude Code -istunnossa tehty valmis kaannos: <koodi>-saannot.json ja
+# <koodi>-kortit.json (Marko 24.12.2026, tsekki: API:n kuukausiraja oli taynna).
+# Ajo kayttaa ne API-kutsun sijaan. ⚠️ Oma kansio: `konekaannos/`:ssa jokainen
+# *.json on yksi kieli.
+VALMIIT = os.path.join(TANNE, 'sisalto', 'lautavastaus')
+VALMIIN_MALLI = 'claude-opus-5-6'
 
 LAHDEKIELET = ('fi', 'en')
 
@@ -271,6 +277,14 @@ def on_jo(koodi):
     if not os.path.exists(polku):
         return False
     return 'lauta' in json.load(open(polku, encoding='utf-8'))
+
+
+def valmis_vastaus(koodi):
+    """(saannot, kortit) valmiista kaannoksesta, tai None jos sita ei ole."""
+    polut = [os.path.join(VALMIIT, '%s-%s.json' % (koodi, osa)) for osa in ('saannot', 'kortit')]
+    if not all(os.path.exists(p) for p in polut):
+        return None
+    return tuple(json.load(open(p, encoding='utf-8')) for p in polut)
 
 
 def tallenna(koodi, saannot, kortit, malli):

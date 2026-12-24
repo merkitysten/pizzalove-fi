@@ -768,11 +768,21 @@ def lautavaihe(koodi, tuloste=''):
     if kl.on_jo(koodi):
         print('%sLautapeli: on jo (%s.json sisaltaa avaimen lauta)' % (tuloste, koodi))
         return 0, ''
+    vertailu = functools.partial(vertaa, ei_kaanneta=kl.EI_KAANNETA)
+    malli = MALLI
     try:
-        saannot, kortit, virheet = kl.kaanna(
-            koodi, kysy, json_vastauksesta,
-            functools.partial(vertaa, ei_kaanneta=kl.EI_KAANNETA),
-            kieli, MALLI, tuloste=tuloste)
+        # Valmis kaannos repossa (sisalto/lautavastaus/) → ei API-kutsua eika kulua.
+        # Sama tarkistus kuin mallin vastauksella; hylatty EI siirry maksulliseen.
+        valmis = kl.valmis_vastaus(koodi)
+        if valmis:
+            print('%sLautapeli: valmis kaannos repossa, ei API-kutsua' % tuloste)
+            saannot, kortit = valmis
+            malli = kl.VALMIIN_MALLI
+            virheet = ['%s: %s' % (osa, v) for osa, t in (('saannot', saannot), ('kortit', kortit))
+                       for v in kl.tarkista(osa, t, vertailu)]
+        else:
+            saannot, kortit, virheet = kl.kaanna(
+                koodi, kysy, json_vastauksesta, vertailu, kieli, MALLI, tuloste=tuloste)
     except SystemExit as v:
         return 0, 'lautapelin kaannos keskeytyi: %s' % (v.code if v.code else 'tuntematon syy')
     except Exception as v:                               # noqa: BLE001
@@ -780,7 +790,7 @@ def lautavaihe(koodi, tuloste=''):
     if virheet:
         return 0, 'lautapelin kaannos hylattiin (%s): %s' % (
             hylkays_tunniste(virheet), ' · '.join(virheet[:3]))
-    print('%sLautapeli tallennettu: %s' % (tuloste, kl.tallenna(koodi, saannot, kortit, MALLI)))
+    print('%sLautapeli tallennettu: %s' % (tuloste, kl.tallenna(koodi, saannot, kortit, malli)))
     return 1, ''
 
 

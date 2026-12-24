@@ -1,0 +1,213 @@
+{
+ "title": "Desková hra Pizza Love®: opičí karty 01–33",
+ "kuvaus": "Všech 33 opičích karet deskové hry Pizza Love® a jejich pokyny. Kartu najdete podle čísla.",
+ "h1": "Opičí karty",
+ "ingressi": "Pokud jste ve svém tahu připravili aspoň jednu pizzu, na konci tahu si lízněte opičí kartu. Najděte číslo karty a řiďte se pokynem.",
+ "kaytto": "Opičí karty se používají v základní hře a v Tajných pizzách, ne v Hladových opicích. Hru si můžete usnadnit tím, že opičí karty vynecháte.",
+ "takaisin": "Desková hra",
+ "linkki": "Opičí karty 01–33",
+ "hae": "Číslo karty",
+ "huom": "POZOR!",
+ "tarkennus": "Upřesnění",
+ "yleista": "V základní hře váš tah končí líznutím opičí karty, pokud vám karta nedovolí pokračovat. Další hráč nejdřív hodí kostkou a přesune přísady a teprve pak připravuje pizzy. V Tajných pizzách po kartě ještě hodíte kostkou. Karta, kterou si lze nechat, patří hráči, který si ji lízl.",
+ "kortit": [
+  {
+   "n": 1,
+   "nimi": "Páni, to je ale tenké a křupavé těsto!",
+   "ohje": "Hoďte kostkou a hrajte ještě jeden tah."
+  },
+  {
+   "n": 2,
+   "nimi": "Měchy jsou volné!",
+   "ohje": "Přesuňte jednu přísadu ze skladu na linku a pokud chcete, jednu přísadu z linky odeberte."
+  },
+  {
+   "n": 3,
+   "nimi": "S přísadami se děje něco podivného.",
+   "ohje": "K číslu na kostce přičtěte jedna.",
+   "huom": "Kartu si můžete nechat a zahrát ji v tahu kteréhokoli hráče.",
+   "tarkennus": "Zahrajte ji hned po hodu kostkou."
+  },
+  {
+   "n": 4,
+   "nimi": "S přísadami se děje něco podivného.",
+   "ohje": "Od čísla na kostce odečtěte jedna.",
+   "huom": "Kartu si můžete nechat a zahrát ji v tahu kteréhokoli hráče.",
+   "tarkennus": "Zahrajte ji hned po hodu kostkou. Číslo může být i 0 a pak se žádné přísady nepřesouvají."
+  },
+  {
+   "n": 5,
+   "nimi": "Linka potřebuje víc přísad!",
+   "ohje": "Hoďte kostkou dvakrát – pokaždé přidejte přísady na linku. Pizzy se připravují až po obou hodech.",
+   "huom": "Kartu si můžete nechat a zahrát ji v tahu kteréhokoli hráče.",
+   "tarkennus": "Znovu hází hráč, který je na tahu."
+  },
+  {
+   "n": 6,
+   "nimi": "Kontrola krabic!",
+   "ohje": "Hráči získají nebo ztratí dílky: Pokud vedete, ztratíte jeden dílek. Pokud jste uprostřed, získáte jeden dílek. Pokud jste poslední, získáte dva dílky.",
+   "huom": "Karta platí hned pro všechny hráče. Dílky si hráči vybírají sami.",
+   "tarkennus": "Nejvíc dílků: vedete. Nejméně: jste poslední. Pokud mají všichni stejně, každý získá jeden."
+  },
+  {
+   "n": 7,
+   "nimi": "Ochutnej, jaká je to dobrota!",
+   "ohje": "Dejte jeden dílek ze své krabice jinému hráči.",
+   "huom": "Dílek musí být pro druhého hráče nový.",
+   "tarkennus": "Dejte dílek, který druhý hráč ještě nemá."
+  },
+  {
+   "n": 8,
+   "nimi": "Pumpování měchů unavuje.",
+   "ohje": "Jedno kolo odpočívejte.",
+   "tarkennus": "Vynecháte svůj příští hod."
+  },
+  {
+   "n": 9,
+   "nimi": "Krabice se pomíchaly!",
+   "ohje": "Krabice hráčů změní majitele po směru hodinových ručiček."
+  },
+  {
+   "n": 10,
+   "nimi": "Krabice se pomíchaly!",
+   "ohje": "Krabice hráčů změní majitele proti směru hodinových ručiček."
+  },
+  {
+   "n": 11,
+   "nimi": "Změna je život.",
+   "ohje": "Směr hry se mění.",
+   "huom": "Ve hře dvou hráčů hned hrajete další tah."
+  },
+  {
+   "n": 12,
+   "nimi": "Výměna krabic!",
+   "ohje": "Vyměňte si krabici s kterýmkoli hráčem."
+  },
+  {
+   "n": 13,
+   "nimi": "Přestávka na jídlo! Opice jedí své dílky.",
+   "ohje": "Všichni hráči ztratí dílky podle počtu na kartě.",
+   "huom": "Pokud má hráč jen jeden dílek, ten mu zůstane.",
+   "tarkennus": "2–3 dílky: ztratíte 1. 4–5 dílků: ztratíte 2. 6–7 dílků: ztratíte 3. 8–9 dílků: ztratíte 4."
+  },
+  {
+   "n": 14,
+   "nimi": "Někdo zapomněl na údržbu nasávacího systému a ten se zasekl.",
+   "ohje": "Všechny přísady z linky se přesunou do skladu."
+  },
+  {
+   "n": 15,
+   "nimi": "Pizza párty!",
+   "ohje": "Všechny přísady se přesunou na linku.",
+   "huom": "V tahu můžete pokračovat přípravou pizz. Pokud nějaké připravíte, na konci si lízněte novou opičí kartu."
+  },
+  {
+   "n": 16,
+   "nimi": "Měchy zlobí.",
+   "ohje": "Nejmenší přísady se přesunou do skladu. Od nejmenší přísady na lince odeberte tolik přísad, kolik je ve hře hráčů.",
+   "tarkennus": "Například ve hře tří hráčů jdou do skladu tři nejmenší přísady."
+  },
+  {
+   "n": 17,
+   "nimi": "Měchy si dělají, co chtějí.",
+   "ohje": "Největší přísady se přesunou do skladu. Od největší přísady na lince odeberte tolik přísad, kolik je ve hře hráčů.",
+   "tarkennus": "Například ve hře tří hráčů jdou do skladu tři největší přísady."
+  },
+  {
+   "n": 18,
+   "nimi": "Je čas pumpovat!",
+   "ohje": "Hodnota linky se zvýší o jedna. Přesouvejte přísady podle vlastního výběru mezi linkou a skladem.",
+   "tarkennus": "Součet přísad na lince se zvýší o jedna. Příklad: ananas (3) + rajče (2) = 5. Přesuňte na linku olivu (1) a součet je 6."
+  },
+  {
+   "n": 19,
+   "nimi": "Zase je čas pumpovat!",
+   "ohje": "Hodnota linky se sníží o jedna. Přesouvejte přísady podle vlastního výběru mezi linkou a skladem.",
+   "tarkennus": "Součet přísad na lince se sníží o jedna. Příklad: ananas (3) + rajče (2) = 5. Vyměňte rajče za olivu (1) a součet je 4."
+  },
+  {
+   "n": 20,
+   "nimi": "Při pumpování měchů se rozkašlete.",
+   "ohje": "Všechny liché přísady si vymění místo mezi linkou a skladem.",
+   "tarkennus": "Liché: 1, 3, 5, 7 a 9."
+  },
+  {
+   "n": 21,
+   "nimi": "Kýchnete a omylem šlápnete na měchy.",
+   "ohje": "Všechny sudé přísady si vymění místo mezi linkou a skladem.",
+   "tarkennus": "Sudé: 2, 4, 6, 8 a 10."
+  },
+  {
+   "n": 22,
+   "nimi": "Vyprsknete smíchy a válíte se po měších.",
+   "ohje": "Všechny přísady dělitelné třemi si vymění místo mezi linkou a skladem.",
+   "tarkennus": "Dělitelné třemi: 3, 6 a 9."
+  },
+  {
+   "n": 23,
+   "nimi": "Uteče vám maličký prd a ovlivní tlak v nasávacím systému.",
+   "ohje": "Všechny přísady dělitelné pěti si vymění místo mezi linkou a skladem.",
+   "tarkennus": "Dělitelné pěti: 5 a 10."
+  },
+  {
+   "n": 24,
+   "nimi": "Zvlášť vás zajímají malé přísady.",
+   "ohje": "Malé přísady si vymění místo mezi linkou a skladem.",
+   "tarkennus": "Malé: 1–5."
+  },
+  {
+   "n": 25,
+   "nimi": "Ach, jak vy milujete velké přísady!",
+   "ohje": "Velké přísady si vymění místo mezi linkou a skladem.",
+   "tarkennus": "Velké: 6–10."
+  },
+  {
+   "n": 26,
+   "nimi": "Nemůžete přestat pumpovat!",
+   "ohje": "Všechny přísady si vymění místo mezi linkou a skladem.",
+   "tarkennus": "Pokud byla linka prázdná, je pizza párty: pokračujte v tahu jako u karty 15."
+  },
+  {
+   "n": 27,
+   "nimi": "Máte pevnou vůli!",
+   "ohje": "Můžete zrušit účinek opičí karty.",
+   "huom": "Kartu si můžete nechat a zahrát ji v tahu kteréhokoli hráče.",
+   "tarkennus": "Zahrajte ji hned, jak si někdo lízne opičí kartu. Její účinek se ruší."
+  },
+  {
+   "n": 28,
+   "nimi": "Krabice na pizzu jsou vám vděčné.",
+   "ohje": "Získáváte jeden dílek navíc podle vlastního výběru!"
+  },
+  {
+   "n": 29,
+   "nimi": "Z pizzy jste se úplně zbláznili!",
+   "ohje": "Přísady na lince se vymění podle symbolů na kartě.",
+   "huom": "Pokud jsou obě přísady na lince, nic se s nimi neděje.",
+   "tarkennus": "Dvojice: oliva–šunka, rajče–žampion, ananas–rukola, plísňový sýr–lilek, kreveta–ryba. Dvojice si vymění místo, pokud je jedna přísada na lince a druhá ve skladu."
+  },
+  {
+   "n": 30,
+   "nimi": "Hlavní je pro vás pizza.",
+   "ohje": "Ve svém tahu můžete připravovat pizzy dvakrát: před hodem kostkou a po něm.",
+   "huom": "Kartu si můžete nechat a zahrát ji později."
+  },
+  {
+   "n": 31,
+   "nimi": "Závist nad talířem!",
+   "ohje": "Hráči si mohou vybrat dílek od předchozího hráče.",
+   "huom": "Začíná hráč, který byl na tahu. Dílek musí být nový. Pokud žádný nový není, hráč nedostane nic. Jeden ze svých dílků ale i tak musí dát dalšímu hráči.",
+   "tarkennus": "Vezměte si od předchozího hráče dílek, který ještě nemáte. Dílky dejte do krabic, až si vyberou všichni."
+  },
+  {
+   "n": 32,
+   "nimi": "Mezi krabicemi jste legenda!",
+   "ohje": "Získáváte dva dílky navíc!"
+  },
+  {
+   "n": 33,
+   "nimi": "Jejda! Pizzaře přepadl hlad.",
+   "ohje": "Ztrácíte všechny své dílky."
+  }
+ ]
+}

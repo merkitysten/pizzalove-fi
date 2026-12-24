@@ -16,6 +16,8 @@ rikkinaista PDF:aa tai vaaraa vaitetta lapselle:
      ylimaarainen avain.
   4. LUKKO JA TALLENNUS. `on_jo` tunnistaa tehdyn, `tallenna` ei havita
      korttipelia samasta tiedostosta, ja kirjoitus on atominen.
+  4b. VALMIS KAANNOS (sisalto/lautavastaus/) kaytetaan ilman API-kutsua, ja
+     viallinen hylataan.
   5. KOLME TILAA, EI KAHTA. Jos lahdetiedosto puuttuu, koe sanoo
      EI MITATTAVISSA eika teeskentele vihreaa.
 
@@ -130,6 +132,44 @@ def aja():
     finally:
         kl.KONEKAANNOS = oma_kk
         shutil.rmtree(hiekka, ignore_errors=True)
+
+    # 4b. valmis kaannos repossa (24.12.2026, tsekki): ei API-kutsua, sama tarkistus
+    hiekka = tempfile.mkdtemp(prefix='lautakaannoskoe-')
+    omat = kl.KONEKAANNOS, kl.VALMIIT, ka.kysy, ka.kieli
+    kutsut = []
+
+    def ei_kutsuta(*_a, **_k):
+        kutsut.append(1)
+        raise RuntimeError('API-kutsu')
+    try:
+        kl.KONEKAANNOS = kl.VALMIIT = hiekka
+        ka.kysy = ei_kutsuta
+        ka.kieli = lambda k: (k, k, 'Japanese', '日本語', 'Jpan', 'JP')   # ei vaadi langcodesia
+
+        def kirjoita(nimi, o):
+            with open(os.path.join(hiekka, nimi), 'w', encoding='utf-8') as f:
+                json.dump(o, f, ensure_ascii=False)
+        hyva = kl.lahteet()['fi']
+        huono = dict(copy.deepcopy(hyva['saannot']), iskulause='pienella')
+        for koodi, saannot in (('pl', hyva['saannot']), ('cs', huono)):
+            kirjoita(koodi + '.json', {'kieli': koodi, 'korttipeli': {}})
+            kirjoita(koodi + '-saannot.json', saannot)
+            kirjoita(koodi + '-kortit.json', hyva['kortit'])
+        kirjoita('ja.json', {'kieli': 'ja', 'korttipeli': {}})
+        tulos['valmis kaannos tallentuu'] = ka.lautavaihe('pl')[0] == 1 and kl.on_jo('pl')
+        uusi, viesti = ka.lautavaihe('cs')
+        tulos['viallinen valmis kaannos hylataan'] = (
+            uusi == 0 and 'hylattiin' in viesti and not kl.on_jo('cs'))
+        tulos['valmis kaannos ei kutsu API:a'] = not kutsut
+        ka.lautavaihe('ja')
+        tulos['ilman valmista kysytaan API:lta'] = len(kutsut) == 1
+    finally:
+        kl.KONEKAANNOS, kl.VALMIIT, ka.kysy, ka.kieli = omat
+        shutil.rmtree(hiekka, ignore_errors=True)
+    for nimi in sorted(os.listdir(kl.VALMIIT)) if os.path.isdir(kl.VALMIIT) else []:
+        osa = nimi[:-5].rsplit('-', 1)[-1]
+        with open(os.path.join(kl.VALMIIT, nimi), encoding='utf-8') as f:
+            tulos['repon valmis kaannos kelpaa: ' + nimi] = not tarkista(osa, json.load(f))
 
     # 5. kolme tilaa
     puuttuu = [n for n in ('lautasaannot-fi.json', 'lautasaannot-en.json',
