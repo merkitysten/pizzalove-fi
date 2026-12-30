@@ -177,6 +177,27 @@
     return { osumat: osumat, varma: osumat.length === 1 && !vieras };
   }
 
+  /* ---- «onko ohjeita koreaksi?» ----
+     🔵 Marko 30.12.2026: asiakas kysyi koreaa, eikä Basso tuntenut kieltä.
+     Palauttaa kysytyt kielet [{koodi, ksi, t}], t = sivut tai undefined, jos
+     kieltä ei ole. «korean» yksin voi olla maa, joten nimi ja genetiivi
+     kelpaavat vain ohjeista kysyttäessä tai ainoana sanana. */
+  function kieletKysymyksessa(teksti) {
+    var o = data.kielihaku;
+    function siisti(s) { return normaali(s).replace(/š/g, 's').replace(/ž/g, 'z'); }
+    var h = siisti(teksti);
+    if (!o || new RegExp(o.ohita).test(h)) return [];
+    var sanat = h.split(' ').filter(function (w) { return w && !onOhitettava(w); });
+    var yhteys = sanat.length === 1 || new RegExp(o.yhteys).test(h);
+    return Object.keys(o.nimet).filter(function (k) {
+      var nimi = siisti(o.nimet[k][0]), ksi = siisti(o.nimet[k][1]), n = ksi.slice(0, -3) + 'n';
+      return sanat.some(function (w) {
+        return w === ksi || w.indexOf(n + 'k') === 0 || w.indexOf(nimi + 'kiel') === 0 ||
+          (yhteys && (w === nimi || w === n));
+      });
+    }).map(function (k) { return { koodi: k, ksi: o.nimet[k][1], t: o.tarjolla[k] }; });
+  }
+
   function sivunRyhma() {
     var s = location.pathname;
     /* Sivujen nimet kielen mukaan (rakenna.py LAUTAPELI_SIVU, APINAKORTIT_SIVU, KORTTIPELI_SIVU). */
@@ -253,6 +274,16 @@
     var lisa = data.kysymykset.filter(function (k) { return k.ryhma === kys.ryhma && !kysytyt[k.id]; }).slice(0, 3);
     if (lisa.length) sirut(data.kysy_myos, lisa, true);
     kupla.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  function vastaaKielista(kielet) {
+    var o = data.kielihaku, jarj = sivunRyhma() === 'kortti' ? ['kortti', 'lauta'] : ['lauta', 'kortti'];
+    kielet.forEach(function (x) {
+      if (!x.t) { bassoSanoo(o.ei.replace('%s', x.ksi)); return; }
+      var html = o.on.replace('%s', x.ksi) + (x.t.kone ? ' ' + o.kone : '');
+      jarj.forEach(function (p) { if (x.t[p]) html += '<br><a href="' + x.t[p] + '">' + o[p] + '</a>'; });
+      bassoSanoo(html);
+    });
   }
 
   function rakenna() {
@@ -416,6 +447,8 @@
       if (!t) return;
       hakukentta.value = '';
       omaKupla(t);
+      var kielet = kieletKysymyksessa(t);
+      if (kielet.length) { vastaaKielista(kielet); vieritaLoppuun(); return; }
       var tulos = hae(t), osumat = tulos.osumat;
       if (tulos.varma) { loki.lastChild.remove(); vastaa(osumat[0]); return; }
       if (osumat.length) { sirut(data.osumat, osumat); }

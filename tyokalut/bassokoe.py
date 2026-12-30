@@ -48,6 +48,29 @@ KOE = {
     },
 }
 
+# Kysymys → tunnistetut kielet ('' = ei kielikysymys). '-' edessä = kieltä ei ole sivustolla.
+KIELIKOE = {
+    'Onko pelissä korean kielisiä ohjeita?': 'ko', 'onko ohjeita koreaksi': 'ko',
+    'koreankieliset säännöt': 'ko', 'korea': 'ko', 'Löytyykö korean kielellä': 'ko',
+    'onko peli saatavilla englanniksi': 'en', 'säännöt ruotsiksi ja suomeksi': 'fi sv',
+    'tsekinkieliset ohjeet': 'cs', 'onko tšekiksi': 'cs', 'venäjän kieliset säännöt': 'ru',
+    'pohjoissaameksi': 'se', 'onko ohjeita kiinaksi': '-zh-hans', 'italiankieliset ohjeet': '-it',
+    'onko peli suomalainen': '', 'video englanniksi': '', 'lähetättekö Koreaan': '',
+    'millä kielillä säännöt saa': '', 'kuka aloittaa': '', 'mitä jos pizzakortit loppuvat': '',
+}
+
+
+def bassodata():
+    """Sama data kuin sivulla. Konekielet ovat GitHubissa omassa haarassaan, joten
+    kokeeseen lisätään ne kielet, joita työpuussa ei ole (nimi riittää)."""
+    sys.path.insert(0, JUURI)
+    import rakenna
+    rakenna.KONEKIELET.update(rakenna.lue_konekaannokset())
+    for k in ('ko', 'cs', 'ru', 'se'):
+        rakenna.KONEKIELET.setdefault(k, {'nimi': k, 'lauta': {}, 'kieli': k})['lauta'] = {'x': 1}
+    rakenna.KONEKIELET['xx'] = {'nimi': 'Uusikieli', 'kieli': 'xx'}      # nimeä ei ole, silti listalle
+    return rakenna.basso_tiedot('fi')
+
 
 def hakukoodi():
     s = open(os.path.join(JUURI, 'julkinen/kysy-basso.js'), encoding='utf-8').read()
@@ -55,18 +78,29 @@ def hakukoodi():
 
 
 def main():
-    data = json.load(open(os.path.join(JUURI, 'sisalto/basso-fi.json'), encoding='utf-8'))
+    data = bassodata()
     idt = [k['id'] for k in data['kysymykset']]
     virheet = [] if len(idt) == len(set(idt)) else ['sama tunnus kahdesti']
     kysy = [(r, q, o) for r, qs in KOE.items() for q, o in qs.items()]
     kysy += [(k['ryhma'], k['k'], k['id']) for k in data['kysymykset']]
-    js = ('var data=%s,RY="";function sivunRyhma(){return RY;}\n%s\nJSON.stringify(%s.map(function(x){RY=x[0];'
-          'var t=hae(x[1]);return [t.osumat.map(function(k){return k.id;}),t.varma];}))'
-          % (json.dumps(data), hakukoodi(), json.dumps([[r, q] for r, q, _ in kysy])))
+    kielet = list(KIELIKOE)
+    js = ('var data=%s,RY="";function sivunRyhma(){return RY;}\n%s\nJSON.stringify([%s.map(function(x){RY=x[0];'
+          'var t=hae(x[1]);return [t.osumat.map(function(k){return k.id;}),t.varma,kieletKysymyksessa(x[1]).length];}),'
+          '%s.map(function(q){return kieletKysymyksessa(q).map(function(x){return (x.t?"":"-")+x.koodi;}).join(" ");})])'
+          % (json.dumps(data), hakukoodi(), json.dumps([[r, q] for r, q, _ in kysy]), json.dumps(kielet)))
     a = subprocess.run(['osascript', '-l', 'JavaScript', '-'], input=js, capture_output=True, text=True)
     if a.returncode:
         sys.exit(a.stderr)
-    for (r, q, o), (saatu, varma) in zip(kysy, json.loads(a.stdout)):
+    haut, kielisaadut = json.loads(a.stdout)
+    for q, saatu in zip(kielet, kielisaadut):
+        if saatu != KIELIKOE[q]:
+            virheet.append('kieli: «%s» → «%s», piti olla «%s»' % (q, saatu, KIELIKOE[q]))
+    kv = next(k for k in data['kysymykset'] if k['id'] == 'kielet')
+    if '{' in kv['v'] + kv['lisa'] or 'koreaksi' not in kv['lisa'] or 'Uusikieli' not in kv['lisa']:
+        virheet.append('kielilista: %s | %s' % (kv['v'], kv['lisa']))
+    for (r, q, o), (saatu, varma, kielia) in zip(kysy, haut):
+        if kielia and o != 'kielet':
+            virheet.append('%s: «%s» luultiin kielikysymykseksi' % (r, q))
         if o is None:
             ok = not varma
         elif o.startswith('!'):
@@ -76,7 +110,7 @@ def main():
         if not ok:
             virheet.append('%s: «%s» → %s%s, piti olla %s' % (r, q, saatu, ' (suora)' if varma else '', o))
     print('\n'.join(virheet))
-    print('%d kysymystä, %d virhettä' % (len(kysy), len(virheet)))
+    print('%d kysymystä, %d virhettä' % (len(kysy) + len(kielet), len(virheet)))
     return 1 if virheet else 0
 
 

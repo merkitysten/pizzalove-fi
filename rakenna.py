@@ -2740,7 +2740,8 @@ def main():
     for nimi in sorted(os.listdir(SISALTO)):
         m = re.match(r'basso-([a-z]{2,3})\.json$', nimi)
         if m:
-            shutil.copyfile(os.path.join(SISALTO, nimi), os.path.join(ULOS, 'kysy-basso-%s.json' % m.group(1)))
+            with open(os.path.join(ULOS, 'kysy-basso-%s.json' % m.group(1)), 'w', encoding='utf-8') as out:
+                json.dump(basso_tiedot(m.group(1)), out, ensure_ascii=False, indent=1)
 
     for k in KIELET:
         t = kaikki[k]
@@ -2800,6 +2801,45 @@ def main():
 
 
 
+def basso_tiedot(lang):
+    """sisalto/basso-<kieli>.json + sivustolla juuri nyt olevat kielet.
+
+    ⚠️ KIELILISTAA EI KIRJOITETA KÄSIN (Marko 30.12.2026: asiakas kysyi
+    koreankielisiä ohjeita, eikä Basso tuntenut kieltä, vaikka ohjeet olivat
+    sivustolla). Lista tulee KIELET- ja KONEKIELET-tiedoista, joten asiakkaan
+    pyytämä uusi kieli on mukana heti seuraavassa julkaisussa. Kieli, jonka
+    suomenkielistä nimeä ei ole (kielihaku.nimet), näkyy omalla nimellään."""
+    with open(os.path.join(SISALTO, 'basso-%s.json' % lang), encoding='utf-8') as f:
+        b = json.load(f)
+    haku = b.get('kielihaku')
+    if not haku:
+        return b
+    nimet = haku['nimet']
+    haku['tarjolla'] = {}
+    for k in KIELET + sorted(KONEKIELET):
+        d = KONEKIELET.get(k)
+        haku['tarjolla'][k] = {'kortti': '../%s/%s' % (k, sivutiedosto('korttipeli', k))}
+        if d is None or d.get('lauta'):
+            haku['tarjolla'][k]['lauta'] = '../%s/%s' % (k, sivutiedosto('lautapeli', k))
+        if d is not None:
+            haku['tarjolla'][k]['kone'] = True
+
+    def luettelo(x):
+        return x[0] if len(x) == 1 else ', '.join(x[:-1]) + ' ja ' + x[-1]
+    ihmis = luettelo([nimet[k][1] for k in KIELET])
+    kone = sorted(nimet[k][1] if k in nimet else d['nimi'] for k, d in KONEKIELET.items())
+    for q in b['kysymykset']:
+        if q['id'] == 'kielet':
+            if kone:
+                q['v'] = (q['v'].replace('{IHMISKIELET}', ihmis[0].upper() + ihmis[1:])
+                          .replace('{KONEMAARA}', str(len(kone))))
+                q['lisa'] = q['lisa'].replace('{KONEKIELET}', luettelo(kone))
+            else:
+                q['v'] = ihmis[0].upper() + ihmis[1:] + '.'
+                q['lisa'] = q['lisa'].split('{KONEKIELET}. ')[1]
+    return b
+
+
 def ukk(t, ryhma):
     """Staattinen «Kysymyksiä ja vastauksia» sivun loppuun (Marko 7.12.2026).
 
@@ -2812,8 +2852,7 @@ def ukk(t, ryhma):
     polku = os.path.join(SISALTO, 'basso-%s.json' % t['lang'])
     if not os.path.exists(polku):
         return ''
-    with open(polku, encoding='utf-8') as f:
-        b = json.load(f)
+    b = basso_tiedot(t['lang'])
     if 'ukk' not in b:
         return ''
     kys = [k for k in b['kysymykset'] if k['ryhma'] in ('yleinen', ryhma)]
