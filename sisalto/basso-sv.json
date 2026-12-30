@@ -1,0 +1,884 @@
+{
+  "_ohje": "Kysy Bassolta -chatti, ruotsi (Marko 30.12.2026). Samat kysymykset ja sama järjestys kuin basso-fi.json:ssa, jossa ohjeet ovat. Jos sääntö muuttuu, muuta kaikki kielet. Pelisanat: SANASTO.md. Koe: tyokalut/bassokoe.py.",
+  "nappi": "Fråga Basso",
+  "otsikko": "Fråga Basso",
+  "sulje": "Stäng",
+  "tervehdys": "Hej! Jag är Basso, apan från pizzafabriken. Fråga mig om reglerna. Eller välj en fråga nedan.",
+  "haku": "Skriv din fråga…",
+  "haku_nappi": "Sök",
+  "osumat": "Menade du det här?",
+  "ei_osumaa": "Hmm… det hittar jag inte i mina anteckningar. Titta i reglerna, eller kom överens tillsammans – det är också ett rättvist sätt!",
+  "kysy_myos": "Fråga också",
+  "lisaa": "Visa fler frågor",
+  "lue_lisaa": "Läs reglerna →",
+  "ryhmat": {
+    "yleinen": "Allmänt",
+    "lauta": "Brädspelet",
+    "kortti": "Kortspelet"
+  },
+  "tarkemmin": "Berätta mer",
+  "lautapeli": "brädspelet",
+  "ukk": {
+    "otsikko": "Frågor och svar"
+  },
+  "kysymykset": [
+    {
+      "id": "ero",
+      "ryhma": "yleinen",
+      "k": "Vad är skillnaden mellan kortspelet och brädspelet?",
+      "vitsi": "Båda duger för mig, bara det finns pizza på slutet.",
+      "v": "Kortspelet är en kortlek med tre olika spel. Du tillagar pizzor genom att räkna med talen på korten du har på handen.",
+      "sanat": ["skillnaden", "skiljer", "jämför", "vilket", "bättre", "välja", "kortspel eller brädspel", "brädspel eller kortspel"],
+      "lisa": "Brädspelet har ett spelbräde, en tärning och färgglada brickor. Du tillagar pizzor på spelbrädet och samlar bitar i din egen pizzalåda. I brädspelet finns det mer att planera. Kortspelet lär man sig snabbt, och det är lätt att ta med."
+    },
+    {
+      "id": "ika",
+      "ryhma": "yleinen",
+      "k": "Från vilken ålder passar spelen?",
+      "vitsi": "Till och med apor klarar det.",
+      "v": "Båda passar från 6 år när en vuxen eller ett äldre barn är med.",
+      "sanat": ["ålder", "åldrar", "gammal", "år", "åring", "åringar", "barn", "barnen", "vuxen", "vuxna", "passar"],
+      "lisa": "De mest krävande spelen passar från 8 år: Pizza Love i kortspelet och Hemliga pizzor i brädspelet. Hungriga apor går att spela redan med en 4-åring. Med ett ännu yngre barn, till exempel en 3-åring, kan ni leka med spelet: kasta tärningen, känna igen färger och räkna brickor."
+    },
+    {
+      "id": "pelaajat",
+      "ryhma": "yleinen",
+      "k": "Hur många kan spela?",
+      "vitsi": "Hela fabriken får inte plats runt bordet.",
+      "v": "Kortspelet är för 2–5 spelare och brädspelet för 2–4. Hungriga apor i brädspelet går också att spela ensam.",
+      "sanat": ["hur många kan spela", "många spelare", "antal spelare", "många personer", "spelare", "ensam", "själv", "på egen hand", "två spelare", "solo", "två spela"]
+    },
+    {
+      "id": "kesto",
+      "ryhma": "yleinen",
+      "k": "Hur lång tid tar ett spel?",
+      "vitsi": "Jag äter en pizza på tre sekunder.",
+      "v": "Kortspelet tar 5–15 minuter och brädspelet 10–20 minuter, beroende på vad ni spelar.",
+      "sanat": ["lång tid", "länge", "tid", "minuter", "speltid", "tar det"],
+      "lisa": "Kortspelet: Pizza Party cirka 5 min, Pizza Basso cirka 7 min och Pizza Love cirka 15 min. Brädspelet: Hungriga apor cirka 10 min, grundspelet 15–20 min och Hemliga pizzor 20 min eller mer."
+    },
+    {
+      "id": "bruno",
+      "ryhma": "yleinen",
+      "k": "Vem är Bruno?",
+      "vitsi": "Nytt namn, samma hunger.",
+      "v": "Bruno är Bassos gamla namn. I äldre regler och videor heter apan Bruno.",
+      "sanat": ["bruno", "basso", "namn", "heter", "vem är apan", "vem är du"],
+      "lisa": "I äldre regler heter det andra spelet i kortspelet Pizza Bruno. Nu heter det Pizza Basso. Samtidigt ändrades en regel: förut räknade man fyllningskort, nu räknar man olika fyllningar. Två fyror är alltså en fyllning."
+    },
+    {
+      "id": "verkko",
+      "ryhma": "yleinen",
+      "k": "Går det att spela Pizza Love på nätet?",
+      "vitsi": "Och bordet håller sig rent.",
+      "v": "Ja. Pizza Party, Pizza Basso, Apavågen och Hungriga apor går att spela i webbläsaren.",
+      "sanat": ["nätet", "online", "webbläsare", "telefon", "mobil", "mobilen", "app", "appen", "digitalt", "dator", "internet", "surfplatta", "ipad"],
+      "linkki": {
+        "teksti": "Spela online →",
+        "url": "../play/?kieli=sv"
+      },
+      "lisa": "Kortspelen kan du också spela med kompisar, var och en på sin egen telefon."
+    },
+    {
+      "id": "osta",
+      "ryhma": "yleinen",
+      "k": "Var kan jag köpa spelet?",
+      "vitsi": "Det är ingen idé att fråga på pizzerian.",
+      "v": "I Merkitystens webbutik. Köper du två spel samtidigt får du 20 % rabatt på det andra.",
+      "sanat": ["köpa", "köp", "köper", "butik", "affär", "pris", "priset", "kostar", "kosta", "beställ", "beställa", "present", "leverans", "frakt", "rabatt", "säljs", "webbutik"],
+      "linkki": {
+        "teksti": "Till butiken →",
+        "url": "https://merkitysten.fi/sv/butik/?utm_source=pizzalove.fi&utm_medium=basso"
+      }
+    },
+    {
+      "id": "videot",
+      "ryhma": "yleinen",
+      "k": "Var finns instruktionsvideorna?",
+      "vitsi": "Jag är den snygga.",
+      "v": "På brädspelets och kortspelets sidor och på YouTube.",
+      "sanat": ["video", "videor", "videorna", "videon", "instruktionsvideo", "youtube", "undertext", "film", "titta på video", "se video"],
+      "linkki": {
+        "teksti": "Till YouTube →",
+        "url": "https://www.youtube.com/channel/UC6hKTw_YZyR9EnbFCahuHVg"
+      },
+      "lisa": "Är brädspelet nytt för dig? Se först videon om att öppna lådan och spela första spelet. I kortspelet börjar du med videon om Pizza Party."
+    },
+    {
+      "id": "kielet",
+      "ryhma": "yleinen",
+      "k": "På vilka språk finns reglerna?",
+      "vitsi": "Jag talar flytande banan.",
+      "v": "På {IHMISKIELET} samt på {KONEMAARA} andra språk som maskinöversättningar.",
+      "sanat": ["språk", "språket", "översätt", "översättning", "översatt", "skriva ut", "utskrift", "ladda ner", "pdf", "regler", "reglerna", "regelbok", "instruktioner", "anvisningar"],
+      "lisa": "Maskinöversättningar: {KONEKIELET}. Byt språk högst upp på sidan. Reglerna går också att ladda ner och skriva ut på brädspelets och kortspelets sidor."
+    },
+    {
+      "id": "osa",
+      "ryhma": "yleinen",
+      "k": "Vad gör jag om en del saknas?",
+      "vitsi": "Jag åt inte upp den. Kanske.",
+      "v": "Skriv till oss på info@merkitysten.fi och berätta vilken del som saknas.",
+      "sanat": ["saknas", "saknar", "borta", "försvunnen", "försvunnit", "tappat", "trasig", "sönder", "reservdel", "reservbricka", "retur", "kontakt", "reklamation", "extra bricka", "lämna tillbaka", "returnera", "mejl", "mejladress", "e-post", "kundtjänst"],
+      "lisa": "I brädspelet ingår en vit reservbricka. Den är alltså inte en del för mycket."
+    },
+    {
+      "id": "tekija",
+      "ryhma": "yleinen",
+      "k": "Vem har utvecklat Pizza Love?",
+      "vitsi": "Jag skötte provsmakningen.",
+      "v": "Marko Blomqvist, lärare och manusförfattare från Tammerfors. Hans barn Hilla och Ukko hjälper till.",
+      "sanat": ["utvecklat", "utvecklare", "har gjort", "gjort spelet", "vem gjorde", "skapat", "skapare", "uppfunnit", "uppfann", "designat", "finskt", "finländskt", "finland", "marko", "hilla", "ukko", "merkitysten", "företag", "tillverkas", "tillverkat", "var görs"],
+      "linkki": {
+        "teksti": "Skaparna →",
+        "url": "skaparna.html"
+      },
+      "lisa": "Spelen är designade i Finland, och de monteras och packas i Finland."
+    },
+    {
+      "id": "l-tavoite",
+      "ryhma": "lauta",
+      "k": "Vad är målet i brädspelet?",
+      "vitsi": "Mitt mål är att äta upp pizzan.",
+      "v": "Att först samla 10 olika pizzabitar i sin egen pizzalåda, boxen.",
+      "sanat": ["mål", "målet", "vinner", "vinna", "vinnare", "vunnit", "slutar", "spelet slut", "gå ut på", "går spelet ut", "poängen med"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "bradspel.html#peli"
+      },
+      "lisa": "Du får bitar genom att tillaga pizzorna på spelbrädet."
+    },
+    {
+      "id": "l-tarrat",
+      "ryhma": "lauta",
+      "k": "Måste alla klistermärken sättas på före första spelet?",
+      "vitsi": "En gång satte jag ett klistermärke i pannan. Rekommenderas inte.",
+      "v": "Nej. Det räcker med ett klistermärke på den översta brickan i varje torn.",
+      "sanat": ["klistermärke", "klistermärken", "klistra", "fästa", "sätta på"],
+      "linkki": {
+        "teksti": "Före första spelet →",
+        "url": "bradspel.html#kokoaminen"
+      },
+      "lisa": "Tornen flyttas alltid tillsammans. Ni kan sätta klistermärken på de andra brickorna senare om ni vill."
+    },
+    {
+      "id": "l-boksi",
+      "ryhma": "lauta",
+      "k": "Hur monterar man boxen?",
+      "vitsi": "Du behöver inte vara ingenjör.",
+      "v": "Fäst de dubbelhäftande klistermärkena på de markerade ställena inuti boxen, stäng den och tryck en stund.",
+      "sanat": ["box", "boxen", "boxar", "boxarna", "montera", "monterar", "bygga", "vika", "pizzalåda", "låda", "lådan", "dubbelhäftande", "sätta ihop"],
+      "linkki": {
+        "teksti": "Se videon →",
+        "url": "https://youtube.com/shorts/HE9301owOKI"
+      },
+      "lisa": "Boxen monteras bara en gång. Klistermärkena finns på arket inuti regelhäftet."
+    },
+    {
+      "id": "l-irto",
+      "ryhma": "lauta",
+      "k": "Varför är brickorna lösa?",
+      "vitsi": "Jag räknar dem också ibland. En, två, många.",
+      "v": "För att också små barn ska kunna räkna dem. I spelet flyttar man ändå alltid hela tornet.",
+      "sanat": ["lösa", "lös", "sitter inte ihop", "varför brickor", "enskilda"],
+      "lisa": "Till exempel har fyrans torn fyra brickor. Barnet kan hitta tornet som passar tärningen med hjälp av färgen och antalet brickor."
+    },
+    {
+      "id": "l-vaaka",
+      "ryhma": "lauta",
+      "k": "Måste man använda apavågen och vikterna?",
+      "vitsi": "Den är ändå min favoritmaskin.",
+      "v": "Nej. Vågen och de vita vikterna hjälper barnet att förstå flyttarna, men det går bra att spela utan dem.",
+      "sanat": ["våg", "vågen", "apavåg", "apavågen", "vikt", "vikter", "vikterna", "vita", "cymbal"]
+    },
+    {
+      "id": "l-valmistelut",
+      "ryhma": "lauta",
+      "k": "Hur ställer man i ordning brädspelet?",
+      "vitsi": "Sedan är det bara att starta fabriken!",
+      "v": "Tornen i lagret, fyra pizzakort på spelbrädet, de andra pizzakorten och apakorten i var sin kortlek. Ge alla en tom box och lägg bitarna i en hög.",
+      "sanat": ["ställa i ordning", "ställer", "i ordning", "förbereda", "förbereder", "förberedelser", "duka", "sätta upp", "börja spela", "lägga korten", "hur börjar"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "bradspel.html#valmistelulista"
+      },
+      "lisa": "Lagret är de numrerade platserna till höger på spelbrädet."
+    },
+    {
+      "id": "l-aloittaja",
+      "ryhma": "lauta",
+      "k": "Vem börjar i brädspelet?",
+      "vitsi": "Alltså oftast jag.",
+      "v": "Den som senast åt pizza.",
+      "sanat": ["vem börjar", "börjar", "börja först", "vem startar", "startspelare", "medurs"],
+      "lisa": "Turen går medurs, till spelaren till vänster."
+    },
+    {
+      "id": "l-vuoro",
+      "ryhma": "lauta",
+      "k": "Hur går en speltur till i brädspelet?",
+      "vitsi": "Apdelen sköter jag.",
+      "v": "Kasta tärningen och flytta fyllningar. Tillaga en pizza om alla dess fyllningar finns på linjen. Lyft ett apakort om du tillagade en pizza.",
+      "sanat": ["speltur", "spelturen", "tur", "turen", "går till", "hur spelar", "hur spelas", "fungerar spelet", "spelets gång", "steg", "kasta"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "bradspel.html#peli"
+      },
+      "lisa": "Sedan går turen till spelaren till vänster."
+    },
+    {
+      "id": "l-varasto",
+      "ryhma": "lauta",
+      "k": "Vad är lagret och linjen?",
+      "vitsi": "Från lagret får du ingen pizza, hur hungrig du än är. Först ska fyllningarna till linjen!",
+      "v": "Lagret är de numrerade platserna till höger på spelbrädet, där tornen står i början. Linjen är ringen av färgade fyllningsplatser mitt på spelbrädet.",
+      "sanat": ["lager", "lagret", "linje", "linjen", "ring", "ringen", "band", "bandet", "går använda fyllningar", "använda fyllningar", "vad är ringen"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "bradspel.html#peli"
+      },
+      "lisa": "Pizzorna tillagas av fyllningarna på linjen. Använda fyllningar går tillbaka till lagret."
+    },
+    {
+      "id": "l-siirto",
+      "ryhma": "lauta",
+      "k": "Vad visar tärningen?",
+      "vitsi": "Tärningen bestämmer, jag pumpar.",
+      "v": "Tärningen visar hur många fler brickor det ska finnas på linjen efter din flytt.",
+      "sanat": ["flytta", "flytt", "flyttar", "flyttas", "tärning", "tärningen", "torn", "tornet", "basflytt", "summaflytt", "kombinera", "brickor"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "bradspel.html#peli"
+      },
+      "lisa": "Brickor med samma färg flyttas alltid som ett helt torn. Du kan flytta ett torn till linjen (basflytt) eller flera mindre torn (summaflytt). Du får flytta ett för stort torn om du samtidigt tar ett torn från linjen till lagret och dess tal är skillnaden (skillnadsflytt). Summaflytt och skillnadsflytt kan kombineras. Om tärningen visar 5 kan du flytta tornen 6 och 1 till linjen och tornet 2 till lagret, för 6 + 1 − 2 = 5."
+    },
+    {
+      "id": "l-erotus",
+      "ryhma": "lauta",
+      "k": "Hur många torn får man ta tillbaka till lagret i en skillnadsflytt?",
+      "vitsi": "Klurigt! Jag fick räkna på tårna också.",
+      "v": "Ett. Man får bara ta ett torn från linjen till lagret.",
+      "sanat": ["skillnadsflytt", "skillnadsflytten", "minska", "ta bort", "högst", "maximalt", "gräns", "obegränsat", "tillbaka till lagret", "ta tillbaka", "20", "för stort"],
+      "lisa": "Därför kan en flytt ge högst 20 brickor till linjen: tärningen visar 10, och samtidigt går fisktornet (10) till lagret."
+    },
+    {
+      "id": "l-eisiirtoa",
+      "ryhma": "lauta",
+      "k": "Vad gör jag om jag inte hittar någon flytt?",
+      "vitsi": "Då kliar jag mig i huvudet.",
+      "v": "De andra får hjälpa till. Om ingen hittar en flytt slutar din tur, och ingen pizza tillagas.",
+      "sanat": ["hittar inte", "hittar ingen", "inte hittar", "ingen flytt", "någon flytt", "kan inte flytta", "inte flytta", "fast", "hjälp", "hjälpa", "går inte"]
+    },
+    {
+      "id": "l-apinakortti",
+      "ryhma": "lauta",
+      "k": "Lyfter man ett apakort varje tur?",
+      "vitsi": "Aporna kommer bara för pizzans skull.",
+      "v": "Nej. Du lyfter ett apakort bara om du tillagade en pizza under din tur.",
+      "sanat": ["lyfta ett apakort", "lyfter", "lyfta", "dra ett apakort", "ta ett apakort", "varje tur", "varje gång", "när apakort"],
+      "lisa": "Du lyfter bara ett apakort per tur, även om du tillagade flera pizzor."
+    },
+    {
+      "id": "l-apinakortit",
+      "ryhma": "lauta",
+      "k": "Vad betyder ett apakort?",
+      "vitsi": "Siffror kan jag. Bokstäver, nej.",
+      "v": "Varje apakort har ett nummer. På sidan Apakort hittar du numret och vad du ska göra.",
+      "sanat": ["apakort", "apakortet", "apakorten", "kortets nummer", "vad betyder kortet", "förklaring", "betydelse", "vad är kort"],
+      "linkki": {
+        "teksti": "Apakort →",
+        "url": "apakort.html"
+      },
+      "lisa": "Ni måste inte använda apakorten."
+    },
+    {
+      "id": "l-saasto",
+      "ryhma": "lauta",
+      "k": "Kan man spara ett apakort?",
+      "vitsi": "En banan skulle jag aldrig spara.",
+      "v": "En del av dem. På sidan Apakort ser du vilka kort som går att spara.",
+      "sanat": ["spara", "sparas", "sparat", "senare", "behålla", "spara apakort"],
+      "linkki": {
+        "teksti": "Apakort →",
+        "url": "apakort.html"
+      },
+      "lisa": "Korten 3, 4, 5, 27 och 30 går att spara. Ett sparat kort tillhör den som lyfte det."
+    },
+    {
+      "id": "l-sama",
+      "ryhma": "lauta",
+      "k": "Får man använda samma fyllning till två pizzor?",
+      "vitsi": "En oliv kan man bara äta en gång. Jag har försökt.",
+      "v": "Nej. En fyllning räcker bara till en pizza.",
+      "sanat": ["samma fyllning", "två pizzor", "flera pizzor", "många pizzor", "mer än en pizza", "återanvända", "igen", "två gånger"],
+      "lisa": "Du kan ändå tillaga flera pizzor under samma tur om fyllningarna räcker. Använda fyllningar går tillbaka till lagret."
+    },
+    {
+      "id": "l-loppu",
+      "ryhma": "lauta",
+      "k": "Vad gör man när brädspelets pizzakort tar slut?",
+      "vitsi": "Så många pizzor! Bjud mig också.",
+      "v": "Blanda de tillagade pizzakorten till en ny kortlek och fortsätt spela.",
+      "sanat": ["tar slut", "tagit slut", "är slut", "slut på kort", "pizzakort slut", "kortlek", "kortleken", "tom kortlek"],
+      "lisa": "Det händer mycket sällan."
+    },
+    {
+      "id": "l-pala",
+      "ryhma": "lauta",
+      "k": "Kan jag få en bit som jag redan har?",
+      "vitsi": "Tyvärr.",
+      "v": "Nej. Du samlar 10 olika bitar, så du kan inte få samma bit två gånger.",
+      "sanat": ["bit", "biten", "bitar", "bitarna", "samma bit", "redan har", "dubbel", "dubblett", "annan bit", "husregel"],
+      "lisa": "I en del familjer får man ta en annan bit i stället. Kom överens om en sådan husregel före spelet."
+    },
+    {
+      "id": "l-numerot",
+      "ryhma": "lauta",
+      "k": "Varför har bitarna siffror?",
+      "vitsi": "Bra, för mina fingrar tar slut.",
+      "v": "Siffran visar hur många brickor fyllningens torn har. Den lila auberginen är 6.",
+      "sanat": ["siffra", "siffror", "siffrorna", "nummer på bitarna", "varför siffror"],
+      "lisa": "Siffrorna behövs också i extra rykande: där kan du byta bitar vars siffror blir lika mycket tillsammans."
+    },
+    {
+      "id": "l-sydan",
+      "ryhma": "lauta",
+      "k": "Vad får man för en hjärtpizza i brädspelet?",
+      "vitsi": "Hjärta = kärlek + en bit.",
+      "v": "Fyllningarnas bitar och dessutom en valfri extrabit. Du känner igen en hjärtpizza på hjärtboxen i kortets nedre högra hörn.",
+      "sanat": ["hjärta", "hjärtan", "hjärtpizza", "hjärtpizzan", "extrabit", "valfri bit"],
+      "kuvat": [
+        {
+          "src": "lautapeli/pizzakortti-10.webp",
+          "alt": "Hjärtpizza: fisk, hjärtbox i nedre högra hörnet"
+        },
+        {
+          "src": "lautapeli/pizzakortti-42.webp",
+          "alt": "Hjärtpizza: fyra fyllningar, hjärtbox i nedre högra hörnet"
+        }
+      ]
+    },
+    {
+      "id": "l-pienet",
+      "ryhma": "lauta",
+      "k": "Hur spelar man brädspelet med små barn?",
+      "vitsi": "Små apor är bäst.",
+      "v": "Spela Hungriga apor. Alla spelar tillsammans och samlar bitar i samma box.",
+      "sanat": ["små", "liten", "barn", "barnen", "lätt", "lättare", "enkelt", "enklare", "enklast"],
+      "linkki": {
+        "teksti": "Tre sätt att spela →",
+        "url": "bradspel.html#muodot"
+      },
+      "lisa": "Ett annat sätt är att bara använda pizzor med en eller två fyllningar och lämna bort apakorten."
+    },
+    {
+      "id": "l-apinat",
+      "ryhma": "lauta",
+      "k": "Hur spelar man Hungriga apor?",
+      "vitsi": "Här äter vi genast om maten dröjer.",
+      "v": "Samla tillsammans 10 olika bitar i samma box. Spelet slutar om ni inte får någon pizza under en tur.",
+      "sanat": ["hungriga", "hungriga apor", "samarbete", "samarbetsspel", "tillsammans"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "bradspel.html#muodot"
+      },
+      "lisa": "Ta bara med de 10 pizzakorten med en fyllning och lägg fyra av dem på spelbrädet. Apakorten används inte. Om det allra första kastet inte ger någon pizza får ni kasta en gång till."
+    },
+    {
+      "id": "l-salatut",
+      "ryhma": "lauta",
+      "k": "Hur spelar man Hemliga pizzor?",
+      "vitsi": "Jag säger inte vad jag lagar. Det känns på lukten.",
+      "v": "Alla får två hemliga pizzor. På din tur tillagar du först pizzor och kastar tärningen sist.",
+      "sanat": ["hemlig", "hemliga", "hemliga pizzor", "hemlig pizza", "dold"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "bradspel.html#muodot"
+      },
+      "lisa": "Du kan tillaga pizzorna på spelbrädet eller dina egna hemliga pizzor. Om du tillagade en pizza lyfter du ett apakort innan du kastar tärningen. På din tur kan du också byta en av dina hemliga pizzor. Det kostar en bit, men är gratis om din box är tom."
+    },
+    {
+      "id": "l-havikki",
+      "ryhma": "lauta",
+      "k": "Vad är svinn?",
+      "vitsi": "Det sorgligaste ordet jag vet.",
+      "v": "Det blir svinn om tärningen visar mer än det finns brickor i lagret. Då går fyllningar från linjen till lagret.",
+      "sanat": ["svinn", "svinnet", "lagret är tomt", "tomt lager", "räcker inte", "tillräckligt"],
+      "lisa": "Ta bort så många brickor från linjen som tärningen visar, och lägg inte dit några nya. Du förlorar samma fyllningars bitar om du har dem i din box."
+    },
+    {
+      "id": "l-pizzapartyt",
+      "ryhma": "lauta",
+      "k": "Vad är ett pizzaparty i brädspelet?",
+      "vitsi": "Mig får man alltid bjuda.",
+      "v": "Om ditt kast får alla fyllningar till linjen får du en ny tur direkt efter den här.",
+      "sanat": ["pizzaparty", "pizzapartyt", "ny tur", "extra tur", "en tur till", "linjen är full", "full linje", "fylla linjen", "alla fyllningar"]
+    },
+    {
+      "id": "l-hoyry",
+      "ryhma": "lauta",
+      "k": "Vad är extra rykande?",
+      "vitsi": "Det ryker när jag pumpar hårt.",
+      "v": "En extraregel för vana spelare: i början av din tur får du byta bitar i din box mot bitar du saknar, om siffrorna blir lika mycket tillsammans.",
+      "sanat": ["rykande", "extra rykande", "extraregel", "svårare", "taktik", "taktiskt", "byta bitar", "avancerad"],
+      "lisa": "Till exempel kan du byta oliven (1) och auberginen (6) mot ruccolan (7), för 1 + 6 = 7. Bitarna du lämnar går tillbaka till högen. Börja använda extra rykande när ni kan grundspelet."
+    },
+    {
+      "id": "k-tavoite",
+      "ryhma": "kortti",
+      "k": "Vad är målet i kortspelet?",
+      "vitsi": "Alla har pizza!",
+      "v": "Kortleken har tre olika spel, och varje spel har sitt eget mål.",
+      "sanat": ["mål", "målet", "vinner", "vinna", "vinnare", "vunnit", "slutar", "spelet slut", "gå ut på", "går spelet ut", "spelar man pizza basso", "spela pizza basso", "vinner man pizza basso"],
+      "linkki": {
+        "teksti": "Tre sätt att spela →",
+        "url": "kortspel.html#muodot"
+      },
+      "lisa": "Pizza Party: få flest poäng av pizzorna. Pizza Basso: bli först av med alla dina kort. Pizza Love: tillaga först alla dina egna pizzor."
+    },
+    {
+      "id": "k-ensin",
+      "ryhma": "kortti",
+      "k": "Vilket av kortspelen ska man spela först?",
+      "vitsi": "Det är snabbaste vägen till pizza.",
+      "v": "Pizza Party. Det lär man sig snabbast.",
+      "sanat": ["spela först", "börja med", "första spelet", "lättast", "enklast", "lätt", "vilket spel", "pizza party", "party", "i tur och ordning", "turordning", "hur spelar", "hur spelas", "spelar man pizza party"],
+      "lisa": "Spelet har inga turer. Alla försöker tillaga pizzan på bordet med sina egna kort, och den snabbaste får den. Du får använda så många kort du vill, även bara ett. Vill ni tänka i lugn och ro kan ni också spela i tur och ordning."
+    },
+    {
+      "id": "k-jako",
+      "ryhma": "kortti",
+      "k": "Hur många kort delar man ut?",
+      "vitsi": "Jag delar bara om jag måste.",
+      "v": "I Pizza Party och Pizza Love har du 5 fyllningskort på handen. I Pizza Basso delar man ut 7.",
+      "sanat": ["dela ut", "delar ut", "delas ut", "delar", "många kort", "kort på handen", "kort var", "i början", "titta på mina kort", "se mina kort"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "kortspel.html#muodot"
+      },
+      "lisa": "I Pizza Love får alla dessutom en egen hög med 8 pizzakort. Du får alltid titta på dina egna fyllningskort."
+    },
+    {
+      "id": "k-aloittaja",
+      "ryhma": "kortti",
+      "k": "Vem börjar i kortspelet?",
+      "vitsi": "Jag åt nyss. Jag börjar.",
+      "v": "I Pizza Basso och Pizza Love den som senast åt pizza. I Pizza Party börjar alla samtidigt.",
+      "sanat": ["vem börjar", "börjar", "börja först", "vem startar", "startspelare"]
+    },
+    {
+      "id": "k-laskut",
+      "ryhma": "kortti",
+      "k": "Vilka räknesätt får man använda?",
+      "vitsi": "Min favoriträkning: pizza − pizza = 0.",
+      "v": "Alla. Räkna med talen på korten du har på handen så att du får pizzans tal.",
+      "sanat": ["räknesätt", "räkna", "räkneoperation", "matematik", "matte", "plus", "minus", "addition", "subtraktion", "gånger", "multiplikation", "dividera", "division", "potens", "potenser", "kvadratrot", "fakultet", "logaritm"],
+      "lisa": "Till exempel kan du tillaga pizzan 5 med korten 4 och 1 (4 + 1) eller med korten 10 och 2 (10 : 2). Var och en räknar på sin egen nivå. Ni kan också komma överens om att bara använda plus och minus."
+    },
+    {
+      "id": "k-kortit",
+      "ryhma": "kortti",
+      "k": "Hur många fyllningskort får man använda till en pizza?",
+      "vitsi": "Jag skulle använda alla.",
+      "v": "Det beror på spelet. I Pizza Party får du använda så många kort du vill, även bara ett.",
+      "sanat": ["många kort", "många fyllningskort", "fyllningskort", "rätt fyllningar", "bara ett kort", "med ett kort", "samma kort", "likadana kort", "två likadana", "samma fyllning", "bassos sätt", "två fyror"],
+      "linkki": {
+        "teksti": "Tre sätt att tillaga en pizza →",
+        "url": "kortspel.html"
+      },
+      "lisa": "I Pizza Basso använder du lika många olika fyllningar som pizzan har. Två likadana kort är en fyllning, så du kan ha fler kort än fyllningar. I Pizza Love duger bara pizzans egna fyllningar."
+    },
+    {
+      "id": "k-ei",
+      "ryhma": "kortti",
+      "k": "Vad gör man om ingen kan tillaga pizzan?",
+      "vitsi": "Jag brukar äta upp den.",
+      "v": "I Pizza Party vänder ni upp en ny pizza ovanpå den gamla. Den som tillagar nästa pizza får alla pizzor på bordet. I Pizza Basso drar du ett kort.",
+      "sanat": ["ingen kan", "kan inte tillaga", "inte tillaga", "kan inte göra", "går inte", "fast", "omöjligt"],
+      "lisa": "I Pizza Love kan du byta lagerkort med en annan spelare eller byta din pizza mot bytespizzan i mitten. Om det ändå inte går lägger du ett fyllningskort i ditt lager, och turen går vidare."
+    },
+    {
+      "id": "k-loppu",
+      "ryhma": "kortti",
+      "k": "Vad gör man när fyllningskorten tar slut?",
+      "vitsi": "Pizza borde aldrig ta slut.",
+      "v": "Blanda de använda fyllningskorten till en ny draghög. I Pizza Party är spelet snart slut.",
+      "sanat": ["tar slut", "tagit slut", "är slut", "slut på kort", "draghög", "draghögen", "kortlek", "kortleken", "tom hög"],
+      "lisa": "Så gör man i Pizza Basso och Pizza Love. I Pizza Love ligger korten i lagren kvar. I Pizza Party spelar ni med korten på handen tills ingen längre kan tillaga en pizza."
+    },
+    {
+      "id": "k-love",
+      "ryhma": "kortti",
+      "k": "Hur spelar man spelet Pizza Love?",
+      "vitsi": "I det här spelet lönar det sig att hålla koll på kompisens kort.",
+      "v": "Tillaga alla pizzor i din egen hög före de andra. Till en pizza duger bara dess egna fyllningar, från handen eller lagret.",
+      "sanat": ["spelar pizza love", "spelet pizza love", "spelar man pizza love", "spela pizza love", "spelas pizza love", "tredje spelet", "strategi", "strategiskt"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "kortspel.html#love"
+      },
+      "lisa": "På din tur drar du kort tills du har fem fyllningskort på handen. Tillaga sedan en pizza om du kan. Du kan också byta lagerkort med en annan spelare. Lägg till sist ett fyllningskort i ditt lager. Om du tillagade en pizza får du fortsätta direkt med nästa."
+    },
+    {
+      "id": "k-varasto",
+      "ryhma": "kortti",
+      "k": "Pizza Love: hur fungerar lagret?",
+      "vitsi": "Mitt lager är magen.",
+      "v": "Lagret är fyra platser framför dig på bordet. I slutet av din tur lägger du ett fyllningskort där med framsidan uppåt.",
+      "sanat": ["lager", "lagret", "lagerkort", "lagerplats", "platser", "flytta kort"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "kortspel.html#love"
+      },
+      "lisa": "Korten i lagret får du använda till pizzor precis som korten på handen. De får inte flyttas från en plats till en annan. De andra spelarna kan byta till sig dem."
+    },
+    {
+      "id": "k-vaihto",
+      "ryhma": "kortti",
+      "k": "Pizza Love: hur får jag en annan spelares kort?",
+      "vitsi": "Lagligt snatteri. Det gillar jag.",
+      "v": "Byt lagerkort. Dina kort och den andras kort måste ge samma tal, till exempel 8 = 5 + 3.",
+      "sanat": ["byta", "byter", "byte", "byten", "byta kort", "ta kort", "kompisens kort", "andras kort", "annan spelares", "sno", "stjäla", "säga nej", "vägra", "tacka nej"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "kortspel.html#love"
+      },
+      "lisa": "Den andra får inte säga nej till bytet. Bara de översta korten kan bytas. Du får göra flera byten under din tur, men varje byte görs med en annan spelare åt gången. Lägg korten du får i ditt eget lager."
+    },
+    {
+      "id": "k-lukko",
+      "ryhma": "kortti",
+      "k": "Pizza Love: hur låser man ett kort?",
+      "vitsi": "Jag har nyckeln. Eller så åt jag upp den.",
+      "v": "Lägg ett annat kort ovanpå det i lagret. Kortet under kan inte bytas eller användas.",
+      "sanat": ["låsa", "låser", "låst", "lås", "skydda", "ovanpå", "stapla", "under"],
+      "lisa": "Kortet är låst även för dig. Det blir fritt när kortet ovanpå försvinner."
+    },
+    {
+      "id": "k-vaihtopizza",
+      "ryhma": "kortti",
+      "k": "Pizza Love: vad är bytespizzan?",
+      "vitsi": "Jag byter alltid till en större.",
+      "v": "Pizzakortet mitt på bordet. En gång per tur får du byta din egen översta pizza mot den.",
+      "sanat": ["bytespizza", "är bytespizza", "bytespizzan", "byta pizza", "byta pizzan", "byta min pizza", "i mitten", "mitten"],
+      "linkki": {
+        "teksti": "Läs i reglerna →",
+        "url": "kortspel.html#love"
+      },
+      "lisa": "Din egen pizza blir kvar i mitten som ny bytespizza. Pizzan du får kan du tillaga direkt om du har fyllningarna."
+    },
+    {
+      "id": "k-x",
+      "ryhma": "kortti",
+      "k": "Vad är X-kortet?",
+      "vitsi": "För mig är det en banan.",
+      "v": "En joker som kallas fantasifyllning. Du väljer själv vilket värde den har, 1–10.",
+      "sanat": ["x", "x-kort", "x-kortet", "joker", "jokern", "fantasi", "fantasifyllning", "fantasifyllningen"],
+      "lisa": "Det finns tre X-kort i kortleken. I Pizza Basso räknas ett X-kort som blivit kvar på handen som 20 poäng.",
+      "kuvat": [
+        {
+          "src": "../play/kuvat/tayte-x.webp",
+          "alt": "X-kortet, en fantasifyllning"
+        }
+      ]
+    },
+    {
+      "id": "k-yhtaaikaa",
+      "ryhma": "kortti",
+      "k": "Pizza Party: vem får pizzan om flera slår samtidigt?",
+      "vitsi": "Snabbaste handen vinner.",
+      "v": "Den vars kort ligger längst ner.",
+      "sanat": ["samtidigt", "slår", "slå", "snabbast", "vem får"]
+    },
+    {
+      "id": "k-pisteet",
+      "ryhma": "kortti",
+      "k": "Hur räknar man poängen?",
+      "vitsi": "Jag räknar i pizzabitar.",
+      "v": "I Pizza Party ger en pizza lika många poäng som den har fyllningar.",
+      "sanat": ["poäng", "poängen", "räkna poäng", "100"],
+      "lisa": "En hjärtpizza ger en extrapoäng. I Pizza Basso får omgångens vinnare summan av korten som de andra har kvar på handen (ett X-kort är 20 poäng). Den som först når 100 poäng vinner."
+    },
+    {
+      "id": "k-fair",
+      "ryhma": "kortti",
+      "k": "Pizza Basso: vad är fair play-poängräkning?",
+      "vitsi": "Alla vinner. Utom pizzan.",
+      "v": "En valfri regel där alla får poäng. Var och en räknar ihop värdena på pizzorna de har tillagat.",
+      "sanat": ["fair", "fair play", "alla får poäng", "rättvis", "valfri regel"],
+      "lisa": "Behåll pizzorna du tillagar. Pizzans värde är 1–10, och en hjärtpizza ger en extrapoäng. Till exempel ger pizzorna 6 och 9 tillsammans 15 poäng."
+    },
+    {
+      "id": "k-pizzaa",
+      "ryhma": "kortti",
+      "k": "Pizza Basso: vad ska man ropa?",
+      "vitsi": "Mitt favoritställe!",
+      "v": "När du bara har ett kort kvar härmar du en hungrig apa och ropar: ”PIZZAAA!”",
+      "sanat": ["ropa", "ropar", "skrika", "skriker", "pizzaaa", "sista kortet", "ett kort kvar"]
+    },
+    {
+      "id": "k-sydan",
+      "ryhma": "kortti",
+      "k": "Vad får man för en hjärtpizza i kortspelet?",
+      "vitsi": "Gjord med kärlek.",
+      "v": "En extrapoäng i Pizza Party. Du känner igen en hjärtpizza på hjärtboxarna i kortets hörn, och dess värde är alltid 10.",
+      "sanat": ["hjärta", "hjärtan", "hjärtpizza", "hjärtpizzan", "extrapoäng", "värde 10"],
+      "lisa": "Om du tillagar en hjärtpizza i Pizza Love ger du ditt nästa pizzakort till en annan spelare utan att titta på det. Hen lägger det underst i sin hög.",
+      "kuvat": [
+        {
+          "src": "../play/kuvat/pizza-22.webp",
+          "alt": "Kortspelets hjärtpizza: fisk, värde 10, hjärtboxar i hörnen"
+        },
+        {
+          "src": "../play/kuvat/pizza-54.webp",
+          "alt": "Kortspelets hjärtpizza: fyra fyllningar, värde 10"
+        }
+      ]
+    }
+  ],
+  "opas": {
+    "nappi": "Vi börjar tillsammans",
+    "seuraava": "Klart →",
+    "aloita": "Vi börjar →",
+    "edellinen": "← Tillbaka",
+    "lopeta": "Nu spelar vi!",
+    "vaihe": "Steg",
+    "vaiheet": [
+      {
+        "otsikko": "Brädspelet Pizza Love",
+        "teksti": "I spelet samlar man <a href=\"#\" data-k=\"pala\">pizzabitar</a> i en <a href=\"#\" data-k=\"boksi\">box</a>. Den som först har 10 olika bitar vinner.",
+        "kuvat": [
+          {
+            "src": "opas-peli.webp",
+            "alt": "Brädspelet Pizza Love pågår: spelbräde, torn, kort och en box"
+          }
+        ],
+        "basso": "Jag visar hur du kommer i gång."
+      },
+      {
+        "otsikko": "Klistermärken på brickorna",
+        "teksti": "Stapla brickor med samma färg till <a href=\"#\" data-k=\"torni\">torn</a>. Sätt ett <a href=\"#\" data-k=\"tayte\">fyllningsklistermärke</a> på den översta brickan i varje torn.",
+        "kuvat": [
+          {
+            "src": "opas-tornit.webp",
+            "alt": "Tio färgtorn med klistermärke på den översta brickan"
+          }
+        ],
+        "pieni": "De andra brickorna behöver inte få klistermärken genast.",
+        "basso": "Tornen flyttas alltid tillsammans, så ett klistermärke räcker."
+      },
+      {
+        "otsikko": "Boxarna",
+        "teksti": "Fäst de runda klistermärkena på de markerade ställena i <a href=\"#\" data-k=\"boksi\">boxens</a> hörn och tryck ihop delarna ordentligt.",
+        "kuvat": [
+          {
+            "src": "opas-osat.webp",
+            "alt": "Boxens delar: botten, pizzabitar och runda klistermärken"
+          },
+          {
+            "src": "opas-tarrapaikat.webp",
+            "alt": "Platserna för klistermärkena i boxens hörn"
+          }
+        ],
+        "pieni": "Boxarna monteras bara en gång.",
+        "linkki": {
+          "teksti": "Se videon →",
+          "url": "https://youtube.com/shorts/HE9301owOKI"
+        }
+      },
+      {
+        "otsikko": "Duka bordet",
+        "teksti": "Tornen i <a href=\"#\" data-k=\"varasto\">lagret</a>.<br>Fyra <a href=\"#\" data-k=\"pizzakortti\">pizzakort</a> på spelbrädet, resten i en kortlek.<br><a href=\"#\" data-k=\"apinakortti\">Apakorten</a> i en kortlek.<br>En tom box till alla.<br><a href=\"#\" data-k=\"pala\">Bitarna</a> i en hög.",
+        "kuvat": [
+          {
+            "src": "opas-aloitus.webp",
+            "alt": "Bordet är klart för spel: tornen i lagret, fyra pizzakort på spelbrädet, kortlekar, bitar och fyra tomma boxar"
+          }
+        ],
+        "pieni": "<a href=\"#\" data-k=\"apinavaaka\">Apavågen och de vita vikterna</a> behövs inte.",
+        "basso": "Den som senast åt pizza börjar."
+      },
+      {
+        "otsikko": "Din tur",
+        "teksti": "<b>1.</b> Kasta tärningen och <a href=\"#\" data-k=\"siirto\">flytta fyllningar</a> mellan lagret och <a href=\"#\" data-k=\"linjasto\">linjen</a>.<br><b>2.</b> Om alla fyllningar till en <a href=\"#\" data-k=\"pizzakortti\">pizza</a> finns på linjen, <a href=\"#\" data-k=\"valmistaa\">tillaga pizzan</a> och lägg bitarna i din box.<br><b>3.</b> Om du tillagade en pizza, lyft ett <a href=\"#\" data-k=\"apinakortti\">apakort</a>.",
+        "pieni": "Brickor med samma färg flyttas alltid som ett helt <a href=\"#\" data-k=\"torni\">torn</a>. Tärningen visar hur många fler brickor det ska finnas på linjen.",
+        "linkki": {
+          "teksti": "Apakorten i telefonen →",
+          "url": "apakort.html"
+        }
+      },
+      {
+        "otsikko": "Vem vinner?",
+        "teksti": "Den som först har 10 olika bitar i sin box. En <a href=\"#\" data-k=\"sydanpizza\">hjärtpizza</a> ger en valfri extrabit.",
+        "kuvat": [
+          {
+            "src": "opas-boksi-valmis.webp",
+            "alt": "En full box: alla tio bitar på plats"
+          }
+        ],
+        "basso": "Undrar du över något? Fråga mig!"
+      }
+    ],
+    "sulje_selitys": "Stäng förklaringen",
+    "kasitteet": {
+      "boksi": {
+        "nimi": "Box",
+        "teksti": "Pizzalådan där du samlar bitarna. Alla har en egen box, och den är tom i början.",
+        "kuva": "opas-boksi-valmis.webp"
+      },
+      "pala": {
+        "nimi": "Bit",
+        "teksti": "En pizzabit med fyllningens siffra, 1–10. Du samlar 10 olika bitar i boxen."
+      },
+      "tayte": {
+        "nimi": "Fyllning",
+        "teksti": "Spelet har tio fyllningar: oliv 1, tomat 2, ananas 3, ost 4, räka 5, aubergine 6, ruccola 7, svamp 8, skinka 9 och fisk 10. Siffran visar hur många brickor fyllningen har."
+      },
+      "torni": {
+        "nimi": "Torn",
+        "teksti": "Brickor med samma färg i en stapel. Man flyttar alltid hela tornet. Olivtornet har en bricka, fisktornet tio.",
+        "kuva": "opas-tornit.webp"
+      },
+      "varasto": {
+        "nimi": "Lager",
+        "teksti": "De numrerade platserna (1–10) till höger på spelbrädet, där tornen står i början av spelet. Fyllningar som använts till en pizza går tillbaka till lagret."
+      },
+      "linjasto": {
+        "nimi": "Linje",
+        "teksti": "Ringen av färgade fyllningsplatser mitt på spelbrädet. Pizzorna tillagas av fyllningarna på linjen.",
+        "basso": "Från lagret får du ingen pizza, hur hungrig du än är!"
+      },
+      "siirto": {
+        "nimi": "Flytt",
+        "teksti": "Tärningen visar hur många fler brickor det ska finnas på linjen. Du kan flytta ett torn till linjen (basflytt) eller flera mindre torn (summaflytt). Du får också flytta ett för stort torn om du samtidigt tar ett torn från linjen till lagret och dess tal är skillnaden (skillnadsflytt)."
+      },
+      "pizzakortti": {
+        "nimi": "Pizzakort",
+        "teksti": "Kortet visar vilka fyllningar pizzan behöver. På spelbrädet ligger alltid fyra pizzakort. När en pizza är tillagad kommer ett nytt kort från kortleken i stället."
+      },
+      "valmistaa": {
+        "nimi": "Att tillaga en pizza",
+        "teksti": "När alla pizzans fyllningar finns på linjen får du tillaga den. Lägg motsvarande bitar i din box och för tillbaka fyllningarna till lagret. En fyllning räcker bara till en pizza, men du får använda den igen när den är tillbaka på linjen. Du kan inte få samma bit två gånger."
+      },
+      "apinakortti": {
+        "nimi": "Apakort",
+        "teksti": "Om du tillagade en pizza under din tur lyfter du ett apakort på slutet. Med kortets nummer hittar du anvisningen på sidan Apakort. Ni måste inte använda apakorten."
+      },
+      "sydanpizza": {
+        "nimi": "Hjärtpizza",
+        "teksti": "Du känner igen en hjärtpizza på hjärtboxen i kortets nedre högra hörn. Den ger fyllningarnas bitar och dessutom en valfri extrabit.",
+        "kuvat": [
+          {
+            "src": "lautapeli/pizzakortti-10.webp",
+            "alt": "Hjärtpizza: fisk, hjärtbox i nedre högra hörnet"
+          },
+          {
+            "src": "lautapeli/pizzakortti-42.webp",
+            "alt": "Hjärtpizza: fyra fyllningar, hjärtbox i nedre högra hörnet"
+          }
+        ]
+      },
+      "apinavaaka": {
+        "nimi": "Apavåg och vikter",
+        "teksti": "Vågen mitt på spelbrädet. Med de vita vikterna är det lättare för barnet att se att flytten stämmer. De behövs inte för att spela."
+      }
+    }
+  },
+  "kielihaku": {
+    "on": "Ja. Reglerna finns på %s här på webbplatsen.",
+    "kone": "De är maskinöversatta. Rättelser är välkomna!",
+    "ei": "Reglerna finns inte på %s ännu. Du kan beställa dem gratis: öppna språkmenyn högst upp på sidan och välj ”Beställ ditt språk”.",
+    "lauta": "Brädspelets regler →",
+    "kortti": "Kortspelets regler →",
+    "ohita": "video|online|nätet|webbläs|lära|lär sig|undervis",
+    "yhteys": "språk|regl|instruk|anvisn|övers|pdf|text|version|skriva ut|guide",
+    "ja": "och",
+    "etu": "på",
+    "nimet": {
+      "fi": ["finska", "finska"],
+      "sv": ["svenska", "svenska"],
+      "en": ["engelska", "engelska"],
+      "de": ["tyska", "tyska"],
+      "nl": ["nederländska", "nederländska"],
+      "fr": ["franska", "franska"],
+      "es": ["spanska", "spanska"],
+      "sk": ["slovakiska", "slovakiska"],
+      "ar": ["arabiska", "arabiska"],
+      "cs": ["tjeckiska", "tjeckiska"],
+      "et": ["estniska", "estniska"],
+      "hi": ["hindi", "hindi"],
+      "ja": ["japanska", "japanska"],
+      "ko": ["koreanska", "koreanska"],
+      "pl": ["polska", "polska"],
+      "ru": ["ryska", "ryska"],
+      "se": ["nordsamiska", "nordsamiska"],
+      "tr": ["turkiska", "turkiska"],
+      "vi": ["vietnamesiska", "vietnamesiska"],
+      "zh-hans": ["kinesiska", "kinesiska"],
+      "zh-hant": ["traditionell kinesiska", "traditionell kinesiska"],
+      "pt": ["portugisiska", "portugisiska"],
+      "pt-br": ["brasiliansk portugisiska", "brasiliansk portugisiska"],
+      "it": ["italienska", "italienska"],
+      "da": ["danska", "danska"],
+      "nb": ["norska", "norska"],
+      "is": ["isländska", "isländska"],
+      "lv": ["lettiska", "lettiska"],
+      "lt": ["litauiska", "litauiska"],
+      "uk": ["ukrainska", "ukrainska"],
+      "be": ["belarusiska", "belarusiska"],
+      "hu": ["ungerska", "ungerska"],
+      "ro": ["rumänska", "rumänska"],
+      "bg": ["bulgariska", "bulgariska"],
+      "el": ["grekiska", "grekiska"],
+      "hr": ["kroatiska", "kroatiska"],
+      "sr": ["serbiska", "serbiska"],
+      "bs": ["bosniska", "bosniska"],
+      "sl": ["slovenska", "slovenska"],
+      "mk": ["makedonska", "makedonska"],
+      "sq": ["albanska", "albanska"],
+      "he": ["hebreiska", "hebreiska"],
+      "fa": ["persiska", "persiska"],
+      "ur": ["urdu", "urdu"],
+      "bn": ["bengali", "bengali"],
+      "ta": ["tamil", "tamil"],
+      "te": ["telugu", "telugu"],
+      "ne": ["nepali", "nepali"],
+      "th": ["thailändska", "thailändska"],
+      "id": ["indonesiska", "indonesiska"],
+      "ms": ["malajiska", "malajiska"],
+      "fil": ["filipino", "filipino"],
+      "my": ["burmesiska", "burmesiska"],
+      "km": ["khmer", "khmer"],
+      "lo": ["laotiska", "laotiska"],
+      "mn": ["mongoliska", "mongoliska"],
+      "kk": ["kazakiska", "kazakiska"],
+      "ka": ["georgiska", "georgiska"],
+      "hy": ["armeniska", "armeniska"],
+      "az": ["azerbajdzjanska", "azerbajdzjanska"],
+      "ku": ["kurdiska", "kurdiska"],
+      "so": ["somaliska", "somaliska"],
+      "sw": ["swahili", "swahili"],
+      "am": ["amhariska", "amhariska"],
+      "af": ["afrikaans", "afrikaans"],
+      "smn": ["enaresamiska", "enaresamiska"],
+      "sms": ["skoltsamiska", "skoltsamiska"],
+      "ga": ["iriska", "iriska"],
+      "cy": ["kymriska", "kymriska"],
+      "ca": ["katalanska", "katalanska"],
+      "eu": ["baskiska", "baskiska"],
+      "gl": ["galiciska", "galiciska"],
+      "eo": ["esperanto", "esperanto"],
+      "la": ["latin", "latin"],
+      "lb": ["luxemburgiska", "luxemburgiska"]
+    }
+  },
+  "hakusanat": {
+    "ohita": ["vad", "hur", "var", "varför", "när", "vem", "vilken", "vilka", "vilket", "vilkas", "är", "var", "kan", "får", "ska", "måste", "vill", "skulle", "borde", "har", "hade", "ha", "finns", "finnas", "den", "det", "de", "dem", "en", "ett", "ens", "och", "eller", "men", "om", "så", "att", "som", "av", "till", "från", "på", "i", "in", "med", "utan", "för", "man", "jag", "mig", "min", "mitt", "mina", "du", "dig", "din", "ditt", "dina", "vi", "oss", "vår", "ni", "er", "era", "han", "hon", "hen", "sin", "sitt", "sina", "dess", "där", "här", "inte", "nej", "ja", "bara", "också", "alla", "allt", "något", "någon", "några", "göra", "gör", "gjort", "händer", "betyder", "använda", "använder", "används", "fungerar", "behöver", "behövs", "samma", "mycket", "många", "gå", "går", "få", "fås", "då", "nu", "under", "över", "efter", "vid", "ut", "upp", "ner", "andra", "annan", "tillåtet", "tillåten", "bra", "okej", "se", "vet", "varje", "ge", "redan"],
+    "yleiset": ["spel", "pizza", "kort", "bräd", "love"],
+    "pelit": {
+      "lauta": "br[äa]dspel",
+      "kortti": "kortspel|pizza party|pizza basso"
+    },
+    "vieras": 3
+  }
+}

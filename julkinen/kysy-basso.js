@@ -15,9 +15,11 @@
  */
 (function () {
   'use strict';
-  var KIELET = ['fi'];
+  /* Kieli → napin teksti (näkyy ennen kuin JSON on ladattu). Uusi kieli: tänne,
+     sisalto/basso-<kieli>.json ja kokeet (bassokoe.py). en ja sv: Marko 30.12.2026. */
+  var KIELET = { fi: 'Kysy Bassolta', en: 'Ask Basso', sv: 'Fråga Basso' };
   var lang = (document.documentElement.getAttribute('lang') || '').slice(0, 2);
-  if (KIELET.indexOf(lang) < 0) return;
+  if (!KIELET[lang]) return;
   var skripti = document.currentScript;
   var pohja = skripti ? skripti.src.replace(/[^\/?#]*([?#].*)?$/, '') : '../';
   var data = null, auki = false, kysytyt = {};
@@ -147,11 +149,12 @@
   }
   function pisteet(kys, haku, sanat) {
     var p = 0;
-    kys.sanat.forEach(function (s) { s = normaali(s); if (s.indexOf(' ') >= 0 && haku.indexOf(s) >= 0) p = Math.max(p, 4); });
+    kys.sanat.forEach(function (s) { s = normaali(s); if (s.indexOf(' ') >= 0 && (' ' + haku).indexOf(' ' + s) >= 0) p = Math.max(p, 4); });
     sanat.forEach(function (w) { p += sananPisteet(kys, w); });
     if (!p) return 0;
     /* Kysyjän mainitsema peli ratkaisee; muuten avoinna oleva sivu. */
-    var peli = haku.indexOf('lautapel') >= 0 ? 'lauta' : /korttipel|pizza (party|basso|love)/.test(haku) ? 'kortti' : '';
+    var pelit = data.hakusanat.pelit;
+    var peli = new RegExp(pelit.lauta).test(haku) ? 'lauta' : new RegExp(pelit.kortti).test(haku) ? 'kortti' : '';
     peli = peli || sivunRyhma();
     if (peli !== 'yleinen' && kys.ryhma !== 'yleinen' && kys.ryhma !== peli) p *= 0.6;
     return p;
@@ -168,7 +171,7 @@
       .filter(function (x) { return x.p >= 2; })
       .sort(function (a, b) { return b.p - a.p; });
     var vieras = sanat.some(function (w) {
-      return w.length >= 4 && !onYleinen(w) && !data.kysymykset.some(function (k) {
+      return w.length >= (data.hakusanat.vieras || 4) && !onYleinen(w) && !data.kysymykset.some(function (k) {
         return sananPisteet(k, w) || k.sanat.some(function (s) { return s.indexOf(' ') >= 0 && h.indexOf(s) >= 0 && s.indexOf(w.slice(0, 4)) >= 0; });
       });
     });
@@ -189,7 +192,15 @@
     if (!o || new RegExp(o.ohita).test(h)) return [];
     var sanat = h.split(' ').filter(function (w) { return w && !onOhitettava(w); });
     var yhteys = sanat.length === 1 || new RegExp(o.yhteys).test(h);
+    if (o.etu) yhteys = yhteys || Object.keys(o.nimet).some(function (k) { return (h + ' ').indexOf(o.etu + ' ' + siisti(o.nimet[k][0]) + ' ') >= 0; });
     return Object.keys(o.nimet).filter(function (k) {
+      /* en, sv: «in Korean», «på koreanska», «Korean rules». Pelkkä kielen nimi
+         voi olla kansalaisuus («Is the game Finnish?»), joten se vaatii yhteyden. */
+      if (o.etu) {
+        var m = siisti(o.nimet[k][0]), v = ' ' + h + ' ';
+        return (yhteys && v.indexOf(' ' + m + ' ') >= 0) ||
+          (lang === 'sv' && v.indexOf(' ' + m.replace(/a$/, '') + 'spr') >= 0);
+      }
       var nimi = siisti(o.nimet[k][0]), ksi = siisti(o.nimet[k][1]), n = ksi.slice(0, -3) + 'n';
       return sanat.some(function (w) {
         return w === ksi || w.indexOf(n + 'k') === 0 || w.indexOf(nimi + 'kiel') === 0 ||
@@ -295,7 +306,7 @@
     nappi.setAttribute('aria-haspopup', 'dialog');
     var ni = el('img'); ni.src = kuva; ni.alt = ''; ni.width = 42; ni.height = 42;
     nappi.appendChild(ni);
-    nappi.appendChild(el('span', '', 'Kysy Bassolta'));
+    nappi.appendChild(el('span', '', KIELET[lang]));
     nappi.addEventListener('click', function () { avaa(); });
     /* Sivun oma «Aloitetaan yhdessä» -nappi (lautapelisivu, rakenna.py). */
     document.addEventListener('click', function (e) {
@@ -453,7 +464,7 @@
       if (tulos.varma) { loki.lastChild.remove(); vastaa(osumat[0]); return; }
       if (osumat.length) { sirut(data.osumat, osumat); }
       else {
-        bassoSanoo(data.ei_osumaa + '<br><a href="' + (sivunRyhma() === 'kortti' ? 'korttipeli.html' : 'lautapeli.html') + '">' + data.lue_lisaa + '</a>');
+        bassoSanoo(data.ei_osumaa + '<br><a href="' + data.sivut[sivunRyhma() === 'kortti' ? 'kortti' : 'lauta'] + '">' + data.lue_lisaa + '</a>');
         sirut(null, data.kysymykset.filter(function (k) { return k.ryhma === sivunRyhma(); }).slice(0, 3), true);
       }
       vieritaLoppuun();
@@ -470,7 +481,7 @@
     bassoSanoo(data.tervehdys.replace(/</g, '&lt;'));
     var oma = sivunRyhma();
     if (data.opas && oma !== 'kortti') {
-      var ob = el('button', 'kb-siru kb-siru--opas', data.opas.nappi + ' (lautapeli)');
+      var ob = el('button', 'kb-siru kb-siru--opas', data.opas.nappi + ' (' + data.lautapeli + ')');
       ob.type = 'button';
       ob.addEventListener('click', function () { naytaOpas(0); });
       var or = el('div', 'kb-sirut'); or.appendChild(ob); loki.appendChild(or);

@@ -1,0 +1,884 @@
+{
+  "_ohje": "Kysy Bassolta -chatti, englanti (Marko 30.12.2026). Samat kysymykset ja sama järjestys kuin basso-fi.json:ssa, jossa ohjeet ovat. Jos sääntö muuttuu, muuta kaikki kielet. Pelisanat: SANASTO.md. Koe: tyokalut/bassokoe.py.",
+  "nappi": "Ask Basso",
+  "otsikko": "Ask Basso",
+  "sulje": "Close",
+  "tervehdys": "Hi! I’m Basso, the monkey from the pizza factory. Ask me about the rules. Or pick a question below.",
+  "haku": "Type your question…",
+  "haku_nappi": "Search",
+  "osumat": "Did you mean this?",
+  "ei_osumaa": "Hmm… I can’t find that in my notes. Check the rules, or agree on it together – that’s a fair way too!",
+  "kysy_myos": "You can also ask",
+  "lisaa": "Show more questions",
+  "lue_lisaa": "Read the rules →",
+  "ryhmat": {
+    "yleinen": "General",
+    "lauta": "Board game",
+    "kortti": "Card game"
+  },
+  "tarkemmin": "Tell me more",
+  "lautapeli": "board game",
+  "ukk": {
+    "otsikko": "Questions and answers"
+  },
+  "kysymykset": [
+    {
+      "id": "ero",
+      "ryhma": "yleinen",
+      "k": "What is the difference between the card game and the board game?",
+      "vitsi": "Either is fine by me, as long as there’s pizza at the end.",
+      "v": "The card game is a deck of cards with three different games. You make pizzas by calculating with the numbers on the cards in your hand.",
+      "sanat": ["difference", "different", "compare", "versus", "vs", "which one", "better", "choose", "card game or board game", "board game or card game"],
+      "lisa": "The board game has a game board, dice and colourful pieces. You make pizzas on the board and collect slices in your own pizza box. The board game has more to plan, while the card game is quick to learn and easy to take with you."
+    },
+    {
+      "id": "ika",
+      "ryhma": "yleinen",
+      "k": "What ages are the games for?",
+      "vitsi": "Even monkeys can manage.",
+      "v": "Both are for ages 6 and up, when an adult or an older child plays along.",
+      "sanat": ["age", "ages", "aged", "old", "young", "year", "years", "toddler", "child", "children", "kid", "kids", "adult", "adults", "suitable"],
+      "lisa": "The most challenging ones are for ages 8 and up: Pizza Love in the card game and Secret Pizzas in the board game. You can play Hungry Monkeys even with a 4-year-old. With a younger child, say a 3-year-old, you can simply play around with the game: roll the dice, name the colours and count the pieces."
+    },
+    {
+      "id": "pelaajat",
+      "ryhma": "yleinen",
+      "k": "How many players can play?",
+      "vitsi": "The whole factory won’t fit around the table.",
+      "v": "The card game is for 2–5 players and the board game for 2–4. You can also play Hungry Monkeys, one of the board game’s modes, on your own.",
+      "sanat": ["many players", "number of players", "many people", "many can play", "players", "alone", "solo", "by myself", "on my own", "two players", "single player", "two people"]
+    },
+    {
+      "id": "kesto",
+      "ryhma": "yleinen",
+      "k": "How long does a game take?",
+      "vitsi": "I eat a pizza in three seconds.",
+      "v": "The card game takes 5–15 minutes and the board game 10–20 minutes, depending on the game mode.",
+      "sanat": ["how long", "long", "time", "minutes", "duration", "length", "last"],
+      "lisa": "Card game: Pizza Party about 5 min, Pizza Basso about 7 min and Pizza Love about 15 min. Board game: Hungry Monkeys about 10 min, the basic game 15–20 min and Secret Pizzas 20 min or more."
+    },
+    {
+      "id": "bruno",
+      "ryhma": "yleinen",
+      "k": "Who is Bruno?",
+      "vitsi": "New name, same appetite.",
+      "v": "Bruno is Basso’s old name. In older rules and videos, the monkey is called Bruno.",
+      "sanat": ["bruno", "basso", "name", "who is the monkey", "who are you"],
+      "lisa": "In older rules, the second card game is called Pizza Bruno. Now it is Pizza Basso. One rule changed at the same time: you used to count topping cards, now you count different toppings. So two fours are one topping."
+    },
+    {
+      "id": "verkko",
+      "ryhma": "yleinen",
+      "k": "Can I play Pizza Love online?",
+      "vitsi": "And the table stays clean.",
+      "v": "Yes. You can play Pizza Party, Pizza Basso, Monkey Scales and Hungry Monkeys in your browser.",
+      "sanat": ["online", "browser", "phone", "mobile", "app", "digital", "computer", "internet", "tablet", "ipad"],
+      "linkki": {
+        "teksti": "Play online →",
+        "url": "../play/?kieli=en"
+      },
+      "lisa": "You can also play the card games with friends, each on your own phone."
+    },
+    {
+      "id": "osta",
+      "ryhma": "yleinen",
+      "k": "Where can I buy the game?",
+      "vitsi": "No point asking at the pizzeria.",
+      "v": "In the Merkitysten online shop. Buy two games at once and get 20% off the second one.",
+      "sanat": ["buy", "shop", "store", "price", "order", "cost", "costs", "purchase", "gift", "much", "ship", "shipping", "delivery", "deliver", "discount", "sell", "sold"],
+      "linkki": {
+        "teksti": "Go to the shop →",
+        "url": "https://merkitysten.fi/en/shop/?utm_source=pizzalove.fi&utm_medium=basso"
+      }
+    },
+    {
+      "id": "videot",
+      "ryhma": "yleinen",
+      "k": "Where are the how-to videos?",
+      "vitsi": "I’m the handsome one.",
+      "v": "On the board game and card game pages, and on YouTube.",
+      "sanat": ["video", "videos", "youtube", "watch", "subtitles", "tutorial"],
+      "linkki": {
+        "teksti": "Go to YouTube →",
+        "url": "https://www.youtube.com/channel/UC6hKTw_YZyR9EnbFCahuHVg"
+      },
+      "lisa": "New to the board game? First watch the video about opening the box and playing your first game. For the card game, start with the Pizza Party video."
+    },
+    {
+      "id": "kielet",
+      "ryhma": "yleinen",
+      "k": "What languages are the rules in?",
+      "vitsi": "I speak fluent banana.",
+      "v": "{IHMISKIELET}, plus {KONEMAARA} more as machine translations.",
+      "sanat": ["language", "languages", "translate", "translated", "translation", "translations", "print", "printable", "pdf", "download", "rules", "rulebook", "instructions", "manual"],
+      "lisa": "Machine translations: {KONEKIELET}. Change the language at the top of the page. You can also download and print the rules on the board game and card game pages."
+    },
+    {
+      "id": "osa",
+      "ryhma": "yleinen",
+      "k": "What do I do if a part is missing?",
+      "vitsi": "I didn’t eat it. Maybe.",
+      "v": "Write to us at info@merkitysten.fi and tell us which part is missing.",
+      "sanat": ["missing", "lost", "lose a", "broken", "spare", "replacement", "damaged", "faulty", "return", "refund", "contact", "extra piece", "white piece left", "email", "e-mail", "customer service"],
+      "lisa": "The board game comes with one spare white piece, so that one isn’t an extra part."
+    },
+    {
+      "id": "tekija",
+      "ryhma": "yleinen",
+      "k": "Who created Pizza Love?",
+      "vitsi": "I was in charge of tasting.",
+      "v": "Marko Blomqvist, a teacher and scriptwriter from Tampere, Finland. His kids Hilla and Ukko help out.",
+      "sanat": ["created", "creator", "made pizza love", "made the game", "made this game", "designed", "designer", "invented", "inventor", "author", "finnish", "finland", "marko", "hilla", "ukko", "merkitysten", "company", "where is it made", "where is the game made", "made in"],
+      "linkki": {
+        "teksti": "The makers →",
+        "url": "makers.html"
+      },
+      "lisa": "The games are designed in Finland, and assembled and packed in Finland."
+    },
+    {
+      "id": "l-tavoite",
+      "ryhma": "lauta",
+      "k": "What is the goal of the board game?",
+      "vitsi": "My goal is to eat the pizza.",
+      "v": "Be the first to collect 10 different pizza slices in your own pizza box.",
+      "sanat": ["goal", "aim", "objective", "win", "wins", "winner", "winning", "won", "game end", "end of the game", "finish", "point of the game", "game over"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "board-game.html#peli"
+      },
+      "lisa": "You earn slices by making the pizzas on the board."
+    },
+    {
+      "id": "l-tarrat",
+      "ryhma": "lauta",
+      "k": "Do I have to attach all the stickers before the first game?",
+      "vitsi": "I once put a sticker on my forehead. Not recommended.",
+      "v": "No. A sticker on the top piece of each tower is enough.",
+      "sanat": ["sticker", "stickers", "attach", "glue", "stick"],
+      "linkki": {
+        "teksti": "Before your first game →",
+        "url": "board-game.html#kokoaminen"
+      },
+      "lisa": "Towers always move as one. You can add stickers to the other pieces later if you like."
+    },
+    {
+      "id": "l-boksi",
+      "ryhma": "lauta",
+      "k": "How do I assemble the box?",
+      "vitsi": "No engineering degree needed.",
+      "v": "Attach the double-sided stickers to the marked spots inside the box, close it and press for a moment.",
+      "sanat": ["assemble", "assembly", "build", "box", "boxes", "fold", "double-sided", "put together", "box together"],
+      "linkki": {
+        "teksti": "Watch the video →",
+        "url": "https://youtube.com/shorts/HE9301owOKI"
+      },
+      "lisa": "You only need to assemble the box once. The stickers are on the sticker sheet inside the rule book."
+    },
+    {
+      "id": "l-irto",
+      "ryhma": "lauta",
+      "k": "Why are the pieces loose?",
+      "vitsi": "I count them too sometimes. One, two, many.",
+      "v": "So that even small children can count them. In the game, you still always move the whole tower.",
+      "sanat": ["loose", "separate", "not attached", "why pieces", "single pieces"],
+      "lisa": "For example, the tower for number four has four pieces. A child can find the tower that matches the dice by its colour and by counting the pieces."
+    },
+    {
+      "id": "l-vaaka",
+      "ryhma": "lauta",
+      "k": "Do we have to use the monkey scales and weights?",
+      "vitsi": "Still my favourite machine.",
+      "v": "No. The scales and the white weights help a child understand the moves, but you can play without them.",
+      "sanat": ["scale", "scales", "weight", "weights", "white pieces", "white", "balance", "cymbal"]
+    },
+    {
+      "id": "l-valmistelut",
+      "ryhma": "lauta",
+      "k": "How do I set up the board game?",
+      "vitsi": "Then start up the factory!",
+      "v": "Put the towers in the storage, four pizza cards on the board and the other pizza cards and monkey cards in their decks. Give everyone an empty box and put the slices in one pile.",
+      "sanat": ["setup", "set up", "setting up", "prepare", "preparation", "preparations", "start the game", "begin the game", "place the cards", "how to start", "how do we start", "how do i start"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "board-game.html#valmistelulista"
+      },
+      "lisa": "The storage is the row of numbered places on the right side of the board."
+    },
+    {
+      "id": "l-aloittaja",
+      "ryhma": "lauta",
+      "k": "Who starts the board game?",
+      "vitsi": "So usually me.",
+      "v": "The player who last ate pizza.",
+      "sanat": ["who starts", "who start", "who begins", "who goes first", "starts", "begins", "first player", "goes first", "starting player", "clockwise"],
+      "lisa": "The turn moves clockwise, to the player on the left."
+    },
+    {
+      "id": "l-vuoro",
+      "ryhma": "lauta",
+      "k": "What happens on a turn in the board game?",
+      "vitsi": "I’ll handle the monkey part.",
+      "v": "Roll the dice and move toppings. Make a pizza if all its toppings are on the line. If you made a pizza, pick up a monkey card.",
+      "sanat": ["turn", "turns", "how to play", "how do you play", "how do i play", "how do we play", "how does the game work", "steps", "roll"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "board-game.html#peli"
+      },
+      "lisa": "Then the turn moves to the player on the left."
+    },
+    {
+      "id": "l-varasto",
+      "ryhma": "lauta",
+      "k": "What are the storage and the line?",
+      "vitsi": "You can’t get pizza from the storage, however hungry you are. Toppings to the line first!",
+      "v": "The storage is the numbered places on the right side of the board, where the towers start. The line is the ring of coloured topping places in the middle of the board.",
+      "sanat": ["storage", "line", "ring", "belt", "conveyor", "used toppings", "towers go"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "board-game.html#peli"
+      },
+      "lisa": "Pizzas are made from the toppings on the line. Used toppings go back to the storage."
+    },
+    {
+      "id": "l-siirto",
+      "ryhma": "lauta",
+      "k": "What does the dice tell you?",
+      "vitsi": "The dice decides, I pump.",
+      "v": "The dice tells you how many more pieces the line will have after your move.",
+      "sanat": ["move", "moves", "moving", "dice", "die", "roll", "rolled", "number on the dice", "tower", "towers", "basic move", "sum move", "combine", "pieces", "toppings move"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "board-game.html#peli"
+      },
+      "lisa": "Pieces of the same colour always move as a whole tower. You can bring one tower to the line (basic move) or several smaller ones (sum move). You can bring a tower that is too big if you also take a tower from the line back to the storage and its number is the difference (difference move). The sum move and the difference move can be combined. If you roll 5, you can bring towers 6 and 1 to the line and take tower 2 to the storage, because 6 + 1 − 2 = 5."
+    },
+    {
+      "id": "l-erotus",
+      "ryhma": "lauta",
+      "k": "How many towers can I take back to the storage in a difference move?",
+      "vitsi": "Tricky! I had to count on my toes.",
+      "v": "One. You can only take one tower from the line to the storage.",
+      "sanat": ["difference move", "difference", "subtract", "remove", "maximum", "limit", "unlimited", "back to the storage", "take back", "20", "too big"],
+      "lisa": "That is why one move can bring at most 20 pieces to the line: the dice shows 10, and the fish tower (10) goes back to the storage."
+    },
+    {
+      "id": "l-eisiirtoa",
+      "ryhma": "lauta",
+      "k": "What if I can’t find a move?",
+      "vitsi": "That’s when I scratch my head.",
+      "v": "The others may help. If no one finds a move, your turn ends and no pizza is made.",
+      "sanat": ["can't find", "cannot find", "no move", "can't move", "cannot move", "stuck", "help", "no possible move", "impossible"]
+    },
+    {
+      "id": "l-apinakortti",
+      "ryhma": "lauta",
+      "k": "Do I pick up a monkey card every turn?",
+      "vitsi": "Monkeys only come for the pizza.",
+      "v": "No. You pick up a monkey card only if you made a pizza on your turn.",
+      "sanat": ["pick up a monkey card", "draw a monkey card", "take a monkey card", "every turn", "each turn", "when monkey card", "pick"],
+      "lisa": "You pick up only one monkey card per turn, even if you made several pizzas."
+    },
+    {
+      "id": "l-apinakortit",
+      "ryhma": "lauta",
+      "k": "What does a monkey card mean?",
+      "vitsi": "I can read numbers. Letters, no.",
+      "v": "Every monkey card has a number. Find that number on the Monkey cards page to see what to do.",
+      "sanat": ["monkey card", "monkey cards", "card number", "card mean", "what does card", "explanation", "meaning", "what is card"],
+      "linkki": {
+        "teksti": "Monkey cards →",
+        "url": "monkey-cards.html"
+      },
+      "lisa": "You don’t have to use the monkey cards."
+    },
+    {
+      "id": "l-saasto",
+      "ryhma": "lauta",
+      "k": "Can I save a monkey card for later?",
+      "vitsi": "I would never save a banana.",
+      "v": "Some of them. The Monkey cards page tells you which cards you can save.",
+      "sanat": ["save", "saved", "saving", "keep", "later", "keep a monkey card"],
+      "linkki": {
+        "teksti": "Monkey cards →",
+        "url": "monkey-cards.html"
+      },
+      "lisa": "You can save cards 3, 4, 5, 27 and 30. A saved card belongs to the player who picked it up."
+    },
+    {
+      "id": "l-sama",
+      "ryhma": "lauta",
+      "k": "Can I use the same topping for two pizzas?",
+      "vitsi": "You can only eat an olive once. I’ve tried.",
+      "v": "No. One topping is only enough for one pizza.",
+      "sanat": ["same topping", "two pizzas", "several pizzas", "many pizzas", "more than one pizza", "multiple pizzas", "reuse", "again", "twice"],
+      "lisa": "You can still make several pizzas on the same turn if you have enough toppings. Used toppings go back to the storage."
+    },
+    {
+      "id": "l-loppu",
+      "ryhma": "lauta",
+      "k": "What happens when the board game’s pizza cards run out?",
+      "vitsi": "That many pizzas! Invite me too.",
+      "v": "Shuffle the pizza cards you have made into a new deck and keep playing.",
+      "sanat": ["run out", "runs out", "ran out", "no more cards", "no more pizza cards", "out of cards", "deck", "empty deck"],
+      "lisa": "This happens very rarely."
+    },
+    {
+      "id": "l-pala",
+      "ryhma": "lauta",
+      "k": "Can I get a slice I already have?",
+      "vitsi": "Unfortunately.",
+      "v": "No. You are collecting 10 different slices, so you can’t have the same slice twice.",
+      "sanat": ["slice", "slices", "same slice", "already have", "duplicate", "double", "another slice", "house rule"],
+      "lisa": "Some families let you take another slice instead. Agree on house rules like this before you start."
+    },
+    {
+      "id": "l-numerot",
+      "ryhma": "lauta",
+      "k": "Why do the slices have numbers?",
+      "vitsi": "Good, because I run out of fingers.",
+      "v": "The number tells you how many pieces the topping’s tower has. The purple aubergine is 6.",
+      "sanat": ["numbers", "numbered", "numbers on the slices"],
+      "lisa": "You also need the numbers for extra sizzle: there you can swap slices whose numbers add up to the same total."
+    },
+    {
+      "id": "l-sydan",
+      "ryhma": "lauta",
+      "k": "What do I get for a heart pizza in the board game?",
+      "vitsi": "Heart = love + a slice.",
+      "v": "The slices for its toppings, plus one extra slice of your choice. You can tell a heart pizza by the heart box in the bottom right corner of the card.",
+      "sanat": ["heart", "hearts", "heart pizza", "extra slice", "bonus slice"],
+      "kuvat": [
+        {
+          "src": "lautapeli/pizzakortti-10.webp",
+          "alt": "Heart pizza: fish, heart box in the bottom right corner"
+        },
+        {
+          "src": "lautapeli/pizzakortti-42.webp",
+          "alt": "Heart pizza: four toppings, heart box in the bottom right corner"
+        }
+      ]
+    },
+    {
+      "id": "l-pienet",
+      "ryhma": "lauta",
+      "k": "How do we play the board game with small children?",
+      "vitsi": "Small monkeys are the best.",
+      "v": "Play Hungry Monkeys. Everyone plays together and collects slices in the same box.",
+      "sanat": ["small", "little", "child", "children", "kids", "toddler", "easy", "easier", "easiest", "simple", "simpler"],
+      "linkki": {
+        "teksti": "Three ways to play →",
+        "url": "board-game.html#muodot"
+      },
+      "lisa": "Another way is to use only pizzas with one or two toppings and leave out the monkey cards."
+    },
+    {
+      "id": "l-apinat",
+      "ryhma": "lauta",
+      "k": "How do you play Hungry Monkeys?",
+      "vitsi": "Here we eat at once if the food is late.",
+      "v": "Collect 10 different slices in the same box together. The game ends if you make no pizza on a turn.",
+      "sanat": ["hungry", "hungry monkeys", "cooperative", "co-op", "coop", "cooperation", "together", "team"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "board-game.html#muodot"
+      },
+      "lisa": "Use only the 10 one-topping pizza cards and put four of them on the board. The monkey cards are not used. If the very first roll brings no pizza, you may roll again."
+    },
+    {
+      "id": "l-salatut",
+      "ryhma": "lauta",
+      "k": "How do you play Secret Pizzas?",
+      "vitsi": "I won’t tell you what I’m making. You can smell it.",
+      "v": "Everyone gets two secret pizzas. On your turn, you make pizzas first and roll the dice last.",
+      "sanat": ["secret", "secret pizza", "secret pizzas", "hidden"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "board-game.html#muodot"
+      },
+      "lisa": "You can make pizzas from the board or your own secret pizzas. If you made a pizza, pick up a monkey card before you roll the dice. On your turn you can also swap one of your secret pizzas: it costs one slice, but it is free if your box is empty."
+    },
+    {
+      "id": "l-havikki",
+      "ryhma": "lauta",
+      "k": "What is food waste?",
+      "vitsi": "The saddest words I know.",
+      "v": "Food waste happens when you roll a higher number than there are pieces in the storage. Then toppings go from the line back to the storage.",
+      "sanat": ["waste", "food waste", "storage is empty", "empty storage", "not enough", "not enough pieces"],
+      "lisa": "Take as many pieces off the line as the dice shows, and bring no new ones. You lose the slices for those toppings if you have them in your box."
+    },
+    {
+      "id": "l-pizzapartyt",
+      "ryhma": "lauta",
+      "k": "What is a pizza party in the board game?",
+      "vitsi": "I’m always up for an invitation.",
+      "v": "If your roll brings all the toppings to the line, you get another turn right after this one.",
+      "sanat": ["pizza party", "party", "another turn", "extra turn", "new turn", "line is full", "full line", "fill the line", "all the toppings"]
+    },
+    {
+      "id": "l-hoyry",
+      "ryhma": "lauta",
+      "k": "What is extra sizzle?",
+      "vitsi": "It sizzles when I pump hard.",
+      "v": "An extra rule for experienced players: at the start of your turn, you can swap slices in your box for ones you are missing if the numbers add up to the same.",
+      "sanat": ["sizzle", "extra sizzle", "extra rule", "harder", "tactics", "tactical", "swap slices", "advanced"],
+      "lisa": "For example, you can swap the olive (1) and the aubergine (6) for the rocket (7), because 1 + 6 = 7. Put the slices you give up back in the pile. Start using extra sizzle once you know the basic game."
+    },
+    {
+      "id": "k-tavoite",
+      "ryhma": "kortti",
+      "k": "What is the goal of the card game?",
+      "vitsi": "They all have pizza!",
+      "v": "There are three different games in the deck, and each has its own goal.",
+      "sanat": ["goal", "aim", "objective", "win", "wins", "winner", "winning", "won", "game end", "end of the game", "finish", "point of the game", "play pizza basso", "win pizza basso", "game over"],
+      "linkki": {
+        "teksti": "Three ways to play →",
+        "url": "card-game.html#muodot"
+      },
+      "lisa": "Pizza Party: score the most points from pizzas. Pizza Basso: be the first to get rid of all your cards. Pizza Love: be the first to make all your own pizzas."
+    },
+    {
+      "id": "k-ensin",
+      "ryhma": "kortti",
+      "k": "Which of the card games should we play first?",
+      "vitsi": "It’s the fastest way to pizza.",
+      "v": "Pizza Party. It is the quickest to learn.",
+      "sanat": ["play first", "start with", "first game", "easiest", "easy", "which game", "begin with", "pizza party", "party", "in turns", "take turns", "how to play", "how do you play", "how do i play", "how do we play", "play pizza party"],
+      "lisa": "There are no turns. Everyone tries to make the pizza on the table with their own cards, and the fastest player gets it. You can use as many cards as you like, even just one. If you want time to think, you can also take turns."
+    },
+    {
+      "id": "k-jako",
+      "ryhma": "kortti",
+      "k": "How many cards do we deal?",
+      "vitsi": "I only share if I have to.",
+      "v": "In Pizza Party and Pizza Love, you have 5 topping cards in your hand. In Pizza Basso, you deal 7.",
+      "sanat": ["deal", "dealt", "dealing", "many cards", "cards each", "cards in hand", "starting hand", "hand size", "at the start", "look at my cards", "see my cards"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "card-game.html#muodot"
+      },
+      "lisa": "In Pizza Love, everyone also gets their own pile of 8 pizza cards. You may always look at your own topping cards."
+    },
+    {
+      "id": "k-aloittaja",
+      "ryhma": "kortti",
+      "k": "Who starts the card game?",
+      "vitsi": "I just ate. I’ll start.",
+      "v": "In Pizza Basso and Pizza Love, the player who last ate pizza. In Pizza Party, everyone starts at the same time.",
+      "sanat": ["who starts", "who start", "who begins", "who goes first", "starts", "begins", "first player", "goes first", "starting player"]
+    },
+    {
+      "id": "k-laskut",
+      "ryhma": "kortti",
+      "k": "What calculations can I use?",
+      "vitsi": "My favourite sum: pizza − pizza = 0.",
+      "v": "All of them. Use the numbers on the cards in your hand to reach the pizza’s number.",
+      "sanat": ["calculation", "calculations", "calculate", "math", "maths", "plus", "minus", "add", "addition", "subtract", "subtraction", "multiply", "multiplication", "divide", "division", "power", "powers", "square root", "factorial", "logarithm", "operations"],
+      "lisa": "For example, you can make pizza 5 with cards 4 and 1 (4 + 1) or with cards 10 and 2 (10 : 2). Everyone calculates at their own level. You can also agree to use only plus and minus."
+    },
+    {
+      "id": "k-kortit",
+      "ryhma": "kortti",
+      "k": "How many topping cards can I use for a pizza?",
+      "vitsi": "I’d use them all.",
+      "v": "It depends on the game. In Pizza Party, you can use as many cards as you like, even just one.",
+      "sanat": ["many cards", "many topping cards", "right toppings", "one card", "single card", "same card", "two of the same", "same topping", "basso's way", "monkey's way", "two fours"],
+      "linkki": {
+        "teksti": "Three ways to make a pizza →",
+        "url": "card-game.html"
+      },
+      "lisa": "In Pizza Basso, you use as many different toppings as the pizza has. Two of the same card count as one topping, so you can have more cards than toppings. In Pizza Love, a pizza can only be made with its own toppings."
+    },
+    {
+      "id": "k-ei",
+      "ryhma": "kortti",
+      "k": "What if no one can make the pizza?",
+      "vitsi": "I usually eat it.",
+      "v": "In Pizza Party, turn a new pizza on top of the old one. Whoever makes the next pizza gets all the pizzas on the table. In Pizza Basso, draw one card.",
+      "sanat": ["no one can", "nobody can", "can't make", "cannot make", "unable", "stuck", "impossible", "not possible"],
+      "lisa": "In Pizza Love, you can exchange storage cards with another player or swap your pizza for the exchange pizza in the middle. If you still can’t make it, put one topping card in your storage, and the turn moves to the next player."
+    },
+    {
+      "id": "k-loppu",
+      "ryhma": "kortti",
+      "k": "What happens when the topping cards run out?",
+      "vitsi": "Pizza should never run out.",
+      "v": "Shuffle the used topping cards into a new draw pile. In Pizza Party, the game is nearly over.",
+      "sanat": ["run out", "runs out", "ran out", "run out of topping", "topping cards run", "no more cards", "out of cards", "draw pile", "deck", "empty deck", "empty pile"],
+      "lisa": "This is what you do in Pizza Basso and Pizza Love. In Pizza Love, the cards in storage stay where they are. In Pizza Party, keep playing with the cards in your hands until no one can make a pizza any more."
+    },
+    {
+      "id": "k-love",
+      "ryhma": "kortti",
+      "k": "How do you play the Pizza Love card game?",
+      "vitsi": "In this game it pays to keep an eye on your friend’s cards.",
+      "v": "Make all the pizzas in your own pile before the others. A pizza can only be made with its own toppings, from your hand or your storage.",
+      "sanat": ["play pizza love", "play the pizza love", "pizza love card game", "pizza love rules", "pizza love work", "third game", "strategy", "strategic"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "card-game.html#love"
+      },
+      "lisa": "On your turn, draw until you have five topping cards in your hand. Then make a pizza if you can. You can also exchange storage cards with another player. Finally, put one topping card in your storage. If you made a pizza, you can go straight on to the next one."
+    },
+    {
+      "id": "k-varasto",
+      "ryhma": "kortti",
+      "k": "Pizza Love: how does the storage work?",
+      "vitsi": "My storage is my tummy.",
+      "v": "The storage is four places in front of you on the table. At the end of your turn, you put one topping card there, face up.",
+      "sanat": ["storage", "storage card", "storage cards", "storage slot", "slots", "move a card", "move cards", "move storage"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "card-game.html#love"
+      },
+      "lisa": "You can use the cards in your storage for pizzas just like the cards in your hand. You can’t move them from one place to another. Other players can exchange them."
+    },
+    {
+      "id": "k-vaihto",
+      "ryhma": "kortti",
+      "k": "Pizza Love: how do I get another player’s cards?",
+      "vitsi": "Legal pinching. I like it.",
+      "v": "Exchange storage cards. Your cards and theirs must make the same number, for example 8 = 5 + 3.",
+      "sanat": ["exchange", "exchanges", "exchange cards", "swap", "swap cards", "trade", "trading", "steal", "take a card", "another player's", "other player's", "friend's card", "refuse", "accept", "say no"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "card-game.html#love"
+      },
+      "lisa": "The other player must accept the exchange. Only the top cards can be exchanged. You can make several exchanges on your turn, but each one is with one other player. Put the cards you get in your own storage."
+    },
+    {
+      "id": "k-lukko",
+      "ryhma": "kortti",
+      "k": "Pizza Love: how do I lock a card?",
+      "vitsi": "I have the key. Or I ate it.",
+      "v": "Put another card on top of it in your storage. The card underneath can’t be exchanged or used.",
+      "sanat": ["lock", "locked", "locking", "protect", "on top", "stack", "stacked", "underneath", "cover"],
+      "lisa": "The card is locked for you too. It is free again when the card on top is gone."
+    },
+    {
+      "id": "k-vaihtopizza",
+      "ryhma": "kortti",
+      "k": "Pizza Love: what is the exchange pizza?",
+      "vitsi": "I always swap for a bigger one.",
+      "v": "The pizza card in the middle of the table. Once per turn, you can swap your own top pizza for it.",
+      "sanat": ["exchange pizza", "swap pizza", "swap my pizza", "swap pizzas", "change my pizza", "middle", "pizza in the middle"],
+      "linkki": {
+        "teksti": "Read the rules →",
+        "url": "card-game.html#love"
+      },
+      "lisa": "Your own pizza stays in the middle as the new exchange pizza. You can make the pizza you got straight away if you have the toppings."
+    },
+    {
+      "id": "k-x",
+      "ryhma": "kortti",
+      "k": "What is the X card?",
+      "vitsi": "To me it’s a banana.",
+      "v": "A joker, called a fantasy topping. You choose its value, anything from 1 to 10.",
+      "sanat": ["x", "x card", "joker", "jokers", "wild", "wildcard", "wild card", "fantasy", "fantasy topping"],
+      "lisa": "There are three X cards in the deck. In Pizza Basso, an X card left in someone’s hand counts as 20 points.",
+      "kuvat": [
+        {
+          "src": "../play/kuvat/tayte-x.webp",
+          "alt": "The X card, a fantasy topping"
+        }
+      ]
+    },
+    {
+      "id": "k-yhtaaikaa",
+      "ryhma": "kortti",
+      "k": "Pizza Party: who gets the pizza if several players slap at the same time?",
+      "vitsi": "The fastest hand wins.",
+      "v": "The player whose cards are at the bottom.",
+      "sanat": ["same time", "slap", "slaps", "slapped", "at once", "fastest", "simultaneously", "tie", "who gets"]
+    },
+    {
+      "id": "k-pisteet",
+      "ryhma": "kortti",
+      "k": "How do we count the points?",
+      "vitsi": "I count in slices.",
+      "v": "In Pizza Party, a pizza scores as many points as it has toppings.",
+      "sanat": ["point", "points", "score", "scores", "scoring", "count the points", "100"],
+      "lisa": "A heart pizza scores one extra point. In Pizza Basso, the winner of the round scores the total of the cards left in the other players’ hands (an X card is 20 points). The first to reach 100 points wins."
+    },
+    {
+      "id": "k-fair",
+      "ryhma": "kortti",
+      "k": "Pizza Basso: what is fair play scoring?",
+      "vitsi": "Everyone wins. Except the pizza.",
+      "v": "An optional rule where everyone scores. Each player adds up the values of the pizzas they have made.",
+      "sanat": ["fair", "fair play", "everyone scores", "everyone gets points", "optional rule"],
+      "lisa": "Keep the pizzas you make. A pizza’s value is 1–10, and a heart pizza scores one extra point. For example, pizzas 6 and 9 score 15 points."
+    },
+    {
+      "id": "k-pizzaa",
+      "ryhma": "kortti",
+      "k": "Pizza Basso: what do I have to shout?",
+      "vitsi": "My favourite part!",
+      "v": "When you have only one card left, act like a hungry monkey and shout: “PIZZAAA!”",
+      "sanat": ["shout", "yell", "say", "scream", "pizzaaa", "last card", "one card left"]
+    },
+    {
+      "id": "k-sydan",
+      "ryhma": "kortti",
+      "k": "What do I get for a heart pizza in the card game?",
+      "vitsi": "Made with love.",
+      "v": "One extra point in Pizza Party. You can tell a heart pizza by the heart boxes in the corners of the card, and its value is always 10.",
+      "sanat": ["heart", "hearts", "heart pizza", "extra point", "bonus point", "value 10"],
+      "lisa": "In Pizza Love, if you make a heart pizza, you give your next pizza card to another player without looking at it. They put it at the bottom of their pile.",
+      "kuvat": [
+        {
+          "src": "../play/kuvat/pizza-22.webp",
+          "alt": "Card game heart pizza: fish, value 10, heart boxes in the corners"
+        },
+        {
+          "src": "../play/kuvat/pizza-54.webp",
+          "alt": "Card game heart pizza: four toppings, value 10"
+        }
+      ]
+    }
+  ],
+  "opas": {
+    "nappi": "Let’s start together",
+    "seuraava": "Done →",
+    "aloita": "Let’s start →",
+    "edellinen": "← Back",
+    "lopeta": "Let’s play!",
+    "vaihe": "Step",
+    "vaiheet": [
+      {
+        "otsikko": "The Pizza Love board game",
+        "teksti": "You collect <a href=\"#\" data-k=\"pala\">pizza slices</a> in a <a href=\"#\" data-k=\"boksi\">box</a>. The first to get 10 different slices wins.",
+        "kuvat": [
+          {
+            "src": "opas-peli.webp",
+            "alt": "The Pizza Love board game being played: board, towers, cards and a box"
+          }
+        ],
+        "basso": "I’ll show you how to get started."
+      },
+      {
+        "otsikko": "Stickers on the pieces",
+        "teksti": "Stack pieces of the same colour into <a href=\"#\" data-k=\"torni\">towers</a>. Put a <a href=\"#\" data-k=\"tayte\">topping sticker</a> on the top piece of each tower.",
+        "kuvat": [
+          {
+            "src": "opas-tornit.webp",
+            "alt": "Ten coloured towers with a sticker on the top piece"
+          }
+        ],
+        "pieni": "The other pieces don’t need stickers right away.",
+        "basso": "Towers always move as one, so one sticker is enough."
+      },
+      {
+        "otsikko": "The boxes",
+        "teksti": "Attach the round stickers to the marked spots in the corners of the <a href=\"#\" data-k=\"boksi\">box</a> and press the parts firmly together.",
+        "kuvat": [
+          {
+            "src": "opas-osat.webp",
+            "alt": "The parts of a box: base, pizza slices and round stickers"
+          },
+          {
+            "src": "opas-tarrapaikat.webp",
+            "alt": "The spots for the stickers in the corners of the box"
+          }
+        ],
+        "pieni": "You only assemble the boxes once.",
+        "linkki": {
+          "teksti": "Watch the video →",
+          "url": "https://youtube.com/shorts/HE9301owOKI"
+        }
+      },
+      {
+        "otsikko": "Set the table",
+        "teksti": "Towers in the <a href=\"#\" data-k=\"varasto\">storage</a>.<br>Four <a href=\"#\" data-k=\"pizzakortti\">pizza cards</a> on the board, the rest in a deck.<br><a href=\"#\" data-k=\"apinakortti\">Monkey cards</a> in a deck.<br>An empty box for everyone.<br><a href=\"#\" data-k=\"pala\">Slices</a> in one pile.",
+        "kuvat": [
+          {
+            "src": "opas-aloitus.webp",
+            "alt": "A table ready for play: towers in the storage, four pizza cards on the board, decks, slices and four empty boxes"
+          }
+        ],
+        "pieni": "You don’t need the <a href=\"#\" data-k=\"apinavaaka\">monkey scales and white weights</a>.",
+        "basso": "The player who last ate pizza starts."
+      },
+      {
+        "otsikko": "Your turn",
+        "teksti": "<b>1.</b> Roll the dice and <a href=\"#\" data-k=\"siirto\">move toppings</a> between the storage and the <a href=\"#\" data-k=\"linjasto\">line</a>.<br><b>2.</b> If all the toppings of a <a href=\"#\" data-k=\"pizzakortti\">pizza</a> are on the line, <a href=\"#\" data-k=\"valmistaa\">make the pizza</a> and put the slices in your box.<br><b>3.</b> If you made a pizza, pick up a <a href=\"#\" data-k=\"apinakortti\">monkey card</a>.",
+        "pieni": "Pieces of the same colour always move as a whole <a href=\"#\" data-k=\"torni\">tower</a>. The dice tells you how many more pieces the line will have.",
+        "linkki": {
+          "teksti": "Monkey cards on your phone →",
+          "url": "monkey-cards.html"
+        }
+      },
+      {
+        "otsikko": "Who wins?",
+        "teksti": "The first to get 10 different slices in their box. A <a href=\"#\" data-k=\"sydanpizza\">heart pizza</a> gives you one extra slice of your choice.",
+        "kuvat": [
+          {
+            "src": "opas-boksi-valmis.webp",
+            "alt": "A full box: all ten slices in place"
+          }
+        ],
+        "basso": "If you’re wondering about something, just ask me!"
+      }
+    ],
+    "sulje_selitys": "Close explanation",
+    "kasitteet": {
+      "boksi": {
+        "nimi": "Box",
+        "teksti": "The pizza box where you collect your slices. Everyone has their own, and it is empty at the start.",
+        "kuva": "opas-boksi-valmis.webp"
+      },
+      "pala": {
+        "nimi": "Slice",
+        "teksti": "A pizza slice with a topping’s number, 1–10. You collect 10 different slices in your box."
+      },
+      "tayte": {
+        "nimi": "Topping",
+        "teksti": "There are ten toppings: olive 1, tomato 2, pineapple 3, cheese 4, shrimp 5, aubergine 6, rocket 7, mushroom 8, ham 9 and fish 10. The number tells you how many pieces the topping has."
+      },
+      "torni": {
+        "nimi": "Tower",
+        "teksti": "A stack of pieces of the same colour. You always move the whole tower. The olive tower has one piece, the fish tower has ten.",
+        "kuva": "opas-tornit.webp"
+      },
+      "varasto": {
+        "nimi": "Storage",
+        "teksti": "The numbered places (1–10) on the right side of the board, where the towers are at the start of the game. Toppings used for a pizza go back to the storage."
+      },
+      "linjasto": {
+        "nimi": "Line",
+        "teksti": "The ring of coloured topping places in the middle of the board. Pizzas are made from the toppings on the line.",
+        "basso": "You can’t get pizza from the storage, however hungry you are!"
+      },
+      "siirto": {
+        "nimi": "Move",
+        "teksti": "The dice tells you how many more pieces the line will have. You can bring one tower to the line (basic move) or several smaller towers (sum move). You can also bring a tower that is too big if you take a tower from the line back to the storage and its number is the difference (difference move)."
+      },
+      "pizzakortti": {
+        "nimi": "Pizza card",
+        "teksti": "The card shows which toppings the pizza needs. There are always four pizza cards on the board. When a pizza is made, a new card from the deck takes its place."
+      },
+      "valmistaa": {
+        "nimi": "Making a pizza",
+        "teksti": "When all the toppings of a pizza are on the line, you can make it. Put the matching slices in your box and return the toppings to the storage. A topping is only enough for one pizza, but you can use it again once it is back on the line. You can’t get the same slice twice."
+      },
+      "apinakortti": {
+        "nimi": "Monkey card",
+        "teksti": "If you made a pizza on your turn, you pick up a monkey card at the end. Use the card’s number to find out what to do on the Monkey cards page. You don’t have to use the monkey cards."
+      },
+      "sydanpizza": {
+        "nimi": "Heart pizza",
+        "teksti": "You can tell a heart pizza by the heart box in the bottom right corner of the card. It gives you the slices for its toppings, plus one extra slice of your choice.",
+        "kuvat": [
+          {
+            "src": "lautapeli/pizzakortti-10.webp",
+            "alt": "Heart pizza: fish, heart box in the bottom right corner"
+          },
+          {
+            "src": "lautapeli/pizzakortti-42.webp",
+            "alt": "Heart pizza: four toppings, heart box in the bottom right corner"
+          }
+        ]
+      },
+      "apinavaaka": {
+        "nimi": "Monkey scales and weights",
+        "teksti": "The scales in the middle of the board. The white weights make it easier for a child to see that a move adds up. You don’t need them to play."
+      }
+    }
+  },
+  "kielihaku": {
+    "on": "Yes. The rules are here on this website in %s.",
+    "kone": "They are a machine translation. Corrections are welcome!",
+    "ei": "The rules are not available in %s yet. You can request them for free: open the language menu at the top of the page and choose “Ask for your language”.",
+    "lauta": "Board game rules →",
+    "kortti": "Card game rules →",
+    "ohita": "video|online|browser|learn|teach|play online",
+    "yhteys": "language|rule|instruct|manual|translat|pdf|text|version|print|guide|speak",
+    "ja": "and",
+    "etu": "in",
+    "nimet": {
+      "fi": ["Finnish", "Finnish"],
+      "sv": ["Swedish", "Swedish"],
+      "en": ["English", "English"],
+      "de": ["German", "German"],
+      "nl": ["Dutch", "Dutch"],
+      "fr": ["French", "French"],
+      "es": ["Spanish", "Spanish"],
+      "sk": ["Slovak", "Slovak"],
+      "ar": ["Arabic", "Arabic"],
+      "cs": ["Czech", "Czech"],
+      "et": ["Estonian", "Estonian"],
+      "hi": ["Hindi", "Hindi"],
+      "ja": ["Japanese", "Japanese"],
+      "ko": ["Korean", "Korean"],
+      "pl": ["Polish", "Polish"],
+      "ru": ["Russian", "Russian"],
+      "se": ["Northern Sami", "Northern Sami"],
+      "tr": ["Turkish", "Turkish"],
+      "vi": ["Vietnamese", "Vietnamese"],
+      "zh-hans": ["Chinese", "Chinese"],
+      "zh-hant": ["Traditional Chinese", "Traditional Chinese"],
+      "pt": ["Portuguese", "Portuguese"],
+      "pt-br": ["Brazilian Portuguese", "Brazilian Portuguese"],
+      "it": ["Italian", "Italian"],
+      "da": ["Danish", "Danish"],
+      "nb": ["Norwegian", "Norwegian"],
+      "is": ["Icelandic", "Icelandic"],
+      "lv": ["Latvian", "Latvian"],
+      "lt": ["Lithuanian", "Lithuanian"],
+      "uk": ["Ukrainian", "Ukrainian"],
+      "be": ["Belarusian", "Belarusian"],
+      "hu": ["Hungarian", "Hungarian"],
+      "ro": ["Romanian", "Romanian"],
+      "bg": ["Bulgarian", "Bulgarian"],
+      "el": ["Greek", "Greek"],
+      "hr": ["Croatian", "Croatian"],
+      "sr": ["Serbian", "Serbian"],
+      "bs": ["Bosnian", "Bosnian"],
+      "sl": ["Slovenian", "Slovenian"],
+      "mk": ["Macedonian", "Macedonian"],
+      "sq": ["Albanian", "Albanian"],
+      "he": ["Hebrew", "Hebrew"],
+      "fa": ["Persian", "Persian"],
+      "ur": ["Urdu", "Urdu"],
+      "bn": ["Bengali", "Bengali"],
+      "ta": ["Tamil", "Tamil"],
+      "te": ["Telugu", "Telugu"],
+      "ne": ["Nepali", "Nepali"],
+      "th": ["Thai", "Thai"],
+      "id": ["Indonesian", "Indonesian"],
+      "ms": ["Malay", "Malay"],
+      "fil": ["Filipino", "Filipino"],
+      "my": ["Burmese", "Burmese"],
+      "km": ["Khmer", "Khmer"],
+      "lo": ["Lao", "Lao"],
+      "mn": ["Mongolian", "Mongolian"],
+      "kk": ["Kazakh", "Kazakh"],
+      "ka": ["Georgian", "Georgian"],
+      "hy": ["Armenian", "Armenian"],
+      "az": ["Azerbaijani", "Azerbaijani"],
+      "ku": ["Kurdish", "Kurdish"],
+      "so": ["Somali", "Somali"],
+      "sw": ["Swahili", "Swahili"],
+      "am": ["Amharic", "Amharic"],
+      "af": ["Afrikaans", "Afrikaans"],
+      "smn": ["Inari Sami", "Inari Sami"],
+      "sms": ["Skolt Sami", "Skolt Sami"],
+      "ga": ["Irish", "Irish"],
+      "cy": ["Welsh", "Welsh"],
+      "ca": ["Catalan", "Catalan"],
+      "eu": ["Basque", "Basque"],
+      "gl": ["Galician", "Galician"],
+      "eo": ["Esperanto", "Esperanto"],
+      "la": ["Latin", "Latin"],
+      "lb": ["Luxembourgish", "Luxembourgish"]
+    }
+  },
+  "hakusanat": {
+    "ohita": ["what", "what's", "whats", "how", "why", "when", "which", "where", "who", "whose", "is", "are", "was", "were", "do", "does", "did", "can", "could", "may", "might", "must", "should", "will", "would", "have", "has", "had", "be", "been", "being", "the", "a", "an", "of", "to", "in", "on", "at", "for", "from", "with", "and", "or", "but", "if", "then", "than", "that", "this", "these", "those", "it", "its", "it's", "i", "i'm", "me", "my", "we", "us", "our", "you", "your", "they", "them", "their", "he", "she", "there", "here", "so", "not", "no", "yes", "just", "also", "any", "some", "all", "get", "gets", "got", "use", "used", "using", "happen", "happens", "happened", "mean", "means", "need", "needs", "want", "one", "work", "works", "does", "doesn't", "don't", "about", "into", "out", "up", "please", "tell", "much", "many", "other", "another", "allowed", "permitted", "possible", "good", "ok", "okay", "see", "know", "if", "each", "every", "give", "put"],
+    "yleiset": ["game", "play", "pizza", "card", "board", "love"],
+    "pelit": {
+      "lauta": "board ?game",
+      "kortti": "card ?game|pizza basso"
+    },
+    "vieras": 3
+  }
+}

@@ -2040,7 +2040,7 @@ def lautapeli(t, kaikki):
 <p>%s</p>
 %s
 %s
-''' % (e(s['h1']), e(s['ingressi']), tiedot, opasnappi(s), hyppy, aloitusvideo(t),
+''' % (e(s['h1']), e(s['ingressi']), tiedot, opasnappi(s, t['lang']), hyppy, aloitusvideo(t),
        e(s['kokoaminen_otsikko']), e(s['kokoaminen']), pikaohje(s), kok,
        e(s['peli_otsikko']), paavideo('lauta', s['h1'], t), e(s.get('lauta_otsikko', '')), lautakartta(s, t),
        e(s['voittaminen_otsikko']), opasmountti('voitto', t), s['voittaminen'],
@@ -2811,9 +2811,8 @@ def basso_tiedot(lang):
     suomenkielistä nimeä ei ole (kielihaku.nimet), näkyy omalla nimellään."""
     with open(os.path.join(SISALTO, 'basso-%s.json' % lang), encoding='utf-8') as f:
         b = json.load(f)
-    haku = b.get('kielihaku')
-    if not haku:
-        return b
+    b['sivut'] = {'kortti': sivutiedosto('korttipeli', lang), 'lauta': sivutiedosto('lautapeli', lang)}
+    haku = b['kielihaku']
     nimet = haku['nimet']
     haku['tarjolla'] = {}
     for k in KIELET + sorted(KONEKIELET):
@@ -2825,18 +2824,16 @@ def basso_tiedot(lang):
             haku['tarjolla'][k]['kone'] = True
 
     def luettelo(x):
-        return x[0] if len(x) == 1 else ', '.join(x[:-1]) + ' ja ' + x[-1]
+        return x[0] if len(x) == 1 else ', '.join(x[:-1]) + ' %s ' % haku['ja'] + x[-1]
     ihmis = luettelo([nimet[k][1] for k in KIELET])
     kone = sorted(nimet[k][1] if k in nimet else d['nimi'] for k, d in KONEKIELET.items())
     for q in b['kysymykset']:
         if q['id'] == 'kielet':
-            if kone:
-                q['v'] = (q['v'].replace('{IHMISKIELET}', ihmis[0].upper() + ihmis[1:])
-                          .replace('{KONEMAARA}', str(len(kone))))
-                q['lisa'] = q['lisa'].replace('{KONEKIELET}', luettelo(kone))
-            else:
-                q['v'] = ihmis[0].upper() + ihmis[1:] + '.'
-                q['lisa'] = q['lisa'].split('{KONEKIELET}. ')[1]
+            # iso alkukirjain, jos vastaus alkaa luettelolla (fi, en)
+            alku = q['v'].startswith('{IHMISKIELET}')
+            q['v'] = (q['v'].replace('{IHMISKIELET}', ihmis[0].upper() + ihmis[1:] if alku else ihmis)
+                      .replace('{KONEMAARA}', str(len(kone))))
+            q['lisa'] = q['lisa'].replace('{KONEKIELET}', luettelo(kone))
     return b
 
 
@@ -2890,7 +2887,7 @@ def pikaohje(s):
     return h
 
 
-def opasnappi(s):
+def opasnappi(s, lang):
     """Aloitusoppaan nappi lautapelisivun ylös, heti pelin tietojen alle.
     🔵 Marko 8.12.2026: «Eikös se aloita yhdessä basson kanssa pitäisi olla
     ylempänä sivulla? Jos asiakas ei tiedä mikä tai kuka basso on, niin onko
@@ -2899,7 +2896,9 @@ def opasnappi(s):
     ensimmäistä peliä» -luvun lopussa), teksti ilman Bassoa ja ilman nuolta.
     ⚠️ Sivuston napeissa ei käytetä nuolia. julkinen/kysy-basso.js kuuntelee
     data-basso-opas-napit; kielet ilman avainta eivät saa nappia."""
-    if not s.get('kokoaminen_opas'):
+    # ⚠️ Konekielen sivu perii englannin tekstit: ilman omaa Bassoa nappi olisi
+    # englanniksi eikä tekisi mitään (30.12.2026).
+    if not s.get('kokoaminen_opas') or not os.path.exists(os.path.join(SISALTO, 'basso-%s.json' % lang)):
         return ''
     return '<p><button type="button" class="nappi" data-basso-opas>%s</button></p>\n' % e(s['kokoaminen_opas'])
 

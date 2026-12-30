@@ -1043,6 +1043,7 @@
     }
   ],
   "tarkemmin": "Kerro tarkemmin",
+  "lautapeli": "lautapeli",
   "opas": {
     "_ohje": "Aloitusopas (Marko 7.12.2026: «Voisiko Basso toimia myös sellaisena apurina, joka johdattaa pelin aloituksessa?»). Lyhyet tekstit, yksi vaihe kerrallaan. Kuvat: julkinen/kuvat/opas/ (Markon kuvat ja videoruudut 7.12.2026). 🔵 Marko 7.12.2026: «sydänpizza sanotaan tekstissä, mutta sitä ei selitetä. Käy läpi kaikki kohdat ja tarkasta, että onko käsitteet selitetty.» → jokainen pelin käsite on linkki (data-k), joka avaa selityksen samaan vaiheeseen. Selitykset: opas.kasitteet (lähde: säännöt sisalto/fi.json + lautasaannot-fi.json). 🔵 Marko 7.12.2026: «Näissä on nyt huono suomea … 'Päällimmäiseen nappulaan' riittää.» → tekstit kirjoitettu uudelleen arkikielellä.",
     "nappi": "Aloitetaan yhdessä",
@@ -1204,6 +1205,7 @@
     "lauta": "Lautapelin ohjeet →",
     "kortti": "Korttipelin ohjeet →",
     "ohita": "video|verko|netti|netis|selain|opett|opetel|oppi",
+    "ja": "ja",
     "yhteys": "kiel|sään|ohje|kään|pdf|tekst|versio|tulost",
     "nimet": {
       "fi": ["suomi", "suomeksi"],
@@ -1284,6 +1286,10 @@
     }
   },
   "hakusanat": {
+    "pelit": {
+      "lauta": "lautapel",
+      "kortti": "korttipel|pizza (party|basso|love)"
+    },
     "_ohje": "ohita = sanat, joilla ei ole hakuarvoa. yleiset = sanat, jotka esiintyvät joka puolella: ne auttavat vähän, mutta eivät yksin riitä vastaukseen. Testi: tyokalut/bassokoe.py.",
     "ohita": [
       "mikä",
